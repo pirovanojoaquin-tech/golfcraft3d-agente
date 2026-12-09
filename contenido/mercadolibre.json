@@ -1475,7 +1475,7 @@
     },
     "soporte-de-alineacion-para-launch-monitor": {
       "codigo": 26,
-      "estado": "propuesto",
+      "estado": "error",
       "pack": 1,
       "categoria": "MLA1347",
       "categoria_nombre": "Golf > Otros",
