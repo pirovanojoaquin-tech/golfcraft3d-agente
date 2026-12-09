@@ -58,6 +58,7 @@ mercadolibre:
   app_id: "6256774709273005"                  # App ID de la app de ML (no es secreto; la clave secreta va en ML_CLIENT_SECRET)
   sitio: MLA
   tipo_publicacion: gold_special # Clásica
+  auto_publicar: true           # 9/12/2026: publica solo, sin pedir "ML SI"; Telegram solo para fallas y ventas
   ganancia_minima: 5000          # ARS limpios por venta (después de comisión, cargo fijo, envío y filamento)
   ganancia_minima_entrada: 2000  # pack chico de entrada (2do aviso) para conseguir las primeras ventas
   multiplicador_precio: 2        # precio por unidad en ML = precio de Instagram x esto...

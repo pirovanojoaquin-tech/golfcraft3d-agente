@@ -417,6 +417,16 @@ def url_foto(slug, nombre, sha, carpeta="ml"):
 def avisar(slug, sha):
     estado = cargar()
     p = estado["productos"][slug]
+    if CFG.get("auto_publicar"):
+        # pedido del dueño (9/12/2026): los agentes publican solos; Telegram solo para fallas y ventas
+        p["sha_fotos"] = sha
+        guardar(estado)
+        if p["estado"] == "propuesto":
+            publicar(slug)
+        else:
+            rechazar(slug)
+            print(f"{slug}: no deja la ganancia mínima, no se publica")
+        return
     info = info_producto(slug)
     f = next(x for x in p["calculo"] if x["pack"] == p["pack"])
     envio = plata(f["envio"]) if f["envio"] else "$0 (lo paga el comprador)"
@@ -652,7 +662,8 @@ def publicar(slug):
     guardar(estado)
     f = next(x for x in p["calculo"] if x["pack"] == p["pack"])
     planilla("Publicaciones", p["codigo"], fila_publicacion(slug, p, f))
-    telegram.enviar(f"✅ <b>Publicado en Mercado Libre</b>: {item.get('title') or item.get('family_name')}\n{plata(item['price'])} · "
+    if not CFG.get("auto_publicar"):
+        telegram.enviar(f"✅ <b>Publicado en Mercado Libre</b>: {item.get('title') or item.get('family_name')}\n{plata(item['price'])} · "
                     f"te quedan ~{plata(f['ganancia'])} por venta\n<a href=\"{p['link']}\">Ver publicación</a>")
     try:
         mayoristas(nuevo["id"])
@@ -693,7 +704,8 @@ def entrada(slug):
     estado["productos"][slug]["entrada"] = {"pack": n, "item_id": nuevo["id"], "link": nuevo.get("permalink", ""),
                                              "precio": f["precio"], "ganancia": f["ganancia"]}
     guardar(estado)
-    telegram.enviar(f"🆕 <b>Pack de entrada en Mercado Libre</b>: {info['nombre']} x{n} a {plata(f['precio'])} "
+    if not CFG.get("auto_publicar"):
+        telegram.enviar(f"🆕 <b>Pack de entrada en Mercado Libre</b>: {info['nombre']} x{n} a {plata(f['precio'])} "
                     f"(te quedan ~{plata(f['ganancia'])})\n<a href=\"{nuevo.get('permalink', '')}\">Ver publicación</a>")
 
 
@@ -825,7 +837,8 @@ def reporte():
     lineas = [f"• {info_producto(f['producto'])['nombre']} {f['pack']}: {f.get('visitas_7d', '?')} visitas, "
               f"{f.get('preguntas', '?')} preguntas, {f.get('vendidos', '?')} vendidos" for f in filas]
     total = sum(f.get("visitas_7d") or 0 for f in filas)
-    telegram.enviar("📊 <b>Mercado Libre, últimos 7 días</b>\n" + "\n".join(lineas) + f"\n\nTotal: {total} visitas")
+    if not CFG.get("auto_publicar"):
+        telegram.enviar("📊 <b>Mercado Libre, últimos 7 días</b>\n" + "\n".join(lineas) + f"\n\nTotal: {total} visitas")
 
 
 # ---------- ventas, preguntas y avisos ----------
