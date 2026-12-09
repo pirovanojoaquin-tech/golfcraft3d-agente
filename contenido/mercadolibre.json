@@ -1313,7 +1313,7 @@
     },
     "conos-de-distancia-para-putt-x5": {
       "codigo": 23,
-      "estado": "propuesto",
+      "estado": "publicado",
       "pack": 2,
       "categoria": "MLA2550",
       "categoria_nombre": "Golf > Carros Eléctricos",
@@ -1362,7 +1362,10 @@
       "referencia": null,
       "envio_estimado": [],
       "fecha": "2026-11-16",
-      "sha_fotos": "d1040daba9417713af7c633fa0afffb43c31232a"
+      "sha_fotos": "d1040daba9417713af7c633fa0afffb43c31232a",
+      "item_id": "MLA2368238333",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-2368238333-conos-de-distancia-para-putt-x5-golf-pack-x2-impreso-3d-rojo-_JM",
+      "status_ml": "paused"
     },
     "porta-pelota-y-tees-para-la-bolsa": {
       "codigo": 24,
