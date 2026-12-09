@@ -27,6 +27,23 @@ estética de la marca: verde #016040 y crema #F4F1EA) **y también por Telegram*
 `telegram.yml` con `texto` (HTML simple de Telegram: `<b>`, `<i>`, `<a href>`; sin `<div>` ni estilos)
 y opcionalmente `fotos` (URLs raw de GitHub separadas por coma, máximo 10). Antes de cada rutina: `git pull`.
 
+### MODO AUTOMÁTICO (desde 9/12/2026, pedido del dueño) — manda sobre todo lo de abajo
+El dueño ya no quiere propuestas: **los agentes eligen, aprueban y publican solos**. Telegram solo para
+**fallas** y **ventas/preguntas/reclamos de Mercado Libre**.
+- **Nunca** mandes la propuesta por mail ni por Telegram, ni confirmaciones de lo aprobado o publicado, ni el
+  resumen semanal. Los pasos de "Lunes" y "Miércoles" que hablan de mail, Telegram, "SI 1, 3" o "REEL n, m"
+  se reemplazan por esto:
+- **Lunes:** buscá y prepará los productos como siempre (`preparar.yml`), con el filtro de calidad estricto.
+  Mirá los renders y quedate **solo con los que pasan el filtro** (mejor 3 buenos que 7 flojos). Aprobalos
+  vos mismo con `python -m agente.aprobar <fecha> <números>`, completá `descripcion` en español, lanzá
+  `renders.yml` y `guardar-drive.yml`, y elegí vos los **2 más vistosos para reel** (`reel: true` en su
+  info.yaml). Modelos de MakerWorld: no los elijas (piden que el dueño mande el archivo).
+- **Miércoles:** imagen en uso de los productos nuevos, plan de 7 días más (con los 2 reels), imágenes, reels
+  (`reel.yml`) y revisión. Commit + push enseguida.
+- **Mercado Libre:** `auto_publicar: true` en config.yaml: cada producto que sale en Instagram se publica solo.
+- Si algo falla y no lo podés resolver: **un** mensaje corto por Telegram (o mail) con qué falló.
+- Registrá en la bóveda qué elegiste y por qué (Decisiones), como siempre.
+
 ### Lunes 9:00 — Resumen + propuesta de productos nuevos (un solo mail)
 0. Si hay una propuesta de la semana pasada sin respuesta, no busques productos nuevos: mandá en ese
    mismo hilo un recordatorio corto con el resumen de la semana y terminá.
