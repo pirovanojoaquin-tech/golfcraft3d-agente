@@ -1422,7 +1422,7 @@
     },
     "etiqueta-de-bolsa-con-tu-nombre": {
       "codigo": 25,
-      "estado": "propuesto",
+      "estado": "error",
       "pack": 5,
       "categoria": "MLA1347",
       "categoria_nombre": "Golf > Otros",
@@ -1471,7 +1471,9 @@
       "referencia": null,
       "envio_estimado": [],
       "fecha": "2026-12-09",
-      "sha_fotos": "5ac7b5bf1c319989b4cec91b29e71726b8d2a656"
+      "sha_fotos": "01b78f8725947bfb99b295c12c6651b0605dcadb",
+      "intentos": 1,
+      "desde": 1796851782
     },
     "soporte-de-alineacion-para-launch-monitor": {
       "codigo": 26,
