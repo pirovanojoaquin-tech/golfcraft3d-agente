@@ -1,0 +1,155 @@
+# Semana del 10 al 16/12/2026 (modo automático): 3 productos nuevos con imagen en uso, 2 reels
+# (exhibidor hoyo en uno y hoyo de práctica) y 4 posts generales enfocados en regalos de Navidad.
+dias:
+  - fecha: 2026-12-10
+    reel: {gancho: "¿Hiciste un hoyo en uno?", beneficios: ["Tu pelota, a la vista", "Con tu nombre y la fecha", "Diseño propio, 2 colores"], color: "verde", angulo: 24}
+    post:
+      producto: exhibidor-hoyo-en-uno-con-tu-nombre
+      caption: |
+        Un hoyo en uno pasa una vez en la vida. La pelota merece un lugar especial 🏆
+
+        Base para exhibir la pelota de tu hoyo en uno, con tu nombre y la fecha en otro color. Para el escritorio, la vitrina o el living.
+
+        Diseño exclusivo GolfCraft3D. El regalo ideal para el que por fin lo logró.
+        #hoyoenuno #holeinone #regalogolf #diseñopropio
+      slides:
+        - {tipo: "portada", foto: "en-uso.jpg", titulo: "Tu hoyo en uno, a la vista", subtitulo: "Exhibidor con tu nombre", etiqueta: "Nuevo"}
+        - {tipo: "hero", titulo: "Para la pelota de tu vida", subtitulo: "Exhibidor \"Hoyo en uno\"", etiqueta: "Nuevo", sellos: ["Diseño propio", "Con tu nombre", "2 colores"]}
+        - {tipo: "pasos", titulo: "Pedilo así", pasos: ["Decinos tu nombre y la fecha", "Elegí los dos colores", "Apoyá la pelota en su asiento"], tono: "crema"}
+        - {tipo: "colores"}
+        - {tipo: "medidas"}
+        - {tipo: "cta_producto", nombre_corto: "el exhibidor hoyo en uno"}
+    historias:
+      - {tipo: "hero", producto: "exhibidor-hoyo-en-uno-con-tu-nombre", etiqueta: "Nuevo", titulo: "Hoyo en uno", subtitulo: "Con tu nombre y la fecha"}
+      - {tipo: "texto", etiqueta: "¿Sabías que...?", titulo: "1 en 12.500", texto: "Las chances de un golfista amateur de hacer un hoyo en uno en un par 3 son de alrededor de 1 en 12.500."}
+      - {tipo: "texto", etiqueta: "Navidad", titulo: "Pedí con tiempo", texto: "Imprimimos a pedido: si es para Navidad, encargalo esta semana. Escribinos por DM."}
+
+  - fecha: 2026-12-11
+    post:
+      caption: |
+        ¿No sabés qué regalarle a tu golfista esta Navidad? 🎄⛳
+
+        🟢 Para entrenar en casa: accesorios de putt y alineación.
+        🟢 Con su nombre: marcadores, etiqueta de bolsa, porta guante.
+        🟢 Para lucir: exhibidor de pelotas o de hoyo en uno.
+
+        Todo se imprime a pedido y en el color que elijas. Pedí antes del 18/12 para tenerlo en Navidad.
+        #regalogolf #navidad #golfistas #golfargentina
+      slides:
+        - {tipo: "info", titulo: "Regalos de golf para Navidad", items: ["Para entrenar en casa", "Con su nombre", "Para lucir"]}
+        - {tipo: "info", titulo: "Para entrenar en casa", items: ["Entrenador de presión para el putt", "Conos de distancia x5", "Riel de golpe para el putt"]}
+        - {tipo: "info", titulo: "Con su nombre", items: ["Marcadores con su inicial", "Etiqueta de bolsa", "Porta guante"]}
+        - {tipo: "info", titulo: "Pedí con tiempo", items: ["Imprimimos a pedido", "Pedí antes del 18/12", "Consultas por DM"]}
+        - {tipo: "cta", nombre_corto: "regalar golf esta Navidad"}
+    historias:
+      - {tipo: "texto", etiqueta: "Navidad", titulo: "Amigo invisible golfista", texto: "¿Te tocó un golfista? Tenemos regalos personalizados para todos los presupuestos. Escribinos por DM."}
+      - {tipo: "texto", etiqueta: "Empresas", titulo: "Regalos corporativos", texto: "Regalos de golf con el logo de tu empresa para clientes y torneos de fin de año. Pedidos por cantidad."}
+      - {tipo: "texto", etiqueta: "Tienda online", titulo: "Todo en un lugar", texto: "Mirá todos los productos con fotos y precios en golfcraft3d.github.io (link en la bio)."}
+
+  - fecha: 2026-12-12
+    reel: {gancho: "Solo entra el putt con la velocidad justa", beneficios: ["Hoyo de práctica para casa", "Borde bajo con rampa", "En tu color"], color: "verde", angulo: 26}
+    post:
+      producto: hoyo-de-practica-para-putt
+      caption: |
+        Un hoyo de práctica para la alfombra de casa ⛳
+
+        La bola sube por la rampa y solo se queda adentro si viene con la velocidad justa: ni corta, ni pasada. Ideal para hacer series de putts cortos todos los días.
+
+        En el color que elijas.
+        #putting #putt #golfencasa #entrenamientogolf
+      slides:
+        - {tipo: "portada", foto: "en-uso.jpg", titulo: "El green, en casa", subtitulo: "Hoyo de práctica para putt", etiqueta: "Nuevo"}
+        - {tipo: "hero", titulo: "Velocidad justa", subtitulo: "Hoyo de práctica para putt", etiqueta: "Nuevo"}
+        - {tipo: "pasos", titulo: "Cómo se usa", pasos: ["Apoyalo en la alfombra", "Pegale desde 1 y 2 metros", "Si queda adentro, fue la velocidad justa"], tono: "verde"}
+        - {tipo: "colores"}
+        - {tipo: "medidas"}
+        - {tipo: "cta_producto", nombre_corto: "el hoyo de práctica"}
+    historias:
+      - {tipo: "hero", producto: "hoyo-de-practica-para-putt", etiqueta: "Nuevo", titulo: "El green en casa", subtitulo: "Hoyo de práctica"}
+      - {tipo: "texto", etiqueta: "Tip de golf", titulo: "10 minutos por día", texto: "Diez minutos de putts cortos por día en casa rinden más que una hora por semana en el club."}
+      - {tipo: "texto", etiqueta: "Navidad", titulo: "Pedí con tiempo", texto: "Imprimimos a pedido: si es para Navidad, encargalo antes del 18/12."}
+
+  - fecha: 2026-12-13
+    post:
+      caption: |
+        El putt de un metro: cómo dejar de fallarlo ⛳
+
+        1️⃣ Elegí un punto a 20 cm de la bola en tu línea y apuntá ahí, no al hoyo.
+        2️⃣ Backswing corto y firme: el putt corto no se acaricia, se pega.
+        3️⃣ Quedate quieto hasta escuchar que cae.
+
+        Guardalo para tu próxima práctica 📌
+        #putting #putt #tipsdegolf #entrenamientogolf
+      slides:
+        - {tipo: "info", titulo: "El putt de un metro", items: ["Apuntá a un punto cercano", "Pegale firme", "Quedate quieto"]}
+        - {tipo: "info", titulo: "1. Un punto cercano", items: ["Elegí una marca a 20 cm de la bola", "Alineá la cara del putter con esa marca", "Es más fácil que apuntar al hoyo"]}
+        - {tipo: "info", titulo: "2. Firme", items: ["Backswing corto", "Que la bola pase 30 cm del hoyo si no entra", "El borde no se lo come"]}
+        - {tipo: "info", titulo: "3. Quieto", items: ["No levantes la cabeza", "Escuchá cómo cae", "Recién ahí mirá"]}
+        - {tipo: "cta", nombre_corto: "entrenar el putt en casa"}
+    historias:
+      - {tipo: "texto", etiqueta: "Tip de golf", titulo: "Escuchá, no mires", texto: "En los putts cortos, no mires si entra: escuchá. Mantener la cabeza quieta mejora el contacto."}
+      - {tipo: "texto", etiqueta: "Impresión 3D", titulo: "Capa por capa", texto: "Imprimimos cada pieza a pedido con impresoras Bambu Lab. Por eso podemos hacerla en tu color."}
+      - {tipo: "texto", etiqueta: "Mercado Libre", titulo: "Comprá online", texto: "Muchos de nuestros productos están en Mercado Libre, con envío. Link en la bio."}
+
+  - fecha: 2026-12-14
+    post:
+      producto: posa-palos-para-el-green
+      caption: |
+        ¿Cuántas veces dejaste un palo olvidado al lado del green? 🏌️
+
+        El posa palos se clava en el pasto y sostiene hasta 3 palos por el grip: no se mojan con el rocío, no se ensucian y no te olvidás ninguno. Se guarda en el bolsillo.
+
+        Lo hacemos con tu nombre.
+        #green #accesoriosdegolf #golfistas #diseñopropio
+      slides:
+        - {tipo: "portada", foto: "en-uso.jpg", titulo: "Ningún palo olvidado", subtitulo: "Posa palos para el green", etiqueta: "Nuevo"}
+        - {tipo: "hero", titulo: "Los palos, a mano y secos", subtitulo: "Posa palos para el green", etiqueta: "Nuevo", sellos: ["Diseño propio", "Hasta 3 palos", "Con tu nombre"]}
+        - {tipo: "pasos", titulo: "Cómo se usa", pasos: ["Clavalo al borde del green", "Apoyá los palos por el grip", "Al irte, lo sacás y al bolsillo"], tono: "crema"}
+        - {tipo: "colores"}
+        - {tipo: "medidas"}
+        - {tipo: "cta_producto", nombre_corto: "el posa palos"}
+    historias:
+      - {tipo: "hero", producto: "posa-palos-para-el-green", etiqueta: "Nuevo", titulo: "Posa palos", subtitulo: "Para el green"}
+      - {tipo: "texto", etiqueta: "Etiqueta de golf", titulo: "Los palos, del lado de salida", texto: "Dejá los palos del lado del green que da al próximo tee: salís más rápido y no demorás al grupo."}
+      - {tipo: "texto", etiqueta: "Navidad", titulo: "Regalo con nombre", texto: "Lo grabamos con el nombre que quieras. Ideal para regalar. Pedí antes del 18/12."}
+
+  - fecha: 2026-12-15
+    post:
+      caption: |
+        Últimos días para tener tu regalo de golf en Navidad 🎁
+
+        Imprimimos todo a pedido. Si lo querés para el 24, escribinos antes del jueves 18/12 y coordinamos la entrega.
+
+        ¿Qué podés regalar? Mirá todo en la tienda (link en la bio) o escribinos por DM.
+        #regalogolf #navidad #golfistas #golfargentina
+      slides:
+        - {tipo: "info", titulo: "Últimos días para Navidad", items: ["Pedí antes del 18/12", "Imprimimos a pedido", "Coordinamos la entrega"]}
+        - {tipo: "info", titulo: "Cómo pedir", items: ["Elegí en la tienda (link en la bio)", "Escribinos por DM con el color", "Te confirmamos la fecha de entrega"]}
+        - {tipo: "info", titulo: "Personalizados", items: ["Con nombre, inicial o logo", "En el color que elijas", "Pedidos por cantidad para empresas"]}
+        - {tipo: "cta", nombre_corto: "tu regalo de golf"}
+    historias:
+      - {tipo: "texto", etiqueta: "Navidad", titulo: "Cuenta regresiva", texto: "Quedan pocos días para encargar regalos de golf para Navidad. Escribinos por DM."}
+      - {tipo: "texto", etiqueta: "Tienda online", titulo: "Todo en un lugar", texto: "Todos nuestros productos con fotos, colores y precios: golfcraft3d.github.io (link en la bio)."}
+      - {tipo: "texto", etiqueta: "Mercado Libre", titulo: "Comprá con envío", texto: "Muchos productos están en Mercado Libre, con todos los medios de pago. Link en la bio."}
+
+  - fecha: 2026-12-16
+    post:
+      caption: |
+        3 ejercicios para entrenar el golf en casa estas fiestas 🏠⛳
+
+        1️⃣ Putt: series de 10 putts desde 1 metro, sin fallar ninguno.
+        2️⃣ Alineación: una varilla en el piso marcando la línea de los pies frente a un espejo.
+        3️⃣ Equilibrio: swing lento sin palo, terminando 3 segundos sobre el pie delantero.
+
+        Guardalo y llegá a enero jugando mejor 📌
+        #golfencasa #entrenamientogolf #tipsdegolf #golfistas
+      slides:
+        - {tipo: "info", titulo: "Golf en casa estas fiestas", items: ["Putt", "Alineación", "Equilibrio"]}
+        - {tipo: "info", titulo: "1. Putt", items: ["Series de 10 putts desde 1 metro", "Si fallás uno, volvés a empezar", "Sumá distancia de a 50 cm"]}
+        - {tipo: "info", titulo: "2. Alineación", items: ["Una varilla en el piso", "Pies paralelos a la varilla", "Revisalo frente a un espejo"]}
+        - {tipo: "info", titulo: "3. Equilibrio", items: ["Swing lento sin palo", "Terminá sobre el pie delantero", "Aguantá 3 segundos"]}
+        - {tipo: "cta", nombre_corto: "entrenar con accesorios hechos a tu medida"}
+    historias:
+      - {tipo: "texto", etiqueta: "Tip de golf", titulo: "Constancia", texto: "Practicar poco todos los días vale más que mucho una vez por semana."}
+      - {tipo: "texto", etiqueta: "Personalizados", titulo: "¿Tenés una idea?", texto: "La diseñamos e imprimimos: recreamos productos, cambiamos medidas y grabamos nombres o logos. Escribinos por DM."}
+      - {tipo: "texto", etiqueta: "GolfCraft3D", titulo: "Hecho en Argentina", texto: "Diseñamos e imprimimos cada accesorio acá. Si tenés una idea, la hacemos realidad."}
