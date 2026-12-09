@@ -40,6 +40,10 @@ El dueño ya no quiere propuestas: **los agentes eligen, aprueban y publican sol
   info.yaml). Modelos de MakerWorld: no los elijas (piden que el dueño mande el archivo).
 - **Miércoles:** imagen en uso de los productos nuevos, plan de 7 días más (con los 2 reels), imágenes, reels
   (`reel.yml`) y revisión. Commit + push enseguida.
+- **Solo diseños propios (desde 9/12/2026):** Printables ahora pide un captcha para descargar y MakerWorld pide
+  que el dueño mande el archivo, así que en modo automático no se pueden usar modelos de afuera. Proponé y
+  aprobá **solo diseños propios** (disenos/). Si un modelo de afuera vale mucho la pena, anotalo en la bóveda
+  (Ideas) para que el dueño decida; no lo prepares.
 - **Mercado Libre:** `auto_publicar: true` en config.yaml: cada producto que sale en Instagram se publica solo.
 - Si algo falla y no lo podés resolver: **un** mensaje corto por Telegram (o mail) con qué falló.
 - Registrá en la bóveda qué elegiste y por qué (Decisiones), como siempre.
