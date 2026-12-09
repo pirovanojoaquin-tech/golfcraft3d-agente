@@ -1369,7 +1369,7 @@
     },
     "porta-pelota-y-tees-para-la-bolsa": {
       "codigo": 24,
-      "estado": "error",
+      "estado": "propuesto",
       "pack": 2,
       "categoria": "MLA1347",
       "categoria_nombre": "Golf > Otros",
@@ -1417,7 +1417,7 @@
       ],
       "referencia": null,
       "envio_estimado": [],
-      "fecha": "2026-11-18",
+      "fecha": "2026-12-09",
       "sha_fotos": "5bcc1d7fe24649b63469e2d7b72d9a4cadff1bc0"
     },
     "etiqueta-de-bolsa-con-tu-nombre": {
