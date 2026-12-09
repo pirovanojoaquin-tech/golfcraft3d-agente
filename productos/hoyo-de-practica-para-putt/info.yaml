@@ -1,0 +1,26 @@
+nombre: Hoyo de práctica para putt
+descripcion: 'Hoyo de práctica de borde bajo para la alfombra de casa: la bola sube
+  la rampa y queda adentro solo si viene con la velocidad justa.'
+personalizable: Color a elección (10 colores de PLA)
+precio: 4800
+gramos: 39.8
+tiempo: 1 h 08 min
+colores:
+- verde
+- negro
+- blanco
+destacado: false
+notas: null
+origen: printables
+diseno: null
+inspiracion: null
+printables_id: '1275819'
+url: https://www.printables.com/model/1275819-mini-golf-training-hole
+autor: Sir_Bambii
+licencia: CC-BY
+piezas:
+- archivo: Golfhole Easy.stl
+  printables_file_id: '5325149'
+  gramos: 39.8
+escala: null
+reel: true

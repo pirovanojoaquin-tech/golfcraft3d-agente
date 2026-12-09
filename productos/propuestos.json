@@ -217,5 +217,29 @@
     "propuesto": "2026-11-09",
     "estado": "aprobado",
     "respondido": "2026-11-10"
+  },
+  {
+    "printables_id": null,
+    "nombre": "Exhibidor \"Hoyo en uno\" con tu nombre",
+    "slug": "exhibidor-hoyo-en-uno-con-tu-nombre",
+    "propuesto": "2026-11-16",
+    "estado": "aprobado",
+    "respondido": "2026-12-09"
+  },
+  {
+    "printables_id": "1275819",
+    "nombre": "Hoyo de práctica para putt",
+    "slug": "hoyo-de-practica-para-putt",
+    "propuesto": "2026-11-16",
+    "estado": "aprobado",
+    "respondido": "2026-12-09"
+  },
+  {
+    "printables_id": null,
+    "nombre": "Posa palos para el green",
+    "slug": "posa-palos-para-el-green",
+    "propuesto": "2026-11-16",
+    "estado": "aprobado",
+    "respondido": "2026-12-09"
   }
 ]
