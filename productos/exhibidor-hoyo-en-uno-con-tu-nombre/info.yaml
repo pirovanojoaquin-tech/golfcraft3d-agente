@@ -30,21 +30,14 @@ piezas:
   color: blanco
 escala: null
 reel: true
-en_uso:
-  foto:
-    id: q2Fyzn-KJOQ
-    nombre: madera-clara
-  escena: apoyado
-  margen: 1.1
-  color: verde
-  angulo: 30
-  giro: 10
-  punto:
-  - 1200
-  - 1150
-  escala: 1.0
-  recorte:
-  - 560
-  - 0
-  - 1840
-  - 1600
+medidas_mm:
+  largo: 110
+  ancho: 78
+  alto: 32
+colores_png:
+- verde
+- negro
+- azul
+- blanco
+- rojo
+- amarillo

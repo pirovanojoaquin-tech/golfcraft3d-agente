@@ -29,22 +29,14 @@ piezas:
   gramos: 0.2
   color: blanco
 escala: null
-reel: true
-en_uso:
-  foto:
-    id: r4oXCEG9s1k
-    nombre: hoyo-cenital
-  escena: apoyado
-  margen: 1.1
-  color: negro
-  angulo: 55
-  giro: 20
-  punto:
-  - 1180
-  - 1480
-  escala: 0.9
-  recorte:
-  - 860
-  - 0
-  - 2140
-  - 1600
+medidas_mm:
+  largo: 172
+  ancho: 150
+  alto: 7
+colores_png:
+- negro
+- verde
+- rojo
+- blanco
+- azul
+- amarillo
