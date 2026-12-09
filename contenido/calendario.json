@@ -2104,5 +2104,372 @@
     "estado": "publicado",
     "ig_media_id": "18117098009166561",
     "publicado_en": "2026-11-22T20:43:05-03:00"
+  },
+  {
+    "id": "2026-12-10-historia-1",
+    "fecha": "2026-12-10",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": "exhibidor-hoyo-en-uno-con-tu-nombre",
+    "imagenes": [
+      "contenido/media/2026-12-10/historia-1.jpg"
+    ],
+    "estado": "pendiente"
+  },
+  {
+    "id": "2026-12-10-post",
+    "fecha": "2026-12-10",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": "exhibidor-hoyo-en-uno-con-tu-nombre",
+    "imagenes": [
+      "contenido/media/2026-12-10/post-1.jpg",
+      "contenido/media/2026-12-10/post-2.jpg",
+      "contenido/media/2026-12-10/post-3.jpg",
+      "contenido/media/2026-12-10/post-4.jpg",
+      "contenido/media/2026-12-10/post-5.jpg",
+      "contenido/media/2026-12-10/post-6.jpg"
+    ],
+    "caption": "Un hoyo en uno pasa una vez en la vida. La pelota merece un lugar especial 🏆\n\nBase para exhibir la pelota de tu hoyo en uno, con tu nombre y la fecha en otro color. Para el escritorio, la vitrina o el living.\n\nDiseño exclusivo GolfCraft3D. El regalo ideal para el que por fin lo logró.\n#hoyoenuno #holeinone #regalogolf #diseñopropio\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente"
+  },
+  {
+    "id": "2026-12-10-historia-2",
+    "fecha": "2026-12-10",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2026-12-10/historia-2.jpg"
+    ],
+    "estado": "pendiente"
+  },
+  {
+    "id": "2026-12-10-reel",
+    "fecha": "2026-12-10",
+    "hora": "19:00",
+    "tipo": "REEL",
+    "producto": "exhibidor-hoyo-en-uno-con-tu-nombre",
+    "imagenes": [
+      "contenido/media/2026-12-10/reel.mp4"
+    ],
+    "caption": "Un hoyo en uno pasa una vez en la vida. La pelota merece un lugar especial 🏆\n\nBase para exhibir la pelota de tu hoyo en uno, con tu nombre y la fecha en otro color. Para el escritorio, la vitrina o el living.\n\nDiseño exclusivo GolfCraft3D. El regalo ideal para el que por fin lo logró.\n#hoyoenuno #holeinone #regalogolf #diseñopropio\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente"
+  },
+  {
+    "id": "2026-12-10-historia-3",
+    "fecha": "2026-12-10",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2026-12-10/historia-3.jpg"
+    ],
+    "estado": "pendiente"
+  },
+  {
+    "id": "2026-12-11-historia-1",
+    "fecha": "2026-12-11",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2026-12-11/historia-1.jpg"
+    ],
+    "estado": "pendiente"
+  },
+  {
+    "id": "2026-12-11-post",
+    "fecha": "2026-12-11",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2026-12-11/post-1.jpg",
+      "contenido/media/2026-12-11/post-2.jpg",
+      "contenido/media/2026-12-11/post-3.jpg",
+      "contenido/media/2026-12-11/post-4.jpg",
+      "contenido/media/2026-12-11/post-5.jpg"
+    ],
+    "caption": "¿No sabés qué regalarle a tu golfista esta Navidad? 🎄⛳\n\n🟢 Para entrenar en casa: accesorios de putt y alineación.\n🟢 Con su nombre: marcadores, etiqueta de bolsa, porta guante.\n🟢 Para lucir: exhibidor de pelotas o de hoyo en uno.\n\nTodo se imprime a pedido y en el color que elijas. Pedí antes del 18/12 para tenerlo en Navidad.\n#regalogolf #navidad #golfistas #golfargentina\n#golf #impresion3d #golfcraft3d",
+    "estado": "pendiente"
+  },
+  {
+    "id": "2026-12-11-historia-2",
+    "fecha": "2026-12-11",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2026-12-11/historia-2.jpg"
+    ],
+    "estado": "pendiente"
+  },
+  {
+    "id": "2026-12-11-historia-3",
+    "fecha": "2026-12-11",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2026-12-11/historia-3.jpg"
+    ],
+    "estado": "pendiente"
+  },
+  {
+    "id": "2026-12-12-historia-1",
+    "fecha": "2026-12-12",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2026-12-12/historia-1.jpg"
+    ],
+    "estado": "pendiente"
+  },
+  {
+    "id": "2026-12-12-post",
+    "fecha": "2026-12-12",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2026-12-12/post-1.jpg",
+      "contenido/media/2026-12-12/post-2.jpg",
+      "contenido/media/2026-12-12/post-3.jpg",
+      "contenido/media/2026-12-12/post-4.jpg"
+    ],
+    "caption": "El regalo perfecto para el golfista: hecho con su nombre 🎁⛳\n\nMarcadores con su inicial, etiqueta de bolsa, porta guante o exhibidor de hoyo en uno: todo se imprime a pedido y se personaliza.\n\nPedí antes del 18/12 para tenerlo en Navidad. Escribinos por DM.\n#regalogolf #personalizado #navidad #golfistas\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente"
+  },
+  {
+    "id": "2026-12-12-historia-2",
+    "fecha": "2026-12-12",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2026-12-12/historia-2.jpg"
+    ],
+    "estado": "pendiente"
+  },
+  {
+    "id": "2026-12-12-historia-3",
+    "fecha": "2026-12-12",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2026-12-12/historia-3.jpg"
+    ],
+    "estado": "pendiente"
+  },
+  {
+    "id": "2026-12-13-historia-1",
+    "fecha": "2026-12-13",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2026-12-13/historia-1.jpg"
+    ],
+    "estado": "pendiente"
+  },
+  {
+    "id": "2026-12-13-post",
+    "fecha": "2026-12-13",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2026-12-13/post-1.jpg",
+      "contenido/media/2026-12-13/post-2.jpg",
+      "contenido/media/2026-12-13/post-3.jpg",
+      "contenido/media/2026-12-13/post-4.jpg",
+      "contenido/media/2026-12-13/post-5.jpg"
+    ],
+    "caption": "El putt de un metro: cómo dejar de fallarlo ⛳\n\n1️⃣ Elegí un punto a 20 cm de la bola en tu línea y apuntá ahí, no al hoyo.\n2️⃣ Backswing corto y firme: el putt corto no se acaricia, se pega.\n3️⃣ Quedate quieto hasta escuchar que cae.\n\nGuardalo para tu próxima práctica 📌\n#putting #putt #tipsdegolf #entrenamientogolf\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente"
+  },
+  {
+    "id": "2026-12-13-historia-2",
+    "fecha": "2026-12-13",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2026-12-13/historia-2.jpg"
+    ],
+    "estado": "pendiente"
+  },
+  {
+    "id": "2026-12-13-historia-3",
+    "fecha": "2026-12-13",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2026-12-13/historia-3.jpg"
+    ],
+    "estado": "pendiente"
+  },
+  {
+    "id": "2026-12-14-historia-1",
+    "fecha": "2026-12-14",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": "posa-palos-para-el-green",
+    "imagenes": [
+      "contenido/media/2026-12-14/historia-1.jpg"
+    ],
+    "estado": "pendiente"
+  },
+  {
+    "id": "2026-12-14-post",
+    "fecha": "2026-12-14",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": "posa-palos-para-el-green",
+    "imagenes": [
+      "contenido/media/2026-12-14/post-1.jpg",
+      "contenido/media/2026-12-14/post-2.jpg",
+      "contenido/media/2026-12-14/post-3.jpg",
+      "contenido/media/2026-12-14/post-4.jpg",
+      "contenido/media/2026-12-14/post-5.jpg",
+      "contenido/media/2026-12-14/post-6.jpg"
+    ],
+    "caption": "¿Cuántas veces dejaste un palo olvidado al lado del green? 🏌️\n\nEl posa palos se clava en el pasto y sostiene hasta 3 palos por el grip: no se mojan con el rocío, no se ensucian y no te olvidás ninguno. Se guarda en el bolsillo.\n\nLo hacemos con tu nombre.\n#green #accesoriosdegolf #golfistas #diseñopropio\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente"
+  },
+  {
+    "id": "2026-12-14-historia-2",
+    "fecha": "2026-12-14",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2026-12-14/historia-2.jpg"
+    ],
+    "estado": "pendiente"
+  },
+  {
+    "id": "2026-12-14-reel",
+    "fecha": "2026-12-14",
+    "hora": "19:00",
+    "tipo": "REEL",
+    "producto": "posa-palos-para-el-green",
+    "imagenes": [
+      "contenido/media/2026-12-14/reel.mp4"
+    ],
+    "caption": "¿Cuántas veces dejaste un palo olvidado al lado del green? 🏌️\n\nEl posa palos se clava en el pasto y sostiene hasta 3 palos por el grip: no se mojan con el rocío, no se ensucian y no te olvidás ninguno. Se guarda en el bolsillo.\n\nLo hacemos con tu nombre.\n#green #accesoriosdegolf #golfistas #diseñopropio\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente"
+  },
+  {
+    "id": "2026-12-14-historia-3",
+    "fecha": "2026-12-14",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2026-12-14/historia-3.jpg"
+    ],
+    "estado": "pendiente"
+  },
+  {
+    "id": "2026-12-15-historia-1",
+    "fecha": "2026-12-15",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2026-12-15/historia-1.jpg"
+    ],
+    "estado": "pendiente"
+  },
+  {
+    "id": "2026-12-15-post",
+    "fecha": "2026-12-15",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2026-12-15/post-1.jpg",
+      "contenido/media/2026-12-15/post-2.jpg",
+      "contenido/media/2026-12-15/post-3.jpg",
+      "contenido/media/2026-12-15/post-4.jpg"
+    ],
+    "caption": "Últimos días para tener tu regalo de golf en Navidad 🎁\n\nImprimimos todo a pedido. Si lo querés para el 24, escribinos antes del jueves 18/12 y coordinamos la entrega.\n\n¿Qué podés regalar? Mirá todo en la tienda (link en la bio) o escribinos por DM.\n#regalogolf #navidad #golfistas #golfargentina\n#golf #impresion3d #golfcraft3d",
+    "estado": "pendiente"
+  },
+  {
+    "id": "2026-12-15-historia-2",
+    "fecha": "2026-12-15",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2026-12-15/historia-2.jpg"
+    ],
+    "estado": "pendiente"
+  },
+  {
+    "id": "2026-12-15-historia-3",
+    "fecha": "2026-12-15",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2026-12-15/historia-3.jpg"
+    ],
+    "estado": "pendiente"
+  },
+  {
+    "id": "2026-12-16-historia-1",
+    "fecha": "2026-12-16",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2026-12-16/historia-1.jpg"
+    ],
+    "estado": "pendiente"
+  },
+  {
+    "id": "2026-12-16-post",
+    "fecha": "2026-12-16",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2026-12-16/post-1.jpg",
+      "contenido/media/2026-12-16/post-2.jpg",
+      "contenido/media/2026-12-16/post-3.jpg",
+      "contenido/media/2026-12-16/post-4.jpg",
+      "contenido/media/2026-12-16/post-5.jpg"
+    ],
+    "caption": "3 ejercicios para entrenar el golf en casa estas fiestas 🏠⛳\n\n1️⃣ Putt: series de 10 putts desde 1 metro, sin fallar ninguno.\n2️⃣ Alineación: una varilla en el piso marcando la línea de los pies frente a un espejo.\n3️⃣ Equilibrio: swing lento sin palo, terminando 3 segundos sobre el pie delantero.\n\nGuardalo y llegá a enero jugando mejor 📌\n#golfencasa #entrenamientogolf #tipsdegolf #golfistas\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente"
+  },
+  {
+    "id": "2026-12-16-historia-2",
+    "fecha": "2026-12-16",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2026-12-16/historia-2.jpg"
+    ],
+    "estado": "pendiente"
+  },
+  {
+    "id": "2026-12-16-historia-3",
+    "fecha": "2026-12-16",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2026-12-16/historia-3.jpg"
+    ],
+    "estado": "pendiente"
   }
 ]
