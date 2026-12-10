@@ -1531,6 +1531,11 @@
       "sha_fotos": "b552113e419a1d8c723701cb4422175c6819ed70",
       "intentos": 3,
       "desde": 1796898578
+    },
+    "exhibidor-hoyo-en-uno-con-tu-nombre": {
+      "estado": "error",
+      "intentos": 1,
+      "desde": 1796917749
     }
   }
 }
