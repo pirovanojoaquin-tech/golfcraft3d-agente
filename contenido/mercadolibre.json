@@ -1424,7 +1424,7 @@
     },
     "etiqueta-de-bolsa-con-tu-nombre": {
       "codigo": 25,
-      "estado": "error",
+      "estado": "propuesto",
       "pack": 5,
       "categoria": "MLA1347",
       "categoria_nombre": "Golf > Otros",
@@ -1472,7 +1472,7 @@
       ],
       "referencia": null,
       "envio_estimado": [],
-      "fecha": "2026-12-09",
+      "fecha": "2026-12-10",
       "sha_fotos": "01b78f8725947bfb99b295c12c6651b0605dcadb",
       "intentos": 1,
       "desde": 1796851782
