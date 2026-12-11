@@ -1533,7 +1533,7 @@
       "desde": 1796898578
     },
     "exhibidor-hoyo-en-uno-con-tu-nombre": {
-      "estado": "error",
+      "estado": "propuesto",
       "intentos": 2,
       "desde": 1796940007,
       "codigo": 27,
@@ -1584,7 +1584,7 @@
       ],
       "referencia": null,
       "envio_estimado": [],
-      "fecha": "2026-12-10",
+      "fecha": "2026-12-11",
       "sha_fotos": "99b667c30cae85100dc49ccd4300004a24228868"
     }
   }
