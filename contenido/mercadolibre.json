@@ -1533,9 +1533,9 @@
       "desde": 1796898578
     },
     "exhibidor-hoyo-en-uno-con-tu-nombre": {
-      "estado": "propuesto",
-      "intentos": 2,
-      "desde": 1796940007,
+      "estado": "error",
+      "intentos": 3,
+      "desde": 1796962491,
       "codigo": 27,
       "pack": 1,
       "categoria": "MLA1347",
@@ -1585,7 +1585,7 @@
       "referencia": null,
       "envio_estimado": [],
       "fecha": "2026-12-11",
-      "sha_fotos": "99b667c30cae85100dc49ccd4300004a24228868"
+      "sha_fotos": "4e7ec2404dd0df43a316135735cd7263ce28976d"
     }
   }
 }
