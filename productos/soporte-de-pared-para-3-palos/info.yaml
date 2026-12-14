@@ -27,3 +27,14 @@ piezas:
 escala: null
 reel: true
 ml_titulo: Soporte Pared Palos Golf Rack Colgador Putter Driver x3
+medidas_mm:
+  largo: 170
+  ancho: 46
+  alto: 52
+colores_png:
+- negro
+- blanco
+- gris
+- rojo
+- azul
+- verde

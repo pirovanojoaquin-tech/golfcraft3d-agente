@@ -27,3 +27,14 @@ piezas:
 escala: null
 reel: true
 ml_titulo: Recogepelotas Golf Putter Levanta Pelota Grip Accesorio
+medidas_mm:
+  largo: 48
+  ancho: 48
+  alto: 64
+colores_png:
+- negro
+- blanco
+- verde
+- rojo
+- azul
+- amarillo
