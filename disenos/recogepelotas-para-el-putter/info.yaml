@@ -1,0 +1,5 @@
+nombre: Recogepelotas para el putter
+descripcion: Se encastra en la punta del grip del putter. Apoyás la copa sobre la bola, apretás y la levantás sin agacharte. Ideal para la práctica de putt y para cuidar la espalda.
+inspiracion: Los "ball pick-up" de goma para la punta del putter. Diseño propio en una pieza, con dedos flexibles y manga cónica para grips de 25 a 28 mm.
+piezas:
+  - modelo.scad
