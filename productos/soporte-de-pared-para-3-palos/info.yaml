@@ -1,0 +1,29 @@
+nombre: Soporte de pared para 3 palos
+descripcion: Se atornilla a la pared y cuelga tres palos por la cabeza (putters, driver
+  o tus favoritos). Ordena el rincón de golf de casa y los deja a la vista. Incluye
+  agujeros avellanados para tornillos de 4 mm.
+personalizable: Color a elección
+precio: 6200
+gramos: 50.9
+tiempo: 1 h 48 min
+colores:
+- negro
+- blanco
+- gris
+destacado: false
+notas: null
+origen: propio
+diseno: soporte-de-pared-para-3-palos
+inspiracion: Los racks de pared para exhibir palos de golf. Diseño propio, simple
+  y fuerte, con refuerzos en cada horquilla.
+printables_id: null
+url: null
+autor: GolfCraft3D
+licencia: Diseño propio
+piezas:
+- archivo: modelo.stl
+  ruta: disenos/soporte-de-pared-para-3-palos/modelo.stl
+  gramos: 50.9
+escala: null
+reel: true
+ml_titulo: Soporte Pared Palos Golf Rack Colgador Putter Driver x3

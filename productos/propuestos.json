@@ -241,5 +241,21 @@
     "propuesto": "2026-11-16",
     "estado": "aprobado",
     "respondido": "2026-12-09"
+  },
+  {
+    "printables_id": null,
+    "nombre": "Recogepelotas para el putter",
+    "slug": "recogepelotas-para-el-putter",
+    "propuesto": "2026-12-14",
+    "estado": "aprobado",
+    "respondido": "2026-12-14"
+  },
+  {
+    "printables_id": null,
+    "nombre": "Soporte de pared para 3 palos",
+    "slug": "soporte-de-pared-para-3-palos",
+    "propuesto": "2026-12-14",
+    "estado": "aprobado",
+    "respondido": "2026-12-14"
   }
 ]
