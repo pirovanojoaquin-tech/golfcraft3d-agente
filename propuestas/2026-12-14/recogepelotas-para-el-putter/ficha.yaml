@@ -1,0 +1,36 @@
+nombre: Recogepelotas para el putter
+descripcion: Se encastra en la punta del grip del putter. Apoyás la copa sobre la
+  bola, apretás y la levantás sin agacharte. Ideal para la práctica de putt y para
+  cuidar la espalda.
+inspiracion: Los "ball pick-up" de goma para la punta del putter. Diseño propio en
+  una pieza, con dedos flexibles y manga cónica para grips de 25 a 28 mm.
+origen: propio
+printables_id: null
+url: null
+autor: GolfCraft3D
+licencia: Diseño propio
+licencia_nombre: Diseño propio de GolfCraft3D (sin restricciones)
+diseno: recogepelotas-para-el-putter
+piezas:
+- archivo: modelo.stl
+  ruta: disenos/recogepelotas-para-el-putter/modelo.stl
+  gramos: 23.6
+gramos: 23.6
+tiempo_min: 51
+tiempo: 51 min
+costo_filamento: 942
+precio: 2900
+material: PLA
+colores_render:
+- negro
+- blanco
+- verde
+fotos:
+- archivo: 1.jpg
+  color: negro
+- archivo: 2.jpg
+  color: blanco
+- archivo: 3.jpg
+  color: verde
+estimacion: Gramos y tiempo estimados con perfil genérico (0,2 mm, 15 % relleno, 2
+  perímetros). Verificar en Bambu Studio antes de cotizar piezas grandes.
