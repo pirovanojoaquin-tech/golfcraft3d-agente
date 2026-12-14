@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 28,
+  "siguiente": 29,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -1586,6 +1586,58 @@
       "envio_estimado": [],
       "fecha": "2026-12-11",
       "sha_fotos": "4e7ec2404dd0df43a316135735cd7263ce28976d"
+    },
+    "posa-palos-para-el-green": {
+      "codigo": 28,
+      "estado": "propuesto",
+      "pack": 3,
+      "categoria": "MLA1347",
+      "categoria_nombre": "Golf > Otros",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 5200,
+          "comision": 3492,
+          "envio": 0,
+          "filamento": 868,
+          "ganancia": 840
+        },
+        {
+          "pack": 2,
+          "precio": 10400,
+          "comision": 4324,
+          "envio": 0,
+          "filamento": 1736,
+          "ganancia": 4340
+        },
+        {
+          "pack": 3,
+          "precio": 14900,
+          "comision": 5044,
+          "envio": 0,
+          "filamento": 2604,
+          "ganancia": 7252
+        },
+        {
+          "pack": 5,
+          "precio": 23400,
+          "comision": 9224,
+          "envio": 0,
+          "filamento": 4340,
+          "ganancia": 9836
+        },
+        {
+          "pack": 10,
+          "precio": 44200,
+          "comision": 7072,
+          "envio": 0,
+          "filamento": 8680,
+          "ganancia": 28448
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2026-12-14"
     }
   }
 }
