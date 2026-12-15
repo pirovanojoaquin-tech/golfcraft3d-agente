@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-12-07",
+  "fecha": "2026-12-15",
   "avisos": [
     {
       "producto": "guia-de-agarre-para-el-palo",
@@ -58,7 +58,7 @@
       "estado_ml": "active",
       "precio": 6800,
       "vendidos": 0,
-      "visitas_7d": 0,
+      "visitas_7d": 1,
       "preguntas": 0
     },
     {
@@ -68,7 +68,7 @@
       "estado_ml": "active",
       "precio": 12800,
       "vendidos": 0,
-      "visitas_7d": 0,
+      "visitas_7d": 1,
       "preguntas": 0
     },
     {
@@ -88,7 +88,7 @@
       "estado_ml": "active",
       "precio": 18000,
       "vendidos": 0,
-      "visitas_7d": 0,
+      "visitas_7d": 1,
       "preguntas": 0
     },
     {
@@ -148,7 +148,7 @@
       "estado_ml": "active",
       "precio": 13200,
       "vendidos": 0,
-      "visitas_7d": 0,
+      "visitas_7d": 1,
       "preguntas": 0
     },
     {
@@ -168,7 +168,7 @@
       "estado_ml": "active",
       "precio": 18000,
       "vendidos": 0,
-      "visitas_7d": 1,
+      "visitas_7d": 3,
       "preguntas": 0
     },
     {
@@ -238,7 +238,7 @@
       "estado_ml": "active",
       "precio": 16200,
       "vendidos": 0,
-      "visitas_7d": 1,
+      "visitas_7d": 0,
       "preguntas": 0
     },
     {
@@ -248,7 +248,7 @@
       "estado_ml": "active",
       "precio": 13600,
       "vendidos": 0,
-      "visitas_7d": 0,
+      "visitas_7d": 1,
       "preguntas": 0
     },
     {
@@ -268,7 +268,7 @@
       "estado_ml": "active",
       "precio": 15300,
       "vendidos": 0,
-      "visitas_7d": 0,
+      "visitas_7d": 1,
       "preguntas": 0
     },
     {
@@ -307,6 +307,16 @@
       "item_id": "MLA2295703847",
       "estado_ml": "active",
       "precio": 36600,
+      "vendidos": 0,
+      "visitas_7d": 0,
+      "preguntas": 0
+    },
+    {
+      "producto": "conos-de-distancia-para-putt-x5",
+      "pack": "x2",
+      "item_id": "MLA2368238333",
+      "estado_ml": "active",
+      "precio": 12400,
       "vendidos": 0,
       "visitas_7d": 0,
       "preguntas": 0
