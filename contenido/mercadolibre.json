@@ -1589,7 +1589,7 @@
     },
     "posa-palos-para-el-green": {
       "codigo": 28,
-      "estado": "error",
+      "estado": "propuesto",
       "pack": 3,
       "categoria": "MLA1347",
       "categoria_nombre": "Golf > Otros",
@@ -1637,7 +1637,7 @@
       ],
       "referencia": null,
       "envio_estimado": [],
-      "fecha": "2026-12-14",
+      "fecha": "2026-12-15",
       "sha_fotos": "60797b47d064223de50d5be82beb9e132677e972",
       "intentos": 2,
       "desde": 1797284737
