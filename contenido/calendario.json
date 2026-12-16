@@ -2515,7 +2515,9 @@
     "imagenes": [
       "contenido/media/2026-12-16/historia-2.jpg"
     ],
-    "estado": "pendiente"
+    "estado": "publicado",
+    "ig_media_id": "18140096914655941",
+    "publicado_en": "2026-12-16T16:13:16-03:00"
   },
   {
     "id": "2026-12-16-historia-3",
