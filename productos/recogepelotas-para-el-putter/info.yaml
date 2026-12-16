@@ -38,3 +38,16 @@ colores_png:
 - rojo
 - azul
 - amarillo
+en_uso:
+  foto:
+    id: OYS_7dMTmZo
+    nombre: green-bajo
+  escena: apoyado
+  margen: 1.1
+  color: blanco
+  angulo: 20
+  giro: 30
+  punto:
+  - 640
+  - 1300
+  escala: 0.8

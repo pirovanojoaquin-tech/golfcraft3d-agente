@@ -38,3 +38,16 @@ colores_png:
 - rojo
 - azul
 - verde
+en_uso:
+  foto:
+    id: q2Fyzn-KJOQ
+    nombre: madera-clara
+  escena: apoyado
+  margen: 1.1
+  color: negro
+  angulo: 40
+  giro: 25
+  punto:
+  - 640
+  - 900
+  escala: 1.6
