@@ -10,6 +10,7 @@ conversaciones, nunca usuarios ni textos. Esos van solamente al Telegram del due
 
 Uso:
     python -m agente.mensajes revisar [--simular]
+    python -m agente.mensajes diagnostico
 
 Variables de entorno: IG_ACCESS_TOKEN, TELEGRAM_BOT_TOKEN
 """
@@ -154,12 +155,28 @@ def revisar(simular=False):
     print(f"{len(convs)} conversaciones revisadas, {len(avisos)} avisos")
 
 
+def diagnostico():
+    """Muestra qué devuelve la API (solo cantidades y errores, sin usuarios ni textos)."""
+    ig = Instagram(os.environ["IG_ACCESS_TOKEN"])
+    yo = ig.cuenta()
+    print("cuenta:", {k: yo.get(k) for k in ("account_type", "media_count")}, "id==user_id:", yo.get("id") == yo.get("user_id"))
+    for ruta in ("me/conversations", f"{yo.get('user_id')}/conversations", f"{yo.get('id')}/conversations"):
+        for extra in ({"platform": "instagram"}, {}):
+            try:
+                d = ig._req("GET", ruta, **extra)
+                print(ruta.split("/")[0][:2], extra, "->", len(d.get("data", [])), "conversaciones", list(d))
+            except ErrorInstagram as e:
+                print(ruta.split("/")[0][:2], extra, "-> error", str(e).split("->", 1)[-1][:300])
+
+
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("accion", choices=["revisar"])
+    p.add_argument("accion", choices=["revisar", "diagnostico"])
     p.add_argument("--simular", action="store_true")
     p.add_argument("--subir", action="store_true", help="guarda contenido/mensajes.json en GitHub")
     a = p.parse_args()
+    if a.accion == "diagnostico":
+        return diagnostico()
     revisar(a.simular)
     if a.subir and not a.simular:
         subir("Mensajes de Instagram revisados")

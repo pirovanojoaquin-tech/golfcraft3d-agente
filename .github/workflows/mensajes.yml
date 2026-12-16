@@ -8,6 +8,10 @@ on:
   schedule:
     - cron: "41 * * * *"
   workflow_dispatch:
+    inputs:
+      accion:
+        description: "revisar | diagnostico"
+        default: revisar
 
 permissions:
   contents: write
@@ -36,4 +40,5 @@ jobs:
         run: |
           git config user.name "golfcraft3d-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ "${{ inputs.accion }}" = "diagnostico" ]; then python -m agente.mensajes diagnostico; exit 0; fi
           python -m agente.mensajes revisar --subir
