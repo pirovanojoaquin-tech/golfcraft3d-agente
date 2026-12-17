@@ -1,0 +1,34 @@
+nombre: Marcadores de bola navideños x4
+descripcion: Pack de 4 marcadores de 25 mm con copo, estrella, pino y campana en relieve,
+  en dos colores. Para marcar la bola en el green y para regalar en el amigo invisible
+  del club.
+personalizable: Los dos colores a elección (moneda y motivo)
+precio: 700
+gramos: 5.5
+tiempo: 12 min
+colores:
+- rojo
+- verde
+- azul
+destacado: false
+notas: null
+origen: propio
+diseno: marcadores-navidenos-x4
+inspiracion: Los marcadores de bola con diseños de temporada. Diseño propio en 2 colores
+  (AMS), moneda con borde para que el motivo no se gaste.
+printables_id: null
+url: null
+autor: GolfCraft3D
+licencia: Diseño propio
+piezas:
+- archivo: cuerpo.stl
+  ruta: disenos/marcadores-navidenos-x4/cuerpo.stl
+  gramos: 4.8
+- archivo: motivos.stl
+  ruta: disenos/marcadores-navidenos-x4/motivos.stl
+  gramos: 0.8
+  color: blanco
+escala: null
+problema: Marcar la bola en el green con una moneda o un tee que se pierde; y no saber
+  qué regalar en el amigo invisible del club.
+ml_titulo: Marcadores Pelota Golf Navidad X4 Regalo Amigo Invisible

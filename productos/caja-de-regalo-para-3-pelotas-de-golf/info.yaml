@@ -1,0 +1,39 @@
+nombre: Caja de regalo para 3 pelotas de golf
+descripcion: Caja con tapa, cinta y moño en relieve para regalar 3 pelotas (y unos
+  tees). Ya es el envoltorio, y después queda para guardar pelotas, tees y marcador
+  en la bolsa o el auto.
+personalizable: Color de la caja a elección; cinta y moño blancos
+precio: 13900
+gramos: 115.1
+tiempo: 2 h 55 min
+colores:
+- rojo
+- verde
+- negro
+destacado: false
+notas: null
+origen: propio
+diseno: caja-de-regalo-para-3-pelotas
+inspiracion: Los packs de regalo de 3 pelotas de las tiendas de golf. Diseño propio
+  en 2 colores (AMS), caja y tapa sin soportes.
+printables_id: null
+url: null
+autor: GolfCraft3D
+licencia: Diseño propio
+piezas:
+- archivo: cuerpo.stl
+  ruta: disenos/caja-de-regalo-para-3-pelotas/cuerpo.stl
+  gramos: 105.1
+- archivo: cinta.stl
+  ruta: disenos/caja-de-regalo-para-3-pelotas/cinta.stl
+  gramos: 10.0
+  color: blanco
+- archivo: pelotas.stl
+  ruta: disenos/caja-de-regalo-para-3-pelotas/pelotas.stl
+  gramos: 0.0
+  color: blanco
+  foto: true
+escala: null
+problema: Regalar pelotas sueltas queda pobre y envolverlas es un lío; la caja ya
+  es el envoltorio y después sigue sirviendo.
+ml_titulo: Caja Regalo Pelotas Golf 3 Pelotas Tees Navidad Golfista

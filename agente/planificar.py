@@ -167,8 +167,10 @@ def temas_previos(items, fecha):
     return [i["estilo"] for i in previos[-6:]]
 
 
-def procesar(plan, reemplazar=False):
+def procesar(plan, reemplazar=False, desde=None):
     items = calendario.cargar()
+    if desde:  # rehacer solo desde una fecha (los días anteriores del plan quedan como están)
+        plan = dict(plan, dias=[d for d in plan["dias"] if str(d["fecha"]) >= desde])
     horarios = CONFIG["horarios"]
     nuevos = []
     anteriores = None
@@ -236,9 +238,10 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("plan")
     ap.add_argument("--reemplazar", action="store_true", help="pisa entradas pendientes con el mismo id")
+    ap.add_argument("--desde", help="AAAA-MM-DD: procesa solo los días desde esa fecha")
     args = ap.parse_args()
     plan = yaml.safe_load(Path(args.plan).read_text(encoding="utf-8"))
-    nuevos = procesar(plan, args.reemplazar)
+    nuevos = procesar(plan, args.reemplazar, args.desde)
     for n in nuevos:
         print(f"{n['id']:<24} {n['hora']}  {n['tipo']:<8} {len(n['imagenes'])} img  {n.get('estilo', {}).get('nombre', '')}")
 

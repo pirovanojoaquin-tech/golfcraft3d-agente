@@ -1,6 +1,7 @@
-# Semana del 17 al 23/12/2026 (modo automático): 2 productos nuevos con imagen en uso y reel
-# (recogepelotas para el putter y soporte de pared para 3 palos) y 5 posts generales:
-# regalos para Reyes, práctica en vacaciones y saludo de Navidad.
+# Semana del 17 al 23/12/2026 (modo automático). Rehecho el 17/12 (pedido del dueño: "siempre lo mismo, muy feo"):
+# un producto nuevo por día, todos con imagen en uso, plantillas que cambian cada día con la paleta de fiestas
+# (rojo, verde, dorado, nieve) y Carpi en los cierres e historias. 5 diseños propios navideños nuevos.
+# El 17 queda como estaba (ya generado); se procesó con: python -m agente.planificar planes/2026-12-17.yaml --reemplazar --desde 2026-12-18
 dias:
   - fecha: 2026-12-17
     reel: {gancho: "¿Te duele la espalda de levantar la bola?", beneficios: ["Va en la punta del grip", "Apretás y la levantás", "Diseño propio GolfCraft3D"], color: "blanco", angulo: 22}
@@ -30,119 +31,124 @@ dias:
     post:
       producto: soporte-de-pared-para-3-palos
       caption: |
-        El putter de los domingos merece un lugar en la pared 🏌️
+        ¿Tus palos favoritos viven tirados en el fondo del placard? 🏌️
 
-        Soporte que se atornilla a la pared y cuelga tres palos por la cabeza: putters, driver o los que más querés. Ordena el rincón de golf y los deja a la vista. Trae agujeros avellanados para tornillos de 4 mm.
+        Este soporte se atornilla a la pared y cuelga tres palos por la cabeza: el putter de los domingos, el driver o los que más querés. Ordena el rincón de golf y los deja a la vista. Agujeros avellanados para tornillos de 4 mm.
 
-        Diseño exclusivo GolfCraft3D.
-        #golf #decoraciongolf #putter #diseñopropio
+        Un regalo distinto para estas fiestas 🎄 Diseño exclusivo GolfCraft3D.
+        #decoraciongolf #putter #regalogolf #diseñopropio
       slides:
-        - {tipo: "portada", foto: "en-uso.jpg", titulo: "Tus palos, en la pared", subtitulo: "Soporte para 3 palos", etiqueta: "Nuevo"}
-        - {tipo: "hero", titulo: "Orden y a la vista", subtitulo: "Soporte de pared para 3 palos", etiqueta: "Nuevo", sellos: ["Diseño propio", "Con refuerzos", "Tornillos de 4 mm"]}
-        - {tipo: "pasos", titulo: "Cómo se usa", pasos: ["Atornillalo a la pared", "Pasá el cuello del palo por la horquilla", "La cabeza queda apoyada arriba"], tono: "crema"}
+        - {tipo: "portada", foto: "en-uso.jpg", titulo: "Tus palos, a la vista", subtitulo: "Soporte de pared para 3 palos", etiqueta: "Nuevo"}
+        - {tipo: "hero", titulo: "Chau palos tirados", subtitulo: "Soporte de pared para 3 palos", etiqueta: "Regalo de fiestas", sellos: ["Diseño propio", "Con refuerzos", "Tornillos de 4 mm"]}
+        - {tipo: "pasos", titulo: "Cómo se usa", pasos: ["Atornillalo a la pared", "Pasá el cuello del palo por la horquilla", "La cabeza queda apoyada arriba"]}
         - {tipo: "colores"}
-        - {tipo: "medidas"}
         - {tipo: "cta_producto", nombre_corto: "el soporte de pared"}
     historias:
-      - {tipo: "hero", producto: "soporte-de-pared-para-3-palos", etiqueta: "Nuevo", titulo: "Soporte de pared", subtitulo: "Para 3 palos"}
-      - {tipo: "texto", etiqueta: "Dato", titulo: "14 palos", texto: "Las reglas permiten llevar hasta 14 palos en la bolsa. ¿Cuál es el que nunca sacarías?"}
-      - {tipo: "texto", etiqueta: "Tienda online", titulo: "Todo en un lugar", texto: "Mirá todos los productos con fotos en golfcraft3d.github.io (link en la bio)."}
+      - {tipo: "foto", producto: "soporte-de-pared-para-3-palos", foto: "en-uso.jpg", etiqueta: "Nuevo", titulo: "Tus palos, en la pared", subtitulo: "Soporte para 3 palos"}
+      - {tipo: "texto", etiqueta: "Carpi dice", titulo: "Con calma", texto: "El swing se hace con calma. Y el putter se guarda colgado, no tirado en el baúl.", mascota: "tranquilo"}
+      - {tipo: "hero", producto: "soporte-de-pared-para-3-palos", etiqueta: "Ideal para regalar", titulo: "Soporte de pared", subtitulo: "Para 3 palos"}
 
   - fecha: 2026-12-19
     post:
+      producto: dispensador-de-pelotas-para-practicar-putt
       caption: |
-        ¿No llegaste con el regalo de Navidad? Regalá golf para Reyes 👑⛳
+        ¿Cuántas veces te agachás en una práctica de putt? 😅
 
-        Imprimimos todo a pedido y en el color que elijas. Si lo encargás esta semana, lo tenés antes del 6 de enero.
+        Cargás 5 pelotas, ruedan solas hasta el bolsillo de adelante y las sacás con la punta del putter: pateás, sacás la siguiente y seguís con el ritmo. Ideal para la alfombra de casa en las vacaciones.
 
-        Personalizados con su nombre, accesorios para practicar en casa o algo para lucir: escribinos por DM y te ayudamos a elegir.
-        #regalogolf #reyes #golfistas #golfargentina
+        Edición bastón de caramelo 🍭 Diseño exclusivo GolfCraft3D.
+        #putting #practicadegolf #entrenamientogolf #diseñopropio
       slides:
-        - {tipo: "info", titulo: "Regalá golf para Reyes", items: ["Imprimimos a pedido", "En el color que elijas", "Llega antes del 6/1"]}
-        - {tipo: "info", titulo: "Ideas", items: ["Con su nombre: marcadores y etiqueta", "Para practicar: putt y alineación", "Para lucir: exhibidores"]}
-        - {tipo: "cta", nombre_corto: "regalar golf para Reyes"}
+        - {tipo: "portada", foto: "en-uso.jpg", titulo: "Pateá 5 seguidas sin agacharte", subtitulo: "Dispensador de pelotas para el putt", etiqueta: "Nuevo"}
+        - {tipo: "hero", titulo: "La siguiente ya está lista", subtitulo: "Dispensador para practicar putt", etiqueta: "Edición fiestas", sellos: ["5 pelotas", "Sin agacharte", "Diseño propio"]}
+        - {tipo: "pasos", titulo: "Cómo se usa", pasos: ["Cargá 5 pelotas atrás", "Ruedan solas al bolsillo", "Sacala con la punta del putter y pateá"]}
+        - {tipo: "info", titulo: "Por qué te va a servir", items: ["Practicás con ritmo, sin cortar", "Cuidás la espalda", "Va en la alfombra o en el green"]}
+        - {tipo: "cta_producto", nombre_corto: "el dispensador"}
     historias:
-      - {tipo: "texto", etiqueta: "Reyes", titulo: "Todavía estás a tiempo", texto: "Encargá esta semana y lo tenés antes del 6/1. Escribinos por DM."}
-      - {tipo: "texto", etiqueta: "Tip de golf", titulo: "Mirá el hoyo", texto: "En los putts largos, mirá el hoyo 2 veces antes de pegar: el cerebro calcula solo la fuerza."}
-      - {tipo: "texto", etiqueta: "Mercado Libre", titulo: "Comprá con envío", texto: "Muchos productos están en Mercado Libre, con todos los medios de pago. Link en la bio."}
+      - {tipo: "foto", producto: "dispensador-de-pelotas-para-practicar-putt", foto: "en-uso.jpg", etiqueta: "Nuevo", titulo: "5 putts seguidos", subtitulo: "Sin agacharte ni una vez"}
+      - {tipo: "texto", etiqueta: "Tip de golf", titulo: "Practicá con 3 bolas", texto: "Pateá con 3 bolas desde el mismo lugar: la repetición fija la distancia mucho más rápido.", mascota: "contento"}
+      - {tipo: "hero", producto: "dispensador-de-pelotas-para-practicar-putt", etiqueta: "Bastón de caramelo", titulo: "Dispensador de putt", subtitulo: "Rojo y blanco, para estas fiestas"}
 
   - fecha: 2026-12-20
     post:
+      producto: arbol-de-navidad-de-pelotas-de-golf
       caption: |
-        Vacaciones = tiempo para practicar. Una rutina de 15 minutos en casa ⛳
+        Las pelotas de colección no van en un cajón: van en el árbol 🎄⛳
 
-        1️⃣ 5 min: putts de un metro, con un arco o dos tees como puerta.
-        2️⃣ 5 min: putts largos a una línea, para controlar la distancia.
-        3️⃣ 5 min: swing lento frente a un espejo, cuidando la postura.
+        Exhibidor con forma de pino para 10 pelotas (4-3-2-1), con estrella y bolitas de color. Lucís las pelotas de las canchas y torneos que jugaste y es el adorno navideño perfecto para el golfista de la casa.
 
-        Guardalo para estas fiestas 📌
-        #practicadegolf #putting #tipsdegolf #entrenamientogolf
+        Diseño exclusivo GolfCraft3D, en el color que quieras.
+        #regalogolf #navidad #pelotasdegolf #diseñopropio
       slides:
-        - {tipo: "info", titulo: "15 minutos en casa", items: ["Putts cortos", "Control de distancia", "Swing frente al espejo"]}
-        - {tipo: "info", titulo: "1. Putts cortos (5 min)", items: ["Desde un metro", "Pasando entre dos tees", "Contá cuántos entran seguidos"]}
-        - {tipo: "info", titulo: "2. Distancia (5 min)", items: ["Elegí una línea a 3 metros", "Dejá la bola lo más cerca posible", "Sin pasarte más de 30 cm"]}
-        - {tipo: "info", titulo: "3. Espejo (5 min)", items: ["Swing en cámara lenta", "Mirá la postura y el plano", "Repetí 10 veces"]}
-        - {tipo: "cta", nombre_corto: "entrenar en casa"}
+        - {tipo: "portada", foto: "en-uso.jpg", titulo: "El árbol del golfista", subtitulo: "Exhibidor navideño para 10 pelotas", etiqueta: "Nuevo"}
+        - {tipo: "hero", titulo: "10 pelotas, un pino", subtitulo: "Con estrella y bolitas de color", etiqueta: "Edición fiestas", sellos: ["10 pelotas", "4 colores", "Diseño propio"]}
+        - {tipo: "info", titulo: "Ideal para regalar", items: ["Lucís las pelotas de colección", "Adorno de Navidad todo el mes", "Y el resto del año, exhibidor"]}
+        - {tipo: "colores"}
+        - {tipo: "cta_producto", nombre_corto: "el árbol de pelotas"}
     historias:
-      - {tipo: "texto", etiqueta: "Tip de golf", titulo: "Poco y seguido", texto: "Quince minutos por día valen más que dos horas una vez por semana."}
-      - {tipo: "texto", etiqueta: "Impresión 3D", titulo: "Hecho a pedido", texto: "Cada pieza se imprime cuando la pedís, en el color que elegís."}
-      - {tipo: "texto", etiqueta: "Pregunta", titulo: "¿Qué practicás más?", texto: "¿Putt, juego corto o drive? Contanos por DM."}
+      - {tipo: "foto", producto: "arbol-de-navidad-de-pelotas-de-golf", foto: "en-uso.jpg", etiqueta: "Nuevo", titulo: "El árbol del golfista", subtitulo: "Para 10 pelotas"}
+      - {tipo: "texto", etiqueta: "Pregunta", titulo: "¿Cuál es tu pelota especial?", texto: "La del hoyo en uno, la de tu primera vuelta o la de una cancha soñada. Contanos por DM.", mascota: "sorprendido"}
+      - {tipo: "hero", producto: "arbol-de-navidad-de-pelotas-de-golf", etiqueta: "Ideal para regalar", titulo: "Árbol de pelotas", subtitulo: "Estrella y bolitas de color"}
 
   - fecha: 2026-12-21
     post:
+      producto: marcadores-de-bola-navidenos-x4
       caption: |
-        Regalos de golf para todos los presupuestos 🎁
+        ¿Amigo invisible en el club? Resuelto 🎁
 
-        Desde accesorios chiquitos para el bolsillo hasta exhibidores para el living. Todo se imprime a pedido y muchos se personalizan con el nombre.
+        Pack de 4 marcadores de bola de 25 mm con copo, estrella, pino y campana en relieve, en dos colores. Livianos, con borde para que el motivo no se gaste, y en los colores que elijas.
 
-        Escribinos por DM y te armamos una idea según tu presupuesto.
-        #regalogolf #golfistas #reyes #golfargentina
+        Un regalo chico que se usa todas las salidas ⛳ Diseño exclusivo GolfCraft3D.
+        #marcadordebola #amigoinvisible #regalogolf #diseñopropio
       slides:
-        - {tipo: "info", titulo: "Para el bolsillo", items: ["Marcadores con su inicial", "Arreglapiques", "Clip de gorra para tee"]}
-        - {tipo: "info", titulo: "Para practicar", items: ["Recogepelotas para el putter", "Conos de distancia x5", "Arco de putting"]}
-        - {tipo: "info", titulo: "Para lucir", items: ["Exhibidor hoyo en uno", "Exhibidor de pared para 12 pelotas", "Soporte de pared para 3 palos"]}
-        - {tipo: "cta", nombre_corto: "un regalo de golf"}
+        - {tipo: "portada", foto: "en-uso.jpg", titulo: "El regalo del amigo invisible", subtitulo: "Marcadores de bola navideños x4", etiqueta: "Nuevo"}
+        - {tipo: "hero", titulo: "Marcá la bola con onda", subtitulo: "Copo, estrella, pino y campana", etiqueta: "Pack x4", sellos: ["25 mm", "2 colores", "Diseño propio"]}
+        - {tipo: "info", titulo: "Por qué gustan", items: ["Se usan todas las salidas", "Motivo en relieve que no se gasta", "Elegís los dos colores"]}
+        - {tipo: "colores"}
+        - {tipo: "cta_producto", nombre_corto: "los marcadores navideños"}
     historias:
-      - {tipo: "texto", etiqueta: "Regalos", titulo: "Con su nombre", texto: "Un regalo personalizado siempre gana. Escribinos por DM y lo armamos."}
-      - {tipo: "texto", etiqueta: "Empresas", titulo: "Regalos corporativos", texto: "Regalos de golf con el logo de tu empresa para clientes y torneos. Pedidos por cantidad."}
-      - {tipo: "texto", etiqueta: "Tienda online", titulo: "Mirá todo", texto: "Todos los productos con fotos en golfcraft3d.github.io (link en la bio)."}
+      - {tipo: "foto", producto: "marcadores-de-bola-navidenos-x4", foto: "en-uso.jpg", etiqueta: "Nuevo", titulo: "Marcadores navideños", subtitulo: "Pack de 4"}
+      - {tipo: "texto", etiqueta: "Regla de golf", titulo: "Marcá antes de levantar", texto: "En el green, marcá la bola detrás antes de levantarla y volvé a ponerla en el mismo lugar.", mascota: "tranquilo"}
+      - {tipo: "hero", producto: "marcadores-de-bola-navidenos-x4", etiqueta: "Amigo invisible", titulo: "4 marcadores", subtitulo: "Para regalar en el club"}
 
   - fecha: 2026-12-22
     post:
+      producto: gorro-de-papa-noel-para-tu-pelota-de-golf
       caption: |
-        El driver no se pega fuerte: se pega en el centro 🏌️
+        La pelota del hoyo en uno merece algo mejor que un cajón 🎅⛳
 
-        Tres claves para salir derecho estas vacaciones:
-        1️⃣ Bola a la altura del talón del pie de adelante.
-        2️⃣ Tee alto: la mitad de la bola por encima de la cara del palo.
-        3️⃣ Swing al 80 %: el control da más metros que la fuerza.
+        Gorrito de Papá Noel que se calza a presión en cualquier pelota de golf y la convierte en adorno para el árbol. Banda y pompón blancos, con argolla para colgar.
 
-        Guardalo para la próxima salida 📌
-        #drive #tipsdegolf #golfistas #golfargentina
+        Ideal para regalar con su pelota especial adentro. Diseño exclusivo GolfCraft3D.
+        #navidad #regalogolf #hoyoenuno #diseñopropio
       slides:
-        - {tipo: "info", titulo: "Drive al centro", items: ["Bola adelante", "Tee alto", "Swing al 80 %"]}
-        - {tipo: "info", titulo: "1. Posición de la bola", items: ["A la altura del talón del pie de adelante", "Le pegás subiendo", "Más carry, menos efecto"]}
-        - {tipo: "info", titulo: "2. Altura del tee", items: ["Media bola por encima de la cara", "Siempre la misma altura", "Un regulador de tee ayuda"]}
-        - {tipo: "info", titulo: "3. Al 80 %", items: ["Equilibrio hasta el final", "Contacto en el centro", "Más metros que pegando fuerte"]}
-        - {tipo: "cta", nombre_corto: "mejorar tu drive"}
+        - {tipo: "portada", foto: "en-uso.jpg", titulo: "Tu pelota, al árbol", subtitulo: "Gorro de Papá Noel para pelota de golf", etiqueta: "Nuevo"}
+        - {tipo: "hero", titulo: "Cualquier pelota, un adorno", subtitulo: "Entra a presión y se cuelga", etiqueta: "Edición fiestas", sellos: ["Cualquier pelota", "Con argolla", "Diseño propio"]}
+        - {tipo: "pasos", titulo: "Cómo se usa", pasos: ["Elegí tu pelota especial", "Calzala a presión en el gorro", "Colgala del árbol"]}
+        - {tipo: "colores"}
+        - {tipo: "cta_producto", nombre_corto: "el gorro para tu pelota"}
     historias:
-      - {tipo: "texto", etiqueta: "Tip de golf", titulo: "Terminá en equilibrio", texto: "Si no podés sostener el final del swing 3 segundos, le pegaste demasiado fuerte."}
-      - {tipo: "texto", etiqueta: "Reyes", titulo: "Todavía llegás", texto: "Si encargás esta semana, lo tenés antes del 6/1. Escribinos por DM."}
-      - {tipo: "texto", etiqueta: "Mercado Libre", titulo: "Comprá online", texto: "Muchos productos están en Mercado Libre, con envío. Link en la bio."}
+      - {tipo: "foto", producto: "gorro-de-papa-noel-para-tu-pelota-de-golf", foto: "en-uso.jpg", etiqueta: "Nuevo", titulo: "Tu pelota, al árbol", subtitulo: "Gorro de Papá Noel"}
+      - {tipo: "texto", etiqueta: "Regalos", titulo: "Todavía llegás", texto: "Imprimimos a pedido y en tu color. Escribinos por DM y te ayudamos a elegir el regalo.", mascota: "contento"}
+      - {tipo: "hero", producto: "gorro-de-papa-noel-para-tu-pelota-de-golf", etiqueta: "Ideal para regalar", titulo: "Gorro para pelota", subtitulo: "Adorno para el árbol"}
 
   - fecha: 2026-12-23
     post:
+      producto: caja-de-regalo-para-3-pelotas-de-golf
       caption: |
-        ¡Felices fiestas de parte de GolfCraft3D! 🎄⛳
+        Regalar pelotas sueltas queda pobre. Envolverlas, un lío 🎁
 
-        Gracias por acompañarnos este año. Que el 2027 venga con muchas salidas, buenos golpes y algún hoyo en uno.
+        Caja para 3 pelotas con tapa, cinta y moño en relieve: ya es el envoltorio. Y después del 24 queda para guardar pelotas, tees y marcador en la bolsa o el auto.
 
-        Seguimos tomando pedidos durante las fiestas: escribinos por DM.
-        #felicesfiestas #navidad #golf #golfcraft3d
+        ¡Felices fiestas de parte de GolfCraft3D! 🎄 Diseño exclusivo, en tus colores.
+        #regalogolf #navidad #pelotasdegolf #diseñopropio
       slides:
-        - {tipo: "info", titulo: "¡Felices fiestas!", items: ["Gracias por este año", "Muchos buenos golpes en 2027", "Seguimos tomando pedidos"]}
-        - {tipo: "cta", nombre_corto: "algo para tu golf"}
+        - {tipo: "portada", foto: "en-uso.jpg", titulo: "El regalo ya viene envuelto", subtitulo: "Caja de regalo para 3 pelotas", etiqueta: "Nuevo"}
+        - {tipo: "hero", titulo: "La caja es el moño", subtitulo: "Caja para 3 pelotas con tapa", etiqueta: "Último momento", sellos: ["3 pelotas", "Cinta y moño", "Diseño propio"]}
+        - {tipo: "info", titulo: "Y después del 24", items: ["Guarda pelotas, tees y marcador", "Va en la bolsa o en el auto", "Caja y moño en tus colores"]}
+        - {tipo: "colores"}
+        - {tipo: "cta_producto", nombre_corto: "la caja de regalo"}
     historias:
-      - {tipo: "texto", etiqueta: "Navidad", titulo: "¡Felices fiestas!", texto: "Gracias por acompañarnos este año. Nos vemos en la cancha."}
-      - {tipo: "texto", etiqueta: "Pedidos", titulo: "Seguimos atendiendo", texto: "Durante las fiestas seguimos tomando pedidos por DM."}
-      - {tipo: "texto", etiqueta: "Reyes", titulo: "Regalá para Reyes", texto: "Encargá antes del 30/12 y lo tenés antes del 6/1."}
+      - {tipo: "foto", producto: "caja-de-regalo-para-3-pelotas-de-golf", foto: "en-uso.jpg", etiqueta: "Nuevo", titulo: "Regalo resuelto", subtitulo: "Caja para 3 pelotas"}
+      - {tipo: "texto", etiqueta: "Felices fiestas", titulo: "¡Felices fiestas!", texto: "Gracias por acompañarnos este año. Que el 2027 venga con muchos buenos golpes. Seguimos tomando pedidos por DM.", mascota: "contento"}
+      - {tipo: "hero", producto: "caja-de-regalo-para-3-pelotas-de-golf", etiqueta: "Último momento", titulo: "Caja de regalo", subtitulo: "Para 3 pelotas"}

@@ -257,5 +257,45 @@
     "propuesto": "2026-12-14",
     "estado": "aprobado",
     "respondido": "2026-12-14"
+  },
+  {
+    "printables_id": null,
+    "nombre": "Árbol de Navidad de pelotas de golf",
+    "slug": "arbol-de-navidad-de-pelotas-de-golf",
+    "propuesto": "2026-12-17",
+    "estado": "aprobado",
+    "respondido": "2026-12-17"
+  },
+  {
+    "printables_id": null,
+    "nombre": "Caja de regalo para 3 pelotas de golf",
+    "slug": "caja-de-regalo-para-3-pelotas-de-golf",
+    "propuesto": "2026-12-17",
+    "estado": "aprobado",
+    "respondido": "2026-12-17"
+  },
+  {
+    "printables_id": null,
+    "nombre": "Dispensador de pelotas para practicar putt",
+    "slug": "dispensador-de-pelotas-para-practicar-putt",
+    "propuesto": "2026-12-17",
+    "estado": "aprobado",
+    "respondido": "2026-12-17"
+  },
+  {
+    "printables_id": null,
+    "nombre": "Gorro de Papá Noel para tu pelota de golf",
+    "slug": "gorro-de-papa-noel-para-tu-pelota-de-golf",
+    "propuesto": "2026-12-17",
+    "estado": "aprobado",
+    "respondido": "2026-12-17"
+  },
+  {
+    "printables_id": null,
+    "nombre": "Marcadores de bola navideños x4",
+    "slug": "marcadores-de-bola-navidenos-x4",
+    "propuesto": "2026-12-17",
+    "estado": "aprobado",
+    "respondido": "2026-12-17"
   }
 ]
