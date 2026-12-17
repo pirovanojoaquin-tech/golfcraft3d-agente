@@ -97,7 +97,12 @@ def precio_filamento():
                 vistos.add(prod["id"])
                 precio = None
                 try:
-                    precio = (ml.api("GET", f"/products/{prod['id']}").get("buy_box_winner") or {}).get("price")
+                    det = ml.api("GET", f"/products/{prod['id']}")
+                    rango = det.get("buy_box_winner_price_range") or {}
+                    precio = ((det.get("buy_box_winner") or {}).get("price") or (rango.get("min") or {}).get("price")
+                              or (det.get("price") if isinstance(det.get("price"), (int, float)) else None))
+                    if not precio and not vistos - {prod["id"]}:
+                        print("Campos del producto:", sorted(det.keys()))
                     if not precio:
                         items = ml.api("GET", f"/products/{prod['id']}/items").get("results", [])
                         precio = min((i["price"] for i in items if i.get("price")), default=None)
