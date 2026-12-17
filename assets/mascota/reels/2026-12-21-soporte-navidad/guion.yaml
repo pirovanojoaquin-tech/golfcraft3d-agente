@@ -1,0 +1,43 @@
+# Reel de Carpi con voz (21/12/2026, 09:00) — ambiente living-navidad (el anterior fue green-atardecer).
+# Historia: le regalaron palos para Navidad, viven en el piso, se tropieza con el mate; los cuelga con el soporte de
+# pared y el remate: "ahora lo único que hay en el piso... son los regalos".
+# Voz: Carpi (ElevenLabs wgqkFKmPorz8aFnU9jg9, eleven_v4), 372 créditos (2 tomas; se usó la 1). Tiempos de cada
+# palabra en palabras.json (vienen con la voz: no hizo falta transcribir).
+# Sin clip de IA: la cuenta quedó con 81 créditos (el clip cuesta 1.060), así que las escenas son imágenes fijas
+# de Magnific (plan gratis) con zoom suave. Logo real pegado con agente/mascota_logo.py en k1, k3 y k5.
+# El producto SOLO aparece exacto: k4a es la imagen en uso real y k4b los renders de 3 colores reales. La IA había
+# inventado otro soporte (crudas/k4.jpg, descartada) y en k5 se borró un rack genérico del fondo.
+salida: contenido/media/2026-12-21/reel.mp4
+ambiente: living-navidad
+voz: assets/mascota/reels/2026-12-21-soporte-navidad/voz.mp3
+subtitulos: assets/mascota/reels/2026-12-21-soporte-navidad/palabras.json
+voz_desde: 0.3
+escenas:
+  - imagen: assets/mascota/reels/2026-12-21-soporte-navidad/k1-regalo.jpg
+    dur: 5.8
+    zoom: in
+    texto: "¿Tus palos también viven en el piso?"
+  - imagen: assets/mascota/reels/2026-12-21-soporte-navidad/k2-piso.jpg
+    dur: 4.2
+    zoom: out
+  - imagen: assets/mascota/reels/2026-12-21-soporte-navidad/k3-tropiezo.jpg
+    dur: 4.2
+    zoom: in
+  - imagen: assets/mascota/reels/2026-12-21-soporte-navidad/k4a-producto.jpg
+    dur: 3.7
+    zoom: in
+    texto: "Soporte de pared para 3 palos"
+  - imagen: assets/mascota/reels/2026-12-21-soporte-navidad/k4b-colores.jpg
+    dur: 3.6
+    zoom: in
+    texto: "En el color que quieras"
+  - imagen: assets/mascota/reels/2026-12-21-soporte-navidad/k5-remate.jpg
+    dur: 6.6
+    zoom: in
+cierre:
+  producto: soporte-de-pared-para-3-palos
+  png: blanco.png
+  titulo: "Soporte de pared para 3 palos"
+  sub: "Diseño propio GolfCraft3D · Ideal para regalar"
+  cta: "Link en la bio"
+  dur: 3.6

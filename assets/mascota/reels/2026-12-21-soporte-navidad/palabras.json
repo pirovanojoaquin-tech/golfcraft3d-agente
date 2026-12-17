@@ -1,0 +1,410 @@
+[
+{
+"text": "Para",
+"start": 0,
+"end": 0.24,
+"type": "word"
+},
+{
+"text": "Navidad...",
+"start": 0.36,
+"end": 1.36,
+"type": "word"
+},
+{
+"text": "me",
+"start": 1.4,
+"end": 1.44,
+"type": "word"
+},
+{
+"text": "regalaron",
+"start": 1.52,
+"end": 2.08,
+"type": "word"
+},
+{
+"text": "palos",
+"start": 2.16,
+"end": 2.4,
+"type": "word"
+},
+{
+"text": "nuevos.",
+"start": 2.44,
+"end": 2.96,
+"type": "word"
+},
+{
+"text": "[pause]",
+"start": 3.088,
+"end": 3.472,
+"type": "word"
+},
+{
+"text": "Hermosos.",
+"start": 3.6,
+"end": 4.48,
+"type": "word"
+},
+{
+"text": "[sighs]",
+"start": 4.96,
+"end": 5.52,
+"type": "word"
+},
+{
+"text": "Ahora",
+"start": 5.76,
+"end": 6.08,
+"type": "word"
+},
+{
+"text": "viven",
+"start": 6.12,
+"end": 6.32,
+"type": "word"
+},
+{
+"text": "en",
+"start": 6.4,
+"end": 6.48,
+"type": "word"
+},
+{
+"text": "el",
+"start": 6.52,
+"end": 6.56,
+"type": "word"
+},
+{
+"text": "piso",
+"start": 6.64,
+"end": 6.88,
+"type": "word"
+},
+{
+"text": "del",
+"start": 6.96,
+"end": 7.04,
+"type": "word"
+},
+{
+"text": "living.",
+"start": 7.24,
+"end": 7.84,
+"type": "word"
+},
+{
+"text": "Y",
+"start": 7.92,
+"end": 8,
+"type": "word"
+},
+{
+"text": "yo,",
+"start": 8.16,
+"end": 8.56,
+"type": "word"
+},
+{
+"text": "a",
+"start": 8.6,
+"end": 8.64,
+"type": "word"
+},
+{
+"text": "la",
+"start": 8.68,
+"end": 8.72,
+"type": "word"
+},
+{
+"text": "mañana,",
+"start": 8.8,
+"end": 9.52,
+"type": "word"
+},
+{
+"text": "con",
+"start": 9.6,
+"end": 9.68,
+"type": "word"
+},
+{
+"text": "el",
+"start": 9.72,
+"end": 9.76,
+"type": "word"
+},
+{
+"text": "mate...",
+"start": 9.84,
+"end": 10.8,
+"type": "word"
+},
+{
+"text": "bueno.",
+"start": 10.84,
+"end": 11.12,
+"type": "word"
+},
+{
+"text": "Ya",
+"start": 11.52,
+"end": 11.6,
+"type": "word"
+},
+{
+"text": "te",
+"start": 11.68,
+"end": 11.72,
+"type": "word"
+},
+{
+"text": "imaginás.",
+"start": 11.76,
+"end": 12.32,
+"type": "word"
+},
+{
+"text": "[pause]",
+"start": 12.96,
+"end": 13.056,
+"type": "word"
+},
+{
+"text": "Así",
+"start": 13.088,
+"end": 13.2,
+"type": "word"
+},
+{
+"text": "que",
+"start": 13.28,
+"end": 13.36,
+"type": "word"
+},
+{
+"text": "los",
+"start": 13.44,
+"end": 13.52,
+"type": "word"
+},
+{
+"text": "colgué",
+"start": 13.6,
+"end": 13.76,
+"type": "word"
+},
+{
+"text": "en",
+"start": 13.8,
+"end": 13.84,
+"type": "word"
+},
+{
+"text": "la",
+"start": 13.88,
+"end": 13.92,
+"type": "word"
+},
+{
+"text": "pared,",
+"start": 14,
+"end": 14.56,
+"type": "word"
+},
+{
+"text": "con",
+"start": 14.64,
+"end": 14.72,
+"type": "word"
+},
+{
+"text": "el",
+"start": 14.76,
+"end": 14.8,
+"type": "word"
+},
+{
+"text": "soporte",
+"start": 14.88,
+"end": 15.28,
+"type": "word"
+},
+{
+"text": "de",
+"start": 15.32,
+"end": 15.36,
+"type": "word"
+},
+{
+"text": "GolfCraft3D.",
+"start": 15.44,
+"end": 16.76,
+"type": "word"
+},
+{
+"text": "Ordenados,",
+"start": 16.96,
+"end": 17.8,
+"type": "word"
+},
+{
+"text": "a",
+"start": 17.92,
+"end": 17.96,
+"type": "word"
+},
+{
+"text": "la",
+"start": 18,
+"end": 18.08,
+"type": "word"
+},
+{
+"text": "vista,",
+"start": 18.12,
+"end": 18.8,
+"type": "word"
+},
+{
+"text": "y",
+"start": 18.84,
+"end": 18.88,
+"type": "word"
+},
+{
+"text": "a",
+"start": 18.92,
+"end": 18.96,
+"type": "word"
+},
+{
+"text": "mano.",
+"start": 19.04,
+"end": 19.36,
+"type": "word"
+},
+{
+"text": "[pause]",
+"start": 19.92,
+"end": 19.98,
+"type": "word"
+},
+{
+"text": "Ahora",
+"start": 20,
+"end": 20.24,
+"type": "word"
+},
+{
+"text": "lo",
+"start": 20.32,
+"end": 20.4,
+"type": "word"
+},
+{
+"text": "único",
+"start": 20.48,
+"end": 20.72,
+"type": "word"
+},
+{
+"text": "que",
+"start": 20.76,
+"end": 20.8,
+"type": "word"
+},
+{
+"text": "hay",
+"start": 20.88,
+"end": 20.96,
+"type": "word"
+},
+{
+"text": "en",
+"start": 21,
+"end": 21.04,
+"type": "word"
+},
+{
+"text": "el",
+"start": 21.08,
+"end": 21.12,
+"type": "word"
+},
+{
+"text": "piso...",
+"start": 21.2,
+"end": 22.08,
+"type": "word"
+},
+{
+"text": "son",
+"start": 22.16,
+"end": 22.24,
+"type": "word"
+},
+{
+"text": "los",
+"start": 22.32,
+"end": 22.4,
+"type": "word"
+},
+{
+"text": "regalos.",
+"start": 22.48,
+"end": 23.04,
+"type": "word"
+},
+{
+"text": "[chuckles",
+"start": 23.16,
+"end": 23.36,
+"type": "word"
+},
+{
+"text": "softly]",
+"start": 23.52,
+"end": 23.947,
+"type": "word"
+},
+{
+"text": "El",
+"start": 24.08,
+"end": 24.16,
+"type": "word"
+},
+{
+"text": "swing",
+"start": 24.24,
+"end": 24.56,
+"type": "word"
+},
+{
+"text": "se",
+"start": 24.64,
+"end": 24.72,
+"type": "word"
+},
+{
+"text": "hace",
+"start": 24.773,
+"end": 24.88,
+"type": "word"
+},
+{
+"text": "con",
+"start": 24.96,
+"end": 25.04,
+"type": "word"
+},
+{
+"text": "calma.",
+"start": 25.12,
+"end": 25.76,
+"type": "word"
+}
+]

@@ -1,0 +1,35 @@
+{
+  "plan_mensual": 30000,
+  "tope_mes": 25000,
+  "tope_semana": 6000,
+  "reserva": 5000,
+  "renovacion_dia": 1,
+  "elevenlabs": {
+    "fecha": "2026-12-17 03:10",
+    "usados": 32206,
+    "limite": 32287
+  },
+  "alerta_enviada": "01/12 al 31/12",
+  "movimientos": [
+    {
+      "fecha": "2026-12-17 03:05",
+      "concepto": "Reel de prueba de Carpi 19/12: 1 clip Kling 2.5 Turbo",
+      "creditos": 1060,
+      "reel": "2026-12-19-reel",
+      "estimado": true
+    },
+    {
+      "fecha": "2026-12-17 03:05",
+      "concepto": "Diseño de la voz de Carpi (3 muestras)",
+      "creditos": 300,
+      "estimado": true
+    },
+    {
+      "fecha": "2026-12-17 03:05",
+      "concepto": "Voz de Carpi reel 21/12 (2 tomas, eleven_v4)",
+      "creditos": 372,
+      "reel": "2026-12-21-reel",
+      "voz": true
+    }
+  ]
+}

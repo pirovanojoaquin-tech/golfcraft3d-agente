@@ -430,7 +430,7 @@ El dueño quiere el producto **en situación de uso**, no girando sobre su eje, 
 | 3 s | **CTA**: logo, "Escribinos por DM", usuario y "También en Mercado Libre" |
 
 **Convive con los reels de Carpi** (ver "Mascota Carpi", `agente/reel_ia.py`): los de Carpi llevan voz y clips de
-IA y gastan créditos de ElevenLabs; los "en uso" de esta sección son gratis (sin voz ni IA) y cubren el resto de los
+IA y gastan créditos de ElevenLabs (con tope y registro en `contenido/creditos.json`); los "en uso" de esta sección son gratis (sin voz ni IA) y cubren el resto de los
 turnos de la cadencia. En el cierre de un reel de Carpi, el producto se muestra con esta escena en uso (exacta).
 
 **Regla de hierro: el producto nunca se deforma.** En las escenas propias el producto es la pieza 3D exacta
@@ -492,20 +492,66 @@ voseo, "tranqui"). Personaje original: nunca lo hagas parecido a un personaje co
   inventa el producto), 3) Carpi feliz con el lema o una frase, 4) cierre con el render del producto.
 - **Posts:** al menos 1 carrusel por semana con Carpi en la portada (el problema) y el producto real en los slides
   siguientes. **Historias:** 1-2 por semana con una frase de Carpi y una de sus expresiones (recortes de la hoja).
+- **Voz de Carpi (decisión del dueño, 17/12/2026): siempre la misma.** ElevenLabs, voz **"Carpi - GolfCraft3D"**,
+  `voice_id: wgqkFKmPorz8aFnU9jg9`, modelo **`eleven_v4`** (acepta etiquetas de actuación en inglés: `[pause]`,
+  `[sighs]`, `[chuckles softly]`). Hombre adulto rioplatense, tranquilo, cálido, pausado, con humor suave; muestra en
+  `assets/mascota/voz/carpi-muestra.mp3`. Diseñada con `creative_design_voice` (se eligió la más grave y pareja de
+  3 muestras). Nunca diseñes otra ni uses otra voz para Carpi.
+- **Formato de los reels de Carpi (decisión del dueño, 17/12/2026):** historia corta y graciosa con **remate**, voz en
+  off de Carpi (primera persona, voseo, frases cortas) y **subtítulos grandes de 1-2 palabras a la vez**; termina con
+  Carpi resolviendo un problema de golf con un producto nuestro. 20-30 s. Guion de ejemplo:
+  `assets/mascota/reels/2026-12-21-soporte-navidad/guion.yaml`.
+- **Ambientes (nunca se repite el del reel anterior):** Carpi y su voz no cambian; lo que cambia en cada video es el
+  ambiente: escenario, paleta, música, estilo de subtítulos y tipo de plano, según el tema y la temporada. El
+  catálogo está en `agente/reel_ia.py > AMBIENTES` (green al atardecer, laguna del hoyo 7, driving range, club house,
+  living, verano en la pileta, green con niebla y, del 1/12 al 6/1, living navideño, club house con guirnaldas,
+  Navidad de verano en el patio y green navideño). Elegí con
+  `python -m agente.reel_ia ambiente --tema <casa|cancha|entrenamiento|humor|regalo|...> --fecha <AAAA-MM-DD>`
+  (usa la temporada, descarta el del reel anterior y prefiere el que hace más tiempo que no se usa). Usá su
+  `escenario` y su `plano` en los prompts de las imágenes, poné `ambiente: <clave>` en el guion (colores, música y
+  subtítulos salen solos) y **anotá `ambiente` en la entrada del calendario**.
+- **Créditos de ElevenLabs (decisión del dueño, 17/12/2026):** el plan da 30.000 por mes. Tope propio de **25.000 por
+  mes y 6.000 por semana**, con **5.000 de reserva** que no se tocan. Todo gasto va a `contenido/creditos.json` con
+  `agente/creditos.py`:
+  - **antes de generar:** `python -m agente.creditos modo <lanzamiento|problema_solucion|promocionado|recordatorio|fecha|tip|humor>`
+    (dice si va `voz_clip` o `sin_voz`) y `python -m agente.creditos puede <costo>` (código 1 = no alcanza: no generes).
+    Con voz y clip: lanzamientos, historias problema → solución y el reel que se promociona; el resto sin voz (música,
+    textos e imágenes fijas con zoom), apuntando a que la mitad lleve voz;
+  - **después de cada gasto:** `python -m agente.creditos registrar "<qué>" <créditos> --reel <id> [--voz]`;
+  - **cuando puedas leer el saldo real** (`account_get_usage`, o el saldo que informa un error `quota_exceeded`):
+    `python -m agente.creditos sincronizar --usados N --limite N [--renueva AAAA-MM-DD]`;
+  - costos medidos: clip de 5 s con Kling 2.5 Turbo = **1.060** (pasá siempre `duration_secs: 5`; `estimate_only` muestra
+    ~2.121 pero cobra 1.060); voz ≈ 1 por carácter **por toma** (el default son 2 tomas: ~370 por reel); la voz ya trae
+    los tiempos de cada palabra (`words`), así que no hace falta transcribir;
+  - los **lunes** `negocio.py` anota el resumen (gastado, disponible, proyección) en el Telegram de las 20:30, y
+    cualquier día avisa por Telegram si queda menos del 20 % del tope del mes (una vez por ciclo).
 - **Cómo se hace un reel de Carpi:**
-  1. Imágenes: Magnific `images_generate` (plan gratis: 16 por día) con referencias `sin-logo/carpi-vistas.png`,
-     `sin-logo/carpi-expresiones.jpg` y la foto del producto (`productos/<slug>/fotos/1.jpg`, subida por su URL raw de GitHub).
-     Mirá cada imagen: Carpi igual a la hoja, producto reconocible, sin texto ni logos raros. Después pegá el
-     logo real con `agente/mascota_logo.py`.
-  2. Video: ElevenLabs `creative_generate_video` con **`kling-2.5-turbo`** desde la imagen (≈ USD 0,21 por clip de 5 s).
-     Siempre `estimate_only` antes. Si no hay saldo, usá la imagen fija (el montaje le hace zoom suave).
-  3. Revisá el clip **cuadro por cuadro** (objetos de más, manos o producto deformados). Si un tramo falla, recortalo
+  1. `python -m agente.creditos modo ...` y elegí el ambiente (arriba). Escribí la historia (problema → remate →
+     producto) y generá la voz: `creative_generate_speech` con `voice_id` de Carpi y `eleven_v4` (primero
+     `estimate_only`). Bajá el mp3 a `assets/mascota/reels/<fecha>-<producto>/voz.mp3` y guardá los `words` de la
+     toma elegida en `palabras.json` (las etiquetas `[...]` se descartan solas en los subtítulos).
+  2. Imágenes: Magnific `images_generate` (plan gratis: 16 por día) con referencias `sin-logo/carpi-vistas.png`,
+     `sin-logo/carpi-expresiones.jpg`, el escenario y el plano del ambiente. Mirá cada imagen: Carpi igual a la hoja,
+     sin texto ni logos raros. Después pegá el logo real con `agente/mascota_logo.py`.
+     **El producto solo aparece exacto:** la IA inventa la forma (el 17/12 dibujó una placa plana en vez del soporte
+     de horquillas). Los planos del producto se arman con la imagen en uso real y los renders de `fotos/png/`, sobre un
+     fondo del ambiente desenfocado; si una imagen de IA trae un producto inventado de fondo, borralo (inpaint con
+     OpenCV) o descartala.
+  3. Video (solo si `modo` dio `voz_clip` y `puede 1060` da ok): ElevenLabs `creative_generate_video` con
+     **`kling-2.5-turbo`**, `duration_secs: 5`, `aspect_ratio: 9:16`, desde la imagen **sin** logo pegado (el clip
+     queda con el parche liso). Si no hay saldo, usá la imagen fija (el montaje le hace zoom suave).
+  4. Revisá el clip **cuadro por cuadro** (objetos de más, manos o producto deformados). Si un tramo falla, recortalo
      con `desde`/`hasta` en el guion en vez de pagar otro clip.
-  4. Montaje: guion YAML en `assets/mascota/reels/<fecha>-<producto>/guion.yaml` (copiá el del 19/12) y
-     `python -m agente.reel_ia <guion> --cuadros` → deja `contenido/media/<fecha>/reel.mp4`, el crédito de la música
-     y `revision.jpg` para revisar.
-  5. Agendalo en `contenido/calendario.json` (`<fecha>-reel`, `tipo: REEL`, 19:00, `producto`, `caption`,
-     `mascota: carpi`) en un día sin reel. Commit + push del video.
+  5. Montaje: guion YAML con `ambiente`, `voz`, `subtitulos`, `voz_desde` y escenas que cubran toda la voz (los
+     subtítulos van a la altura y = 1230: no pongas el producto debajo de y = 1150) y
+     `python -m agente.reel_ia <guion> --cuadros` → `contenido/media/<fecha>/reel.mp4`, crédito de la música y
+     `revision.jpg`. La música baja sola mientras habla Carpi.
+  6. **Control:** mirá `revision.jpg` (textos o subtítulos cortados, producto tapado, contraste del cierre) y pasá el
+     control de forma en cada tramo donde aparece el producto:
+     `python -m agente.clip_ia revisar <reel.mp4> <slug> --desde <s> --hasta <s> --caja x0,y0,x1,y1` (caja ajustada
+     al producto en el primer cuadro, sin subtítulos adentro; tiene que dar APROBADO).
+  7. Agendalo en `contenido/calendario.json` (`<fecha>-reel`, `tipo: REEL`, la hora de `agente.cadencia`, `producto`,
+     `caption`, `mascota: carpi`, `ambiente`, `voz: true`) en un día sin reel. Commit + push del video.
 - **Excepción a "nunca se repite un producto":** los reels de Carpi pueden mostrar productos ya estrenados (son
   contenido de la mascota, no el estreno del producto). No pongas dos reels el mismo día.
 - El caption lo escribe la marca (no Carpi en primera persona), presentando a Carpi y su problema; 1-3 emojis.

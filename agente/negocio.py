@@ -1,7 +1,9 @@
 """Rutina automática del negocio (negocio.yml, todos los días a las 8:20 y de respaldo desde publicar.yml).
 
 - Todos los días: promociones (agente/promos.py: arrancan y terminan solas) y cambio de temporada de la web.
-- Lunes: precios (agente/precios.py: filamento en ML + inflación) y destacadas de Instagram (agente/destacadas.py).
+- Lunes: precios (agente/precios.py: filamento en ML + inflación), destacadas de Instagram (agente/destacadas.py) y
+  resumen de créditos de ElevenLabs (agente/creditos.py: gastado, disponible y proyección).
+- Todos los días: aviso por Telegram si quedan menos del 20 % de los créditos del mes.
 
 Uso:
     python -m agente.negocio diario [--simular]
@@ -61,6 +63,18 @@ def diario(simular=False, forzar_precios=False):
                 est.setdefault("avisos_post", []).append(aviso)
         except Exception as e:
             novedades.anotar("falla", f"Destacadas de Instagram: {type(e).__name__}: {e}")
+        if not simular:
+            try:
+                from . import creditos
+                creditos.lunes(ahora.date())
+            except Exception as e:
+                novedades.anotar("falla", f"Resumen de créditos de ElevenLabs: {type(e).__name__}: {e}")
+    elif not simular:
+        try:
+            from . import creditos
+            creditos.alerta(ahora.date())
+        except Exception as e:
+            novedades.anotar("falla", f"Control de créditos de ElevenLabs: {type(e).__name__}: {e}")
     est["ultimo_diario"] = hoy
     est["tienda"] = rearmar_web
     if not simular:

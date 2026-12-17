@@ -15,6 +15,8 @@ contenido/media/<fecha>/clips/; `revisar` se usa igual.
 Uso:
     python -m agente.clip_ia generar <slug> --salida contenido/media/2026-12-17/clips/1.mp4 [--movimiento lento]
     python -m agente.clip_ia revisar <clip.mp4> <slug>      # solo el control (sirve para clips de cualquier origen)
+    python -m agente.clip_ia revisar <reel.mp4> <slug> --desde 13.5 --hasta 15.8 --caja 113,568,928,1063
+                                                            # un tramo de un reel montado (ej: reels de Carpi)
 """
 import argparse
 import json
@@ -82,14 +84,16 @@ def caja_producto(slug, tam):
     return [round(x0 * e - dx), round(y0 * e - dy), round(x1 * e - dx), round(y1 * e - dy)]
 
 
-def revisar(video, slug, hoja=None, umbral=UMBRAL):
-    """Control cuadro por cuadro. Devuelve (ok, puntajes). Con `hoja`, guarda una hoja de contacto para mirarla."""
+def revisar(video, slug, hoja=None, umbral=UMBRAL, caja=None):
+    """Control cuadro por cuadro. Devuelve (ok, puntajes). Con `hoja`, guarda una hoja de contacto para mirarla.
+    `caja` (x0, y0, x1, y1 en el primer cuadro) sirve para tramos de un reel ya montado (ej: el producto en un reel
+    de Carpi), donde el producto no está en la posición de la imagen en uso."""
     cv2 = _cv2()
     fs = cuadros(video)
     if len(fs) < 5:
         return False, []
     h, w = fs[0].shape[:2]
-    x0, y0, x1, y1 = caja_producto(slug, (w, h))
+    x0, y0, x1, y1 = caja or caja_producto(slug, (w, h))
     x0, y0, x1, y1 = max(0, x0), max(0, y0), min(w, x1), min(h, y1)
     gris = [cv2.cvtColor(f, cv2.COLOR_BGR2GRAY) for f in fs]
     # bordes suavizados: miden la forma (una pieza estirada o derretida cambia sus contornos aunque el color siga)
@@ -99,8 +103,9 @@ def revisar(video, slug, hoja=None, umbral=UMBRAL):
         peor = 1.0
         for capa in (gris, bordes):
             plantilla, g, mejor = capa[0][y0:y1, x0:x1], capa[k], -1.0
-            # el producto puede acercarse o alejarse con la cámara: se prueba en varias escalas
-            for e in (0.75, 0.8, 0.85, 0.9, 0.95, 1.0, 1.05, 1.1, 1.15, 1.22, 1.3, 1.4, 1.5):
+            # el producto puede acercarse o alejarse con la cámara: se prueba en varias escalas, de a 2 % (con
+            # productos grandes en cuadro, un 2-3 % de diferencia de escala ya baja mucho el parecido de los bordes)
+            for e in np.arange(0.74, 1.52, 0.02):
                 t = cv2.resize(plantilla, None, fx=e, fy=e, interpolation=cv2.INTER_AREA)
                 if t.shape[0] >= g.shape[0] or t.shape[1] >= g.shape[1] or min(t.shape) < 12:
                     continue
@@ -187,11 +192,24 @@ def main():
     r.add_argument("video")
     r.add_argument("slug")
     r.add_argument("--umbral", type=float, default=UMBRAL)
+    r.add_argument("--caja", help="x0,y0,x1,y1 del producto en el primer cuadro (tramos de reels ya montados)")
+    r.add_argument("--desde", type=float, help="revisar solo desde este segundo...")
+    r.add_argument("--hasta", type=float, help="...hasta este (se corta el tramo con ffmpeg)")
     a = ap.parse_args()
     if a.cmd == "generar":
         print(generar(a.slug, a.salida, a.movimiento))
     else:
-        ok, p = revisar(a.video, a.slug, hoja=Path(a.video).with_suffix(".revision.jpg"), umbral=a.umbral)
+        video, hoja = Path(a.video), Path(a.video).with_suffix(".revision.jpg")
+        if a.desde is not None:
+            import subprocess
+            import tempfile
+            tramo = Path(tempfile.mkdtemp()) / "tramo.mp4"
+            subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-ss", str(a.desde), "-to",
+                            str(a.hasta), "-i", str(video), "-an", str(tramo)], check=True)
+            hoja = video.with_name(f"{video.stem}.revision-{a.desde:g}s.jpg")
+            video = tramo
+        caja = [int(v) for v in a.caja.split(",")] if a.caja else None
+        ok, p = revisar(video, a.slug, hoja=hoja, umbral=a.umbral, caja=caja)
         print(f"{'APROBADO' if ok else 'DESCARTADO'}: mínimo {min(p) if p else 0}, puntajes {p}")
         sys.exit(0 if ok else 1)
 

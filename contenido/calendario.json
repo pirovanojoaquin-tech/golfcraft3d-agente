@@ -2703,7 +2703,8 @@
     ],
     "caption": "Les presentamos a Carpi, el carpincho golfista de GolfCraft3D 🏌️\n\nCarpi nunca se apura: para él, el swing se hace con calma. Lo que no le gusta nada es agacharse 50 veces por ronda a buscar la bola. Por eso le pusimos el recogepelotas en la punta del putter: apoyás, apretás y la bola sube sola.\n\nDiseño exclusivo GolfCraft3D, en tu color.\n#golf #carpincho #putter #golfargentina\n#impresion3d #golfcraft3d #mascota",
     "estado": "pendiente",
-    "mascota": "carpi"
+    "mascota": "carpi",
+    "ambiente": "green-atardecer"
   },
   {
     "id": "2026-12-19-historia-3",
@@ -2764,6 +2765,21 @@
       "contenido/media/2026-12-20/historia-3.jpg"
     ],
     "estado": "pendiente"
+  },
+  {
+    "id": "2026-12-21-reel",
+    "fecha": "2026-12-21",
+    "hora": "09:00",
+    "tipo": "REEL",
+    "producto": "soporte-de-pared-para-3-palos",
+    "imagenes": [
+      "contenido/media/2026-12-21/reel.mp4"
+    ],
+    "caption": "Navidad en lo de Carpi 🎄\n\nA Carpi le regalaron palos nuevos y terminaron donde terminan siempre: en el piso del living, justo en el camino del mate de la mañana. La solución fue colgarlos en la pared con nuestro soporte para 3 palos: ordenados, a la vista y a mano. Ahora lo único que hay en el piso son los regalos.\n\nDiseño exclusivo GolfCraft3D, en el color que quieras. Un regalo ideal para el golfista de la casa 🎁\n#golf #regalosdenavidad #golfargentina #carpincho #golfcraft3d",
+    "estado": "pendiente",
+    "mascota": "carpi",
+    "ambiente": "living-navidad",
+    "voz": true
   },
   {
     "id": "2026-12-21-historia-1",
