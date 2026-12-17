@@ -358,6 +358,40 @@ colores y cierre con el logo (11 s, vertical). Salen el **mismo día del estreno
    pistas: mp3 de 12 s en esa carpeta + su entrada en `creditos.yaml`. Nunca música con derechos.
 5. Probar sin publicar: workflow `publicar.yml` con `modo=probar_reel` e `id=<fecha>-reel`.
 
+## Mascota Carpi (desde 17/12/2026, elegida por el dueño)
+
+**Carpi, el carpincho golfista**: tranquilo y simpático, gorra verde GolfCraft3D (#016040, logo = pelota de golf
+blanca, sin letras) y chomba blanca. Nunca se apura. Lema: **"El swing se hace con calma."** Onda argentina (mate,
+voseo, "tranqui"). Personaje original: nunca lo hagas parecido a un personaje con marca.
+
+- **Hoja de diseño (usala SIEMPRE como referencia, para que salga igual):** `assets/mascota/carpi-hoja-de-diseno.jpg`
+  (todo junto), `assets/mascota/carpi-vistas.png` (frente, 3/4, perfil, espalda) y `assets/mascota/carpi-expresiones.jpg`
+  (tranquilo, contento, preocupado, sorprendido, pulgar arriba, bostezo). La ficha completa (historia, forma de
+  hablar, 10 frases, colores, qué hace y qué no, 10 ideas de reels) está en la bóveda: `Negocio/Carpi.md`.
+- **Reels: 1 de cada 3 reels es de Carpi.** Siempre **problema real de golf → producto nuestro que lo resuelve**
+  (priorizá recogepelotas, arco de putting, soporte de pared, devolución de bola, posa palos, etc.). 15-20 s, vertical:
+  1) gancho con el problema (Carpi sufriendo), 2) **plano detalle** del producto resolviéndolo (en plano general la IA
+  inventa el producto), 3) Carpi feliz con el lema o una frase, 4) cierre con el render del producto.
+- **Posts:** como mucho 1 carrusel por semana con Carpi en la portada (el problema) y el producto real en los slides
+  siguientes. **Historias:** 1-2 por semana con una frase de Carpi y una de sus expresiones (recortes de la hoja).
+- **Cómo se hace un reel de Carpi:**
+  1. Imágenes: Magnific `images_generate` (plan gratis: 16 por día) con referencias `carpi-vistas.png`,
+     `carpi-expresiones.jpg` y la foto del producto (`productos/<slug>/fotos/1.jpg`, subida por su URL raw de GitHub).
+     Mirá cada imagen: Carpi igual a la hoja, producto reconocible, sin texto ni logos raros.
+  2. Video: ElevenLabs `creative_generate_video` con **`kling-2.5-turbo`** desde la imagen (≈ USD 0,21 por clip de 5 s).
+     Siempre `estimate_only` antes. Si no hay saldo, usá la imagen fija (el montaje le hace zoom suave).
+  3. Revisá el clip **cuadro por cuadro** (objetos de más, manos o producto deformados). Si un tramo falla, recortalo
+     con `desde`/`hasta` en el guion en vez de pagar otro clip.
+  4. Montaje: guion YAML en `assets/mascota/reels/<fecha>-<producto>/guion.yaml` (copiá el del 19/12) y
+     `python -m agente.reel_ia <guion> --cuadros` → deja `contenido/media/<fecha>/reel.mp4`, el crédito de la música
+     y `revision.jpg` para revisar.
+  5. Agendalo en `contenido/calendario.json` (`<fecha>-reel`, `tipo: REEL`, 19:00, `producto`, `caption`,
+     `mascota: carpi`) en un día sin reel. Commit + push del video.
+- **Excepción a "nunca se repite un producto":** los reels de Carpi pueden mostrar productos ya estrenados (son
+  contenido de la mascota, no el estreno del producto). No pongas dos reels el mismo día.
+- El caption lo escribe la marca (no Carpi en primera persona), presentando a Carpi y su problema; 1-3 emojis.
+- Anotá en la bóveda (Resultados) el costo de cada reel con IA.
+
 ## Rotación de productos
 
 - **Nunca se repite un producto (pedido del dueño, 3/11/2026).** Cada producto tiene **un solo día**: su

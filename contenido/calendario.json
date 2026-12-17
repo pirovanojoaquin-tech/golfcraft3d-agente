@@ -2693,6 +2693,19 @@
     "estado": "pendiente"
   },
   {
+    "id": "2026-12-19-reel",
+    "fecha": "2026-12-19",
+    "hora": "19:00",
+    "tipo": "REEL",
+    "producto": "recogepelotas-para-el-putter",
+    "imagenes": [
+      "contenido/media/2026-12-19/reel.mp4"
+    ],
+    "caption": "Les presentamos a Carpi, el carpincho golfista de GolfCraft3D 🏌️\n\nCarpi nunca se apura: para él, el swing se hace con calma. Lo que no le gusta nada es agacharse 50 veces por ronda a buscar la bola. Por eso le pusimos el recogepelotas en la punta del putter: apoyás, apretás y la bola sube sola.\n\nDiseño exclusivo GolfCraft3D, en tu color.\n#golf #carpincho #putter #golfargentina\n#impresion3d #golfcraft3d #mascota",
+    "estado": "pendiente",
+    "mascota": "carpi"
+  },
+  {
     "id": "2026-12-19-historia-3",
     "fecha": "2026-12-19",
     "hora": "20:30",
