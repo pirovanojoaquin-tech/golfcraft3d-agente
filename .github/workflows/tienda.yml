@@ -9,12 +9,16 @@ on:
     paths:
       - "productos/*/info.yaml"
       - "productos/*/fotos/png/**"
+      - "productos/*/3d/**"
+      - "disenos/**"
       - "contenido/mercadolibre.json"
       - "contenido/calendario.json"
       - "agente/tienda.py"
       - "agente/plantillas/tienda.html"
       - "agente/temporada.py"
       - "contenido/promos.json"
+      - "agente/modelos3d.py"
+      - "assets/vendor/**"
   schedule:
     - cron: "11 3 * * *"   # 0:11 Argentina: cambia sola la temporada y terminan las promos vencidas
   workflow_dispatch:
@@ -43,6 +47,15 @@ jobs:
           cache: pip
 
       - run: pip install -r requirements.txt
+
+      # Web 3D (17/12/2026): el GLB de cada diseño propio que todavía no tenga (o cuyas piezas cambiaron).
+      # Los ya hechos están en productos/<slug>/3d/ y se saltean; si algo falla, la web sale igual (con el render).
+      - name: Modelos 3D de los productos nuevos
+        continue-on-error: true
+        run: |
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends openscad > /dev/null || true
+          pip install -q trimesh fast_simplification
+          python -m agente.modelos3d
 
       - name: Armar la página
         run: python -m agente.tienda --salida sitio

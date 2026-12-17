@@ -6,6 +6,12 @@ Uso (lo corre el workflow tienda.yml cada vez que cambia un producto o una publi
 Lee productos/*/info.yaml, los renders sin fondo de fotos/png/ y los links de contenido/mercadolibre.json,
 y genera un sitio estático (index.html + imágenes webp) en `sitio/`. El link de esta página va en la bio de Instagram.
 
+Web 3D (17/12/2026, pedido del dueño): hero a pantalla completa tipo carrusel con los productos que resuelven
+problemas (y los navideños en temporada), cada uno con su color de fondo y su palabra gigante, el producto real en
+3D (`productos/<slug>/3d/modelo.glb`, lo arma `python -m agente.modelos3d`) que gira, se pinta en vivo y se prueba
+en casa con realidad aumentada; panel con color, cantidad (descuento por mayor) y precio, y debajo el catálogo.
+    python -m agente.tienda --previa   # incluye los productos que todavía no salieron en IG (solo para revisar)
+
 Un producto aparece en la web recién cuando sale en un post de Instagram (contenido/calendario.json), igual que
 la propuesta de Mercado Libre: así la web, Instagram y ML se estrenan juntos.
     python -m agente.tienda --en-ig    # imprime los productos que ya salieron en Instagram (lo usa publicar.yml)
@@ -57,12 +63,63 @@ def precio(plata):
     return "$" + f"{round(plata):,}".replace(",", ".")
 
 
+def _rgb(h):
+    h = h.lstrip("#")
+    return [int(h[i:i + 2], 16) for i in (0, 2, 4)]
+
+
+def mezclar(h, otro, t):
+    """Mezcla dos colores hex (t = cuánto del otro)."""
+    a, b = _rgb(h), _rgb(otro)
+    return "#" + "".join(f"{round(x + (y - x) * t):02x}" for x, y in zip(a, b))
+
+
+def oscuro(h):
+    r, g, b = _rgb(h)
+    return (0.2126 * r + 0.7152 * g + 0.0722 * b) < 150
+
+
+def fondos_temporada(hoy=None):
+    """Colores de fondo del hero: el verde de la marca + los fondos oscuros de la paleta de temporada (config.yaml)."""
+    hoy = hoy or time.strftime("%m-%d")
+    fondos = [CONFIG["marca"]["color_principal"]]
+    for t in CONFIG.get("temporadas", []):
+        d, h = t["desde"], t["hasta"]
+        if (d <= hoy <= h) if d <= h else (hoy >= d or hoy <= h):
+            for combo in t["combos"]:
+                c = t["colores"].get(combo[0])
+                if c and oscuro(c) and all(sum(abs(x - y) for x, y in zip(_rgb(c), _rgb(f))) > 60 for f in fondos):
+                    fondos.append(c)
+            break
+    return fondos
+
+
+PALABRAS = [  # palabra gigante de fondo si info.yaml no trae `palabra`
+    ("navid", "NAVIDAD"), ("regalo", "REGALO"), ("putt", "PUTT"), ("swing", "SWING"), ("tee", "TEES"),
+    ("green", "GREEN"), ("hoyo", "HOYO"), ("marcador", "MARCA"), ("pelota", "BOLA"), ("guante", "GUANTE"),
+    ("bolsa", "BOLSA"), ("pared", "PARED"), ("varilla", "VARILLAS"), ("trofeo", "TROFEO"), ("", "GOLF"),
+]
+NAVIDENOS = ("navid", "papa-noel", "regalo", "arbol-de-navidad")
+
+
+def palabra(slug, info):
+    return str(info.get("palabra") or next(p for k, p in PALABRAS if k in slug)).upper()
+
+
+def precio_unidad(base, descuento=0.0):
+    """Precio por unidad en la web, con descuento, sin bajar nunca del precio mínimo (regla del 17/12/2026)."""
+    prod = CONFIG["produccion"]
+    paso = prod.get("redondeo", 100)
+    valor = -(-base * (1 - descuento) // paso) * paso
+    return int(max(prod.get("precio_minimo", 5000), valor))
+
+
 def en_instagram():
     return sorted({i["producto"] for i in calendario.cargar()
                    if i["estado"] == "publicado" and i["tipo"] != "STORY" and i.get("producto")})
 
 
-def productos(salida):
+def productos(salida, previa=False):
     ya_salieron = set(en_instagram())
     ml = {}
     estado_ml = RAIZ / "contenido" / "mercadolibre.json"
@@ -82,7 +139,7 @@ def productos(salida):
         if slug.startswith("_") or not (png / "hero.png").exists():
             continue
         p = ml.get(slug, {})
-        if slug not in ya_salieron and p.get("estado") != "publicado":
+        if slug not in ya_salieron and p.get("estado") != "publicado" and not previa:
             continue  # todavía no se estrenó en Instagram
         info = yaml.safe_load(info_yaml.read_text(encoding="utf-8"))
         colores = [c for c in (info.get("colores_png") or []) if (png / f"{c}.png").exists()]
@@ -101,6 +158,16 @@ def productos(salida):
         en_ml = p.get("estado") == "publicado" and p.get("link")
         fila = next((x for x in p.get("calculo", []) if x["pack"] == p.get("pack")), None)
         nuevo = ultimo is not None and aprobados.get(slug) == ultimo
+        # modelo 3D real (GLB liviano) y piezas de muestra (pelotas, palos) que no vienen incluidas
+        glb = info_yaml.parent / "3d" / "modelo.glb"
+        modelo = None
+        if glb.exists():
+            (salida / "3d").mkdir(exist_ok=True)
+            shutil.copy(glb, salida / "3d" / f"{slug}.glb")
+            modelo = f"3d/{slug}.glb"
+        muestra = any(isinstance(x, dict) and x.get("foto") for x in info.get("piezas") or [])
+        medidas = info.get("medidas_mm") or {}
+        base = precio_unidad(float(info.get("precio") or 0))
         lista.append({
             "slug": slug, "nombre": info["nombre"], "descripcion": (info.get("descripcion") or "").strip(),
             "categoria": categoria(slug, info),
@@ -110,6 +177,11 @@ def productos(salida):
             "pack": p.get("pack") if en_ml else None,
             "precio": precio(fila["precio"]) if en_ml and fila else None,
             "destacado": bool(info.get("destacado")),
+            "problema": (info.get("problema") or "").strip(), "palabra": palabra(slug, info),
+            "modelo": modelo, "muestra": muestra, "precio_web": base,
+            "medidas": [round(medidas[k]) for k in ("largo", "ancho", "alto") if medidas.get(k)],
+            "navideno": any(k in slug for k in NAVIDENOS),
+            "personalizable": "nombre" in slug or "inicial" in slug,
         })
         con_promo(lista[-1], p if en_ml else {}, fila)
     # primero lo que se puede comprar en Mercado Libre, después lo nuevo
@@ -126,6 +198,8 @@ def con_promo(producto, p, fila):
         return
     producto["promo"] = {"nombre": pr["nombre"], "frase": pr.get("frase", ""), "tipo": pr["tipo"],
                          "hasta": time.strftime("%d/%m", time.strptime(pr["hasta"], "%Y-%m-%d"))}
+    if pr["tipo"] == "descuento" and pr.get("descuento"):
+        producto["promo"]["descuento"] = float(pr["descuento"])  # la web lo aplica sin bajar del precio mínimo
     aviso = next((a for a in pr.get("avisos", []) if a["slug"] == producto["slug"] and a.get("precio_promo")
                   and p.get("pack") == a["pack"] and a.get("modo") != "error"), None)
     if aviso and fila:
@@ -134,6 +208,33 @@ def con_promo(producto, p, fila):
         producto["promo"]["etiqueta"] = f"-{round((1 - aviso['precio_promo'] / aviso['precio_base']) * 100)}%"
     elif pr["tipo"] == "mayorista":
         producto["promo"]["etiqueta"] = "2+ con descuento"
+
+
+def heroe(lista, temporada_clave, cuantos=8):
+    """Productos del hero: los que resuelven un problema (con 3D primero) y, en Navidad, hasta 3 navideños adelante."""
+    def puntaje(p):
+        return ((p["navideno"] and temporada_clave == "navidad") * 100 + bool(p["problema"]) * 20 + bool(p["modelo"]) * 12
+                + (p["categoria"] == "Entrenamiento") * 6 + p["en_uso"] * 3 + bool(p["ml"]) * 2 + p["destacado"] * 4)
+    candidatos = [p for p in lista if p["colores"] and (p["problema"] or p["modelo"] or p["destacado"])
+                  and (temporada_clave == "navidad" or not p["navideno"])]
+    candidatos.sort(key=lambda p: (-puntaje(p), -p["precio_web"]))
+    navidad, utiles, palabras = [], [], set()
+    for p in candidatos:
+        if p["palabra"] in palabras:
+            continue
+        grupo = navidad if p["navideno"] else utiles
+        if p["navideno"] and len(navidad) >= 3:
+            continue
+        grupo.append(p["slug"])
+        palabras.add(p["palabra"])
+    # un navideño de entrada (temporada) y después alternados: 1 navideño cada 2 productos que resuelven problemas
+    orden = []
+    while (navidad or utiles) and len(orden) < cuantos:
+        if navidad:
+            orden.append(navidad.pop(0))
+        orden += utiles[:2]
+        utiles = utiles[2:]
+    return orden[:cuantos]
 
 
 CARPI = {  # imagen de Carpi en la web -> archivo (las que tienen el logo de la marca)
@@ -166,23 +267,32 @@ def extras(salida):
         resenas = json.loads(archivo.read_text(encoding="utf-8"))[:6]
     whatsapp = str(CONFIG["marca"].get("whatsapp") or "").lstrip("+")  # con código de país, sin +
     saludo = quote("¡Hola! Vi la web de GolfCraft3D y quiero consultar 🙂")
+    ml = CONFIG.get("mercadolibre", {})
     return {"temporada": {"clave": clave, **t}, "promo": promo, "resenas": resenas, "whatsapp": whatsapp,
+            "fondos": [{"fondo": f, "sombra": mezclar(f, "#000000", .28), "tinte": mezclar(f, "#ffffff", .86)}
+                       for f in fondos_temporada()],
+            "mayorista": {str(k): v for k, v in (ml.get("descuento_mayorista") or {}).items()},
+            "precio_minimo": CONFIG["produccion"].get("precio_minimo", 5000),
+            "lema": CONFIG["marca"].get("mascota", {}).get("lema", ""),
             "contacto": f"https://wa.me/{whatsapp}?text={saludo}" if whatsapp else DM,
             "contacto_tipo": "WhatsApp" if whatsapp else "Instagram"}
 
 
-def generar(salida):
+def generar(salida, previa=False):
     salida = Path(salida)
     if salida.exists():
         shutil.rmtree(salida)
     (salida / "img").mkdir(parents=True)
-    datos = productos(salida)
+    datos = productos(salida, previa)
     shutil.copy(RAIZ / "assets" / "logo.png", salida / "img" / "logo.png")
+    for fuente in ("Montserrat", "Oswald", "DMSerifDisplay-Regular"):
+        shutil.copy(RAIZ / "assets" / "fonts" / "web" / f"{fuente}.woff2", salida / f"{fuente}.woff2")
+    shutil.copytree(RAIZ / "assets" / "vendor", salida / "vendor")
     shutil.copy(RAIZ / "assets" / "logo-blanco.png", salida / "img" / "logo-blanco.png")
-    shutil.copy(RAIZ / "assets" / "fonts" / "Montserrat.ttf", salida / "Montserrat.ttf")
     html = PLANTILLA.read_text(encoding="utf-8")
     extra = extras(salida)
     t = extra["temporada"]
+    extra["heroe"] = heroe(datos, t["clave"])
     html = (html.replace("{{PRODUCTOS}}", json.dumps(datos, ensure_ascii=False).replace("</", "<\\/"))
                 .replace("{{EXTRA}}", json.dumps(extra, ensure_ascii=False).replace("</", "<\\/"))
                 .replace("{{TEMPORADA}}", t["clave"]).replace("{{ACENTO}}", t["acento"]).replace("{{ACENTO2}}", t["acento2"])
@@ -202,11 +312,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--salida", default=str(RAIZ / "sitio"))
     ap.add_argument("--en-ig", action="store_true", help="solo imprime los productos que ya salieron en Instagram")
+    ap.add_argument("--previa", action="store_true", help="incluye los que todavía no salieron en IG (para revisar)")
     a = ap.parse_args()
     if a.en_ig:
         print(json.dumps(en_instagram()))
     else:
-        generar(a.salida)
+        generar(a.salida, a.previa)
 
 
 if __name__ == "__main__":

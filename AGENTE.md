@@ -111,8 +111,35 @@ y `tienda.yml` se rearma todos los días. **Cada 2 semanas (lunes de semana ISO 
    `assets/mascota/recortes/`), estética de temporada, conversión (botón flotante de DM/WhatsApp —
    `config.yaml > marca > whatsapp` si el dueño lo agrega—, destacados con `destacado: true`, reseñas en
    `contenido/resenas.json` sin nombres de compradores, velocidad: imágenes webp livianas y lazy).
-3. **Siempre la misma identidad:** verde #016040, crema #F4F1EA, logo y Montserrat. El acento de temporada es solo
+3. **Siempre la misma identidad:** verde #016040, crema #F4F1EA, logo y Montserrat (+ DM Serif Display en los nombres y Oswald en la palabra gigante). El acento de temporada es solo
    un detalle. Revisá las capturas de nuevo, commit + push y anotá en novedades (`web`) qué cambió.
+
+**Web 3D (desde 17/12/2026, pedido del dueño).** La web es un hero a pantalla completa tipo carrusel con el
+producto **real en 3D**; la arma sola `tienda.yml` como siempre (datos de `productos/`, precios, ML, promos y temporada).
+- **Hero:** hasta 8 productos (`tienda.py > heroe`): los que resuelven un problema (`info.yaml > problema`, con 3D
+  primero) y, en Navidad, hasta 3 navideños alternados. Cada uno con su color de fondo (verde de la marca + fondos
+  oscuros de la paleta de temporada de `config.yaml > temporadas`), su **palabra gigante** detrás
+  (`info.yaml > palabra`: PUTT, SWING, TEES…; si falta, sale de `PALABRAS` en `tienda.py`), elementos de golf
+  flotando con paralaje (pelotas, tees, pasto, banderita; copos y esferas en Navidad) y transición animada al
+  deslizar, con flechas, puntitos de colores o teclado. A la izquierda nombre en serif (DM Serif Display), línea en
+  Oswald, problema, descripción, píldoras y "Desde $"; a la derecha el panel: colores que **pintan el modelo al
+  instante**, cantidad con descuento por mayor (`mercadolibre > descuento_mayorista`), precio (promo aplicada pero
+  **nunca menos de `precio_minimo`**), "Pedir por WhatsApp" con producto, color, cantidad y precio ya escritos,
+  "Comprar en Mercado Libre" si hay aviso y **"Probalo en tu casa"** (realidad aumentada en tamaño real: WebXR /
+  Scene Viewer en Android, Quick Look en iPhone con el USDZ que model-viewer genera solo).
+- **Modelos 3D:** `python -m agente.modelos3d [slug]` junta las piezas de `info.yaml > piezas` (STL, o los genera con
+  OpenSCAD desde el .scad) en `productos/<slug>/3d/modelo.glb`: en metros, apoyado en el piso, comprimido con Draco
+  (3-120 KB). Material `cuerpo` = el que se pinta; las piezas AMS con `color:` fijo no cambian; las `foto: true`
+  (pelotas, palos) se ven con el aviso "son de muestra, no vienen incluidas". `tienda.yml` arma solo los que falten;
+  al estrenar un diseño propio, corrélo y commiteá el GLB. Productos sin 3D (de terceros) muestran el render y los
+  colores cambian la foto. Visor: model-viewer 4.0.0 local (`assets/vendor/`), se carga después del primer pintado.
+- **Debajo:** catálogo en tarjetas de colores (foto en uso; al tocar una, se abre en el hero), combo de la promo
+  grande, Carpi presentando + personalizados, promos/reseñas (`contenido/resenas.json`) y el botón flotante de
+  WhatsApp con Carpi. Fuentes web livianas en `assets/fonts/web/` (woff2).
+- **Revisar:** `python -m agente.tienda --salida /tmp/sitio --previa` incluye los productos que todavía no salieron
+  en IG (solo para mirar: la web real sigue la regla del estreno). Capturas y video de referencia en
+  `contenido/web-3d/2026-12-17/`. Siempre: sin scroll horizontal, que el hero entre en 1440x900 y 390x844, y que el 3D
+  cargue sin errores de consola.
 
 **Historias destacadas de Instagram (`agente/destacadas.py`, lunes).** La API de Instagram no deja crear ni
 editar destacadas, así que el agente hace todo lo demás: elige **una destacada nueva por semana** (primero la de
@@ -510,7 +537,7 @@ Las plantillas ya no son "siempre lo mismo": `python -m agente.planificar` elige
 - `--desde AAAA-MM-DD` rehace solo desde esa fecha (ej: el día de hoy ya generado queda igual).
 - **Piezas solo para la foto** en diseños propios: `{archivo: pelotas.scad, color: blanco, foto: true}` (pelotas,
   tees): salen en renders e imágenes en uso pero no suman gramos ni precio. `hoyuelos.scad` trae la pelota con hoyuelos.
-- La web (`agente/tienda.py`) muestra primero la foto en uso de cada producto; los botones de color pasan al render.
+- La web (`agente/tienda.py`) muestra en el catálogo la foto en uso de cada producto, y en el hero el modelo 3D real (ver "Web 3D").
 - **Antes de cerrar la semana, mirá la grilla:** `python -m agente.grilla <último día del plan>` arma la vista del
   perfil (los posts nuevos del plan + los últimos 9 publicados, en 3 columnas) en `contenido/grilla/<fecha>.jpg`.
   Si dos posts seguidos se parecen o la semana se ve "de plantilla", cambiá `estilo:` en el plan y regenerá.
