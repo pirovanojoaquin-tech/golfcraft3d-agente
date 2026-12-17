@@ -12,6 +12,7 @@ la propuesta de Mercado Libre: así la web, Instagram y ML se estrenan juntos.
 """
 import argparse
 import json
+from urllib.parse import quote
 import shutil
 import time
 from html import escape
@@ -163,9 +164,10 @@ def extras(salida):
     archivo = RAIZ / "contenido" / "resenas.json"  # [{"texto", "producto", "estrellas"}], sin nombres de compradores
     if archivo.exists():
         resenas = json.loads(archivo.read_text(encoding="utf-8"))[:6]
-    whatsapp = CONFIG["marca"].get("whatsapp")  # número con código de país, sin + (si el dueño lo agrega)
-    return {"temporada": {"clave": clave, **t}, "promo": promo, "resenas": resenas,
-            "contacto": f"https://wa.me/{whatsapp}" if whatsapp else DM,
+    whatsapp = str(CONFIG["marca"].get("whatsapp") or "").lstrip("+")  # con código de país, sin +
+    saludo = quote("¡Hola! Vi la web de GolfCraft3D y quiero consultar 🙂")
+    return {"temporada": {"clave": clave, **t}, "promo": promo, "resenas": resenas, "whatsapp": whatsapp,
+            "contacto": f"https://wa.me/{whatsapp}?text={saludo}" if whatsapp else DM,
             "contacto_tipo": "WhatsApp" if whatsapp else "Instagram"}
 
 
@@ -186,6 +188,7 @@ def generar(salida):
                 .replace("{{TEMPORADA}}", t["clave"]).replace("{{ACENTO}}", t["acento"]).replace("{{ACENTO2}}", t["acento2"])
                 .replace("{{TITULO}}", t["titulo"]).replace("{{ETIQUETA}}", escape(t["etiqueta"]))
                 .replace("{{CARPI_FRASE}}", escape(t["carpi"])).replace("{{CONTACTO}}", escape(extra["contacto"]))
+                .replace("{{CONTACTO_TEXTO}}", "Escribinos por WhatsApp" if extra.get("whatsapp") else "Escribinos por DM")
                 .replace("{{DM}}", escape(DM))
                 .replace("{{IG}}", escape(f"https://instagram.com/{USUARIO_IG}"))
                 .replace("{{USUARIO}}", escape(CONFIG["marca"]["usuario"]))

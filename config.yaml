@@ -7,6 +7,7 @@ marca:
   color_claro: "#F4F1EA"       # crema de fondo
   color_texto: "#14231C"
   cta: "Escribinos por DM"
+  whatsapp: "5491169719570"   # WhatsApp del dueño (17/12/2026): botón de la web con mensaje ya escrito
   # Mascota (17/12/2026): Carpi, el carpincho golfista. Las plantillas usan los recortes de
   # assets/mascota/recortes/ (python -m agente.mascota) en el cierre del carrusel y en las historias de texto.
   mascota:

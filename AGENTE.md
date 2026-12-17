@@ -234,6 +234,9 @@ El dueño ve los productos y las publicaciones "realmente muy feos". Desde ahora
 2. **Diseño con terminación de producto comercial**, no de pieza técnica: bordes redondeados (chaflanes y
    filetes), proporciones lindas, logo o texto prolijo, 2-3 colores con AMS cuando suma (ej: cuerpo negro y
    detalles blancos o verdes). Mirá cómo se ven los más vendidos de Amazon y MakerWorld y apuntá a ese nivel.
+   **El dueño imprime multicolor (Bambu Lab P2S con AMS, hasta 4 colores por pieza):** pensá cada diseño
+   propio en colores desde el principio (logo y textos en relieve de otro color, detalles, versiones de
+   temporada como rojo y blanco en Navidad). Un solo color solo si el producto queda mejor así.
 3. **Marketing en situación de uso, siempre.** La primera foto de IG, ML y la web es el producto **usándose**
    (en la bolsa, en el green, en la mano, en el putter), nunca el render solo sobre fondo liso. El carrusel cuenta
    **problema → solución**: portada con el problema, después el producto resolviéndolo, después detalles.
@@ -581,6 +584,15 @@ bordes; efectos de sonido (`sfx:` en el guion: `{archivo, en, vol}`) por debajo 
 2 pasadas** a **-14 LUFS integrado y -1 dBTP** (`python -m agente.edicion medir <mp4>` para comprobarlo).
 
 ## Mascota Carpi (desde 17/12/2026, elegida por el dueño)
+
+> **Pedido del dueño (17/12/2026), para los próximos reels con voz (no tocar los ya agendados):** cuando
+> Carpi habla, tiene que verse **a Carpi hablando en cámara**, con la boca moviéndose sincronizada con la voz
+> y gestos, no solo la voz en off sobre imágenes. Usá lip-sync con IA a partir de la hoja de diseño de Carpi
+> (versiones sin logo + `mascota_logo.py`) y el audio de su voz: por ejemplo `video_speak` / lip-sync de
+> Magnific, o el lipsync o avatar parlante de ElevenLabs, el que esté conectado y alcance con los créditos.
+> Revisá cuadro por cuadro que Carpi no se deforme. Si no hay créditos para el lip-sync, el reel sale sin voz
+> (regla de siempre), nunca con voz en off sin cara.
+
 
 **Carpi, el carpincho golfista**: tranquilo y simpático, gorra verde GolfCraft3D (#016040, logo = pelota de golf
 blanca, sin letras) y chomba blanca. Nunca se apura. Lema: **"El swing se hace con calma."** Onda argentina (mate,
