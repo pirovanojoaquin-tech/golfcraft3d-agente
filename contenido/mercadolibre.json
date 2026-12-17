@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 29,
+  "siguiente": 30,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -1670,6 +1670,58 @@
         "precio": 10400,
         "ganancia": 4340
       }
+    },
+    "recogepelotas-para-el-putter": {
+      "codigo": 29,
+      "estado": "propuesto",
+      "pack": 2,
+      "categoria": "MLA1347",
+      "categoria_nombre": "Golf > Otros",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 10000,
+          "comision": 4260,
+          "envio": 0,
+          "filamento": 802,
+          "ganancia": 4938
+        },
+        {
+          "pack": 2,
+          "precio": 20000,
+          "comision": 8680,
+          "envio": 0,
+          "filamento": 1605,
+          "ganancia": 9715
+        },
+        {
+          "pack": 3,
+          "precio": 28500,
+          "comision": 11200,
+          "envio": 0,
+          "filamento": 2407,
+          "ganancia": 14893
+        },
+        {
+          "pack": 5,
+          "precio": 45000,
+          "comision": 7200,
+          "envio": 0,
+          "filamento": 4012,
+          "ganancia": 33788
+        },
+        {
+          "pack": 10,
+          "precio": 85000,
+          "comision": 13600,
+          "envio": 0,
+          "filamento": 8024,
+          "ganancia": 63376
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2026-12-17"
     }
   }
 }
