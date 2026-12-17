@@ -366,7 +366,12 @@ voseo, "tranqui"). Personaje original: nunca lo hagas parecido a un personaje co
 
 - **Hoja de diseño (usala SIEMPRE como referencia, para que salga igual):** `assets/mascota/carpi-hoja-de-diseno.jpg`
   (todo junto), `assets/mascota/carpi-vistas.png` (frente, 3/4, perfil, espalda) y `assets/mascota/carpi-expresiones.jpg`
-  (tranquilo, contento, preocupado, sorprendido, pulgar arriba, bostezo). La ficha completa (historia, forma de
+  (tranquilo, contento, preocupado, sorprendido, pulgar arriba, bostezo).
+  **Logo de la marca (pedido del dueño, 17/12/2026):** gorra al frente (parche blanco con la pelota verde #016040) y
+  pecho izquierdo de la chomba. Es el logo real compuesto con PIL (`agente/mascota_logo.py`), porque la IA lo deforma:
+  generá las imágenes con las referencias **sin logo** (`assets/mascota/sin-logo/`) y pegá el logo después en todo
+  cuadro donde se vea el frente de la gorra o el pecho. En los clips de video no se puede (habría que seguirlo
+  cuadro por cuadro): ahí queda el parche liso, así que mostrá el logo en las imágenes fijas y en el cierre. La ficha completa (historia, forma de
   hablar, 10 frases, colores, qué hace y qué no, 10 ideas de reels) está en la bóveda: `Negocio/Carpi.md`.
 - **Carpi es la identidad de GolfCraft3D (decisión del dueño, 17/12/2026):** la marca se presenta a través de él.
   Sumalo a todo lo que se pueda sin costo extra: una expresión recortada de la hoja en portadas, historias, cierres de
@@ -378,9 +383,10 @@ voseo, "tranqui"). Personaje original: nunca lo hagas parecido a un personaje co
 - **Posts:** al menos 1 carrusel por semana con Carpi en la portada (el problema) y el producto real en los slides
   siguientes. **Historias:** 1-2 por semana con una frase de Carpi y una de sus expresiones (recortes de la hoja).
 - **Cómo se hace un reel de Carpi:**
-  1. Imágenes: Magnific `images_generate` (plan gratis: 16 por día) con referencias `carpi-vistas.png`,
-     `carpi-expresiones.jpg` y la foto del producto (`productos/<slug>/fotos/1.jpg`, subida por su URL raw de GitHub).
-     Mirá cada imagen: Carpi igual a la hoja, producto reconocible, sin texto ni logos raros.
+  1. Imágenes: Magnific `images_generate` (plan gratis: 16 por día) con referencias `sin-logo/carpi-vistas.png`,
+     `sin-logo/carpi-expresiones.jpg` y la foto del producto (`productos/<slug>/fotos/1.jpg`, subida por su URL raw de GitHub).
+     Mirá cada imagen: Carpi igual a la hoja, producto reconocible, sin texto ni logos raros. Después pegá el
+     logo real con `agente/mascota_logo.py`.
   2. Video: ElevenLabs `creative_generate_video` con **`kling-2.5-turbo`** desde la imagen (≈ USD 0,21 por clip de 5 s).
      Siempre `estimate_only` antes. Si no hay saldo, usá la imagen fija (el montaje le hace zoom suave).
   3. Revisá el clip **cuadro por cuadro** (objetos de más, manos o producto deformados). Si un tramo falla, recortalo

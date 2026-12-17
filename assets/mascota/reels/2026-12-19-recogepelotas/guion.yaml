@@ -1,6 +1,7 @@
 # Reel de prueba de Carpi (17/12/2026): problema (agacharse a buscar la bola) -> solución (recogepelotas).
 # Escena 1: clip image-to-video (Kling 2.5 Turbo en ElevenLabs) desde k1-problema.jpg. Entre 1,1 y 2,4 s
 # el clip muestra un palo de más detrás de la cabeza: se usa solo el tramo limpio (2,45 s al final), lento.
+# Logo real (17/12): compuesto en k3-cierre.jpg (gorra y pecho); el clip de la escena 1 tiene el parche liso.
 # Escenas 2 y 3: imágenes de Magnific con zoom suave (no quedó saldo de video para hacerlas clip).
 salida: contenido/media/2026-12-19/reel.mp4
 musica: carefree
