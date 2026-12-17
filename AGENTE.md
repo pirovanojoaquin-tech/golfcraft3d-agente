@@ -129,6 +129,17 @@ El dueño ve los productos y las publicaciones "realmente muy feos". Desde ahora
    rehacela (escala, ángulo, fondo) antes de publicar.
 4. **Fotos reales primero.** Las fotos reales del dueño se ven mucho mejor que los renders: si un producto se
    vende o tiene preguntas, pedile por Telegram (una vez) que lo imprima y le saque 3 fotos usándolo.
+5. **Un producto nuevo todos los días.** Nada de semanas con 5 posts genéricos de texto: si no hay productos
+   aprobados suficientes, el agente diseña más (método de inspiración) hasta cubrir los 7 días.
+6. **Las plantillas nunca se repiten.** Cada día cambia el diseño visual (distribución, fondo, tipografía,
+   colores, marcos) y nunca se publican dos posts seguidos con la misma pinta. Las placas de solo texto con
+   tildes verdes quedan prohibidas como post del feed (sirven, como mucho, en historias).
+7. **Temporada.** El contenido y la paleta siguen la fecha: en Navidad y fiestas, colores navideños (rojo,
+   verde, dorado, nieve) y productos o variantes de fiestas (también en golf: regalos, ediciones navideñas,
+   colores rojo y blanco). Mirá siempre el calendario de fechas (Navidad, Reyes, Día del Padre, torneos, etc.).
+8. **Innovar y evolucionar.** Cada semana, antes de planificar, mirá qué funcionó (alcance, likes, ventas,
+   preguntas) y qué no, probá al menos **una idea nueva** (formato, tipo de producto, estilo de foto, gancho)
+   y anotá en la bóveda (Resultados) qué se probó y qué se aprendió, para repetir lo que anda y dejar lo que no.
 
 ## Qué productos buscar (desde 25/10/2026)
 
