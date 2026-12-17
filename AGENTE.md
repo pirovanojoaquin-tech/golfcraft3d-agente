@@ -112,6 +112,24 @@ El dueño ya no quiere propuestas: **los agentes eligen, aprueban y publican sol
    y hay productos en `productos/`, planificá **7 días más** a partir del último día programado
    (ver abajo). Revisá las imágenes con una hoja de contacto por día. Commit + push.
 
+## Regla de oro (17/12/2026, pedido del dueño): productos lindos que resuelven problemas
+
+El dueño ve los productos y las publicaciones "realmente muy feos". Desde ahora, antes que cualquier otra regla:
+
+1. **Cada producto resuelve un problema concreto del golfista.** Escribí el problema en una frase en
+   `info.yaml > problema` (ej: "agacharse 50 veces por ronda para levantar la bola"). Si no podés escribirla,
+   el producto no va. Nada de adornos genéricos ni piezas que no se entienden en una foto.
+2. **Diseño con terminación de producto comercial**, no de pieza técnica: bordes redondeados (chaflanes y
+   filetes), proporciones lindas, logo o texto prolijo, 2-3 colores con AMS cuando suma (ej: cuerpo negro y
+   detalles blancos o verdes). Mirá cómo se ven los más vendidos de Amazon y MakerWorld y apuntá a ese nivel.
+3. **Marketing en situación de uso, siempre.** La primera foto de IG, ML y la web es el producto **usándose**
+   (en la bolsa, en el green, en la mano, en el putter), nunca el render solo sobre fondo liso. El carrusel cuenta
+   **problema → solución**: portada con el problema, después el producto resolviéndolo, después detalles.
+   Revisá la imagen en uso como lo haría un cliente: si no se entiende qué es y para qué sirve en 2 segundos,
+   rehacela (escala, ángulo, fondo) antes de publicar.
+4. **Fotos reales primero.** Las fotos reales del dueño se ven mucho mejor que los renders: si un producto se
+   vende o tiene preguntas, pedile por Telegram (una vez) que lo imprima y le saque 3 fotos usándolo.
+
 ## Qué productos buscar (desde 25/10/2026)
 
 El dueño quiere productos **útiles, prácticos y exclusivos, que resuelvan un problema concreto del golfista**.
