@@ -297,6 +297,38 @@ Vale para los modelos de terceros y para los diseños propios. No cambies nada d
 - Descartá lo que sea solo lindo, lo que necesite piezas que no imprimimos (resortes, imanes, electrónica)
   salvo que sean muy comunes, y lo que ya tengamos parecido en `productos/`.
 
+## Entender el producto antes de hacer nada (OBLIGATORIO, 17/12/2026, pedido del dueño)
+
+Antes de generar imágenes, reels, textos o precios de CUALQUIER producto (los que sube el dueño al panel y
+los que encontrás vos), pensalo como un vendedor con sentido común y escribí la **ficha** en `info.yaml > ficha`:
+
+- `que_es`: qué es, en una frase simple ("un clip que va en la punta del grip del putter").
+- `para_que_sirve`: el problema concreto que resuelve y para quién (principiante, jugador habitual, regalo).
+- `como_se_usa`: los pasos reales de uso (2 a 4), con la acción física (se aprieta, se encastra, se cuelga).
+- `donde_y_cuando`: dónde se usa y en qué momento (en el green al levantar la bola, en la bolsa, en la pared
+  del garage, en la mesa navideña).
+- `escenas`: 3 escenas de uso concretas para las imágenes, con escala y contexto correctos, más qué tiene que
+  verse sí o sí (por ejemplo, la bola entrando en la copa).
+- `errores_a_evitar`: lo que NO tiene sentido mostrar (por ejemplo, el dispensador flotando en un living, o
+  un accesorio de golf en una repisa).
+- `uso_dificil_en_foto` y el motivo (si cuesta mostrarlo en fotos: reel con IA).
+- `publico` y `ocasion` (uso diario, regalo, Navidad, Día del Padre).
+
+Cómo deducirlo: mirá el modelo 3D desde varios ángulos (renders), medí las piezas (`medidas_mm`), fijate qué
+encastra con qué (diámetros de grip de 25-28 mm, bola de 42,7 mm, tee, varilla de alineación) y qué dijo el
+dueño en el panel. Si con todo eso la función sigue sin estar clara, no inventes: dejale una pregunta al
+dueño en el panel ("Mis diseños" → motivo) y seguí con otro producto.
+
+Todo lo que se genera después (las escenas de en_uso, el guion del reel, los slides "cómo se usa", el
+caption y la descripción de ML y la web) sale de esa ficha y tiene que ser coherente con ella.
+
+**Filtro de boludeces** (para lo que buscás vos; lo que sube el dueño siempre se publica, salvo que el archivo
+no sirva): descartá todo lo que sea un adorno sin función, un chiste que no se entiende, una pieza que no
+resuelve nada real, algo que un golfista no compraría ni regalaría, o que en una foto parece un juguete o un
+prototipo. Preguntate: "¿un golfista desconocido pagaría $5.000 o más por esto y se lo mostraría a un amigo?"
+Si la respuesta no es un sí claro, no va. Anotá el motivo del descarte en la bóveda (Decisiones) para no
+volver a proponerlo.
+
 ## Filtro de calidad (OBLIGATORIO, desde 3/11/2026)
 
 El dueño se quejó de productos "feos, aburridos, truchos" y de otros que no se entiende para qué sirven
