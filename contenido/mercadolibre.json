@@ -1605,10 +1605,10 @@
     },
     "posa-palos-para-el-green": {
       "codigo": 28,
-      "estado": "error",
+      "estado": "publicado",
       "pack": 3,
-      "categoria": "MLA1347",
-      "categoria_nombre": "Golf > Otros",
+      "categoria": "MLA2549",
+      "categoria_nombre": "Golf > Palos y Sets > Putters",
       "calculo": [
         {
           "pack": 1,
@@ -1656,7 +1656,10 @@
       "fecha": "2026-12-15",
       "sha_fotos": "29e5ab1285926b0645a2b3550964d28ae51d2f9d",
       "intentos": 3,
-      "desde": 1797307181
+      "desde": 1797307181,
+      "item_id": "MLA2398064027",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-2398064027-posa-palos-para-el-green-golf-pack-x3-impreso-3d-negro-_JM",
+      "status_ml": "paused"
     }
   }
 }
