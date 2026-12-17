@@ -9,11 +9,13 @@
 <meta property="og:description" content="Accesorios de golf impresos en 3D. Diseños propios y personalizados.">
 <meta name="theme-color" content="#016040">
 <link rel="icon" href="img/logo.png">
+<link rel="preload" as="image" href="img/carpi/cuerpo.webp">
 <style>
 @font-face { font-family: "Montserrat"; src: url("Montserrat.ttf") format("truetype"); font-weight: 100 900; font-display: swap; }
 :root {
   --verde: #016040; --verde-2: #0c8052; --verde-oscuro: #01271c;
   --crema: #f4f1ea; --crema-2: #ebe5d8; --tinta: #14231c; --gris: #5b6b63;
+  --acento: {{ACENTO}}; --acento-2: {{ACENTO2}};
   --radio: 22px; --sombra: 0 18px 40px -18px rgba(1, 39, 28, .35);
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -97,8 +99,8 @@ h2 { font-size: clamp(30px, 4vw, 46px); letter-spacing: -.03em; line-height: 1.0
 .foto img { position: absolute; inset: 9%; width: 82%; height: 82%; object-fit: contain; transition: transform .25s ease-out, opacity .3s;
   filter: drop-shadow(0 18px 18px rgba(1, 39, 28, .22)); will-change: transform; }
 .foto img.cambiando { opacity: 0; }
-.insignias { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; z-index: 2; }
-.insignia { font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px;
+.insignias { position: absolute; top: 12px; left: 12px; right: 12px; display: flex; flex-wrap: wrap; gap: 6px; z-index: 2; }
+.insignia { white-space: nowrap; font-size: 11px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px;
   background: var(--verde); color: #fff; }
 .insignia.amarilla { background: #ffe600; color: #2d3277; }
 .cuerpo { padding: 16px 6px 6px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
@@ -110,7 +112,7 @@ h2 { font-size: clamp(30px, 4vw, 46px); letter-spacing: -.03em; line-height: 1.0
 .colores button:hover { transform: scale(1.15); }
 .colores button.activo { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--tinta); }
 .colores small { font-size: 12px; color: var(--gris); margin-left: 4px; text-transform: capitalize; }
-.pie-tarjeta { margin-top: auto; padding-top: 6px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pie-tarjeta { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
 .precio { font-weight: 800; font-size: 16px; }
 .precio small { display: block; font-weight: 600; font-size: 12px; color: var(--gris); }
 
@@ -135,9 +137,78 @@ footer .contenedor { display: flex; justify-content: space-between; gap: 16px; f
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .tarjeta, .aparecer { opacity: 1; transform: none; }
 }
+
+/* ---- temporada, promo y Carpi (17/12/2026) ---- */
+.aviso-promo { background: var(--acento); color: #fff; text-align: center; font-weight: 700; font-size: 14px; padding: 10px 16px; }
+.aviso-promo b { display: inline-block; white-space: nowrap; background: rgba(255, 255, 255, .18); padding: 2px 9px; border-radius: 999px; margin-left: 6px; }
+.guirnalda { height: 10px; background-image: radial-gradient(circle, var(--acento) 3.5px, transparent 4px),
+  radial-gradient(circle, var(--acento-2) 3.5px, transparent 4px), radial-gradient(circle, var(--verde-2) 3.5px, transparent 4px);
+  background-size: 66px 10px; background-position: 0 0, 22px 0, 44px 0; display: none; }
+.t-navidad .guirnalda { display: block; animation: titilar 2.4s steps(2) infinite; }
+@keyframes titilar { 50% { filter: brightness(1.35) saturate(1.3); } }
+.nieve { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; display: none; }
+.t-navidad .nieve { display: block; }
+.nieve i { position: absolute; top: -12px; width: 8px; height: 8px; border-radius: 50%; background: #fff;
+  box-shadow: 0 0 0 1px rgba(1, 96, 64, .08); opacity: .9; animation: caer linear infinite; }
+@keyframes caer { to { transform: translate3d(30px, 640px, 0); opacity: 0; } }
+.portada .rejilla { position: relative; z-index: 1; }
+.etiqueta.temporada { background: color-mix(in srgb, var(--acento) 12%, transparent); color: var(--acento); }
+.etiqueta.temporada i { background: var(--acento); }
+.escena { position: relative; }
+.carpi-heroe { position: absolute; left: -6%; bottom: 2%; width: 30%; height: auto; z-index: 3; filter: drop-shadow(0 22px 22px rgba(1, 39, 28, .25));
+  animation: saludar 5s ease-in-out infinite; transform-origin: 50% 100%; }
+@keyframes saludar { 50% { transform: rotate(-2.5deg) translateY(-4px); } }
+.globo { position: absolute; left: 0; top: 2%; z-index: 4; max-width: 62%; background: #fff; border-radius: 20px; padding: 14px 18px;
+  font-size: 14px; font-weight: 600; line-height: 1.45; box-shadow: var(--sombra); color: var(--tinta); }
+.globo b { display: block; color: var(--verde); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 4px; }
+.globo::after { content: ""; position: absolute; left: 26px; bottom: -9px; width: 18px; height: 18px; background: #fff;
+  transform: rotate(45deg); border-radius: 3px; }
+.gorro { position: absolute; z-index: 4; width: 15%; left: 7%; bottom: 33%; display: none; }
+.t-navidad .gorro { display: block; }
+.carpi-asoma { width: 86px; height: auto; flex: none; margin-bottom: -6px; }
+.titulo-carpi { display: flex; align-items: end; gap: 12px; }
+.insignia.promo { background: var(--acento); }
+.precio s { font-weight: 600; font-size: 13px; color: var(--gris); margin-right: 6px; }
+.precio .rebajado { color: var(--acento); }
+.vacio { display: none; text-align: center; padding: 40px 10px; color: var(--gris); font-weight: 600; }
+.vacio img { width: 140px; height: auto; margin: 0 auto 12px; }
+.vacio.visible { display: block; }
+.combo { margin-top: 34px; display: grid; grid-template-columns: auto 1fr auto; gap: 22px; align-items: center; background: #fff;
+  border-radius: var(--radio); padding: 20px 24px; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--acento) 35%, transparent); }
+.combo .fotos { display: flex; align-items: center; gap: 6px; font-weight: 900; font-size: 26px; color: var(--acento); }
+.combo .fotos img { width: 84px; height: 84px; object-fit: contain; }
+.combo h3 { font-size: 19px; } .combo p { color: var(--gris); font-size: 14px; margin-top: 4px; }
+@media (max-width: 760px) { .combo { grid-template-columns: 1fr; text-align: center; } .combo .fotos { justify-content: center; } }
+.resenas { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.resena { background: #fff; border-radius: 18px; padding: 20px; font-size: 15px; line-height: 1.5; }
+.resena .estrellas { color: var(--acento-2); letter-spacing: 2px; margin-bottom: 8px; }
+.resena small { display: block; margin-top: 10px; color: var(--gris); font-weight: 600; }
+.lema { display: flex; align-items: center; gap: 18px; justify-content: center; padding: 10px 0 0; }
+.lema img { width: 110px; height: auto; flex: none; }
+.lema p { font-size: clamp(20px, 2.6vw, 28px); font-weight: 800; letter-spacing: -.02em; color: var(--verde); }
+.lema small { display: block; font-size: 14px; font-weight: 600; color: var(--gris); letter-spacing: 0; margin-top: 4px; }
+.carpi-idea { position: absolute; right: 4%; top: 8%; width: min(260px, 24%); height: auto; z-index: 1;
+  filter: drop-shadow(0 20px 24px rgba(0, 0, 0, .35)); }
+@media (max-width: 760px) { .carpi-idea { display: none; } }
+.flotante { position: fixed; right: 16px; bottom: 16px; z-index: 30; display: flex; align-items: center; gap: 0;
+  background: var(--verde); color: #fff; border-radius: 999px; padding: 6px 18px 6px 6px; font-weight: 700; font-size: 14px;
+  box-shadow: 0 14px 30px -10px rgba(1, 39, 28, .6); transition: transform .2s; }
+.flotante:hover { transform: translateY(-3px); }
+.flotante img { width: 46px; height: 46px; border-radius: 50%; background: var(--crema); object-fit: cover; object-position: 50% 12%; margin-right: 10px; }
+@media (max-width: 860px) {
+  .escena { max-width: 440px; width: 100%; margin: 0 auto; }
+  .carpi-heroe { width: 38%; left: 0; }
+  .portada { padding-top: 28px; }
+  .portada .rejilla { gap: 24px; }
+  .escena { order: -1; max-width: 330px; }
+  .vitrina .nombre { left: auto; right: 0; transform: none; font-size: 12px; }
+  .globo { font-size: 13px; max-width: 70%; }
+}
+@media (max-width: 480px) { .flotante span { display: none; } .flotante { padding: 6px; } .flotante img { margin: 0; } }
 </style>
 </head>
-<body>
+<body class="t-{{TEMPORADA}}">
+<div class="aviso-promo" id="aviso-promo" hidden></div>
 <header>
   <div class="contenedor barra">
     <a class="marca" href="#"><img src="img/logo.png" alt="">GolfCraft3D</a>
@@ -148,21 +219,27 @@ footer .contenedor { display: flex; justify-content: space-between; gap: 16px; f
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>{{USUARIO}}</a>
     </nav>
   </div>
+  <div class="guirnalda" aria-hidden="true"></div>
 </header>
 
 <main>
   <div class="portada">
+    <div class="nieve" id="nieve" aria-hidden="true"></div>
     <div class="contenedor rejilla">
       <div class="aparecer">
-        <span class="etiqueta"><i></i>Impreso en 3D · a pedido</span>
-        <h1>Accesorios de golf, <em>a tu medida.</em></h1>
+        <span class="etiqueta temporada"><i></i>{{ETIQUETA}}</span>
+        <h1>{{TITULO}}</h1>
         <p class="bajada">Diseños útiles para tu juego, impresos en 3D en el color que elijas. Comprá en Mercado Libre o traenos tu idea y la hacemos realidad.</p>
         <div class="acciones">
           <a class="boton principal" href="#productos">Ver productos</a>
           <a class="boton claro" href="#personalizados">Quiero algo personalizado</a>
         </div>
       </div>
-      <div class="vitrina aparecer" id="vitrina"><div class="halo"></div><span class="nombre" id="vitrina-nombre"></span></div>
+      <div class="escena aparecer">
+        <div class="vitrina" id="vitrina"><div class="halo"></div><span class="nombre" id="vitrina-nombre"></span></div>
+        <div class="globo"><b>Carpi · GolfCraft3D</b>{{CARPI_FRASE}}</div>
+        <img class="carpi-heroe" src="img/carpi/cuerpo.webp" width="336" height="520" alt="Carpi, el carpincho golfista de GolfCraft3D">
+      </div>
     </div>
   </div>
 
@@ -171,10 +248,19 @@ footer .contenedor { display: flex; justify-content: space-between; gap: 16px; f
   <section id="productos">
     <div class="contenedor">
       <div class="titulo-seccion aparecer">
-        <h2>Productos</h2>
+        <div class="titulo-carpi"><img class="carpi-asoma" src="img/carpi/pulgar.webp" alt="" width="86" height="86" loading="lazy"><h2>Productos</h2></div>
         <div class="filtros" id="filtros"></div>
       </div>
       <div class="grilla" id="grilla"></div>
+      <div class="vacio" id="vacio"><img src="img/carpi/sorprendido.webp" alt="" loading="lazy">Uy, acá todavía no hay nada. Escribinos y lo diseñamos.</div>
+      <div id="combo"></div>
+    </div>
+  </section>
+
+  <section id="resenas" style="padding-top:0" hidden>
+    <div class="contenedor">
+      <div class="titulo-seccion"><div class="titulo-carpi"><img class="carpi-asoma" src="img/carpi/contento.webp" alt="" width="86" height="86" loading="lazy"><h2>Lo que dicen</h2></div></div>
+      <div class="resenas" id="lista-resenas"></div>
     </div>
   </section>
 
@@ -191,11 +277,14 @@ footer .contenedor { display: flex; justify-content: space-between; gap: 16px; f
         </div>
         <a class="boton ml" href="{{DM}}" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Escribinos por DM</a>
+        <img class="carpi-idea" src="img/carpi/contento.webp" alt="" loading="lazy" width="260" height="260">
       </div>
     </div>
   </section>
 </main>
 
+<div class="contenedor lema aparecer"><img src="img/carpi/tranquilo.webp" alt="" loading="lazy" width="110" height="110"><p>"El swing se hace con calma."<small>Carpi, el carpincho golfista de GolfCraft3D</small></p></div>
+<a class="flotante" id="flotante" href="{{CONTACTO}}" target="_blank" rel="noopener"><img src="img/carpi/contento.webp" alt=""><span>¿Dudas? Escribinos</span></a>
 <footer>
   <div class="contenedor">
     <span>© {{ANIO}} GolfCraft3D · Accesorios de golf impresos en 3D</span>
@@ -205,6 +294,7 @@ footer .contenedor { display: flex; justify-content: space-between; gap: 16px; f
 
 <script>
 const PRODUCTOS = {{PRODUCTOS}};
+const EXTRA = {{EXTRA}};
 const DM = "{{DM}}";
 const $ = s => document.querySelector(s);
 
@@ -224,7 +314,7 @@ function rotar() {
 if (fotosVitrina.length) { rotar(); setInterval(rotar, 3200); }
 
 // ---- cinta ----
-const frases = ["Impreso en 3D", "10 colores", "Diseños propios", "Comprá en Mercado Libre", "Personalizados a tu medida", "Envíos a todo el país"];
+const frases = EXTRA.promo ? [EXTRA.promo.frase, ...EXTRA.temporada.cinta] : EXTRA.temporada.cinta;
 $("#cinta").innerHTML = [...frases, ...frases].map(f => `<span>${f}</span>`).join("");
 
 // ---- filtros ----
@@ -235,19 +325,21 @@ $("#filtros").addEventListener("click", e => {
   document.querySelectorAll("#filtros button").forEach(x => x.classList.toggle("activo", x === b));
   document.querySelectorAll(".tarjeta").forEach(t =>
     t.classList.toggle("oculta", b.dataset.c !== "Todos" && t.dataset.c !== b.dataset.c));
+  $("#vacio").classList.toggle("visible", !document.querySelector(".tarjeta:not(.oculta)"));
 });
 
 // ---- tarjetas ----
 const esc = s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 $("#grilla").innerHTML = PRODUCTOS.map(p => {
   const c0 = p.colores[0]?.nombre || "";
-  const insignias = [p.ml ? '<span class="insignia amarilla">En Mercado Libre</span>' : "",
+  const insignias = [p.promo ? `<span class="insignia promo">${esc(p.promo.etiqueta || "Promo")}</span>` : "",
+                     p.ml ? '<span class="insignia amarilla">En Mercado Libre</span>' : "",
                      p.propio ? '<span class="insignia">Diseño propio</span>' : "",
                      p.nuevo ? '<span class="insignia">Nuevo</span>' : ""].join("");
   const boton = p.ml
     ? `<a class="boton ml chico" href="${esc(p.ml)}" target="_blank" rel="noopener">Comprar en Mercado Libre</a>`
     : `<a class="boton principal chico" href="${DM}" target="_blank" rel="noopener">Pedir por DM</a>`;
-  const precio = p.ml && p.precio ? `<span class="precio">${p.precio}<small>${p.pack > 1 ? "Pack x" + p.pack : "Unidad"}</small></span>`
+  const precio = p.ml && p.precio ? `<span class="precio">${p.precio_antes ? `<s>${p.precio_antes}</s><span class="rebajado">${p.precio}</span>` : p.precio}<small>${p.promo ? "Hasta el " + p.promo.hasta + " · " : ""}${p.pack > 1 ? "Pack x" + p.pack : "Unidad"}</small></span>`
                                   : `<span class="precio"><small>A pedido · 10 colores</small></span>`;
   return `<article class="tarjeta" data-c="${esc(p.categoria)}">
     <div class="foto"><div class="insignias">${insignias}</div>
@@ -260,6 +352,34 @@ $("#grilla").innerHTML = PRODUCTOS.map(p => {
       <div class="pie-tarjeta">${precio}${boton}</div>
     </div></article>`;
 }).join("");
+
+$("#vacio").classList.toggle("visible", !PRODUCTOS.length);
+
+// ---- promo grande: aviso arriba y combo de regalo ----
+if (EXTRA.promo) {
+  const a = $("#aviso-promo"); a.hidden = false;
+  a.innerHTML = `${esc(EXTRA.promo.frase)} <b>hasta el ${EXTRA.promo.hasta}</b>`;
+  const combo = EXTRA.promo.combo.map(s => PRODUCTOS.find(p => p.slug === s)).filter(p => p && p.colores.length);
+  if (combo.length === 2) $("#combo").innerHTML = `<div class="combo aparecer">
+    <div class="fotos"><img src="img/${combo[0].slug}/${combo[0].colores[0].nombre}.webp" alt="" loading="lazy">+<img src="img/${combo[1].slug}/${combo[1].colores[0].nombre}.webp" alt="" loading="lazy"></div>
+    <div><h3>Combo regalo: ${esc(combo[0].nombre)} + ${esc(combo[1].nombre)}</h3><p>Pedí los dos juntos por mensaje y te armamos un precio especial de ${esc(EXTRA.promo.nombre)}.</p></div>
+    <a class="boton principal chico" href="${EXTRA.contacto}" target="_blank" rel="noopener">Quiero el combo</a></div>`;
+}
+
+// ---- reseñas (cuando haya) ----
+if (EXTRA.resenas.length) {
+  $("#resenas").hidden = false;
+  $("#lista-resenas").innerHTML = EXTRA.resenas.map(r => `<div class="resena"><div class="estrellas">${"★".repeat(r.estrellas || 5)}</div>
+    ${esc(r.texto)}<small>${esc(r.producto || "")}</small></div>`).join("");
+}
+
+// ---- nieve (solo en Navidad, liviana) ----
+if (document.body.classList.contains("t-navidad") && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  $("#nieve").innerHTML = Array.from({ length: 26 }, () => {
+    const t = 3 + Math.random() * 3;
+    return `<i style="left:${Math.random() * 100}%;width:${t}px;height:${t}px;animation-duration:${7 + Math.random() * 8}s;animation-delay:${-Math.random() * 12}s"></i>`;
+  }).join("");
+}
 
 // cambiar de color
 document.querySelectorAll(".colores").forEach(fila => fila.addEventListener("click", e => {

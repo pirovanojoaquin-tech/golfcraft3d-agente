@@ -98,10 +98,65 @@ def productos(salida):
             "ml": p.get("link") if en_ml else None,
             "pack": p.get("pack") if en_ml else None,
             "precio": precio(fila["precio"]) if en_ml and fila else None,
+            "destacado": bool(info.get("destacado")),
         })
+        con_promo(lista[-1], p if en_ml else {}, fila)
     # primero lo que se puede comprar en Mercado Libre, después lo nuevo
-    lista.sort(key=lambda x: (x["ml"] is None, not x["nuevo"], x["nombre"]))
+    # (y las que están en promo o destacadas, arriba de todo)
+    lista.sort(key=lambda x: (x["ml"] is None, not x.get("promo"), not x["destacado"], not x["nuevo"], x["nombre"]))
     return lista
+
+
+def con_promo(producto, p, fila):
+    """Precio tachado y cinta "promo" si el producto está en una promo activa (agente/promos.py)."""
+    from .promos import activa_para
+    pr = activa_para(producto["slug"])
+    if not pr:
+        return
+    producto["promo"] = {"nombre": pr["nombre"], "frase": pr.get("frase", ""), "tipo": pr["tipo"],
+                         "hasta": time.strftime("%d/%m", time.strptime(pr["hasta"], "%Y-%m-%d"))}
+    aviso = next((a for a in pr.get("avisos", []) if a["slug"] == producto["slug"] and a.get("precio_promo")
+                  and p.get("pack") == a["pack"] and a.get("modo") != "error"), None)
+    if aviso and fila:
+        producto["precio_antes"] = precio(aviso["precio_base"])
+        producto["precio"] = precio(aviso["precio_promo"])
+        producto["promo"]["etiqueta"] = f"-{round((1 - aviso['precio_promo'] / aviso['precio_base']) * 100)}%"
+    elif pr["tipo"] == "mayorista":
+        producto["promo"]["etiqueta"] = "2+ con descuento"
+
+
+CARPI = {  # imagen de Carpi en la web -> archivo (las que tienen el logo de la marca)
+    "cuerpo": "assets/mascota/web/carpi-cuerpo.png", "tres-cuartos": "assets/mascota/web/carpi-tres-cuartos.png",
+    "contento": "assets/mascota/recortes/carpi-contento.png", "pulgar": "assets/mascota/recortes/carpi-pulgar.png",
+    "sorprendido": "assets/mascota/recortes/carpi-sorprendido.png", "tranquilo": "assets/mascota/recortes/carpi-tranquilo.png",
+}
+
+
+def extras(salida):
+    """Carpi, temporada, promo grande y reseñas para la plantilla."""
+    from . import temporada
+    from .promos import cargar as promos_activas
+    for nombre, ruta in CARPI.items():
+        if (RAIZ / ruta).exists():
+            im = Image.open(RAIZ / ruta)
+            im.thumbnail((640, 640), Image.LANCZOS)
+            (salida / "img" / "carpi").mkdir(parents=True, exist_ok=True)
+            im.save(salida / "img" / "carpi" / f"{nombre}.webp", "WEBP", quality=84, method=6)
+    clave, t = temporada.actual()
+    grande = next((p for p in promos_activas().get("activas", []) if p.get("tamanio") == "grande"), None)
+    promo = None
+    if grande:
+        promo = {"nombre": grande["nombre"], "frase": grande.get("frase", ""),
+                 "hasta": time.strftime("%d/%m", time.strptime(grande["hasta"], "%Y-%m-%d")),
+                 "combo": [s for s in grande.get("combo", []) if s]}
+    resenas = []
+    archivo = RAIZ / "contenido" / "resenas.json"  # [{"texto", "producto", "estrellas"}], sin nombres de compradores
+    if archivo.exists():
+        resenas = json.loads(archivo.read_text(encoding="utf-8"))[:6]
+    whatsapp = CONFIG["marca"].get("whatsapp")  # número con código de país, sin + (si el dueño lo agrega)
+    return {"temporada": {"clave": clave, **t}, "promo": promo, "resenas": resenas,
+            "contacto": f"https://wa.me/{whatsapp}" if whatsapp else DM,
+            "contacto_tipo": "WhatsApp" if whatsapp else "Instagram"}
 
 
 def generar(salida):
@@ -114,7 +169,13 @@ def generar(salida):
     shutil.copy(RAIZ / "assets" / "logo-blanco.png", salida / "img" / "logo-blanco.png")
     shutil.copy(RAIZ / "assets" / "fonts" / "Montserrat.ttf", salida / "Montserrat.ttf")
     html = PLANTILLA.read_text(encoding="utf-8")
+    extra = extras(salida)
+    t = extra["temporada"]
     html = (html.replace("{{PRODUCTOS}}", json.dumps(datos, ensure_ascii=False).replace("</", "<\\/"))
+                .replace("{{EXTRA}}", json.dumps(extra, ensure_ascii=False).replace("</", "<\\/"))
+                .replace("{{TEMPORADA}}", t["clave"]).replace("{{ACENTO}}", t["acento"]).replace("{{ACENTO2}}", t["acento2"])
+                .replace("{{TITULO}}", t["titulo"]).replace("{{ETIQUETA}}", escape(t["etiqueta"]))
+                .replace("{{CARPI_FRASE}}", escape(t["carpi"])).replace("{{CONTACTO}}", escape(extra["contacto"]))
                 .replace("{{DM}}", escape(DM))
                 .replace("{{IG}}", escape(f"https://instagram.com/{USUARIO_IG}"))
                 .replace("{{USUARIO}}", escape(CONFIG["marca"]["usuario"]))

@@ -13,6 +13,10 @@ on:
       - "contenido/calendario.json"
       - "agente/tienda.py"
       - "agente/plantillas/tienda.html"
+      - "agente/temporada.py"
+      - "contenido/promos.json"
+  schedule:
+    - cron: "11 3 * * *"   # 0:11 Argentina: cambia sola la temporada y terminan las promos vencidas
   workflow_dispatch:
 
 permissions:
