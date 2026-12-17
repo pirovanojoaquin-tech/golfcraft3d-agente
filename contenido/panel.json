@@ -1,9 +1,9 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-17 09:15",
+   "actualizado": "2026-12-17 09:18",
    "hoy": "2026-12-17",
-   "commit": "98a8a1c",
+   "commit": "6ae45cf",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
@@ -1471,6 +1471,7 @@
   "precios": {
    "produccion": {
     "precio_kg_filamento": 40000,
+    "costo_kg_filamento": 34000,
     "multiplicador": 3,
     "redondeo": 100,
     "impresoras": [
