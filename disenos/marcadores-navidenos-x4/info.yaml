@@ -1,0 +1,7 @@
+nombre: Marcadores de bola navideños x4
+descripcion: Pack de 4 marcadores de 25 mm con copo, estrella, pino y campana en relieve, en dos colores. Para marcar la bola en el green y para regalar en el amigo invisible del club.
+problema: Marcar la bola con una moneda o un tee que se pierde; y no saber qué regalar en el amigo invisible del club.
+inspiracion: Los marcadores de bola con diseños de temporada. Diseño propio en 2 colores (AMS), moneda con borde para que el motivo no se gaste.
+piezas:
+  - cuerpo.scad
+  - {archivo: motivos.scad, color: blanco}

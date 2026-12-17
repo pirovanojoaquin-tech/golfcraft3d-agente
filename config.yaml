@@ -8,6 +8,69 @@ marca:
   color_texto: "#14231C"
   cta: "Escribinos por DM"
 
+# Paletas de temporada (17/12/2026, pedido del dueño): el diseño de cada post toma la de su fecha.
+# El logo y el nombre de la marca no cambian. `combos`: [fondo, texto, acento] con nombres de `colores`
+# (o marca / crema / blanco). Cada día se elige una combinación distinta a la del día anterior.
+# `adorno`: nieve, sol u hojas (se dibujan sutiles sobre los fondos de color). Rangos MM-DD (pueden cruzar el año).
+temporadas:
+  - nombre: fiestas            # Navidad, Año Nuevo y Reyes
+    desde: "12-01"
+    hasta: "01-06"
+    adorno: nieve
+    colores: {rojo: "#B3121F", verde: "#0E5A3A", dorado: "#D9A93A", nieve: "#FBF7F0", noche: "#14202E", vino: "#6E0F1A"}
+    combos:
+      - [rojo, nieve, dorado]
+      - [verde, nieve, dorado]
+      - [noche, nieve, dorado]
+      - [vino, nieve, dorado]
+      - [marca, nieve, rojo]
+      - [nieve, rojo, verde]
+      - [nieve, verde, rojo]
+  - nombre: verano
+    desde: "01-07"
+    hasta: "03-20"
+    adorno: sol
+    colores: {sol: "#F2A900", cielo: "#1279C2", agua: "#008F8C", arena: "#F7EEDD", noche: "#0E2233", coral: "#E8604C"}
+    combos:
+      - [cielo, blanco, sol]
+      - [agua, blanco, sol]
+      - [coral, blanco, arena]
+      - [noche, arena, sol]
+      - [marca, blanco, sol]
+      - [arena, noche, coral]
+  - nombre: otono
+    desde: "03-21"
+    hasta: "06-20"
+    adorno: hojas
+    colores: {terracota: "#B5532A", mostaza: "#D99A1E", oliva: "#5C6B2E", hueso: "#F5EDE0", cafe: "#2E2019"}
+    combos:
+      - [terracota, hueso, mostaza]
+      - [oliva, hueso, mostaza]
+      - [cafe, hueso, terracota]
+      - [marca, hueso, mostaza]
+      - [hueso, cafe, terracota]
+  - nombre: invierno           # incluye el Día del Padre (3er domingo de junio)
+    desde: "06-21"
+    hasta: "09-20"
+    colores: {azul: "#1D3557", petroleo: "#21525C", arena: "#EFE7DA", cobre: "#C27C46", grafito: "#23262B"}
+    combos:
+      - [azul, arena, cobre]
+      - [petroleo, arena, cobre]
+      - [grafito, arena, cobre]
+      - [marca, arena, cobre]
+      - [arena, azul, cobre]
+  - nombre: primavera
+    desde: "09-21"
+    hasta: "11-30"
+    colores: {pasto: "#3E8E41", lila: "#7A5BA6", rosa: "#E06C8A", limon: "#F4E285", blanco_roto: "#FAF8F2", noche: "#1B2430"}
+    combos:
+      - [pasto, blanco_roto, limon]
+      - [lila, blanco_roto, limon]
+      - [rosa, blanco_roto, noche]
+      - [noche, blanco_roto, limon]
+      - [marca, blanco_roto, limon]
+      - [blanco_roto, noche, rosa]
+
 # Hora (Argentina) de cada publicación del día.
 # El workflow de GitHub corre unos minutos después de cada horario
 # y publica todo lo que esté pendiente para hoy con hora <= ahora.

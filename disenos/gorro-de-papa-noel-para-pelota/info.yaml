@@ -1,0 +1,8 @@
+nombre: Gorro de Papá Noel para tu pelota de golf
+descripcion: Gorrito de Papá Noel que se calza a presión en cualquier pelota de golf y la convierte en adorno para el árbol. Banda y pompón blancos, argolla para colgar.
+problema: La pelota del hoyo en uno o de un torneo especial queda guardada en un cajón; así cuelga en el árbol todas las fiestas (y es un regalo chico para el amigo invisible del club).
+inspiracion: Los adornos navideños con gorrito de Papá Noel. Diseño propio en 2 colores (AMS), con dedos flexibles para que la pelota entre a presión.
+piezas:
+  - cuerpo.scad
+  - {archivo: piel.scad, color: blanco}
+  - {archivo: pelota.scad, color: blanco, foto: true}

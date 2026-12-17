@@ -1,0 +1,8 @@
+nombre: Caja de regalo para 3 pelotas de golf
+descripcion: Caja con tapa, cinta y moño en relieve para regalar 3 pelotas (y unos tees). Ya es el envoltorio, y después queda para guardar pelotas, tees y marcador en la bolsa o el auto.
+problema: Regalar pelotas sueltas queda pobre y envolverlas es un lío; la caja ya es el envoltorio y después sigue sirviendo.
+inspiracion: Los packs de regalo de 3 pelotas de las tiendas de golf. Diseño propio en 2 colores (AMS), caja y tapa sin soportes.
+piezas:
+  - cuerpo.scad
+  - {archivo: cinta.scad, color: blanco}
+  - {archivo: pelotas.scad, color: blanco, foto: true}

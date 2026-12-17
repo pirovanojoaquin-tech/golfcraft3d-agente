@@ -1,4 +1,19 @@
-"""Plantillas visuales de GolfCraft3D (carrusel 1080x1350 e historias 1080x1920)."""
+"""Plantillas visuales de la marca (carrusel 1080x1350 e historias 1080x1920).
+
+Desde el 17/12/2026 (pedido del dueño: "siempre lo mismo, muy feo") el diseño cambia todos los días:
+- **Paleta de temporada** (`config.yaml > temporadas`): según la fecha del post (Navidad y fiestas: rojo, verde,
+  dorado y nieve; verano, etc.). El logo y el nombre de la marca no cambian.
+- **Tema del día** (`elegir_tema`): estilo de portada (foto a sangre, tarjeta flotante, collage, arco, polaroid,
+  revista), fondo (degradé, liso, rayas, puntos, luces), tipografía del título, marco y cierre. Dos días seguidos
+  nunca comparten portada, colores, fondo ni tipografía. `planificar.py` guarda el tema usado en el calendario.
+- La portada del feed **siempre es una foto del producto en uso**: la placa de solo texto con tildes ya no existe
+  (`slide_info` ahora es una lista de beneficios con el producto al lado y solo va en el medio del carrusel).
+
+Sin `aplicar(tema)` se usa el tema de marca (verde/crema de siempre): así lo usan reel.py y fotos_ml.py.
+"""
+import datetime as dt
+import math
+import random
 import re
 from pathlib import Path
 
@@ -11,6 +26,7 @@ CONFIG = yaml.safe_load((RAIZ / "config.yaml").read_text(encoding="utf-8"))
 
 POST = (1080, 1350)
 HISTORIA = (1080, 1920)
+MARCA = CONFIG["marca"]["nombre"]
 
 
 def _hex(c):
@@ -18,7 +34,7 @@ def _hex(c):
     return tuple(int(c[i:i + 2], 16) for i in (0, 2, 4))
 
 
-VERDE = _hex(CONFIG["marca"]["color_principal"])
+VERDE = _hex(CONFIG["marca"]["color_principal"])   # color principal de la marca (en Impronta es azul)
 CREMA = _hex(CONFIG["marca"]["color_claro"])
 TEXTO = _hex(CONFIG["marca"]["color_texto"])
 BLANCO = (255, 255, 255)
@@ -26,9 +42,33 @@ USUARIO = CONFIG["marca"]["usuario"]
 CTA = CONFIG["marca"]["cta"]
 
 
-def fuente(tamanio, peso=700):
-    f = ImageFont.truetype(str(ASSETS / "fonts" / "Montserrat.ttf"), tamanio)
-    f.set_variation_by_axes([peso])
+# ---------- Tipografías ----------
+# Montserrat (de siempre) + Playfair/DM Serif (serif elegante), Oswald (condensada), Archivo Black (impacto)
+# y Pacifico (manuscrita, solo títulos cortos). Todas con licencia OFL (assets/fonts/LICENCIAS.md).
+
+_FUENTES = {
+    "sans": ("Montserrat.ttf", True),
+    "serif": ("PlayfairDisplay.ttf", True),
+    "serif2": ("DMSerifDisplay-Regular.ttf", False),
+    "condensada": ("Oswald.ttf", True),
+    "impacto": ("ArchivoBlack-Regular.ttf", False),
+    "script": ("Pacifico-Regular.ttf", False),
+}
+
+
+def fuente(tamanio, peso=700, familia="sans"):
+    archivo, variable = _FUENTES.get(familia, _FUENTES["sans"])
+    ruta = ASSETS / "fonts" / archivo
+    if not ruta.exists():
+        ruta, variable = ASSETS / "fonts" / "Montserrat.ttf", True
+    f = ImageFont.truetype(str(ruta), tamanio)
+    if variable:
+        try:
+            ejes = f.get_variation_axes()
+            peso = max(ejes[0]["minimum"], min(ejes[0]["maximum"], peso))
+            f.set_variation_by_axes([peso])
+        except (OSError, IndexError, KeyError):
+            pass
     return f
 
 
@@ -41,6 +81,129 @@ def cargar_foto(ruta):
     return ImageOps.exif_transpose(Image.open(ruta)).convert("RGB")
 
 
+# ---------- Paletas de temporada y tema del día ----------
+
+def _mmdd(fecha):
+    return fecha.strftime("%m-%d")
+
+
+def temporada(fecha=None):
+    """Temporada de config.yaml que contiene la fecha (los rangos pueden cruzar el año: 12-01 a 01-06)."""
+    fecha = fecha or dt.date.today()
+    if isinstance(fecha, str):
+        fecha = dt.date.fromisoformat(fecha)
+    hoy = _mmdd(fecha)
+    for t in CONFIG.get("temporadas", []):
+        desde, hasta = t["desde"], t["hasta"]
+        dentro = desde <= hoy <= hasta if desde <= hasta else (hoy >= desde or hoy <= hasta)
+        if dentro:
+            return t
+    return None
+
+
+def _combos(temp):
+    """Combinaciones (fondo, texto, acento) de la temporada, más las de la marca."""
+    marca = [{"nombre": "marca", "fondo": VERDE, "texto": BLANCO, "acento": CREMA},
+             {"nombre": "marca-claro", "fondo": CREMA, "texto": VERDE, "acento": VERDE}]
+    if not temp:
+        return marca
+    col = {k: _hex(v) for k, v in temp["colores"].items()}
+    col.update({"marca": VERDE, "crema": CREMA, "blanco": BLANCO})
+    return [{"nombre": "-".join(c), "fondo": col[c[0]], "texto": col[c[1]], "acento": col[c[2]]}
+            for c in temp["combos"]]
+
+
+def _claro(c):
+    return (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2]) > 150
+
+
+PORTADAS = ["sangre", "tarjeta", "collage", "arco", "polaroid", "revista"]
+FONDOS = ["radial", "liso", "rayas", "puntos", "luces"]
+TITULOS = ["sans", "serif", "condensada", "impacto", "serif2"]
+CIERRES = ["centro", "dividido", "cinta"]
+
+
+def tema_marca():
+    return {"nombre": "marca", "temporada": None, "portada": "sangre", "fondo": "radial", "titulo": "sans",
+            "cierre": "centro", "combo": 0, "claro": 1}
+
+
+def elegir_tema(fecha, anteriores=()):
+    """Tema visual del día. `anteriores`: temas de los días previos (el último es el de ayer).
+
+    Nunca repite con el día anterior la portada, la combinación de colores, el fondo, la tipografía ni el cierre,
+    y evita las portadas de los últimos 4 días. Es determinístico por fecha (rehacer un plan da lo mismo).
+    """
+    fecha = fecha if isinstance(fecha, dt.date) else dt.date.fromisoformat(str(fecha))
+    temp = temporada(fecha)
+    combos = _combos(temp)
+    rnd = random.Random(fecha.isoformat() + MARCA)
+    ayer = anteriores[-1] if anteriores else {}
+    recientes = [a.get("portada") for a in anteriores[-4:]]
+
+    def elegir(opciones, clave, evitar=()):
+        libres = [o for o in opciones if o != ayer.get(clave) and o not in evitar] or \
+                 [o for o in opciones if o != ayer.get(clave)] or list(opciones)
+        return rnd.choice(libres)
+
+    oscuros = [i for i, c in enumerate(combos) if not _claro(c["fondo"])]
+    claros = [i for i, c in enumerate(combos) if _claro(c["fondo"])]
+    combo = elegir(oscuros or list(range(len(combos))), "combo")
+    tema = {
+        "nombre": "", "temporada": temp["nombre"] if temp else None,
+        "portada": elegir(PORTADAS, "portada", recientes),
+        "fondo": elegir(FONDOS, "fondo"),
+        "titulo": elegir(TITULOS, "titulo"),
+        "cierre": elegir(CIERRES, "cierre"),
+        "combo": combo,
+        "claro": elegir(claros, "claro") if claros else combo,
+    }
+    tema["nombre"] = f"{tema['portada']}·{combos[combo]['nombre']}·{tema['fondo']}·{tema['titulo']}"
+    return tema
+
+
+TEMA = tema_marca()
+_TEMP = None
+_COMBOS = _combos(None)
+
+
+def aplicar(tema, fecha=None):
+    """Activa un tema (lo usan todas las plantillas hasta el próximo `aplicar`)."""
+    global TEMA, _TEMP, _COMBOS
+    TEMA = dict(tema_marca(), **(tema or {}))
+    _TEMP = temporada(fecha) if fecha else None
+    if TEMA.get("temporada") and not _TEMP:
+        _TEMP = next((t for t in CONFIG.get("temporadas", []) if t["nombre"] == TEMA["temporada"]), None)
+    _COMBOS = _combos(_TEMP)
+    TEMA["combo"] = min(TEMA["combo"], len(_COMBOS) - 1)
+    TEMA["claro"] = min(TEMA["claro"], len(_COMBOS) - 1)
+
+
+def combo(tono=None):
+    """Colores para un tono: "verde"/"oscuro" = combinación principal del día, "crema"/"claro" = la clara."""
+    return _COMBOS[TEMA["claro"] if tono in ("crema", "claro") else TEMA["combo"]]
+
+
+def _suave(c, fondo, t=0.25):
+    return tuple(round(c[i] + (fondo[i] - c[i]) * t) for i in range(3))
+
+
+def fuente_titulo(tamanio, texto=""):
+    fam = TEMA.get("titulo", "sans")
+    if fam == "script" and len(limpiar(texto)) > 26:
+        fam = "serif"
+    peso = {"sans": 800, "serif": 800, "condensada": 700}.get(fam, 400)
+    f = fuente(tamanio, peso, fam)
+    return f
+
+
+def _titulo_txt(texto):
+    """Las tipografías condensada e impacto van en mayúsculas."""
+    return limpiar(texto).upper() if TEMA.get("titulo") in ("condensada", "impacto") else texto
+
+
+# ---------- Utilidades de texto ----------
+
 def _borde_suave(foto, y, hacia):
     """True si cerca del borde la foto casi no cambia (fondo de estudio): se puede estirar sin que se note."""
     a = foto.crop((0, y, foto.width, y + 1)).resize((32, 1)).getdata()
@@ -49,33 +212,34 @@ def _borde_suave(foto, y, hacia):
 
 
 def encajar(foto, tamanio):
-    """Mete la foto entera en `tamanio`.
-
-    Si sobran franjas arriba/abajo y el fondo de la foto es liso cerca del borde (renders de estudio),
-    estira la última fila de píxeles de cada lado; si no, rellena con la foto desenfocada.
-    """
+    """Mete la foto entera en `tamanio` (si sobra, estira el fondo liso o rellena con la foto desenfocada)."""
     w, h = tamanio
     escala = min(w / foto.width, h / foto.height)
     chica = foto.resize((round(foto.width * escala), round(foto.height * escala)), Image.LANCZOS)
     x0, y0 = (w - chica.width) // 2, (h - chica.height) // 2
     alto_abajo = h - y0 - chica.height
     if chica.width == w and y0 > 0 and _borde_suave(chica, 0, 1) and _borde_suave(chica, chica.height - 1, -1):
-        fondo = Image.new("RGB", tamanio)
-        fondo.paste(chica.crop((0, 0, w, 1)).resize((w, y0)), (0, 0))
-        fondo.paste(chica.crop((0, chica.height - 1, w, chica.height)).resize((w, alto_abajo)), (0, y0 + chica.height))
+        fondo_ = Image.new("RGB", tamanio)
+        fondo_.paste(chica.crop((0, 0, w, 1)).resize((w, y0)), (0, 0))
+        fondo_.paste(chica.crop((0, chica.height - 1, w, chica.height)).resize((w, alto_abajo)), (0, y0 + chica.height))
     else:
-        fondo = ImageOps.fit(foto, tamanio, Image.LANCZOS).filter(ImageFilter.GaussianBlur(40))
-        fondo = Image.blend(fondo, Image.new("RGB", tamanio, (0, 0, 0)), 0.15)
-    fondo.paste(chica, (x0, y0))
-    return fondo
+        fondo_ = ImageOps.fit(foto, tamanio, Image.LANCZOS).filter(ImageFilter.GaussianBlur(40))
+        fondo_ = Image.blend(fondo_, Image.new("RGB", tamanio, (0, 0, 0)), 0.15)
+    fondo_.paste(chica, (x0, y0))
+    return fondo_
+
+
+def llenar(foto, tamanio, foco=(0.5, 0.5)):
+    """Recorta la foto para llenar `tamanio` (sin franjas), centrada en `foco`."""
+    return ImageOps.fit(foto, tamanio, Image.LANCZOS, centering=foco)
 
 
 _EMOJIS = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200D]")
 
 
 def limpiar(texto):
-    """Quita emojis: Montserrat no los tiene y saldrían como cuadraditos (en el caption sí van)."""
-    return re.sub(r"[ \t]{2,}", " ", _EMOJIS.sub("", texto)).strip()
+    """Quita emojis: las tipografías no los tienen y saldrían como cuadraditos (en el caption sí van)."""
+    return re.sub(r"[ \t]{2,}", " ", _EMOJIS.sub("", str(texto))).strip()
 
 
 def _lineas(draw, texto, f, ancho_max):
@@ -95,220 +259,224 @@ def _lineas(draw, texto, f, ancho_max):
     return lineas
 
 
-def texto_bloque(draw, xy, texto, f, color, ancho_max, interlineado=1.2, centrado=False):
+def _alto_linea(f, interlineado):
+    """Alto de línea: las tipografías con letras más altas que Montserrat (Playfair, Pacifico) piden más aire."""
+    asc, desc = f.getmetrics()
+    return round(f.size * interlineado * max(1.0, (asc + desc) / (1.22 * f.size)))
+
+
+def texto_bloque(draw, xy, texto, f, color, ancho_max, interlineado=1.2, centrado=False, derecha=False):
     """Dibuja texto con salto de línea automático. Devuelve la y final."""
     x, y = xy
-    alto = round(f.size * interlineado)
+    alto = _alto_linea(f, interlineado)
     for linea in _lineas(draw, texto, f, ancho_max):
-        dx = (ancho_max - draw.textlength(linea, font=f)) / 2 if centrado else 0
+        ancho = draw.textlength(linea, font=f)
+        dx = (ancho_max - ancho) / 2 if centrado else (ancho_max - ancho if derecha else 0)
         draw.text((x + dx, y), linea, font=f, fill=color)
         y += alto
     return y
 
 
 def alto_texto(draw, texto, f, ancho_max, interlineado=1.2):
-    return len(_lineas(draw, texto, f, ancho_max)) * round(f.size * interlineado)
+    return len(_lineas(draw, texto, f, ancho_max)) * _alto_linea(f, interlineado)
 
 
-def ajustar_fuente(draw, texto, ancho_max, alto_max, inicial, minimo=40, peso=800, interlineado=1.15):
+def ajustar_fuente(draw, texto, ancho_max, alto_max, inicial, minimo=40, peso=800, interlineado=1.15, familia="sans"):
     """Achica la fuente hasta que el texto entre en la caja."""
     tam = inicial
     while tam > minimo:
-        f = fuente(tam, peso)
+        f = fuente(tam, peso, familia)
         if len(_lineas(draw, texto, f, ancho_max)) * tam * interlineado <= alto_max:
             return f
         tam -= 4
-    return fuente(minimo, peso)
+    return fuente(minimo, peso, familia)
 
 
-def pastilla(draw, xy, texto, f, fondo, color, pad=(28, 14), centro=False):
+def ajustar_titulo(draw, texto, ancho_max, alto_max, inicial, minimo=44, interlineado=1.1):
+    """Como ajustar_fuente, con la tipografía de títulos del tema del día."""
+    tam = inicial
+    while tam > minimo:
+        f = fuente_titulo(tam, texto)
+        if alto_texto(draw, texto, f, ancho_max, interlineado) <= alto_max:
+            return f
+        tam -= 4
+    return fuente_titulo(minimo, texto)
+
+
+def pastilla(draw, xy, texto, f, fondo_, color, pad=(28, 14), centro=False):
     x, y = xy
     texto = limpiar(texto)
     w = draw.textlength(texto, font=f) + pad[0] * 2
     h = f.size + pad[1] * 2
     if centro:
         x -= w / 2
-    draw.rounded_rectangle((x, y, x + w, y + h), radius=h / 2, fill=fondo)
+    draw.rounded_rectangle((x, y, x + w, y + h), radius=h / 2, fill=fondo_)
     draw.text((x + pad[0], y + pad[1] - f.size * 0.08), texto, font=f, fill=color)
     return y + h
 
 
-def _degradado_inferior(im, desde, opacidad=210):
+def _degradado(im, desde, color=(0, 0, 0), opacidad=220, hacia="abajo"):
+    """Degradé de `color` desde la fila `desde` hasta el borde (abajo o arriba)."""
     w, h = im.size
     capa = Image.new("L", (1, h), 0)
-    for y in range(desde, h):
-        capa.putpixel((0, y), round(opacidad * (y - desde) / (h - desde)))
+    for y in range(h):
+        if hacia == "abajo" and y >= desde:
+            capa.putpixel((0, y), round(opacidad * ((y - desde) / (h - desde)) ** 0.8))
+        elif hacia == "arriba" and y <= desde:
+            capa.putpixel((0, y), round(opacidad * ((desde - y) / desde) ** 0.8))
     capa = capa.resize((w, h))
-    negro = Image.new("RGB", (w, h), (0, 0, 0))
-    return Image.composite(negro, im, capa)
+    return Image.composite(Image.new("RGB", (w, h), color), im.convert("RGB"), capa)
 
 
-# ---------- Carrusel (1080x1350) ----------
+def _degradado_inferior(im, desde, opacidad=210):
+    return _degradado(im, desde, (0, 0, 0), opacidad)
 
-def slide_portada(foto, titulo, subtitulo=None, etiqueta=None):
-    im = encajar(foto, POST)
-    im = _degradado_inferior(im, 700)
+
+def _sombra(lienzo, caja, radio=40, desenfoque=30, opacidad=110, desplazamiento=(0, 18)):
+    x0, y0, x1, y1 = caja
+    capa = Image.new("RGBA", lienzo.size, (0, 0, 0, 0))
+    ImageDraw.Draw(capa).rounded_rectangle((x0 + desplazamiento[0], y0 + desplazamiento[1],
+                                            x1 + desplazamiento[0], y1 + desplazamiento[1]),
+                                           radius=radio, fill=(0, 0, 0, opacidad))
+    lienzo.alpha_composite(capa.filter(ImageFilter.GaussianBlur(desenfoque)))
+
+
+def _mascara_redondeada(tamanio, radio):
+    m = Image.new("L", tamanio, 0)
+    ImageDraw.Draw(m).rounded_rectangle((0, 0, tamanio[0] - 1, tamanio[1] - 1), radius=radio, fill=255)
+    return m
+
+
+def _mascara_arco(tamanio):
+    w, h = tamanio
+    m = Image.new("L", tamanio, 0)
+    d = ImageDraw.Draw(m)
+    d.ellipse((0, 0, w - 1, w - 1), fill=255)
+    d.rectangle((0, w // 2, w - 1, h - 1), fill=255)
+    return m
+
+
+def _marca_chica(im, x, y, color, ancho_logo=70, derecha=False):
+    """Logo + nombre de la marca (la identidad no cambia con el tema)."""
+    l = logo(ancho_logo, blanco=_claro(color))  # texto claro => logo blanco
     d = ImageDraw.Draw(im)
-    if etiqueta:
-        pastilla(d, (60, 60), etiqueta.upper(), fuente(30, 700), VERDE, BLANCO)
-    y_texto = 1350 - 90
-    f_sub = fuente(38, 500)
-    if subtitulo:
-        lineas_sub = _lineas(d, subtitulo, f_sub, 960)
-        y_texto -= len(lineas_sub) * round(38 * 1.25)
-    f_tit = ajustar_fuente(d, titulo, 960, 320, 92)
-    n = len(_lineas(d, titulo, f_tit, 960))
-    y = y_texto - n * round(f_tit.size * 1.1) - 10
-    y = texto_bloque(d, (60, y), titulo, f_tit, BLANCO, 960, 1.1)
-    if subtitulo:
-        texto_bloque(d, (60, y + 10), subtitulo, f_sub, (235, 235, 235), 960, 1.25)
+    f = fuente(32, 800)
+    ancho = l.width + 16 + d.textlength(MARCA, font=f)
+    if derecha:
+        x = x - ancho
+    im.alpha_composite(l, (round(x), round(y))) if im.mode == "RGBA" else im.paste(l, (round(x), round(y)), l)
+    d.text((x + l.width + 16, y + l.height / 2), MARCA, font=f, fill=color, anchor="lm")
+
+
+# ---------- Fondos y adornos de temporada ----------
+
+def _adornos(im, intensidad=1.0, zona=None):
+    """Nieve (fiestas), destellos o sol, según la temporada. `zona`: caja donde dibujar (por defecto todo)."""
+    tipo = (_TEMP or {}).get("adorno")
+    if not tipo:
+        return im
+    w, h = im.size
+    x0, y0, x1, y1 = zona or (0, 0, w, h)
+    capa = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(capa)
+    rnd = random.Random(f"{w}{h}{TEMA.get('nombre')}")
+    if tipo == "nieve":
+        for _ in range(int(90 * intensidad)):
+            x, y, r = rnd.uniform(x0, x1), rnd.uniform(y0, y1), rnd.choice([3, 4, 5, 6, 8, 10])
+            d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 255, 255, rnd.randint(70, 170)))
+        for _ in range(int(7 * intensidad)):
+            _copo(d, rnd.uniform(x0, x1), rnd.uniform(y0, y1), rnd.choice([18, 24, 30]), (255, 255, 255, 120))
+        capa = capa.filter(ImageFilter.GaussianBlur(0.8))
+    elif tipo == "sol":
+        for _ in range(int(40 * intensidad)):
+            x, y, r = rnd.uniform(x0, x1), rnd.uniform(y0, y1), rnd.choice([6, 10, 16, 26])
+            d.ellipse((x - r, y - r, x + r, y + r), fill=(255, 236, 170, rnd.randint(30, 80)))
+        capa = capa.filter(ImageFilter.GaussianBlur(4))
+    elif tipo == "hojas":
+        for _ in range(int(30 * intensidad)):
+            x, y, r = rnd.uniform(x0, x1), rnd.uniform(y0, y1), rnd.choice([8, 12, 18])
+            d.ellipse((x - r, y - r * 0.5, x + r, y + r * 0.5), fill=(230, 150, 60, rnd.randint(40, 90)))
+    out = im.convert("RGBA")
+    out.alpha_composite(capa)
+    return out
+
+
+def _copo(d, x, y, r, color, ancho=3):
+    for k in range(6):
+        a = math.pi / 3 * k
+        x1, y1 = x + r * math.cos(a), y + r * math.sin(a)
+        d.line((x, y, x1, y1), fill=color, width=ancho)
+        for t in (0.55,):
+            bx, by = x + r * t * math.cos(a), y + r * t * math.sin(a)
+            for s in (-1, 1):
+                b = a + s * math.pi / 4
+                d.line((bx, by, bx + r * 0.3 * math.cos(b), by + r * 0.3 * math.sin(b)), fill=color, width=ancho)
+
+
+def _fondo_base(tamanio, color, estilo):
+    w, h = tamanio
+    claro = tuple(min(255, round(c * 1.22 + 14)) for c in color)
+    oscuro = tuple(round(c * 0.62) for c in color)
+    if estilo in ("radial", "luces"):
+        chico = Image.new("RGB", (w // 8, h // 8))
+        cx, cy = chico.width / 2, chico.height * 0.42
+        rmax = (chico.width ** 2 + chico.height ** 2) ** 0.5 / 1.6
+        px = chico.load()
+        for y in range(chico.height):
+            for x in range(chico.width):
+                t = min(1.0, ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5 / rmax)
+                px[x, y] = tuple(round(claro[i] + (oscuro[i] - claro[i]) * t) for i in range(3))
+        im = chico.resize(tamanio, Image.BICUBIC).convert("RGBA")
+    else:
+        im = Image.new("RGBA", tamanio, color + (255,))
+    capa = Image.new("RGBA", tamanio, (0, 0, 0, 0))
+    d = ImageDraw.Draw(capa)
+    tinta = (255, 255, 255, 16) if not _claro(color) else (0, 0, 0, 12)
+    if estilo == "rayas":
+        for x in range(-h, w + h, 70):
+            d.polygon([(x, 0), (x + 30, 0), (x + 30 + h, h), (x + h, h)], fill=tinta)
+    elif estilo == "puntos":
+        paso = 46
+        for j, y in enumerate(range(-paso, h + paso, paso)):
+            for x in range(-paso + (paso // 2 if j % 2 else 0), w + paso, paso):
+                d.ellipse((x - 7, y - 7, x + 7, y + 7), fill=tinta)
+    elif estilo == "luces":
+        rnd = random.Random(f"luces{w}{h}")
+        acento = combo()["acento"]
+        for _ in range(26):
+            x, y, r = rnd.uniform(0, w), rnd.uniform(0, h), rnd.uniform(30, 110)
+            d.ellipse((x - r, y - r, x + r, y + r), fill=acento + (rnd.randint(18, 45),))
+        capa = capa.filter(ImageFilter.GaussianBlur(18))
+    im.alpha_composite(capa)
     return im
 
 
-def slide_foto(foto):
-    return encajar(foto, POST)
-
-
-def slide_info(titulo, items):
-    im = Image.new("RGB", POST, CREMA)
-    d = ImageDraw.Draw(im)
-    l = logo(110)
-    im.paste(l, (60, 60), l)
-    f_tit = ajustar_fuente(d, titulo, 960, 300, 84)
-    f = fuente(48, 500)
-    # centramos verticalmente el bloque título + items entre el logo y el pie
-    alto = alto_texto(d, titulo, f_tit, 960, 1.1) + 60 + sum(alto_texto(d, i, f, 870, 1.25) + 40 for i in items)
-    y = max(230, 200 + (1030 - alto) // 2)
-    y = texto_bloque(d, (60, y), titulo, f_tit, VERDE, 960, 1.1) + 60
-    for item in items:
-        d.ellipse((60, y + 6, 110, y + 56), fill=VERDE)
-        d.line((72, y + 31, 82, y + 42, 98, y + 20), fill=BLANCO, width=7, joint="curve")
-        y = texto_bloque(d, (140, y), item, f, TEXTO, 870, 1.25) + 40
-    d.text((60, 1350 - 100), USUARIO, font=fuente(34, 700), fill=VERDE)
+def fondo(tamanio, tono="verde"):
+    """Fondo del tema del día ("verde"/"oscuro" = color principal; "crema"/"claro" = el claro), con adornos."""
+    c = combo(tono)
+    im = _fondo_base(tamanio, c["fondo"], TEMA.get("fondo", "radial"))
+    if not _claro(c["fondo"]):
+        im = _adornos(im, 0.8)
     return im
 
 
-def slide_cta(producto=None):
-    im = Image.new("RGB", POST, VERDE)
-    d = ImageDraw.Draw(im)
-    l = logo(300, blanco=True)
-    im.paste(l, ((1080 - l.width) // 2, 230), l)
-    y = 230 + l.height + 90
-    # `producto` ya trae el artículo: "el regulador de tee", "la pelota secreta"
-    titulo = f"¿Querés {producto}?" if producto else "¿Lo querés?"
-    f_tit = ajustar_fuente(d, titulo, 940, 250, 84)
-    y = texto_bloque(d, (70, y), titulo, f_tit, BLANCO, 940, 1.1, centrado=True) + 40
-    y = pastilla(d, (540, y), CTA, fuente(46, 800), BLANCO, VERDE, pad=(44, 22), centro=True) + 60
-    texto_bloque(d, (70, y), "Diseños únicos y personalizados\nImpreso en 3D", fuente(36, 500),
-                 (210, 230, 220), 940, 1.35, centrado=True)
-    d.text((540, 1350 - 90), USUARIO, font=fuente(36, 700), fill=BLANCO, anchor="mm")
-    return im
-
-
-# ---------- Historias (1080x1920) ----------
-# Zonas seguras: Instagram tapa ~250px arriba y ~300px abajo.
-
-def _tarjeta(foto, tamanio, radio=48):
-    t = ImageOps.fit(foto, tamanio, Image.LANCZOS) if abs(foto.width / foto.height - tamanio[0] / tamanio[1]) < 0.25 \
-        else encajar(foto, tamanio)
-    mascara = Image.new("L", tamanio, 0)
-    ImageDraw.Draw(mascara).rounded_rectangle((0, 0, *tamanio), radius=radio, fill=255)
-    return t, mascara
-
-
-def historia_foto(foto, titulo, subtitulo=None, etiqueta=None):
-    im = Image.new("RGB", HISTORIA, CREMA)
-    d = ImageDraw.Draw(im)
-    l = logo(90)
-    im.paste(l, (70, 260), l)
-    d.text((180, 305), "GolfCraft3D", font=fuente(40, 800), fill=VERDE, anchor="lm")
-    if etiqueta:
-        f = fuente(30, 700)
-        w = d.textlength(etiqueta.upper(), font=f) + 56
-        pastilla(d, (1010 - w, 280), etiqueta.upper(), f, VERDE, BLANCO)
-    tarjeta, mascara = _tarjeta(foto, (900, 900))
-    im.paste(tarjeta, (90, 390), mascara)
-    y = 390 + 900 + 40
-    f_tit = ajustar_fuente(d, titulo, 900, 150, 66)
-    y = texto_bloque(d, (90, y), titulo, f_tit, TEXTO, 900, 1.1)
-    if subtitulo:
-        y = texto_bloque(d, (90, y + 8), subtitulo, fuente(36, 500), (70, 85, 78), 900, 1.25)
-    # el botón va debajo del texto, sin entrar en la zona que tapa Instagram (últimos ~300px)
-    pastilla(d, (540, min(y + 30, 1920 - 300 - 80)), f"{CTA} → {USUARIO}", fuente(34, 700), VERDE, BLANCO,
-             pad=(40, 22), centro=True)
-    return im
-
-
-def historia_texto(titulo, texto, etiqueta=None):
-    im = Image.new("RGB", HISTORIA, VERDE)
-    d = ImageDraw.Draw(im)
-    l = logo(240, blanco=True)
-    f_eti = fuente(36, 700)
-    f_tit = ajustar_fuente(d, titulo, 920, 420, 110)
-    f_txt = ajustar_fuente(d, texto, 920, 520, 60, minimo=36, peso=500, interlineado=1.3)
-    # centramos verticalmente todo el bloque entre las zonas seguras (260..1560)
-    alto = (l.height + 70 + (f_eti.size + 28 + 60 if etiqueta else 0)
-            + alto_texto(d, titulo, f_tit, 920, 1.1) + 60 + alto_texto(d, texto, f_txt, 920, 1.3))
-    y = max(260, 260 + (1300 - alto) // 2)
-    im.paste(l, ((1080 - l.width) // 2, y), l)
-    y += l.height + 70
-    if etiqueta:
-        y = pastilla(d, (540, y), etiqueta.upper(), f_eti, BLANCO, VERDE, centro=True) + 60
-    y = texto_bloque(d, (80, y), titulo, f_tit, BLANCO, 920, 1.1, centrado=True) + 60
-    texto_bloque(d, (80, y), texto, f_txt, (225, 238, 230), 920, 1.3, centrado=True)
-    d.text((540, 1920 - 330), f"{CTA} · {USUARIO}", font=fuente(34, 700), fill=BLANCO, anchor="mm")
-    return im
-
-
-def guardar(im, ruta):
-    ruta = Path(ruta)
-    ruta.parent.mkdir(parents=True, exist_ok=True)
-    im.convert("RGB").save(ruta, "JPEG", quality=92, optimize=True, progressive=False)
-    return ruta
-
-
-# ---------- Estilo "catálogo": producto sin fondo sobre fondos de marca ----------
-# Usa los PNG transparentes de productos/<slug>/fotos/png/ (los genera agente/renders.py).
+# ---------- Producto sin fondo ----------
 
 VERDE_CLARO = (12, 128, 82)
 VERDE_OSCURO = (1, 52, 35)
 CREMA_CLARO = (252, 249, 242)
 CREMA_OSCURO = (232, 224, 208)
-CLAROS = {"blanco", "amarillo", "cian", "piel", "gris"}
+CLAROS = {"blanco", "amarillo", "cian", "piel", "gris", "crema", "dorado"}
 
 
 def tono_para(color):
-    """Fondo que contrasta con el color del producto."""
+    """Fondo que contrasta con el color del producto: productos claros sobre el color del día, oscuros sobre el claro."""
     return "verde" if color in CLAROS else "crema"
-
-
-def fondo(tamanio, tono="verde"):
-    """Degradé radial de marca con textura sutil de hoyuelos de pelota de golf."""
-    w, h = tamanio
-    claro, oscuro = (VERDE_CLARO, VERDE_OSCURO) if tono == "verde" else (CREMA_CLARO, CREMA_OSCURO)
-    chico = Image.new("RGB", (w // 8, h // 8))
-    cx, cy, rmax = chico.width / 2, chico.height * 0.42, (chico.width ** 2 + chico.height ** 2) ** 0.5 / 1.6
-    px = chico.load()
-    for y in range(chico.height):
-        for x in range(chico.width):
-            t = min(1.0, ((x - cx) ** 2 + (y - cy) ** 2) ** 0.5 / rmax)
-            px[x, y] = tuple(round(claro[i] + (oscuro[i] - claro[i]) * t) for i in range(3))
-    im = chico.resize(tamanio, Image.BICUBIC).convert("RGBA")
-    capa = Image.new("RGBA", tamanio, (0, 0, 0, 0))
-    d = ImageDraw.Draw(capa)
-    tinta = (255, 255, 255, 14) if tono == "verde" else (1, 96, 64, 12)
-    paso = 46
-    for j, y in enumerate(range(-paso, h + paso, paso)):
-        for x in range(-paso + (paso // 2 if j % 2 else 0), w + paso, paso):
-            d.ellipse((x - 9, y - 9, x + 9, y + 9), fill=tinta)
-    im.alpha_composite(capa)
-    return im
 
 
 def recortar(png):
     """Recorta el PNG transparente al contorno del producto (y su sombra)."""
     im = Image.open(png).convert("RGBA") if not isinstance(png, Image.Image) else png.copy()
-    # desvanece los bordes del render para que una sombra que llega al borde no quede cortada
     w, h = im.size
     borde = max(1, w // 12)
     mascara = Image.new("L", (w, h), 255)
@@ -321,16 +489,13 @@ def recortar(png):
 
 
 def pegar(lienzo, png, caja, abajo=False):
-    """Pega el producto escalado dentro de caja=(x, y, w, h), centrado (o apoyado abajo).
-
-    Se encuadra por el contorno del producto; la sombra suave puede salirse un poco de la caja.
-    """
+    """Pega el producto escalado dentro de caja=(x, y, w, h), centrado (o apoyado abajo)."""
     prod = recortar(png)
     nucleo = prod.getchannel("A").point(lambda a: 255 if a > 150 else 0).getbbox() or (0, 0, *prod.size)
     nx, ny, nw, nh = nucleo[0], nucleo[1], nucleo[2] - nucleo[0], nucleo[3] - nucleo[1]
     x, y, w, h = caja
     esc = min(w / nw, h / nh)
-    prod = prod.resize((round(prod.width * esc), round(prod.height * esc)), Image.LANCZOS)
+    prod = prod.resize((max(1, round(prod.width * esc)), max(1, round(prod.height * esc))), Image.LANCZOS)
     px = x + (w - nw * esc) / 2 - nx * esc
     py = (y + h - nh * esc if abajo else y + (h - nh * esc) / 2) - ny * esc
     capa = Image.new("RGBA", lienzo.size, (0, 0, 0, 0))
@@ -339,13 +504,17 @@ def pegar(lienzo, png, caja, abajo=False):
 
 
 def _colores_texto(tono):
-    return (BLANCO, (214, 236, 224)) if tono == "verde" else (VERDE, (70, 85, 78))
+    c = combo(tono)
+    return c["texto"], _suave(c["texto"], c["fondo"], 0.22)
 
 
 def sellos(d, y, textos, tono, ancho=1080):
     """Fila de sellos centrada (ej: IMPRESO EN 3D · 10 COLORES · A PEDIDO)."""
     f = fuente(28, 800)
-    fondo_s, letra = ((255, 255, 255), VERDE) if tono == "verde" else (VERDE, BLANCO)
+    c = combo(tono)
+    fondo_s, letra = c["acento"], c["fondo"]
+    if abs(sum(fondo_s) - sum(letra)) < 150:
+        fondo_s, letra = c["texto"], c["fondo"]
     anchos = [d.textlength(limpiar(t).upper(), font=f) + 52 for t in textos]
     x = (ancho - sum(anchos) - 16 * (len(textos) - 1)) / 2
     for t, a in zip(textos, anchos):
@@ -356,63 +525,290 @@ def sellos(d, y, textos, tono, ancho=1080):
 SELLOS = ["Impreso en 3D", "10 colores", "A pedido"]
 
 
+def _etiqueta(d, xy, texto, tono="verde", centro=False, tam=30):
+    c = combo(tono)
+    fondo_e, letra = c["acento"], c["fondo"]
+    if abs(sum(fondo_e) - sum(letra)) < 150:
+        fondo_e, letra = c["texto"], c["fondo"]
+    return pastilla(d, xy, limpiar(texto).upper(), fuente(tam, 800), fondo_e, letra, centro=centro)
+
+
+# ---------- Portadas (siempre con la foto del producto en uso) ----------
+
+def slide_portada(foto, titulo, subtitulo=None, etiqueta=None, extras=(), estilo=None):
+    """Portada del carrusel con el estilo del tema del día.
+
+    foto: imagen en uso (PIL). extras: hasta 2 renders sin fondo (rutas PNG) para collage/tarjeta.
+    """
+    estilo = estilo or TEMA.get("portada", "sangre")
+    fn = {"sangre": _portada_sangre, "tarjeta": _portada_tarjeta, "collage": _portada_collage,
+          "arco": _portada_arco, "polaroid": _portada_polaroid, "revista": _portada_revista}[estilo]
+    return fn(foto, titulo, subtitulo, etiqueta, list(extras)).convert("RGB")
+
+
+def _portada_sangre(foto, titulo, subtitulo, etiqueta, extras):
+    c = combo("verde")
+    im = llenar(foto, POST, (0.5, 0.45)).convert("RGBA")
+    im = _degradado(im, 640, tuple(round(v * 0.55) for v in c["fondo"]), 235).convert("RGBA")
+    im = _degradado(im, 220, (0, 0, 0), 120, "arriba").convert("RGBA")
+    d = ImageDraw.Draw(im)
+    _marca_chica(im, 60, 52, BLANCO)
+    if etiqueta:
+        _etiqueta(d, (1020 - d.textlength(limpiar(etiqueta).upper(), font=fuente(30, 800)) - 56, 60), etiqueta)
+    f_sub = fuente(38, 500)
+    y_fin = 1350 - 80
+    if subtitulo:
+        y_fin -= alto_texto(d, subtitulo, f_sub, 960, 1.25) + 14
+    titulo = _titulo_txt(titulo)
+    f_tit = ajustar_titulo(d, titulo, 960, 330, 104)
+    y = y_fin - alto_texto(d, titulo, f_tit, 960, 1.08)
+    d.rectangle((60, y - 34, 180, y - 26), fill=c["acento"])
+    y = texto_bloque(d, (60, y), titulo, f_tit, BLANCO, 960, 1.08)
+    if subtitulo:
+        texto_bloque(d, (60, y + 14), subtitulo, f_sub, (238, 238, 238), 960, 1.25)
+    return im
+
+
+def _portada_tarjeta(foto, titulo, subtitulo, etiqueta, extras):
+    c = combo("verde")
+    im = fondo(POST, "verde")
+    d = ImageDraw.Draw(im)
+    _marca_chica(im, 540 - 150, 50, c["texto"])
+    caja = (70, 140, 1010, 900)
+    _sombra(im, caja, 44)
+    tarjeta = llenar(foto, (caja[2] - caja[0], caja[3] - caja[1]))
+    im.paste(tarjeta, caja[:2], _mascara_redondeada(tarjeta.size, 44))
+    if etiqueta:
+        _etiqueta(d, (540, caja[3] - 30), etiqueta, centro=True, tam=32)
+    titulo = _titulo_txt(titulo)
+    f_tit = ajustar_titulo(d, titulo, 940, 230, 92)
+    y = texto_bloque(d, (70, 960), titulo, f_tit, c["texto"], 940, 1.08, centrado=True)
+    if subtitulo:
+        texto_bloque(d, (70, y + 10), subtitulo, fuente(36, 500), _suave(c["texto"], c["fondo"]), 940, 1.25,
+                     centrado=True)
+    return im
+
+
+def _portada_collage(foto, titulo, subtitulo, etiqueta, extras):
+    c, cl = combo("verde"), combo("claro")
+    im = Image.new("RGBA", POST, c["fondo"] + (255,))
+    im = _adornos(im, 0.6)
+    d = ImageDraw.Draw(im)
+    gap = 14
+    grande = (gap, gap, 690, 960)
+    im.paste(llenar(foto, (grande[2] - grande[0], grande[3] - grande[1])), grande[:2],
+             _mascara_redondeada((grande[2] - grande[0], grande[3] - grande[1]), 28))
+    celdas = [(690 + gap, gap, 1080 - gap, 487 - gap // 2), (690 + gap, 487 + gap // 2, 1080 - gap, 960)]
+    tonos = [cl["fondo"], c["acento"]]
+    for n, caja in enumerate(celdas):
+        tam = (caja[2] - caja[0], caja[3] - caja[1])
+        celda = _fondo_base(tam, tonos[n], "radial")
+        if n < len(extras) and extras[n]:
+            pegar(celda, extras[n], (24, 24, tam[0] - 48, tam[1] - 48))
+        else:
+            celda = llenar(foto, tam, (0.3 + 0.4 * n, 0.5)).convert("RGBA")
+        im.paste(celda.convert("RGB"), caja[:2], _mascara_redondeada(tam, 28))
+    if etiqueta:
+        _etiqueta(d, (40, 40), etiqueta)
+    titulo = _titulo_txt(titulo)
+    f_tit = ajustar_titulo(d, titulo, 960, 200, 88)
+    y = texto_bloque(d, (60, 1000), titulo, f_tit, c["texto"], 960, 1.06)
+    if subtitulo:
+        texto_bloque(d, (60, y + 8), subtitulo, fuente(34, 500), _suave(c["texto"], c["fondo"]), 700, 1.25)
+    _marca_chica(im, 1020, 1350 - 95, c["texto"], 56, derecha=True)
+    return im
+
+
+def _portada_arco(foto, titulo, subtitulo, etiqueta, extras):
+    c = combo("verde")
+    im = fondo(POST, "verde")
+    d = ImageDraw.Draw(im)
+    titulo = _titulo_txt(titulo)
+    f_tit = ajustar_titulo(d, titulo, 960, 210, 86)
+    y = texto_bloque(d, (60, 70), titulo, f_tit, c["texto"], 960, 1.06, centrado=True)
+    if subtitulo:
+        y = texto_bloque(d, (60, y + 6), subtitulo, fuente(34, 500), _suave(c["texto"], c["fondo"]), 960, 1.25,
+                         centrado=True)
+    top = max(y + 36, 300)
+    ancho = 760
+    alto = 1350 - 130 - top
+    x0 = (1080 - ancho) // 2
+    # el arco (semicírculo arriba) con un filete del color de acento
+    borde = _mascara_arco((ancho + 24, alto + 24))
+    im.paste(Image.new("RGB", borde.size, c["acento"]), (x0 - 12, top - 12), borde)
+    im.paste(llenar(foto, (ancho, alto)), (x0, top), _mascara_arco((ancho, alto)))
+    d = ImageDraw.Draw(im)
+    if etiqueta:
+        _etiqueta(d, (540, top + alto - 40), etiqueta, centro=True, tam=32)
+    _marca_chica(im, 540 - 150, 1350 - 95, c["texto"], 56)
+    return im
+
+
+def _portada_polaroid(foto, titulo, subtitulo, etiqueta, extras):
+    c = combo("verde")
+    im = fondo(POST, "verde")
+    d = ImageDraw.Draw(im)
+    titulo = _titulo_txt(titulo)
+    f_tit = ajustar_titulo(d, titulo, 960, 220, 92)
+    y = texto_bloque(d, (60, 60), titulo, f_tit, c["texto"], 960, 1.06, centrado=True)
+    top = max(y + 30, 260)
+    lado = min(760, 1350 - 260 - top)
+    marco = Image.new("RGBA", (lado + 60, lado + 190), (252, 250, 245, 255))
+    marco.paste(llenar(foto, (lado, lado)), (30, 30))
+    dm = ImageDraw.Draw(marco)
+    texto_pie = subtitulo or etiqueta or ""
+    if texto_pie:
+        f = fuente(46, 400, "script")
+        if dm.textlength(limpiar(texto_pie), font=f) > lado:
+            f = ajustar_fuente(dm, texto_pie, lado, 110, 42, 26, 600)
+        texto_bloque(dm, (30, lado + 60), texto_pie, f, (60, 60, 60), lado, 1.15, centrado=True)
+    angulo = -3.5 if hash(titulo) % 2 else 3.5
+    rot = marco.rotate(angulo, resample=Image.BICUBIC, expand=True)
+    sombra = Image.new("RGBA", rot.size, (0, 0, 0, 0))
+    sombra.putalpha(rot.getchannel("A").point(lambda a: 110 if a else 0))
+    px = (1080 - rot.width) // 2
+    im.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(22)), (px + 8, top + 22))
+    im.alpha_composite(rot, (px, top))
+    d = ImageDraw.Draw(im)
+    if etiqueta and subtitulo:
+        _etiqueta(d, (px + rot.width - 260, top - 10), etiqueta, tam=28)
+    _marca_chica(im, 540 - 150, 1350 - 80, c["texto"], 50)
+    return im
+
+
+def _portada_revista(foto, titulo, subtitulo, etiqueta, extras):
+    c = combo("verde")
+    im = Image.new("RGBA", POST, c["fondo"] + (255,))
+    alto_foto = 850
+    im.paste(llenar(foto, (1080, alto_foto), (0.5, 0.5)), (0, 0))
+    im = _adornos(im, 0.5, (0, alto_foto, 1080, 1350))
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, alto_foto, 1080, alto_foto + 10), fill=c["acento"])
+    _marca_chica(im, 60, 50, BLANCO)
+    if etiqueta:
+        _etiqueta(d, (60, alto_foto - 90), etiqueta)
+    titulo = _titulo_txt(titulo)
+    f_tit = ajustar_titulo(d, titulo, 960, 270, 110, minimo=50, interlineado=1.0)
+    y = texto_bloque(d, (60, alto_foto + 46), titulo, f_tit, c["texto"], 960, 1.0)
+    if subtitulo:
+        texto_bloque(d, (60, y + 30), subtitulo, fuente(34, 600), c["acento"] if not _claro(c["fondo"]) else
+                     _suave(c["texto"], c["fondo"]), 960, 1.25)
+    return im
+
+
+def slide_foto(foto):
+    """Foto suelta (en el medio del carrusel), con un marco fino del color del día."""
+    c = combo("verde")
+    im = Image.new("RGBA", POST, c["fondo"] + (255,))
+    im.paste(llenar(foto, (1080 - 48, 1350 - 48)), (24, 24), _mascara_redondeada((1032, 1302), 30))
+    return im.convert("RGB")
+
+
+def slide_info(titulo, items, png=None):
+    """Beneficios (en el medio del carrusel, nunca de portada): lista numerada y el producto al costado."""
+    c = combo("claro")
+    im = _fondo_base(POST, c["fondo"], TEMA.get("fondo", "radial"))
+    d = ImageDraw.Draw(im)
+    acento = combo("verde")["fondo"]
+    titulo = _titulo_txt(titulo)
+    f_tit = ajustar_titulo(d, titulo, 960, 250, 84)
+    y = texto_bloque(d, (60, 90), titulo, f_tit, c["texto"], 960, 1.08)
+    ancho_txt = 520 if png else 860
+    f = fuente(48, 600)
+    alto_items = sum(max(alto_texto(d, i, f, ancho_txt, 1.22), 84) + 50 for i in items[:4])
+    y = max(y + 60, (1350 - alto_items) // 2 + 40)
+    for n, item in enumerate(items[:4], 1):
+        d.rounded_rectangle((60, y, 140, y + 80), radius=22, fill=acento)
+        d.text((100, y + 40), str(n), font=fuente(44, 800), fill=combo("verde")["texto"], anchor="mm")
+        y = max(texto_bloque(d, (170, y + 8), item, f, c["texto"], ancho_txt, 1.22), y + 84) + 44
+    if png:
+        pegar(im, png, (640, 360, 400, 820))
+    _marca_chica(im, 60, 1350 - 100, c["texto"], 56)
+    return im.convert("RGB")
+
+
+def slide_cta(producto=None):
+    """Cierre sin render (carruseles de varios productos)."""
+    c = combo("verde")
+    im = fondo(POST, "verde")
+    d = ImageDraw.Draw(im)
+    l = logo(300, blanco=not _claro(c["fondo"]))
+    im.alpha_composite(l, ((1080 - l.width) // 2, 230))
+    y = 230 + l.height + 90
+    titulo = f"¿Querés {producto}?" if producto else "¿Lo querés?"
+    y = texto_bloque(d, (70, y), titulo, ajustar_titulo(d, titulo, 940, 250, 84), c["texto"], 940, 1.1,
+                     centrado=True) + 40
+    y = _etiqueta(d, (540, y), CTA, centro=True, tam=46) + 60
+    texto_bloque(d, (70, y), "Diseños únicos y personalizados\nImpreso en 3D", fuente(36, 500),
+                 _suave(c["texto"], c["fondo"]), 940, 1.35, centrado=True)
+    d.text((540, 1350 - 90), USUARIO, font=fuente(36, 700), fill=c["texto"], anchor="mm")
+    return im.convert("RGB")
+
+
+# ---------- Estilo catálogo (renders sin fondo) ----------
+
 def slide_hero(png, titulo, subtitulo=None, etiqueta=None, tono="verde", sellos_txt=SELLOS):
     im = fondo(POST, tono)
     d = ImageDraw.Draw(im)
     c_tit, c_sub = _colores_texto(tono)
-    l = logo(86, blanco=(tono == "verde"))
-    im.alpha_composite(l, (60, 56))
+    _marca_chica(im, 60, 56, c_tit, 60)
     if etiqueta:
         f = fuente(30, 800)
-        w = d.textlength(limpiar(etiqueta).upper(), font=f) + 56
-        pastilla(d, (1020 - w, 70), etiqueta.upper(), f, (255, 255, 255) if tono == "verde" else VERDE,
-                 VERDE if tono == "verde" else BLANCO)
-    f_tit = ajustar_fuente(d, titulo, 960, 230, 96)
-    y = texto_bloque(d, (60, 190), titulo, f_tit, c_tit, 960, 1.05, centrado=True)
+        _etiqueta(d, (1020 - d.textlength(limpiar(etiqueta).upper(), font=f) - 56, 64), etiqueta, tono)
+    titulo = _titulo_txt(titulo)
+    f_tit = ajustar_titulo(d, titulo, 960, 230, 96)
+    y = texto_bloque(d, (60, 180), titulo, f_tit, c_tit, 960, 1.05, centrado=True)
     if subtitulo:
-        y = texto_bloque(d, (60, y + 6), subtitulo, fuente(38, 500), c_sub, 960, 1.25, centrado=True)
+        y = texto_bloque(d, (60, y + 16), subtitulo, fuente(38, 500), c_sub, 960, 1.25, centrado=True)
     pegar(im, png, (70, y + 30, 940, 1350 - 150 - (y + 30)))
-    sellos(d, 1350 - 120, sellos_txt, tono)
+    if sellos_txt:
+        sellos(d, 1350 - 120, sellos_txt, tono)
     return im.convert("RGB")
 
 
 def slide_colores(items, titulo="Elegí tu color"):
     """items: [(png, nombre_color), ...] hasta 6."""
-    im = fondo(POST, "crema")
+    c = combo("claro")
+    im = _fondo_base(POST, c["fondo"], TEMA.get("fondo", "radial"))
     d = ImageDraw.Draw(im)
-    texto_bloque(d, (60, 70), titulo, fuente(76, 800), VERDE, 960, 1.1, centrado=True)
-    texto_bloque(d, (60, 170), "10 colores de PLA disponibles", fuente(34, 500), (70, 85, 78), 960, 1.2,
-                 centrado=True)
-    cols, filas = 3, 2
+    acento = combo("verde")["fondo"]
+    titulo = _titulo_txt(titulo)
+    texto_bloque(d, (60, 60), titulo, ajustar_titulo(d, titulo, 960, 110, 76), c["texto"], 960, 1.1, centrado=True)
+    texto_bloque(d, (60, 170), "10 colores de PLA disponibles", fuente(34, 500), _suave(c["texto"], c["fondo"]), 960,
+                 1.2, centrado=True)
+    cols = 3
     cw, ch, gap, x0, y0 = 300, 440, 30, 60, 260
     for n, (png, nombre) in enumerate(items[:6]):
         cx, cy = x0 + (n % cols) * (cw + gap), y0 + (n // cols) * (ch + gap)
         tarjeta = Image.new("RGBA", (cw, ch), (0, 0, 0, 0))
-        ImageDraw.Draw(tarjeta).rounded_rectangle((0, 0, cw, ch), radius=28, fill=(255, 255, 255, 235))
+        ImageDraw.Draw(tarjeta).rounded_rectangle((0, 0, cw, ch), radius=28, fill=(255, 255, 255, 235),
+                                                  outline=acento + (255,) if n == 0 else None, width=5)
         im.alpha_composite(tarjeta, (cx, cy))
         pegar(im, png, (cx + 20, cy + 20, cw - 40, ch - 110))
-        d.text((cx + cw / 2, cy + ch - 48), nombre.capitalize(), font=fuente(34, 700), fill=VERDE, anchor="mm")
-    d.text((540, 1350 - 70), USUARIO, font=fuente(34, 700), fill=VERDE, anchor="mm")
+        d.text((cx + cw / 2, cy + ch - 48), nombre.capitalize(), font=fuente(34, 700), fill=acento, anchor="mm")
+    d.text((540, 1350 - 70), USUARIO, font=fuente(34, 700), fill=c["texto"], anchor="mm")
     return im.convert("RGB")
 
 
 def slide_medidas(png, medidas, gramos, tono="crema", titulo="Medidas reales"):
     im = fondo(POST, tono)
     d = ImageDraw.Draw(im)
+    c = combo(tono)
     c_tit, c_sub = _colores_texto(tono)
-    texto_bloque(d, (60, 80), titulo, fuente(80, 800), c_tit, 960, 1.1, centrado=True)
+    titulo = _titulo_txt(titulo)
+    texto_bloque(d, (60, 80), titulo, ajustar_titulo(d, titulo, 960, 110, 80), c_tit, 960, 1.1, centrado=True)
     pegar(im, png, (90, 220, 900, 760))
     datos = [("Largo", f"{medidas['largo']} mm"), ("Ancho", f"{medidas['ancho']} mm"),
-             ("Alto", f"{medidas['alto']} mm"), ("Peso", f"{round(gramos)} g" if gramos >= 1 else f"{gramos:.1f} g".replace(".", ","))]
+             ("Alto", f"{medidas['alto']} mm"),
+             ("Peso", f"{round(gramos)} g" if gramos >= 1 else f"{gramos:.1f} g".replace(".", ","))]
     cw, gap = 225, 20
     x = (1080 - (cw * 4 + gap * 3)) / 2
+    caja_c = combo("verde")["fondo"] if _claro(c["fondo"]) else c["acento"]
+    letra = combo("verde")["texto"] if _claro(c["fondo"]) else c["fondo"]
     for etiqueta, valor in datos:
-        caja = Image.new("RGBA", (cw, 170), (0, 0, 0, 0))
-        ImageDraw.Draw(caja).rounded_rectangle((0, 0, cw, 170), radius=24,
-                                               fill=(255, 255, 255, 40) if tono == "verde" else (1, 96, 64, 235))
-        im.alpha_composite(caja, (round(x), 1030))
-        d.text((x + cw / 2, 1080), etiqueta.upper(), font=fuente(26, 700), fill=(214, 236, 224), anchor="mm")
-        d.text((x + cw / 2, 1140), valor, font=fuente(44, 800), fill=BLANCO, anchor="mm")
+        d.rounded_rectangle((x, 1030, x + cw, 1200), radius=24, fill=caja_c)
+        d.text((x + cw / 2, 1080), etiqueta.upper(), font=fuente(26, 700), fill=letra, anchor="mm")
+        d.text((x + cw / 2, 1140), valor, font=fuente(44, 800), fill=letra, anchor="mm")
         x += cw + gap
     d.text((540, 1350 - 70), "Medidas aproximadas · " + USUARIO, font=fuente(28, 600), fill=c_sub, anchor="mm")
     return im.convert("RGB")
@@ -421,35 +817,119 @@ def slide_medidas(png, medidas, gramos, tono="crema", titulo="Medidas reales"):
 def slide_pasos(titulo, pasos, png, tono="verde"):
     im = fondo(POST, tono)
     d = ImageDraw.Draw(im)
+    c = combo(tono)
     c_tit, c_sub = _colores_texto(tono)
-    texto_bloque(d, (60, 80), titulo, ajustar_fuente(d, titulo, 960, 200, 80), c_tit, 960, 1.1)
+    titulo = _titulo_txt(titulo)
+    texto_bloque(d, (60, 80), titulo, ajustar_titulo(d, titulo, 960, 200, 80), c_tit, 960, 1.1)
     y = 300
     for n, paso in enumerate(pasos[:3], 1):
-        d.ellipse((60, y, 140, y + 80), fill=BLANCO if tono == "verde" else VERDE)
-        d.text((100, y + 40), str(n), font=fuente(48, 800), fill=VERDE if tono == "verde" else BLANCO, anchor="mm")
+        d.ellipse((60, y, 140, y + 80), fill=c["acento"])
+        d.text((100, y + 40), str(n), font=fuente(48, 800), fill=c["fondo"], anchor="mm")
         y = max(texto_bloque(d, (170, y + 10), paso, fuente(42, 600), c_tit, 850, 1.25), y + 90) + 40
     pegar(im, png, (300, y, 740, 1350 - 80 - y), abajo=True)
     return im.convert("RGB")
 
 
-def slide_cta_producto(png, producto=None, en_ml=False):
+def slide_cta_producto(png, producto=None, en_ml=False, foto=None, estilo=None):
     """Cierre del carrusel. en_ml: el producto ya se vende en Mercado Libre (link en la bio)."""
+    estilo = estilo or TEMA.get("cierre", "centro")
+    c = combo("verde")
+    titulo = f"¿Querés {producto}?" if producto else "¿Lo querés?"
+    if en_ml:
+        boton, abajo = "Comprá en Mercado Libre", "Link en la bio · Personalizados por DM"
+    else:
+        boton, abajo = CTA, "Diseños únicos y personalizados · Impreso en 3D"
+
+    def _boton(d, y):
+        if en_ml:
+            return pastilla(d, (540, y), boton, fuente(44, 800), (255, 230, 0), (45, 50, 119), pad=(44, 22),
+                            centro=True)
+        return _etiqueta(d, (540, y), boton, centro=True, tam=46)
+
+    if estilo == "dividido" and foto is not None:
+        im = Image.new("RGBA", POST, c["fondo"] + (255,))
+        im.paste(llenar(foto, (1080, 700)), (0, 0))
+        im = _adornos(im, 0.6, (0, 700, 1080, 1350))
+        d = ImageDraw.Draw(im)
+        d.rectangle((0, 700, 1080, 708), fill=c["acento"])
+        y = texto_bloque(d, (70, 770), titulo, ajustar_titulo(d, titulo, 940, 200, 80), c["texto"], 940, 1.08,
+                         centrado=True) + 36
+        y = _boton(d, y) + 40
+        texto_bloque(d, (70, y), abajo, fuente(30, 500), _suave(c["texto"], c["fondo"]), 940, 1.3, centrado=True)
+        _marca_chica(im, 540 - 140, 1350 - 90, c["texto"], 50)
+        return im.convert("RGB")
+    if estilo == "cinta":
+        cl = combo("claro")
+        im = _fondo_base(POST, cl["fondo"], TEMA.get("fondo", "radial"))
+        d = ImageDraw.Draw(im)
+        pegar(im, png, (140, 90, 800, 600))
+        cinta = Image.new("RGBA", (1500, 330), c["fondo"] + (255,))
+        cinta = _adornos(cinta, 0.4)
+        dc = ImageDraw.Draw(cinta)
+        f = ajustar_titulo(dc, titulo, 1000, 200, 80)
+        texto_bloque(dc, (250, 165 - alto_texto(dc, titulo, f, 1000, 1.05) / 2), titulo, f, c["texto"], 1000, 1.05,
+                     centrado=True)
+        rot = cinta.rotate(-4, resample=Image.BICUBIC, expand=True)
+        im.alpha_composite(rot, ((1080 - rot.width) // 2, 700))
+        d = ImageDraw.Draw(im)
+        y = 1110
+        y = _boton(d, y) + 30
+        texto_bloque(d, (70, y), abajo, fuente(28, 500), _suave(cl["texto"], cl["fondo"]), 940, 1.3, centrado=True)
+        return im.convert("RGB")
     im = fondo(POST, "verde")
     d = ImageDraw.Draw(im)
     pegar(im, png, (140, 110, 800, 560))
-    titulo = f"¿Querés {producto}?" if producto else "¿Lo querés?"
-    y = texto_bloque(d, (70, 720), titulo, ajustar_fuente(d, titulo, 940, 220, 84), BLANCO, 940, 1.1,
+    y = texto_bloque(d, (70, 720), titulo, ajustar_titulo(d, titulo, 940, 220, 84), c["texto"], 940, 1.1,
                      centrado=True) + 40
-    if en_ml:
-        y = pastilla(d, (540, y), "Comprá en Mercado Libre", fuente(44, 800), (255, 230, 0), (45, 50, 119),
-                     pad=(44, 22), centro=True) + 50
-        abajo = "Link en la bio · Personalizados por DM"
-    else:
-        y = pastilla(d, (540, y), CTA, fuente(46, 800), BLANCO, VERDE, pad=(44, 22), centro=True) + 50
-        abajo = "Diseños únicos y personalizados · Impreso en 3D"
-    texto_bloque(d, (70, y), abajo, fuente(32, 500), (214, 236, 224), 940, 1.3, centrado=True)
-    l = logo(70, blanco=True)
+    y = _boton(d, y) + 50
+    texto_bloque(d, (70, y), abajo, fuente(32, 500), _suave(c["texto"], c["fondo"]), 940, 1.3, centrado=True)
+    l = logo(70, blanco=not _claro(c["fondo"]))
     im.alpha_composite(l, ((1080 - l.width) // 2, 1350 - 120))
+    return im.convert("RGB")
+
+
+# ---------- Historias (1080x1920) ----------
+# Zonas seguras: Instagram tapa ~250px arriba y ~300px abajo.
+
+def historia_foto(foto, titulo, subtitulo=None, etiqueta=None):
+    c = combo("verde")
+    im = Image.new("RGBA", HISTORIA, c["fondo"] + (255,))
+    im.paste(llenar(foto, (1080, 1250)), (0, 0))
+    im = _degradado(im, 700, c["fondo"], 255).convert("RGBA")
+    im = _adornos(im, 0.5, (0, 1150, 1080, 1920))
+    d = ImageDraw.Draw(im)
+    _marca_chica(im, 70, 260, BLANCO, 80)
+    if etiqueta:
+        _etiqueta(d, (540, 1180), etiqueta, centro=True)
+    titulo = _titulo_txt(titulo)
+    y = texto_bloque(d, (80, 1270), titulo, ajustar_titulo(d, titulo, 920, 180, 84), c["texto"], 920, 1.06,
+                     centrado=True)
+    if subtitulo:
+        y = texto_bloque(d, (80, y + 8), subtitulo, fuente(36, 500), _suave(c["texto"], c["fondo"]), 920, 1.25,
+                         centrado=True)
+    _etiqueta(d, (540, min(y + 30, 1920 - 300 - 80)), f"{CTA} → {USUARIO}", centro=True, tam=32)
+    return im.convert("RGB")
+
+
+def historia_texto(titulo, texto, etiqueta=None):
+    c = combo("verde")
+    im = fondo(HISTORIA, "verde")
+    d = ImageDraw.Draw(im)
+    l = logo(200, blanco=not _claro(c["fondo"]))
+    f_eti = fuente(36, 700)
+    titulo = _titulo_txt(titulo)
+    f_tit = ajustar_titulo(d, titulo, 920, 420, 110)
+    f_txt = ajustar_fuente(d, texto, 920, 520, 58, minimo=36, peso=500, interlineado=1.3)
+    alto = (l.height + 70 + (f_eti.size + 28 + 60 if etiqueta else 0)
+            + alto_texto(d, titulo, f_tit, 920, 1.1) + 60 + alto_texto(d, texto, f_txt, 920, 1.3))
+    y = max(260, 260 + (1300 - alto) // 2)
+    im.alpha_composite(l, ((1080 - l.width) // 2, y))
+    y += l.height + 70
+    if etiqueta:
+        y = _etiqueta(d, (540, y), etiqueta, centro=True, tam=36) + 60
+    y = texto_bloque(d, (80, y), titulo, f_tit, c["texto"], 920, 1.1, centrado=True) + 60
+    texto_bloque(d, (80, y), texto, f_txt, _suave(c["texto"], c["fondo"], 0.15), 920, 1.3, centrado=True)
+    d.text((540, 1920 - 330), f"{CTA} · {USUARIO}", font=fuente(34, 700), fill=c["texto"], anchor="mm")
     return im.convert("RGB")
 
 
@@ -457,18 +937,21 @@ def historia_hero(png, titulo, subtitulo=None, etiqueta=None, tono="verde"):
     im = fondo(HISTORIA, tono)
     d = ImageDraw.Draw(im)
     c_tit, c_sub = _colores_texto(tono)
-    l = logo(90, blanco=(tono == "verde"))
-    im.alpha_composite(l, (70, 260))
-    d.text((180, 305), "GolfCraft3D", font=fuente(40, 800), fill=c_tit, anchor="lm")
+    _marca_chica(im, 70, 260, c_tit, 80)
     if etiqueta:
         f = fuente(30, 800)
-        w = d.textlength(limpiar(etiqueta).upper(), font=f) + 56
-        pastilla(d, (1010 - w, 280), etiqueta.upper(), f, (255, 255, 255) if tono == "verde" else VERDE,
-                 VERDE if tono == "verde" else BLANCO)
+        _etiqueta(d, (1010 - d.textlength(limpiar(etiqueta).upper(), font=f) - 56, 272), etiqueta, tono)
     pegar(im, png, (60, 400, 960, 860))
-    y = texto_bloque(d, (70, 1300), titulo, ajustar_fuente(d, titulo, 940, 170, 80), c_tit, 940, 1.08, centrado=True)
+    titulo = _titulo_txt(titulo)
+    y = texto_bloque(d, (70, 1300), titulo, ajustar_titulo(d, titulo, 940, 170, 80), c_tit, 940, 1.08, centrado=True)
     if subtitulo:
         y = texto_bloque(d, (70, y + 8), subtitulo, fuente(38, 500), c_sub, 940, 1.25, centrado=True)
-    pastilla(d, (540, min(y + 34, 1920 - 300 - 84)), f"{CTA} → {USUARIO}", fuente(34, 800),
-             BLANCO if tono == "verde" else VERDE, VERDE if tono == "verde" else BLANCO, pad=(40, 22), centro=True)
+    _etiqueta(d, (540, min(y + 34, 1920 - 300 - 84)), f"{CTA} → {USUARIO}", tono, centro=True, tam=34)
     return im.convert("RGB")
+
+
+def guardar(im, ruta):
+    ruta = Path(ruta)
+    ruta.parent.mkdir(parents=True, exist_ok=True)
+    im.convert("RGB").save(ruta, "JPEG", quality=92, optimize=True, progressive=False)
+    return ruta

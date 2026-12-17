@@ -333,17 +333,20 @@ def preparar_propio(slug_diseno, fecha, colores=None, muestras=64):
     for pieza in info["piezas"]:
         # una pieza puede ser "modelo.scad" o {archivo: letras.scad, color: blanco} (color fijo, AMS)
         archivo, color_fijo = (pieza, None) if isinstance(pieza, str) else (pieza["archivo"], pieza.get("color"))
+        # {archivo: pelotas.scad, color: blanco, foto: true}: solo para las fotos (pelotas, golosinas, velas);
+        # no se imprime: no suma gramos ni tiempo
+        solo_foto = isinstance(pieza, dict) and pieza.get("foto")
         fuente = base / archivo
         stl = fuente.with_suffix(".stl")
         if fuente.suffix.lower() == ".scad":
             r = subprocess.run(["openscad", "-o", str(stl), str(fuente)], capture_output=True, text=True)
             if r.returncode != 0 or not stl.exists():
                 raise RuntimeError(f"OpenSCAD falló con {archivo}: {r.stderr[-600:]}")
-        g, m = laminar(stl)
+        g, m = (0.0, 0.0) if solo_foto else laminar(stl)
         gramos, minutos = gramos + g, minutos + m
         stls.append(stl)
         piezas.append({"archivo": stl.name, "ruta": stl.relative_to(RAIZ).as_posix(), "gramos": round(g, 1),
-                       **({"color": color_fijo} if color_fijo else {})})
+                       **({"color": color_fijo} if color_fijo else {}), **({"foto": True} if solo_foto else {})})
         if color_fijo and len(stls) > 1:
             acentos.append((stl, color_fijo))
     return terminar(carpeta, piezas, gramos, minutos, stls[0], colores, muestras, {

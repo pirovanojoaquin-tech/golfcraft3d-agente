@@ -1,0 +1,8 @@
+nombre: Dispensador de pelotas para practicar putt
+descripcion: Cargás 5 pelotas, ruedan solas hasta el bolsillo de adelante y las sacás con la punta del putter, sin agacharte. Edición bastón de caramelo, con rayas rojas sobre blanco.
+problema: En la práctica de putt perdés el ritmo agachándote a buscar y acomodar cada pelota.
+inspiracion: Los "ball feeders" de práctica de putting. Diseño propio en 2 colores (AMS), de rieles y paredes verticales para imprimirse sin soportes.
+piezas:
+  - cuerpo.scad
+  - {archivo: rayas.scad, color: rojo}
+  - {archivo: pelotas.scad, color: blanco, foto: true}

@@ -1,0 +1,10 @@
+nombre: Árbol de Navidad de pelotas de golf
+descripcion: Exhibidor con forma de pino para 10 pelotas (4-3-2-1), con estrella y bolitas de color. Lucís las pelotas de colección y es el adorno navideño del golfista.
+problema: Las pelotas con logos de canchas y torneos quedan tiradas en un cajón y nadie las ve.
+inspiracion: Los exhibidores de pelotas de colección y los árboles de Navidad de mesa. Diseño propio en 4 colores (AMS), escalonado para imprimirse sin soportes.
+piezas:
+  - cuerpo.scad
+  - {archivo: estrella.scad, color: amarillo}
+  - {archivo: adornos.scad, color: rojo}
+  - {archivo: letras.scad, color: blanco}
+  - {archivo: pelotas.scad, color: blanco, foto: true}
