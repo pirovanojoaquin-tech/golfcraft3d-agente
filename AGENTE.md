@@ -368,11 +368,14 @@ voseo, "tranqui"). Personaje original: nunca lo hagas parecido a un personaje co
   (todo junto), `assets/mascota/carpi-vistas.png` (frente, 3/4, perfil, espalda) y `assets/mascota/carpi-expresiones.jpg`
   (tranquilo, contento, preocupado, sorprendido, pulgar arriba, bostezo). La ficha completa (historia, forma de
   hablar, 10 frases, colores, qué hace y qué no, 10 ideas de reels) está en la bóveda: `Negocio/Carpi.md`.
-- **Reels: 1 de cada 3 reels es de Carpi.** Siempre **problema real de golf → producto nuestro que lo resuelve**
+- **Carpi es la identidad de GolfCraft3D (decisión del dueño, 17/12/2026):** la marca se presenta a través de él.
+  Sumalo a todo lo que se pueda sin costo extra: una expresión recortada de la hoja en portadas, historias, cierres de
+  reels, la web y Mercado Libre (sin tapar el producto: la primera foto de ML sigue siendo el producto en uso).
+- **Reels: como mínimo 1 de cada 3 reels lo protagoniza Carpi** (más cuando haya saldo de IA). Siempre **problema real de golf → producto nuestro que lo resuelve**
   (priorizá recogepelotas, arco de putting, soporte de pared, devolución de bola, posa palos, etc.). 15-20 s, vertical:
   1) gancho con el problema (Carpi sufriendo), 2) **plano detalle** del producto resolviéndolo (en plano general la IA
   inventa el producto), 3) Carpi feliz con el lema o una frase, 4) cierre con el render del producto.
-- **Posts:** como mucho 1 carrusel por semana con Carpi en la portada (el problema) y el producto real en los slides
+- **Posts:** al menos 1 carrusel por semana con Carpi en la portada (el problema) y el producto real en los slides
   siguientes. **Historias:** 1-2 por semana con una frase de Carpi y una de sus expresiones (recortes de la hoja).
 - **Cómo se hace un reel de Carpi:**
   1. Imágenes: Magnific `images_generate` (plan gratis: 16 por día) con referencias `carpi-vistas.png`,
