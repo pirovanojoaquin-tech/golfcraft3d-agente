@@ -364,6 +364,9 @@ def actualizar(simular=False):
     cambios_cfg = {k: v for k, v in montos_nuevos.items() if montos[k] != v}
     if cambia_kg:
         cambios_cfg["precio_kg_filamento"] = kg_nuevo
+        if prod.get("costo_kg_filamento"):  # el costo real sigue la misma variación
+            cambios_cfg["costo_kg_filamento"] = topear(prod["costo_kg_filamento"] * kg_nuevo / kg_viejo,
+                                                       prod["costo_kg_filamento"], 100)
     editar_yaml(CONFIG_YAML, cambios_cfg)
 
     registro.update(resultado="actualizado", motivos=motivos, filamento_kg=[kg_viejo, kg_nuevo],

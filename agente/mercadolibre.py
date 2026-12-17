@@ -276,7 +276,8 @@ def plata(x):
 
 
 def costo_filamento(info):
-    return info["gramos"] * CONFIG["produccion"]["precio_kg_filamento"] / 1000
+    prod = CONFIG["produccion"]
+    return info["gramos"] * prod.get("costo_kg_filamento", prod["precio_kg_filamento"]) / 1000
 
 
 def dimensiones(info, n):
