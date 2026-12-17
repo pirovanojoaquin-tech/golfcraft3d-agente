@@ -1427,10 +1427,10 @@
     },
     "etiqueta-de-bolsa-con-tu-nombre": {
       "codigo": 25,
-      "estado": "error",
+      "estado": "publicado",
       "pack": 5,
-      "categoria": "MLA1347",
-      "categoria_nombre": "Golf > Otros",
+      "categoria": "MLA2548",
+      "categoria_nombre": "Golf > Bolsas",
       "calculo": [
         {
           "pack": 1,
@@ -1478,7 +1478,10 @@
       "fecha": "2026-12-10",
       "sha_fotos": "922696229d02f30fc174aa4a31edf1117f311597",
       "intentos": 3,
-      "desde": 1796896769
+      "desde": 1796896769,
+      "item_id": "MLA4334232282",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-4334232282-etiqueta-de-bolsa-con-tu-nombre-golf-pack-x5-impreso-3d-verde-_JM",
+      "status_ml": "paused"
     },
     "soporte-de-alineacion-para-launch-monitor": {
       "codigo": 26,
