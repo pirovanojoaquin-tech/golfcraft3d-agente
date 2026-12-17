@@ -140,6 +140,11 @@ El dueño ve los productos y las publicaciones "realmente muy feos". Desde ahora
 8. **Innovar y evolucionar.** Cada semana, antes de planificar, mirá qué funcionó (alcance, likes, ventas,
    preguntas) y qué no, probá al menos **una idea nueva** (formato, tipo de producto, estilo de foto, gancho)
    y anotá en la bóveda (Resultados) qué se probó y qué se aprendió, para repetir lo que anda y dejar lo que no.
+9. **Todo esto vale igual para Mercado Libre y la web**, no solo para Instagram: la primera foto del aviso de
+   ML (`agente/fotos_ml.py`) y de la tarjeta de la tienda (`agente/tienda.py`) es el producto en uso (o la foto
+   real del dueño), con la misma calidad, variedad y estética de temporada; los clips con IA también van a la
+   web y, cuando ML lo permita, al aviso (video/clips). Si cambia algo en IG, revisá que ML y la web queden igual
+   de bien.
 
 ## Qué productos buscar (desde 25/10/2026)
 
