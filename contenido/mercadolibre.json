@@ -1369,10 +1369,10 @@
     },
     "porta-pelota-y-tees-para-la-bolsa": {
       "codigo": 24,
-      "estado": "error",
+      "estado": "publicado",
       "pack": 2,
-      "categoria": "MLA1347",
-      "categoria_nombre": "Golf > Otros",
+      "categoria": "MLA2548",
+      "categoria_nombre": "Golf > Bolsas",
       "calculo": [
         {
           "pack": 1,
@@ -1420,7 +1420,10 @@
       "fecha": "2026-12-10",
       "sha_fotos": "34160b6ebe9d4c2f53661667e3c493ad4c26a994",
       "intentos": 3,
-      "desde": 1796897675
+      "desde": 1796897675,
+      "item_id": "MLA4334314800",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-4334314800-porta-pelota-y-tees-para-la-bolsa-golf-pack-x2-impreso-3d-negro-_JM",
+      "status_ml": "paused"
     },
     "etiqueta-de-bolsa-con-tu-nombre": {
       "codigo": 25,
