@@ -348,6 +348,10 @@ El dueño quiere el producto **en situación de uso**, no girando sobre su eje, 
 | 2,5 s | **Colores** |
 | 3 s | **CTA**: logo, "Escribinos por DM", usuario y "También en Mercado Libre" |
 
+**Convive con los reels de Carpi** (ver "Mascota Carpi", `agente/reel_ia.py`): los de Carpi llevan voz y clips de
+IA y gastan créditos de ElevenLabs; los "en uso" de esta sección son gratis (sin voz ni IA) y cubren el resto de los
+turnos de la cadencia. En el cierre de un reel de Carpi, el producto se muestra con esta escena en uso (exacta).
+
 **Regla de hierro: el producto nunca se deforma.** En las escenas propias el producto es la pieza 3D exacta
 (la máscara sale de comparar `en-uso.jpg` con la foto limpia de `fondos/`), así que no puede cambiar de forma.
 Probado el 17/12/2026: la IA de imágenes (Magnific) **cambia la forma** del producto cuando lo "dibuja" en una
