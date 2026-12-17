@@ -1,7 +1,8 @@
 name: Reels
 
-# Arma los videos de los reels agendados en un plan (días con `reel:`): el producto girando en 3D con textos
-# animados. Lo lanza el agente después de planificar. Cada reel tarda unos 15 minutos.
+# Arma los videos de los reels agendados en un plan (días con `reel:`). Desde 17/12/2026: reel "en uso"
+# (agente/clip.py): gancho de problema, el producto en su escena con movimiento de cámara, giro 3D, colores y CTA.
+# Si existe el secreto FAL_KEY suma clips de IA revisados cuadro por cuadro (agente/clip_ia.py). ~15 min por reel.
 
 on:
   workflow_dispatch:
@@ -12,6 +13,9 @@ on:
       rehacer:
         description: "Volver a generar los que ya existen (true/false)"
         default: "false"
+      ia:
+        description: "Sumar clips de IA si hay FAL_KEY (true/false)"
+        default: "true"
 
 permissions:
   contents: write
@@ -39,9 +43,12 @@ jobs:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}  # modelos de MakerWorld (los manda el dueño al bot)
           PLAN: ${{ inputs.plan }}
           REHACER: ${{ inputs.rehacer }}
+          IA: ${{ inputs.ia }}
+          FAL_KEY: ${{ secrets.FAL_KEY }}  # opcional: clips de IA (fal.ai). Sin él, el reel sale solo con escenas propias
         run: |
           ARGS=(--plan "$PLAN")
           [ "$REHACER" = "true" ] && ARGS+=(--rehacer)
+          [ "$IA" = "false" ] && ARGS+=(--sin-ia)
           python -m agente.reel "${ARGS[@]}"
 
       - name: Subir al repo
@@ -49,6 +56,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add contenido/media/*/reel.mp4 contenido/media/*/reel.musica.txt
+          git add contenido/media/*/clips/[0-9].mp4 contenido/media/*/clips/[0-9].jpg contenido/clips-ia.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
             git commit -m "Reels de ${{ inputs.plan }}"
             git pull --rebase origin "${GITHUB_REF_NAME}"

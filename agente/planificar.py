@@ -146,7 +146,7 @@ def procesar(plan, reemplazar=False):
             slug = rl.get("producto") or dia.get("post", {}).get("producto")
             producto(slug)
             nuevos.append({
-                "id": f"{fecha}-reel", "fecha": fecha, "hora": horarios.get("reel", "19:00"), "tipo": "REEL",
+                "id": f"{fecha}-reel", "fecha": fecha, "hora": rl.get("hora") or horarios.get("reel", "19:00"), "tipo": "REEL",
                 "producto": slug, "imagenes": [rel(carpeta / "reel.mp4")],
                 "caption": armar_caption(rl.get("caption") or dia["post"]["caption"]), "estado": "pendiente",
             })
