@@ -113,6 +113,60 @@ def _pegar_mascota(lienzo, expresion, alto, x, abajo, espejo=False):
     return m
 
 
+# Poses de cuerpo entero (desde 18/12/2026, pedido del dueño: "Carpi tiene que estar más presente hasta volverse la
+# identidad"): assets/mascota/poses/carpi-<pose>.png, generadas con la hoja de diseño (versión sin logo) y con el logo
+# real pegado con mascota_logo.py. Todas miran/gesticulan hacia la DERECHA; espejo=True para que apunten a la izquierda.
+POSES = {"presenta": "assets/mascota/poses/carpi-presenta.png", "senala": "assets/mascota/poses/carpi-senala.png",
+         "parado": "assets/mascota/web/carpi-cuerpo.png", "tres-cuartos": "assets/mascota/web/carpi-tres-cuartos.png"}
+
+
+def carpi(pose="presenta", alto=600, espejo=False):
+    """Carpi de cuerpo entero (RGBA) o, si `pose` es una expresión (contento, pulgar...), el busto de la hoja."""
+    ruta = RAIZ / POSES[pose] if pose in POSES else None
+    if ruta is None or not ruta.exists():
+        im = mascota(pose if pose not in POSES else "contento", alto)
+    else:
+        im = Image.open(ruta).convert("RGBA")
+        im = im.crop(im.getbbox())
+        im = im.resize((round(im.width * alto / im.height), alto), Image.LANCZOS)
+    if im is not None and espejo:
+        im = ImageOps.mirror(im)
+    return im
+
+
+def pegar_carpi(lienzo, pose, alto, x, abajo, espejo=False, sombra=True):
+    """Pega a Carpi con los pies (o el borde de abajo) en `abajo` y el borde izquierdo en x. Devuelve su caja."""
+    m = carpi(pose, alto, espejo)
+    if m is None:
+        return None
+    pos = (round(x), round(abajo - m.height))
+    if sombra:
+        s_ = Image.new("RGBA", m.size, (0, 0, 0, 0))
+        s_.putalpha(m.getchannel("A").point(lambda a: 85 if a > 40 else 0))
+        lienzo.alpha_composite(s_.filter(ImageFilter.GaussianBlur(16)), (pos[0] + 12, pos[1] + 10))
+    lienzo.alpha_composite(m, pos)
+    return (pos[0], pos[1], pos[0] + m.width, pos[1] + m.height)
+
+
+def globo(lienzo, caja, texto, punta, tam=40, fondo_=(255, 255, 255), color=(30, 36, 34)):
+    """Globo de diálogo blanco con el texto, y la colita hacia `punta` (x, y)."""
+    d = ImageDraw.Draw(lienzo)
+    x0, y0, x1, y1 = caja
+    f = ajustar_fuente(d, texto, x1 - x0 - 70, y1 - y0 - 50, tam, minimo=26, peso=700, interlineado=1.2)
+    alto = alto_texto(d, texto, f, x1 - x0 - 70, 1.2)
+    y1 = y0 + alto + 56
+    sombra_ = Image.new("RGBA", lienzo.size, (0, 0, 0, 0))
+    ImageDraw.Draw(sombra_).rounded_rectangle((x0 + 6, y0 + 10, x1 + 6, y1 + 10), radius=36, fill=(0, 0, 0, 70))
+    lienzo.alpha_composite(sombra_.filter(ImageFilter.GaussianBlur(10)))
+    d = ImageDraw.Draw(lienzo)
+    d.rounded_rectangle((x0, y0, x1, y1), radius=36, fill=fondo_)
+    bx = min(max(punta[0], x0 + 60), x1 - 60)
+    by = y1 - 2 if punta[1] > y1 else y0 + 2
+    d.polygon([(bx - 26, by), (bx + 26, by), punta], fill=fondo_)
+    texto_bloque(d, (x0 + 35, y0 + 28), texto, f, color, x1 - x0 - 70, 1.2, centrado=True)
+    return (x0, y0, x1, y1)
+
+
 # ---------- Paletas de temporada y tema del día ----------
 
 def _mmdd(fecha):
@@ -570,15 +624,35 @@ def _etiqueta(d, xy, texto, tono="verde", centro=False, tam=30):
 
 # ---------- Portadas (siempre con la foto del producto en uso) ----------
 
-def slide_portada(foto, titulo, subtitulo=None, etiqueta=None, extras=(), estilo=None):
+def slide_portada(foto, titulo, subtitulo=None, etiqueta=None, extras=(), estilo=None, carpi_pose=None):
     """Portada del carrusel con el estilo del tema del día.
 
-    foto: imagen en uso (PIL). extras: hasta 2 renders sin fondo (rutas PNG) para collage/tarjeta.
+    foto: imagen en uso (PIL). extras: hasta 2 renders sin fondo (rutas PNG) o fotos para collage/tarjeta.
+    carpi_pose: Carpi presentando el producto (presenta, senala...). Cada estilo le hace lugar sin tapar el producto
+    ni el título (regla del dueño, 18/12/2026: Carpi en la portada de cada carrusel).
     """
     estilo = estilo or TEMA.get("portada", "sangre")
     fn = {"sangre": _portada_sangre, "tarjeta": _portada_tarjeta, "collage": _portada_collage,
           "arco": _portada_arco, "polaroid": _portada_polaroid, "revista": _portada_revista}[estilo]
-    return fn(foto, titulo, subtitulo, etiqueta, list(extras)).convert("RGB")
+    CARPI_PORTADA["pose"] = carpi_pose
+    try:
+        return fn(foto, titulo, subtitulo, etiqueta, list(extras)).convert("RGB")
+    finally:
+        CARPI_PORTADA["pose"] = None
+
+
+CARPI_PORTADA = {"pose": None}
+
+
+def _ancho_txt(normal, con_carpi):
+    return con_carpi if CARPI_PORTADA["pose"] else normal
+
+
+def _carpi_portada(im, alto, x, abajo, espejo):
+    if CARPI_PORTADA["pose"]:
+        pose = CARPI_PORTADA["pose"]
+        return pegar_carpi(im, pose, alto, x if not espejo else x - carpi(pose, alto).width, abajo, espejo)
+    return None
 
 
 def _portada_sangre(foto, titulo, subtitulo, etiqueta, extras):
@@ -593,10 +667,13 @@ def _portada_sangre(foto, titulo, subtitulo, etiqueta, extras):
     else:
         im = _degradado(im, 640, oscuro, 235).convert("RGBA")
         im = _degradado(im, 220, (0, 0, 0), 120, "arriba").convert("RGBA")
+    if not arriba:
+        _carpi_portada(im, 600, 1100, 1350 + 30, True)
     d = ImageDraw.Draw(im)
     f_sub = fuente(38, 500)
     titulo = _titulo_txt(titulo)
-    f_tit = ajustar_titulo(d, titulo, 960, 330, 104)
+    W = _ancho_txt(960, 620)
+    f_tit = ajustar_titulo(d, titulo, W, 330, 104)
     if arriba:
         _marca_chica(im, 60, 1350 - 110, BLANCO)
         if etiqueta:
@@ -609,14 +686,16 @@ def _portada_sangre(foto, titulo, subtitulo, etiqueta, extras):
             _etiqueta(d, (1020 - d.textlength(limpiar(etiqueta).upper(), font=fuente(30, 800)) - 56, 60), etiqueta)
         y_fin = 1350 - 80
         if subtitulo:
-            y_fin -= alto_texto(d, subtitulo, f_sub, 960, 1.25) + 14
-        y = y_fin - alto_texto(d, titulo, f_tit, 960, 1.08)
+            y_fin -= alto_texto(d, subtitulo, f_sub, W, 1.25) + 14
+        y = y_fin - alto_texto(d, titulo, f_tit, W, 1.08)
         d.rectangle((60, y - 34, 180, y - 26), fill=c["acento"])
-    y = texto_bloque(d, (60, y), titulo, f_tit, BLANCO, 960, 1.08)
+    y = texto_bloque(d, (60, y), titulo, f_tit, BLANCO, W, 1.08)
     if subtitulo:
-        y = texto_bloque(d, (60, y + 14), subtitulo, f_sub, (238, 238, 238), 960, 1.25)
+        y = texto_bloque(d, (60, y + 14), subtitulo, f_sub, (238, 238, 238), W, 1.25)
     if arriba:
         d.rectangle((60, y + 20, 180, y + 28), fill=c["acento"])
+        # texto arriba: Carpi abajo a la derecha, sobre la foto
+        _carpi_portada(im, 560, 1100, 1350 + 30, True)
     return im
 
 
@@ -630,13 +709,15 @@ def _portada_tarjeta(foto, titulo, subtitulo, etiqueta, extras):
     tarjeta = llenar(foto, (caja[2] - caja[0], caja[3] - caja[1]))
     im.paste(tarjeta, caja[:2], _mascara_redondeada(tarjeta.size, 44))
     if etiqueta:
-        _etiqueta(d, (540, caja[3] - 30), etiqueta, centro=True, tam=32)
+        _etiqueta(d, (540 if not CARPI_PORTADA["pose"] else 360, caja[3] - 30), etiqueta, centro=True, tam=32)
     titulo = _titulo_txt(titulo)
-    f_tit = ajustar_titulo(d, titulo, 940, 230, 92)
-    y = texto_bloque(d, (70, 960), titulo, f_tit, c["texto"], 940, 1.08, centrado=True)
+    W, cen = (940, True) if not CARPI_PORTADA["pose"] else (640, False)
+    f_tit = ajustar_titulo(d, titulo, W, 230, 92)
+    y = texto_bloque(d, (70, 960), titulo, f_tit, c["texto"], W, 1.08, centrado=cen)
     if subtitulo:
-        texto_bloque(d, (70, y + 10), subtitulo, fuente(36, 500), _suave(c["texto"], c["fondo"]), 940, 1.25,
-                     centrado=True)
+        texto_bloque(d, (70, y + 10), subtitulo, fuente(36, 500), _suave(c["texto"], c["fondo"]), W, 1.25,
+                     centrado=cen)
+    _carpi_portada(im, 560, 1090, 1350 + 20, True)
     return im
 
 
@@ -654,7 +735,12 @@ def _portada_collage(foto, titulo, subtitulo, etiqueta, extras):
     for n, caja in enumerate(celdas):
         tam = (caja[2] - caja[0], caja[3] - caja[1])
         celda = _fondo_base(tam, tonos[n], "radial")
-        if n < len(extras) and extras[n]:
+        if n == 1 and CARPI_PORTADA["pose"]:
+            m = carpi(CARPI_PORTADA["pose"], tam[1] + 60, espejo=True)
+            celda.alpha_composite(m, ((tam[0] - m.width) // 2 + 30, tam[1] - m.height + 70))
+        elif n < len(extras) and extras[n] and str(extras[n]).endswith(".jpg"):
+            celda = llenar(cargar_foto(extras[n]), tam).convert("RGBA")
+        elif n < len(extras) and extras[n]:
             pegar(celda, extras[n], (24, 24, tam[0] - 48, tam[1] - 48))
         else:
             celda = llenar(foto, tam).convert("RGBA")
@@ -688,10 +774,11 @@ def _portada_arco(foto, titulo, subtitulo, etiqueta, extras):
     borde = _mascara_arco((ancho + 24, alto + 24))
     im.paste(Image.new("RGB", borde.size, c["acento"]), (x0 - 12, top - 12), borde)
     im.paste(llenar(foto, (ancho, alto)), (x0, top), _mascara_arco((ancho, alto)))
+    _carpi_portada(im, 540, -40, 1350 + 20, False)
     d = ImageDraw.Draw(im)
     if etiqueta:
-        _etiqueta(d, (540, top + alto - 40), etiqueta, centro=True, tam=32)
-    _marca_chica(im, 540 - 150, 1350 - 95, c["texto"], 56)
+        _etiqueta(d, (540 if not CARPI_PORTADA["pose"] else 700, top + alto - 40), etiqueta, centro=True, tam=32)
+    _marca_chica(im, 540 - 150 if not CARPI_PORTADA["pose"] else 1020 - 300, 1350 - 95, c["texto"], 56)
     return im
 
 
@@ -723,7 +810,8 @@ def _portada_polaroid(foto, titulo, subtitulo, etiqueta, extras):
     d = ImageDraw.Draw(im)
     if etiqueta and subtitulo:
         _etiqueta(d, (px + rot.width - 260, top - 10), etiqueta, tam=28)
-    _marca_chica(im, 540 - 150, 1350 - 80, c["texto"], 50)
+    _marca_chica(im, 540 - 150 if not CARPI_PORTADA["pose"] else 60, 1350 - 80, c["texto"], 50)
+    _carpi_portada(im, 500, 1110, 1350 + 20, True)
     return im
 
 
@@ -739,11 +827,13 @@ def _portada_revista(foto, titulo, subtitulo, etiqueta, extras):
     if etiqueta:
         _etiqueta(d, (60, alto_foto - 90), etiqueta)
     titulo = _titulo_txt(titulo)
-    f_tit = ajustar_titulo(d, titulo, 960, 270, 110, minimo=50, interlineado=1.0)
-    y = texto_bloque(d, (60, alto_foto + 46), titulo, f_tit, c["texto"], 960, 1.0)
+    W = _ancho_txt(960, 640)
+    f_tit = ajustar_titulo(d, titulo, W, 270, 110, minimo=50, interlineado=1.0)
+    y = texto_bloque(d, (60, alto_foto + 46), titulo, f_tit, c["texto"], W, 1.0)
     if subtitulo:
         texto_bloque(d, (60, y + 30), subtitulo, fuente(34, 600), c["acento"] if not _claro(c["fondo"]) else
-                     _suave(c["texto"], c["fondo"]), 960, 1.25)
+                     _suave(c["texto"], c["fondo"]), W, 1.25)
+    _carpi_portada(im, 620, 1100, 1350 + 30, True)
     return im
 
 
@@ -903,17 +993,26 @@ def slide_cta_producto(png, producto=None, en_ml=False, foto=None, estilo=None):
         im = _adornos(im, 0.6, (0, 700, 1080, 1350))
         d = ImageDraw.Draw(im)
         d.rectangle((0, 700, 1080, 708), fill=c["acento"])
-        y = texto_bloque(d, (70, 770), titulo, ajustar_titulo(d, titulo, 940, 200, 80), c["texto"], 940, 1.08,
+        pegar_carpi(im, "presenta", 620, -50, 1350 + 30)
+        d = ImageDraw.Draw(im)
+        y = texto_bloque(d, (400, 770), titulo, ajustar_titulo(d, titulo, 640, 220, 76), c["texto"], 640, 1.08,
                          centrado=True) + 36
-        y = _boton(d, y) + 40
-        texto_bloque(d, (70, y), abajo, fuente(30, 500), _suave(c["texto"], c["fondo"]), 940, 1.3, centrado=True)
-        _marca_chica(im, 540 - 140, 1350 - 90, c["texto"], 50)
+        y = (pastilla(d, (720, y), boton, fuente(36, 800), (255, 230, 0), (45, 50, 119), pad=(30, 18), centro=True)
+             if en_ml else _etiqueta(d, (720, y), boton, centro=True, tam=38)) + 40
+        texto_bloque(d, (400, y), abajo, fuente(28, 500), _suave(c["texto"], c["fondo"]), 640, 1.3, centrado=True)
+        _marca_chica(im, 1020 - 260, 1350 - 90, c["texto"], 50)
         return im.convert("RGB")
     if estilo == "cinta":
         cl = combo("claro")
         im = _fondo_base(POST, cl["fondo"], TEMA.get("fondo", "radial"))
         d = ImageDraw.Draw(im)
-        pegar(im, png, (140, 90, 800, 600))
+        if foto is not None:
+            caja = (90, 70, 990, 720)
+            _sombra(im, caja, 34)
+            tam = (caja[2] - caja[0], caja[3] - caja[1])
+            im.paste(llenar(foto, tam), caja[:2], _mascara_redondeada(tam, 34))
+        else:
+            pegar(im, png, (140, 90, 800, 600))
         cinta = Image.new("RGBA", (1500, 330), c["fondo"] + (255,))
         cinta = _adornos(cinta, 0.4)
         dc = ImageDraw.Draw(cinta)
@@ -922,17 +1021,27 @@ def slide_cta_producto(png, producto=None, en_ml=False, foto=None, estilo=None):
                      centrado=True)
         rot = cinta.rotate(-4, resample=Image.BICUBIC, expand=True)
         im.alpha_composite(rot, ((1080 - rot.width) // 2, 700))
+        pegar_carpi(im, "senala", 470, 1080 - carpi("senala", 470).width + 40, 1350 + 30, espejo=True)
         d = ImageDraw.Draw(im)
         y = 1110
-        y = _boton(d, y) + 30
-        texto_bloque(d, (70, y), abajo, fuente(28, 500), _suave(cl["texto"], cl["fondo"]), 940, 1.3, centrado=True)
+        y = pastilla(d, (420, y), boton, fuente(40, 800), (255, 230, 0), (45, 50, 119), pad=(36, 20), centro=True) \
+            if en_ml else _etiqueta(d, (420, y), boton, centro=True, tam=40)
+        texto_bloque(d, (60, y + 30), abajo, fuente(28, 500), _suave(cl["texto"], cl["fondo"]), 720, 1.3, centrado=True)
         return im.convert("RGB")
     im = fondo(POST, "verde")
     d = ImageDraw.Draw(im)
     if mascota("contento") is not None:
-        # Carpi presenta el producto desde abajo a la izquierda; el texto va a la derecha
-        pegar(im, png, (140, 70, 800, 520))
-        _pegar_mascota(im, "contento", 540, -10, 1350)
+        # Carpi presenta el producto (en uso) desde abajo a la izquierda; el texto va a la derecha
+        if foto is not None:
+            caja = (110, 60, 970, 600)
+            _sombra(im, caja, 34)
+            tam = (caja[2] - caja[0], caja[3] - caja[1])
+            im.paste(llenar(foto, tam), caja[:2], _mascara_redondeada(tam, 34))
+            pegar_carpi(im, "presenta", 760, -60, 1350 + 40)
+        else:
+            pegar(im, png, (140, 70, 800, 520))
+            _pegar_mascota(im, "contento", 540, -10, 1350)
+        d = ImageDraw.Draw(im)
         y = texto_bloque(d, (470, 650), titulo, ajustar_titulo(d, titulo, 560, 260, 74), c["texto"], 560, 1.1,
                          centrado=True) + 36
         x_boton = 750
@@ -954,15 +1063,123 @@ def slide_cta_producto(png, producto=None, en_ml=False, foto=None, estilo=None):
     return im.convert("RGB")
 
 
+# ---------- Slides "en uso" (desde 18/12/2026, pedido del dueño) ----------
+# Regla: el producto se muestra SIEMPRE en uso (fotos de agente/en_uso.py > tomas), nunca el render solo sobre un
+# fondo liso; y Carpi aparece en la portada y en al menos un slide más de cada carrusel.
+
+def slide_uso(foto, titulo=None, texto=None, etiqueta=None, carpi_dice=None, expresion="pulgar", pose=None):
+    """Foto en uso a sangre con un título corto abajo. `carpi_dice`: Carpi (busto con `expresion`) abajo a la
+    izquierda con un globo de diálogo. `pose`: Carpi de cuerpo entero abajo a la derecha, señalando la foto."""
+    c = combo("verde")
+    im = llenar(foto, POST).convert("RGBA")
+    oscuro = tuple(round(v * 0.5) for v in c["fondo"])
+    if carpi_dice:
+        im = _degradado(im, 1050, oscuro, 200).convert("RGBA")
+        im = _degradado(im, 480 if titulo else 180, oscuro, 215 if titulo else 90, "arriba").convert("RGBA")
+    else:
+        im = _degradado(im, 900 if (titulo or texto) else 1100, oscuro, 230).convert("RGBA")
+        im = _degradado(im, 180, (0, 0, 0), 90, "arriba").convert("RGBA")
+    _marca_chica(im, 60, 50, BLANCO)
+    d = ImageDraw.Draw(im)
+    if etiqueta:
+        _etiqueta(d, (1020 - d.textlength(limpiar(etiqueta).upper(), font=fuente(30, 800)) - 56, 58), etiqueta)
+    x_txt, W = 60, 960
+    if carpi_dice:
+        caja = pegar_carpi(im, expresion, 400, -20, 1350 + 10)
+        if caja:
+            globo(im, (300, 960, 1020, 1120), carpi_dice, (caja[2] - 70, caja[1] + 120), 40)
+        x_txt, W = 380, 640
+        y_fin = 940
+    elif pose:
+        caja = pegar_carpi(im, pose, 560, 1080 - carpi(pose, 560).width + 30, 1350 + 30, espejo=True)
+        W = 620
+        y_fin = 1350 - 70
+    else:
+        y_fin = 1350 - 70
+    d = ImageDraw.Draw(im)
+    if titulo:
+        titulo = _titulo_txt(titulo)
+        f_tit = ajustar_titulo(d, titulo, W, 220, 84)
+        f_txt = fuente(36, 500)
+        alto = alto_texto(d, titulo, f_tit, W, 1.06) + (alto_texto(d, texto, f_txt, W, 1.25) + 14 if texto else 0)
+        y = y_fin - alto
+        if carpi_dice:   # con globo abajo, el título va arriba
+            x_txt, W, y = 60, 960, 130
+        y = texto_bloque(d, (x_txt, y), titulo, f_tit, BLANCO, W, 1.06)
+        if texto:
+            texto_bloque(d, (x_txt, y + 14), texto, f_txt, (236, 236, 236), W, 1.25)
+    return im.convert("RGB")
+
+
+def slide_pasos_foto(titulo, pasos, foto, carpi_dice=None):
+    """Cómo se usa, con la foto en uso arriba y los pasos abajo (nada de render sobre fondo liso)."""
+    c = combo("claro")
+    im = _fondo_base(POST, c["fondo"], TEMA.get("fondo", "radial"))
+    alto_foto = 700
+    im.paste(llenar(foto, (1080, alto_foto)), (0, 0))
+    im = _degradado(im, 260, (0, 0, 0), 150, "arriba").convert("RGBA")
+    d = ImageDraw.Draw(im)
+    acento = combo("verde")["fondo"]
+    d.rectangle((0, alto_foto, 1080, alto_foto + 10), fill=combo("verde")["acento"])
+    titulo = _titulo_txt(titulo)
+    texto_bloque(d, (60, 56), titulo, ajustar_titulo(d, titulo, 960, 150, 84), BLANCO, 960, 1.05)
+    y = alto_foto + 50
+    W = 860 if not carpi_dice else 640
+    f = ajustar_fuente(d, max(pasos, key=len), W, 120, 42, minimo=30, peso=600)
+    for n, paso in enumerate(pasos[:3], 1):
+        d.ellipse((60, y, 140, y + 80), fill=acento)
+        d.text((100, y + 40), str(n), font=fuente(46, 800), fill=combo("verde")["texto"], anchor="mm")
+        y = max(texto_bloque(d, (170, y + 14), paso, f, c["texto"], W, 1.2), y + 84) + 34
+    if carpi_dice:
+        caja = pegar_carpi(im, "pulgar", 330, 1080 - 300, 1350 + 10)
+        if caja:
+            globo(im, (640, alto_foto - 230, 1040, alto_foto - 60), carpi_dice, (caja[0] + 140, caja[1] + 10), 34)
+    return im.convert("RGB")
+
+
+def slide_colores_fotos(items, titulo="Elegí tu color", subtitulo="10 colores de PLA disponibles"):
+    """Tabla de colores con el producto EN USO en cada color. items: [(foto PIL, nombre), ...] (hasta 6)."""
+    c = combo("claro")
+    im = _fondo_base(POST, c["fondo"], TEMA.get("fondo", "radial"))
+    d = ImageDraw.Draw(im)
+    acento = combo("verde")["fondo"]
+    titulo = _titulo_txt(titulo)
+    texto_bloque(d, (60, 60), titulo, ajustar_titulo(d, titulo, 960, 110, 76), c["texto"], 960, 1.1, centrado=True)
+    texto_bloque(d, (60, 170), subtitulo, fuente(34, 500), _suave(c["texto"], c["fondo"]), 960, 1.2, centrado=True)
+    n_ = min(len(items), 6)
+    cols = 3 if n_ != 4 else 2
+    filas = (n_ + cols - 1) // cols
+    gap = 24
+    cw = (960 - gap * (cols - 1)) // cols
+    ch = (1350 - 250 - 120 - gap * (filas - 1)) // filas
+    for n, (foto, nombre) in enumerate(items[:6]):
+        cx, cy = 60 + (n % cols) * (cw + gap), 250 + (n // cols) * (ch + gap)
+        _sombra(im, (cx, cy, cx + cw, cy + ch), 26, 18, 70, (0, 10))
+        tarjeta = llenar(foto, (cw, ch), (0.5, 0.45))
+        im.paste(tarjeta, (cx, cy), _mascara_redondeada((cw, ch), 26))
+        d = ImageDraw.Draw(im)
+        pastilla(d, (cx + cw / 2, cy + ch - 56), nombre.capitalize(), fuente(32, 800), acento,
+                 combo("verde")["texto"], pad=(26, 12), centro=True)
+    d.text((540, 1350 - 70), USUARIO, font=fuente(34, 700), fill=c["texto"], anchor="mm")
+    return im.convert("RGB")
+
+
 # ---------- Historias (1080x1920) ----------
 # Zonas seguras: Instagram tapa ~250px arriba y ~300px abajo.
 
-def historia_foto(foto, titulo, subtitulo=None, etiqueta=None):
+def historia_foto(foto, titulo, subtitulo=None, etiqueta=None, carpi_pose="senala", carpi_dice=None):
+    """Historia con el producto en uso y Carpi señalándolo (o diciendo algo, con `carpi_dice`)."""
     c = combo("verde")
     im = Image.new("RGBA", HISTORIA, c["fondo"] + (255,))
     im.paste(llenar(foto, (1080, 1250)), (0, 0))
     im = _degradado(im, 700, c["fondo"], 255).convert("RGBA")
     im = _adornos(im, 0.5, (0, 1150, 1080, 1920))
+    if carpi_dice:
+        caja = pegar_carpi(im, "pulgar", 380, 1080 - 360, 1255)
+        if caja:
+            globo(im, (330, 320, 1010, 470), carpi_dice, (caja[0] + 160, caja[1] + 20), 40)
+    elif carpi_pose:
+        pegar_carpi(im, carpi_pose, 520, 1080 - carpi(carpi_pose, 520).width + 40, 1240, espejo=True)
     d = ImageDraw.Draw(im)
     _marca_chica(im, 70, 260, BLANCO, 80)
     if etiqueta:

@@ -255,8 +255,11 @@ def main():
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import escenas
         visibles, _ = escenas.construir(a.escena, obj, **json.loads(a.escena_params))
+    propia = obj.get("sin_escenario")  # escena completa (escenas.py): trae su pared/mesa, sus luces y su mundo
     # con colores claros (blanco, amarillo, piel) el fondo pasa a gris verdoso para que contraste
-    if a.sin_piso:
+    if propia:
+        pass
+    elif a.sin_piso:
         esc_ = bpy.context.scene
         esc_.render.film_transparent = True
         esc_.world = esc_.world or bpy.data.worlds.new("Mundo")
@@ -265,10 +268,24 @@ def main():
     else:
         escenario(a.fondo if not es_claro(a.color) or a.fondo != "#F4F1EA" else "#B9C4BD", a.transparente)
     rot = Matrix.Rotation(math.radians(a.giro - 35), 3, "Z") if a.luz_relativa else Matrix.Identity(3)
-    luz("Principal", rot @ Vector((-2.5, -2.5, 3.5)), 520, 3)
-    luz("Relleno", rot @ Vector((3, -2, 1.5)), 140, 4)
-    luz("Contra", rot @ Vector((0.5, 3, 2.5)), 260, 2)
+    if not propia:
+        luz("Principal", rot @ Vector((-2.5, -2.5, 3.5)), 520, 3)
+        luz("Relleno", rot @ Vector((3, -2, 1.5)), 140, 4)
+        luz("Contra", rot @ Vector((0.5, 3, 2.5)), 260, 2)
     camara(visibles, a.angulo, a.giro, a.margen or (1.3 if a.transparente else 1.02))
+    if obj.get("dof"):
+        # escenas completas: profundidad de campo enfocada en el producto (el fondo se desenfoca como en una foto)
+        cam = bpy.context.scene.camera
+        cam.data.dof.use_dof = True
+        # foco en el centro del producto (no en su origen: los adornos colgados están levantados)
+        bb = [obj.matrix_world @ Vector(c) for c in obj.bound_box]
+        foco = bpy.data.objects.new("Foco", None)
+        bpy.context.collection.objects.link(foco)
+        foco.location = sum(bb, Vector()) / 8
+        cam.data.dof.focus_object = foco
+        # la escena está en "unidades del modelo" (1 = el largo del producto): el diafragma se lleva a escala real
+        # (la escena mide k veces lo real, k = unidades por metro: el diafragma se divide por k)
+        cam.data.dof.aperture_fstop = float(obj["dof"]) / (obj["escala"] * 1000)
 
     esc = bpy.context.scene
     esc.render.engine = "CYCLES"

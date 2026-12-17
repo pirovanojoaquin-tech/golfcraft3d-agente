@@ -239,6 +239,8 @@ def heroe(lista, temporada_clave, cuantos=8):
 
 CARPI = {  # imagen de Carpi en la web -> archivo (las que tienen el logo de la marca)
     "cuerpo": "assets/mascota/web/carpi-cuerpo.png", "tres-cuartos": "assets/mascota/web/carpi-tres-cuartos.png",
+    # poses de cuerpo entero con el logo real (18/12/2026): Carpi presenta la tienda y señala los productos
+    "presenta": "assets/mascota/poses/carpi-presenta.png", "senala": "assets/mascota/poses/carpi-senala.png",
     "contento": "assets/mascota/recortes/carpi-contento.png", "pulgar": "assets/mascota/recortes/carpi-pulgar.png",
     "sorprendido": "assets/mascota/recortes/carpi-sorprendido.png", "tranquilo": "assets/mascota/recortes/carpi-tranquilo.png",
 }

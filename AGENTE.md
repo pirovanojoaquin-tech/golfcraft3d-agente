@@ -229,7 +229,8 @@ para conservar las que tiene: `db` con reglas de escritura solo para editores y 
 3. `python -m agente.aprobar <fecha> <números>`. Completá en `productos/<slug>/info.yaml` la
    `descripcion` en español y `personalizable`. Commit + push. Lanzá `guardar-drive.yml` con los slugs
    y `renders.yml` con `productos` = JSON de los slugs (genera las imágenes sin fondo del estilo catálogo;
-   esperá que termine y hacé `git pull` antes de planificar). Después armá su **imagen en uso** (ver abajo).
+   esperá que termine y hacé `git pull` antes de planificar). Después armá sus **tomas en uso** (`info.yaml > tomas`
+   y `python -m agente.en_uso <slug> --tomas`, ver "Producto en uso y Carpi en todas las piezas").
    **Aprobados de MakerWorld:** quedan con `archivo_pendiente: true` (sin fotos, no los pases a `renders.yml`).
    Pedile al dueño por Telegram que baje el archivo (link `url` del info.yaml; en MakerWorld: Descargar → STL, o
    desde Bambu Studio) y se lo mande al bot como archivo, con el nombre del producto en el texto. Cada hora
@@ -249,7 +250,57 @@ para conservar las que tiene: `db` con reglas de escritura solo para editores y 
    pendientes con `python -m agente.planificar <plan> --reemplazar` para que su cierre diga "Comprá en Mercado Libre".
 6. **Calendario:** si quedan **menos de 7 días** con contenido pendiente en `contenido/calendario.json`
    y hay productos en `productos/`, planificá **7 días más** a partir del último día programado
-   (ver abajo). Revisá las imágenes con una hoja de contacto por día. Commit + push.
+   (ver abajo). **Todas las piezas con el producto en uso y Carpi en la portada + al menos un slide más + las
+   historias de producto** (regla del 18/12/2026). Revisá las imágenes con una hoja de contacto por día y la grilla,
+   como un cliente. Commit + push.
+
+## Producto en uso y Carpi en todas las piezas (18/12/2026, pedido del dueño, OBLIGATORIO)
+
+> "Los productos no se ven en estado de uso, ni tampoco aparece Carpi. Carpi tiene que estar más presente hasta
+> volverse la identidad de GolfCraft3D. Cada vez que se muestran los productos, en publicaciones, carruseles o lo que
+> sea, tienen que verse en estado de uso: en una repisa si es decoración, y si es un elemento de golf, tiene que verse
+> bien y claro."
+
+1. **Producto SIEMPRE en uso, en todas las piezas** (portada y slides del carrusel, historias, ML y web), en una
+   escena que tenga sentido para ese producto, con escala real, bien iluminado, grande y claro:
+   - golf: en la mano, en la punta del putter sobre el green, sobre la alfombra de putt con la bola, en la bolsa,
+     colgado en la pared con los palos;
+   - decoración y regalos: en una repisa, en el árbol, en la mesa navideña.
+   Nada de render solo sobre fondo liso ni de render pegado sobre una foto que no tiene sentido (el dispensador
+   flotando en el piso del living, el recogepelotas chiquito en el green). `planificar.py` rechaza los slides
+   `hero`, `medidas`, `info` y `pasos` sin `foto:` en los posts, y las historias `hero` de productos con foto en uso.
+2. **Cómo se hacen (automático): `info.yaml > tomas` + `python -m agente.en_uso <slug> --tomas`.** Cada toma es una
+   escena 3D COMPLETA de `agente/escenas.py` con el **STL real** del producto (nunca se deforma) y una foto real de
+   `fondos/` (Unsplash) como textura de la superficie, a escala real: la perspectiva, la sombra, la luz y la
+   profundidad de campo las resuelve Blender. Escenas: `pared` (soporte colgado con palos de verdad), `alfombra`
+   (alfombra de putt/green con putter y pelotas), `mesa` (mesa o repisa con pared, regalos, esferas, velas, ramas de
+   pino y lucecitas desenfocadas; con `levantar_mm` + `rama` el producto cuelga del árbol). Para un producto nuevo,
+   copiá la receta de uno parecido (ej: `productos/arbol-de-navidad-de-pelotas-de-golf/info.yaml > tomas`), probá con
+   `--prueba <carpeta>` (rápido, mitad de tamaño) hasta que se entienda en 2 segundos y después renderizá en serio.
+   - **Varias tomas por producto** (uso / detalle en uso / contexto, con otra pared, otra madera, otro ángulo) para
+     que el carrusel no repita fondo, y la toma `colores` (una foto en uso por color: `colores-<color>.jpg`).
+   - La 1ª toma queda también como `en-uso.jpg` (portada de siempre, ML y web).
+   - Si hace falta un fondo nuevo: `banco.yml` (Unsplash). Si usás IA (Magnific/Higgsfield; mirá saldo y costo
+     antes, preferí lo gratis) solo para fondos o para Carpi; **si la IA dibuja el producto**, pasalo por el control
+     de forma (`python -m agente.clip_ia revisar ...`) y descartá lo que se deforme.
+3. **Carpi en cada carrusel**: en la **portada** presentando o señalando el producto (lo pone solo
+   `planificar.py`, con la pose `presenta` o la que digas en `carpi:`), en **al menos un slide más** (el cierre
+   `cta_producto` ya lo trae; sumá un `uso` con `carpi: "frase"` o `pose: senala`) y en las **historias con producto**
+   (`tipo: foto` lo trae señalando; con `carpi: "frase"` habla en un globo). Siempre el mismo personaje 3D con el logo
+   real en la gorra y la chomba: poses de cuerpo entero en `assets/mascota/poses/` (hechas desde la hoja sin logo +
+   `mascota_logo.py`) y expresiones en `assets/mascota/recortes/`. **Nunca tapa el producto.**
+4. **Slides nuevos** (`planes/2026-12-17.yaml`, día 18, es el ejemplo):
+   - `{tipo: portada, foto: uso-1.jpg, titulo, subtitulo, etiqueta}` (+ `carpi: senala` para cambiar la pose);
+   - `{tipo: uso, foto: uso-3.jpg, titulo, texto, carpi: "lo que dice Carpi", expresion: contento}` o `pose: senala`;
+   - `{tipo: pasos, foto: uso-2.jpg, titulo, pasos: [...], carpi: "..."}`;
+   - `{tipo: colores}` usa solo las fotos `colores-*.jpg` si existen;
+   - `{tipo: cta_producto, foto: uso-4.jpg, nombre_corto}` (foto en uso + Carpi presentando);
+   - historias: `{tipo: foto, producto, foto: uso-1.jpg, titulo, ..., carpi: "frase"}` (o `pose: presenta`).
+5. **ML y web:** la 1ª foto de ML sigue en fondo blanco (exigencia de ML); la 2ª es la foto en uso y la 3ª otra toma en
+   uso con Carpi señalando el producto (`fotos_ml.py > con_carpi`). La web abre cada tarjeta con la foto en uso y Carpi
+   presenta la tienda en el encabezado (`img/carpi/presenta.webp`).
+6. **Control como cliente** antes de cerrar: hoja de contactos de cada día y `python -m agente.grilla <último día>`.
+   Si en 2 segundos no se entiende qué es y para qué sirve, o el producto no se ve claro, rehacé la toma.
 
 ## Precio mínimo (17/12/2026, pedido del dueño, OBLIGATORIO)
 
@@ -462,6 +513,9 @@ Objetivo: productos originales de GolfCraft3D, sin depender de licencias de terc
 
 ## Imagen en uso (una vez por producto)
 
+> **Desde el 18/12/2026 se usan las `tomas` (escena 3D completa, ver "Producto en uso y Carpi en todas las piezas").**
+> Lo de abajo (render pegado sobre una foto) queda solo como plan B para casos que ninguna escena cubra.
+
 La portada de los carruseles y la 2ª foto de Mercado Libre muestran el producto **usándose** sobre una foto
 real (licencia Unsplash: uso comercial gratis). Todo lo pesado lo hace GitHub; vos solo armás la receta:
 
@@ -525,8 +579,9 @@ Las plantillas ya no son "siempre lo mismo": `python -m agente.planificar` elige
 - **Paleta de temporada** (`config.yaml > temporadas`, según la fecha del post): fiestas (1/12 al 6/1: rojo, verde,
   dorado, nieve y copos), verano, otoño, invierno, primavera. El logo y el nombre no cambian.
 - **Tipografías** (`assets/fonts/`, OFL): Montserrat, Playfair, DM Serif, Oswald, Archivo Black y Pacifico.
-- **Carpi** aparece solo en el cierre del carrusel (presentando el producto, con su lema) y en las historias de
-  texto (con un globo de diálogo). Elegí la expresión con `mascota:` en la historia (contento, tranquilo, pulgar,
+- **Carpi** (desde 18/12/2026) aparece en la portada de cada carrusel presentando el producto, en al menos un slide
+  más, en el cierre (presentando el producto, con su lema) y en las historias, de producto y de texto (con un globo de
+  diálogo). Elegí la expresión con `mascota:` en la historia (contento, tranquilo, pulgar,
   sorprendido, bostezo). Recortes: `assets/mascota/recortes/` (`python -m agente.mascota` los rehace).
 - Para fijar algo a mano: `estilo: {portada: collage, titulo: serif}` en el día del plan (no puede repetir portada
   y colores del día anterior).
@@ -548,6 +603,10 @@ Las plantillas ya no son "siempre lo mismo": `python -m agente.planificar` elige
 producto lleva su **imagen en uso** (`foto: en-uso.jpg`). Si todavía no está, armala antes (ver "Imagen en uso") o no planifiques
 ese producto esa semana.
 
+> **Desde el 18/12/2026 los slides con el render sobre fondo liso (`hero`, `medidas`, `info`, `pasos` sin foto) no
+> van más en los posts:** usá `uso`, `pasos` con `foto:`, `colores` (fotos en uso por color) y `cta_producto` con
+> `foto:` (ver "Producto en uso y Carpi en todas las piezas"). Lo de abajo queda como referencia de las plantillas viejas.
+
 Usá las plantillas de estilo catálogo (renders sin fondo de `productos/<slug>/fotos/png/`, ver
 `planes/2026-10-21.yaml`). Cada carrusel tiene que mostrar el producto de formas distintas:
 - Slide 1: `hero` (producto con una pelota de golf a escala, título corto de máx. ~6 palabras que venda
@@ -564,7 +623,7 @@ Usá las plantillas de estilo catálogo (renders sin fondo de `productos/<slug>/
 ## Historias (3 por día)
 
 Variá los tipos a lo largo de la semana:
-- **Producto** (`hero`, o `foto` si no hay renders): el producto del post del día u otro del catálogo, con etiqueta tipo
+- **Producto** (`foto` con una toma en uso: trae a Carpi señalándolo; `hero` ya no): el producto del post del día, con etiqueta tipo
   "NUEVO", "PERSONALIZABLE", "IDEAL PARA REGALAR", "MIRÁ ESTO".
 - **Tip o dato de golf** (`texto`): reglas, etiqueta en la cancha, curiosidades. Tienen que ser
   correctos; ante la duda, no lo publiques.
@@ -682,8 +741,9 @@ voseo, "tranqui"). Personaje original: nunca lo hagas parecido a un personaje co
   (priorizá recogepelotas, arco de putting, soporte de pared, devolución de bola, posa palos, etc.). 15-20 s, vertical:
   1) gancho con el problema (Carpi sufriendo), 2) **plano detalle** del producto resolviéndolo (en plano general la IA
   inventa el producto), 3) Carpi feliz con el lema o una frase, 4) cierre con el render del producto.
-- **Posts:** al menos 1 carrusel por semana con Carpi en la portada (el problema) y el producto real en los slides
-  siguientes. **Historias:** 1-2 por semana con una frase de Carpi y una de sus expresiones (recortes de la hoja).
+- **Posts (desde 18/12/2026):** TODOS los carruseles llevan a Carpi en la portada presentando el producto en uso y en
+  al menos un slide más. **Historias:** las de producto llevan a Carpi señalándolo o hablando; además 1-2 por semana
+  con una frase de Carpi y una de sus expresiones.
 - **Voz de Carpi (decisión del dueño, 17/12/2026): siempre la misma.** ElevenLabs, voz **"Carpi - GolfCraft3D"**,
   `voice_id: wgqkFKmPorz8aFnU9jg9`, modelo **`eleven_v4`** (acepta etiquetas de actuación en inglés: `[pause]`,
   `[sighs]`, `[chuckles softly]`). Hombre adulto rioplatense, tranquilo, cálido, pausado, con humor suave; muestra en

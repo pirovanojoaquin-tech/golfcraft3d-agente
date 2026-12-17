@@ -67,3 +67,42 @@ en_uso:
   - 1914
   - 1518
 palabra: "FIESTAS"
+tomas:
+- nombre: uso-1
+  escena: alfombra
+  params: {putter: [60, 40], pelotas_sueltas: [], desplazar: [0.15, 0.2], fstop: 2.0, ancho_alfombra_mm: 3000}
+  color: rojo
+  angulo: 22
+  giro: -20
+  margen: 1.25
+  con_extras: true
+- nombre: uso-2
+  escena: mesa
+  params:
+    textura: fondos/mesa-madera-navidad-arriba.jpg
+    ancho_textura_mm: 700
+    luces: false
+    fstop: 8
+  color: verde
+  angulo: 80
+  giro: 0
+  margen: 1.5
+  con_extras: true
+- nombre: uso-3
+  escena: alfombra
+  params: {putter: false, pelotas_sueltas: [], desplazar: [-0.2, 0.1], fstop: 1.6, ancho_alfombra_mm: 3000,
+           encuadre_mm: [-45, 0, 8, 60, 40, 20]}
+  color: rojo
+  angulo: 18
+  giro: -10
+  margen: 1.0
+  con_extras: true
+- nombre: colores
+  escena: alfombra
+  params: {putter: false, pelotas_sueltas: [], desplazar: [0.1, 0.0], fstop: 2.0, ancho_alfombra_mm: 3000}
+  colores: [rojo, verde, azul]
+  angulo: 30
+  giro: -20
+  margen: 1.05
+  tam: [600, 1000]
+  con_extras: true

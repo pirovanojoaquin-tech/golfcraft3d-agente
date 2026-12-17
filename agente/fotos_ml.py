@@ -124,6 +124,23 @@ def colores(items):
     return im
 
 
+def con_carpi(foto):
+    """Foto en uso cuadrada con Carpi (cuerpo entero, logo real) abajo a la derecha señalando el producto."""
+    from .disenio import carpi
+    lado = min(foto.size)
+    im = foto.crop(((foto.width - lado) // 2, (foto.height - lado) // 2,
+                    (foto.width + lado) // 2, (foto.height + lado) // 2)).resize((TAM, TAM), Image.LANCZOS).convert("RGBA")
+    m = carpi("senala", round(TAM * 0.46), espejo=True)
+    if m is not None:
+        from PIL import ImageFilter
+        x, y = TAM - m.width + round(TAM * 0.03), TAM - m.height + round(TAM * 0.03)
+        sombra = Image.new("RGBA", m.size, (0, 0, 0, 0))
+        sombra.putalpha(m.getchannel("A").point(lambda a: 80 if a > 40 else 0))
+        im.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(14)), (x + 10, y + 8))
+        im.alpha_composite(m, (x, y))
+    return im.convert("RGB")
+
+
 def generar(slug, pack=1, carpeta_salida="ml"):
     """carpeta_salida: fotos/ml (aviso principal) o fotos/ml-x<N> (aviso del pack chico de entrada)."""
     carpeta = RAIZ / "productos" / slug
@@ -140,6 +157,10 @@ def generar(slug, pack=1, carpeta_salida="ml"):
         lado = min(im.size)
         im = im.crop(((im.width - lado) // 2, (im.height - lado) // 2, (im.width + lado) // 2, (im.height + lado) // 2))
         rutas.append(guardar(im.resize((TAM, TAM), Image.LANCZOS), salida / "1b-en-uso.jpg"))
+        # 3ª foto (pedido del dueño, 18/12/2026): otra toma en uso con Carpi presentando el producto (la identidad de
+        # la marca). Carpi va al costado y abajo, sin tapar el producto.
+        otra = next((carpeta / "fotos" / n for n in ("uso-2.jpg", "uso-3.jpg") if (carpeta / "fotos" / n).exists()), en_uso)
+        rutas.append(guardar(con_carpi(Image.open(otra).convert("RGB")), salida / "1c-en-uso-carpi.jpg"))
     for n, vista in enumerate(VISTAS, 2):
         rutas.append(guardar(portada(png / f"ml-{vista}.png"), salida / f"{n}-{vista}.jpg"))
     if info.get("medidas_mm") and len(info.get("piezas", [])) == 1:

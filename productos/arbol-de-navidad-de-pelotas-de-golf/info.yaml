@@ -75,3 +75,60 @@ en_uso:
   - 1507
   - 1596
 palabra: "NAVIDAD"
+tomas:
+- nombre: uso-1
+  escena: mesa
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: "#1E3A2C"
+    fstop: 1.8
+    props:
+    - {tipo: regalo, pos: [220, 60, 0], tam: [110, 100, 80], color: '#B3121F', giro: 15}
+    - {tipo: regalo, pos: [-230, 90, 0], tam: [90, 90, 120], color: '#F1ECE3', cinta: '#B3121F', giro: -10}
+    - {tipo: esfera, pos: [150, -110], r: 26, color: '#D9A93A'}
+    - {tipo: pelota, pos: [-150, -120]}
+    - {tipo: rama, desde: [-420, 60, 10], hacia: [-170, -40, 14]}
+  color: verde
+  angulo: 10
+  giro: -18
+  margen: 1.45
+  con_extras: true
+- nombre: uso-2
+  escena: mesa
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: "#1E3A2C"
+    fstop: 1.6
+    props:
+    - {tipo: esfera, pos: [150, -60], r: 26, color: '#B3121F'}
+    encuadre_mm: [0, 0, 190, 170, 60, 170]
+  color: verde
+  angulo: 18
+  giro: 22
+  margen: 1.0
+  con_extras: true
+- nombre: uso-3
+  escena: mesa
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: "#EFE6D8"
+    fstop: 2.0
+    props:
+    - {tipo: regalo, pos: [-230, 40, 0], tam: [100, 100, 90], color: '#1E4A30', cinta: '#D9A93A', giro: 20}
+    - {tipo: esfera, pos: [190, -40], r: 30, color: '#B3121F'}
+    - {tipo: esfera, pos: [250, 60], r: 22, color: '#D9A93A'}
+    - {tipo: vela, pos: [260, 170, 0], alto: 140}
+  color: blanco
+  angulo: 14
+  giro: 24
+  margen: 1.5
+  con_extras: true
+- nombre: colores
+  escena: mesa
+  params: {textura: fondos/madera-oscura.jpg, pared: "#1E3A2C", fstop: 2.0}
+  colores: [verde, blanco, negro]
+  angulo: 10
+  giro: -15
+  margen: 1.1
+  tam: [600, 1000]
+  con_extras: true

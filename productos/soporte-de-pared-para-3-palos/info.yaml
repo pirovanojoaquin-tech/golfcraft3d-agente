@@ -83,3 +83,42 @@ en_uso_anterior:
   - 900
   escala: 1.6
 palabra: "PARED"
+tomas:
+- nombre: uso-1
+  escena: pared
+  params: {textura: fondos/madera-clara.jpg, palos: [putter, hierro, wedge]}
+  color: negro
+  angulo: 12
+  giro: 40
+  margen: 1.3
+- nombre: uso-2
+  escena: pared
+  params: {color_pared: '#EDE6DA', palos: [wedge, hierro, hierro]}
+  color: negro
+  angulo: 16
+  giro: -38
+  margen: 1.2
+- nombre: uso-3
+  escena: pared
+  params: {color_pared: '#1E4634', piso: fondos/madera-oscura.jpg, completo: true}
+  color: blanco
+  angulo: 8
+  giro: 28
+  margen: 1.05
+  tam: [1440, 1800]
+  recorte: [0.15, 0.0, 0.95, 1.0]
+- nombre: colores
+  escena: pared
+  params: {color_pared: '#F1ECE3', palos: [putter, hierro, wedge]}
+  colores: [negro, blanco, gris]
+  angulo: 14
+  giro: 30
+  margen: 1.05
+  tam: [600, 1000]
+- nombre: uso-4
+  escena: pared
+  params: {color_pared: '#7A1F22'}
+  color: blanco
+  angulo: 10
+  giro: 28
+  margen: 1.2

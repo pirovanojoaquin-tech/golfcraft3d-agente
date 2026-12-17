@@ -81,9 +81,13 @@ def png_opcional(slug, nombre):
 
 
 def extras_collage(slug, s):
-    """Renders sin fondo para las celdas chicas del collage: los del plan o hero + detalle (u otro color)."""
+    """Celdas chicas del collage: otras tomas en uso (uso-2.jpg, uso-3.jpg; regla del 18/12/2026) o, si no hay,
+    renders sin fondo (hero + detalle u otro color)."""
     if s.get("extras"):
-        return [png(slug, n) for n in s["extras"]]
+        return [PRODUCTOS / slug / "fotos" / n if n.endswith(".jpg") else png(slug, n) for n in s["extras"]]
+    tomas = sorted(p for p in (PRODUCTOS / slug / "fotos").glob("uso-*.jpg") if p.name != s.get("foto"))
+    if tomas:
+        return tomas[:2]
     info = producto(slug)
     otros = [f"{c}.png" for c in (info.get("colores_png") or [])[1:3]]
     return [p for p in (png_opcional(slug, n) for n in ["hero.png", "detalle.png"] + otros) if p][:2]
@@ -106,15 +110,34 @@ def foco(slug):
     return (min(0.9, max(0.1, fx)), min(0.9, max(0.1, fy)))
 
 
+def foco_foto(slug, nombre, s):
+    """Foco del recorte: el del slide (`foco: [x, y]`), el de las tomas en uso (el producto está en el centro del
+    cuadro, un poco abajo) o el de la receta vieja de en-uso.jpg."""
+    if s.get("foco"):
+        return tuple(s["foco"])
+    if nombre and (nombre.startswith("uso-") or nombre.startswith("colores-")):
+        return (0.5, 0.55)
+    if nombre == "en-uso.jpg" and slug and producto(slug).get("tomas"):
+        return (0.5, 0.55)
+    return foco(slug)
+
+
 def render_slide(s, slug_default, dia=None):
     slug = s.get("producto", slug_default)
     tipo = s["tipo"]
-    disenio.FOCO["valor"] = foco(slug)
+    disenio.FOCO["valor"] = foco_foto(slug, s.get("foto"), s)
     if tipo == "portada":
+        # Carpi presenta el producto en TODAS las portadas (pedido del dueño, 18/12/2026); `carpi: no` lo saca
+        pose = s.get("carpi", "presenta")
         return disenio.slide_portada(foto(slug, s["foto"]), s["titulo"], s.get("subtitulo"), s.get("etiqueta"),
-                                     extras_collage(slug, s) if slug else [], s.get("estilo"))
+                                     extras_collage(slug, s) if slug else [], s.get("estilo"),
+                                     None if pose in (False, "no") else pose)
     if tipo == "foto":
         return disenio.slide_foto(foto(slug, s["foto"]))
+    if tipo == "uso":
+        # foto en uso a sangre; `carpi:` = lo que dice Carpi en un globo; `pose:` = Carpi de cuerpo entero señalando
+        return disenio.slide_uso(foto(slug, s["foto"]), s.get("titulo"), s.get("texto"), s.get("etiqueta"),
+                                 s.get("carpi"), s.get("expresion", "pulgar"), s.get("pose"))
     if tipo == "info":
         return disenio.slide_info(s["titulo"], s["items"], png_opcional(slug, s.get("png", "detalle.png"))
                                   or png_opcional(slug, "hero.png"))
@@ -125,6 +148,14 @@ def render_slide(s, slug_default, dia=None):
     if tipo == "hero":
         return disenio.slide_hero(png(slug, s.get("png", "hero.png")), s["titulo"], s.get("subtitulo"),
                                   s.get("etiqueta"), tono, s.get("sellos", disenio.SELLOS))
+    if tipo == "colores" and (s.get("fotos") or list((PRODUCTOS / slug / "fotos").glob("colores-*.jpg"))):
+        # tabla de colores con el producto en uso en cada color (agente/en_uso.py, toma `colores`)
+        info = producto(slug)
+        orden = [c for c in (info.get("colores_png") or info.get("colores") or [])]
+        fotos_ = sorted((PRODUCTOS / slug / "fotos").glob("colores-*.jpg"),
+                        key=lambda p: orden.index(p.stem[8:]) if p.stem[8:] in orden else 99)
+        return disenio.slide_colores_fotos([(disenio.cargar_foto(p), p.stem[8:]) for p in fotos_],
+                                           s.get("titulo", "Elegí tu color"))
     if tipo == "colores":
         info = producto(slug)
         colores = info.get("colores_png") or sys.exit(f"{slug} no tiene renders por color (renders.yml)")
@@ -135,11 +166,13 @@ def render_slide(s, slug_default, dia=None):
             sys.exit(f"{slug} no tiene medidas_mm (renders.yml)")
         return disenio.slide_medidas(png(slug, s.get("png", "detalle.png")), info["medidas_mm"], info["gramos"],
                                      s.get("tono", "crema"), s.get("titulo", "Medidas reales"))
+    if tipo == "pasos" and s.get("foto"):
+        return disenio.slide_pasos_foto(s["titulo"], s["pasos"], foto(slug, s["foto"]), s.get("carpi"))
     if tipo == "pasos":
         return disenio.slide_pasos(s["titulo"], s["pasos"], png(slug, s.get("png", "hero.png")),
                                    s.get("tono", "verde"))
     if tipo == "cta_producto":
-        en_uso = PRODUCTOS / slug / "fotos" / "en-uso.jpg"
+        en_uso = PRODUCTOS / slug / "fotos" / s.get("foto", "en-uso.jpg")
         return disenio.slide_cta_producto(png(slug, s.get("png", "hero.png")), s.get("nombre_corto"), en_ml(slug),
                                           disenio.cargar_foto(en_uso) if en_uso.exists() else None, s.get("estilo"))
     sys.exit(f"Tipo de slide desconocido: {tipo}")
@@ -147,9 +180,14 @@ def render_slide(s, slug_default, dia=None):
 
 def render_historia(h):
     tipo = h["tipo"]
+    if tipo == "hero" and h.get("producto") and (PRODUCTOS / h["producto"] / "fotos" / "en-uso.jpg").exists():
+        sys.exit(f"Historia de {h['producto']}: usá `tipo: foto` con una foto en uso (uso-*.jpg) y Carpi, no el render "
+                 "sobre fondo liso (`hero`).")
     disenio.FOCO["valor"] = foco(h.get("producto"))
     if tipo == "foto":
-        return disenio.historia_foto(foto(h["producto"], h["foto"]), h["titulo"], h.get("subtitulo"), h.get("etiqueta"))
+        pose = h.get("pose", "senala")
+        return disenio.historia_foto(foto(h["producto"], h["foto"]), h["titulo"], h.get("subtitulo"), h.get("etiqueta"),
+                                     None if pose in (False, "no") else pose, h.get("carpi"))
     if tipo == "texto":
         return disenio.historia_texto(h["titulo"], h["texto"], h.get("etiqueta"), h.get("mascota"))
     if tipo == "hero":
@@ -172,6 +210,14 @@ def validar_post(fecha, p, items):
         sys.exit(f"{fecha}: la portada del post tiene que ser la foto del producto en uso "
                  f"({{tipo: portada, foto: en-uso.jpg, ...}}), no '{primero['tipo']}'. Las placas de solo texto "
                  "están prohibidas como portada del feed.")
+    # producto en uso en TODAS las piezas (pedido del dueño, 18/12/2026): nada de renders solos sobre fondo liso
+    for s in p["slides"]:
+        if s["tipo"] in ("hero", "medidas", "info") or (s["tipo"] == "pasos" and not s.get("foto")):
+            sys.exit(f"{fecha}: el slide '{s['tipo']}' muestra el render solo sobre un fondo liso. Usá fotos en uso: "
+                     "`uso` (foto + texto, con Carpi), `pasos` con `foto:`, `colores` (fotos colores-*.jpg) o "
+                     "`cta_producto` (AGENTE.md > Producto en uso y Carpi en todas las piezas).")
+    if primero.get("carpi") in (False, "no"):
+        sys.exit(f"{fecha}: Carpi va en la portada de todos los carruseles (presentando el producto)")
     antes = sorted({i["fecha"] for i in items if i.get("producto") == p["producto"] and i["tipo"] != "STORY"
                     and i["fecha"] != fecha and i["estado"] == "publicado"})
     if antes:
@@ -186,10 +232,12 @@ def temas_previos(items, fecha):
     return [i["estilo"] for i in previos[-6:]]
 
 
-def procesar(plan, reemplazar=False, desde=None):
+def procesar(plan, reemplazar=False, desde=None, hasta=None):
     items = calendario.cargar()
     if desde:  # rehacer solo desde una fecha (los días anteriores del plan quedan como están)
         plan = dict(plan, dias=[d for d in plan["dias"] if str(d["fecha"]) >= desde])
+    if hasta:  # ... y hasta otra (los siguientes también quedan como están)
+        plan = dict(plan, dias=[d for d in plan["dias"] if str(d["fecha"]) <= hasta])
     horarios = CONFIG["horarios"]
     nuevos = []
     anteriores = None
@@ -258,9 +306,10 @@ def main():
     ap.add_argument("plan")
     ap.add_argument("--reemplazar", action="store_true", help="pisa entradas pendientes con el mismo id")
     ap.add_argument("--desde", help="AAAA-MM-DD: procesa solo los días desde esa fecha")
+    ap.add_argument("--hasta", help="AAAA-MM-DD: procesa solo los días hasta esa fecha")
     args = ap.parse_args()
     plan = yaml.safe_load(Path(args.plan).read_text(encoding="utf-8"))
-    nuevos = procesar(plan, args.reemplazar, args.desde)
+    nuevos = procesar(plan, args.reemplazar, args.desde, args.hasta)
     for n in nuevos:
         print(f"{n['id']:<24} {n['hora']}  {n['tipo']:<8} {len(n['imagenes'])} img  {n.get('estilo', {}).get('nombre', '')}")
 

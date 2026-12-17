@@ -88,6 +88,10 @@ def revolucion(nombre, perfil, material, eje_desde, eje_hacia, lados=48):
         for k in range(lados):
             a, b = i * lados + k, i * lados + (k + 1) % lados
             caras.append((a, b, b + lados, a + lados))
+    # tapas en las dos puntas (sin esto, los tubos se ven huecos de cerca)
+    caras.append(tuple(range(lados - 1, -1, -1)))
+    ultimo = (len(perfil) - 1) * lados
+    caras.append(tuple(range(ultimo, ultimo + lados)))
     return malla(nombre, verts, caras, material)
 
 
@@ -206,3 +210,529 @@ ESCENAS = {"gorra": gorra, "apoyado": apoyado}
 
 def construir(nombre, obj, **params):
     return ESCENAS[nombre](obj, **params)
+
+
+# ---------- escenas completas (desde 18/12/2026): todo en 3D, con fotos reales como textura ----------
+# El producto real (STL exacto) en su lugar de uso, con la perspectiva y la sombra resueltas por Blender.
+# La superficie (pared, mesa, alfombra) lleva una foto de fondos/ como textura en tamaño real, así que la escala
+# siempre es la correcta. obj["sin_escenario"] le avisa a render.py que no arme el estudio ni sus luces.
+
+def metal(color="#C9CDD2", rugosidad=0.22):
+    m = bpy.data.materials.new("Metal")
+    m.use_nodes = True
+    p = m.node_tree.nodes["Principled BSDF"]
+    p.inputs["Base Color"].default_value = hex_a_lineal(color)
+    p.inputs["Metallic"].default_value = 1.0
+    p.inputs["Roughness"].default_value = rugosidad
+    return m
+
+
+def foto_material(ruta, ancho_mm, tam_plano_mm, rugosidad=0.6, desplazar=(0.0, 0.0), relieve=0.15):
+    """Material con una foto como textura, a tamaño real: la foto entera mide `ancho_mm` de ancho, sobre un plano
+    cuadrado de `tam_plano_mm` de lado (usa las UV del plano). `desplazar` corre la foto (fracción de la foto)."""
+    m = bpy.data.materials.new("Foto")
+    m.use_nodes = True
+    n, l = m.node_tree.nodes, m.node_tree.links
+    p = n["Principled BSDF"]
+    p.inputs["Roughness"].default_value = rugosidad
+    if "Specular IOR Level" in p.inputs:
+        p.inputs["Specular IOR Level"].default_value = 0.2
+    img = bpy.data.images.load(ruta)
+    tex = n.new("ShaderNodeTexImage")
+    tex.image = img
+    tex.extension = "MIRROR"
+    coord = n.new("ShaderNodeTexCoord")
+    mapeo = n.new("ShaderNodeMapping")
+    w, h = img.size
+    alto_mm = ancho_mm * h / w
+    sx, sy = tam_plano_mm / ancho_mm, tam_plano_mm / alto_mm
+    mapeo.inputs["Scale"].default_value = (sx, sy, 1)
+    # el centro del plano (uv 0.5) cae en el centro de la foto (+ desplazamiento)
+    mapeo.inputs["Location"].default_value = (0.5 - 0.5 * sx + desplazar[0], 0.5 - 0.5 * sy + desplazar[1], 0)
+    l.new(coord.outputs["UV"], mapeo.inputs["Vector"])
+    l.new(mapeo.outputs["Vector"], tex.inputs["Vector"])
+    l.new(tex.outputs["Color"], p.inputs["Base Color"])
+    if relieve:
+        rel = n.new("ShaderNodeBump")
+        rel.inputs["Strength"].default_value = relieve
+        l.new(tex.outputs["Color"], rel.inputs["Height"])
+        l.new(rel.outputs["Normal"], p.inputs["Normal"])
+    return m
+
+
+def pintura(color, rugosidad=0.85):
+    """Pared pintada: color liso con un poco de textura de rodillo."""
+    m = bpy.data.materials.new("Pintura")
+    m.use_nodes = True
+    n, l = m.node_tree.nodes, m.node_tree.links
+    p = n["Principled BSDF"]
+    p.inputs["Base Color"].default_value = hex_a_lineal(color)
+    p.inputs["Roughness"].default_value = rugosidad
+    ruido = n.new("ShaderNodeTexNoise")
+    ruido.inputs["Scale"].default_value = 400
+    ruido.inputs["Detail"].default_value = 8
+    rel = n.new("ShaderNodeBump")
+    rel.inputs["Strength"].default_value = 0.08
+    l.new(ruido.outputs["Fac"], rel.inputs["Height"])
+    l.new(rel.outputs["Normal"], p.inputs["Normal"])
+    return m
+
+
+def plano(nombre, ancho, alto, material, ubicacion, rotacion):
+    bpy.ops.mesh.primitive_plane_add(size=1, location=ubicacion, rotation=rotacion)
+    o = bpy.context.active_object
+    o.name = nombre
+    o.scale = (ancho, alto, 1)
+    bpy.ops.object.transform_apply(scale=True)
+    o.data.materials.append(material)
+    return o
+
+
+def luz_area(nombre, pos, energia, tam, mira=(0, 0, 0), color=(1, 0.96, 0.9)):
+    d = bpy.data.lights.new(nombre, type="AREA")
+    d.energy = energia
+    d.size = tam
+    d.color = color
+    o = bpy.data.objects.new(nombre, d)
+    bpy.context.collection.objects.link(o)
+    o.location = pos
+    o.rotation_euler = (Vector(mira) - Vector(pos)).to_track_quat("-Z", "Y").to_euler()
+    return o
+
+
+def mundo(color=(0.9, 0.88, 0.85), fuerza=0.35):
+    esc = bpy.context.scene
+    esc.world = esc.world or bpy.data.worlds.new("Mundo")
+    esc.world.use_nodes = True
+    bg = esc.world.node_tree.nodes["Background"]
+    bg.inputs["Color"].default_value = (*color, 1)
+    bg.inputs["Strength"].default_value = fuerza
+
+
+def caja_redondeada(nombre, tam, material, radio=1.5, ubicacion=(0, 0, 0)):
+    bpy.ops.mesh.primitive_cube_add(size=1, location=ubicacion)
+    o = bpy.context.active_object
+    o.name = nombre
+    o.scale = tam
+    bpy.ops.object.transform_apply(scale=True)
+    bev = o.modifiers.new("Bisel", "BEVEL")
+    bev.width = radio
+    bev.segments = 4
+    o.data.materials.append(material)
+    bpy.ops.object.shade_smooth()
+    return o
+
+
+def _cabeza_palo(tipo, mm, cara=1):
+    """Cabeza de palo COLGADA (en mm): origen = donde el cuello apoya sobre la horquilla, la varilla baja (-Z).
+    El cuello sube y la cabeza queda con la suela hacia arriba y la punta (toe) hacia afuera de la pared (-Y),
+    un poco levantada (ángulo de lie). La cara mira hacia +X (cara=1) o -X (cara=-1)."""
+    acero = metal("#C7CBD0", 0.18)
+    oscuro = metal("#2B2D31", 0.32)
+    estria = metal("#7A7F86", 0.45)
+    lie = math.radians(24 if tipo != "putter" else 12)
+    t = Vector((0, -math.cos(lie), math.sin(lie)))      # del talón a la punta
+    n = Vector((0, -math.sin(lie), -math.cos(lie)))     # de la suela (arriba) a la línea de arriba (abajo)
+    alto_cuello = 34 if tipo != "putter" else 26
+    talon = Vector((0, 0, alto_cuello))
+
+    def punto(u, v, x=0.0):
+        return (talon + t * u + n * v + Vector((x, 0, 0))) * mm
+
+    piezas = [revolucion("Cuello", [(0, 6.2 * mm), (alto_cuello * 0.6 * mm, 5.4 * mm), ((alto_cuello + 4) * mm, 5.0 * mm)],
+                         acero if tipo != "putter" else oscuro, (0, 0, 0), tuple(punto(-2, 2)))]
+    if tipo == "putter":
+        largo, alto, esp = 96, 24, 22
+        perfil = [(0, 0), (largo, 0), (largo, alto), (0, alto)]
+        mat = metal("#B9BDC2", 0.28)
+    else:
+        largo, alto_t, alto_h = (76, 46, 24) if tipo == "hierro" else (72, 56, 28)
+        perfil = [(0, 0), (largo * 0.55, -1), (largo - 6, 0), (largo + 2, 10), (largo, alto_t * 0.7),
+                  (largo - 10, alto_t), (largo * 0.45, alto_h + 6), (8, alto_h), (0, alto_h * 0.6)]
+        esp = 8 if tipo == "hierro" else 9
+        mat = acero
+    verts, caras = [], []
+    for x in (-esp / 2, esp / 2):
+        for u, v in perfil:
+            verts.append(punto(u - 4, v, x))
+    k = len(perfil)
+    caras.append(tuple(range(k)))
+    caras.append(tuple(range(2 * k - 1, k - 1, -1)))
+    for i in range(k):
+        j = (i + 1) % k
+        caras.append((i, j, j + k, i + k))
+    pala = malla("Cabeza", verts, caras, mat, suave=False)
+    bev = pala.modifiers.new("Bisel", "BEVEL")
+    bev.width = (3 if tipo == "putter" else 1.3) * mm
+    bev.segments = 4
+    piezas.append(pala)
+    # estrías / fresado de la cara
+    filas = 4 if tipo == "putter" else (9 if tipo == "hierro" else 12)
+    for f in range(filas):
+        v = (alto * (f + 1) / (filas + 1)) if tipo == "putter" else 5 + f * 3.8
+        if tipo != "putter" and v > 40:
+            break
+        a_, b_ = (10, largo - 12) if tipo == "putter" else (8, largo - 12)
+        c = (punto(a_, v, cara * (esp / 2 + 0.15)) + punto(b_, v, cara * (esp / 2 + 0.15))) / 2
+        e = caja_redondeada(f"Estria{f}", (0.4 * mm, (b_ - a_) * mm, 0.8 * mm), estria, 0.15 * mm, (0, 0, 0))
+        e.data.transform(Matrix.Translation(c) @ Matrix.Rotation(-lie, 4, "X"))
+        piezas.append(e)
+    return piezas
+
+
+def pared(obj, textura="fondos/madera-clara.jpg", ancho_textura_mm=1100, palos=("putter", "hierro", "wedge"),
+          largo_palo=900, color_grip="#1C1C1C", desplazar=(0.0, 0.0), luz_lateral=1.0, color_pared=None,
+          piso=None, ancho_piso_mm=1400, altura_mm=1000, completo=False, solo=None, guirnalda=False):
+    """Soporte atornillado a una pared con palos de verdad colgados por la cabeza: la varilla pasa por la horquilla
+    y la cabeza queda apoyada arriba, con la punta hacia afuera de la pared. La pared es una foto de fondos/ a escala
+    real (`textura`) o pintura lisa (`color_pared`). Origen = centro de la placa sobre la pared; arriba = +Z;
+    afuera = -Y. `completo` encuadra los palos enteros (con `piso`, a `altura_mm` del piso); `solo` = índice de una
+    horquilla para un primer plano. Medidas del modelo.scad: placa 170 x 46, horquillas a 23 mm de la pared."""
+    import os
+    mm = obj["escala"]
+    # el STL viene acostado (placa en XY, horquillas hacia +Z): se para contra la pared
+    obj.data.transform(Matrix.Rotation(math.radians(90), 4, "X"))
+    bb = [Vector(c) for c in obj.bound_box]
+    centro = Vector(((min(v.x for v in bb) + max(v.x for v in bb)) / 2, max(v.y for v in bb),
+                     (min(v.z for v in bb) + max(v.z for v in bb)) / 2))
+    obj.data.transform(Matrix.Translation(-centro))
+    obj.data.update()
+    obj["sin_escenario"] = True
+    raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    mat_pared = (pintura(color_pared) if color_pared else
+                 foto_material(os.path.join(raiz, textura), ancho_textura_mm, 3000, 0.75, desplazar=desplazar))
+    muro = plano("Pared", 3000 * mm, 3000 * mm, mat_pared, (0, 0.05 * mm, 0), (math.radians(90), 0, 0))
+    encuadre, visibles = [obj], [obj, muro]
+    if piso:
+        suelo = plano("Piso", 3000 * mm, 3000 * mm, foto_material(os.path.join(raiz, piso), ancho_piso_mm, 3000, 0.5),
+                      (0, -1500 * mm, -altura_mm * mm), (0, 0, 0))
+        zocalo = caja_redondeada("Zocalo", (3000 * mm, 12 * mm, 90 * mm), pintura("#F2EEE6", 0.5), 1 * mm,
+                                 (0, -6 * mm, (-altura_mm + 45) * mm))
+        visibles += [suelo, zocalo]
+    paso = 170 / 3
+    goma = liso(color_grip, 0.7)
+    for i, tipo in enumerate(palos):
+        if not tipo:
+            continue
+        x = (i - 1) * paso
+        eje_y, tope = -23, 7.5
+        # varilla de acero (afinada) que baja desde la horquilla y grip de goma al final
+        var = revolucion("Varilla", [(0, 4.6 * mm), (largo_palo * 0.7 * mm, 6.2 * mm), (largo_palo * mm, 7.2 * mm)],
+                         metal("#D5D8DC", 0.12), (x * mm, eje_y * mm, (tope + 4) * mm),
+                         (x * mm, eje_y * mm, (tope + 4 - largo_palo) * mm), lados=32)
+        grip = revolucion("Grip", [(0, 7.6 * mm), (40 * mm, 10.5 * mm), (270 * mm, 12 * mm), (272 * mm, 6 * mm)], goma,
+                          (x * mm, eje_y * mm, (tope + 4 - largo_palo + 270) * mm),
+                          (x * mm, eje_y * mm, (tope + 4 - largo_palo - 10) * mm), lados=32)
+        visibles += [var, grip]
+        partes = _cabeza_palo(tipo, mm)
+        for p in partes:
+            p.data.transform(Matrix.Translation(Vector((x, eje_y, tope)) * mm))
+            p.data.update()
+        if solo is None or solo == i:
+            encuadre += partes
+        if completo:
+            encuadre.append(grip)
+        visibles += partes
+    if guirnalda:
+        visibles += _guirnalda(mm, 230)
+    # luz de ventana de costado arriba (sombras largas sobre la pared, como en una foto) + relleno suave de frente
+    f = (mm * 170) ** 2   # la energía va con la distancia al cuadrado (la escena está en unidades del modelo)
+    luz_area("Ventana", (-700 * mm, -650 * mm, 650 * mm), 1400 * luz_lateral * f, 350 * mm, (0, 0, -60 * mm))
+    luz_area("Relleno", (500 * mm, -1100 * mm, 0), 260 * f, 1200 * mm, (0, 0, 0))
+    mundo((0.95, 0.9, 0.84), 0.22)
+    obj["ancla"] = (0, 0, 0)
+    if solo is not None:
+        # primer plano de una horquilla: se encuadra esa sola (la placa queda cortada por el borde)
+        x = (solo - 1) * paso
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(x * mm, -40 * mm, 25 * mm))
+        caja = bpy.context.active_object
+        caja.scale = (110 * mm, 80 * mm, 110 * mm)
+        caja.hide_render = True
+        return [caja], visibles
+    return encuadre, visibles
+
+
+def _guirnalda(mm, ancho):
+    """Rama de pino con dos esferas rojas, apoyada en la pared arriba del producto (detalle de fiestas)."""
+    piezas = []
+    verde = liso("#1F4D33", 0.6)
+    for k in range(70):
+        a = k / 69
+        x = (-ancho / 2 + ancho * a) * mm
+        z = (95 + 12 * math.sin(a * math.pi)) * mm
+        for s in (-1, 1):
+            ang = math.radians(35 * s + (k * 37) % 20 - 10)
+            largo = (26 + (k * 13) % 9) * mm
+            desde = Vector((x, -8 * mm, z))
+            hacia = desde + Vector((math.sin(ang) * largo * 0.6, -6 * mm, -math.cos(ang) * largo))
+            piezas.append(revolucion("Aguja", [(0, 1.1 * mm), (largo, 0.3 * mm)], verde, desde, hacia, lados=6))
+    for x, c in ((-60, "#B3121F"), (45, "#D9A93A")):
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=14 * mm, location=(x * mm, -22 * mm, 70 * mm))
+        b = bpy.context.active_object
+        bpy.ops.object.shade_smooth()
+        b.data.materials.append(metal(c, 0.25))
+        piezas.append(b)
+    return piezas
+
+
+ESCENAS["pared"] = pared
+
+
+# ---------- utilería para las escenas completas ----------
+
+def pelota(pos, mm, nombre="Pelota"):
+    """Pelota de golf de 42,67 mm con hoyuelos (centro en `pos`, en mm)."""
+    from mathutils.kdtree import KDTree
+    r = 42.67 / 2 * mm
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=6, radius=1, location=Vector(pos) * mm)
+    bola = bpy.context.active_object
+    bola.name = nombre
+    total = 332
+    arbol = KDTree(total)
+    for k in range(total):
+        fi = math.acos(1 - 2 * (k + 0.5) / total)
+        th = math.pi * (1 + 5 ** 0.5) * (k + 0.5)
+        arbol.insert((math.cos(th) * math.sin(fi), math.sin(th) * math.sin(fi), math.cos(fi)), k)
+    arbol.balance()
+    for v in bola.data.vertices:
+        d = v.co.normalized()
+        _, _, dist = arbol.find(d)
+        ang = 2 * math.asin(min(1.0, dist / 2))
+        hund = 0.014 * (1 - (ang / 0.092) ** 2) if ang < 0.092 else 0
+        v.co = d * r * (1 - hund)
+    bola.data.update()
+    bpy.ops.object.shade_smooth()
+    m = bpy.data.materials.new("PelotaM")
+    m.use_nodes = True
+    p = m.node_tree.nodes["Principled BSDF"]
+    p.inputs["Base Color"].default_value = (0.8, 0.8, 0.78, 1)
+    p.inputs["Roughness"].default_value = 0.3
+    for nombre_, valor in (("Coat Weight", 0.6), ("Coat Roughness", 0.08)):
+        if nombre_ in p.inputs:
+            p.inputs[nombre_].default_value = valor
+    bola.data.materials.append(m)
+    return bola
+
+
+def putter_parado(talon, direccion, mm, largo_varilla=520, color="#B9BDC2"):
+    """Putter de paleta apoyado en el piso: talón en `talon` (mm, z = 0), la punta hacia `direccion` (en XY).
+    La varilla sube desde el talón con 72° de lie, inclinada hacia atrás de la cara."""
+    t = Vector((direccion[0], direccion[1], 0)).normalized()
+    atras = Vector((t.y, -t.x, 0))       # perpendicular: la cara mira hacia -atras
+    base = Vector(talon)
+    cab = caja_redondeada("PutterCab", (96 * mm, 24 * mm, 22 * mm), metal(color, 0.28), 3 * mm, (0, 0, 0))
+    cab.data.transform(Matrix.Translation((base + t * 50 + Vector((0, 0, 11))) * mm)
+                       @ Matrix.Rotation(math.atan2(t.y, t.x), 4, "Z"))
+    linea = caja_redondeada("Mira", (30 * mm, 2 * mm, 0.6 * mm), liso("#F4F4F4", 0.4), 0.2 * mm, (0, 0, 0))
+    linea.data.transform(Matrix.Translation((base + t * 50 + Vector((0, 0, 22.2))) * mm)
+                         @ Matrix.Rotation(math.atan2(t.y, t.x), 4, "Z"))
+    arriba = (Vector((0, 0, math.sin(math.radians(72)))) - t * math.cos(math.radians(72)) + atras * 0.05).normalized()
+    cuello0 = base + t * 6 + Vector((0, 0, 20))
+    var = revolucion("PutterVar", [(0, 4.8 * mm), (largo_varilla * mm, 6.5 * mm)], metal("#D5D8DC", 0.12),
+                     cuello0 * mm, (cuello0 + arriba * largo_varilla) * mm, lados=24)
+    return [cab, linea, var]
+
+
+def regalo(pos, tam, color, cinta="#F2E6C8", mm=1.0, giro=0):
+    """Caja de regalo (mm) con cinta cruzada."""
+    x, y, z = pos
+    w, d, h = tam
+    piezas = [caja_redondeada("Regalo", (w * mm, d * mm, h * mm), liso(color, 0.55), 1.5 * mm, (0, 0, 0))]
+    piezas.append(caja_redondeada("Cinta1", ((w + 1) * mm, 12 * mm, (h + 1) * mm), liso(cinta, 0.35), 0.5 * mm, (0, 0, 0)))
+    piezas.append(caja_redondeada("Cinta2", (12 * mm, (d + 1) * mm, (h + 1) * mm), liso(cinta, 0.35), 0.5 * mm, (0, 0, 0)))
+    for p in piezas:
+        p.data.transform(Matrix.Translation(Vector((x, y, z + h / 2)) * mm) @ Matrix.Rotation(math.radians(giro), 4, "Z"))
+    return piezas
+
+
+def esfera_navidad(pos, r, color, mm):
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=r * mm, location=Vector(pos) * mm, segments=48, ring_count=24)
+    b = bpy.context.active_object
+    bpy.ops.object.shade_smooth()
+    b.data.materials.append(metal(color, 0.22))
+    tapa = revolucion("Tapa", [(0, 0.22 * r * mm), (0.12 * r * mm, 0.2 * r * mm)], metal("#D9A93A", 0.3),
+                      (Vector(pos) + Vector((0, 0, r * 0.95))) * mm, (Vector(pos) + Vector((0, 0, r * 1.12))) * mm)
+    return [b, tapa]
+
+
+def lucecitas(mm, centro, ancho, alto, n=40, color=(1.0, 0.78, 0.45), fuerza=40.0, semilla=3):
+    """Lucecitas (emisivas) lejos detrás: con profundidad de campo se ven como bokeh cálido."""
+    import random
+    rnd = random.Random(semilla)
+    m = bpy.data.materials.new("Luz")
+    m.use_nodes = True
+    n_ = m.node_tree.nodes
+    n_.remove(n_["Principled BSDF"])
+    em = n_.new("ShaderNodeEmission")
+    em.inputs["Color"].default_value = (*color, 1)
+    em.inputs["Strength"].default_value = fuerza
+    m.node_tree.links.new(em.outputs["Emission"], n_["Material Output"].inputs["Surface"])
+    objs = []
+    for k in range(n):
+        pos = Vector(centro) + Vector((rnd.uniform(-ancho / 2, ancho / 2), rnd.uniform(-30, 30),
+                                       rnd.uniform(-alto / 2, alto / 2)))
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=rnd.uniform(3, 6) * mm, location=pos * mm, segments=12,
+                                             ring_count=6)
+        o = bpy.context.active_object
+        o.data.materials.append(m)
+        o.visible_shadow = False
+        objs.append(o)
+    return objs
+
+
+def rama_pino(desde, hacia, mm, largo_aguja=22, densidad=9, semilla=1, color="#1E4A30"):
+    """Rama de pino (mm): un tallo con agujas alrededor. Devuelve los objetos."""
+    import random
+    rnd = random.Random(semilla)
+    verde = liso(color, 0.55)
+    tallo = revolucion("Tallo", [(0, 3 * mm), ((Vector(hacia) - Vector(desde)).length * mm, 1.2 * mm)],
+                       liso("#4A3424", 0.8), Vector(desde) * mm, Vector(hacia) * mm, lados=8)
+    eje = (Vector(hacia) - Vector(desde))
+    L = eje.length
+    eje.normalize()
+    ref = Vector((0, 0, 1)) if abs(eje.z) < 0.9 else Vector((1, 0, 0))
+    u = eje.cross(ref).normalized()
+    v = eje.cross(u)
+    verts, caras = [], []
+    k = 0
+    for i in range(int(L / 3)):
+        base = Vector(desde) + eje * (i * 3 + rnd.uniform(0, 2))
+        for j in range(densidad):
+            a = 2 * math.pi * j / densidad + rnd.uniform(-0.3, 0.3)
+            dirr = (u * math.cos(a) + v * math.sin(a)) * 0.85 + eje * 0.5
+            dirr.normalize()
+            la = largo_aguja * rnd.uniform(0.75, 1.1) * (0.55 + 0.45 * min(1, (L - i * 3) / 40))
+            p0 = base
+            p1 = base + dirr * la
+            lado = dirr.cross(eje).normalized() * 0.6
+            verts += [p0 - lado, p0 + lado, p1]
+            caras.append((k, k + 1, k + 2))
+            k += 3
+    agujas = malla("Agujas", [vv * mm for vv in verts], caras, verde, suave=False)
+    solidificar(agujas, 0.5 * mm)
+    return [tallo, agujas]
+
+
+def caja_encuadre(caja, mm):
+    """Caja invisible [x, y, z, ancho, prof, alto] (mm, centro) para encuadrar un detalle en vez del producto entero."""
+    x, y, z, w, d, h = caja
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(x * mm, y * mm, z * mm))
+    c = bpy.context.active_object
+    c.scale = (w * mm, d * mm, h * mm)
+    c.hide_render = True
+    return c
+
+
+# ---------- escenas completas: alfombra de putt, mesa navideña, árbol ----------
+
+def alfombra(obj, textura="fondos/hoyo-cenital.jpg", ancho_textura_mm=1500, desplazar=(0.0, 0.0), piso=None,
+             ancho_alfombra_mm=600, putter=True, pelotas_sueltas=((-260, -160),), giro_producto=0, hoyo=None,
+             fstop=4.0, encuadre_mm=None):
+    """Producto apoyado sobre una alfombra de putt (pasto sintético de una foto cenital real, a escala) en el piso
+    de madera de un living, con un putter y pelotas. `putter`: el putter sacando la pelota del frente del producto."""
+    import os
+    mm = obj["escala"]
+    if giro_producto:
+        obj.data.transform(Matrix.Rotation(math.radians(giro_producto), 4, "Z"))
+        obj.data.update()
+    obj["sin_escenario"] = True
+    raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    visibles = [obj]
+    pasto = plano("Alfombra", ancho_alfombra_mm * mm, 3000 * mm,
+                  foto_material(os.path.join(raiz, textura), ancho_textura_mm, 3000, 0.9, desplazar=desplazar,
+                                relieve=0.6), (0, 0, 0.2 * mm), (0, 0, math.radians(90)))
+    # el plano mide ancho_alfombra x 3000: las UV se estiran distinto en cada eje -> se corrige con la escala
+    mapeo = [n for n in pasto.data.materials[0].node_tree.nodes if n.type == "MAPPING"][0]
+    sx, sy, _ = mapeo.inputs["Scale"].default_value
+    mapeo.inputs["Scale"].default_value = (sx * ancho_alfombra_mm / 3000, sy, 1)
+    visibles.append(pasto)
+    if piso:
+        suelo = plano("Piso", 4000 * mm, 4000 * mm, foto_material(os.path.join(raiz, piso), 1400, 4000, 0.5),
+                      (0, 0, 0), (0, 0, 0))
+        visibles.append(suelo)
+    encuadre = [obj]
+    for k, (x, y) in enumerate(pelotas_sueltas or []):
+        b = pelota((x, y, 21.4), mm, f"Suelta{k}")
+        visibles.append(b)
+    if putter:
+        tx, ty = putter if isinstance(putter, (list, tuple)) else (obj.dimensions.x / mm / 2 * -1 + 22, -95)
+        partes = putter_parado((tx, ty, 0), (1, 0.15), mm)
+        visibles += partes
+        encuadre.append(partes[0])
+    if encuadre_mm:
+        encuadre = [caja_encuadre(encuadre_mm, mm)]
+    f = (mm * 234) ** 2
+    luz_area("Ventana", (-900 * mm, -500 * mm, 900 * mm), 1600 * f, 500 * mm, (0, 0, 0))
+    luz_area("Relleno", (700 * mm, -900 * mm, 400 * mm), 300 * f, 1200 * mm, (0, 0, 0))
+    luz_area("Contra", (300 * mm, 900 * mm, 500 * mm), 500 * f, 400 * mm, (0, 0, 0))
+    mundo((0.95, 0.9, 0.84), 0.3)
+    obj["dof"] = fstop
+    obj["ancla"] = (0, 0, 0)
+    return encuadre, visibles
+
+
+def mesa(obj, textura="fondos/madera-oscura.jpg", ancho_textura_mm=900, desplazar=(0.0, 0.0), pared="#1E3A2C",
+         props=(), luces=True, fstop=2.8, giro_producto=0, levantar_mm=0, rama=None, luz=1.0, encuadrar=(),
+         encuadre_mm=None, fondo_mm=900):
+    """Producto sobre una mesa o repisa de madera (foto real como textura) contra una pared, con adornos 3D de
+    fiestas (`props`: [{tipo: regalo|esfera|pelota|vela, pos: [x, y, z], ...}]) y lucecitas desenfocadas atrás."""
+    import os
+    mm = obj["escala"]
+    if giro_producto:
+        obj.data.transform(Matrix.Rotation(math.radians(giro_producto), 4, "Z"))
+        obj.data.update()
+    if levantar_mm:
+        obj.data.transform(Matrix.Translation((0, 0, levantar_mm * mm)))
+        obj.data.update()
+    obj["sin_escenario"] = True
+    raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    tabla = plano("Mesa", 3000 * mm, 3000 * mm,
+                  foto_material(os.path.join(raiz, textura), ancho_textura_mm, 3000, 0.55, desplazar=desplazar),
+                  (0, 0, 0), (0, 0, 0))
+    muro = plano("Pared", 5000 * mm, 4000 * mm, pintura(pared), (0, fondo_mm * mm, 0), (math.radians(90), 0, 0))
+    visibles, encuadre = [obj, tabla, muro], [obj]
+    for k, p in enumerate(props or []):
+        t = p["tipo"]
+        pos = p.get("pos", (0, 0, 0))
+        if t == "regalo":
+            visibles += regalo(pos, p.get("tam", (90, 90, 70)), p.get("color", "#B3121F"), p.get("cinta", "#E9D9A6"),
+                               mm, p.get("giro", 0))
+        elif t == "esfera":
+            z = pos[2] if len(pos) > 2 else p.get("r", 30)
+            visibles += esfera_navidad((pos[0], pos[1], z), p.get("r", 30), p.get("color", "#B3121F"), mm)
+            if len(pos) > 2:   # colgada: hilo dorado hacia arriba
+                visibles.append(revolucion("Hilo", [(0, 0.5 * mm), (p.get("hilo", 60) * mm, 0.5 * mm)], metal("#D9A93A", 0.3),
+                                           Vector((pos[0], pos[1], z + p.get("r", 30))) * mm,
+                                           Vector((pos[0], pos[1], z + p.get("r", 30) + p.get("hilo", 60))) * mm, lados=6))
+        elif t == "pelota":
+            visibles.append(pelota((pos[0], pos[1], 21.4 + (pos[2] if len(pos) > 2 else 0)), mm, f"P{k}"))
+        elif t == "rama":
+            visibles += rama_pino(p["desde"], p["hacia"], mm, p.get("aguja", 22), semilla=k + 1)
+        elif t == "vela":
+            visibles.append(revolucion("Vela", [(0, 30 * mm), (p.get("alto", 90) * mm, 30 * mm)], liso("#F3EEE2", 0.5),
+                                       Vector(pos) * mm, (Vector(pos) + Vector((0, 0, p.get("alto", 90)))) * mm))
+    if rama:   # rama de pino de la que cuelga el producto (adornos para el árbol), con un hilo hasta la argolla
+        visibles += rama_pino(rama["desde"], rama["hacia"], mm, rama.get("aguja", 24), densidad=11, semilla=7)
+        if rama.get("hilo"):
+            z0 = obj.dimensions.z + levantar_mm * mm - 3 * mm
+            visibles.append(revolucion("HiloP", [(0, 0.6 * mm), (rama["hilo"] * mm, 0.6 * mm)], metal("#D9A93A", 0.3),
+                                       Vector((0, 0, z0)), Vector((0, 0, z0 + rama["hilo"] * mm)), lados=6))
+        for k, r2 in enumerate(rama.get("otras", [])):
+            visibles += rama_pino(r2["desde"], r2["hacia"], mm, r2.get("aguja", 24), densidad=10, semilla=11 + k)
+    if luces:
+        visibles += lucecitas(mm, (0, fondo_mm - 40, 260), 1800, 650, n=70, fuerza=25)
+    f = (mm * 200) ** 2
+    luz_area("Ventana", (-700 * mm, -600 * mm, 700 * mm), 1300 * f * luz, 450 * mm, (0, 0, 40 * mm))
+    luz_area("Relleno", (650 * mm, -800 * mm, 250 * mm), 260 * f * luz, 1000 * mm, (0, 0, 0))
+    luz_area("Calida", (250 * mm, 150 * mm, 600 * mm), 220 * f * luz, 600 * mm, (0, 0, 0), (1, 0.75, 0.45))
+    mundo((0.9, 0.82, 0.72), 0.12)
+    obj["dof"] = fstop
+    obj["ancla"] = (0, 0, 0)
+    for nombre in encuadrar:
+        encuadre += [o for o in visibles if o.name.startswith(nombre)]
+    if encuadre_mm:
+        encuadre = [caja_encuadre(encuadre_mm, mm)]
+    return encuadre, visibles
+
+
+ESCENAS.update({"alfombra": alfombra, "mesa": mesa})
