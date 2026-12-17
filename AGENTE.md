@@ -224,6 +224,15 @@ para conservar las que tiene: `db` con reglas de escritura solo para editores y 
    y hay productos en `productos/`, planificá **7 días más** a partir del último día programado
    (ver abajo). Revisá las imágenes con una hoja de contacto por día. Commit + push.
 
+## Precio mínimo (17/12/2026, pedido del dueño, OBLIGATORIO)
+
+Ningún producto vale menos de **$5.000** en Instagram y la web (`config.yaml > produccion > precio_minimo`),
+aunque pese pocos gramos: en las piezas chicas el filamento se multiplica por 5 o más, porque cobrar $1.000 por
+una pieza de 5 g no deja una ganancia razonable. `preparar.py` y `precios.py` ya lo aplican solos; si un
+producto aparece por debajo, corregilo. En ML el precio por unidad tampoco baja de $5.000
+(`precio_minimo_unidad`) y cada venta deja al menos la ganancia mínima. Con la inflación, subí también este
+mínimo en la misma proporción.
+
 ## Regla de oro (17/12/2026, pedido del dueño): productos lindos que resuelven problemas
 
 El dueño ve los productos y las publicaciones "realmente muy feos". Desde ahora, antes que cualquier otra regla:

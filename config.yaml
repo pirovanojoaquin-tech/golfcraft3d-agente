@@ -106,6 +106,7 @@ produccion:
   costo_kg_filamento: 34000    # ARS · lo que realmente le sale el PLA al dueño (17/12/2026); se usa para la ganancia
   multiplicador: 3             # precio final = costo de filamento x 3
   redondeo: 100                # se redondea hacia arriba a la centena
+  precio_minimo: 5000          # 17/12/2026, pedido del dueño: ningún producto vale menos que esto en IG y la web
   impresoras: ["Bambu Lab P2S (con AMS)", "Bambu Lab A2L"]
   material: PLA
 
@@ -133,7 +134,7 @@ mercadolibre:
   ganancia_minima: 5000          # ARS limpios por venta (después de comisión, cargo fijo, envío y filamento)
   ganancia_minima_entrada: 2000  # pack chico de entrada (2do aviso) para conseguir las primeras ventas
   multiplicador_precio: 2        # precio por unidad en ML = precio de Instagram x esto...
-  precio_minimo_unidad: 1500     # ...pero nunca menos que esto por unidad
+  precio_minimo_unidad: 5000     # ...pero nunca menos que esto por unidad (17/12/2026: igual al mínimo de IG)
   packs: [1, 2, 3, 5, 10]        # se elige el más chico que deje la ganancia mínima
   descuento_mayorista: {2: 0.05, 4: 0.10}   # precio por cantidad en cada aviso (llevando 2+ o 4+ unidades)
   descuento_pack: {3: 0.05, 5: 0.10, 10: 0.15}

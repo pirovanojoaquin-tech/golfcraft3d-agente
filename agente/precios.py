@@ -281,7 +281,8 @@ def actualizar(simular=False):
             continue
         nuevo = precio_ig(info["gramos"], kg_nuevo, prod["multiplicador"], prod["redondeo"])
         nuevo = max(topear(nuevo, info["precio"], prod["redondeo"]),
-                    math.ceil(info["gramos"] * kg_nuevo / 1000))  # nunca por debajo del costo
+                    math.ceil(info["gramos"] * kg_nuevo / 1000),  # nunca por debajo del costo
+                    prod.get("precio_minimo", 0))                 # ni del mínimo del dueño (17/12/2026)
         if kg_nuevo >= kg_viejo:
             nuevo = max(nuevo, info["precio"])  # si los costos suben, ningún precio baja
         if nuevo != info["precio"]:
