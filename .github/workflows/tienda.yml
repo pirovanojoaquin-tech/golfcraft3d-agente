@@ -26,7 +26,7 @@ permissions:
 
 concurrency:
   group: tienda
-  cancel-in-progress: true
+  cancel-in-progress: false   # el armado tarda ~10 min: si se cancelara con cada push, la web casi nunca se actualizaría
 
 jobs:
   publicar:
