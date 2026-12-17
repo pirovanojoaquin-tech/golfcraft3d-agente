@@ -375,8 +375,9 @@ puede mover la cámara/escena a partir de la imagen en uso real, y cada clip pas
 5. **Clips de IA (image-to-video):** `agente/clip_ia.py` arma 1-2 clips de 5 s desde `en-uso.jpg` (fal.ai, Kling
    2.6 Pro, ~USD 0,35 por clip) y los revisa solo: busca el producto del primer cuadro en todos los demás (tono y
    bordes, varias escalas); si en algún cuadro el parecido baja de 0,80 lo **descarta y regenera** (máx. 2
-   intentos). Igual mirá la hoja `clips/<n>.jpg` antes de dar el reel por bueno. **Solo corre si existe el secreto
-   `FAL_KEY`** (hoy NO está: el dueño todavía no aprobó el gasto) y queda anotado en `contenido/clips-ia.json`.
+   intentos). Igual mirá la hoja `clips/<n>.jpg` antes de dar el reel por bueno. **Decisión del dueño (17/12/2026): seguir
+   gratis.** No se cargan clips de IA pagos: no crees `FAL_KEY` ni gastes créditos en clips para estos reels; solo
+   corre si existe ese secreto y queda anotado en `contenido/clips-ia.json`.
    Con Magnific: el plan actual es gratis y no genera video; si el dueño lo pasa a pago, en la rutina podés usar
    `video_generate` con `keyframes.start` = la imagen en uso, bajar el mp4 a `contenido/media/<fecha>/clips/1.mp4`,
    correr `python -m agente.clip_ia revisar <clip> <slug>` y, si aprueba, relanzar el reel con `rehacer=true`.
