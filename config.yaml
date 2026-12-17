@@ -75,3 +75,11 @@ mercadolibre:
   impuesto_interno: "0 %"        # impuestos internos: no aplican a estos productos
   categoria_defecto: MLA1347     # Deportes y Fitness > Golf > Otros
   categoria_golf: MLA1342        # solo se usan categorías dentro de Golf
+  # Golf > Otros (MLA1347) no tiene Mercado Envíos: si toca esa, se prueba en orden con estas (primero las que
+  # coinciden con el nombre del producto) y, si ninguna sirve, se publica con envío a convenir.
+  categorias_respaldo:
+    - {id: MLA2549, palabras: [putt, green, hoyo, palo]}         # Palos y Sets > Putters
+    - {id: MLA2548, palabras: [bolsa, etiqueta, guante, tees]}    # Bolsas
+    - {id: MLA1345, palabras: [pelota, bola]}                     # Pelotas
+    - {id: MLA412580, palabras: [tee]}                            # Tees
+    - {id: MLA458269, palabras: [launch, medidor, laser]}         # Medidores Láser

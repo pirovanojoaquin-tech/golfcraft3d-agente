@@ -632,15 +632,12 @@ def armar_item(slug, p, info, up=False):
     return item, descripcion(info, n, colores, con_variantes)
 
 
-def publicar(slug):
-    estado = cargar()
-    p = estado["productos"][slug]
-    if p.get("item_id"):
-        print(f"{slug} ya está publicado ({p['item_id']})")
-        return
-    info = info_producto(slug)
-    item, texto = armar_item(slug, p, info)
-    try:
+def armar_validado(slug, p, info):
+    """Arma y valida el aviso. Si la categoría no tiene Mercado Envíos, prueba solo las categorías de golf
+    de respaldo (config > categorias_respaldo, primero las que coinciden con el nombre) y, como último
+    recurso, publica con envío a convenir."""
+    def probar():
+        item, texto = armar_item(slug, p, info)
         try:
             validar(item)
         except ErrorML as e:
@@ -649,6 +646,42 @@ def publicar(slug):
             # la cuenta usa el modelo "productos de usuario": nombre de familia y sin variantes de color
             item, texto = armar_item(slug, p, info, up=True)
             validar(item)
+        return item, texto
+
+    try:
+        return probar()
+    except ErrorML as e:
+        if "no tiene Mercado Envíos" not in str(e) or info.get("ml_categoria"):
+            raise
+    nombre = f"{info['nombre']} {slug}".lower()
+    respaldo = CFG.get("categorias_respaldo", [])
+    orden = sorted(respaldo, key=lambda r: not any(k in nombre for k in r.get("palabras", [])))
+    for r in orden:
+        if r["id"] == p["categoria"]:
+            continue
+        p["categoria"] = r["id"]
+        p["categoria_nombre"] = categoria({"ml_categoria": r["id"]})[1]
+        try:
+            res = probar()
+            print(f"{slug}: publicado en {p['categoria_nombre']} (la categoría original no tenía Mercado Envíos)")
+            return res
+        except ErrorML as e:
+            if "no tiene Mercado Envíos" not in str(e):
+                raise
+    info["ml_envio"] = "a_convenir"
+    p["envio"] = "a_convenir"
+    return probar()
+
+
+def publicar(slug):
+    estado = cargar()
+    p = estado["productos"][slug]
+    if p.get("item_id"):
+        print(f"{slug} ya está publicado ({p['item_id']})")
+        return
+    info = info_producto(slug)
+    try:
+        item, texto = armar_validado(slug, p, info)
         nuevo = api("POST", "/items", json=item)
     except ErrorML as e:
         p["estado"] = "error"
