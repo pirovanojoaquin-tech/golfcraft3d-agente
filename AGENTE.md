@@ -73,7 +73,9 @@ Para probar: `negocio.yml` con `accion=simular` (no toca nada) o `accion=precios
   y en el pack de entrada (PUT /items/{id}, también en variantes, y rehace los precios mayoristas).
 - Inflación mensual (INDEC por datos.gob.ar; si no, argentinadatos.com): ajusta `ganancia_minima`,
   `ganancia_minima_entrada`, `precio_minimo_unidad` y `envio_estimado`. La primera corrida solo marca el punto
-  de partida. (`umbral_envio_gratis` es regla de ML: no se toca.)
+  de partida. (`umbral_envio_gratis` es regla de ML: no se toca.) ML no deja ver precios de otros vendedores (búsqueda
+  y catálogo dan 403 o vienen sin precio): mientras sea así, el filamento se estima por inflación. Si los costos
+  suben, ningún precio baja.
 - **Topes:** nunca más de ±15 % por actualización; nunca un aviso por debajo de costo + ganancia mínima; si el
   filamento o la inflación acumulada dan más de 30 % de cambio, o faltan datos, no toca nada y avisa (falla).
   Avisos en promo: no se tocan, se actualiza su precio base para cuando termine.

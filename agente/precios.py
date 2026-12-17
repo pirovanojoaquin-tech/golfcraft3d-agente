@@ -14,6 +14,9 @@ Topes de seguridad:
 - Nunca un aviso de ML por debajo de costo + ganancia mínima (comisión + envío + filamento + ganancia).
 - Si algo da raro (filamento o inflación acumulada con más de 30 % de cambio, o faltan datos): no toca
   nada de eso y avisa por Telegram (falla).
+- Si los costos suben, ningún precio baja (aunque la fórmula dé menos por gramos corregidos a mano).
+- Si ML no deja ver precios de otros vendedores (hoy pasa: la búsqueda y el catálogo dan 403 o vienen sin precio),
+  el filamento se estima por inflación.
 - Los avisos con una promo activa no se tocan: se actualiza su precio base, que vuelve cuando termina la promo.
 
 Historial en `contenido/precios.json`. Resumen en las novedades (Telegram 20:30).
@@ -210,10 +213,11 @@ def actualizar(simular=False):
     # 1) filamento
     kg_viejo = prod["precio_kg_filamento"]
     kg_nuevo = kg_viejo
+    filamento_por_inflacion = False
     mediana, n = precio_filamento()
     registro["filamento_ml"] = {"mediana": mediana, "avisos": n}
     if mediana is None:
-        alertas.append(f"no encontré suficientes avisos de PLA 1 kg en ML ({n}); el filamento queda en {plata(kg_viejo)}")
+        filamento_por_inflacion = True  # ML no da precios de otros vendedores: se indexa por inflación (abajo)
     else:
         cambio = mediana / kg_viejo - 1
         if abs(cambio) > TOPE_RARO:
@@ -245,6 +249,10 @@ def actualizar(simular=False):
                 for k, v in montos.items():
                     montos_nuevos[k] = topear(v * factor, v, 100)
                 est["inflacion_aplicada_hasta"] = nuevos[-1][0]
+                if filamento_por_inflacion:
+                    kg_nuevo = topear(kg_viejo * factor, kg_viejo, 100)
+                    motivos.append(f"filamento PLA 1 kg {plata(kg_viejo)} → {plata(kg_nuevo)} (estimado por inflación: "
+                                   "ML no deja consultar precios de otros vendedores)")
                 motivos.append("inflación " + ", ".join(f"{m}: {v:.1%}" for m, v in nuevos) +
                                " → " + ", ".join(f"{k.replace('_', ' ')} {plata(montos[k])}→{plata(montos_nuevos[k])}"
                                                 for k in montos if montos[k] != montos_nuevos[k]))
@@ -274,6 +282,8 @@ def actualizar(simular=False):
         nuevo = precio_ig(info["gramos"], kg_nuevo, prod["multiplicador"], prod["redondeo"])
         nuevo = max(topear(nuevo, info["precio"], prod["redondeo"]),
                     math.ceil(info["gramos"] * kg_nuevo / 1000))  # nunca por debajo del costo
+        if kg_nuevo >= kg_viejo:
+            nuevo = max(nuevo, info["precio"])  # si los costos suben, ningún precio baja
         if nuevo != info["precio"]:
             cambios_ig[info_yaml.parent.name] = (info["precio"], nuevo, info)
 
@@ -304,6 +314,8 @@ def actualizar(simular=False):
                 continue
             tasa = nueva["comision"] / nueva["precio"] if nueva["precio"] else 0.15
             precio = topear(max(nueva["precio"], piso_ml(nueva, gmin)), vieja["precio"], 100)
+            if kg_nuevo >= kg_viejo:
+                precio = max(precio, vieja["precio"])  # si los costos suben, ningún precio baja
             if precio == vieja["precio"]:
                 continue
             nueva.update(precio=precio, comision=round(precio * tasa))
