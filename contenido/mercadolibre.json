@@ -1659,7 +1659,14 @@
       "desde": 1797307181,
       "item_id": "MLA2398064027",
       "link": "http://articulo.mercadolibre.com.ar/MLA-2398064027-posa-palos-para-el-green-golf-pack-x3-impreso-3d-negro-_JM",
-      "status_ml": "paused"
+      "status_ml": "paused",
+      "entrada": {
+        "pack": 2,
+        "item_id": "MLA2398156513",
+        "link": "http://articulo.mercadolibre.com.ar/MLA-2398156513-posa-palos-para-el-green-golf-pack-x2-impreso-3d-negro-_JM",
+        "precio": 10400,
+        "ganancia": 4340
+      }
     }
   }
 }
