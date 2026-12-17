@@ -1,0 +1,45 @@
+nombre: Caja de regalo para 3 pelotas de golf
+descripcion: Caja con tapa, cinta y moño en relieve para regalar 3 pelotas (y unos
+  tees). Ya es el envoltorio, y después queda para guardar pelotas, tees y marcador
+  en la bolsa o el auto.
+inspiracion: Los packs de regalo de 3 pelotas de las tiendas de golf. Diseño propio
+  en 2 colores (AMS), caja y tapa sin soportes.
+origen: propio
+printables_id: null
+url: null
+autor: GolfCraft3D
+licencia: Diseño propio
+licencia_nombre: Diseño propio de GolfCraft3D (sin restricciones)
+diseno: caja-de-regalo-para-3-pelotas
+piezas:
+- archivo: cuerpo.stl
+  ruta: disenos/caja-de-regalo-para-3-pelotas/cuerpo.stl
+  gramos: 105.1
+- archivo: cinta.stl
+  ruta: disenos/caja-de-regalo-para-3-pelotas/cinta.stl
+  gramos: 10.0
+  color: blanco
+- archivo: pelotas.stl
+  ruta: disenos/caja-de-regalo-para-3-pelotas/pelotas.stl
+  gramos: 0.0
+  color: blanco
+  foto: true
+gramos: 115.1
+tiempo_min: 175
+tiempo: 2 h 55 min
+costo_filamento: 4604
+precio: 13900
+material: PLA
+colores_render:
+- rojo
+- verde
+- negro
+fotos:
+- archivo: 1.jpg
+  color: rojo
+- archivo: 2.jpg
+  color: verde
+- archivo: 3.jpg
+  color: negro
+estimacion: Gramos y tiempo estimados con perfil genérico (0,2 mm, 15 % relleno, 2
+  perímetros). Verificar en Bambu Studio antes de cotizar piezas grandes.

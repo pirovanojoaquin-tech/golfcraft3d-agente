@@ -1,0 +1,40 @@
+nombre: Marcadores de bola navideños x4
+descripcion: Pack de 4 marcadores de 25 mm con copo, estrella, pino y campana en relieve,
+  en dos colores. Para marcar la bola en el green y para regalar en el amigo invisible
+  del club.
+inspiracion: Los marcadores de bola con diseños de temporada. Diseño propio en 2 colores
+  (AMS), moneda con borde para que el motivo no se gaste.
+origen: propio
+printables_id: null
+url: null
+autor: GolfCraft3D
+licencia: Diseño propio
+licencia_nombre: Diseño propio de GolfCraft3D (sin restricciones)
+diseno: marcadores-navidenos-x4
+piezas:
+- archivo: cuerpo.stl
+  ruta: disenos/marcadores-navidenos-x4/cuerpo.stl
+  gramos: 4.8
+- archivo: motivos.stl
+  ruta: disenos/marcadores-navidenos-x4/motivos.stl
+  gramos: 0.8
+  color: blanco
+gramos: 5.5
+tiempo_min: 12
+tiempo: 12 min
+costo_filamento: 221
+precio: 700
+material: PLA
+colores_render:
+- rojo
+- verde
+- azul
+fotos:
+- archivo: 1.jpg
+  color: rojo
+- archivo: 2.jpg
+  color: verde
+- archivo: 3.jpg
+  color: azul
+estimacion: Gramos y tiempo estimados con perfil genérico (0,2 mm, 15 % relleno, 2
+  perímetros). Verificar en Bambu Studio antes de cotizar piezas grandes.

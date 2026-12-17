@@ -1,0 +1,52 @@
+nombre: Árbol de Navidad de pelotas de golf
+descripcion: Exhibidor con forma de pino para 10 pelotas (4-3-2-1), con estrella y
+  bolitas de color. Lucís las pelotas de colección y es el adorno navideño del golfista.
+inspiracion: Los exhibidores de pelotas de colección y los árboles de Navidad de mesa.
+  Diseño propio en 4 colores (AMS), escalonado para imprimirse sin soportes.
+origen: propio
+printables_id: null
+url: null
+autor: GolfCraft3D
+licencia: Diseño propio
+licencia_nombre: Diseño propio de GolfCraft3D (sin restricciones)
+diseno: arbol-de-navidad-de-pelotas
+piezas:
+- archivo: cuerpo.stl
+  ruta: disenos/arbol-de-navidad-de-pelotas/cuerpo.stl
+  gramos: 238.5
+- archivo: estrella.stl
+  ruta: disenos/arbol-de-navidad-de-pelotas/estrella.stl
+  gramos: 6.0
+  color: amarillo
+- archivo: adornos.stl
+  ruta: disenos/arbol-de-navidad-de-pelotas/adornos.stl
+  gramos: 5.6
+  color: rojo
+- archivo: letras.stl
+  ruta: disenos/arbol-de-navidad-de-pelotas/letras.stl
+  gramos: 1.1
+  color: blanco
+- archivo: pelotas.stl
+  ruta: disenos/arbol-de-navidad-de-pelotas/pelotas.stl
+  gramos: 0.0
+  color: blanco
+  foto: true
+gramos: 251.1
+tiempo_min: 442
+tiempo: 7 h 22 min
+costo_filamento: 10044
+precio: 30200
+material: PLA
+colores_render:
+- verde
+- blanco
+- negro
+fotos:
+- archivo: 1.jpg
+  color: verde
+- archivo: 2.jpg
+  color: blanco
+- archivo: 3.jpg
+  color: negro
+estimacion: Gramos y tiempo estimados con perfil genérico (0,2 mm, 15 % relleno, 2
+  perímetros). Verificar en Bambu Studio antes de cotizar piezas grandes.

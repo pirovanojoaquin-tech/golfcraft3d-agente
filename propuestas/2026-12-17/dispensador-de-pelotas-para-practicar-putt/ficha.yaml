@@ -1,0 +1,45 @@
+nombre: Dispensador de pelotas para practicar putt
+descripcion: Cargás 5 pelotas, ruedan solas hasta el bolsillo de adelante y las sacás
+  con la punta del putter, sin agacharte. Edición bastón de caramelo, con rayas rojas
+  sobre blanco.
+inspiracion: Los "ball feeders" de práctica de putting. Diseño propio en 2 colores
+  (AMS), de rieles y paredes verticales para imprimirse sin soportes.
+origen: propio
+printables_id: null
+url: null
+autor: GolfCraft3D
+licencia: Diseño propio
+licencia_nombre: Diseño propio de GolfCraft3D (sin restricciones)
+diseno: dispensador-de-pelotas-para-el-putt
+piezas:
+- archivo: cuerpo.stl
+  ruta: disenos/dispensador-de-pelotas-para-el-putt/cuerpo.stl
+  gramos: 100.9
+- archivo: rayas.stl
+  ruta: disenos/dispensador-de-pelotas-para-el-putt/rayas.stl
+  gramos: 11.3
+  color: rojo
+- archivo: pelotas.stl
+  ruta: disenos/dispensador-de-pelotas-para-el-putt/pelotas.stl
+  gramos: 0.0
+  color: blanco
+  foto: true
+gramos: 112.1
+tiempo_min: 199
+tiempo: 3 h 19 min
+costo_filamento: 4486
+precio: 13500
+material: PLA
+colores_render:
+- blanco
+- verde
+- negro
+fotos:
+- archivo: 1.jpg
+  color: blanco
+- archivo: 2.jpg
+  color: verde
+- archivo: 3.jpg
+  color: negro
+estimacion: Gramos y tiempo estimados con perfil genérico (0,2 mm, 15 % relleno, 2
+  perímetros). Verificar en Bambu Studio antes de cotizar piezas grandes.

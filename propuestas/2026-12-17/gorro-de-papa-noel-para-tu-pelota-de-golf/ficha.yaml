@@ -1,0 +1,44 @@
+nombre: Gorro de Papá Noel para tu pelota de golf
+descripcion: Gorrito de Papá Noel que se calza a presión en cualquier pelota de golf
+  y la convierte en adorno para el árbol. Banda y pompón blancos, argolla para colgar.
+inspiracion: Los adornos navideños con gorrito de Papá Noel. Diseño propio en 2 colores
+  (AMS), con dedos flexibles para que la pelota entre a presión.
+origen: propio
+printables_id: null
+url: null
+autor: GolfCraft3D
+licencia: Diseño propio
+licencia_nombre: Diseño propio de GolfCraft3D (sin restricciones)
+diseno: gorro-de-papa-noel-para-pelota
+piezas:
+- archivo: cuerpo.stl
+  ruta: disenos/gorro-de-papa-noel-para-pelota/cuerpo.stl
+  gramos: 11.2
+- archivo: piel.stl
+  ruta: disenos/gorro-de-papa-noel-para-pelota/piel.stl
+  gramos: 7.9
+  color: blanco
+- archivo: pelota.stl
+  ruta: disenos/gorro-de-papa-noel-para-pelota/pelota.stl
+  gramos: 0.0
+  color: blanco
+  foto: true
+gramos: 19.0
+tiempo_min: 53
+tiempo: 53 min
+costo_filamento: 762
+precio: 2300
+material: PLA
+colores_render:
+- rojo
+- verde
+- azul
+fotos:
+- archivo: 1.jpg
+  color: rojo
+- archivo: 2.jpg
+  color: verde
+- archivo: 3.jpg
+  color: azul
+estimacion: Gramos y tiempo estimados con perfil genérico (0,2 mm, 15 % relleno, 2
+  perímetros). Verificar en Bambu Studio antes de cotizar piezas grandes.
