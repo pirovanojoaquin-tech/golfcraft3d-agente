@@ -35,6 +35,7 @@ def diario(simular=False, forzar_precios=False):
     ahora = datetime.now(novedades.ARG)
     hoy = ahora.strftime("%Y-%m-%d")
     rearmar_web = False
+    est["avisos_post"] = []  # Telegram que salen después del push (los manda `negocio avisar`)
     try:
         rearmar_web |= promos.revisar(simular=simular)
     except Exception as e:
@@ -55,7 +56,9 @@ def diario(simular=False, forzar_precios=False):
             novedades.anotar("falla", f"Precios automáticos: {type(e).__name__}: {e}")
         try:
             from . import destacadas
-            destacadas.semanal(simular)
+            aviso = destacadas.semanal(simular)
+            if aviso:
+                est.setdefault("avisos_post", []).append(aviso)
         except Exception as e:
             novedades.anotar("falla", f"Destacadas de Instagram: {type(e).__name__}: {e}")
     est["ultimo_diario"] = hoy
@@ -72,8 +75,14 @@ def main():
     d.add_argument("--simular", action="store_true")
     d.add_argument("--precios", action="store_true", help="corre también los precios aunque no sea lunes")
     sub.add_parser("pendiente")
+    sub.add_parser("avisar", help="manda los Telegram que esperaban el push (ej: portada de la destacada)")
     a = ap.parse_args()
-    if a.cmd == "pendiente":
+    if a.cmd == "avisar":
+        from . import telegram
+        est = cargar()
+        for av in est.get("avisos_post", []):
+            telegram.enviar(av["texto"], av.get("fotos"))
+    elif a.cmd == "pendiente":
         print("si" if pendiente() else "no")
     else:
         diario(a.simular, a.precios)

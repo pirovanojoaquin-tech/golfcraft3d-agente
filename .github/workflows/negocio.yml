@@ -71,6 +71,11 @@ jobs:
             done
           fi
 
+      - name: Telegram que esperaban el push (portada de la destacada nueva)
+        if: success() && env.ACCION != 'simular'
+        continue-on-error: true
+        run: python -m agente.negocio avisar
+
       - name: Rearmar la web si cambió algo
         if: success() && env.ACCION != 'simular'
         env:

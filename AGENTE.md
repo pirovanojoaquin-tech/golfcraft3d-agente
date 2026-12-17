@@ -28,8 +28,9 @@ estética de la marca: verde #016040 y crema #F4F1EA) **y también por Telegram*
 y opcionalmente `fotos` (URLs raw de GitHub separadas por coma, máximo 10). Antes de cada rutina: `git pull`.
 
 ### MODO AUTOMÁTICO (desde 9/12/2026, pedido del dueño) — manda sobre todo lo de abajo
-El dueño ya no quiere propuestas: **los agentes eligen, aprueban y publican solos**. Telegram solo para
-**fallas** y **ventas/preguntas/reclamos de Mercado Libre**.
+El dueño ya no quiere propuestas: **los agentes eligen, aprueban y publican solos**. Telegram es el **canal de
+noticias** del negocio (desde 17/12/2026, reemplaza la regla vieja "Telegram solo fallas y ventas"): ver
+"Agente 24 h" abajo.
 - **Nunca** mandes la propuesta por mail ni por Telegram, ni confirmaciones de lo aprobado o publicado, ni el
   resumen semanal. Los pasos de "Lunes" y "Miércoles" que hablan de mail, Telegram, "SI 1, 3" o "REEL n, m"
   se reemplazan por esto:
@@ -46,8 +47,75 @@ El dueño ya no quiere propuestas: **los agentes eligen, aprueban y publican sol
   aprobá **solo diseños propios** (disenos/). Si un modelo de afuera vale mucho la pena, anotalo en la bóveda
   (Ideas) para que el dueño decida; no lo prepares.
 - **Mercado Libre:** `auto_publicar: true` en config.yaml: cada producto que sale en Instagram se publica solo.
-- Si algo falla y no lo podés resolver: **un** mensaje corto por Telegram (o mail) con qué falló.
+- Si algo falla y no lo podés resolver: `novedades.anotar("falla", ...)` (sale al instante por Telegram).
 - Registrá en la bóveda qué elegiste y por qué (Decisiones), como siempre.
+
+### Agente 24 h (desde 17/12/2026, pedido del dueño): maneja solo el 95 % y avisa todo por Telegram
+
+**Novedades (`agente/novedades.py`).** Todo cambio importante se anota con
+`novedades.anotar(tipo, texto)` (o `python -m agente.novedades anotar <tipo> "<texto>"`) en
+`contenido/novedades.jsonl` (una línea por novedad; `.gitattributes` la junta sola si dos workflows anotan a la vez).
+- **Al instante** solo ventas, preguntas y fallas (`venta`, `pregunta`, `falla`).
+- **Resumen diario a las 20:30** (`novedades.yml`, con respaldo desde `publicar.yml`) con todo lo demás, agrupado:
+  `producto` (estrenos en IG/web, avisos nuevos de ML), `precios`, `promo`, `web`, `ml`, `instagram`, `reporte`.
+  Si no pasó nada, sale igual un "día tranqui" corto.
+- Mensajes cortos y claros. **Nunca datos de compradores** en las novedades (el repo es público): solo producto
+  y cantidad. Lo que hagas a mano en una rutina (productos aprobados, reels, mejoras de la web) también anotalo.
+
+**Rutina diaria del negocio (`negocio.yml` 8:23, `agente/negocio.py`).** Todos los días: promociones y temporada de
+la web. Los lunes además: precios y destacadas de Instagram. Si cambia algo de la web, relanza `tienda.yml`.
+Para probar: `negocio.yml` con `accion=simular` (no toca nada) o `accion=precios` (fuerza precios).
+
+**Precios automáticos (`agente/precios.py`, lunes).**
+- Filamento: mediana del PLA 1 kg en Mercado Libre (marcas conocidas, mínimo 5 avisos). Si se movió 3 % o más,
+  actualiza `produccion > precio_kg_filamento` y recalcula todo: IG y web = gramos × precio por gramo × 3
+  (`info.yaml > precio`); ML con su fórmula (precio IG × 2 por unidad, descuento por pack), en el aviso principal
+  y en el pack de entrada (PUT /items/{id}, también en variantes, y rehace los precios mayoristas).
+- Inflación mensual (INDEC por datos.gob.ar; si no, argentinadatos.com): ajusta `ganancia_minima`,
+  `ganancia_minima_entrada`, `precio_minimo_unidad` y `envio_estimado`. La primera corrida solo marca el punto
+  de partida. (`umbral_envio_gratis` es regla de ML: no se toca.)
+- **Topes:** nunca más de ±15 % por actualización; nunca un aviso por debajo de costo + ganancia mínima; si el
+  filamento o la inflación acumulada dan más de 30 % de cambio, o faltan datos, no toca nada y avisa (falla).
+  Avisos en promo: no se tocan, se actualiza su precio base para cuando termine.
+- Historial en `contenido/precios.json`; resumen de qué cambió y por qué en las novedades.
+
+**Promociones automáticas (`agente/promos.py`, todos los días).**
+- **Grandes (todo el catálogo):** Navidad 10/12-24/12 (10 %), Reyes 2/1-6/1 (10 %), Hot Sale (2do lunes de mayo,
+  3 días, 15 %), Día del Padre (10 días antes del 3er domingo de junio, 12 %), CyberMonday (1er lunes de
+  noviembre, 3 días, 15 %), Black Friday (4to viernes de noviembre al lunes, 15 %). En la web suman un combo de
+  regalo (los 2 productos más vistos en ML, se pide por DM).
+- **Chicas (1 producto, 7 días, máximo 2 a la vez y nunca durante una grande):** ≥ 15 visitas en 7 días y 0 ventas
+  → 10 % off; producto que ya vende → mejor precio por mayor (10 % llevando 2+, 15 % llevando 4+). El mismo
+  producto no repite promo chica en 30 días. Datos de `contenido/ml-reporte.json` (lunes).
+- **Reglas:** siempre con fecha de fin; máximo una grande a la vez; nunca por debajo de costo + ganancia mínima
+  (si el descuento posible queda en menos de 5 %, ese aviso no entra). En ML primero la API de promociones
+  (descuento propio); si no está disponible (hoy responde "No candidates found"), precio temporal y se devuelve
+  el precio base al terminar. En la web: precio tachado, cinta "promo" y aviso arriba con la fecha de fin.
+- Cada inicio y fin va a las novedades: cuánto, por qué y hasta cuándo. Estado en `contenido/promos.json`.
+- **La publicidad paga (Instagram, Product Ads) NO la toca el agente: la decide el dueño.**
+
+**La web se mejora sola.** La temporada cambia sola (`agente/temporada.py`: Navidad hasta el 6/1, verano, otoño,
+Día del Padre, invierno, primavera: color de acento, título, frase de Carpi, cinta; nieve y guirnalda en Navidad)
+y `tienda.yml` se rearma todos los días. **Cada 2 semanas (lunes de semana ISO par)**, en la rutina del lunes:
+1. Armá la web (`python -m agente.tienda --salida /tmp/sitio`) y sacá capturas con Playwright en celular (390 px)
+   y escritorio (1280 px) de la portada, los productos y el pie.
+2. Mejorá **una o dos cosas** de `agente/plantillas/tienda.html` (o de los datos en `tienda.py`): Carpi en más
+   lugares (portada, secciones, vacíos; usá las imágenes con logo: `assets/mascota/web/` y
+   `assets/mascota/recortes/`), estética de temporada, conversión (botón flotante de DM/WhatsApp —
+   `config.yaml > marca > whatsapp` si el dueño lo agrega—, destacados con `destacado: true`, reseñas en
+   `contenido/resenas.json` sin nombres de compradores, velocidad: imágenes webp livianas y lazy).
+3. **Siempre la misma identidad:** verde #016040, crema #F4F1EA, logo y Montserrat. El acento de temporada es solo
+   un detalle. Revisá las capturas de nuevo, commit + push y anotá en novedades (`web`) qué cambió.
+
+**Historias destacadas de Instagram (`agente/destacadas.py`, lunes).** La API de Instagram no deja crear ni
+editar destacadas, así que el agente hace todo lo demás: elige **una destacada nueva por semana** (primero la de
+la época, después micronichos y ocasiones: Regalos, Putt, Carpi, Envíos, Por mayor, Entrená, Con tu nombre, Tu
+bolsa…), hace su portada 1080x1920 (`contenido/media/destacadas/<clave>.jpg`: círculo central con Carpi o el logo,
+colores de la marca y de la temporada, Montserrat), reparte las historias publicadas de la semana en las
+destacadas existentes y le manda al dueño por Telegram la portada y qué historias agregar (2 minutos desde el
+celular). Plan en `contenido/destacadas.json`. **Al planificar historias** pensá en las destacadas: cuando una
+historia sea para una destacada puntual (Envíos, Por mayor, Carpi…), poné `destacada: <clave>` en su entrada de
+`contenido/calendario.json`; si no, se reparte sola por producto, mascota y fecha.
 
 ### Lunes 9:00 — Resumen + propuesta de productos nuevos (un solo mail)
 0. Si hay una propuesta de la semana pasada sin respuesta, no busques productos nuevos: mandá en ese
