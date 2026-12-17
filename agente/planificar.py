@@ -89,9 +89,27 @@ def extras_collage(slug, s):
     return [p for p in (png_opcional(slug, n) for n in ["hero.png", "detalle.png"] + otros) if p][:2]
 
 
+def foco(slug):
+    """Dónde está el producto en su foto en uso (0-1), según la receta: así los recortes no lo dejan afuera."""
+    r = (producto(slug).get("en_uso") or {}) if slug else {}
+    if r.get("foco"):              # la receta puede fijarlo (ej: vista de frente, el ancla no es la base)
+        return tuple(r["foco"])
+    if not r.get("punto"):
+        return (0.5, 0.5)
+    x0, y0, x1, y1 = r.get("recorte") or (0, 0, None, None)
+    if x1 is None:
+        from PIL import Image
+        with Image.open(RAIZ / "fondos" / f"{r['foto']['nombre']}.jpg") as im:
+            x1, y1 = im.size
+    fx = (r["punto"][0] - x0) / (x1 - x0)
+    fy = (r["punto"][1] - y0) / (y1 - y0) - 0.1   # el punto es la base: el producto está un poco más arriba
+    return (min(0.9, max(0.1, fx)), min(0.9, max(0.1, fy)))
+
+
 def render_slide(s, slug_default, dia=None):
     slug = s.get("producto", slug_default)
     tipo = s["tipo"]
+    disenio.FOCO["valor"] = foco(slug)
     if tipo == "portada":
         return disenio.slide_portada(foto(slug, s["foto"]), s["titulo"], s.get("subtitulo"), s.get("etiqueta"),
                                      extras_collage(slug, s) if slug else [], s.get("estilo"))
@@ -129,6 +147,7 @@ def render_slide(s, slug_default, dia=None):
 
 def render_historia(h):
     tipo = h["tipo"]
+    disenio.FOCO["valor"] = foco(h.get("producto"))
     if tipo == "foto":
         return disenio.historia_foto(foto(h["producto"], h["foto"]), h["titulo"], h.get("subtitulo"), h.get("etiqueta"))
     if tipo == "texto":

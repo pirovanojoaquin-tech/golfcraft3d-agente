@@ -24,6 +24,16 @@ piezas:
 - archivo: modelo.stl
   ruta: disenos/soporte-de-pared-para-3-palos/modelo.stl
   gramos: 50.9
+- archivo: palos.stl
+  ruta: disenos/soporte-de-pared-para-3-palos/palos.stl
+  gramos: 0.0
+  color: gris
+  foto: true
+- archivo: cabezas.stl
+  ruta: disenos/soporte-de-pared-para-3-palos/cabezas.stl
+  gramos: 0.0
+  color: negro
+  foto: true
 escala: null
 reel: true
 ml_titulo: Soporte Pared Palos Golf Rack Colgador Putter Driver x3
@@ -39,6 +49,27 @@ colores_png:
 - azul
 - verde
 en_uso:
+  foto:
+    id: q2Fyzn-KJOQ
+    nombre: madera-clara
+  escena: apoyado
+  margen: 1.05
+  color: blanco
+  angulo: 75
+  giro: 0
+  punto:
+  - 1200
+  - 1020
+  escala: 1.65
+  recorte:
+  - 560
+  - 0
+  - 1840
+  - 1600
+  foco:
+  - 0.5
+  - 0.3
+en_uso_anterior:
   foto:
     id: q2Fyzn-KJOQ
     nombre: madera-clara

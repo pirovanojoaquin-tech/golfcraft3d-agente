@@ -382,10 +382,33 @@ Estructura:
 
 Máximo ~600 caracteres antes de los hashtags.
 
+## Diseño variable y temporada (desde 17/12/2026, pedido del dueño)
+
+Las plantillas ya no son "siempre lo mismo": `python -m agente.planificar` elige solo un **tema por día**
+(`agente/disenio.py > elegir_tema`) y lo guarda en el calendario (`estilo`). No hace falta que lo pidas en el plan.
+- **Portada** (una de 6): foto a sangre con degradé, tarjeta flotante, collage de 3 (foto en uso + 2 renders),
+  arco, polaroid inclinada o revista. Dos días seguidos nunca repiten portada, colores, fondo, tipografía ni cierre.
+- **Paleta de temporada** (`config.yaml > temporadas`, según la fecha del post): fiestas (1/12 al 6/1: rojo, verde,
+  dorado, nieve y copos), verano, otoño, invierno, primavera. El logo y el nombre no cambian.
+- **Tipografías** (`assets/fonts/`, OFL): Montserrat, Playfair, DM Serif, Oswald, Archivo Black y Pacifico.
+- **Carpi** aparece solo en el cierre del carrusel (presentando el producto, con su lema) y en las historias de
+  texto (con un globo de diálogo). Elegí la expresión con `mascota:` en la historia (contento, tranquilo, pulgar,
+  sorprendido, bostezo). Recortes: `assets/mascota/recortes/` (`python -m agente.mascota` los rehace).
+- Para fijar algo a mano: `estilo: {portada: collage, titulo: serif}` en el día del plan (no puede repetir portada
+  y colores del día anterior).
+- **Validaciones** (el plan no se genera si fallan): cada post tiene `producto` y su slide 1 es
+  `{tipo: portada, foto: en-uso.jpg, ...}`. **Prohibido** abrir el post con `info`, `cta` o placas de texto: los tips,
+  saludos y recordatorios van en historias. `info` sigue sirviendo en el medio del carrusel (lista numerada con el
+  producto al costado).
+- `--desde AAAA-MM-DD` rehace solo desde esa fecha (ej: el día de hoy ya generado queda igual).
+- **Piezas solo para la foto** en diseños propios: `{archivo: pelotas.scad, color: blanco, foto: true}` (pelotas,
+  tees): salen en renders e imágenes en uso pero no suman gramos ni precio. `hoyuelos.scad` trae la pelota con hoyuelos.
+- La web (`agente/tienda.py`) muestra primero la foto en uso de cada producto; los botones de color pasan al render.
+
 ## Carrusel (5 o 6 slides, estilo catálogo)
 
-**Obligatorio desde 3/11/2026:** el carrusel de cada producto lleva su **imagen en uso** (slide 1 o 2, con
-`tipo: foto` y `foto: en-uso.jpg`). Si todavía no está, armala antes (ver "Imagen en uso") o no planifiques
+**Obligatorio desde 3/11/2026 (y desde 17/12 siempre como slide 1, `tipo: portada`):** el carrusel de cada
+producto lleva su **imagen en uso** (`foto: en-uso.jpg`). Si todavía no está, armala antes (ver "Imagen en uso") o no planifiques
 ese producto esa semana.
 
 Usá las plantillas de estilo catálogo (renders sin fondo de `productos/<slug>/fotos/png/`, ver

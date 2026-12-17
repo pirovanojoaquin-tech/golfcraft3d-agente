@@ -2603,7 +2603,17 @@
     "imagenes": [
       "contenido/media/2026-12-18/historia-1.jpg"
     ],
-    "estado": "pendiente"
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "revista·rojo-nieve-dorado·rayas·serif",
+      "temporada": "fiestas",
+      "portada": "revista",
+      "fondo": "rayas",
+      "titulo": "serif",
+      "cierre": "centro",
+      "combo": 0,
+      "claro": 5
+    }
   },
   {
     "id": "2026-12-18-post",
@@ -2616,11 +2626,20 @@
       "contenido/media/2026-12-18/post-2.jpg",
       "contenido/media/2026-12-18/post-3.jpg",
       "contenido/media/2026-12-18/post-4.jpg",
-      "contenido/media/2026-12-18/post-5.jpg",
-      "contenido/media/2026-12-18/post-6.jpg"
+      "contenido/media/2026-12-18/post-5.jpg"
     ],
-    "caption": "El putter de los domingos merece un lugar en la pared 🏌️\n\nSoporte que se atornilla a la pared y cuelga tres palos por la cabeza: putters, driver o los que más querés. Ordena el rincón de golf y los deja a la vista. Trae agujeros avellanados para tornillos de 4 mm.\n\nDiseño exclusivo GolfCraft3D.\n#golf #decoraciongolf #putter #diseñopropio\n#golfargentina #impresion3d #golfcraft3d",
-    "estado": "pendiente"
+    "caption": "¿Tus palos favoritos viven tirados en el fondo del placard? 🏌️\n\nEste soporte se atornilla a la pared y cuelga tres palos por la cabeza: el putter de los domingos, el driver o los que más querés. Ordena el rincón de golf y los deja a la vista. Agujeros avellanados para tornillos de 4 mm.\n\nUn regalo distinto para estas fiestas 🎄 Diseño exclusivo GolfCraft3D.\n#decoraciongolf #putter #regalogolf #diseñopropio\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "revista·rojo-nieve-dorado·rayas·serif",
+      "temporada": "fiestas",
+      "portada": "revista",
+      "fondo": "rayas",
+      "titulo": "serif",
+      "cierre": "centro",
+      "combo": 0,
+      "claro": 5
+    }
   },
   {
     "id": "2026-12-18-historia-2",
@@ -2631,7 +2650,17 @@
     "imagenes": [
       "contenido/media/2026-12-18/historia-2.jpg"
     ],
-    "estado": "pendiente"
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "revista·rojo-nieve-dorado·rayas·serif",
+      "temporada": "fiestas",
+      "portada": "revista",
+      "fondo": "rayas",
+      "titulo": "serif",
+      "cierre": "centro",
+      "combo": 0,
+      "claro": 5
+    }
   },
   {
     "id": "2026-12-18-reel",
@@ -2650,36 +2679,68 @@
     "fecha": "2026-12-18",
     "hora": "20:30",
     "tipo": "STORY",
-    "producto": null,
+    "producto": "soporte-de-pared-para-3-palos",
     "imagenes": [
       "contenido/media/2026-12-18/historia-3.jpg"
     ],
-    "estado": "pendiente"
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "revista·rojo-nieve-dorado·rayas·serif",
+      "temporada": "fiestas",
+      "portada": "revista",
+      "fondo": "rayas",
+      "titulo": "serif",
+      "cierre": "centro",
+      "combo": 0,
+      "claro": 5
+    }
   },
   {
     "id": "2026-12-19-historia-1",
     "fecha": "2026-12-19",
     "hora": "10:00",
     "tipo": "STORY",
-    "producto": null,
+    "producto": "dispensador-de-pelotas-para-practicar-putt",
     "imagenes": [
       "contenido/media/2026-12-19/historia-1.jpg"
     ],
-    "estado": "pendiente"
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "tarjeta·noche-nieve-dorado·radial·impacto",
+      "temporada": "fiestas",
+      "portada": "tarjeta",
+      "fondo": "radial",
+      "titulo": "impacto",
+      "cierre": "dividido",
+      "combo": 2,
+      "claro": 6
+    }
   },
   {
     "id": "2026-12-19-post",
     "fecha": "2026-12-19",
     "hora": "12:30",
     "tipo": "CAROUSEL",
-    "producto": null,
+    "producto": "dispensador-de-pelotas-para-practicar-putt",
     "imagenes": [
       "contenido/media/2026-12-19/post-1.jpg",
       "contenido/media/2026-12-19/post-2.jpg",
-      "contenido/media/2026-12-19/post-3.jpg"
+      "contenido/media/2026-12-19/post-3.jpg",
+      "contenido/media/2026-12-19/post-4.jpg",
+      "contenido/media/2026-12-19/post-5.jpg"
     ],
-    "caption": "¿No llegaste con el regalo de Navidad? Regalá golf para Reyes 👑⛳\n\nImprimimos todo a pedido y en el color que elijas. Si lo encargás esta semana, lo tenés antes del 6 de enero.\n\nPersonalizados con su nombre, accesorios para practicar en casa o algo para lucir: escribinos por DM y te ayudamos a elegir.\n#regalogolf #reyes #golfistas #golfargentina\n#golf #impresion3d #golfcraft3d",
-    "estado": "pendiente"
+    "caption": "¿Cuántas veces te agachás en una práctica de putt? 😅\n\nCargás 5 pelotas, ruedan solas hasta el bolsillo de adelante y las sacás con la punta del putter: pateás, sacás la siguiente y seguís con el ritmo. Ideal para la alfombra de casa en las vacaciones.\n\nEdición bastón de caramelo 🍭 Diseño exclusivo GolfCraft3D.\n#putting #practicadegolf #entrenamientogolf #diseñopropio\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "tarjeta·noche-nieve-dorado·radial·impacto",
+      "temporada": "fiestas",
+      "portada": "tarjeta",
+      "fondo": "radial",
+      "titulo": "impacto",
+      "cierre": "dividido",
+      "combo": 2,
+      "claro": 6
+    }
   },
   {
     "id": "2026-12-19-historia-2",
@@ -2690,7 +2751,17 @@
     "imagenes": [
       "contenido/media/2026-12-19/historia-2.jpg"
     ],
-    "estado": "pendiente"
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "tarjeta·noche-nieve-dorado·radial·impacto",
+      "temporada": "fiestas",
+      "portada": "tarjeta",
+      "fondo": "radial",
+      "titulo": "impacto",
+      "cierre": "dividido",
+      "combo": 2,
+      "claro": 6
+    }
   },
   {
     "id": "2026-12-19-reel",
@@ -2711,29 +2782,49 @@
     "fecha": "2026-12-19",
     "hora": "20:30",
     "tipo": "STORY",
-    "producto": null,
+    "producto": "dispensador-de-pelotas-para-practicar-putt",
     "imagenes": [
       "contenido/media/2026-12-19/historia-3.jpg"
     ],
-    "estado": "pendiente"
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "tarjeta·noche-nieve-dorado·radial·impacto",
+      "temporada": "fiestas",
+      "portada": "tarjeta",
+      "fondo": "radial",
+      "titulo": "impacto",
+      "cierre": "dividido",
+      "combo": 2,
+      "claro": 6
+    }
   },
   {
     "id": "2026-12-20-historia-1",
     "fecha": "2026-12-20",
     "hora": "10:00",
     "tipo": "STORY",
-    "producto": null,
+    "producto": "arbol-de-navidad-de-pelotas-de-golf",
     "imagenes": [
       "contenido/media/2026-12-20/historia-1.jpg"
     ],
-    "estado": "pendiente"
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "polaroid·vino-nieve-dorado·liso·serif",
+      "temporada": "fiestas",
+      "portada": "polaroid",
+      "fondo": "liso",
+      "titulo": "serif",
+      "cierre": "cinta",
+      "combo": 3,
+      "claro": 5
+    }
   },
   {
     "id": "2026-12-20-post",
     "fecha": "2026-12-20",
     "hora": "12:30",
     "tipo": "CAROUSEL",
-    "producto": null,
+    "producto": "arbol-de-navidad-de-pelotas-de-golf",
     "imagenes": [
       "contenido/media/2026-12-20/post-1.jpg",
       "contenido/media/2026-12-20/post-2.jpg",
@@ -2741,8 +2832,18 @@
       "contenido/media/2026-12-20/post-4.jpg",
       "contenido/media/2026-12-20/post-5.jpg"
     ],
-    "caption": "Vacaciones = tiempo para practicar. Una rutina de 15 minutos en casa ⛳\n\n1️⃣ 5 min: putts de un metro, con un arco o dos tees como puerta.\n2️⃣ 5 min: putts largos a una línea, para controlar la distancia.\n3️⃣ 5 min: swing lento frente a un espejo, cuidando la postura.\n\nGuardalo para estas fiestas 📌\n#practicadegolf #putting #tipsdegolf #entrenamientogolf\n#golf #golfargentina #impresion3d #golfcraft3d",
-    "estado": "pendiente"
+    "caption": "Las pelotas de colección no van en un cajón: van en el árbol 🎄⛳\n\nExhibidor con forma de pino para 10 pelotas (4-3-2-1), con estrella y bolitas de color. Lucís las pelotas de las canchas y torneos que jugaste y es el adorno navideño perfecto para el golfista de la casa.\n\nDiseño exclusivo GolfCraft3D, en el color que quieras.\n#regalogolf #navidad #pelotasdegolf #diseñopropio\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "polaroid·vino-nieve-dorado·liso·serif",
+      "temporada": "fiestas",
+      "portada": "polaroid",
+      "fondo": "liso",
+      "titulo": "serif",
+      "cierre": "cinta",
+      "combo": 3,
+      "claro": 5
+    }
   },
   {
     "id": "2026-12-20-historia-2",
@@ -2753,18 +2854,38 @@
     "imagenes": [
       "contenido/media/2026-12-20/historia-2.jpg"
     ],
-    "estado": "pendiente"
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "polaroid·vino-nieve-dorado·liso·serif",
+      "temporada": "fiestas",
+      "portada": "polaroid",
+      "fondo": "liso",
+      "titulo": "serif",
+      "cierre": "cinta",
+      "combo": 3,
+      "claro": 5
+    }
   },
   {
     "id": "2026-12-20-historia-3",
     "fecha": "2026-12-20",
     "hora": "20:30",
     "tipo": "STORY",
-    "producto": null,
+    "producto": "arbol-de-navidad-de-pelotas-de-golf",
     "imagenes": [
       "contenido/media/2026-12-20/historia-3.jpg"
     ],
-    "estado": "pendiente"
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "polaroid·vino-nieve-dorado·liso·serif",
+      "temporada": "fiestas",
+      "portada": "polaroid",
+      "fondo": "liso",
+      "titulo": "serif",
+      "cierre": "cinta",
+      "combo": 3,
+      "claro": 5
+    }
   },
   {
     "id": "2026-12-21-reel",
@@ -2786,26 +2907,47 @@
     "fecha": "2026-12-21",
     "hora": "10:00",
     "tipo": "STORY",
-    "producto": null,
+    "producto": "marcadores-de-bola-navidenos-x4",
     "imagenes": [
       "contenido/media/2026-12-21/historia-1.jpg"
     ],
-    "estado": "pendiente"
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "collage·verde-nieve-dorado·rayas·sans",
+      "temporada": "fiestas",
+      "portada": "collage",
+      "fondo": "rayas",
+      "titulo": "sans",
+      "cierre": "centro",
+      "combo": 1,
+      "claro": 6
+    }
   },
   {
     "id": "2026-12-21-post",
     "fecha": "2026-12-21",
     "hora": "12:30",
     "tipo": "CAROUSEL",
-    "producto": null,
+    "producto": "marcadores-de-bola-navidenos-x4",
     "imagenes": [
       "contenido/media/2026-12-21/post-1.jpg",
       "contenido/media/2026-12-21/post-2.jpg",
       "contenido/media/2026-12-21/post-3.jpg",
-      "contenido/media/2026-12-21/post-4.jpg"
+      "contenido/media/2026-12-21/post-4.jpg",
+      "contenido/media/2026-12-21/post-5.jpg"
     ],
-    "caption": "Regalos de golf para todos los presupuestos 🎁\n\nDesde accesorios chiquitos para el bolsillo hasta exhibidores para el living. Todo se imprime a pedido y muchos se personalizan con el nombre.\n\nEscribinos por DM y te armamos una idea según tu presupuesto.\n#regalogolf #golfistas #reyes #golfargentina\n#golf #impresion3d #golfcraft3d",
-    "estado": "pendiente"
+    "caption": "¿Amigo invisible en el club? Resuelto 🎁\n\nPack de 4 marcadores de bola de 25 mm con copo, estrella, pino y campana en relieve, en dos colores. Livianos, con borde para que el motivo no se gaste, y en los colores que elijas.\n\nUn regalo chico que se usa todas las salidas ⛳ Diseño exclusivo GolfCraft3D.\n#marcadordebola #amigoinvisible #regalogolf #diseñopropio\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "collage·verde-nieve-dorado·rayas·sans",
+      "temporada": "fiestas",
+      "portada": "collage",
+      "fondo": "rayas",
+      "titulo": "sans",
+      "cierre": "centro",
+      "combo": 1,
+      "claro": 6
+    }
   },
   {
     "id": "2026-12-21-historia-2",
@@ -2816,36 +2958,66 @@
     "imagenes": [
       "contenido/media/2026-12-21/historia-2.jpg"
     ],
-    "estado": "pendiente"
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "collage·verde-nieve-dorado·rayas·sans",
+      "temporada": "fiestas",
+      "portada": "collage",
+      "fondo": "rayas",
+      "titulo": "sans",
+      "cierre": "centro",
+      "combo": 1,
+      "claro": 6
+    }
   },
   {
     "id": "2026-12-21-historia-3",
     "fecha": "2026-12-21",
     "hora": "20:30",
     "tipo": "STORY",
-    "producto": null,
+    "producto": "marcadores-de-bola-navidenos-x4",
     "imagenes": [
       "contenido/media/2026-12-21/historia-3.jpg"
     ],
-    "estado": "pendiente"
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "collage·verde-nieve-dorado·rayas·sans",
+      "temporada": "fiestas",
+      "portada": "collage",
+      "fondo": "rayas",
+      "titulo": "sans",
+      "cierre": "centro",
+      "combo": 1,
+      "claro": 6
+    }
   },
   {
     "id": "2026-12-22-historia-1",
     "fecha": "2026-12-22",
     "hora": "10:00",
     "tipo": "STORY",
-    "producto": null,
+    "producto": "gorro-de-papa-noel-para-tu-pelota-de-golf",
     "imagenes": [
       "contenido/media/2026-12-22/historia-1.jpg"
     ],
-    "estado": "pendiente"
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·rojo-nieve-dorado·radial·serif",
+      "temporada": "fiestas",
+      "portada": "sangre",
+      "fondo": "radial",
+      "titulo": "serif",
+      "cierre": "cinta",
+      "combo": 0,
+      "claro": 5
+    }
   },
   {
     "id": "2026-12-22-post",
     "fecha": "2026-12-22",
     "hora": "12:30",
     "tipo": "CAROUSEL",
-    "producto": null,
+    "producto": "gorro-de-papa-noel-para-tu-pelota-de-golf",
     "imagenes": [
       "contenido/media/2026-12-22/post-1.jpg",
       "contenido/media/2026-12-22/post-2.jpg",
@@ -2853,8 +3025,18 @@
       "contenido/media/2026-12-22/post-4.jpg",
       "contenido/media/2026-12-22/post-5.jpg"
     ],
-    "caption": "El driver no se pega fuerte: se pega en el centro 🏌️\n\nTres claves para salir derecho estas vacaciones:\n1️⃣ Bola a la altura del talón del pie de adelante.\n2️⃣ Tee alto: la mitad de la bola por encima de la cara del palo.\n3️⃣ Swing al 80 %: el control da más metros que la fuerza.\n\nGuardalo para la próxima salida 📌\n#drive #tipsdegolf #golfistas #golfargentina\n#golf #impresion3d #golfcraft3d",
-    "estado": "pendiente"
+    "caption": "La pelota del hoyo en uno merece algo mejor que un cajón 🎅⛳\n\nGorrito de Papá Noel que se calza a presión en cualquier pelota de golf y la convierte en adorno para el árbol. Banda y pompón blancos, con argolla para colgar.\n\nIdeal para regalar con su pelota especial adentro. Diseño exclusivo GolfCraft3D.\n#navidad #regalogolf #hoyoenuno #diseñopropio\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·rojo-nieve-dorado·radial·serif",
+      "temporada": "fiestas",
+      "portada": "sangre",
+      "fondo": "radial",
+      "titulo": "serif",
+      "cierre": "cinta",
+      "combo": 0,
+      "claro": 5
+    }
   },
   {
     "id": "2026-12-22-historia-2",
@@ -2865,42 +3047,85 @@
     "imagenes": [
       "contenido/media/2026-12-22/historia-2.jpg"
     ],
-    "estado": "pendiente"
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·rojo-nieve-dorado·radial·serif",
+      "temporada": "fiestas",
+      "portada": "sangre",
+      "fondo": "radial",
+      "titulo": "serif",
+      "cierre": "cinta",
+      "combo": 0,
+      "claro": 5
+    }
   },
   {
     "id": "2026-12-22-historia-3",
     "fecha": "2026-12-22",
     "hora": "20:30",
     "tipo": "STORY",
-    "producto": null,
+    "producto": "gorro-de-papa-noel-para-tu-pelota-de-golf",
     "imagenes": [
       "contenido/media/2026-12-22/historia-3.jpg"
     ],
-    "estado": "pendiente"
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·rojo-nieve-dorado·radial·serif",
+      "temporada": "fiestas",
+      "portada": "sangre",
+      "fondo": "radial",
+      "titulo": "serif",
+      "cierre": "cinta",
+      "combo": 0,
+      "claro": 5
+    }
   },
   {
     "id": "2026-12-23-historia-1",
     "fecha": "2026-12-23",
     "hora": "10:00",
     "tipo": "STORY",
-    "producto": null,
+    "producto": "caja-de-regalo-para-3-pelotas-de-golf",
     "imagenes": [
       "contenido/media/2026-12-23/historia-1.jpg"
     ],
-    "estado": "pendiente"
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "revista·vino-nieve-dorado·puntos·impacto",
+      "temporada": "fiestas",
+      "portada": "revista",
+      "fondo": "puntos",
+      "titulo": "impacto",
+      "cierre": "dividido",
+      "combo": 3,
+      "claro": 6
+    }
   },
   {
     "id": "2026-12-23-post",
     "fecha": "2026-12-23",
     "hora": "12:30",
     "tipo": "CAROUSEL",
-    "producto": null,
+    "producto": "caja-de-regalo-para-3-pelotas-de-golf",
     "imagenes": [
       "contenido/media/2026-12-23/post-1.jpg",
-      "contenido/media/2026-12-23/post-2.jpg"
+      "contenido/media/2026-12-23/post-2.jpg",
+      "contenido/media/2026-12-23/post-3.jpg",
+      "contenido/media/2026-12-23/post-4.jpg",
+      "contenido/media/2026-12-23/post-5.jpg"
     ],
-    "caption": "¡Felices fiestas de parte de GolfCraft3D! 🎄⛳\n\nGracias por acompañarnos este año. Que el 2027 venga con muchas salidas, buenos golpes y algún hoyo en uno.\n\nSeguimos tomando pedidos durante las fiestas: escribinos por DM.\n#felicesfiestas #navidad #golf #golfcraft3d\n#golfargentina #impresion3d",
-    "estado": "pendiente"
+    "caption": "Regalar pelotas sueltas queda pobre. Envolverlas, un lío 🎁\n\nCaja para 3 pelotas con tapa, cinta y moño en relieve: ya es el envoltorio. Y después del 24 queda para guardar pelotas, tees y marcador en la bolsa o el auto.\n\n¡Felices fiestas de parte de GolfCraft3D! 🎄 Diseño exclusivo, en tus colores.\n#regalogolf #navidad #pelotasdegolf #diseñopropio\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "revista·vino-nieve-dorado·puntos·impacto",
+      "temporada": "fiestas",
+      "portada": "revista",
+      "fondo": "puntos",
+      "titulo": "impacto",
+      "cierre": "dividido",
+      "combo": 3,
+      "claro": 6
+    }
   },
   {
     "id": "2026-12-23-historia-2",
@@ -2911,17 +3136,37 @@
     "imagenes": [
       "contenido/media/2026-12-23/historia-2.jpg"
     ],
-    "estado": "pendiente"
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "revista·vino-nieve-dorado·puntos·impacto",
+      "temporada": "fiestas",
+      "portada": "revista",
+      "fondo": "puntos",
+      "titulo": "impacto",
+      "cierre": "dividido",
+      "combo": 3,
+      "claro": 6
+    }
   },
   {
     "id": "2026-12-23-historia-3",
     "fecha": "2026-12-23",
     "hora": "20:30",
     "tipo": "STORY",
-    "producto": null,
+    "producto": "caja-de-regalo-para-3-pelotas-de-golf",
     "imagenes": [
       "contenido/media/2026-12-23/historia-3.jpg"
     ],
-    "estado": "pendiente"
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "revista·vino-nieve-dorado·puntos·impacto",
+      "temporada": "fiestas",
+      "portada": "revista",
+      "fondo": "puntos",
+      "titulo": "impacto",
+      "cierre": "dividido",
+      "combo": 3,
+      "claro": 6
+    }
   }
 ]

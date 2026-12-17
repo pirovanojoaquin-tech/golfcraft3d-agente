@@ -3,3 +3,5 @@ descripcion: Se atornilla a la pared y cuelga tres palos por la cabeza (putters,
 inspiracion: Los racks de pared para exhibir palos de golf. Diseño propio, simple y fuerte, con refuerzos en cada horquilla.
 piezas:
   - modelo.scad
+  - {archivo: palos.scad, color: gris, foto: true}
+  - {archivo: cabezas.scad, color: negro, foto: true}

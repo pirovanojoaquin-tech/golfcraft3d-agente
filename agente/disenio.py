@@ -261,9 +261,12 @@ def encajar(foto, tamanio):
     return fondo_
 
 
-def llenar(foto, tamanio, foco=(0.5, 0.5)):
-    """Recorta la foto para llenar `tamanio` (sin franjas), centrada en `foco`."""
-    return ImageOps.fit(foto, tamanio, Image.LANCZOS, centering=foco)
+FOCO = {"valor": (0.5, 0.5)}   # dónde está el producto en la foto en uso (lo fija planificar.py)
+
+
+def llenar(foto, tamanio, foco=None):
+    """Recorta la foto para llenar `tamanio` (sin franjas), centrada en `foco` (por defecto, el producto)."""
+    return ImageOps.fit(foto, tamanio, Image.LANCZOS, centering=foco or FOCO["valor"])
 
 
 _EMOJIS = re.compile("[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200D]")
@@ -579,25 +582,41 @@ def slide_portada(foto, titulo, subtitulo=None, etiqueta=None, extras=(), estilo
 
 
 def _portada_sangre(foto, titulo, subtitulo, etiqueta, extras):
+    """Foto a sangre con degradé del color del día. Si el producto está en la mitad de abajo de la foto,
+    el texto va arriba (así nunca lo tapa)."""
     c = combo("verde")
-    im = llenar(foto, POST, (0.5, 0.45)).convert("RGBA")
-    im = _degradado(im, 640, tuple(round(v * 0.55) for v in c["fondo"]), 235).convert("RGBA")
-    im = _degradado(im, 220, (0, 0, 0), 120, "arriba").convert("RGBA")
+    arriba = FOCO["valor"][1] > 0.55
+    im = llenar(foto, POST).convert("RGBA")
+    oscuro = tuple(round(v * 0.55) for v in c["fondo"])
+    if arriba:
+        im = _degradado(im, 620, oscuro, 235, "arriba").convert("RGBA")
+    else:
+        im = _degradado(im, 640, oscuro, 235).convert("RGBA")
+        im = _degradado(im, 220, (0, 0, 0), 120, "arriba").convert("RGBA")
     d = ImageDraw.Draw(im)
-    _marca_chica(im, 60, 52, BLANCO)
-    if etiqueta:
-        _etiqueta(d, (1020 - d.textlength(limpiar(etiqueta).upper(), font=fuente(30, 800)) - 56, 60), etiqueta)
     f_sub = fuente(38, 500)
-    y_fin = 1350 - 80
-    if subtitulo:
-        y_fin -= alto_texto(d, subtitulo, f_sub, 960, 1.25) + 14
     titulo = _titulo_txt(titulo)
     f_tit = ajustar_titulo(d, titulo, 960, 330, 104)
-    y = y_fin - alto_texto(d, titulo, f_tit, 960, 1.08)
-    d.rectangle((60, y - 34, 180, y - 26), fill=c["acento"])
+    if arriba:
+        _marca_chica(im, 60, 1350 - 110, BLANCO)
+        if etiqueta:
+            _etiqueta(d, (1020 - d.textlength(limpiar(etiqueta).upper(), font=fuente(30, 800)) - 56, 1350 - 100),
+                      etiqueta)
+        y = 70
+    else:
+        _marca_chica(im, 60, 52, BLANCO)
+        if etiqueta:
+            _etiqueta(d, (1020 - d.textlength(limpiar(etiqueta).upper(), font=fuente(30, 800)) - 56, 60), etiqueta)
+        y_fin = 1350 - 80
+        if subtitulo:
+            y_fin -= alto_texto(d, subtitulo, f_sub, 960, 1.25) + 14
+        y = y_fin - alto_texto(d, titulo, f_tit, 960, 1.08)
+        d.rectangle((60, y - 34, 180, y - 26), fill=c["acento"])
     y = texto_bloque(d, (60, y), titulo, f_tit, BLANCO, 960, 1.08)
     if subtitulo:
-        texto_bloque(d, (60, y + 14), subtitulo, f_sub, (238, 238, 238), 960, 1.25)
+        y = texto_bloque(d, (60, y + 14), subtitulo, f_sub, (238, 238, 238), 960, 1.25)
+    if arriba:
+        d.rectangle((60, y + 20, 180, y + 28), fill=c["acento"])
     return im
 
 
@@ -638,7 +657,7 @@ def _portada_collage(foto, titulo, subtitulo, etiqueta, extras):
         if n < len(extras) and extras[n]:
             pegar(celda, extras[n], (24, 24, tam[0] - 48, tam[1] - 48))
         else:
-            celda = llenar(foto, tam, (0.3 + 0.4 * n, 0.5)).convert("RGBA")
+            celda = llenar(foto, tam).convert("RGBA")
         im.paste(celda.convert("RGB"), caja[:2], _mascara_redondeada(tam, 28))
     if etiqueta:
         _etiqueta(d, (40, 40), etiqueta)
@@ -712,7 +731,7 @@ def _portada_revista(foto, titulo, subtitulo, etiqueta, extras):
     c = combo("verde")
     im = Image.new("RGBA", POST, c["fondo"] + (255,))
     alto_foto = 850
-    im.paste(llenar(foto, (1080, alto_foto), (0.5, 0.5)), (0, 0))
+    im.paste(llenar(foto, (1080, alto_foto)), (0, 0))
     im = _adornos(im, 0.5, (0, alto_foto, 1080, 1350))
     d = ImageDraw.Draw(im)
     d.rectangle((0, alto_foto, 1080, alto_foto + 10), fill=c["acento"])
@@ -745,7 +764,7 @@ def slide_info(titulo, items, png=None):
     titulo = _titulo_txt(titulo)
     f_tit = ajustar_titulo(d, titulo, 960, 250, 84)
     y = texto_bloque(d, (60, 90), titulo, f_tit, c["texto"], 960, 1.08)
-    ancho_txt = 520 if png else 860
+    ancho_txt = 500 if png else 860
     f = fuente(48, 600)
     alto_items = sum(max(alto_texto(d, i, f, ancho_txt, 1.22), 84) + 50 for i in items[:4])
     y = max(y + 60, (1350 - alto_items) // 2 + 40)
@@ -754,7 +773,7 @@ def slide_info(titulo, items, png=None):
         d.text((100, y + 40), str(n), font=fuente(44, 800), fill=combo("verde")["texto"], anchor="mm")
         y = max(texto_bloque(d, (170, y + 8), item, f, c["texto"], ancho_txt, 1.22), y + 84) + 44
     if png:
-        pegar(im, png, (640, 360, 400, 820))
+        pegar(im, png, (700, 380, 350, 780))
     _marca_chica(im, 60, 1350 - 100, c["texto"], 56)
     return im.convert("RGB")
 

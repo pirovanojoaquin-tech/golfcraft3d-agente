@@ -5,3 +5,4 @@ inspiracion: Los marcadores de bola con diseños de temporada. Diseño propio en
 piezas:
   - cuerpo.scad
   - {archivo: motivos.scad, color: blanco}
+  - {archivo: pelota.scad, color: blanco, foto: true}

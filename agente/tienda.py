@@ -87,6 +87,16 @@ def productos(salida):
         colores = [c for c in (info.get("colores_png") or []) if (png / f"{c}.png").exists()]
         for c in colores:
             webp(png / f"{c}.png", salida / "img" / slug / f"{c}.webp", 720)
+        # regla de oro (17/12/2026): la tarjeta abre con el producto en uso; los colores cambian al render
+        en_uso = info_yaml.parent / "fotos" / "en-uso.jpg"
+        if en_uso.exists():
+            foto = Image.open(en_uso).convert("RGB")
+            lado = min(foto.size)
+            foto = foto.crop(((foto.width - lado) // 2, (foto.height - lado) // 2,
+                              (foto.width + lado) // 2, (foto.height + lado) // 2))
+            foto.thumbnail((720, 720), Image.LANCZOS)
+            (salida / "img" / slug).mkdir(parents=True, exist_ok=True)
+            foto.save(salida / "img" / slug / "en-uso.webp", "WEBP", quality=80, method=6)
         en_ml = p.get("estado") == "publicado" and p.get("link")
         fila = next((x for x in p.get("calculo", []) if x["pack"] == p.get("pack")), None)
         nuevo = ultimo is not None and aprobados.get(slug) == ultimo
@@ -94,7 +104,7 @@ def productos(salida):
             "slug": slug, "nombre": info["nombre"], "descripcion": (info.get("descripcion") or "").strip(),
             "categoria": categoria(slug, info),
             "colores": [{"nombre": c, "hex": CONFIG["colores"][c]} for c in colores],
-            "propio": info.get("origen") == "propio", "nuevo": nuevo,
+            "propio": info.get("origen") == "propio", "nuevo": nuevo, "en_uso": en_uso.exists(),
             "ml": p.get("link") if en_ml else None,
             "pack": p.get("pack") if en_ml else None,
             "precio": precio(fila["precio"]) if en_ml and fila else None,

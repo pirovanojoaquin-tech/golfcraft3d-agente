@@ -56,3 +56,21 @@ colores_png:
 - rojo
 - azul
 - amarillo
+en_uso:
+  foto:
+    id: LUPXhXj2ip0
+    nombre: mesa-regalos-pared-verde
+  escena: apoyado
+  margen: 1.1
+  color: verde
+  angulo: 12
+  giro: -25
+  punto:
+  - 950
+  - 1430
+  escala: 1.75
+  recorte:
+  - 230
+  - 0
+  - 1507
+  - 1596

@@ -27,7 +27,7 @@ dias:
       - {tipo: "texto", etiqueta: "Regalos", titulo: "¿No llegás al 24?", texto: "Regalá golf para Reyes: imprimimos a pedido y lo tenés antes del 6/1. Escribinos por DM."}
 
   - fecha: 2026-12-18
-    reel: {gancho: "Tus palos favoritos, a la vista", beneficios: ["Cuelga 3 palos", "Se atornilla a la pared", "Diseño propio GolfCraft3D"], color: "negro", angulo: 38}
+    # el reel del 18 ya está en el calendario (lo armó la rutina de reels en uso): no se toca
     post:
       producto: soporte-de-pared-para-3-palos
       caption: |

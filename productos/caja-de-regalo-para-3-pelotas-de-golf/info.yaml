@@ -48,3 +48,21 @@ colores_png:
 - blanco
 - azul
 - amarillo
+en_uso:
+  foto:
+    id: 7VOyZ0-iO0o
+    nombre: mesa-kraft-navidad-arriba
+  escena: apoyado
+  margen: 1.1
+  color: rojo
+  angulo: 55
+  giro: 20
+  punto:
+  - 1150
+  - 900
+  escala: 1.0
+  recorte:
+  - 500
+  - 0
+  - 1780
+  - 1600

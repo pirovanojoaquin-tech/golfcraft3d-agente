@@ -28,6 +28,11 @@ piezas:
   ruta: disenos/marcadores-navidenos-x4/motivos.stl
   gramos: 0.8
   color: blanco
+- archivo: pelota.stl
+  ruta: disenos/marcadores-navidenos-x4/pelota.stl
+  gramos: 0.0
+  color: blanco
+  foto: true
 escala: null
 problema: Marcar la bola en el green con una moneda o un tee que se pierde; y no saber
   qué regalar en el amigo invisible del club.
@@ -43,3 +48,21 @@ colores_png:
 - negro
 - blanco
 - amarillo
+en_uso:
+  foto:
+    id: 7zdNPE0ipyE
+    nombre: mesa-madera-navidad-arriba
+  escena: apoyado
+  margen: 1.1
+  color: rojo
+  angulo: 70
+  giro: 0
+  punto:
+  - 1300
+  - 760
+  escala: 1.35
+  recorte:
+  - 700
+  - 0
+  - 1914
+  - 1518

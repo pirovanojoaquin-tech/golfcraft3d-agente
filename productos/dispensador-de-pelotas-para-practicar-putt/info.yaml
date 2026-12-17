@@ -48,3 +48,21 @@ colores_png:
 - rojo
 - azul
 - amarillo
+en_uso:
+  foto:
+    id: TU0YHHniMSs
+    nombre: living-arbol-piso-madera
+  escena: apoyado
+  margen: 1.1
+  color: blanco
+  angulo: 30
+  giro: -140
+  punto:
+  - 1080
+  - 1470
+  escala: 0.78
+  recorte:
+  - 560
+  - 400
+  - 1520
+  - 1600
