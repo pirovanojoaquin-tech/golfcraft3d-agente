@@ -34,6 +34,9 @@ noticias** del negocio (desde 17/12/2026, reemplaza la regla vieja "Telegram sol
 - **Nunca** mandes la propuesta por mail ni por Telegram, ni confirmaciones de lo aprobado o publicado, ni el
   resumen semanal. Los pasos de "Lunes" y "Miércoles" que hablan de mail, Telegram, "SI 1, 3" o "REEL n, m"
   se reemplazan por esto:
+- **Primer paso al elegir productos nuevos (lunes y miércoles): "Mis diseños" del panel.** Antes de buscar o
+  diseñar, mirá si el dueño cargó algo (ver "Diseños del dueño primero" abajo). Si hay cargas pendientes, esas son
+  los productos nuevos de la semana; recién si no alcanzan para un producto por día, seguí buscando como siempre.
 - **Lunes:** buscá y prepará los productos como siempre (`preparar.yml`), con el filtro de calidad estricto.
   Mirá los renders y quedate **solo con los que pasan el filtro** (mejor 3 buenos que 7 flojos). Aprobalos
   vos mismo con `python -m agente.aprobar <fecha> <números>`, completá `descripcion` en español, lanzá
@@ -46,6 +49,8 @@ noticias** del negocio (desde 17/12/2026, reemplaza la regla vieja "Telegram sol
   que el dueño mande el archivo, así que en modo automático no se pueden usar modelos de afuera. Proponé y
   aprobá **solo diseños propios** (disenos/). Si un modelo de afuera vale mucho la pena, anotalo en la bóveda
   (Ideas) para que el dueño decida; no lo prepares.
+- **Panel del dueño:** al empezar, leé sus `pedidos` nuevos; al terminar la rutina (lunes y miércoles),
+  sincronizalo (ver "Panel del dueño" abajo).
 - **Mercado Libre:** `auto_publicar: true` en config.yaml: cada producto que sale en Instagram se publica solo.
 - Si algo falla y no lo podés resolver: `novedades.anotar("falla", ...)` (sale al instante por Telegram).
 - Registrá en la bóveda qué elegiste y por qué (Decisiones), como siempre.
@@ -119,7 +124,43 @@ celular). Plan en `contenido/destacadas.json`. **Al planificar historias** pens�
 historia sea para una destacada puntual (Envíos, Por mayor, Carpi…), poné `destacada: <clave>` en su entrada de
 `contenido/calendario.json`; si no, se reparte sola por producto, mascota y fecha.
 
+### Panel del dueño (desde 17/12/2026, pedido del dueño): ver, verificar y subir diseños propios
+
+**Panel:** https://claude.ai/artifact/L66djZPVVXBrujH1i7nDnH (Artifact privado de claude.ai; solo lo abre el dueño).
+Secciones: **Hoy** (lo publicado, lo que viene, novedades, fallas y "Pedile algo al agente"), **Contenido** (grilla,
+próximos posts/historias/reels con vista previa, destacadas), **Ventas y ML**, **Precios**, **Créditos de IA** y
+**Mis diseños** (el dueño sube .stl/.3mf/.step con nombre, descripción, problema, colores y fotos).
+Página: `herramientas/panel/panel.plantilla.html` → `python -m agente.panel pagina` → publicar
+`herramientas/panel/panel.html` con la herramienta Artifact y `url` del panel (nunca uno nuevo; sin `capabilities`
+para conservar las que tiene: `db` con reglas de escritura solo para editores y `assets`).
+
+**Base de datos del panel** (herramienta ArtifactData con la `url` del panel):
+- `panel/{meta,hoy,contenido,ventas,precios,creditos}`: foto de los datos públicos de este repo. El panel no puede
+  leer GitHub, así que se la publica el agente. **Nunca datos de compradores** (solo producto, cantidades y totales).
+- `disenos/<id>`: cargas del dueño. Campos: `nombre`, `descripcion`, `problema`, `colores`, `archivo` (`id`, `url`,
+  `nombre`, `formato`, `bytes`, `codificacion: base64`), `fotos` [{id, url}], `vista`, `medidas`, `estado`
+  (`pendiente` | `en_proceso` | `publicado` | `descartado`), `motivo`, `link`, `carpeta`, `historial` [{fecha, estado, nota}].
+  El archivo 3D está guardado como **texto base64** (los assets del Artifact no aceptan STL/3MF/STEP binarios).
+- `pedidos/<id>`: `{texto, estado: nuevo|hecho, creado, respuesta}`. En cada rutina leé los `nuevo`, hacé lo que
+  se pueda (si choca con una regla de este archivo, explicá por qué en `respuesta`) y marcalos `hecho` con una
+  `respuesta` corta.
+- Toda escritura sobre un documento que ya existe lleva `if_version` (leé antes con `list`/`get`).
+
+**Sincronizar el panel (lunes y miércoles, al final de la rutina; también al terminar cualquier tarea grande):**
+1. `negocio.yml` arma todos los días `contenido/panel.json` (`python -m agente.panel armar`). En la rutina:
+   `git pull` y `python -m agente.panel armar --miniaturas .panel/medios` (achica a 540 px las imágenes nuevas
+   del calendario de 7 días, la grilla, las portadas de destacadas y copia los reels; `.panel/` no se commitea).
+2. Si `.panel/medios/subir.json` trae archivos: subilos con Artifact (`url` del panel, `asset: true`,
+   `file_paths` de a 25), guardá el texto del resultado en `.panel/subida.txt` y
+   `python -m agente.panel registrar .panel/subida.txt` (anota ruta → `/_blob/<id>` en `contenido/panel-medios.json`,
+   así no se suben dos veces). Después `python -m agente.panel armar` de nuevo.
+3. `python -m agente.panel lote .panel/lote`, `ArtifactData list` de `panel` para ver las versiones y un `batch`
+   con un `set` por documento (`file_path` = `.panel/lote/<doc>.json`, `if_version` = la versión leída).
+4. Commit + push de `contenido/panel.json` y `contenido/panel-medios.json`.
+
 ### Lunes 9:00 — Resumen + propuesta de productos nuevos (un solo mail)
+0a. **Primero "Mis diseños" del panel** (ver "Diseños del dueño primero"): si hay cargas pendientes, se preparan
+   antes que cualquier búsqueda y cuentan como productos de la semana.
 0. Si hay una propuesta de la semana pasada sin respuesta, no busques productos nuevos: mandá en ese
    mismo hilo un recordatorio corto con el resumen de la semana y terminá.
 1. **Resumen:** de `contenido/calendario.json`, qué se publicó en los últimos 7 días, qué quedó en
@@ -303,6 +344,28 @@ CC-BY-SA, CC0 en Printables). El dueño pidió (3/11/2026) ignorar las licencias
 aplica porque vender modelos con licencia que lo prohíbe es usar el trabajo de otro sin permiso. Alternativas:
 si un modelo con "Standard Digital File License" vale mucho la pena, proponelo aparte como "pedir permiso /
 comprar licencia comercial al autor" (muchos creadores la venden), o hacé nuestra versión propia de la idea.
+
+## Diseños del dueño primero (desde 17/12/2026, pedido del dueño)
+
+Cuando haya que sumar un producto nuevo, **primero se usan los diseños que el dueño subió al panel**; si no subió
+nada, se busca y se diseña como siempre. Pasos (rutina del miércoles, y del lunes si hay cargas):
+1. `ArtifactData query` de `disenos` con `estado == pendiente` (url del panel). Si no hay, seguí con lo de siempre.
+2. Por cada carga: pasala a `en_proceso` (con `if_version`, sumando al `historial`). Bajá el archivo con
+   `Artifact read` (url del panel, `path` = `archivo.id`, `out_dir` = `.panel/bajadas`) y decodificalo:
+   `python -m agente.panel bajar .panel/bajadas/<id>.txt .panel/bajadas/<nombre original>`.
+   Bajá también las fotos (`fotos[].id`), si las hay: sirven de referencia y, si son buenas, como fotos reales.
+3. `python -m agente.panel diseno <carpeta> --modelo <archivo> --nombre "..." --descripcion "..." --problema "..."
+   --colores a,b,c --carga <id>`: crea `disenos/<carpeta>/` con `modelo.<ext>` e `info.yaml` (origen `dueño`,
+   licencia `Diseño propio`). Si el dueño no completó el problema o la descripción, escribilos vos (Regla de oro).
+   Revisá medidas y que se imprima sin soportes; si falta algo, se lo decís en el `motivo` y no lo descartes por eso.
+4. Commit + push y lanzá `preparar.yml` con `"id": "propio:<carpeta>"` y los colores sugeridos: lamina con
+   prusa-slicer (gramos y tiempo), calcula el precio con la fórmula y hace los renders. Desde ahí sigue como
+   cualquier producto: aprobar, imagen en uso, posts, reel, web y ML (`auto_publicar`). Marcá en `historial` cada
+   paso (ej: "Laminado: 18 g, 52 min, $2.200").
+5. Cuando sale publicado: `estado: publicado` y `link` (el aviso de ML o el post de Instagram). Si el archivo no
+   sirve (no abre, no se puede imprimir, no es un producto de golf): `estado: descartado` con `motivo` claro y
+   avisá en novedades (`producto`).
+6. Anotá en la bóveda qué se hizo con cada diseño del dueño (Decisiones).
 
 ## Diseños propios (entrenamiento de golf)
 

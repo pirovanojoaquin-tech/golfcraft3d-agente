@@ -1,0 +1,547 @@
+<title>Panel GolfCraft3D</title>
+<meta name="claude:search" content="Panel privado de una marca de accesorios de golf impresos en 3D: muestra lo que publicó y va a publicar el agente automático, novedades y fallas, avisos de Mercado Libre, precios y créditos de IA. Tiene una sección para subir diseños propios en STL, 3MF o STEP con su ficha y seguir su estado. Verde y crema, con la mascota (un carpincho golfista) dando la bienvenida. Parecido a un tablero de administración o back office.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#F4F1EA,#0F1A15);--card:light-dark(#FFFFFF,#17251E);--ink:light-dark(#14231C,#EDEAE2);--mute:light-dark(#5C6B63,#9DB0A6);
+--line:light-dark(#E2DDD0,#26372E);--verde:#016040;--verde2:light-dark(#016040,#3FB47E);--hero:light-dark(#016040,#0A3D29);
+--rojo:light-dark(#B3121F,#FF7A7A);--oro:light-dark(#9A6B00,#E3B54A);--chip:light-dark(#EAE5D8,#22342B);--acento:#D9A93A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Montserrat,system-ui,sans-serif;overflow-x:clip;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);background:var(--hero);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--hero);color:#fff}
+.bar{display:flex;align-items:center;gap:12px;padding-block:10px}
+.bar img{width:34px;height:34px}
+.bar b{font-weight:800;letter-spacing:.01em;font-size:17px}
+.bar .est{margin-left:auto;font-size:13px;opacity:.85;text-align:right}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:8px}
+nav::-webkit-scrollbar{display:none}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:10px 14px;border-radius:999px;min-height:44px;display:flex;align-items:center;opacity:.8}
+nav a[aria-current=page]{background:#fff;color:#016040;opacity:1}
+nav a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--acento);outline-offset:2px}
+.hero{background:var(--hero);color:#fff;padding-block:8px 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:16px}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0 0 10px;font-weight:800}
+.hero p{margin:0 0 22px;max-width:56ch;opacity:.92}
+.hero .carpi{width:clamp(130px,22vw,230px);display:block;margin-bottom:-4px}
+.bubble{display:inline-block;background:#fff;color:#14231C;border-radius:18px 18px 18px 4px;padding:8px 14px;font-weight:600;font-size:14px;margin-bottom:10px}
+main{padding-block:24px 64px}
+section[hidden]{display:none}
+h2{font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:8px 0 14px;font-weight:800}
+h3{font-size:18px;margin:26px 0 10px;font-weight:700}
+.sub{color:var(--mute);margin:-6px 0 18px;font-size:15px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.kpis{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(46%,170px),1fr));margin-bottom:8px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.kpi .n{font-size:clamp(26px,4vw,36px);font-weight:800;line-height:1.1;color:var(--verde2)}
+.kpi .l{font-size:13px;color:var(--mute)}
+.list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.row{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.row .t{font-size:13px;color:var(--mute);white-space:nowrap}
+.row p{margin:0;font-size:15px;overflow-wrap:anywhere}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px;background:var(--chip);color:var(--ink);white-space:nowrap}
+.tag.falla,.tag.descartado,.tag.error{background:light-dark(#FBE3E4,#4A1E22);color:var(--rojo)}
+.tag.venta,.tag.publicado,.tag.ok{background:light-dark(#DDF1E6,#16402C);color:var(--verde2)}
+.tag.proceso,.tag.en_proceso{background:light-dark(#FFF1CC,#3F3416);color:var(--oro)}
+.empty{display:flex;gap:14px;align-items:center;background:var(--card);border:1px dashed var(--line);border-radius:16px;padding:16px;color:var(--mute)}
+.empty img{width:72px;flex:none}
+.cols{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;color:var(--mute);font-weight:700}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bars{display:flex;flex-direction:column;gap:8px}
+.bar-r{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.bar-r .tr{height:12px;background:var(--chip);border-radius:6px;overflow:hidden}
+.bar-r .fl{height:100%;background:var(--verde2);border-radius:6px}
+.meter{height:22px;border-radius:11px;background:var(--chip);overflow:hidden;display:flex;margin:10px 0 6px}
+.meter span{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+.posts{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.post{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.post .media{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;background:#000;aspect-ratio:4/5}
+.post .media>*{flex:none;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.post.story .media,.post.reel .media{aspect-ratio:9/16;max-height:520px}
+.post .ph{display:flex;align-items:center;justify-content:center;color:#9DB0A6;font-size:13px;padding:12px;text-align:center;background:var(--hero)}
+.post .info{padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.post .info .cap{font-size:14px;color:var(--mute);white-space:pre-line;max-height:7.5em;overflow:hidden}
+.post .info .cap.open{max-height:none}
+.linkbtn{background:none;border:0;color:var(--verde2);font:inherit;font-weight:600;font-size:14px;padding:6px 0;cursor:pointer;align-self:flex-start;min-height:32px}
+.grilla{max-width:520px}
+.grilla img{width:100%;border-radius:12px;display:block}
+.dest{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px}
+.dest figure{margin:0;flex:none;width:96px;text-align:center;font-size:13px}
+.dest img,.dest .ph{width:84px;height:84px;border-radius:50%;object-fit:cover;border:3px solid var(--acento);display:block;margin:0 auto 6px;background:var(--hero)}
+form{display:grid;gap:14px}
+label{font-weight:600;font-size:14px;display:grid;gap:6px}
+label small{font-weight:400;color:var(--mute)}
+input[type=text],textarea,select{font:inherit;font-size:16px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;min-height:44px;width:100%}
+textarea{min-height:80px;resize:vertical}
+.drop{border:2px dashed var(--verde2);border-radius:16px;padding:22px 16px;text-align:center;background:var(--card);cursor:pointer;display:grid;gap:6px;justify-items:center}
+.drop.on{background:light-dark(#E6F3EC,#16402C)}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{display:flex;align-items:center;gap:8px;font:inherit;font-size:14px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:8px 12px;min-height:44px;cursor:pointer}
+.chips button[aria-pressed=true]{border-color:var(--verde2);background:light-dark(#E6F3EC,#16402C);font-weight:700}
+.chips i{width:16px;height:16px;border-radius:50%;border:1px solid rgba(0,0,0,.2)}
+.btn{font:inherit;font-weight:700;background:var(--verde);color:#fff;border:0;border-radius:12px;padding:12px 18px;min-height:44px;cursor:pointer}
+.btn.sec{background:var(--chip);color:var(--ink)}
+.btn:disabled{opacity:.55;cursor:default}
+.msg{font-size:14px;font-weight:600}
+.msg.err{color:var(--rojo)}.msg.ok{color:var(--verde2)}
+.prog{height:8px;background:var(--chip);border-radius:4px;overflow:hidden}.prog span{display:block;height:100%;width:0;background:var(--verde2);transition:width .2s}
+.dis{display:grid;grid-template-columns:110px minmax(0,1fr);gap:14px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.dis .vista{width:110px;height:110px;border-radius:12px;background:var(--chip);object-fit:contain}
+.dis h4{margin:0 0 4px;font-size:17px}
+.dis p{margin:2px 0;font-size:14px;color:var(--mute);overflow-wrap:anywhere}
+.dis .acc{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;align-items:center}
+.dis select{width:auto;min-width:150px}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.thumbs img{width:54px;height:54px;object-fit:cover;border-radius:8px}
+.hist{font-size:13px;color:var(--mute);margin-top:6px}
+canvas.prev{width:160px;height:160px;border-radius:12px;background:var(--chip)}
+.note{font-size:13px;color:var(--mute)}
+a{color:var(--verde2)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}
+.hero .wrap{grid-template-columns:minmax(0,1fr) 120px}.bar .est{font-size:12px}.dis{grid-template-columns:72px minmax(0,1fr)}.dis .vista{width:72px;height:72px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
+<header>
+  <div class="wrap">
+    <div class="bar"><img src="__LOGO__" alt=""><b>GolfCraft3D · Panel</b><span class="est" id="estado">Conectando…</span></div>
+    <nav id="tabs" aria-label="Secciones">
+      <a href="#hoy">Hoy</a><a href="#contenido">Contenido</a><a href="#ventas">Ventas y ML</a><a href="#precios">Precios</a><a href="#creditos">Créditos de IA</a><a href="#disenos">Mis diseños</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero" id="hero">
+  <div class="wrap">
+    <div>
+      <span class="bubble" id="saludo">¡Hola, Joaquín! Tranqui, acá está todo.</span>
+      <h1 id="titular">Lo que hizo el agente y lo que viene</h1>
+      <p id="bajada">Publicaciones, ventas, precios y créditos en un lugar. En "Mis diseños" subís tus modelos y el agente los usa primero.</p>
+    </div>
+    <img class="carpi" src="__CARPI__" alt="Carpi, el carpincho golfista de GolfCraft3D, saludando">
+  </div>
+</div>
+
+<main class="wrap">
+  <section id="hoy" aria-labelledby="h-hoy">
+    <h2 id="h-hoy">Hoy</h2>
+    <div class="kpis" id="hoy-kpis"></div>
+    <div class="cols">
+      <div><h3>Lo que viene</h3><ul class="list" id="hoy-proximos"></ul></div>
+      <div><h3>Publicado (últimos 3 días)</h3><ul class="list" id="hoy-publicados"></ul></div>
+    </div>
+    <div class="cols">
+      <div><h3>Últimas novedades del agente</h3><ul class="list" id="hoy-novedades"></ul></div>
+      <div><h3>Fallas</h3><ul class="list" id="hoy-fallas"></ul>
+        <h3>Pedile algo al agente</h3>
+        <form id="f-pedido" class="card">
+          <label for="pedido-texto">Lo lee en la próxima rutina (lunes o miércoles) y te responde acá.
+            <textarea id="pedido-texto" maxlength="600" placeholder="Ej: esta semana no publiques promos en historias"></textarea></label>
+          <div><button class="btn" id="pedido-btn" type="submit">Mandar pedido</button> <span class="msg" id="pedido-msg" role="status"></span></div>
+        </form>
+        <ul class="list" id="pedidos" style="margin-top:10px"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="contenido" aria-labelledby="h-cont" hidden>
+    <h2 id="h-cont">Contenido</h2>
+    <p class="sub">Así se ve el perfil y lo que sale en los próximos días.</p>
+    <div class="cols">
+      <div><h3>Grilla del perfil</h3><div id="grilla" class="grilla"></div></div>
+      <div><h3>Destacadas</h3><div id="destacadas" class="dest"></div>
+        <h3>Filtrar</h3>
+        <div class="chips" id="filtro-tipo" role="group" aria-label="Tipo de publicación">
+          <button type="button" data-t="" aria-pressed="true">Todo</button><button type="button" data-t="CAROUSEL" aria-pressed="false">Posts</button><button type="button" data-t="STORY" aria-pressed="false">Historias</button><button type="button" data-t="REEL" aria-pressed="false">Reels</button>
+        </div>
+      </div>
+    </div>
+    <h3>Próximas publicaciones</h3>
+    <div class="posts" id="posts"></div>
+  </section>
+
+  <section id="ventas" aria-labelledby="h-ventas" hidden>
+    <h2 id="h-ventas">Ventas y Mercado Libre</h2>
+    <p class="sub" id="ventas-fecha"></p>
+    <div class="kpis" id="ventas-kpis"></div>
+    <h3>Promos activas</h3><div class="grid" id="promos"></div>
+    <h3>Visitas por aviso (7 días)</h3><div class="bars card" id="visitas"></div>
+    <h3>Todos los avisos</h3>
+    <div class="scroll"><table class="stack" id="avisos"><thead><tr><th>Producto</th><th>Pack</th><th>Estado</th><th class="num">Precio</th><th class="num">Visitas 7d</th><th class="num">Preguntas</th><th class="num">Vendidos</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section id="precios" aria-labelledby="h-precios" hidden>
+    <h2 id="h-precios">Precios</h2>
+    <p class="sub" id="precios-sub"></p>
+    <div class="kpis" id="precios-kpis"></div>
+    <h3>Historial de cambios</h3><ul class="list" id="precios-hist"></ul>
+    <h3>Precio actual por producto</h3>
+    <label for="buscar-prod" style="max-width:420px;margin-bottom:10px">Buscar<input type="text" id="buscar-prod" placeholder="Nombre del producto"></label>
+    <div class="scroll"><table class="stack" id="tabla-precios"><thead><tr><th>Producto</th><th class="num">Gramos</th><th>Tiempo</th><th class="num">IG y web</th><th class="num">ML (pack)</th><th class="num">ML entrada</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section id="creditos" aria-labelledby="h-cred" hidden>
+    <h2 id="h-cred">Créditos de IA (ElevenLabs)</h2>
+    <p class="sub" id="cred-sub"></p>
+    <div class="kpis" id="cred-kpis"></div>
+    <div class="card"><b>Uso del tope del mes</b><div class="meter" id="cred-meter"></div><div class="legend" id="cred-legend"></div></div>
+    <h3>Últimos gastos</h3>
+    <div class="scroll"><table class="stack" id="cred-mov"><thead><tr><th>Fecha</th><th>Concepto</th><th class="num">Créditos</th></tr></thead><tbody></tbody></table></div>
+  </section>
+
+  <section id="disenos" aria-labelledby="h-dis" hidden>
+    <h2 id="h-dis">Mis diseños</h2>
+    <p class="sub">Subí tus modelos. Cuando el agente tenga que sumar un producto nuevo, usa primero estos: los lamina, les pone precio, hace renders, posts, reel y Mercado Libre.</p>
+    <div class="cols">
+      <form id="f-diseno" class="card" novalidate>
+        <div class="drop" id="drop" tabindex="0" role="button" aria-label="Elegir archivo 3D">
+          <b>Arrastrá acá tu archivo .stl, .3mf o .step</b><span class="note">o tocá para elegirlo (hasta 24 MB)</span>
+          <span id="archivo-nombre" class="msg"></span>
+          <input type="file" id="archivo" accept=".stl,.3mf,.step,.stp">
+        </div>
+        <canvas class="prev" id="prev" width="320" height="320" hidden></canvas>
+        <label for="d-nombre">Nombre<input type="text" id="d-nombre" maxlength="80" required placeholder="Ej: Soporte de celular para el carrito"></label>
+        <label for="d-desc">Descripción corta<textarea id="d-desc" maxlength="400" placeholder="Qué es y cómo se usa"></textarea></label>
+        <label for="d-problema">¿Qué problema resuelve? <small>Una frase, como la diría un golfista</small><input type="text" id="d-problema" maxlength="200" placeholder="Ej: no tener dónde apoyar el celular para grabar el swing"></label>
+        <div><b style="font-size:14px">Colores sugeridos</b><div class="chips" id="d-colores" role="group" aria-label="Colores sugeridos" style="margin-top:6px"></div></div>
+        <label for="d-fotos">Fotos (opcional)<input type="file" id="d-fotos" accept="image/*" multiple></label>
+        <div class="prog" hidden id="prog"><span></span></div>
+        <div><button class="btn" id="d-btn" type="submit">Subir diseño</button> <span class="msg" id="d-msg" role="status"></span></div>
+      </form>
+      <div>
+        <div class="chips" id="filtro-dis" role="group" aria-label="Estado">
+          <button type="button" data-e="" aria-pressed="true">Todos</button><button type="button" data-e="pendiente" aria-pressed="false">Pendientes</button><button type="button" data-e="en_proceso" aria-pressed="false">En proceso</button><button type="button" data-e="publicado" aria-pressed="false">Publicados</button><button type="button" data-e="descartado" aria-pressed="false">Descartados</button>
+        </div>
+        <ul class="list" id="lista-dis" style="margin-top:12px"></ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+{
+const CARPI2 = "__CARPI2__";
+const COLORES = {negro:"#1E1E1E",blanco:"#F2F2F2",rojo:"#C62828",azul:"#1E4FBF",verde:"#1B7A3E",cian:"#00A3C4",amarillo:"#F2C200",piel:"#E8C4A0",marroncito:"#A0784A",gris:"#8A8D91"};
+const ESTADOS = {pendiente:"Pendiente",en_proceso:"En proceso",publicado:"Publicado",descartado:"Descartado"};
+const TIPOS = {CAROUSEL:"Post",STORY:"Historia",REEL:"Reel"};
+const $ = s => document.querySelector(s);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const plata = n => n == null ? "—" : "$" + Math.round(n).toLocaleString("es-AR");
+const num = n => n == null ? "—" : Number(n).toLocaleString("es-AR");
+const blob = u => (typeof u === "string" && u.startsWith("/_blob/")) ? u : null;
+const hoyLocal = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); };
+const ahora = () => { const d = new Date(); return hoyLocal() + " " + String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0"); };
+const fechaCorta = f => { if (!f) return ""; const [y,m,d] = String(f).slice(0,10).split("-"); const dt = new Date(+y, +m-1, +d); return dt.toLocaleDateString("es-AR",{weekday:"short",day:"numeric",month:"numeric"}); };
+const vacio = (txt) => `<div class="empty"><img src="${CARPI2}" alt=""><span>${esc(txt)}</span></div>`;
+const SIN_DATOS = "Todavía no hay datos acá: el agente los publica en su próxima rutina.";
+const D = {};
+
+/* ---------- pestañas ---------- */
+const SECS = ["hoy","contenido","ventas","precios","creditos","disenos"];
+function ir() {
+  const h = location.hash.slice(1); const s = SECS.includes(h) ? h : "hoy";
+  for (const id of SECS) document.getElementById(id).hidden = id !== s;
+  for (const a of document.querySelectorAll("#tabs a")) { const on = a.getAttribute("href") === "#" + s; a.setAttribute("aria-current", on ? "page" : "false"); if (on) a.scrollIntoView({inline: "nearest", block: "nearest"}); }
+  $("#hero").hidden = s !== "hoy" && s !== "disenos";
+  if (s === "disenos") { $("#saludo").textContent = "Subí lo tuyo, que yo me encargo."; $("#titular").textContent = "Tus diseños van primero"; $("#bajada").textContent = "Cada carga queda pendiente hasta que el agente la toma; acá ves cómo avanza."; }
+  else { $("#saludo").textContent = "¡Hola, Joaquín! Tranqui, acá está todo."; $("#titular").textContent = "Lo que hizo el agente y lo que viene"; $("#bajada").textContent = "Publicaciones, ventas, precios y créditos en un lugar. En \"Mis diseños\" subís tus modelos y el agente los usa primero."; }
+}
+addEventListener("hashchange", () => { ir(); scrollTo(0,0); });
+ir(); requestAnimationFrame(() => scrollTo(0,0));
+
+/* ---------- Hoy ---------- */
+function rowItem(i) {
+  const tag = i.estado === "publicado" ? "publicado" : (i.error ? "error" : "");
+  return `<li class="row"><span class="t">${esc(fechaCorta(i.fecha))}<br>${esc(i.hora || "")}</span><p><b>${esc(TIPOS[i.tipo] || i.tipo)}</b> · ${esc(i.nombre || (i.mascota ? "Carpi" : "Post general"))}${i.error ? `<br><span style="color:var(--rojo)">${esc(i.error)}</span>` : ""}</p><span class="tag ${tag}">${esc(i.estado || "")}</span></li>`;
+}
+function pintarHoy() {
+  const h = D.hoy;
+  if (!h) { $("#hoy-kpis").innerHTML = ""; for (const s of ["#hoy-proximos","#hoy-publicados","#hoy-novedades","#hoy-fallas"]) $(s).innerHTML = vacio(SIN_DATOS); return; }
+  const hoy = hoyLocal();
+  const deHoy = (h.proximos || []).filter(i => i.fecha === hoy).length + (h.publicados || []).filter(i => i.fecha === hoy).length;
+  const pubHoy = (h.publicados || []).filter(i => i.fecha === hoy).length;
+  $("#hoy-kpis").innerHTML = [
+    [pubHoy + " de " + deHoy, "publicaciones de hoy hechas"],
+    [(h.proximos || []).length, "pendientes en 7 días"],
+    [h.programado_hasta ? fechaCorta(h.programado_hasta) : "—", "contenido programado hasta"],
+    [(h.fallas || []).length + (h.errores || []).length, "fallas recientes"]
+  ].map(([n,l]) => `<div class="kpi"><div class="n">${esc(n)}</div><div class="l">${esc(l)}</div></div>`).join("");
+  const prox = (h.proximos || []).slice(0, 14);
+  $("#hoy-proximos").innerHTML = prox.length ? prox.map(rowItem).join("") : vacio("No hay nada programado para los próximos días.");
+  const pub = (h.publicados || []).slice().reverse().slice(0, 14);
+  $("#hoy-publicados").innerHTML = pub.length ? pub.map(rowItem).join("") : vacio("No se publicó nada en los últimos 3 días.");
+  const nov = (h.novedades || []).slice(0, 15);
+  $("#hoy-novedades").innerHTML = nov.length ? nov.map(n => `<li class="row"><span class="t">${esc(fechaCorta(n.fecha))}<br>${esc((n.fecha || "").slice(11))}</span><p>${esc(n.texto)}</p><span class="tag ${esc(n.tipo)}">${esc(n.tipo)}</span></li>`).join("") : vacio("Sin novedades.");
+  const fal = [...(h.errores || []).map(e => ({fecha: e.fecha, tipo: "error", texto: (TIPOS[e.tipo] || e.tipo) + " " + (e.nombre || "") + ": " + (e.error || e.estado)})), ...(h.fallas || [])];
+  $("#hoy-fallas").innerHTML = fal.length ? fal.slice(0, 8).map(n => `<li class="row"><span class="t">${esc(fechaCorta(n.fecha))}</span><p>${esc(n.texto)}</p><span class="tag falla">falla</span></li>`).join("") : vacio("Sin fallas. Todo tranqui.");
+}
+
+/* ---------- Contenido ---------- */
+let filtroTipo = "";
+function pintarContenido() {
+  const c = D.contenido;
+  if (!c) { $("#grilla").innerHTML = vacio(SIN_DATOS); $("#posts").innerHTML = ""; $("#destacadas").innerHTML = ""; return; }
+  const g = c.grilla;
+  $("#grilla").innerHTML = g && blob(g.url) ? `<img src="${esc(g.url)}" alt="Vista previa de la grilla del perfil al ${esc(g.fecha)}"><p class="note">Grilla al ${esc(fechaCorta(g.fecha))}</p>` : vacio("La grilla todavía no se subió.");
+  const ds = c.destacadas || [];
+  $("#destacadas").innerHTML = ds.length ? ds.map(d => `<figure>${blob(d.portada) ? `<img src="${esc(d.portada)}" alt="">` : `<span class="ph"></span>`}${esc(d.nombre)}${d.historias ? `<br><span class="note">${esc(d.historias)} historias</span>` : ""}</figure>`).join("") : `<p class="note">Todavía no hay destacadas planificadas.</p>`;
+  const ps = (c.proximos || []).filter(p => !filtroTipo || p.tipo === filtroTipo);
+  $("#posts").innerHTML = ps.length ? ps.map((p, k) => {
+    const cls = p.tipo === "STORY" ? "story" : p.tipo === "REEL" ? "reel" : "";
+    const med = (p.medios || []).map(m => {
+      if (!blob(m.url)) return `<div class="ph">Vista previa en la próxima sincronización</div>`;
+      return /\.mp4$/i.test(m.ruta || "") ? `<video src="${esc(m.url)}" controls playsinline preload="metadata"></video>` : `<img src="${esc(m.url)}" alt="" loading="lazy">`;
+    }).join("") || `<div class="ph">Sin imágenes todavía</div>`;
+    return `<article class="post ${cls}"><div class="media">${med}</div><div class="info"><div><span class="tag">${esc(TIPOS[p.tipo] || p.tipo)}</span> <span class="note">${esc(fechaCorta(p.fecha))} ${esc(p.hora || "")}${(p.medios || []).length > 1 ? " · deslizá" : ""}</span></div><b>${esc(p.nombre || (p.mascota ? "Carpi" : "Post general"))}</b>${p.caption ? `<div class="cap" id="cap-${k}">${esc(p.caption)}</div><button class="linkbtn" type="button" data-cap="cap-${k}">Ver texto completo</button>` : ""}</div></article>`;
+  }).join("") : vacio("No hay publicaciones de ese tipo en los próximos días.");
+}
+$("#filtro-tipo").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; filtroTipo = b.dataset.t; for (const x of $("#filtro-tipo").children) x.setAttribute("aria-pressed", x === b); pintarContenido(); });
+$("#posts").addEventListener("click", e => { const b = e.target.closest("[data-cap]"); if (!b) return; const c = document.getElementById(b.dataset.cap); c.classList.toggle("open"); b.textContent = c.classList.contains("open") ? "Ver menos" : "Ver texto completo"; });
+
+/* ---------- Ventas ---------- */
+function pintarVentas() {
+  const v = D.ventas;
+  if (!v) { $("#ventas-kpis").innerHTML = vacio(SIN_DATOS); return; }
+  const t = v.totales || {};
+  $("#ventas-fecha").textContent = v.fecha ? "Reporte de Mercado Libre del " + fechaCorta(v.fecha) + " (sale los lunes)." : "";
+  $("#ventas-kpis").innerHTML = [[num(t.vendidos), "ventas totales"],[num(t.visitas_7d), "visitas en 7 días"],[num(t.preguntas), "preguntas"],[num(t.activos) + " / " + num(t.avisos), "avisos activos"]]
+    .map(([n,l]) => `<div class="kpi"><div class="n">${esc(n)}</div><div class="l">${esc(l)}</div></div>`).join("");
+  const pr = v.promos || [];
+  $("#promos").innerHTML = pr.length ? pr.map(p => `<div class="card"><span class="tag ok">${esc(Math.round((p.descuento || 0) * 100))}% off</span><h3 style="margin:8px 0 4px">${esc(p.nombre)}</h3><p class="note" style="margin:0">${esc(fechaCorta(p.desde))} al ${esc(fechaCorta(p.hasta))} · ${esc(p.productos)} productos</p><p style="margin:6px 0 0;font-size:14px">${esc(p.motivo || "")}</p></div>`).join("") : vacio("No hay promos activas.");
+  const av = (v.avisos || []);
+  const porProd = {};
+  for (const a of av) porProd[a.nombre] = (porProd[a.nombre] || 0) + (a.visitas_7d || 0);
+  const top = Object.entries(porProd).sort((a,b) => b[1]-a[1]).slice(0, 10);
+  const max = Math.max(1, ...top.map(x => x[1]));
+  $("#visitas").innerHTML = top.length && top[0][1] > 0 ? top.map(([n,c]) => `<div class="bar-r"><span>${esc(n)}</span><div class="tr"><div class="fl" style="width:${(c/max*100).toFixed(1)}%"></div></div><b>${esc(c)}</b></div>`).join("") : `<p class="note" style="margin:0">Sin visitas registradas en el último reporte.</p>`;
+  $("#avisos tbody").innerHTML = av.map(a => `<tr><td>${esc(a.nombre)}</td><td>${esc(a.pack || "")}</td><td><span class="tag ${a.estado === "active" ? "ok" : "falla"}">${esc(a.estado === "active" ? "activo" : a.estado)}</span></td><td class="num">${esc(plata(a.precio))}</td><td class="num">${esc(num(a.visitas_7d))}</td><td class="num">${esc(num(a.preguntas))}</td><td class="num">${esc(num(a.vendidos))}</td></tr>`).join("");
+}
+
+/* ---------- Precios ---------- */
+function pintarPrecios() {
+  const p = D.precios;
+  if (!p) { $("#precios-kpis").innerHTML = vacio(SIN_DATOS); return; }
+  const pr = p.produccion || {}, ml = p.mercadolibre || {};
+  $("#precios-sub").textContent = "IG y web = gramos × precio del filamento por gramo × " + (pr.multiplicador || 3) + ". Se revisa solo los lunes (filamento e inflación).";
+  $("#precios-kpis").innerHTML = [[plata(pr.precio_kg_filamento), "filamento PLA por kg"],[plata(ml.ganancia_minima), "ganancia mínima en ML"],[plata(ml.precio_minimo_unidad), "precio mínimo por unidad en ML"],[p.inflacion_aplicada_hasta || "Todavía no", "inflación aplicada hasta"]]
+    .map(([n,l]) => `<div class="kpi"><div class="n" style="font-size:clamp(22px,3.4vw,30px)">${esc(n)}</div><div class="l">${esc(l)}</div></div>`).join("");
+  const h = p.historial || [];
+  $("#precios-hist").innerHTML = h.length ? h.map(x => `<li class="row"><span class="t">${esc(fechaCorta(x.fecha))}</span><p>${esc((x.motivos || []).join("; ") || x.resultado || "")}${x.ig != null ? ` · ${esc(x.ig)} productos IG, ${esc(x.ml)} avisos ML` : ""}${(x.inflacion || []).length ? `<br><span class="note">Inflación: ${esc(x.inflacion.map(m => m[0] + " " + (m[1]*100).toFixed(1) + "%").join(", "))}</span>` : ""}</p><span class="tag ${x.resultado === "actualizado" ? "ok" : ""}">${esc(x.resultado || "")}</span></li>`).join("") : vacio("Todavía no corrió la primera revisión automática de precios (lunes).");
+  pintarTablaPrecios();
+}
+function pintarTablaPrecios() {
+  const p = D.precios; if (!p) return;
+  const q = $("#buscar-prod").value.trim().toLowerCase();
+  const rows = (p.productos || []).filter(x => !q || String(x.nombre).toLowerCase().includes(q));
+  $("#tabla-precios tbody").innerHTML = rows.map(x => `<tr><td>${esc(x.nombre)}</td><td class="num">${esc(num(x.gramos))} g</td><td>${esc(x.tiempo || "")}</td><td class="num">${esc(plata(x.precio))}</td><td class="num">${x.ml ? esc(plata(x.ml.precio) + " (x" + x.ml.pack + ")") : "—"}</td><td class="num">${x.ml && x.ml.entrada ? esc(plata(x.ml.entrada) + " (x" + x.ml.pack_entrada + ")") : "—"}</td></tr>`).join("");
+}
+$("#buscar-prod").addEventListener("input", pintarTablaPrecios);
+
+/* ---------- Créditos ---------- */
+function pintarCreditos() {
+  const c = D.creditos;
+  if (!c) { $("#cred-kpis").innerHTML = vacio(SIN_DATOS); return; }
+  const tope = c.tope_mes || 25000, gast = c.gastado_mes || 0, res = c.reserva || 0, plan = c.plan_mensual || 30000;
+  $("#cred-sub").textContent = "Ciclo " + (c.ciclo || "") + ". Tope propio " + num(tope) + " por mes y " + num(c.tope_semana) + " por semana; " + num(res) + " de reserva que no se tocan.";
+  const proy = c.proyeccion_mes || 0;
+  $("#cred-kpis").innerHTML = [[num(gast), "usados este ciclo"],[num(c.disponible_mes), "disponibles del tope"],[num(c.disponible_semana), "disponibles esta semana"],[num(proy), "proyección al cierre"]]
+    .map(([n,l], i) => `<div class="kpi"><div class="n" ${i === 3 && proy > tope ? 'style="color:var(--rojo)"' : ""}>${esc(n)}</div><div class="l">${esc(l)}</div></div>`).join("");
+  const pct = x => Math.max(0, Math.min(100, x / plan * 100)).toFixed(1) + "%";
+  const usadoTope = Math.min(gast, tope), libre = Math.max(0, tope - gast), exceso = Math.max(0, gast - tope);
+  $("#cred-meter").innerHTML = `<span style="width:${pct(usadoTope)};background:var(--verde2)"></span><span style="width:${pct(exceso)};background:var(--rojo)"></span><span style="width:${pct(libre)};background:light-dark(#BFE0CD,#2C5A43)"></span><span style="width:${pct(Math.max(0, plan - tope - exceso))};background:repeating-linear-gradient(45deg,var(--chip) 0 6px,transparent 6px 12px)"></span>`;
+  $("#cred-legend").innerHTML = `<span><i style="background:var(--verde2)"></i>Usado ${esc(num(usadoTope))}</span>${exceso ? `<span><i style="background:var(--rojo)"></i>Sobre el tope ${esc(num(exceso))}</span>` : ""}<span><i style="background:light-dark(#BFE0CD,#2C5A43)"></i>Libre ${esc(num(libre))}</span><span><i style="background:var(--chip)"></i>Reserva (no se usa)</span>${c.plan_restante != null ? `<span>Saldo real en ElevenLabs: <b>${esc(num(c.plan_restante))}</b></span>` : ""}`;
+  $("#cred-mov tbody").innerHTML = (c.movimientos || []).map(m => `<tr><td>${esc(m.fecha)}</td><td>${esc(m.concepto)}${m.estimado ? ' <span class="note">(estimado)</span>' : ""}</td><td class="num">${esc(num(m.creditos))}</td></tr>`).join("") || `<tr><td colspan="3">Sin gastos registrados.</td></tr>`;
+}
+
+/* ---------- Mis diseños ---------- */
+let colSel = new Set(), archivo = null, vistaBlob = null, medidas = null, filtroDis = "", disenos = [];
+$("#d-colores").innerHTML = Object.entries(COLORES).map(([n,c]) => `<button type="button" data-c="${n}" aria-pressed="false"><i style="background:${c}"></i>${n}</button>`).join("");
+$("#d-colores").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const c = b.dataset.c; colSel.has(c) ? colSel.delete(c) : colSel.add(c); b.setAttribute("aria-pressed", colSel.has(c)); });
+const drop = $("#drop"), inp = $("#archivo");
+drop.addEventListener("click", e => { if (e.target !== inp) inp.click(); });
+drop.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inp.click(); } });
+drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("on"); });
+drop.addEventListener("dragleave", () => drop.classList.remove("on"));
+drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("on"); if (e.dataTransfer.files[0]) elegir(e.dataTransfer.files[0]); });
+inp.addEventListener("change", () => { if (inp.files[0]) elegir(inp.files[0]); });
+
+async function elegir(f) {
+  const ext = (f.name.match(/\.[^.]+$/) || [""])[0].toLowerCase();
+  const msg = $("#d-msg"); msg.className = "msg"; msg.textContent = "";
+  if (![".stl",".3mf",".step",".stp"].includes(ext)) { archivo = null; $("#archivo-nombre").textContent = ""; msg.className = "msg err"; msg.textContent = "Ese formato no va: subí .stl, .3mf o .step."; return; }
+  if (f.size > 24 * 1024 * 1024) { archivo = null; msg.className = "msg err"; msg.textContent = "El archivo pesa más de 24 MB: exportalo más liviano."; return; }
+  archivo = f; vistaBlob = null; medidas = null;
+  $("#archivo-nombre").textContent = f.name + " · " + (f.size / 1024 / 1024).toFixed(2) + " MB";
+  if (!$("#d-nombre").value) $("#d-nombre").value = f.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ");
+  const cv = $("#prev"); cv.hidden = true;
+  if (ext === ".stl") {
+    try { const tris = leerSTL(await f.arrayBuffer()); if (tris) { dibujar(cv, tris); cv.hidden = false; vistaBlob = await new Promise(r => cv.toBlob(r, "image/png")); } }
+    catch (e) { /* sin vista previa */ }
+  }
+}
+function leerSTL(buf) {
+  const dv = new DataView(buf); const tris = [];
+  const n = buf.byteLength >= 84 ? dv.getUint32(80, true) : 0;
+  if (buf.byteLength === 84 + n * 50 && n > 0) {
+    const paso = Math.max(1, Math.floor(n / 60000));
+    for (let i = 0; i < n; i += paso) { const o = 84 + i * 50 + 12; const t = []; for (let k = 0; k < 9; k++) t.push(dv.getFloat32(o + k * 4, true)); tris.push(t); }
+  } else {
+    const txt = new TextDecoder().decode(buf); const re = /vertex\s+(\S+)\s+(\S+)\s+(\S+)/g; let m, v = [];
+    while ((m = re.exec(txt))) { v.push(+m[1], +m[2], +m[3]); if (v.length === 9) { tris.push(v); v = []; } }
+  }
+  if (!tris.length) return null;
+  let mn = [1e9,1e9,1e9], mx = [-1e9,-1e9,-1e9];
+  for (const t of tris) for (let k = 0; k < 9; k++) { const a = k % 3; if (t[k] < mn[a]) mn[a] = t[k]; if (t[k] > mx[a]) mx[a] = t[k]; }
+  medidas = {x: +(mx[0]-mn[0]).toFixed(1), y: +(mx[1]-mn[1]).toFixed(1), z: +(mx[2]-mn[2]).toFixed(1), triangulos: buf.byteLength === 84 + n * 50 ? n : tris.length};
+  tris.mn = mn; tris.mx = mx; return tris;
+}
+function dibujar(cv, tris) {
+  const g = cv.getContext("2d"), W = cv.width; g.fillStyle = "#F4F1EA"; g.fillRect(0, 0, W, W);
+  const c = [0,1,2].map(a => (tris.mn[a] + tris.mx[a]) / 2);
+  const ry = -0.7, rx = 0.6, cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);
+  const P = (x, y, z) => { x -= c[0]; y -= c[1]; z -= c[2]; const x1 = x * cy - y * sy, y1 = x * sy + y * cy; return [x1, y1 * cx - z * sx, y1 * sx + z * cx]; };
+  const caras = tris.map(t => { const a = P(t[0],t[1],t[2]), b = P(t[3],t[4],t[5]), d = P(t[6],t[7],t[8]);
+    const u = [b[0]-a[0],b[1]-a[1],b[2]-a[2]], v = [d[0]-a[0],d[1]-a[1],d[2]-a[2]];
+    const nz = [u[1]*v[2]-u[2]*v[1], u[2]*v[0]-u[0]*v[2], u[0]*v[1]-u[1]*v[0]]; const L = Math.hypot(...nz) || 1;
+    return {p: [a,b,d], z: (a[1]+b[1]+d[1]) / 3, l: Math.abs((nz[0]*-0.3 + nz[1]*-0.5 + nz[2]*0.8) / L)}; });
+  let s = 0; for (const f of caras) for (const q of f.p) s = Math.max(s, Math.abs(q[0]), Math.abs(q[2]));
+  const k = (W * 0.42) / (s || 1);
+  caras.sort((a, b) => b.z - a.z);
+  for (const f of caras) { const L = 0.35 + 0.65 * f.l; g.fillStyle = `rgb(${Math.round(1 + 120 * L)},${Math.round(70 + 140 * L)},${Math.round(45 + 90 * L)})`; g.beginPath(); f.p.forEach((q, i) => { const X = W/2 + q[0]*k, Y = W/2 - q[2]*k; i ? g.lineTo(X, Y) : g.moveTo(X, Y); }); g.closePath(); g.fill(); }
+}
+function b64(buf) {
+  const u = new Uint8Array(buf); let s = ""; const T = 0x8000;
+  for (let i = 0; i < u.length; i += T) s += String.fromCharCode.apply(null, u.subarray(i, i + T));
+  return btoa(s);
+}
+const prog = v => { $("#prog").hidden = v == null; $("#prog span").style.width = (v || 0) + "%"; };
+
+let db = null, assets = null;
+$("#f-diseno").addEventListener("submit", async e => {
+  e.preventDefault();
+  const msg = $("#d-msg"); msg.className = "msg";
+  const nombre = $("#d-nombre").value.trim();
+  if (!archivo) { msg.className = "msg err"; msg.textContent = "Falta el archivo 3D."; return; }
+  if (!nombre) { msg.className = "msg err"; msg.textContent = "Ponele un nombre."; $("#d-nombre").focus(); return; }
+  if (!db || !assets) { msg.className = "msg err"; msg.textContent = "Para subir tenés que abrir el panel con tu cuenta (dueño o editor)."; return; }
+  const btn = $("#d-btn"); btn.disabled = true;
+  try {
+    msg.textContent = "Subiendo el modelo…"; prog(10);
+    const ext = archivo.name.split(".").pop().toLowerCase();
+    const texto = b64(await archivo.arrayBuffer()); prog(30);
+    const up = await assets.upload(new Blob([texto], {type: "text/plain"}), {type: "text/plain"}); prog(65);
+    let vista = null;
+    if (vistaBlob) { const v = await assets.upload(vistaBlob, {type: "image/png"}); vista = {id: v.id, url: v.url}; }
+    const fotos = [];
+    for (const f of [...$("#d-fotos").files].slice(0, 6)) { msg.textContent = "Subiendo fotos…"; const r = await assets.upload(f, f.type ? {type: f.type} : undefined); fotos.push({id: r.id, url: r.url}); }
+    prog(90);
+    const id = "d-" + Date.now().toString(36);
+    const t = ahora();
+    await db.doc("disenos/" + id).set({
+      nombre, descripcion: $("#d-desc").value.trim(), problema: $("#d-problema").value.trim(), colores: [...colSel],
+      archivo: {id: up.id, url: up.url, nombre: archivo.name, formato: ext, bytes: archivo.size, codificacion: "base64"},
+      vista, fotos, medidas, estado: "pendiente", motivo: null, link: null, carpeta: null,
+      creado: t, actualizado: t, historial: [{fecha: t, estado: "pendiente", nota: "Cargado desde el panel"}]
+    });
+    prog(100); msg.className = "msg ok"; msg.textContent = "Listo. Quedó pendiente: el agente lo toma en la próxima rutina.";
+    $("#f-diseno").reset(); archivo = null; vistaBlob = null; medidas = null; colSel.clear(); $("#prev").hidden = true; $("#archivo-nombre").textContent = "";
+    for (const b of $("#d-colores").children) b.setAttribute("aria-pressed", "false");
+  } catch (err) {
+    msg.className = "msg err"; msg.textContent = "No se pudo subir: " + (err && (err.message || err.code) || "error") + ". Probá de nuevo.";
+  } finally { btn.disabled = false; setTimeout(() => prog(null), 800); }
+});
+
+$("#filtro-dis").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; filtroDis = b.dataset.e; for (const x of $("#filtro-dis").children) x.setAttribute("aria-pressed", x === b); pintarDisenos(); });
+function pintarDisenos() {
+  const l = disenos.filter(d => !filtroDis || d.estado === filtroDis);
+  if (!disenos.length) { $("#lista-dis").innerHTML = vacio("Todavía no subiste diseños. Cuando subas uno, el agente lo usa antes de buscar productos afuera."); return; }
+  if (!l.length) { $("#lista-dis").innerHTML = vacio("No hay diseños con ese estado."); return; }
+  $("#lista-dis").innerHTML = l.map(d => {
+    const e = d.estado || "pendiente";
+    const link = typeof d.link === "string" && /^https:\/\//.test(d.link) ? `<a href="${esc(d.link)}" target="_blank" rel="noopener">Ver publicación</a>` : "";
+    const med = d.medidas ? `${d.medidas.x} × ${d.medidas.y} × ${d.medidas.z} mm` : "";
+    return `<li class="dis" data-id="${esc(d._id)}">${blob(d.vista && d.vista.url) ? `<img class="vista" src="${esc(d.vista.url)}" alt="">` : (blob(d.fotos && d.fotos[0] && d.fotos[0].url) ? `<img class="vista" src="${esc(d.fotos[0].url)}" alt="">` : `<span class="vista"></span>`)}
+      <div><h4>${esc(d.nombre)}</h4><span class="tag ${esc(e)}">${esc(ESTADOS[e] || e)}</span>
+      ${d.motivo ? `<p><b>Motivo:</b> ${esc(d.motivo)}</p>` : ""}
+      ${d.problema ? `<p><b>Problema:</b> ${esc(d.problema)}</p>` : ""}
+      ${d.descripcion ? `<p>${esc(d.descripcion)}</p>` : ""}
+      <p>${esc((d.archivo && d.archivo.nombre) || "")}${med ? " · " + esc(med) : ""}${(d.colores || []).length ? " · " + esc(d.colores.join(", ")) : ""}</p>
+      ${d.carpeta ? `<p>Carpeta: ${esc(d.carpeta)}</p>` : ""}
+      ${(d.fotos || []).length ? `<div class="thumbs">${d.fotos.filter(f => blob(f.url)).map(f => `<img src="${esc(f.url)}" alt="">`).join("")}</div>` : ""}
+      <div class="hist">${(d.historial || []).slice(-3).map(h => esc(h.fecha + " · " + (ESTADOS[h.estado] || h.estado) + (h.nota ? ": " + h.nota : ""))).join("<br>")}</div>
+      <div class="acc">${link}${e === "pendiente" ? `<button class="btn sec" type="button" data-acc="descartar">Descartar</button>` : ""}${e === "descartado" ? `<button class="btn sec" type="button" data-acc="reactivar">Volver a pendiente</button>` : ""}</div></div></li>`;
+  }).join("");
+}
+$("#lista-dis").addEventListener("click", async e => {
+  const b = e.target.closest("[data-acc]"); if (!b || !db) return;
+  const li = b.closest("[data-id]"); const id = li.dataset.id; const d = disenos.find(x => x._id === id); if (!d) return;
+  const acc = b.dataset.acc;
+  if (acc === "descartar" && !li.querySelector(".motivo")) {
+    const box = document.createElement("div"); box.className = "motivo"; box.style.cssText = "display:grid;gap:8px;width:100%";
+    box.innerHTML = `<label for="m-${esc(id)}">¿Por qué lo descartás?<input type="text" id="m-${esc(id)}" maxlength="200"></label><div><button class="btn" type="button" data-acc="confirmar">Confirmar descarte</button></div>`;
+    b.parentElement.appendChild(box); box.querySelector("input").focus(); return;
+  }
+  const t = ahora(); let cambio;
+  if (acc === "confirmar") cambio = {estado: "descartado", motivo: li.querySelector(".motivo input").value.trim() || "Lo descartó el dueño"};
+  else if (acc === "reactivar") cambio = {estado: "pendiente", motivo: null};
+  else return;
+  b.disabled = true;
+  try { await db.doc("disenos/" + id).update({...cambio, actualizado: t, historial: [...(d.historial || []), {fecha: t, estado: cambio.estado, nota: cambio.motivo || "Desde el panel"}]}); }
+  catch (err) { b.disabled = false; b.textContent = "No se pudo guardar"; }
+});
+
+/* ---------- pedidos ---------- */
+let pedidos = [];
+function pintarPedidos() {
+  $("#pedidos").innerHTML = pedidos.slice(0, 6).map(p => `<li class="row"><span class="t">${esc(fechaCorta(p.creado))}</span><p>${esc(p.texto)}${p.respuesta ? `<br><span class="note">Agente: ${esc(p.respuesta)}</span>` : ""}</p><span class="tag ${p.estado === "hecho" ? "ok" : ""}">${esc(p.estado || "nuevo")}</span></li>`).join("");
+}
+$("#f-pedido").addEventListener("submit", async e => {
+  e.preventDefault(); const txt = $("#pedido-texto").value.trim(); const m = $("#pedido-msg");
+  if (!txt) return; if (!db) { m.className = "msg err"; m.textContent = "Abrí el panel con tu cuenta para mandar pedidos."; return; }
+  $("#pedido-btn").disabled = true;
+  try { await db.doc("pedidos/p-" + Date.now().toString(36)).set({texto: txt, estado: "nuevo", creado: ahora(), respuesta: null}); $("#pedido-texto").value = ""; m.className = "msg ok"; m.textContent = "Anotado."; }
+  catch (err) { m.className = "msg err"; m.textContent = "No se pudo guardar."; }
+  finally { $("#pedido-btn").disabled = false; }
+});
+
+/* ---------- datos ---------- */
+const PINTAR = {hoy: pintarHoy, contenido: pintarContenido, ventas: pintarVentas, precios: pintarPrecios, creditos: pintarCreditos};
+for (const k in PINTAR) PINTAR[k]();
+pintarDisenos();
+const est = $("#estado");
+const espera = setTimeout(() => { est.textContent = "Sin conexión a los datos"; }, 10000);
+(async () => {
+  const cl = window.claude;
+  db = cl ? await cl.use("db") : null;
+  if (!db) { clearTimeout(espera); est.textContent = "Abrí el panel con tu cuenta para ver los datos"; return; }
+  db.collection("panel").onSnapshot(snap => {
+    clearTimeout(espera);
+    for (const doc of snap.docs) { D[doc.id] = doc.data(); }
+    for (const k in PINTAR) PINTAR[k]();
+    const m = D.meta; est.textContent = m && m.actualizado ? "Datos del " + m.actualizado : "Esperando la primera sincronización";
+  }, err => { clearTimeout(espera); est.textContent = "No se pudieron leer los datos"; });
+  db.collection("disenos").onSnapshot(snap => {
+    disenos = snap.docs.map(d => ({...d.data(), _id: d.id})).sort((a, b) => String(b.creado).localeCompare(String(a.creado)));
+    pintarDisenos();
+  }, () => {});
+  db.collection("pedidos").onSnapshot(snap => {
+    pedidos = snap.docs.map(d => ({...d.data(), _id: d.id})).sort((a, b) => String(b.creado).localeCompare(String(a.creado)));
+    pintarPedidos();
+  }, () => {});
+  assets = await cl.use("assets");
+  if (!assets) { $("#d-btn").disabled = true; $("#d-msg").textContent = "Solo el dueño o un editor puede subir diseños."; }
+})();
+}
+</script>

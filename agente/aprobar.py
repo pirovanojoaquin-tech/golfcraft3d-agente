@@ -71,6 +71,9 @@ def main():
         for k in ("makerworld_id", "archivo_pendiente"):  # solo en los de MakerWorld
             if info[k] is None:
                 del info[k]
+        for k in ("diseno_origen", "problema", "carga_panel"):  # diseños del dueño (panel > Mis diseños)
+            if ficha.get(k):
+                info[k] = ficha[k]
         (destino / "info.yaml").write_text(yaml.safe_dump(info, allow_unicode=True, sort_keys=False),
                                            encoding="utf-8")
         print(f"aprobado  -> productos/{slug}" + ("  (falta el archivo: pedíselo al dueño por Telegram)"

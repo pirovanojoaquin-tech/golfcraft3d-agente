@@ -342,6 +342,8 @@ def preparar_propio(slug_diseno, fecha, colores=None, muestras=64):
             r = subprocess.run(["openscad", "-o", str(stl), str(fuente)], capture_output=True, text=True)
             if r.returncode != 0 or not stl.exists():
                 raise RuntimeError(f"OpenSCAD falló con {archivo}: {r.stderr[-600:]}")
+        elif fuente.suffix.lower() in (".3mf", ".step", ".stp", ".obj"):
+            stl = a_stl(fuente)   # diseños del dueño subidos desde el panel (3MF de Bambu Studio, STEP de CAD)
         g, m = (0.0, 0.0) if solo_foto else laminar(stl)
         gramos, minutos = gramos + g, minutos + m
         stls.append(stl)
@@ -356,10 +358,14 @@ def preparar_propio(slug_diseno, fecha, colores=None, muestras=64):
         "origen": "propio",
         "printables_id": None,
         "url": None,
-        "autor": "GolfCraft3D",
+        "autor": info.get("autor", "GolfCraft3D"),
         "licencia": "Diseño propio",
         "licencia_nombre": "Diseño propio de GolfCraft3D (sin restricciones)",
         "diseno": slug_diseno,
+        # diseños subidos por el dueño desde el panel: origen "dueño", problema y link a su carga
+        **({"diseno_origen": info["origen"]} if info.get("origen") else {}),
+        **({"problema": info["problema"]} if info.get("problema") else {}),
+        **({"carga_panel": info["carga_panel"]} if info.get("carga_panel") else {}),
     }, acentos)
 
 

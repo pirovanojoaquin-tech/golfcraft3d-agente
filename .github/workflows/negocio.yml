@@ -4,6 +4,7 @@ name: Negocio automático
 # - todos los días: promociones que arrancan y terminan solas (agente/promos.py) y temporada de la web;
 # - lunes: precios según filamento en Mercado Libre + inflación (agente/precios.py), destacadas de Instagram y
 #   resumen de créditos de ElevenLabs (agente/creditos.py); todos los días, alerta si queda menos del 20 %.
+# - todos los días: foto de datos del panel del dueño (agente/panel.py -> contenido/panel.json).
 # Todo lo que cambia va a contenido/novedades.jsonl y sale en el resumen de Telegram de las 20:30.
 # Respaldo: publicar.yml (lo despierta el Apps Script cada 15 min) la lanza si hoy no corrió.
 
@@ -54,13 +55,18 @@ jobs:
             *) python -m agente.negocio diario ;;
           esac
 
+      - name: Datos del panel del dueño (contenido/panel.json; la rutina de Claude los sube al Artifact)
+        if: always() && env.ACCION != 'simular'
+        continue-on-error: true
+        run: python -m agente.panel armar
+
       - name: Guardar
         if: always() && env.ACCION != 'simular'
         run: |
           git config user.name "golfcraft3d-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for f in contenido/negocio.json contenido/promos.json contenido/precios.json contenido/novedades.jsonl \
-                   contenido/mercadolibre.json contenido/destacadas.json contenido/creditos.json contenido/media/destacadas \
+                   contenido/mercadolibre.json contenido/destacadas.json contenido/creditos.json contenido/media/destacadas contenido/panel.json \
                    config.yaml productos/*/info.yaml; do
             [ -e "$f" ] && git add "$f"
           done
