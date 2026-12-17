@@ -145,6 +145,17 @@ El dueño ve los productos y las publicaciones "realmente muy feos". Desde ahora
    real del dueño), con la misma calidad, variedad y estética de temporada; los clips con IA también van a la
    web y, cuando ML lo permita, al aviso (video/clips). Si cambia algo en IG, revisá que ML y la web queden igual
    de bien.
+10. **Que nunca parezca spam ni plantilla.** Antes de dar por cerrada cada semana, el agente hace de
+    "director creativo":
+    - arma la vista previa de la grilla del perfil (los últimos 9 posts más los nuevos) y la mira como un
+      cliente que entra por primera vez. Si dos posts seguidos se parecen, si se repiten colores, encuadres o
+      frases, o si parece un catálogo, rehace lo que haga falta;
+    - mezcla de contenido: más o menos 1/3 Carpi entretenido (historias y humor de golf, sin vender), 1/3
+      valor (tips, ejercicios, curiosidades, respuestas a preguntas reales) y 1/3 producto. Nunca dos posts
+      de venta dura seguidos, y las promos como máximo 1 o 2 por semana;
+    - textos con voz humana y variada: cada caption arranca distinto, sin fórmulas repetidas, sin muletillas
+      ni exceso de emojis y hashtags (3-5 bien elegidos);
+    - menos pero mejor: si una pieza no está a la altura, no se publica. Mejor un día sin post que un post feo.
 
 ## Qué productos buscar (desde 25/10/2026)
 
