@@ -63,23 +63,51 @@ def guardar(est):
 
 # ---------- datos de afuera ----------
 
+def _sirve(titulo):
+    t = titulo.lower()
+    return ("pla" in t and re.search(r"\b1\s?kg\b|1000\s?g|1 kilo", t) and any(m in t for m in MARCAS)
+            and not re.search(r"\bx\s?[2-9]\b|pack|combo|kit|[2-9]\s?kg|rollos", t))
+
+
 def precio_filamento():
-    """Mediana del PLA 1 kg en ML (marcas conocidas). Devuelve (mediana, cantidad de avisos) o (None, n)."""
+    """Mediana del PLA 1 kg en ML (marcas conocidas). Devuelve (mediana, cantidad de avisos) o (None, n).
+
+    ML cerró la búsqueda de avisos (/sites/MLA/search da 403 a las apps), así que se usa el catálogo:
+    /products/search + el precio ganador de cada producto (buy box) o sus avisos."""
     from . import mercadolibre as ml
     precios = []
     for q in ("filamento pla 1kg 1.75", "filamento pla 1 kg"):
         try:
             res = ml.api("GET", "/sites/MLA/search", params={"q": q, "limit": 50})
-        except Exception as e:  # sin token o ML no responde
-            print(f"Búsqueda de filamento en ML: {e}")
-            continue
-        for r in res.get("results", []):
-            t = (r.get("title") or "").lower()
-            if ("pla" not in t or not re.search(r"\b1\s?kg\b|1000\s?g", t) or not any(m in t for m in MARCAS)
-                    or re.search(r"\bx\s?[2-9]\b|pack|combo|kit|[2-9]\s?kg|rollos", t)):
+            precios += [r["price"] for r in res.get("results", []) if _sirve(r.get("title") or "")
+                        and 5000 <= (r.get("price") or 0) <= 150000]
+        except Exception as e:
+            print(f"Búsqueda de avisos en ML: {e}")
+    if len(precios) < 5:
+        vistos = set()
+        for q in ("filamento pla 1kg", "filamento pla 1.75 1kg"):
+            try:
+                res = ml.api("GET", "/products/search", params={"status": "active", "site_id": "MLA", "q": q, "limit": 50})
+            except Exception as e:
+                print(f"Catálogo de ML: {e}")
                 continue
-            if 5000 <= (r.get("price") or 0) <= 150000:
-                precios.append(r["price"])
+            for prod in res.get("results", []):
+                if prod["id"] in vistos or not _sirve(prod.get("name") or ""):
+                    continue
+                vistos.add(prod["id"])
+                precio = None
+                try:
+                    precio = (ml.api("GET", f"/products/{prod['id']}").get("buy_box_winner") or {}).get("price")
+                    if not precio:
+                        items = ml.api("GET", f"/products/{prod['id']}/items").get("results", [])
+                        precio = min((i["price"] for i in items if i.get("price")), default=None)
+                except Exception as e:
+                    print(f"{prod['id']}: {e}")
+                if precio and 5000 <= precio <= 150000:
+                    precios.append(precio)
+                if len(precios) >= 25:
+                    break
+    print(f"Filamento PLA 1 kg: {len(precios)} precios {sorted(precios)[:12]}")
     if len(precios) < 5:
         return None, len(precios)
     return statistics.median(precios), len(precios)
