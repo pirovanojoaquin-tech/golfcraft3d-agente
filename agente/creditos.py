@@ -24,6 +24,7 @@ Uso (la rutina lo corre ANTES de generar y DESPUÉS de cada gasto):
 `sincronizar` copia lo que dice ElevenLabs (account_get_usage) para que la cuenta propia no se desvíe.
 """
 import argparse
+import calendar
 import json
 import sys
 from datetime import date, datetime, timedelta
@@ -55,10 +56,16 @@ def guardar(d):
 
 
 def ciclo(hoy, dia):
-    """(inicio, fin exclusivo) del mes de facturación que contiene `hoy`; renueva el día `dia` de cada mes."""
-    dia = max(1, min(int(dia or 1), 28))
-    ini = hoy.replace(day=dia) if hoy.day >= dia else _mes(hoy, -1).replace(day=dia)
-    return ini, _mes(ini, 1)
+    """(inicio, fin exclusivo) del mes de facturación que contiene `hoy`; renueva el día `dia` de cada mes
+    (en meses más cortos, el último día)."""
+    dia = max(1, min(int(dia or 1), 31))
+
+    def en(mes1):  # el día de renovación dentro del mes de `mes1` (fecha con day=1)
+        return mes1.replace(day=min(dia, calendar.monthrange(mes1.year, mes1.month)[1]))
+
+    este = en(hoy.replace(day=1))
+    ini = este if hoy >= este else en(_mes(hoy, -1))
+    return ini, en(_mes(ini, 1))
 
 
 def _mes(d, n):

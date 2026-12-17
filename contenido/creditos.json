@@ -3,13 +3,13 @@
   "tope_mes": 25000,
   "tope_semana": 6000,
   "reserva": 5000,
-  "renovacion_dia": 1,
+  "renovacion_dia": 30,
   "elevenlabs": {
-    "fecha": "2026-12-17 03:10",
+    "fecha": "2026-12-17 03:27",
     "usados": 32206,
     "limite": 32287
   },
-  "alerta_enviada": "01/12 al 31/12",
+  "alerta_enviada": "30/11 al 29/12",
   "movimientos": [
     {
       "fecha": "2026-12-17 03:05",
