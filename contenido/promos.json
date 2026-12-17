@@ -1,0 +1,336 @@
+{
+  "activas": [
+    {
+      "clave": "navidad-2026",
+      "nombre": "Navidad",
+      "tamanio": "grande",
+      "tipo": "descuento",
+      "descuento": 0.1,
+      "frase": "Regalos de Navidad con 10% off",
+      "desde": "2026-12-16",
+      "hasta": "2026-12-24",
+      "motivo": "fecha fuerte (Navidad): la gente busca regalos y compara precios",
+      "combo": [
+        "soporte-de-plano-de-swing",
+        "regulador-de-altura-de-tee"
+      ],
+      "productos": [
+        "anillo-de-precision-para-el-putt",
+        "arco-de-putting",
+        "arreglapiques-con-marcador",
+        "clip-de-gorra-para-tee",
+        "conos-de-distancia-para-putt-x5",
+        "devolucion-de-bola-para-el-putt",
+        "entrenador-de-alineacion-zwing",
+        "etiqueta-de-bolsa-con-tu-nombre",
+        "exhibidor-de-pared-para-12-pelotas",
+        "exhibidor-hoyo-en-uno-con-tu-nombre",
+        "guia-de-agarre-para-el-palo",
+        "marcador-de-bola",
+        "marcador-de-linea-para-pelota",
+        "marcadores-de-bola-con-tu-inicial-x4",
+        "pack-de-8-tees-de-golf",
+        "porta-guante-de-golf",
+        "porta-pelota-y-tees-para-la-bolsa",
+        "posa-palos-para-el-green",
+        "regulador-de-altura-de-tee",
+        "riel-de-golpe-para-el-putt",
+        "soporte-de-alineacion-para-launch-monitor",
+        "soporte-de-plano-de-swing",
+        "trofeo-de-golf",
+        "union-en-t-para-varillas-de-alineacion"
+      ],
+      "avisos": [
+        {
+          "slug": "guia-de-agarre-para-el-palo",
+          "pack": 5,
+          "item_id": "MLA2232924659",
+          "precio_base": 18000,
+          "precio_promo": 16200,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "guia-de-agarre-para-el-palo",
+          "pack": 2,
+          "item_id": "MLA4128844806",
+          "precio_base": 8000,
+          "precio_promo": 7200,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "regulador-de-altura-de-tee",
+          "pack": 10,
+          "item_id": "MLA4123281394",
+          "precio_base": 18700,
+          "precio_promo": 16800,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "regulador-de-altura-de-tee",
+          "pack": 5,
+          "item_id": "MLA4128844830",
+          "precio_base": 9900,
+          "precio_promo": 8900,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "clip-de-gorra-para-tee",
+          "pack": 10,
+          "item_id": "MLA4123281448",
+          "precio_base": 12800,
+          "precio_promo": 11500,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "clip-de-gorra-para-tee",
+          "pack": 5,
+          "item_id": "MLA4128894236",
+          "precio_base": 6800,
+          "precio_promo": 6100,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "marcador-de-bola",
+          "pack": 10,
+          "item_id": "MLA2233219441",
+          "precio_base": 12800,
+          "precio_promo": 11500,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "marcador-de-bola",
+          "pack": 5,
+          "item_id": "MLA4128968448",
+          "precio_base": 6800,
+          "precio_promo": 6100,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "arco-de-putting",
+          "pack": 5,
+          "item_id": "MLA4132599720",
+          "precio_base": 18000,
+          "precio_promo": 16200,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "pack-de-8-tees-de-golf",
+          "pack": 5,
+          "item_id": "MLA4132643832",
+          "precio_base": 13500,
+          "precio_promo": 12100,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "pack-de-8-tees-de-golf",
+          "pack": 3,
+          "item_id": "MLA4132599748",
+          "precio_base": 8600,
+          "precio_promo": 7700,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "entrenador-de-alineacion-zwing",
+          "pack": 1,
+          "item_id": "MLA4139817578",
+          "precio_base": 81200,
+          "precio_promo": 73000,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "trofeo-de-golf",
+          "pack": 1,
+          "item_id": "MLA4145712510",
+          "precio_base": 55200,
+          "precio_promo": 49600,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "riel-de-golpe-para-el-putt",
+          "pack": 2,
+          "item_id": "MLA2255796127",
+          "precio_base": 13200,
+          "precio_promo": 11800,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "marcador-de-linea-para-pelota",
+          "pack": 3,
+          "item_id": "MLA4160369160",
+          "precio_base": 13200,
+          "precio_promo": 11800,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "marcador-de-linea-para-pelota",
+          "pack": 2,
+          "item_id": "MLA4160394822",
+          "precio_base": 9200,
+          "precio_promo": 8200,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "soporte-de-plano-de-swing",
+          "pack": 2,
+          "item_id": "MLA2274894393",
+          "precio_base": 18000,
+          "precio_promo": 16200,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "soporte-de-plano-de-swing",
+          "pack": 1,
+          "item_id": "MLA4178264356",
+          "precio_base": 9000,
+          "precio_promo": 8100,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "anillo-de-precision-para-el-putt",
+          "pack": 2,
+          "item_id": "MLA2268444869",
+          "precio_base": 14400,
+          "precio_promo": 12900,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "anillo-de-precision-para-el-putt",
+          "pack": 1,
+          "item_id": "MLA2268431899",
+          "precio_base": 7200,
+          "precio_promo": 6500,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "union-en-t-para-varillas-de-alineacion",
+          "pack": 2,
+          "item_id": "MLA4178264458",
+          "precio_base": 11200,
+          "precio_promo": 10000,
+          "modo": "error"
+        },
+        {
+          "slug": "devolucion-de-bola-para-el-putt",
+          "pack": 1,
+          "item_id": "MLA2276229777",
+          "precio_base": 62000,
+          "precio_promo": 55800,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "marcadores-de-bola-con-tu-inicial-x4",
+          "pack": 10,
+          "item_id": "MLA2294229737",
+          "precio_base": 13600,
+          "precio_promo": 12200,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "marcadores-de-bola-con-tu-inicial-x4",
+          "pack": 5,
+          "item_id": "MLA2294229755",
+          "precio_base": 7200,
+          "precio_promo": 6400,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "arreglapiques-con-marcador",
+          "pack": 10,
+          "item_id": "MLA4206051028",
+          "precio_base": 15300,
+          "precio_promo": 13900,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "arreglapiques-con-marcador",
+          "pack": 5,
+          "item_id": "MLA2295703885",
+          "precio_base": 8100,
+          "precio_promo": 7200,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "porta-guante-de-golf",
+          "pack": 2,
+          "item_id": "MLA2295598347",
+          "precio_base": 11200,
+          "precio_promo": 10000,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "exhibidor-de-pared-para-12-pelotas",
+          "pack": 1,
+          "item_id": "MLA2295703847",
+          "precio_base": 36600,
+          "precio_promo": 32900,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "conos-de-distancia-para-putt-x5",
+          "pack": 2,
+          "item_id": "MLA2368238333",
+          "precio_base": 12400,
+          "precio_promo": 11300,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "porta-pelota-y-tees-para-la-bolsa",
+          "pack": 2,
+          "item_id": "MLA4334314800",
+          "precio_base": 12800,
+          "precio_promo": 11500,
+          "modo": "error"
+        },
+        {
+          "slug": "etiqueta-de-bolsa-con-tu-nombre",
+          "pack": 5,
+          "item_id": "MLA4334232282",
+          "precio_base": 17100,
+          "precio_promo": 15500,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "etiqueta-de-bolsa-con-tu-nombre",
+          "pack": 2,
+          "item_id": "MLA4334232392",
+          "precio_base": 7600,
+          "precio_promo": 6800,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "soporte-de-alineacion-para-launch-monitor",
+          "pack": 1,
+          "item_id": "MLA4334207282",
+          "precio_base": 13200,
+          "precio_promo": 11800,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "exhibidor-hoyo-en-uno-con-tu-nombre",
+          "pack": 1,
+          "item_id": "MLA2398064059",
+          "precio_base": 14400,
+          "precio_promo": 12900,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "posa-palos-para-el-green",
+          "pack": 3,
+          "item_id": "MLA2398064027",
+          "precio_base": 14900,
+          "precio_promo": 13400,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "posa-palos-para-el-green",
+          "pack": 2,
+          "item_id": "MLA2398156513",
+          "precio_base": 10400,
+          "precio_promo": 9300,
+          "modo": "precio_temporal"
+        }
+      ]
+    }
+  ],
+  "historial": []
+}
