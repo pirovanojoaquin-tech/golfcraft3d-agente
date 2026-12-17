@@ -36,3 +36,14 @@ escala: null
 problema: La pelota del hoyo en uno o de un torneo especial queda guardada en un cajón;
   así cuelga en el árbol todas las fiestas.
 ml_titulo: Adorno Navidad Pelota Golf Gorro Papa Noel Regalo Golfista
+medidas_mm:
+  largo: 51
+  ancho: 51
+  alto: 90
+colores_png:
+- rojo
+- verde
+- azul
+- negro
+- blanco
+- amarillo

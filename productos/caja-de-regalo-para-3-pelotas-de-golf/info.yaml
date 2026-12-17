@@ -37,3 +37,14 @@ escala: null
 problema: Regalar pelotas sueltas queda pobre y envolverlas es un lío; la caja ya
   es el envoltorio y después sigue sirviendo.
 ml_titulo: Caja Regalo Pelotas Golf 3 Pelotas Tees Navidad Golfista
+medidas_mm:
+  largo: 172
+  ancho: 148
+  alto: 46
+colores_png:
+- rojo
+- verde
+- negro
+- blanco
+- azul
+- amarillo

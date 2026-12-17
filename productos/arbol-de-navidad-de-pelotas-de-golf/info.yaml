@@ -45,3 +45,14 @@ escala: null
 problema: Las pelotas de colección (canchas, torneos, hoyo en uno) quedan tiradas
   en un cajón y nadie las ve.
 ml_titulo: Exhibidor Pelotas Golf Arbol Navidad 10 Pelotas Regalo Golfista
+medidas_mm:
+  largo: 236
+  ancho: 181
+  alto: 271
+colores_png:
+- verde
+- blanco
+- negro
+- rojo
+- azul
+- amarillo

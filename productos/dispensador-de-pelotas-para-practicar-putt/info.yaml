@@ -37,3 +37,14 @@ escala: null
 problema: En la práctica de putt perdés el ritmo agachándote a buscar y acomodar cada
   pelota.
 ml_titulo: Dispensador Pelotas Golf Practica Putt Alfombra Putting
+medidas_mm:
+  largo: 234
+  ancho: 62
+  alto: 68
+colores_png:
+- blanco
+- verde
+- negro
+- rojo
+- azul
+- amarillo

@@ -32,3 +32,14 @@ escala: null
 problema: Marcar la bola en el green con una moneda o un tee que se pierde; y no saber
   qué regalar en el amigo invisible del club.
 ml_titulo: Marcadores Pelota Golf Navidad X4 Regalo Amigo Invisible
+medidas_mm:
+  largo: 118
+  ancho: 25
+  alto: 3
+colores_png:
+- rojo
+- verde
+- azul
+- negro
+- blanco
+- amarillo
