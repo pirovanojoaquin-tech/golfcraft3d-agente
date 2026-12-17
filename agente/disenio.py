@@ -81,6 +81,38 @@ def cargar_foto(ruta):
     return ImageOps.exif_transpose(Image.open(ruta)).convert("RGB")
 
 
+# ---------- Mascota (Carpi en GolfCraft3D; Impronta no tiene) ----------
+
+MASCOTA = CONFIG["marca"].get("mascota") or {}
+
+
+def mascota(expresion="contento", alto=None):
+    """Recorte de la mascota (RGBA) o None si la marca no tiene o faltan los archivos."""
+    if not MASCOTA:
+        return None
+    ruta = RAIZ / MASCOTA["recortes"] / f"{MASCOTA['nombre'].lower()}-{expresion}.png"
+    if not ruta.exists():
+        return None
+    im = Image.open(ruta).convert("RGBA")
+    if alto:
+        im = im.resize((round(im.width * alto / im.height), alto), Image.LANCZOS)
+    return im
+
+
+def _pegar_mascota(lienzo, expresion, alto, x, abajo, espejo=False):
+    """Mascota apoyada en `abajo` (y del borde inferior), con el borde izquierdo en x."""
+    m = mascota(expresion, alto)
+    if m is None:
+        return None
+    if espejo:
+        m = ImageOps.mirror(m)
+    sombra = Image.new("RGBA", m.size, (0, 0, 0, 0))
+    sombra.putalpha(m.getchannel("A").point(lambda a: 90 if a > 40 else 0))
+    lienzo.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(14)), (round(x) + 10, abajo - m.height + 8))
+    lienzo.alpha_composite(m, (round(x), abajo - m.height))
+    return m
+
+
 # ---------- Paletas de temporada y tema del día ----------
 
 def _mmdd(fecha):
@@ -878,6 +910,21 @@ def slide_cta_producto(png, producto=None, en_ml=False, foto=None, estilo=None):
         return im.convert("RGB")
     im = fondo(POST, "verde")
     d = ImageDraw.Draw(im)
+    if mascota("contento") is not None:
+        # Carpi presenta el producto desde abajo a la izquierda; el texto va a la derecha
+        pegar(im, png, (140, 70, 800, 520))
+        _pegar_mascota(im, "contento", 540, -10, 1350)
+        y = texto_bloque(d, (470, 650), titulo, ajustar_titulo(d, titulo, 560, 260, 74), c["texto"], 560, 1.1,
+                         centrado=True) + 36
+        x_boton = 750
+        y = (pastilla(d, (x_boton, y), boton, fuente(36, 800), (255, 230, 0), (45, 50, 119), pad=(34, 20), centro=True)
+             if en_ml else _etiqueta(d, (x_boton, y), boton, centro=True, tam=38)) + 40
+        y = texto_bloque(d, (470, y), abajo, fuente(28, 500), _suave(c["texto"], c["fondo"]), 560, 1.3, centrado=True)
+        lema = MASCOTA.get("lema")
+        if lema:
+            texto_bloque(d, (470, max(y + 30, 1150)), f"\"{lema}\" — {MASCOTA['nombre']}", fuente(34, 400, "serif"),
+                         c["acento"], 560, 1.25, centrado=True)
+        return im.convert("RGB")
     pegar(im, png, (140, 110, 800, 560))
     y = texto_bloque(d, (70, 720), titulo, ajustar_titulo(d, titulo, 940, 220, 84), c["texto"], 940, 1.1,
                      centrado=True) + 40
@@ -911,10 +958,13 @@ def historia_foto(foto, titulo, subtitulo=None, etiqueta=None):
     return im.convert("RGB")
 
 
-def historia_texto(titulo, texto, etiqueta=None):
+def historia_texto(titulo, texto, etiqueta=None, expresion=None):
     c = combo("verde")
     im = fondo(HISTORIA, "verde")
     d = ImageDraw.Draw(im)
+    expresion = expresion or ("contento", "tranquilo", "pulgar", "sorprendido")[len(limpiar(titulo)) % 4]
+    if mascota(expresion) is not None:
+        return _historia_texto_mascota(im, d, c, titulo, texto, etiqueta, expresion)
     l = logo(200, blanco=not _claro(c["fondo"]))
     f_eti = fuente(36, 700)
     titulo = _titulo_txt(titulo)
@@ -930,6 +980,29 @@ def historia_texto(titulo, texto, etiqueta=None):
     y = texto_bloque(d, (80, y), titulo, f_tit, c["texto"], 920, 1.1, centrado=True) + 60
     texto_bloque(d, (80, y), texto, f_txt, _suave(c["texto"], c["fondo"], 0.15), 920, 1.3, centrado=True)
     d.text((540, 1920 - 330), f"{CTA} · {USUARIO}", font=fuente(34, 700), fill=c["texto"], anchor="mm")
+    return im.convert("RGB")
+
+
+def _historia_texto_mascota(im, d, c, titulo, texto, etiqueta, expresion):
+    """Historia de texto con la mascota abajo, como si dijera el texto (globo de diálogo)."""
+    _marca_chica(im, 540 - 150, 250, c["texto"], 64)
+    y = 360
+    if etiqueta:
+        y = _etiqueta(d, (540, y), etiqueta, centro=True, tam=34) + 40
+    titulo = _titulo_txt(titulo)
+    f_tit = ajustar_titulo(d, titulo, 920, 300, 100)
+    y = texto_bloque(d, (80, y), titulo, f_tit, c["texto"], 920, 1.08, centrado=True) + 40
+    # globo blanco con el texto
+    f_txt = ajustar_fuente(d, texto, 800, 360, 50, minimo=34, peso=600, interlineado=1.28)
+    alto = alto_texto(d, texto, f_txt, 800, 1.28)
+    globo = (90, y, 990, y + alto + 90)
+    d.rounded_rectangle(globo, radius=48, fill=(255, 255, 255))
+    d.polygon([(330, globo[3] - 2), (390, globo[3] - 2), (300, globo[3] + 60)], fill=(255, 255, 255))
+    texto_bloque(d, (140, y + 45), texto, f_txt, (30, 36, 34), 800, 1.28, centrado=True)
+    _pegar_mascota(im, expresion, max(380, min(520, 1620 - globo[3] - 40)), 40, 1625)
+    d = ImageDraw.Draw(im)
+    d.text((830, 1540), f"{CTA}", font=fuente(34, 800), fill=c["texto"], anchor="mm")
+    d.text((830, 1588), USUARIO, font=fuente(30, 600), fill=_suave(c["texto"], c["fondo"]), anchor="mm")
     return im.convert("RGB")
 
 

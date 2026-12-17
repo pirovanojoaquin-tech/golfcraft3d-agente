@@ -132,7 +132,7 @@ def render_historia(h):
     if tipo == "foto":
         return disenio.historia_foto(foto(h["producto"], h["foto"]), h["titulo"], h.get("subtitulo"), h.get("etiqueta"))
     if tipo == "texto":
-        return disenio.historia_texto(h["titulo"], h["texto"], h.get("etiqueta"))
+        return disenio.historia_texto(h["titulo"], h["texto"], h.get("etiqueta"), h.get("mascota"))
     if tipo == "hero":
         tono = h.get("tono") or disenio.tono_para(color_principal(h["producto"]))
         return disenio.historia_hero(png(h["producto"], h.get("png", "hero.png")), h["titulo"], h.get("subtitulo"),

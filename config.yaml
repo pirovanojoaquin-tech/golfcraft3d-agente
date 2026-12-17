@@ -7,6 +7,12 @@ marca:
   color_claro: "#F4F1EA"       # crema de fondo
   color_texto: "#14231C"
   cta: "Escribinos por DM"
+  # Mascota (17/12/2026): Carpi, el carpincho golfista. Las plantillas usan los recortes de
+  # assets/mascota/recortes/ (python -m agente.mascota) en el cierre del carrusel y en las historias de texto.
+  mascota:
+    nombre: Carpi
+    recortes: assets/mascota/recortes
+    lema: "El swing se hace con calma."
 
 # Paletas de temporada (17/12/2026, pedido del dueño): el diseño de cada post toma la de su fecha.
 # El logo y el nombre de la marca no cambian. `combos`: [fondo, texto, acento] con nombres de `colores`
