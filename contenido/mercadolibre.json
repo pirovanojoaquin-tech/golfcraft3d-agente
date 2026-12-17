@@ -1673,10 +1673,10 @@
     },
     "recogepelotas-para-el-putter": {
       "codigo": 29,
-      "estado": "propuesto",
+      "estado": "publicado",
       "pack": 2,
-      "categoria": "MLA1347",
-      "categoria_nombre": "Golf > Otros",
+      "categoria": "MLA2549",
+      "categoria_nombre": "Golf > Palos y Sets > Putters",
       "calculo": [
         {
           "pack": 1,
@@ -1721,7 +1721,11 @@
       ],
       "referencia": null,
       "envio_estimado": [],
-      "fecha": "2026-12-17"
+      "fecha": "2026-12-17",
+      "sha_fotos": "a63d8a0efc1d66e61dcb9291ed333ab684d9f741",
+      "item_id": "MLA2402164043",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-2402164043-recogepelotas-golf-putter-levanta-pelota-grip-accesorio-pack-negro-_JM",
+      "status_ml": "paused"
     }
   }
 }
