@@ -404,6 +404,9 @@ Las plantillas ya no son "siempre lo mismo": `python -m agente.planificar` elige
 - **Piezas solo para la foto** en diseños propios: `{archivo: pelotas.scad, color: blanco, foto: true}` (pelotas,
   tees): salen en renders e imágenes en uso pero no suman gramos ni precio. `hoyuelos.scad` trae la pelota con hoyuelos.
 - La web (`agente/tienda.py`) muestra primero la foto en uso de cada producto; los botones de color pasan al render.
+- **Antes de cerrar la semana, mirá la grilla:** `python -m agente.grilla <último día del plan>` arma la vista del
+  perfil (los posts nuevos del plan + los últimos 9 publicados, en 3 columnas) en `contenido/grilla/<fecha>.jpg`.
+  Si dos posts seguidos se parecen o la semana se ve "de plantilla", cambiá `estilo:` en el plan y regenerá.
 
 ## Carrusel (5 o 6 slides, estilo catálogo)
 
