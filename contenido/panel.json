@@ -1,9 +1,9 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-17 09:18",
+   "actualizado": "2026-12-17 14:15",
    "hoy": "2026-12-17",
-   "commit": "6ae45cf",
+   "commit": "3cb091d",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
@@ -137,9 +137,7 @@
      "nombre": null,
      "estado": "publicado",
      "mascota": null
-    }
-   ],
-   "proximos": [
+    },
     {
      "id": "2026-12-17-historia-1",
      "fecha": "2026-12-17",
@@ -147,7 +145,7 @@
      "tipo": "STORY",
      "producto": "recogepelotas-para-el-putter",
      "nombre": "Recogepelotas para el putter",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
     },
     {
@@ -157,9 +155,11 @@
      "tipo": "CAROUSEL",
      "producto": "recogepelotas-para-el-putter",
      "nombre": "Recogepelotas para el putter",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
-    },
+    }
+   ],
+   "proximos": [
     {
      "id": "2026-12-17-historia-2",
      "fecha": "2026-12-17",
@@ -463,6 +463,21 @@
    ],
    "novedades": [
     {
+     "fecha": "2026-12-17 12:46",
+     "tipo": "ml",
+     "texto": "Pack de entrada en ML: Recogepelotas para el putter x1 a $10.000 · ver aviso"
+    },
+    {
+     "fecha": "2026-12-17 12:46",
+     "tipo": "producto",
+     "texto": "Publicado en Mercado Libre: Recogepelotas para el putter x2 a $20.000 (te quedan ~$9.715) · ver aviso"
+    },
+    {
+     "fecha": "2026-12-17 12:44",
+     "tipo": "producto",
+     "texto": "Estreno en Instagram y en la web: Recogepelotas para el putter (Mercado Libre se publica solo enseguida)"
+    },
+    {
      "fecha": "2026-12-17 00:12",
      "tipo": "web",
      "texto": "Web nueva: Carpi presenta la marca en la portada (con globo de diálogo), aparece en Productos, Personalizados, el pie y en el botón flotante para escribir; estética navideña (guirnalda, nieve, rojo y dorado de acento); promo de Navidad con precio tachado y aviso arriba; combo regalo. Se ve bien en celular y escritorio."
@@ -489,60 +504,6 @@
     "url": "/_blob/b480d9f11451310aaaa336d1216ade16"
    },
    "proximos": [
-    {
-     "id": "2026-12-17-historia-1",
-     "fecha": "2026-12-17",
-     "hora": "10:00",
-     "tipo": "STORY",
-     "producto": "recogepelotas-para-el-putter",
-     "nombre": "Recogepelotas para el putter",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-17/historia-1.jpg",
-       "url": "/_blob/18ad717c248385044edf28a99fc331da"
-      }
-     ],
-     "caption": ""
-    },
-    {
-     "id": "2026-12-17-post",
-     "fecha": "2026-12-17",
-     "hora": "12:30",
-     "tipo": "CAROUSEL",
-     "producto": "recogepelotas-para-el-putter",
-     "nombre": "Recogepelotas para el putter",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-17/post-1.jpg",
-       "url": "/_blob/f39142806be7e9896647831f159cc928"
-      },
-      {
-       "ruta": "contenido/media/2026-12-17/post-2.jpg",
-       "url": "/_blob/54ad7c30a4317762c8a9794edd0aec73"
-      },
-      {
-       "ruta": "contenido/media/2026-12-17/post-3.jpg",
-       "url": "/_blob/347d04269b0a7b039510282b201349b6"
-      },
-      {
-       "ruta": "contenido/media/2026-12-17/post-4.jpg",
-       "url": "/_blob/c1eb7824328aa7e503276d3040956e6e"
-      },
-      {
-       "ruta": "contenido/media/2026-12-17/post-5.jpg",
-       "url": "/_blob/42f7db76d023fb981f824a84f957e2d8"
-      },
-      {
-       "ruta": "contenido/media/2026-12-17/post-6.jpg",
-       "url": "/_blob/871cb215e981062ddc8402898ac35dc8"
-      }
-     ],
-     "caption": "Cien putts de práctica son cien veces agacharse a buscar la bola 😅\n\nEl recogepelotas se encastra en la punta del grip del putter: apoyás la copa sobre la bola, apretás y la levantás sin agacharte. Entra en grips de 25 a 28 mm.\n\nDiseño exclusivo GolfCraft3D, en el color que quieras.\n#putting #practicadegolf #accesoriosdegolf #diseñopropio\n#golf #golfargentina #impresion3d #golfcraft3d"
-    },
     {
      "id": "2026-12-17-historia-2",
      "fecha": "2026-12-17",
@@ -1114,6 +1075,40 @@
       }
      ],
      "caption": "Regalar pelotas sueltas queda pobre. Envolverlas, un lío 🎁\n\nCaja para 3 pelotas con tapa, cinta y moño en relieve: ya es el envoltorio. Y después del 24 queda para guardar pelotas, tees y marcador en la bolsa o el auto.\n\n¡Felices fiestas de parte de GolfCraft3D! 🎄 Diseño exclusivo, en tus colores.\n#regalogolf #navidad #pelotasdegolf #diseñopropio\n#golf #golfargentina #impresion3d #golfcraft3d"
+    },
+    {
+     "id": "2026-12-23-historia-2",
+     "fecha": "2026-12-23",
+     "hora": "16:00",
+     "tipo": "STORY",
+     "producto": null,
+     "nombre": null,
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-23/historia-2.jpg",
+       "url": "/_blob/e7a3b803fc4c702a25ea5098cf2248c4"
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "id": "2026-12-23-historia-3",
+     "fecha": "2026-12-23",
+     "hora": "20:30",
+     "tipo": "STORY",
+     "producto": "caja-de-regalo-para-3-pelotas-de-golf",
+     "nombre": "Caja de regalo para 3 pelotas de golf",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-23/historia-3.jpg",
+       "url": "/_blob/0c83643ebe2605504e3850d6b493e370"
+      }
+     ],
+     "caption": ""
     }
    ],
    "destacadas": [
@@ -1466,7 +1461,7 @@
      "productos": 24
     }
    ],
-   "ml_publicados": 25
+   "ml_publicados": 26
   },
   "precios": {
    "produccion": {
@@ -1474,6 +1469,7 @@
     "costo_kg_filamento": 34000,
     "multiplicador": 3,
     "redondeo": 100,
+    "precio_minimo": 5000,
     "impresoras": [
      "Bambu Lab P2S (con AMS)",
      "Bambu Lab A2L"
@@ -1483,7 +1479,7 @@
    "mercadolibre": {
     "ganancia_minima": 5000,
     "ganancia_minima_entrada": 2000,
-    "precio_minimo_unidad": 1500,
+    "precio_minimo_unidad": 5000,
     "envio_estimado": 9000,
     "umbral_envio_gratis": 33000
    },
@@ -1491,7 +1487,7 @@
     {
      "slug": "adaptador-de-varilla-para-el-grip",
      "nombre": "Adaptador de varilla para el grip",
-     "precio": 1000,
+     "precio": 5000,
      "gramos": 7.6,
      "tiempo": "18 min",
      "origen": "printables",
@@ -1500,7 +1496,7 @@
     {
      "slug": "anillo-de-precision-para-el-putt",
      "nombre": "Anillo de precisión para el putt",
-     "precio": 3600,
+     "precio": 5000,
      "gramos": 30.5,
      "tiempo": "53 min",
      "origen": "makerworld",
@@ -1514,7 +1510,7 @@
     {
      "slug": "arco-de-putting",
      "nombre": "Arco de putting",
-     "precio": 2000,
+     "precio": 5000,
      "gramos": 16.1,
      "tiempo": "42 min",
      "origen": "propio",
@@ -1528,7 +1524,7 @@
     {
      "slug": "arreglapiques-con-marcador",
      "nombre": "Arreglapiques con marcador",
-     "precio": 900,
+     "precio": 5000,
      "gramos": 4.8,
      "tiempo": "10 min",
      "origen": "makerworld",
@@ -1551,7 +1547,7 @@
     {
      "slug": "clip-de-gorra-para-tee",
      "nombre": "Clip de gorra para tee",
-     "precio": 400,
+     "precio": 5000,
      "gramos": 2.8,
      "tiempo": "8 min",
      "origen": null,
@@ -1565,7 +1561,7 @@
     {
      "slug": "conos-de-distancia-para-putt-x5",
      "nombre": "Conos de distancia para putt (x5)",
-     "precio": 3100,
+     "precio": 5000,
      "gramos": 25.7,
      "tiempo": "57 min",
      "origen": "propio",
@@ -1630,7 +1626,7 @@
     {
      "slug": "etiqueta-de-bolsa-con-tu-nombre",
      "nombre": "Etiqueta de bolsa con tu nombre",
-     "precio": 1900,
+     "precio": 5000,
      "gramos": 15.1,
      "tiempo": "30 min",
      "origen": "propio",
@@ -1672,7 +1668,7 @@
     {
      "slug": "gorro-de-papa-noel-para-tu-pelota-de-golf",
      "nombre": "Gorro de Papá Noel para tu pelota de golf",
-     "precio": 2300,
+     "precio": 5000,
      "gramos": 19.0,
      "tiempo": "53 min",
      "origen": "propio",
@@ -1681,7 +1677,7 @@
     {
      "slug": "guia-de-agarre-para-el-palo",
      "nombre": "Guía de agarre para el palo",
-     "precio": 2000,
+     "precio": 5000,
      "gramos": 16.2,
      "tiempo": "33 min",
      "origen": null,
@@ -1695,7 +1691,7 @@
     {
      "slug": "marcador-de-bola",
      "nombre": "Marcador de bola",
-     "precio": 100,
+     "precio": 5000,
      "gramos": 0.3,
      "tiempo": "1 min",
      "origen": null,
@@ -1718,7 +1714,7 @@
     {
      "slug": "marcador-de-linea-para-pelota",
      "nombre": "Marcador de línea para pelota",
-     "precio": 2300,
+     "precio": 5000,
      "gramos": 18.8,
      "tiempo": "52 min",
      "origen": "propio",
@@ -1732,7 +1728,7 @@
     {
      "slug": "marcadores-de-bola-con-tu-inicial-x4",
      "nombre": "Marcadores de bola con tu inicial (x4)",
-     "precio": 800,
+     "precio": 5000,
      "gramos": 6.0,
      "tiempo": "19 min",
      "origen": "propio",
@@ -1746,7 +1742,7 @@
     {
      "slug": "marcadores-de-bola-navidenos-x4",
      "nombre": "Marcadores de bola navideños x4",
-     "precio": 700,
+     "precio": 5000,
      "gramos": 5.5,
      "tiempo": "12 min",
      "origen": "propio",
@@ -1764,7 +1760,7 @@
     {
      "slug": "pack-de-8-tees-de-golf",
      "nombre": "Pack de 8 tees de golf",
-     "precio": 1500,
+     "precio": 5000,
      "gramos": 12.3,
      "tiempo": "54 min",
      "origen": null,
@@ -1778,7 +1774,7 @@
     {
      "slug": "pelota-de-golf-con-compartimento-secreto",
      "nombre": "Pelota de golf con compartimento secreto",
-     "precio": 2000,
+     "precio": 5000,
      "gramos": 16.4,
      "tiempo": "47 min",
      "origen": null,
@@ -1787,7 +1783,7 @@
     {
      "slug": "porta-guante-de-golf",
      "nombre": "Porta guante de golf",
-     "precio": 2800,
+     "precio": 5000,
      "gramos": 23.2,
      "tiempo": "40 min",
      "origen": "propio",
@@ -1801,7 +1797,7 @@
     {
      "slug": "porta-pelota-y-tees-para-la-bolsa",
      "nombre": "Porta pelota y tees para la bolsa",
-     "precio": 3200,
+     "precio": 5000,
      "gramos": 25.9,
      "tiempo": "1 h 06 min",
      "origen": "propio",
@@ -1815,7 +1811,7 @@
     {
      "slug": "posa-palos-para-el-green",
      "nombre": "Posa palos para el green",
-     "precio": 2600,
+     "precio": 5000,
      "gramos": 21.7,
      "tiempo": "43 min",
      "origen": "propio",
@@ -1829,16 +1825,21 @@
     {
      "slug": "recogepelotas-para-el-putter",
      "nombre": "Recogepelotas para el putter",
-     "precio": 2900,
+     "precio": 5000,
      "gramos": 23.6,
      "tiempo": "51 min",
      "origen": "propio",
-     "ml": null
+     "ml": {
+      "pack": 2,
+      "precio": 20000,
+      "entrada": 10000,
+      "pack_entrada": 1
+     }
     },
     {
      "slug": "regulador-de-altura-de-tee",
      "nombre": "Regulador de altura de tee",
-     "precio": 1100,
+     "precio": 5000,
      "gramos": 8.9,
      "tiempo": "19 min",
      "origen": null,
@@ -1852,7 +1853,7 @@
     {
      "slug": "riel-de-golpe-para-el-putt",
      "nombre": "Riel de golpe para el putt",
-     "precio": 3300,
+     "precio": 5000,
      "gramos": 27.1,
      "tiempo": "46 min",
      "origen": "propio",
@@ -1880,7 +1881,7 @@
     {
      "slug": "soporte-de-celular-para-varilla",
      "nombre": "Soporte de celular para varilla",
-     "precio": 1900,
+     "precio": 5000,
      "gramos": 15.7,
      "tiempo": "26 min",
      "origen": "printables",
@@ -1898,7 +1899,7 @@
     {
      "slug": "soporte-de-plano-de-swing",
      "nombre": "Soporte de plano de swing",
-     "precio": 4500,
+     "precio": 5000,
      "gramos": 37.2,
      "tiempo": "1 h 22 min",
      "origen": "propio",
@@ -1926,7 +1927,7 @@
     {
      "slug": "union-en-t-para-varillas-de-alineacion",
      "nombre": "Unión en T para varillas de alineación",
-     "precio": 2800,
+     "precio": 5000,
      "gramos": 22.9,
      "tiempo": "43 min",
      "origen": "propio",
@@ -1952,6 +1953,7 @@
   },
   "creditos": {
    "ciclo": "30/11 al 29/12",
+   "renueva": "30/12",
    "gastado_mes": 32206,
    "disponible_mes": 0,
    "gastado_semana": 1732,
@@ -1997,13 +1999,6 @@
  "medios_pedidos": [
   "contenido/grilla/2026-12-23.jpg",
   "contenido/media/destacadas/navidad.jpg",
-  "contenido/media/2026-12-17/historia-1.jpg",
-  "contenido/media/2026-12-17/post-1.jpg",
-  "contenido/media/2026-12-17/post-2.jpg",
-  "contenido/media/2026-12-17/post-3.jpg",
-  "contenido/media/2026-12-17/post-4.jpg",
-  "contenido/media/2026-12-17/post-5.jpg",
-  "contenido/media/2026-12-17/post-6.jpg",
   "contenido/media/2026-12-17/historia-2.jpg",
   "contenido/media/2026-12-17/reel.mp4",
   "contenido/media/2026-12-17/historia-3.jpg",
