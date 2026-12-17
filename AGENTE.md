@@ -36,10 +36,11 @@ El dueño ya no quiere propuestas: **los agentes eligen, aprueban y publican sol
 - **Lunes:** buscá y prepará los productos como siempre (`preparar.yml`), con el filtro de calidad estricto.
   Mirá los renders y quedate **solo con los que pasan el filtro** (mejor 3 buenos que 7 flojos). Aprobalos
   vos mismo con `python -m agente.aprobar <fecha> <números>`, completá `descripcion` en español, lanzá
-  `renders.yml` y `guardar-drive.yml`, y elegí vos los **2 más vistosos para reel** (`reel: true` en su
-  info.yaml). Modelos de MakerWorld: no los elijas (piden que el dueño mande el archivo).
-- **Miércoles:** imagen en uso de los productos nuevos, plan de 7 días más (con los 2 reels), imágenes, reels
-  (`reel.yml`) y revisión. Commit + push enseguida.
+  `renders.yml` y `guardar-drive.yml`, y marcá con `reel: true` en su info.yaml **todos los que tengan buena imagen en uso** (hacen falta 4-5
+  reels por semana). Modelos de MakerWorld: no los elijas (piden que el dueño mande el archivo).
+- **Miércoles:** imagen en uso de los productos nuevos, plan de 7 días más con **4-5 reels en uso** (uno cada 36 h,
+  `python -m agente.cadencia`; ver "Reels en uso"), imágenes, reels (`reel.yml`) y revisión cuadro por cuadro de
+  cada reel. Commit + push enseguida.
 - **Solo diseños propios (desde 9/12/2026):** Printables ahora pide un captcha para descargar y MakerWorld pide
   que el dueño mande el archivo, así que en modo automático no se pueden usar modelos de afuera. Proponé y
   aprobá **solo diseños propios** (disenos/). Si un modelo de afuera vale mucho la pena, anotalo en la bóveda
@@ -344,30 +345,58 @@ Variá los tipos a lo largo de la semana:
 
 Al menos 1 de las 3 historias del día tiene que ser de producto.
 
-## Reels (desde 10/11/2026, pedido del dueño)
+## Reels en uso (desde 17/12/2026, pedido del dueño) — reemplaza el reel del producto girando
 
-Para llegar a gente nueva, **2 reels por semana**: animación 3D del producto girando, con textos animados, sus
-colores y cierre con el logo (11 s, vertical). Salen el **mismo día del estreno** del producto, a las 19:00
-(`config.yaml > horarios > reel`), así no se repite ningún producto.
+El dueño quiere el producto **en situación de uso**, no girando sobre su eje, y **un reel cada día y medio**
+(4-5 por semana) para ponerle plata a la publicidad. Cada reel (15-25 s, vertical) cuenta problema → solución:
 
-0. **Los 2 productos del reel los elige el dueño (pedido del 10/11/2026).** En la propuesta del lunes (mail y
-   Telegram) pedile que, además de aprobar, elija 2 para reel: responde `SI 1,2,4 REEL 2,4` (los números de
-   REEL son de la misma lista). Al procesar la respuesta, anotá `reel: true` en el `info.yaml` de esos dos.
-   Si aprueba pero no elige reels, preguntale una vez por Telegram; si al planificar sigue sin elegir, elegí vos
-   los 2 más vistosos y avisale cuáles.
-1. En el plan, sumá `reel:` a los días de los productos con `reel: true` (si te toca elegir a vos: formas con
-   volumen, 2 colores, texturas). Ejemplo: `reel: {gancho: "¿Tus putts quedan cortos o largos?", beneficios: ["Entrená la velocidad justa", "En casa o en el green", "Diseño propio, en tu color"]}`. Opcionales: `color`, `angulo` (elevación de la cámara, 24 por
-   defecto), `caption` (si no, usa el del post), `producto`.
-   El **gancho** es una pregunta o promesa corta (máx. ~45 caracteres); los **beneficios**, 3 frases de hasta ~28.
-2. `python -m agente.planificar` agenda el reel (`<fecha>-reel`, tipo `REEL`). El video se arma aparte:
-   commit + push del plan y lanzá el workflow `reel.yml` con `plan=planes/<archivo>.yaml` (unos 15 min por reel;
-   deja `contenido/media/<fecha>/reel.mp4`). Si el video no está a la hora, ese reel no se publica (no da error).
-3. Revisalo: sacá 6-8 capturas con ffmpeg y miralas en una hoja de contacto (texto cortado, producto que se sale
-   del cuadro, color que no contrasta con el fondo). Para corregir, cambiá el plan y relanzá con `rehacer=true`.
-4. **Música:** el reel lleva una pista de `assets/musica/` (Kevin MacLeod, CC BY 4.0: uso comercial libre nombrando
-   al autor; el crédito se suma solo al texto del reel). La API no deja usar la música de Instagram. Para sumar
-   pistas: mp3 de 12 s en esa carpeta + su entrada en `creditos.yaml`. Nunca música con derechos.
-5. Probar sin publicar: workflow `publicar.yml` con `modo=probar_reel` e `id=<fecha>-reel`.
+| Tramo | Qué se ve |
+|---|---|
+| 0-3 s | **Gancho de problema**: la escena sin el producto y una pregunta grande ("¿Te pasa?") |
+| 3-9 s | **En uso**: el producto aparece en su escena (en la mano, en la bolsa, en el green o en el putter) y la cámara se acerca con paralaje |
+| +5 s c/u | **Clips de IA** (opcional, solo si pasaron el control; ver abajo) |
+| 5 s | **Detalle**: el producto girando en 3D (render exacto) con 3 beneficios |
+| 2,5 s | **Colores** |
+| 3 s | **CTA**: logo, "Escribinos por DM", usuario y "También en Mercado Libre" |
+
+**Convive con los reels de Carpi** (ver "Mascota Carpi", `agente/reel_ia.py`): los de Carpi llevan voz y clips de
+IA y gastan créditos de ElevenLabs; los "en uso" de esta sección son gratis (sin voz ni IA) y cubren el resto de los
+turnos de la cadencia. En el cierre de un reel de Carpi, el producto se muestra con esta escena en uso (exacta).
+
+**Regla de hierro: el producto nunca se deforma.** En las escenas propias el producto es la pieza 3D exacta
+(la máscara sale de comparar `en-uso.jpg` con la foto limpia de `fondos/`), así que no puede cambiar de forma.
+Probado el 17/12/2026: la IA de imágenes (Magnific) **cambia la forma** del producto cuando lo "dibuja" en una
+escena (recogepelotas con alas, pingüino sin patas): **nunca uses una imagen en uso dibujada por IA**; la IA solo
+puede mover la cámara/escena a partir de la imagen en uso real, y cada clip pasa el control cuadro por cuadro.
+
+1. **Requisito:** el producto tiene imagen en uso (ver "Imagen en uso") y su foto limpia en `fondos/`. Para que
+   sea creíble, elegí fotos donde se entienda el uso: en la mano, en la bolsa, en el green o en el putter. Sin imagen en uso, el reel sale con el estilo viejo.
+2. **Cadencia (cada 36 h):** `python -m agente.cadencia <desde> <hasta>` da los turnos (alterna 19:00 y 09:00
+   partiendo del último reel del calendario). En cada turno, el reel va en el día del producto de ese día con
+   `hora`: `reel: {hora: "09:00", gancho: "¿Cansado de agacharte a buscar la bola?", beneficios: ["Va en la punta del grip", "Apretás y la levantás", "Cuidás la espalda"]}`.
+   Opcionales: `etiqueta` (pastilla sobre el gancho, por defecto "¿Te pasa?"), `color`, `ia: [lento, orbita]`
+   (movimientos de los clips de IA; `mano` deforma más), `estilo: giro` (reel viejo), `caption`, `producto`.
+   El **gancho** es el problema en una pregunta (máx. ~45 caracteres); los **beneficios**, 3 frases de hasta ~28.
+3. `python -m agente.planificar` agenda el reel; commit + push y lanzá `reel.yml` con `plan=planes/<archivo>.yaml`
+   (~15 min por reel; deja `contenido/media/<fecha>/reel.mp4`). Si el video no está a la hora, no se publica.
+4. **Revisión obligatoria cuadro por cuadro:** sacá 9 capturas (0,2 / 1,5 / 3,3 / 4,5 / 8,5 / 10 / 13 / 15,5 / 18 s)
+   y miralas en una hoja de contacto: texto cortado o tapado, producto que se sale del cuadro, que se entienda qué
+   es y para qué sirve en 2 segundos, y que el producto sea **idéntico** en todos los cuadros. Si algo falla,
+   corregí el plan y relanzá con `rehacer=true`.
+5. **Clips de IA (image-to-video):** `agente/clip_ia.py` arma 1-2 clips de 5 s desde `en-uso.jpg` (fal.ai, Kling
+   2.6 Pro, ~USD 0,35 por clip) y los revisa solo: busca el producto del primer cuadro en todos los demás (tono y
+   bordes, varias escalas); si en algún cuadro el parecido baja de 0,80 lo **descarta y regenera** (máx. 2
+   intentos). Igual mirá la hoja `clips/<n>.jpg` antes de dar el reel por bueno. **Decisión del dueño (17/12/2026): seguir
+   gratis.** No se cargan clips de IA pagos: no crees `FAL_KEY` ni gastes créditos en clips para estos reels; solo
+   corre si existe ese secreto y queda anotado en `contenido/clips-ia.json`.
+   Con Magnific: el plan actual es gratis y no genera video; si el dueño lo pasa a pago, en la rutina podés usar
+   `video_generate` con `keyframes.start` = la imagen en uso, bajar el mp4 a `contenido/media/<fecha>/clips/1.mp4`,
+   correr `python -m agente.clip_ia revisar <clip> <slug>` y, si aprueba, relanzar el reel con `rehacer=true`.
+   **Mirá antes el saldo (`account_balance` / `simulate_cost`)** y no gastes más de lo aprobado por el dueño.
+6. **Música:** pista de `assets/musica/` (Kevin MacLeod, CC BY 4.0, crédito automático). Las pistas son de 12 s:
+   se repiten con fundido hasta cubrir el reel. Nunca música con derechos ni la de Instagram (la API no deja).
+7. Probar sin publicar: `publicar.yml` con `modo=probar_reel` e `id=<fecha>-reel`. Local:
+   `python -m agente.clip <slug> --salida /tmp/r.mp4 --gancho "..." --beneficios "a|b|c" [--sin-giro]`.
 
 ## Mascota Carpi (desde 17/12/2026, elegida por el dueño)
 

@@ -10,6 +10,7 @@ Video vertical 1080x1920 a 25 cuadros por segundo, ~11 s, H.264 + música de ass
 si no hay pistas). Escenas: gancho → beneficios → colores → cierre con logo.
 """
 import argparse
+import os
 import subprocess
 import sys
 import tempfile
@@ -212,7 +213,7 @@ def generar(slug, salida, gancho, beneficios, color=None, angulo=24, cuadros=100
     return salida
 
 
-def del_plan(ruta_plan, rehacer=False):
+def del_plan(ruta_plan, rehacer=False, ia=True):
     """Genera los reels agendados en un plan (días con `reel:`) que todavía no tienen video."""
     plan = yaml.safe_load(Path(ruta_plan).read_text(encoding="utf-8"))
     for dia in plan["dias"]:
@@ -222,8 +223,20 @@ def del_plan(ruta_plan, rehacer=False):
         salida = RAIZ / "contenido" / "media" / str(dia["fecha"]) / "reel.mp4"
         if salida.exists() and not rehacer:
             continue
-        generar(rl.get("producto") or dia["post"]["producto"], salida, rl["gancho"], rl["beneficios"],
-                rl.get("color"), rl.get("angulo", 24))
+        slug = rl.get("producto") or dia["post"]["producto"]
+        # desde 17/12/2026 el reel es "en uso" (agente/clip.py) si el producto tiene imagen en uso;
+        # `estilo: giro` vuelve al reel viejo del producto girando
+        estilo = rl.get("estilo") or ("uso" if (RAIZ / "productos" / slug / "fotos" / "en-uso.jpg").exists() else "giro")
+        if estilo == "uso":
+            from . import clip, clip_ia
+            carpeta_clips = salida.parent / "clips"
+            if ia and os.environ.get("FAL_KEY") and not list(carpeta_clips.glob("[0-9].mp4")):
+                for n, mov in enumerate(rl.get("ia", ["lento"])[:2], 1):
+                    clip_ia.generar(slug, carpeta_clips / f"{n}.mp4", mov)
+            clips = sorted(carpeta_clips.glob("[0-9].mp4"))  # solo los que pasaron el control
+            clip.generar(slug, salida, rl["gancho"], rl["beneficios"], clips, rl.get("color"), rl.get("etiqueta"))
+        else:
+            generar(slug, salida, rl["gancho"], rl["beneficios"], rl.get("color"), rl.get("angulo", 24))
 
 
 def main():
@@ -231,8 +244,9 @@ def main():
         ap = argparse.ArgumentParser()
         ap.add_argument("--plan", required=True)
         ap.add_argument("--rehacer", action="store_true")
+        ap.add_argument("--sin-ia", action="store_true", help="no generar clips de IA aunque haya FAL_KEY")
         a = ap.parse_args()
-        return del_plan(a.plan, a.rehacer)
+        return del_plan(a.plan, a.rehacer, not a.sin_ia)
     ap = argparse.ArgumentParser()
     ap.add_argument("slug")
     ap.add_argument("--salida", required=True)
