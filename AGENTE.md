@@ -557,6 +557,29 @@ puede mover la cámara/escena a partir de la imagen en uso real, y cada clip pas
 7. Probar sin publicar: `publicar.yml` con `modo=probar_reel` e `id=<fecha>-reel`. Local:
    `python -m agente.clip <slug> --salida /tmp/r.mp4 --gancho "..." --beneficios "a|b|c" [--sin-giro]`.
 
+## Edición de los reels (desde 17/12/2026, pedido del dueño) — vale para los reels de Carpi y los "en uso"
+
+Ningún reel sale con el mismo montaje que el anterior. `agente/edicion.py` elige, según la **atmósfera** del video
+(`navideno`, `gracioso`, `epico`, `tranquilo`, `tutorial`), una combinación de:
+- **transiciones** (rotan dentro del video): corte seco, fundido, flash, zoom, whip pan, deslizamiento, match (disolvencia);
+- **movimiento de cámara**: push-in, pull-out, paneo, ken burns, shake leve (en los reels en uso, el producto se
+  mueve con la foto y nunca se deforma);
+- **plantilla de textos** con la tipografía y los colores de la marca/ambiente: caja, banda (entra de costado),
+  borde sin caja (sube) o etiqueta (pastilla);
+- **ritmo** (rápido, medio, lento: duración de escenas y transiciones) y, en los reels en uso, el **orden** del final
+  (en los rápidos, primero los colores y después el detalle);
+- **música** de la atmósfera (`MUSICA` en `edicion.py`; 15 pistas CC BY de Kevin MacLeod), nunca el mismo tema que el
+  reel anterior.
+La combinación y la música quedan en la entrada del calendario (`edicion`, `musica`) y el próximo reel las evita.
+`reel_ia.py` toma la atmósfera del ambiente (`atmosfera:` en el guion la pisa: ej. `epico` para un torneo); en los
+reels en uso, `reel:` del plan acepta `atmosfera:` (si no, sale por la temporada). Los planos del producto llevan
+`mov: push_in` en el guion para que el paneo o el temblor nunca lo corten.
+
+**Audio:** la música y la voz se nivelan antes de mezclar (música -20 dB, voz -16,5 dB de volumen medio); cuando habla
+Carpi, la música baja sola (`sidechaincompress`, queda ~13-14 dB debajo de la voz, medido); fade-in y fade-out en los
+bordes; efectos de sonido (`sfx:` en el guion: `{archivo, en, vol}`) por debajo de la voz; y al final **loudnorm en
+2 pasadas** a **-14 LUFS integrado y -1 dBTP** (`python -m agente.edicion medir <mp4>` para comprobarlo).
+
 ## Mascota Carpi (desde 17/12/2026, elegida por el dueño)
 
 **Carpi, el carpincho golfista**: tranquilo y simpático, gorra verde GolfCraft3D (#016040, logo = pelota de golf
@@ -614,6 +637,19 @@ voseo, "tranqui"). Personaje original: nunca lo hagas parecido a un personaje co
     los tiempos de cada palabra (`words`), así que no hace falta transcribir;
   - los **lunes** `negocio.py` anota el resumen (gastado, disponible, proyección) en el Telegram de las 20:30, y
     cualquier día avisa por Telegram si queda menos del 20 % del tope del mes (una vez por ciclo).
+- **Sin saldo, el reel sale igual, SIN VOZ (pedido del dueño, 17/12/2026):** nunca se saltea ni se atrasa. Misma
+  historia y misma edición, Carpi con las imágenes ya generadas (sin clips nuevos de IA), música de la atmósfera
+  normalizada (sin ducking) y los **subtítulos grandes cuentan la historia** con el `dice:` de cada escena. Es
+  automático en `reel_ia.py` (`decidir_voz`): si el guion trae `voz.mp3`, va con voz; si no, y hay `narracion:` +
+  el secreto `ELEVENLABS_API_KEY` + saldo (lo lee de la API y lo sincroniza en `creditos.json`), genera la voz y
+  la registra; si no alcanza o falla, sale sin voz, se anota en `creditos.json` (`sin_voz: true`) y en el resumen de
+  Telegram como novedad de Instagram, **no como falla**. `negocio.yml` corre todos los días
+  `python -m agente.reel_ia pendientes` (reels de Carpi agendados para hoy y los 2 días siguientes que todavía no
+  tienen video). A mano: `python -m agente.reel_ia <guion> --sin-voz`. En la rutina con Claude, el saldo se lee con
+  `account_get_usage` y se copia con `python -m agente.creditos sincronizar ...` antes de generar.
+- **Saldo de diciembre (decisión del dueño, 17/12/2026):** quedaban 453 créditos (renuevan el **30/12 a las 11:28**);
+  se usaron para la voz de Carpi y la narración del reel del 21/12. Los clips de Kling y los próximos reels con voz,
+  **después del 30/12**; hasta entonces los reels de Carpi salen sin voz.
 - **Cómo se hace un reel de Carpi:**
   1. `python -m agente.creditos modo ...` y elegí el ambiente (arriba). Escribí la historia (problema → remate →
      producto) y generá la voz: `creative_generate_speech` con `voice_id` de Carpi y `eleven_v4` (primero
@@ -631,7 +667,9 @@ voseo, "tranqui"). Personaje original: nunca lo hagas parecido a un personaje co
      queda con el parche liso). Si no hay saldo, usá la imagen fija (el montaje le hace zoom suave).
   4. Revisá el clip **cuadro por cuadro** (objetos de más, manos o producto deformados). Si un tramo falla, recortalo
      con `desde`/`hasta` en el guion en vez de pagar otro clip.
-  5. Montaje: guion YAML con `ambiente`, `voz`, `subtitulos`, `voz_desde` y escenas que cubran toda la voz (los
+  5. Montaje: guion YAML con `id` (la entrada del calendario), `ambiente`, `atmosfera` (opcional), `narracion`,
+     `voz`, `subtitulos`, `voz_desde`, `sfx` (opcional) y escenas con su `dice:` (para la versión sin voz) que cubran
+     toda la voz (los
      subtítulos van a la altura y = 1230: no pongas el producto debajo de y = 1150) y
      `python -m agente.reel_ia <guion> --cuadros` → `contenido/media/<fecha>/reel.mp4`, crédito de la música y
      `revision.jpg`. La música baja sola mientras habla Carpi.

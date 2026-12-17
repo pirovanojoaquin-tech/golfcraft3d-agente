@@ -37,9 +37,11 @@ música en <salida>.musica.txt (publicar.py lo suma al texto del reel), igual qu
 """
 import argparse
 import json
+import re
+import shutil
 import subprocess
 import tempfile
-from datetime import date
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import yaml
@@ -52,6 +54,7 @@ from .calendario import RAIZ
 FPS = 25
 W, H = D.HISTORIA
 FUNDIDO = 0.4
+MUSICA_DIR = RAIZ / "assets" / "musica"
 
 # Voz de Carpi en ElevenLabs (diseñada el 17/12/2026 con creative_design_voice; siempre la misma).
 VOZ_CARPI = "wgqkFKmPorz8aFnU9jg9"
@@ -180,21 +183,65 @@ def ffmpeg(*args):
         raise RuntimeError(f"ffmpeg falló: {r.stderr[-800:]}")
 
 
-def capa_textos(texto, sub=None, paleta=None):
-    """PNG transparente 1080x1920 con el texto de la escena arriba (fuera de la zona de botones de IG)."""
+# atmósfera por defecto de cada ambiente (el guion la puede pisar con `atmosfera:`)
+ATMOSFERA_AMBIENTE = {"green-atardecer": "tranquilo", "laguna-hoyo-7": "gracioso", "driving-range": "tutorial",
+                      "club-house": "tranquilo", "living": "tranquilo", "verano-pileta": "gracioso",
+                      "green-niebla": "tranquilo", "living-navidad": "navideno", "club-house-navidad": "navideno",
+                      "patio-navidad-verano": "navideno", "green-navidad": "navideno"}
+
+
+def capa_textos(texto, sub=None, paleta=None, plantilla="caja"):
+    """PNG transparente 1080x1920 con el texto de la escena arriba (fuera de la zona de botones de IG).
+    Plantillas (agente/edicion.py): caja redondeada, banda de lado a lado, borde (sin caja) o etiqueta."""
     pal = paleta or {"caja": D.VERDE, "texto": D.BLANCO, "sub": (214, 236, 224)}
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     if not texto:
         return im
     d = ImageDraw.Draw(im)
-    f = D.ajustar_fuente(d, D.limpiar(texto), 900, 220, 76)
-    alto = D.alto_texto(d, D.limpiar(texto), f, 900, 1.1)
+    limpio = D.limpiar(texto)
     fs = D.fuente(46, 600)
+    if plantilla == "borde":
+        f = D.ajustar_fuente(d, limpio, 940, 260, 96, peso=900)
+        y = 230
+        capa = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+        dc = ImageDraw.Draw(capa)
+        lineas = D._lineas(dc, limpio, f, 940)
+        alto_l = D._alto_linea(f, 1.05)
+        for k, lin in enumerate(lineas):
+            ancho = dc.textlength(lin, font=f)
+            dc.text(((W - ancho) / 2, y + k * alto_l), lin, font=f, fill=pal["texto"], stroke_width=9,
+                    stroke_fill=tuple(pal["caja"]))
+        im.alpha_composite(capa)
+        if sub:
+            ys = y + len(lineas) * alto_l + 18
+            dc2 = ImageDraw.Draw(im)
+            for k, lin in enumerate(D._lineas(dc2, D.limpiar(sub), fs, 900)):
+                a = dc2.textlength(lin, font=fs)
+                dc2.text(((W - a) / 2, ys + k * 58), lin, font=fs, fill=(255, 255, 255), stroke_width=5,
+                         stroke_fill=tuple(pal["caja"]))
+        return im
+    if plantilla == "etiqueta":
+        f = D.fuente(58, 800)
+        while d.textlength(limpio, font=f) > 860 and f.size > 34:
+            f = D.fuente(f.size - 4, 800)
+        if d.textlength(limpio, font=f) <= 860:
+            D.pastilla(d, (W // 2, 270), texto, f, D.BLANCO, tuple(pal["caja"]), pad=(46, 26), centro=True)
+            if sub:
+                D.texto_bloque(d, (90, 350), sub, fs, D.BLANCO, 900, 1.2, centrado=True)
+            return im
+        plantilla = "caja"  # texto largo: no entra en una pastilla
+    f = D.ajustar_fuente(d, limpio, 900, 220, 76)
+    alto = D.alto_texto(d, limpio, f, 900, 1.1)
     alto_sub = (D.alto_texto(d, D.limpiar(sub), fs, 900) + 24) if sub else 0
     y0 = 250
     caja = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ImageDraw.Draw(caja).rounded_rectangle((60, y0 - 36, W - 60, y0 + alto + alto_sub + 36), 40,
-                                          fill=(*pal["caja"], 225))
+    if plantilla == "banda":
+        ImageDraw.Draw(caja).rectangle((0, y0 - 44, W, y0 + alto + alto_sub + 44), fill=(*pal["caja"], 235))
+        ImageDraw.Draw(caja).rectangle((0, y0 + alto + alto_sub + 44, W, y0 + alto + alto_sub + 52),
+                                       fill=(255, 255, 255, 200))
+    else:
+        ImageDraw.Draw(caja).rounded_rectangle((60, y0 - 36, W - 60, y0 + alto + alto_sub + 36), 40,
+                                              fill=(*pal["caja"], 225))
     im.alpha_composite(caja)
     y = D.texto_bloque(d, (90, y0), texto, f, pal["texto"], 900, 1.1, centrado=True)
     if sub:
@@ -220,12 +267,42 @@ def lamina_cierre(c, paleta=None):
     return im.convert("RGB")
 
 
-def segmento(esc, tmp, i, paleta=None):
-    """Un .mp4 1080x1920 sin audio por escena, con su texto encima."""
+def _zoompan(mov, n, i):
+    """Expresiones de zoompan (sobre la imagen al doble de tamaño) para cada movimiento de cámara."""
+    k = f"(on/{n})"
+    centro_x, centro_y = "iw/2-(iw/zoom/2)", "ih/2-(ih/zoom/2)"
+    if mov == "pull_out":
+        return f"1.12-0.12*{k}", centro_x, centro_y
+    if mov == "paneo":  # de izquierda a derecha o al revés (alterna por escena)
+        x = f"(iw-iw/zoom)*{k}" if i % 2 == 0 else f"(iw-iw/zoom)*(1-{k})"
+        return "1.12", x, centro_y
+    if mov == "ken_burns":
+        return f"1.0+0.13*{k}", f"(iw-iw/zoom)*(0.35+0.3*{k})", f"(ih-ih/zoom)*(0.6-0.25*{k})"
+    if mov == "shake":  # temblor leve de cámara en mano
+        return (f"1.07+0.03*{k}", f"{centro_x}+9*sin(on*1.9)+5*sin(on*0.7)",
+                f"{centro_y}+8*cos(on*1.6)+4*sin(on*0.9)")
+    return f"1.0+0.11*{k}", centro_x, centro_y  # push_in
+
+
+def _anim_texto(anim):
+    """Expresiones x/y del overlay de textos (entran a los 0,2 s)."""
+    p = "max(0,1-max(0,t-0.2)/0.45)"
+    if anim == "sube":
+        return "0", f"60*{p}"
+    if anim == "entra":
+        return f"-260*{p}", "0"
+    return "0", "0"
+
+
+def segmento(esc, tmp, i, paleta=None, ed=None):
+    """Un .mp4 1080x1920 sin audio por escena, con su texto encima, con el movimiento y la plantilla de la edición."""
+    from . import edicion
+    ed = ed or {}
     dur = float(esc["dur"])
     n = round(dur * FPS)
     capa = tmp / f"txt{i}.png"
-    capa_textos(esc.get("texto"), esc.get("sub"), paleta).save(capa)
+    plantilla = ed.get("textos", "caja")
+    capa_textos(esc.get("texto"), esc.get("sub"), paleta, plantilla).save(capa)
     llenar = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1"
     if "video" in esc:
         # desde/hasta: tramo del clip (para saltear cuadros deformados); velocidad < 1 = cámara lenta
@@ -238,15 +315,19 @@ def segmento(esc, tmp, i, paleta=None):
     else:
         src = esc.get("imagen") or esc["_lamina"]
         entrada = ["-loop", "1", "-i", src if Path(str(src)).is_absolute() else RAIZ / src]
-        z = 0.10 if esc.get("zoom", "in") == "in" else -0.10
-        z0 = 1.0 if z > 0 else 1.10
+        # `mov` en la escena manda (ej: push_in en los planos del producto, para que nunca se corte)
+        mov = esc.get("mov") or edicion.movimiento(ed, i) if ed else (esc.get("mov") or
+                                                                       ("push_in" if esc.get("zoom", "in") == "in" else "pull_out"))
+        z, x, y = _zoompan(mov, n, i)
         # se agranda antes del zoompan para que el movimiento no tiemble
         base = (f"[0:v]scale={W * 2}:{H * 2}:force_original_aspect_ratio=increase,crop={W * 2}:{H * 2},"
-                f"zoompan=z='{z0}+{z}*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{H}:fps={FPS},"
+                f"zoompan=z='{z}':x='{x}':y='{y}':d={n}:s={W}x{H}:fps={FPS},"
                 f"setsar=1,trim=duration={dur}")
+    ax, ay = _anim_texto(edicion.TEXTOS.get(plantilla, "fundido"))
     salida = tmp / f"seg{i}.mp4"
     ffmpeg(*entrada, "-loop", "1", "-i", capa, "-filter_complex",
-           f"{base}[b];[1:v]format=rgba,fade=t=in:st=0.2:d=0.4:alpha=1[t];[b][t]overlay=shortest=1,format=yuv420p",
+           f"{base}[b];[1:v]format=rgba,fade=t=in:st=0.2:d=0.4:alpha=1[t];"
+           f"[b][t]overlay=x='{ax}':y='{ay}':shortest=1,format=yuv420p",
            "-t", dur, "-r", FPS, "-c:v", "libx264", "-crf", "18", "-preset", "medium", "-an", salida)
     return salida, dur
 
@@ -279,6 +360,25 @@ def grupos_subtitulos(palabras, max_palabras=2, max_letras=13):
     return grupos
 
 
+def palabras_sin_voz(escenas, inicios):
+    """Sin voz: los subtítulos cuentan la historia con el `dice` de cada escena, repartido en su duración
+    (cada palabra pesa según su largo, como se leería en voz alta)."""
+    pal = []
+    for esc, ini in zip(escenas, inicios):
+        texto = re.sub(r"\[[^\]]*\]", " ", esc.get("dice") or "")
+        ws = texto.split()
+        if not ws:
+            continue
+        a, b = ini + 0.35, ini + float(esc["dur"]) - 0.45
+        pesos = [len(w) + 3 + (4 if w[-1] in ".,;:?!…" else 0) for w in ws]
+        t = a
+        for w, pz in zip(ws, pesos):
+            d = (b - a) * pz / sum(pesos)
+            pal.append({"text": w, "start": round(t, 2), "end": round(t + d * 0.85, 2), "type": "word"})
+            t += d
+    return pal
+
+
 def lamina_subtitulo(texto, estilo):
     """PNG 1080x1920 con 1-2 palabras gigantes y borde grueso, a la altura de los ojos (arriba de los botones de IG)."""
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -303,13 +403,8 @@ def lamina_subtitulo(texto, estilo):
     return im
 
 
-def _subtitular(video, g, tmp, salida):
+def _subtitular(video, grupos, estilo, tmp, salida, off=0.0):
     """Pega los subtítulos 1-2 palabras sobre el video ya montado (y el audio tal cual)."""
-    pal = json.loads((RAIZ / g["subtitulos"]).read_text(encoding="utf-8"))
-    pal = pal.get("words", pal) if isinstance(pal, dict) else pal
-    off = float(g.get("voz_desde", 0))
-    estilo = (AMBIENTES.get(g.get("ambiente")) or {}).get("subtitulos", {"color": (255, 255, 255), "borde": (1, 70, 46)})
-    grupos = grupos_subtitulos(pal)
     entradas, filtro, prev = ["-i", video], "", "[0:v]"
     for k, gr in enumerate(grupos):
         png = tmp / f"sub{k}.png"
@@ -328,7 +423,89 @@ def _rel(p):
     return p.relative_to(RAIZ) if p.is_relative_to(RAIZ) else p
 
 
-def generar(ruta_guion, cuadros=False):
+# ---------- voz: con saldo, Carpi habla; sin saldo, el reel sale igual sin voz ----------
+
+API = "https://api.elevenlabs.io/v1"
+
+
+def saldo_api():
+    """Créditos que quedan en ElevenLabs, si hay ELEVENLABS_API_KEY (secreto de GitHub); si no, None.
+    En la rutina con Claude, el saldo lo lee `account_get_usage` y se copia con `agente.creditos sincronizar`."""
+    import os
+    clave = os.environ.get("ELEVENLABS_API_KEY")
+    if not clave:
+        return None
+    import requests
+    r = requests.get(f"{API}/user/subscription", headers={"xi-api-key": clave}, timeout=30)
+    r.raise_for_status()
+    j = r.json()
+    from . import creditos
+    creditos.sincronizar(j["character_count"], j["character_limit"],
+                         datetime.fromtimestamp(j["next_character_count_reset_unix"]).date().isoformat()
+                         if j.get("next_character_count_reset_unix") else None)
+    return j["character_limit"] - j["character_count"]
+
+
+def voz_api(texto, mp3, palabras_json):
+    """Genera la voz de Carpi por la API (con tiempos por palabra). Devuelve los créditos usados (~1 por carácter)."""
+    import base64
+    import os
+    import requests
+    r = requests.post(f"{API}/text-to-speech/{VOZ_CARPI}/with-timestamps", timeout=180,
+                      headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"]},
+                      json={"text": texto, "model_id": MODELO_VOZ})
+    r.raise_for_status()
+    j = r.json()
+    mp3.write_bytes(base64.b64decode(j["audio_base64"]))
+    al = j["alignment"]
+    palabras, act = [], None
+    for ch, a, b in zip(al["characters"], al["character_start_times_seconds"], al["character_end_times_seconds"]):
+        if ch.isspace():
+            act = None
+            continue
+        if act is None:
+            act = {"text": "", "start": a, "end": b, "type": "word"}
+            palabras.append(act)
+        act["text"] += ch
+        act["end"] = b
+    palabras_json.write_text(json.dumps(palabras, ensure_ascii=False), encoding="utf-8")
+    return len(texto)
+
+
+def decidir_voz(g, reel_id, forzar_sin_voz=False):
+    """(con_voz, motivo). Si el guion trae la voz ya generada, va con voz. Si no, y hay narración + API + saldo,
+    la genera. En cualquier otro caso: sin voz (no es una falla)."""
+    from . import creditos
+    voz = RAIZ / g["voz"] if g.get("voz") else None
+    if forzar_sin_voz:
+        return False, "pedido a mano"
+    if voz and voz.exists() and (not g.get("subtitulos") or (RAIZ / g["subtitulos"]).exists()):
+        return True, "voz ya generada"
+    texto = g.get("narracion")
+    if not (voz and texto):
+        return False, "el guion no trae voz ni narración"
+    try:
+        saldo = saldo_api()
+    except Exception as e:  # conector o API caídos: sin voz, sin frenar el reel
+        return False, f"no se pudo leer el saldo de ElevenLabs ({type(e).__name__})"
+    if saldo is None:
+        return False, "no hay voz generada ni ELEVENLABS_API_KEY para generarla"
+    costo = len(texto)
+    ok, motivo = creditos.puede(costo)
+    if saldo < costo or not ok:
+        return False, f"no alcanza el saldo de ElevenLabs (quedan {saldo}; la voz pide ~{costo})"
+    try:
+        palabras = RAIZ / (g.get("subtitulos") or str(Path(g["voz"]).with_name("palabras.json")))
+        usados = voz_api(texto, voz, palabras)
+        g["subtitulos"] = str(palabras.relative_to(RAIZ))
+        creditos.registrar(f"Voz de Carpi {reel_id or ''} (API, 1 toma)", usados, reel=reel_id, voz=True)
+        return True, "voz generada por la API"
+    except Exception as e:
+        return False, f"falló la API de voz ({type(e).__name__})"
+
+
+def generar(ruta_guion, cuadros=False, sin_voz=False):
+    from . import edicion
     ruta_guion = Path(ruta_guion).resolve()
     g = yaml.safe_load(ruta_guion.read_text(encoding="utf-8"))
     salida = RAIZ / g["salida"]  # si es absoluta, Path la respeta
@@ -337,55 +514,86 @@ def generar(ruta_guion, cuadros=False):
     if g.get("ambiente") and not amb:
         raise SystemExit(f"Ambiente desconocido: {g['ambiente']} (ver python -m agente.reel_ia ambientes)")
     paleta = amb["paleta"] if amb else None
+    reel_id = g.get("id")
+    # edición: la del guion si la fija; si no, una combinación que no repite la del reel anterior
+    atm = g.get("atmosfera") or ATMOSFERA_AMBIENTE.get(g.get("ambiente")) or edicion.atmosfera_por_fecha()
+    ed = edicion.elegir(atm, reel_id, g.get("musica") or (amb or {}).get("musica"))
+    ed.update(g.get("edicion") or {})
+    con_voz, motivo = decidir_voz(g, reel_id, sin_voz)
+    print(f"edición: {edicion.clave(ed)} · música {ed['musica']} · {'con voz' if con_voz else 'SIN VOZ'} ({motivo})")
     with tempfile.TemporaryDirectory() as t:
         tmp = Path(t)
         escenas = list(g["escenas"])
         if g.get("cierre"):
             lamina = tmp / "cierre.jpg"
             lamina_cierre(g["cierre"], paleta).save(lamina, quality=95)
-            escenas.append({"_lamina": lamina, "dur": g["cierre"].get("dur", 3.5), "zoom": "out"})
-        segs = [segmento(e, tmp, i, paleta) for i, e in enumerate(escenas)]
-        # unión con fundidos
-        entradas, filtro, prev, acum = [], "", "[0:v]", segs[0][1]
-        for i, (s, _) in enumerate(segs):
+            escenas.append({"_lamina": lamina, "dur": g["cierre"].get("dur", 3.5), "mov": "pull_out"})
+        segs = [segmento(e, tmp, i, paleta, ed) for i, e in enumerate(escenas)]
+        # unión: cada transición sale de la edición (corte, fundido, flash, zoom, whip, deslizar, match)
+        entradas, filtro, prev, acum, inicios = [], "", "[0:v]", segs[0][1], [0.0]
+        for s, _ in segs:
             entradas += ["-i", s]
         for i in range(1, len(segs)):
-            off = acum - FUNDIDO
-            filtro += f"{prev}[{i}:v]xfade=transition=fade:duration={FUNDIDO}:offset={off:.2f}[v{i}];"
+            _, xf, d = edicion.transicion(ed, i - 1)
+            off = acum - d
+            inicios.append(off)
+            filtro += f"{prev}[{i}:v]xfade=transition={xf}:duration={d}:offset={off:.2f}[v{i}];"
             prev, acum = f"[v{i}]", off + segs[i][1]
         total = acum
-        pista = RAIZ / "assets" / "musica" / f"{g.get('musica') or (amb or {}).get('musica', 'wallpaper')}.mp3"
-        voz = g.get("voz")
-        destino = tmp / "sin-subs.mp4" if g.get("subtitulos") else salida
-        if voz:
-            off = float(g.get("voz_desde", 0))
+        pista = MUSICA_DIR / f"{ed['musica']}.mp3"
+        n = len(segs)
+        filtro += (f"[{n}:a]atrim=duration={total:.2f},volume={edicion.ganancia(pista, edicion.MUSICA_DB)}dB,"
+                   f"afade=t=in:d=0.6,"
+                   f"afade=t=out:st={total - 1.5:.2f}:d=1.5[m];")
+        extra, k = ["-stream_loop", "-1", "-i", pista], n + 1
+        sfx = []
+        for j, ef in enumerate(g.get("sfx") or []):  # efectos de sonido: siempre por debajo de la voz
+            ms = int(float(ef["en"]) * 1000)
+            extra += ["-i", RAIZ / ef["archivo"]]
+            filtro += f"[{k}:a]adelay={ms}|{ms},volume={ef.get('vol', 0.45)},apad,atrim=duration={total:.2f}[fx{j}];"
+            sfx.append(f"[fx{j}]")
+            k += 1
+        off_voz = float(g.get("voz_desde", 0))
+        if con_voz:
             largo_voz = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of",
-                                              "csv=p=0", RAIZ / voz], capture_output=True, text=True).stdout)
-            if off + largo_voz > total - 0.3:
-                print(f"OJO: la voz termina en {off + largo_voz:.1f} s y el video dura {total:.1f} s: alargá escenas")
-            ms = int(off * 1000)
-            # ducking: la música baja sola mientras habla Carpi y vuelve a subir en las pausas y el cierre
-            filtro += (f"[{len(segs)}:a]atrim=duration={total:.2f},volume=0.5,afade=t=in:d=0.5,"
-                       f"afade=t=out:st={total - 1.2:.2f}:d=1.2[m];"
-                       f"[{len(segs) + 1}:a]adelay={ms}|{ms},apad,atrim=duration={total:.2f},volume=1.35,"
-                       f"asplit=2[v][vc];[m][vc]sidechaincompress=threshold=0.02:ratio=12:attack=30:release=600[md];"
-                       f"[md][v]amix=inputs=2:duration=first:normalize=0[a]")
-            extra = ["-i", RAIZ / voz]
+                                              "csv=p=0", RAIZ / g["voz"]], capture_output=True, text=True).stdout)
+            if off_voz + largo_voz > total - 0.3:
+                print(f"OJO: la voz termina en {off_voz + largo_voz:.1f} s y el video dura {total:.1f} s: alargá escenas")
+            ms = int(off_voz * 1000)
+            extra += ["-i", RAIZ / g["voz"]]
+            gv = edicion.ganancia(RAIZ / g["voz"], edicion.VOZ_DB)
+            filtro += f"[{k}:a]adelay={ms}|{ms},apad,atrim=duration={total:.2f},volume={gv}dB[vz];"
+            filtro += edicion.filtro_ducking("[m]", "[vz]", "[a]", sfx)
+        elif sfx:
+            filtro += f"[m]{''.join(sfx)}amix=inputs={1 + len(sfx)}:duration=first:normalize=0[a]"
         else:
-            filtro += (f"[{len(segs)}:a]atrim=duration={total:.2f},afade=t=in:d=0.5,"
-                       f"afade=t=out:st={total - 1.2:.2f}:d=1.2[a]")
-            extra = []
-        ffmpeg(*entradas, "-stream_loop", "-1", "-i", pista, *extra, "-filter_complex", filtro.rstrip(";"),
+            filtro += "[m]anull[a]"
+        destino = tmp / "sin-subs.mp4"
+        ffmpeg(*entradas, *extra, "-filter_complex", filtro.rstrip(";"),
                "-map", prev, "-map", "[a]", "-t", f"{total:.2f}", "-r", FPS, "-c:v", "libx264", "-preset", "slow",
-               "-crf", "20", "-pix_fmt", "yuv420p", "-profile:v", "high", "-c:a", "aac", "-b:a", "128k",
+               "-crf", "20", "-pix_fmt", "yuv420p", "-profile:v", "high", "-c:a", "aac", "-b:a", "160k",
                "-movflags", "+faststart", destino)
-        if g.get("subtitulos"):
-            n = _subtitular(destino, g, tmp, salida)
-            print(f"subtítulos: {n} trozos de 1-2 palabras")
-    c = yaml.safe_load((RAIZ / "assets" / "musica" / "creditos.yaml").read_text(encoding="utf-8"))[pista.stem]
+        estilo = (amb or {}).get("subtitulos", {"color": (255, 255, 255), "borde": (1, 70, 46)})
+        if con_voz and g.get("subtitulos"):
+            pal = json.loads((RAIZ / g["subtitulos"]).read_text(encoding="utf-8"))
+            pal = pal.get("words", pal) if isinstance(pal, dict) else pal
+            grupos, off = grupos_subtitulos(pal), off_voz
+        else:  # sin voz: los subtítulos grandes cuentan la historia
+            grupos, off = grupos_subtitulos(palabras_sin_voz(escenas, inicios)), 0.0
+        if grupos:
+            print(f"subtítulos: {_subtitular(destino, grupos, estilo, tmp, salida, off)} trozos de 1-2 palabras")
+        else:
+            shutil.copy(destino, salida)
+    niveles = edicion.normalizar_audio(salida)
+    c = yaml.safe_load((MUSICA_DIR / "creditos.yaml").read_text(encoding="utf-8"))[pista.stem]
     salida.with_suffix(".musica.txt").write_text(
         f"🎵 Música: «{c['titulo']}» de {c['autor']}, {c['licencia']}\n", encoding="utf-8")
-    print(f"{_rel(salida)}: {total:.1f} s, {salida.stat().st_size // 1024} KB")
+    print(f"{_rel(salida)}: {total:.1f} s, {salida.stat().st_size // 1024} KB · audio {niveles['lufs']:.1f} LUFS, "
+          f"pico {niveles['pico']:.1f} dBTP")
+    if reel_id:
+        edicion.registrar(reel_id, ed, g.get("ambiente"), {"voz": con_voz})
+        if not con_voz and g.get("voz"):
+            _anotar_sin_voz(reel_id, motivo)
     if cuadros:
         hoja = ruta_guion.parent / "revision.jpg"
         ffmpeg("-i", salida, "-vf", f"fps=1/1,scale=270:-1,tile=6x{int(total) // 6 + 1}", "-frames:v", 1, hoja)
@@ -393,8 +601,47 @@ def generar(ruta_guion, cuadros=False):
     return salida
 
 
+def _anotar_sin_voz(reel_id, motivo):
+    """Reel que debía llevar voz y salió sin voz: va a creditos.json y al resumen de Telegram (no es una falla)."""
+    from . import creditos, novedades
+    d = creditos.cargar()
+    if any(m.get("reel") == reel_id and m.get("sin_voz") for m in d["movimientos"]):
+        return
+    creditos.registrar(f"Reel {reel_id} sin voz: {motivo}", 0, reel=reel_id, sin_voz=True)
+    fecha = reel_id[:10]
+    novedades.anotar("instagram", f"El reel de Carpi del {fecha[8:10]}/{fecha[5:7]} sale <b>sin voz</b> (música y "
+                     f"subtítulos que cuentan la historia): {motivo}.", urgente=False)
+
+
+def pendientes(dias=2, listar=False):
+    """Arma los reels de Carpi agendados para los próximos `dias` cuyo video todavía no existe (con voz si hay
+    voz o saldo; si no, sin voz). Lo corre negocio.yml todos los días."""
+    hasta = (date.today() + timedelta(days=dias)).isoformat()
+    cal = {i["id"]: i for i in calendario.cargar()}
+    hechos = []
+    for guion in sorted((RAIZ / "assets" / "mascota" / "reels").glob("*/guion.yaml")):
+        g = yaml.safe_load(guion.read_text(encoding="utf-8"))
+        item = cal.get(g.get("id") or "")
+        if not item or item.get("estado") != "pendiente" or item["fecha"] > hasta or (RAIZ / g["salida"]).exists():
+            continue
+        hechos.append(guion)
+        if listar:
+            print(_rel(guion))
+        else:
+            generar(guion)
+    return hechos
+
+
 def main():
     import sys
+    if len(sys.argv) > 1 and sys.argv[1] == "pendientes":
+        ap = argparse.ArgumentParser()
+        ap.add_argument("cmd")
+        ap.add_argument("--dias", type=int, default=2)
+        ap.add_argument("--listar", action="store_true")
+        a = ap.parse_args()
+        pendientes(a.dias, a.listar)
+        return
     if len(sys.argv) > 1 and sys.argv[1] in ("ambiente", "ambientes"):
         ap = argparse.ArgumentParser()
         ap.add_argument("cmd")
@@ -411,15 +658,16 @@ def main():
         k = elegir(a.tema, a.fecha, a.anterior)
         v = AMBIENTES[k]
         print(k)
-        print(f"  {v['nombre']} · música {v['musica']}")
+        print(f"  {v['nombre']} · música {v['musica']} · atmósfera {ATMOSFERA_AMBIENTE.get(k)}")
         print(f"  escenario: {v['escenario']}")
         print(f"  plano: {v['plano']}")
         return
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("guion")
     ap.add_argument("--cuadros", action="store_true", help="deja revision.jpg (1 cuadro por segundo)")
+    ap.add_argument("--sin-voz", action="store_true", help="arma la versión sin voz (música y subtítulos)")
     a = ap.parse_args()
-    generar(a.guion, a.cuadros)
+    generar(a.guion, a.cuadros, a.sin_voz)
 
 
 if __name__ == "__main__":

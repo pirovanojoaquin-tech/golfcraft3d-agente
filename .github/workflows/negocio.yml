@@ -60,6 +60,17 @@ jobs:
         continue-on-error: true
         run: python -m agente.panel armar
 
+      - name: Reels de Carpi pendientes (con voz si hay saldo; si no, sin voz)
+        if: env.ACCION != 'simular'
+        env:
+          ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}  # opcional: sin él, si falta la voz sale sin voz
+        run: |
+          # reels de Carpi agendados para hoy y los 2 días siguientes cuyo video todavía no existe
+          if [ -n "$(python -m agente.reel_ia pendientes --listar)" ]; then
+            sudo apt-get update -qq && sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends ffmpeg
+            python -m agente.reel_ia pendientes || python -m agente.novedades anotar falla "No se pudo armar un reel de Carpi pendiente (reel_ia pendientes)"
+          fi
+
       - name: Guardar
         if: always() && env.ACCION != 'simular'
         run: |
@@ -67,7 +78,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for f in contenido/negocio.json contenido/promos.json contenido/precios.json contenido/novedades.jsonl \
                    contenido/mercadolibre.json contenido/destacadas.json contenido/creditos.json contenido/media/destacadas contenido/panel.json \
-                   config.yaml productos/*/info.yaml; do
+                   contenido/calendario.json contenido/media/*/reel.mp4 contenido/media/*/reel.musica.txt \
+                   assets/mascota/reels/*/voz.mp3 assets/mascota/reels/*/palabras.json \
+                   assets/mascota/reels/*/revision.jpg config.yaml productos/*/info.yaml; do
             [ -e "$f" ] && git add "$f"
           done
           if ! git diff --cached --quiet; then

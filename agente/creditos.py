@@ -99,7 +99,7 @@ def estado(hoy=None, d=None):
     reels = [m for m in d["movimientos"] if ini <= _f(m) < fin and m.get("reel")]
     con_voz = {m["reel"] for m in reels if m.get("voz")}
     todos = {m["reel"] for m in reels}
-    return {"ciclo": f"{ini:%d/%m} al {fin - timedelta(days=1):%d/%m}", "gastado_mes": mes,
+    return {"ciclo": f"{ini:%d/%m} al {fin - timedelta(days=1):%d/%m}", "renueva": f"{fin:%d/%m}", "gastado_mes": mes,
             "disponible_mes": disp_mes, "gastado_semana": semana,
             "disponible_semana": max(0, min(tope_sem - semana, disp_mes)),
             "proyeccion_mes": round(mes / transcurridos * dias), "restante_pct": disp_mes / tope_mes,
@@ -129,7 +129,7 @@ def modo(tipo, hoy=None):
     return "sin_voz", f"{tipo}: sin voz (ya va la mitad o más de los reels con voz)"
 
 
-def registrar(concepto, creditos, reel=None, voz=False, estimado=False, fecha=None):
+def registrar(concepto, creditos, reel=None, voz=False, estimado=False, fecha=None, sin_voz=False):
     d = cargar()
     m = {"fecha": fecha or datetime.now().strftime("%Y-%m-%d %H:%M"), "concepto": concepto,
          "creditos": int(creditos)}
@@ -139,6 +139,8 @@ def registrar(concepto, creditos, reel=None, voz=False, estimado=False, fecha=No
         m["voz"] = True
     if estimado:
         m["estimado"] = True
+    if sin_voz:  # reel que debía llevar voz y salió sin voz por falta de saldo (no es una falla)
+        m["sin_voz"] = True
     d["movimientos"].append(m)
     guardar(d)
     alerta()
@@ -176,8 +178,9 @@ def alerta(hoy=None):
     from . import novedades
     resto = f"; en la cuenta quedan {_n(e['plan_restante'])}" if e.get("plan_restante") is not None else ""
     novedades.anotar("reporte", f"Quedan pocos créditos de ElevenLabs: {_n(e['disponible_mes'])} del tope de "
-                     f"{_n(TOPE_MES)} ({e['restante_pct']:.0%}){resto}. Hasta que renueve, los reels de Carpi salen "
-                     "sin clip de IA (imágenes fijas con zoom) y con voz solo si alcanza.", urgente=True)
+                     f"{_n(TOPE_MES)} ({e['restante_pct']:.0%}){resto}. Se renuevan el {e['renueva']}: hasta entonces los "
+                     "reels de Carpi salen sin voz ni clips de IA (música y subtítulos), sin saltearse ninguno.",
+                     urgente=True)
     d["alerta_enviada"] = e["ciclo"]
     guardar(d)
     return True

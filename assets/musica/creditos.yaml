@@ -12,3 +12,6 @@ local-forecast: {titulo: "Local Forecast - Elevator", autor: "Kevin MacLeod (inc
 sneaky-snitch: {titulo: "Sneaky Snitch", autor: "Kevin MacLeod (incompetech.com)", licencia: "CC BY 4.0"}
 monkeys-spinning-monkeys: {titulo: "Monkeys Spinning Monkeys", autor: "Kevin MacLeod (incompetech.com)", licencia: "CC BY 4.0"}
 lobby-time: {titulo: "Lobby Time", autor: "Kevin MacLeod (incompetech.com)", licencia: "CC BY 4.0"}
+five-armies: {titulo: "Five Armies", autor: "Kevin MacLeod (incompetech.com)", licencia: "CC BY 4.0"}
+heroic-age: {titulo: "Heroic Age", autor: "Kevin MacLeod (incompetech.com)", licencia: "CC BY 4.0"}
+hyperfun: {titulo: "Hyperfun", autor: "Kevin MacLeod (incompetech.com)", licencia: "CC BY 4.0"}

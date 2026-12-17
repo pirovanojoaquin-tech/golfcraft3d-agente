@@ -145,7 +145,15 @@ def frames_giro(info, color, cuadros=100):
     return [D.recortar(Image.open(f).convert("RGBA")) for f in sorted(carpeta.glob("f_*.png"))]
 
 
-def generar(slug, salida, gancho, beneficios, clips=(), color=None, etiqueta=None, cta=None, usar_giro=True):
+def generar(slug, salida, gancho, beneficios, clips=(), color=None, etiqueta=None, cta=None, usar_giro=True,
+            reel_id=None, atmosfera=None):
+    from . import edicion
+    # edición del video (agente/edicion.py): transiciones, cámara, plantilla de textos, ritmo, orden y música
+    # elegidos por la atmósfera, sin repetir la combinación ni el tema del reel anterior
+    ed = edicion.elegir(atmosfera or edicion.atmosfera_por_fecha(), reel_id)
+    ritmo = edicion.RITMO[ed["ritmo"]]
+    mov = ed["movimiento"]
+    print(f"edición: {edicion.clave(ed)} · música {ed['musica']}")
     info, uso, limpia, mascara, caja, ancla = capas_en_uso(slug)
     carpeta = RAIZ / "productos" / slug
     color = color or (info.get("en_uso") or {}).get("color") or (info.get("colores") or ["negro"])[0]
@@ -172,9 +180,24 @@ def generar(slug, salida, gancho, beneficios, clips=(), color=None, etiqueta=Non
     # --- textos (se dibujan una vez)
     d0 = ImageDraw.Draw(Image.new("RGB", (10, 10)))
     f_g = D.ajustar_fuente(d0, gancho, 920, 420, 112, minimo=64, peso=800)
-    c_gancho = sombra_texto(texto_capa(lambda d, _: D.texto_bloque(d, (80, 520), gancho, f_g, D.BLANCO, 920, 1.1,
-                                                                  centrado=True)))
-    c_tag_gancho = texto_capa(lambda d, _: D.pastilla(d, (540, 400), etiqueta or "¿Te pasa?", D.fuente(40, 800),
+    plantilla = ed["textos"]
+    y_g = {"banda": 720, "borde": 430, "caja": 560}.get(plantilla, 520)
+    alto_g = D.alto_texto(d0, gancho, f_g, 920, 1.1)
+
+    def dib_gancho(d, c):
+        if plantilla == "banda":
+            d.rectangle((0, y_g - 50, TAM[0], y_g + alto_g + 50), fill=(*marca, 225))
+        elif plantilla == "caja":
+            d.rounded_rectangle((50, y_g - 44, TAM[0] - 50, y_g + alto_g + 44), 44, fill=(0, 0, 0, 120))
+        if plantilla == "borde":
+            for k, lin in enumerate(D._lineas(d, D.limpiar(gancho), f_g, 920)):
+                a = d.textlength(lin, font=f_g)
+                d.text(((TAM[0] - a) / 2, y_g + k * D._alto_linea(f_g, 1.1)), lin, font=f_g, fill=D.BLANCO,
+                       stroke_width=10, stroke_fill=marca)
+        else:
+            D.texto_bloque(d, (80, y_g), gancho, f_g, D.BLANCO, 920, 1.1, centrado=True)
+    c_gancho = sombra_texto(texto_capa(dib_gancho))
+    c_tag_gancho = texto_capa(lambda d, _: D.pastilla(d, (540, y_g - 120), etiqueta or "¿Te pasa?", D.fuente(40, 800),
                                                       (255, 255, 255), marca, centro=True))
     nombre = info["nombre"]
     f_n = D.ajustar_fuente(d0, nombre, 920, 220, 92, minimo=56, peso=800)
@@ -229,14 +252,23 @@ def generar(slug, salida, gancho, beneficios, clips=(), color=None, etiqueta=Non
         im = oscurecer(im, 0.38)
         im.alpha_composite(con_opacidad(c_tag_gancho, aparece(t, 0.15)), (0, round(30 * (1 - aparece(t, 0.15)))))
         op = aparece(t, 0.35)
-        im.alpha_composite(con_opacidad(c_gancho, op), (0, round(40 * (1 - op))))
+        dx, dy = {"banda": (round(-260 * (1 - op)), 0), "caja": (0, 0)}.get(plantilla, (0, round(40 * (1 - op))))
+        im.alpha_composite(con_opacidad(c_gancho, op), (dx, dy))
         return im
 
     def esc_uso(t, dur):
         k = suave(t / dur)
-        zb = 1.08 + 0.10 * k          # fondo
-        zp = 1.08 + 0.16 * k          # producto: se acerca más rápido → paralaje
-        vb = ventana(limpia.size, ancla, zb)
+        if mov == "pull_out":         # la cámara se aleja (el producto se aleja más lento que el fondo)
+            zb, zp = 1.18 - 0.10 * k, 1.24 - 0.16 * k
+        else:
+            zb = 1.08 + 0.10 * k      # fondo
+            zp = 1.08 + 0.16 * k      # producto: se acerca más rápido → paralaje
+        cx = ancla[0]
+        if mov == "paneo":
+            cx += (k - 0.5) * 0.10 * limpia.size[0]
+        elif mov == "ken_burns":
+            cx += (k - 0.5) * 0.05 * limpia.size[0]
+        vb = ventana(limpia.size, (cx, ancla[1] - (0.03 * limpia.size[1] * k if mov == "ken_burns" else 0)), zb)
         im = camara(limpia_rgba, vb)
         # la capa del producto se escala alrededor de su apoyo (el punto de contacto queda pegado al piso)
         ax, ay = (ancla[0] - vb[0]) / (vb[2] - vb[0]) * TAM[0], (ancla[1] - vb[1]) / (vb[3] - vb[1]) * TAM[1]
@@ -253,6 +285,10 @@ def generar(slug, salida, gancho, beneficios, clips=(), color=None, etiqueta=Non
         im.alpha_composite(con_opacidad(c_tag_uso, o2), (0, round(30 * (1 - o2))))
         o3 = aparece(t, 1.2)
         im.alpha_composite(con_opacidad(c_nombre, o3), (0, round(40 * (1 - o3))))
+        if mov == "shake":  # cámara en mano: temblor leve (el producto se mueve con la foto, no se deforma)
+            dx, dy = round(7 * math.sin(t * 11.0) + 3 * math.sin(t * 4.1)), round(6 * math.cos(t * 9.3))
+            im = im.resize((TAM[0] + 24, TAM[1] + 42), Image.BICUBIC).crop(
+                (12 + dx, 21 + dy, 12 + dx + TAM[0], 21 + dy + TAM[1]))
         return im
 
     def esc_detalle(t, dur):
@@ -290,25 +326,62 @@ def generar(slug, salida, gancho, beneficios, clips=(), color=None, etiqueta=Non
         im.alpha_composite(con_opacidad(c_cta, o), (0, round(40 * (1 - o))))
         return im
 
-    parte_a = [(esc_gancho, 3.2), (esc_uso, 5.8)]
-    parte_b = [(esc_detalle, 5.0)] + ([(esc_colores, 2.5)] if len(pngs) > 1 else []) + [(esc_cta, 3.0)]
+    parte_a = [(esc_gancho, 3.2 * ritmo), (esc_uso, 5.8 * ritmo)]
+    colores = [(esc_colores, 2.5 * ritmo)] if len(pngs) > 1 else []
+    # orden del final: en los videos rápidos (gracioso, épico) primero los colores y después el detalle
+    if ed["ritmo"] == "rapido":
+        parte_b = colores + [(esc_detalle, 5.0 * ritmo)] + [(esc_cta, 3.0)]
+    else:
+        parte_b = [(esc_detalle, 5.0 * ritmo)] + colores + [(esc_cta, 3.0)]
 
     salida = Path(salida)
     salida.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
         tmp = Path(tmp)
-        segmentos = [render_parte(parte_a, tmp / "a")]
+        segmentos = [render_parte(parte_a, tmp / "a", ed, 0)]
         for i, c in enumerate(clips):
             segmentos.append(normalizar_clip(c, tmp / f"ia{i}.mp4"))
-        segmentos.append(render_parte(parte_b, tmp / "b"))
-        unir(segmentos, salida, tmp)
-    escribir_credito(salida)
-    print(f"{slug}: {salida} ({duracion(salida):.1f} s, {salida.stat().st_size // 1024} KB)")
+        segmentos.append(render_parte(parte_b, tmp / "b", ed, len(parte_a)))
+        pista = edicion.MUSICA_DIR / f"{ed['musica']}.mp3"
+        unir(segmentos, salida, tmp, pista)
+    niveles = edicion.normalizar_audio(salida)
+    escribir_credito(salida, pista)
+    if reel_id:
+        edicion.registrar(reel_id, ed)
+    print(f"{slug}: {salida} ({duracion(salida):.1f} s, {salida.stat().st_size // 1024} KB, "
+          f"{niveles['lufs']:.1f} LUFS, pico {niveles['pico']:.1f} dBTP)")
     return salida
 
 
-def render_parte(escenas, carpeta):
-    """Escenas encadenadas con fundido → mp4 sin audio."""
+def transicion_pil(prev, im, nombre, x):
+    """Mezcla de la escena anterior (`prev`) con la nueva (`im`) en la transición `nombre`, x de 0 a 1."""
+    if nombre == "corte":
+        return im
+    if nombre == "flash":  # a blanco y de blanco a la escena nueva
+        blanco = Image.new(im.mode, im.size, (255, 255, 255, 255) if im.mode == "RGBA" else (255, 255, 255))
+        return Image.blend(prev, blanco, x * 2) if x < 0.5 else Image.blend(blanco, im, (x - 0.5) * 2)
+    if nombre == "zoom":  # la anterior se agranda mientras se funde
+        e = 1 + 0.18 * x
+        w, h = round(TAM[0] * e), round(TAM[1] * e)
+        z = prev.resize((w, h), Image.BICUBIC).crop(((w - TAM[0]) // 2, (h - TAM[1]) // 2,
+                                                     (w - TAM[0]) // 2 + TAM[0], (h - TAM[1]) // 2 + TAM[1]))
+        return Image.blend(z, im, x)
+    if nombre in ("whip", "deslizar"):  # whip: barrido lateral con desenfoque; deslizar: la nueva sube
+        lienzo = prev.copy()
+        if nombre == "whip":
+            dx = round(TAM[0] * x)
+            borr = lambda a: a.resize((TAM[0] // 12, TAM[1]), Image.BILINEAR).resize(TAM, Image.BILINEAR)  # noqa: E731
+            lienzo.paste(borr(prev), (-dx, 0))
+            lienzo.paste(borr(im) if x < 0.8 else im, (TAM[0] - dx, 0))
+        else:
+            lienzo.paste(im, (0, round(TAM[1] * (1 - x))))
+        return lienzo
+    return Image.blend(prev, im, x)  # fundido y match
+
+
+def render_parte(escenas, carpeta, ed=None, n0=0):
+    """Escenas encadenadas con las transiciones de la edición → mp4 sin audio."""
+    from . import edicion
     carpeta.mkdir()
     total = sum(d for _, d in escenas)
     n = round(total * FPS)
@@ -318,11 +391,13 @@ def render_parte(escenas, carpeta):
         for k, (f, dur) in enumerate(escenas):
             if t < acum + dur or k == len(escenas) - 1:
                 im = f(t - acum, dur)
-                # fundido con la escena anterior al principio de esta
-                if k > 0 and t - acum < FUNDIDO:
+                # transición con la escena anterior al principio de esta
+                nombre, _, dt = edicion.transicion(ed, n0 + k - 1) if ed else ("fundido", "fade", FUNDIDO)
+                if k > 0 and t - acum < dt and nombre != "corte":
                     fa, da = escenas[k - 1]
                     prev = fa(da + (t - acum), da)
-                    im = Image.blend(prev, im, suave((t - acum) / FUNDIDO))
+                    x = (t - acum) / dt
+                    im = transicion_pil(prev, im, nombre, suave(x) if nombre not in ("whip",) else x)
                 break
             acum += dur
         im.convert("RGB").save(carpeta / f"{i:04d}.jpg", quality=92)
@@ -340,29 +415,22 @@ def normalizar_clip(clip, destino, max_seg=5.0):
     return destino
 
 
-def pista_musica(salida):
-    pistas = sorted((RAIZ / "assets" / "musica").glob("*.mp3"))
-    return pistas[sum(map(ord, str(salida))) % len(pistas)] if pistas else None
-
-
-def unir(segmentos, salida, tmp):
+def unir(segmentos, salida, tmp, pista=None):
     lista = tmp / "lista.txt"
     lista.write_text("".join(f"file '{s}'\n" for s in segmentos))
     video = tmp / "video.mp4"
     ffmpeg(["-f", "concat", "-safe", "0", "-i", str(lista), "-c", "copy", str(video)])
     dur = duracion(video)
-    pista = pista_musica(salida)
-    # las pistas son cortas (12 s): se repiten hasta cubrir el video, con fundido al final
+    # la música (elegida por la atmósfera) se repite si hace falta, con fade-in y fade-out; después loudnorm
     audio = ["-stream_loop", "-1", "-i", str(pista)] if pista else \
         ["-f", "lavfi", "-i", "anullsrc=channel_layout=stereo:sample_rate=44100"]
     ffmpeg(["-i", str(video), *audio, "-map", "0:v", "-map", "1:a", "-t", f"{dur:.2f}",
-            "-af", f"afade=t=in:d=0.3,afade=t=out:st={max(0, dur - 1.8):.2f}:d=1.8",
+            "-af", f"afade=t=in:d=0.4,afade=t=out:st={max(0, dur - 1.8):.2f}:d=1.8",
             "-c:v", "copy", "-c:a", "aac", "-b:a", "128k", "-movflags", "+faststart", str(salida)])
 
 
-def escribir_credito(salida):
+def escribir_credito(salida, pista=None):
     nota = salida.with_suffix(".musica.txt")
-    pista = pista_musica(salida)
     if pista:
         c = yaml.safe_load((RAIZ / "assets" / "musica" / "creditos.yaml").read_text(encoding="utf-8"))[pista.stem]
         nota.write_text(f"🎵 Música: «{c['titulo']}» de {c['autor']}, {c['licencia']}\n", encoding="utf-8")
@@ -390,9 +458,12 @@ def main():
     ap.add_argument("--color")
     ap.add_argument("--etiqueta", help="pastilla arriba del gancho (por defecto: ¿Te pasa?)")
     ap.add_argument("--sin-giro", action="store_true", help="no renderizar el giro 3D (usa la foto de catálogo)")
+    ap.add_argument("--reel", help="id del reel en el calendario (registra edición y música)")
+    ap.add_argument("--atmosfera", help="navideno | gracioso | epico | tranquilo | tutorial")
     a = ap.parse_args()
     generar(a.slug, a.salida, a.gancho, [b.strip() for b in a.beneficios.split("|")],
-            [c for c in a.clips.split(",") if c], a.color, a.etiqueta, usar_giro=not a.sin_giro)
+            [c for c in a.clips.split(",") if c], a.color, a.etiqueta, usar_giro=not a.sin_giro,
+            reel_id=a.reel, atmosfera=a.atmosfera)
 
 
 if __name__ == "__main__":

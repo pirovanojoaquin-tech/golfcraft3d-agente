@@ -5,35 +5,41 @@
 # palabra en palabras.json (vienen con la voz: no hizo falta transcribir).
 # Sin clip de IA: la cuenta quedó con 81 créditos (el clip cuesta 1.060), así que las escenas son imágenes fijas
 # de Magnific (plan gratis) con zoom suave. Logo real pegado con agente/mascota_logo.py en k1, k3 y k5.
-# El producto SOLO aparece exacto: k4a es la imagen en uso real y k4b los renders de 3 colores reales. La IA había
+# El producto SOLO aparece exacto: k4a es la imagen en uso real (colgado en la pared con 3 palos) y k4b los renders de 3 colores reales. La IA había
 # inventado otro soporte (crudas/k4.jpg, descartada) y en k5 se borró un rack genérico del fondo.
+id: 2026-12-21-reel           # entrada del calendario: ahí se registran edición, música y si salió con voz
 salida: contenido/media/2026-12-21/reel.mp4
+atmosfera: navideno
+# narración completa (la que dijo Carpi; si faltara voz.mp3 y hubiera API con saldo, se genera de acá)
+narracion: "Para Navidad... me regalaron palos nuevos. [pause] Hermosos. [sighs] Ahora viven en el piso del living. Y yo, a la mañana, con el mate... bueno. Ya te imaginás. [pause] Así que los colgué en la pared, con el soporte de GolfCraft3D. Ordenados, a la vista, y a mano. [pause] Ahora lo único que hay en el piso... son los regalos. [chuckles softly] El swing se hace con calma."
 ambiente: living-navidad
 voz: assets/mascota/reels/2026-12-21-soporte-navidad/voz.mp3
 subtitulos: assets/mascota/reels/2026-12-21-soporte-navidad/palabras.json
 voz_desde: 0.3
 escenas:
   - imagen: assets/mascota/reels/2026-12-21-soporte-navidad/k1-regalo.jpg
+    dice: "Para Navidad me regalaron palos nuevos. Hermosos."
     dur: 5.8
-    zoom: in
     texto: "¿Tus palos también viven en el piso?"
   - imagen: assets/mascota/reels/2026-12-21-soporte-navidad/k2-piso.jpg
+    dice: "Ahora viven en el piso del living."
     dur: 4.2
-    zoom: out
   - imagen: assets/mascota/reels/2026-12-21-soporte-navidad/k3-tropiezo.jpg
+    dice: "Y yo, a la mañana, con el mate... ya te imaginás."
     dur: 4.2
-    zoom: in
   - imagen: assets/mascota/reels/2026-12-21-soporte-navidad/k4a-producto.jpg
+    dice: "Así que los colgué con el soporte de GolfCraft3D."
+    mov: push_in   # plano del producto: sin paneo ni temblor, para que nunca se corte
     dur: 3.7
-    zoom: in
     texto: "Soporte de pared para 3 palos"
   - imagen: assets/mascota/reels/2026-12-21-soporte-navidad/k4b-colores.jpg
+    dice: "Ordenados, a la vista y a mano."
+    mov: push_in   # plano del producto: sin paneo ni temblor, para que nunca se corte
     dur: 3.6
-    zoom: in
     texto: "En el color que quieras"
   - imagen: assets/mascota/reels/2026-12-21-soporte-navidad/k5-remate.jpg
+    dice: "Ahora lo único que hay en el piso... son los regalos. El swing se hace con calma."
     dur: 6.6
-    zoom: in
 cierre:
   producto: soporte-de-pared-para-3-palos
   png: blanco.png

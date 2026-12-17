@@ -234,7 +234,8 @@ def del_plan(ruta_plan, rehacer=False, ia=True):
                 for n, mov in enumerate(rl.get("ia", ["lento"])[:2], 1):
                     clip_ia.generar(slug, carpeta_clips / f"{n}.mp4", mov)
             clips = sorted(carpeta_clips.glob("[0-9].mp4"))  # solo los que pasaron el control
-            clip.generar(slug, salida, rl["gancho"], rl["beneficios"], clips, rl.get("color"), rl.get("etiqueta"))
+            clip.generar(slug, salida, rl["gancho"], rl["beneficios"], clips, rl.get("color"), rl.get("etiqueta"),
+                         reel_id=f"{dia['fecha']}-reel", atmosfera=rl.get("atmosfera"))
         else:
             generar(slug, salida, rl["gancho"], rl["beneficios"], rl.get("color"), rl.get("angulo", 24))
 
