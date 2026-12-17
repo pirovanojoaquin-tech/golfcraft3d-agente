@@ -1549,13 +1549,13 @@
       "status_ml": "paused"
     },
     "exhibidor-hoyo-en-uno-con-tu-nombre": {
-      "estado": "error",
+      "estado": "publicado",
       "intentos": 3,
       "desde": 1796962491,
       "codigo": 27,
       "pack": 1,
-      "categoria": "MLA1347",
-      "categoria_nombre": "Golf > Otros",
+      "categoria": "MLA2549",
+      "categoria_nombre": "Golf > Palos y Sets > Putters",
       "calculo": [
         {
           "pack": 1,
@@ -1601,7 +1601,10 @@
       "referencia": null,
       "envio_estimado": [],
       "fecha": "2026-12-11",
-      "sha_fotos": "4e7ec2404dd0df43a316135735cd7263ce28976d"
+      "sha_fotos": "4e7ec2404dd0df43a316135735cd7263ce28976d",
+      "item_id": "MLA2398064059",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-2398064059-exhibidor-hoyo-en-uno-con-tu-nombre-golf-impreso-3d-verde-_JM",
+      "status_ml": "paused"
     },
     "posa-palos-para-el-green": {
       "codigo": 28,
