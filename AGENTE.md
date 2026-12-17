@@ -54,7 +54,7 @@ El dueño ya no quiere propuestas: **los agentes eligen, aprueban y publican sol
 1. **Resumen:** de `contenido/calendario.json`, qué se publicó en los últimos 7 días, qué quedó en
    `error` (reintentá vos lo que puedas con el workflow `publicar.yml` e `id`) y hasta qué día hay
    contenido programado.
-2. `python -m agente.buscar --max 15 --salida /tmp/candidatos.json` (Printables **y MakerWorld**, el sitio de
+2. `python -m agente.buscar --max 15 --salida /tmp/candidatos.json` (Printables, **MakerWorld**, Cults3D y Thingiverse; MakerWorld es el sitio de
    modelos de Bambu Studio; solo licencias que permiten vender, descarta lo ya propuesto). Cada candidato trae
    `origen`. Los de MakerWorld ya traen `gramos` y `tiempo_min` del perfil publicado.
 3. **La propuesta es de 7 productos por semana: 4 diseños propios + 3 modelos de terceros (Printables o
@@ -151,7 +151,14 @@ una, no va:
 En el mail de la propuesta, por cada producto poné una línea "Por qué sí:" con la razón concreta.
 
 ### De dónde sacar ideas
-- **Modelos de afuera:** `buscar.py` (Printables + MakerWorld/Bambu). Ordená por lo mejor, no por lo primero:
+- **Método principal (17/12/2026, pedido del dueño): diseños propios a partir de lo más exitoso.**
+  `python -m agente.buscar --inspiracion --salida /tmp/inspiracion.json` trae lo más impreso y descargado del
+  rubro en MakerWorld **con cualquier licencia, solo como referencia de mercado**. Mirá las fotos, elegí lo
+  que más se vende y que podamos hacer **mejor** (más útil, personalizable, con el estilo de la marca) y diseñá
+  **nuestra versión desde cero** (forma, medidas y detalles propios). Nunca bajes, copies ni vendas esos
+  archivos, ni imites la forma exacta, el nombre o las fotos: es inspiración, no copia. Anotá en `inspiracion`
+  del info.yaml qué tipo de producto te inspiró (sin link al archivo).
+- **Modelos de afuera:** `buscar.py` (Printables, MakerWorld/Bambu, Cults3D y Thingiverse; los dos últimos solo si hay clave, si no se saltean). Ordená por lo mejor, no por lo primero:
   muchos likes/descargas, fotos reales lindas, buenas reseñas. Solo licencias que permiten vender (ver abajo).
 - **Diseños propios inspirados en lo que más se vende:** buscá con WebSearch (y mirá las fotos de los
   resultados con WebFetch) los productos de entrenamiento de golf más vendidos y mejor puntuados (Amazon, Golf Galaxy, PGA Tour Superstore, marcas de training aids).

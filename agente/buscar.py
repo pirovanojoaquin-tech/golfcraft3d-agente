@@ -1,9 +1,10 @@
-"""Busca modelos de golf en Printables y MakerWorld (Bambu) con licencia que permita vender las impresiones.
+"""Busca modelos de golf en Printables, MakerWorld (Bambu), Cults3D y Thingiverse con licencia que permita vender las impresiones.
 
 Uso:
     python -m agente.buscar                  # imprime candidatos en JSON (de los dos sitios)
     python -m agente.buscar --max 20 --salida candidatos.json
     python -m agente.buscar --fuente makerworld
+    python -m agente.buscar --inspiracion      # lo más exitoso (cualquier licencia) SOLO como referencia
 
 Cada candidato trae `origen` ("printables" o "makerworld"). De MakerWorld no se pueden bajar archivos sin
 cuenta: los gramos y el tiempo salen del perfil publicado en el sitio, y si el dueño lo aprueba, baja el
@@ -237,13 +238,151 @@ def buscar_makerworld(maximo=15, por_busqueda=50):
     return candidatos
 
 
+# ---------- Cults3D y Thingiverse (licencias que permiten vender las impresiones) ----------
+# Las claves no van en el repo: en la nube las pone el proxy (secreto de red del entorno) o salen de las
+# variables CULTS_USUARIO/CULTS_CLAVE y THINGIVERSE_TOKEN. Sin clave, la fuente se saltea sin frenar nada.
+CULTS_API = "https://cults3d.com/graphql"
+TV_API = "https://api.thingiverse.com"
+# "Cults - Commercial Use" permite vender las impresiones; Private Use y las NC no.
+CULTS_OK = re.compile(r"commercial|^cc[_ -]?by(?![_ -]?nc)|cc0|public", re.I)
+TV_OK = re.compile(r"^(creative commons - attribution(?!.*non-?commercial)|creative commons - public domain|"
+                   r"public domain|gnu|bsd)", re.I)
+
+
+def _cults(query):
+    import os
+    auth = (os.environ.get("CULTS_USUARIO", "x"), os.environ.get("CULTS_CLAVE", "x"))
+    r = requests.post(CULTS_API, json={"query": query}, auth=auth, headers=CABECERAS, timeout=60)
+    r.raise_for_status()
+    d = r.json()
+    if d.get("errors"):
+        raise RuntimeError(f"Cults3D: {d['errors'][0].get('message')}")
+    return d["data"]
+
+
+def buscar_cults(maximo=15, por_busqueda=30):
+    vistos = ya_vistos()
+    encontrados = {}
+    for q in BUSQUEDAS:
+        consulta = ('{ creationsSearchBatch(query: %s, limit: %d) { results { identifier name(locale: EN) '
+                    'url(locale: EN) illustrationImageUrl downloadsCount likesCount '
+                    'price(currency: USD) { cents } license { code name(locale: EN) } creator { nick } } } }'
+                    % (json.dumps(q), por_busqueda))
+        for it in _cults(consulta)["creationsSearchBatch"]["results"]:
+            clave = f"cults{it['identifier']}"
+            lic = it.get("license") or {}
+            if clave in vistos or clave in encontrados:
+                continue
+            if not CULTS_OK.search(f"{lic.get('code', '')}") and not CULTS_OK.search(lic.get("name") or ""):
+                continue
+            if "non" in (lic.get("name") or "").lower() or NO_GOLF.search(it["name"]) or not SI_GOLF.search(it["name"]):
+                continue
+            encontrados[clave] = it
+    orden = sorted(encontrados.values(), key=lambda i: (prioridad(i["name"]),
+                                                        (i.get("likesCount") or 0) * 3 + (i.get("downloadsCount") or 0) / 10),
+                   reverse=True)
+    return [{
+        "origen": "cults3d",
+        "cults_id": it["identifier"],
+        "nombre": it["name"],
+        "autor": (it.get("creator") or {}).get("nick"),
+        "licencia": (it.get("license") or {}).get("name"),
+        "precio_usd": round(((it.get("price") or {}).get("cents") or 0) / 100, 2),
+        "likes": it.get("likesCount"),
+        "descargas": it.get("downloadsCount"),
+        "url": it["url"],
+        "imagen": it.get("illustrationImageUrl"),
+        "nota": "Bajar el archivo a mano desde Cults3D (si es pago, lo decide el dueño) y mandarlo al bot.",
+    } for it in orden[:maximo]]
+
+
+def _tv(ruta, **params):
+    import os
+    cab = dict(CABECERAS, Authorization=f"Bearer {os.environ.get('THINGIVERSE_TOKEN', 'x')}")
+    r = requests.get(f"{TV_API}/{ruta}", params=params, headers=cab, timeout=60)
+    r.raise_for_status()
+    return r.json()
+
+
+def buscar_thingiverse(maximo=15, por_busqueda=30):
+    vistos = ya_vistos()
+    encontrados = {}
+    for q in BUSQUEDAS:
+        res = _tv(f"search/{requests.utils.quote(q)}", type="things", per_page=por_busqueda, sort="popular")
+        for it in res.get("hits", res if isinstance(res, list) else []):
+            clave = f"tv{it['id']}"
+            if clave in vistos or clave in encontrados or NO_GOLF.search(it["name"]) or not SI_GOLF.search(it["name"]):
+                continue
+            encontrados[clave] = it
+    orden = sorted(encontrados.values(), key=lambda i: (prioridad(i["name"]),
+                                                        (i.get("like_count") or 0) * 3 + (i.get("collect_count") or 0)),
+                   reverse=True)
+    candidatos = []
+    for it in orden:
+        d = _tv(f"things/{it['id']}")
+        if not TV_OK.search(d.get("license") or ""):
+            continue
+        candidatos.append({
+            "origen": "thingiverse",
+            "thingiverse_id": d["id"],
+            "nombre": d["name"],
+            "resumen": texto_plano(d.get("description_html") or d.get("description"))[:600],
+            "autor": (d.get("creator") or {}).get("name"),
+            "licencia": d.get("license"),
+            "likes": d.get("like_count"),
+            "url": d.get("public_url"),
+            "imagen": d.get("thumbnail"),
+            "archivos": f"{TV_API}/things/{d['id']}/files",
+        })
+        if len(candidatos) >= maximo:
+            break
+    return candidatos
+
+
+def inspiracion(maximo=25, por_busqueda=50):
+    """Lo más exitoso de MakerWorld del rubro, CON CUALQUIER LICENCIA, solo como REFERENCIA de mercado.
+
+    Nunca se descarga, se copia ni se vende el archivo: sirve para ver qué se imprime y gusta más y diseñar
+    una versión propia desde cero (forma, medidas y detalles nuestros, mejorada o con el estilo de la marca).
+    """
+    vistos = ya_vistos()
+    encontrados = {}
+    for q in BUSQUEDAS:
+        try:
+            hits = mw("search-service/select/design2", keyword=q, limit=por_busqueda, offset=0).get("hits") or []
+        except requests.RequestException:
+            continue
+        for it in hits:
+            texto = it["title"] + " " + " ".join(str(t) for t in it.get("tags") or [])
+            if it.get("nsfw") or NO_GOLF.search(texto) or not SI_GOLF.search(texto):  # sin contar la búsqueda
+                continue
+            encontrados.setdefault(it["id"], it)
+    orden = sorted(encontrados.values(), key=lambda i: (i.get("printCount") or 0) * 2 + (i.get("downloadCount") or 0)
+                   + (i.get("likeCount") or 0) * 3, reverse=True)
+    return [{
+        "origen": "makerworld (solo referencia)",
+        "nombre": it["title"],
+        "impresiones": it.get("printCount"),
+        "descargas": it.get("downloadCount"),
+        "likes": it.get("likeCount"),
+        "imagen": it.get("cover"),
+        "url": url_mw(it),
+        "ya_visto": f"mw{it['id']}" in vistos,
+    } for it in orden[:maximo]]
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--max", type=int, default=15, help="máximo por sitio")
-    ap.add_argument("--fuente", choices=["todas", "printables", "makerworld"], default="todas")
+    ap.add_argument("--fuente", choices=["todas", "printables", "makerworld", "cults3d", "thingiverse", "ninguna"], default="todas")
     ap.add_argument("--salida")
+    ap.add_argument("--inspiracion", action="store_true",
+                    help="lo más exitoso de MakerWorld con cualquier licencia, solo como referencia para diseños propios")
     args = ap.parse_args()
     candidatos = []
+    if args.inspiracion:
+        candidatos = inspiracion(max(args.max, 25))
+        args.fuente = "ninguna"
     if args.fuente in ("todas", "printables"):
         candidatos += buscar(args.max)
     if args.fuente in ("todas", "makerworld"):
@@ -251,6 +390,12 @@ def main():
             candidatos += buscar_makerworld(args.max)
         except requests.RequestException as e:  # si MakerWorld no responde, seguimos con Printables
             print(f"MakerWorld no respondió: {e}", file=sys.stderr)
+    for fuente, fn in (("cults3d", buscar_cults), ("thingiverse", buscar_thingiverse)):
+        if args.fuente in ("todas", fuente):
+            try:
+                candidatos += fn(args.max)
+            except (requests.RequestException, RuntimeError, KeyError) as e:  # sin clave o caído: se saltea
+                print(f"{fuente} no disponible: {str(e)[:200]}", file=sys.stderr)
     texto = json.dumps(candidatos, ensure_ascii=False, indent=2)
     if args.salida:
         open(args.salida, "w", encoding="utf-8").write(texto + "\n")
