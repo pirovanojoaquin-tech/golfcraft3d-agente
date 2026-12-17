@@ -1,0 +1,85 @@
+name: Negocio automático
+
+# Rutina diaria del negocio (agente/negocio.py):
+# - todos los días: promociones que arrancan y terminan solas (agente/promos.py) y temporada de la web;
+# - lunes: precios según filamento en Mercado Libre + inflación (agente/precios.py) y destacadas de Instagram.
+# Todo lo que cambia va a contenido/novedades.jsonl y sale en el resumen de Telegram de las 20:30.
+# Respaldo: publicar.yml (lo despierta el Apps Script cada 15 min) la lanza si hoy no corrió.
+
+on:
+  schedule:
+    - cron: "23 11 * * *"   # 8:23 Argentina
+  workflow_dispatch:
+    inputs:
+      accion:
+        description: "diario | precios (fuerza precios aunque no sea lunes) | simular"
+        required: false
+        default: diario
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: negocio
+  cancel-in-progress: false
+
+jobs:
+  negocio:
+    runs-on: ubuntu-latest
+    env:
+      ML_APP_ID: ${{ secrets.ML_APP_ID }}
+      ML_CLIENT_SECRET: ${{ secrets.ML_CLIENT_SECRET }}
+      ML_REFRESH_TOKEN: ${{ secrets.ML_REFRESH_TOKEN }}
+      ML_ACCESS_TOKEN: ${{ secrets.ML_ACCESS_TOKEN }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      GH_TOKEN: ${{ secrets.GH_PAT }}
+      ACCION: ${{ inputs.accion || 'diario' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements.txt
+
+      - name: Rutina
+        run: |
+          case "$ACCION" in
+            precios) python -m agente.negocio diario --precios ;;
+            simular) python -m agente.negocio diario --simular --precios ;;
+            *) python -m agente.negocio diario ;;
+          esac
+
+      - name: Guardar
+        if: always() && env.ACCION != 'simular'
+        run: |
+          git config user.name "golfcraft3d-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for f in contenido/negocio.json contenido/promos.json contenido/precios.json contenido/novedades.jsonl \
+                   contenido/mercadolibre.json contenido/destacadas.json contenido/media/destacadas \
+                   config.yaml productos/*/info.yaml; do
+            [ -e "$f" ] && git add "$f"
+          done
+          if ! git diff --cached --quiet; then
+            git commit -m "Negocio automático $(date -u +'%F')"
+            for i in 1 2 3 4 5; do
+              git pull --rebase origin main && git push origin HEAD:main && break
+              sleep $((i * 5))
+            done
+          fi
+
+      - name: Rearmar la web si cambió algo
+        if: success() && env.ACCION != 'simular'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if python -c "import json,sys; sys.exit(0 if json.load(open('contenido/negocio.json')).get('tienda') else 1)"; then
+            gh workflow run tienda.yml --repo "$GITHUB_REPOSITORY" --ref main
+          fi
+
+      - name: Avisar si falló
+        if: failure()
+        run: python -m agente.telegram enviar --texto "⚠️ Falló la rutina automática del negocio (promos/precios). Lo reviso en la rutina semanal." || true

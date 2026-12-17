@@ -1,0 +1,83 @@
+"""Rutina automática del negocio (negocio.yml, todos los días a las 8:20 y de respaldo desde publicar.yml).
+
+- Todos los días: promociones (agente/promos.py: arrancan y terminan solas) y cambio de temporada de la web.
+- Lunes: precios (agente/precios.py: filamento en ML + inflación) y destacadas de Instagram (agente/destacadas.py).
+
+Uso:
+    python -m agente.negocio diario [--simular]
+    python -m agente.negocio pendiente     # "si" si la rutina de hoy todavía no corrió (después de las 8:00)
+Escribe en `contenido/negocio.json` qué corrió y si hay que rearmar la web (`tienda: true`).
+"""
+import argparse
+import json
+from datetime import datetime
+
+from . import novedades, temporada
+from .calendario import RAIZ
+
+ESTADO = RAIZ / "contenido" / "negocio.json"
+
+
+def cargar():
+    if ESTADO.exists():
+        return json.loads(ESTADO.read_text(encoding="utf-8"))
+    return {"ultimo_diario": None, "ultimo_precios": None, "temporada": None}
+
+
+def pendiente():
+    ahora = datetime.now(novedades.ARG)
+    return ahora.hour >= 8 and cargar().get("ultimo_diario") != ahora.strftime("%Y-%m-%d")
+
+
+def diario(simular=False, forzar_precios=False):
+    from . import promos
+    est = cargar()
+    ahora = datetime.now(novedades.ARG)
+    hoy = ahora.strftime("%Y-%m-%d")
+    rearmar_web = False
+    try:
+        rearmar_web |= promos.revisar(simular=simular)
+    except Exception as e:
+        novedades.anotar("falla", f"Promos automáticas: {type(e).__name__}: {e}")
+    clave, t = temporada.actual(ahora.date())
+    if clave != est.get("temporada"):
+        if est.get("temporada"):
+            novedades.anotar("web", f"La web cambió a la estética de <b>{t['nombre']}</b> (colores, frase de Carpi y cinta).")
+        est["temporada"] = clave
+        rearmar_web = True
+    if (ahora.weekday() == 0 or forzar_precios) and est.get("ultimo_precios") != hoy:
+        from . import precios
+        try:
+            r = precios.actualizar(simular)
+            rearmar_web |= r.get("resultado") == "actualizado"
+            est["ultimo_precios"] = hoy
+        except Exception as e:
+            novedades.anotar("falla", f"Precios automáticos: {type(e).__name__}: {e}")
+        try:
+            from . import destacadas
+            destacadas.semanal(simular)
+        except Exception as e:
+            novedades.anotar("falla", f"Destacadas de Instagram: {type(e).__name__}: {e}")
+    est["ultimo_diario"] = hoy
+    est["tienda"] = rearmar_web
+    if not simular:
+        ESTADO.write_text(json.dumps(est, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print("tienda" if rearmar_web else "sin cambios en la web")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    d = sub.add_parser("diario")
+    d.add_argument("--simular", action="store_true")
+    d.add_argument("--precios", action="store_true", help="corre también los precios aunque no sea lunes")
+    sub.add_parser("pendiente")
+    a = ap.parse_args()
+    if a.cmd == "pendiente":
+        print("si" if pendiente() else "no")
+    else:
+        diario(a.simular, a.precios)
+
+
+if __name__ == "__main__":
+    main()

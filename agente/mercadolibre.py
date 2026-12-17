@@ -31,7 +31,7 @@ from datetime import datetime, timedelta, timezone
 import requests
 import yaml
 
-from . import calendario, telegram
+from . import calendario, novedades, telegram
 from .calendario import RAIZ
 
 CONFIG = yaml.safe_load((RAIZ / "config.yaml").read_text(encoding="utf-8"))
@@ -96,8 +96,10 @@ def subir(mensaje, rutas=()):
             suyo["user_id"] = mio.get("user_id")
         suyo["siguiente"] = max(suyo.get("siguiente", 1), mio.get("siguiente", 1))
         _git("reset", "-q", "--mixed", "origin/main")
+        novedades.fusionar("origin/main")  # no pisar las novedades que anotaron otros workflows
         guardar(suyo)
-        _git("add", "-A", rel, *[r for r in rutas if (RAIZ / r).exists()])
+        extra = [novedades.ARCHIVO.relative_to(RAIZ).as_posix()] if novedades.ARCHIVO.exists() else []
+        _git("add", "-A", rel, *extra, *[r for r in rutas if (RAIZ / r).exists()])
         if subprocess.run(["git", "diff", "--cached", "--quiet"]).returncode == 0:
             return _git("rev-parse", "HEAD").strip()
         _git("commit", "-q", "-m", mensaje)
@@ -686,8 +688,8 @@ def publicar(slug):
     except ErrorML as e:
         p["estado"] = "error"
         guardar(estado)
-        telegram.enviar(f"⚠️ <b>Mercado Libre no aceptó #{p['codigo']} {info['nombre']}</b>\n{e}\n\n"
-                        "No se publicó nada. Lo reviso en la rutina de la semana.")
+        novedades.anotar("falla", f"<b>Mercado Libre no aceptó #{p['codigo']} {info['nombre']}</b>\n{e}\n\n"
+                         "No se publicó nada. Lo reviso en la rutina de la semana.")
         raise
     api("POST", f"/items/{nuevo['id']}/description", json={"plain_text": texto})
     p.update({"estado": "publicado", "item_id": nuevo["id"], "link": nuevo.get("permalink", ""),
@@ -695,6 +697,8 @@ def publicar(slug):
     guardar(estado)
     f = next(x for x in p["calculo"] if x["pack"] == p["pack"])
     planilla("Publicaciones", p["codigo"], fila_publicacion(slug, p, f))
+    novedades.anotar("producto", f"Publicado en Mercado Libre: <b>{info['nombre']}</b> x{p['pack']} a {plata(f['precio'])} "
+                     f"(te quedan ~{plata(f['ganancia'])}) · <a href=\"{p['link']}\">ver aviso</a>")
     if not CFG.get("auto_publicar"):
         telegram.enviar(f"✅ <b>Publicado en Mercado Libre</b>: {item.get('title') or item.get('family_name')}\n{plata(item['price'])} · "
                     f"te quedan ~{plata(f['ganancia'])} por venta\n<a href=\"{p['link']}\">Ver publicación</a>")
@@ -737,6 +741,8 @@ def entrada(slug):
     estado["productos"][slug]["entrada"] = {"pack": n, "item_id": nuevo["id"], "link": nuevo.get("permalink", ""),
                                              "precio": f["precio"], "ganancia": f["ganancia"]}
     guardar(estado)
+    novedades.anotar("ml", f"Pack de entrada en ML: {info['nombre']} x{n} a {plata(f['precio'])} "
+                     f"· <a href=\"{nuevo.get('permalink', '')}\">ver aviso</a>")
     if not CFG.get("auto_publicar"):
         telegram.enviar(f"🆕 <b>Pack de entrada en Mercado Libre</b>: {info['nombre']} x{n} a {plata(f['precio'])} "
                     f"(te quedan ~{plata(f['ganancia'])})\n<a href=\"{nuevo.get('permalink', '')}\">Ver publicación</a>")
@@ -870,6 +876,10 @@ def reporte():
     lineas = [f"• {info_producto(f['producto'])['nombre']} {f['pack']}: {f.get('visitas_7d', '?')} visitas, "
               f"{f.get('preguntas', '?')} preguntas, {f.get('vendidos', '?')} vendidos" for f in filas]
     total = sum(f.get("visitas_7d") or 0 for f in filas)
+    top = sorted(filas, key=lambda f: -(f.get("visitas_7d") or 0))[:3]
+    novedades.anotar("reporte", f"Mercado Libre, últimos 7 días: {total} visitas, "
+                     f"{sum(f.get('preguntas') or 0 for f in filas)} preguntas, {sum(f.get('vendidos') or 0 for f in filas)} vendidos en total. "
+                     "Más vistos: " + ", ".join(f"{info_producto(f['producto'])['nombre']} {f['pack']} ({f.get('visitas_7d', 0)})" for f in top))
     if not CFG.get("auto_publicar"):
         telegram.enviar("📊 <b>Mercado Libre, últimos 7 días</b>\n" + "\n".join(lineas) + f"\n\nTotal: {total} visitas")
 
@@ -922,6 +932,8 @@ def procesar_orden(orden_id, avisar_nueva=True):
                         f"\nCobrado: {plata(o['total_amount'])} · te quedan aprox. {plata(ganancia)}\n\n"
                         f"<b>Imprimí y despachá antes del {limite.strftime('%d/%m')}</b>.\n"
                         "La etiqueta está en la app de Mercado Libre > Ventas.")
+        # al resumen va solo el producto (nada del comprador: el repo es público)
+        novedades.anotar("venta", "Venta en ML: " + " + ".join(productos), ya_avisado=True)
     print("orden procesada")
 
 
@@ -937,6 +949,7 @@ def procesar_pregunta(pregunta_id, avisar_nueva=True):
         telegram.enviar(f"❓ <b>Pregunta en Mercado Libre</b> sobre <i>{item.get('title', '')}</i>:\n"
                         f"«{q.get('text', '')}»\n\nRespondela desde la app de Mercado Libre > Preguntas "
                         "(responder rápido mejora tu reputación).")
+        novedades.anotar("pregunta", f"Pregunta en ML sobre {item.get('title', '')}", ya_avisado=True)
     print("pregunta procesada")
 
 
@@ -950,8 +963,8 @@ def procesar_aviso(item_id):
     if item.get("status") != p.get("status_ml"):
         if item.get("status") in ("paused", "closed", "under_review", "inactive"):
             motivo = ", ".join(item.get("sub_status") or []) or "sin detalle"
-            telegram.enviar(f"⚠️ <b>Tu publicación cambió a «{item['status']}»</b>: {item.get('title', '')}\n"
-                            f"Motivo: {motivo}\n<a href=\"{item.get('permalink', '')}\">Ver publicación</a>")
+            novedades.anotar("falla", f"<b>Tu publicación cambió a «{item['status']}»</b>: {item.get('title', '')}\n"
+                             f"Motivo: {motivo}\n<a href=\"{item.get('permalink', '')}\">Ver publicación</a>")
         p["status_ml"] = item.get("status")
         guardar(estado)
     print("aviso procesado")

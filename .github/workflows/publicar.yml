@@ -85,12 +85,20 @@ jobs:
           [ -z "$TELEGRAM_BOT_TOKEN" ] && exit 0
           python -m agente.telegram enviar --texto "⚠️ <b>Falló una publicación en Instagram.</b> Se reintenta en el próximo horario. Detalle: <a href=\"$URL\">ver en GitHub</a>" || true
 
+      - name: Anotar los estrenos para el resumen de Telegram
+        if: always() && steps.antes.outputs.ig != steps.despues.outputs.ig
+        continue-on-error: true
+        env:
+          ANTES: ${{ steps.antes.outputs.ig }}
+          DESPUES: ${{ steps.despues.outputs.ig }}
+        run: python -m agente.novedades estrenos "$ANTES" "$DESPUES"
+
       - name: Guardar estado del calendario
         if: always()
         run: |
           git config user.name "golfcraft3d-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add contenido/calendario.json
+          git add contenido/calendario.json contenido/novedades.jsonl 2>/dev/null || git add contenido/calendario.json
           if ! git diff --cached --quiet; then
             git commit -m "Estado de publicaciones $(date -u +'%F %H:%M') UTC"
             git pull --rebase origin "${GITHUB_REF_NAME}"
@@ -103,3 +111,20 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run tienda.yml --repo "$GITHUB_REPOSITORY" --ref main
+
+      - name: Resumen diario de Telegram (20:30) y rutina automática del negocio
+        # el cron de GitHub gratis se saltea horarios; el despertador de Apps Script corre este workflow cada
+        # 15 min, así que de paso lanzamos el resumen (una vez por día, después de las 20:30) y la rutina
+        # diaria de negocio (promos y precios, una vez por día después de las 8:00)
+        if: always() && github.event_name == 'workflow_dispatch'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git pull -q --rebase origin main || true
+          if [ "$(python -m agente.novedades pendiente)" = si ]; then
+            gh workflow run novedades.yml --repo "$GITHUB_REPOSITORY" --ref main || true
+          fi
+          if [ "$(python -m agente.negocio pendiente)" = si ]; then
+            gh workflow run negocio.yml --repo "$GITHUB_REPOSITORY" --ref main || true
+          fi
