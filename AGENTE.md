@@ -151,6 +151,64 @@ celular). Plan en `contenido/destacadas.json`. **Al planificar historias** pens�
 historia sea para una destacada puntual (Envíos, Por mayor, Carpi…), poné `destacada: <clave>` en su entrada de
 `contenido/calendario.json`; si no, se reparte sola por producto, mascota y fecha.
 
+### Aprendizaje automático (desde 18/12/2026, decisión del dueño del 17/12: "El agente aprende solo")
+
+Ciclo semanal sin intervención: **medir → etiquetar → analizar (lunes) → aplicar → avisar**, con una prueba A/B nueva
+por semana. **Nunca cambia solo las reglas del dueño:** precio mínimo y fórmula de precios, Carpi (portada de todos los
+carruseles y ≥1 de cada 3 reels), identidad visual (logo, verde #016040, crema, tipografías), licencias, foco en golf y
+publicidad paga.
+
+1. **Medir (`agente/metricas.py`, todos los días en `negocio.yml`)** → `contenido/metricas.json` (público: solo números,
+   **nunca datos personales**). Por cada post, reel e historia publicados: de `graph.instagram.com` con el mismo
+   `IG_ACCESS_TOKEN` (solo lectura) alcance, me gusta, comentarios, guardados, compartidas, vistas y, en los reels,
+   tiempo medio y **retención** (tiempo medio / duración del mp4). Posts y reels se miden 8 días; las historias, solo
+   mientras están en línea (24 h). Por producto de ML: visitas 7 d, preguntas y ventas (de `ml-reporte.json`). Web:
+   **clics en "Pedir por WhatsApp"** por producto (`wa-<slug>`, `wa-general`, `wa-combo`) con un contador público y
+   anónimo (abacus.jasoncameron.dev, namespace `golfcraft3d-web`: un número por clave, sin cookies ni datos del visitante;
+   el script está al final de `agente/plantillas/tienda.html` y nunca frena el clic).
+   - **Permiso de insights:** alcance, guardados, compartidas y retención necesitan `instagram_business_manage_insights`.
+     `python -m agente.metricas probar` lo prueba; si falta, se miden igual me gusta y comentarios, queda en
+     `metricas.json > permisos` y sale una novedad con los pasos para el dueño (`PASOS_PERMISO` en `metricas.py`).
+2. **Etiquetar (`agente/etiquetas.py`).** Cada pieza: formato, plantilla (portada del carrusel; en reels `en-uso`,
+   `ia` o `carpi-ia`), colores, fondo, título, atmósfera, edición (transición, movimiento, textos, ritmo), música,
+   ambiente, **gancho** (tipo de la 1ª línea del caption: pregunta, dato, invitación o situación), hora y franja, día,
+   Carpi, voz, producto, **categoría** (`info.yaml > categoria`: entrenamiento | accesorio | regalo | decoracion; en un
+   producto nuevo, completala), temporada y rama de la prueba A/B. `planificar.py` las guarda en cada entrada nueva del
+   calendario (`etiquetas`); las viejas se deducen. `python -m agente.etiquetas <id>` las muestra.
+3. **Analizar los lunes (`agente/aprendizaje.py`).** Rendimiento de cada pieza contra la mediana de su formato (60 días):
+   alcance + interacción (me gusta + 2·comentarios + 3·guardados + 3·compartidas, por alcance) + retención en reels; sin
+   insights, me gusta + 2·comentarios. Compara cada etiqueta y algunas combinaciones (plantilla + gancho, plantilla +
+   colores, atmósfera + ritmo) contra el resto en escala logarítmica: **< 3 piezas = sin datos; ≥ 3 = provisoria; ≥ 6 por
+   lado y diferencia > 2 errores estándar = firme.** El peso se encoge según la muestra (n/(n+6)), a mitad de camino si
+   es provisoria, y queda entre 0,6 y 1,6 (nunca descarta una opción). También resume ML por categoría y los clics de la
+   web. Escribe `contenido/aprendizajes.json` (pesos, horarios, conclusiones, prueba, historial),
+   `contenido/aprendizajes.md` y `Aprendizajes.md` en la bóveda (si `GH_PAT` llega al repo privado; si no, copialo vos
+   en la rutina del lunes).
+4. **Aplicar.** Solo lo de `AJUSTABLES`:
+   - `planificar.py` → `disenio.elegir_tema(..., pesos, forzar)`: elige más seguido la portada, el fondo, la tipografía
+     y los colores que rinden (siempre entre los permitidos y sin repetir lo de ayer);
+   - `edicion.py`: prefiere transiciones, movimientos, textos y ritmos que rinden, sin repetir la combinación del reel
+     anterior, y saca de la rotación las pistas con peso < 0,8 si hay otras;
+   - **horarios:** `aprendizajes.json > horarios` pisa `config.yaml > horarios` (post, reel) solo con una conclusión
+     **firme**. La cadencia de reels (`cadencia.py`, 09:00/19:00 cada 36 h) es regla del dueño: se informa, no se cambia.
+   - Lo que es «informa» (categoría, gancho, Carpi, voz, día, ML) lo usás vos al planificar y elegir productos, **dentro
+     de las reglas** (ej. más entrenamiento si rinde; decoración y regalos nunca más de 1 de cada 4).
+5. **Prueba A/B semanal** (`aprendizajes.json > prueba`, catálogo `PRUEBAS` en `aprendizaje.py`): arranca el primer día
+   sin planificar y dura 7 días; rama A los días pares desde el inicio, B los impares (en reels, por orden de reel).
+   `planificar.py` la aplica sola (portada, fondo, título u horario del post) y la anota en `etiquetas.prueba`;
+   `edicion.py` en las de reels. **Si la prueba es de gancho (`aplica: rutina`), al escribir el plan arrancá el caption
+   de cada día con el tipo de su rama** (`python -m agente.aprendizaje rama <fecha>`); si no coincide, `planificar.py`
+   avisa y ese día no cuenta. El lunes siguiente se evalúa (las de las últimas 3 semanas se reevalúan con datos nuevos)
+   y se elige otra (la menos probada, salteando las que ya tienen conclusión firme).
+6. **Avisar.** El análisis del lunes anota una novedad `aprendizaje` ("Aprendí X, por eso cambio Y", resultado de la
+   prueba anterior y la nueva) que sale en el Telegram de las 20:30. El panel muestra la tarjeta **"Lo que aprendió el
+   agente"** (documento `panel/aprendizajes`, lo arma `python -m agente.panel armar`).
+- **En la rutina del lunes:** leé `contenido/aprendizajes.md`, copialo a la bóveda como `Aprendizajes.md` si el
+  workflow no pudo, y usá las conclusiones «informa» para elegir productos. **En la del miércoles:** antes de escribir el
+  plan, `python -m agente.aprendizaje prueba` (si es de gancho, respetá la rama de cada día). Para forzar todo ya:
+  `negocio.yml` con `accion=aprender` (mide y analiza sin tocar promos, precios ni reels); `accion=simular` lo corre sin
+  guardar. Un día puede fijar su hora de post con `hora_post: "19:30"` en el plan.
+
 ### Panel del dueño (desde 17/12/2026, pedido del dueño): ver, verificar y subir diseños propios
 
 **Panel:** https://claude.ai/artifact/L66djZPVVXBrujH1i7nDnH (Artifact privado de claude.ai; solo lo abre el dueño).
@@ -354,6 +412,8 @@ El dueño ve los productos y las publicaciones "realmente muy feos". Desde ahora
 8. **Innovar y evolucionar.** Cada semana, antes de planificar, mirá qué funcionó (alcance, likes, ventas,
    preguntas) y qué no, probá al menos **una idea nueva** (formato, tipo de producto, estilo de foto, gancho)
    y anotá en la bóveda (Resultados) qué se probó y qué se aprendió, para repetir lo que anda y dejar lo que no.
+   Desde el 18/12/2026 la medición, el análisis, los pesos y la prueba A/B semanal son automáticos (ver
+   "Aprendizaje automático"): partí de `contenido/aprendizajes.md`.
 9. **Todo esto vale igual para Mercado Libre y la web**, no solo para Instagram: la primera foto del aviso de
    ML (`agente/fotos_ml.py`) y de la tarjeta de la tienda (`agente/tienda.py`) es el producto en uso (o la foto
    real del dueño), con la misma calidad, variedad y estética de temporada; los clips con IA también van a la

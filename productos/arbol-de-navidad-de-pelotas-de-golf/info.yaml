@@ -151,3 +151,4 @@ ficha:
   publico: El golfista que colecciona pelotas; regalo de Navidad.
   ocasion: Navidad y fiestas; el resto del año, exhibidor.
 uso_dificil_en_foto: false
+categoria: decoracion  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)

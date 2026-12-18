@@ -3141,6 +3141,18 @@
       "cierre": "dividido",
       "combo": 3,
       "claro": 6
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "caja-de-regalo-para-3-pelotas-de-golf",
+      "categoria": "regalo",
+      "hora": "10:00",
+      "franja": "manana",
+      "dia": "miercoles",
+      "temporada": "navidad",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "navideno"
     }
   },
   {
@@ -3167,6 +3179,22 @@
       "cierre": "dividido",
       "combo": 3,
       "claro": 6
+    },
+    "etiquetas": {
+      "formato": "post",
+      "producto": "caja-de-regalo-para-3-pelotas-de-golf",
+      "categoria": "regalo",
+      "hora": "12:30",
+      "franja": "mediodia",
+      "dia": "miercoles",
+      "temporada": "navidad",
+      "gancho": "situacion",
+      "plantilla": "revista",
+      "fondo": "puntos",
+      "titulo": "impacto",
+      "colores": "vino-nieve-dorado",
+      "carpi": true,
+      "atmosfera": "navideno"
     }
   },
   {
@@ -3188,6 +3216,18 @@
       "cierre": "dividido",
       "combo": 3,
       "claro": 6
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "general",
+      "categoria": "general",
+      "hora": "16:00",
+      "franja": "tarde",
+      "dia": "miercoles",
+      "temporada": "navidad",
+      "plantilla": "texto",
+      "carpi": true,
+      "atmosfera": "navideno"
     }
   },
   {
@@ -3209,6 +3249,18 @@
       "cierre": "dividido",
       "combo": 3,
       "claro": 6
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "caja-de-regalo-para-3-pelotas-de-golf",
+      "categoria": "regalo",
+      "hora": "20:30",
+      "franja": "noche",
+      "dia": "miercoles",
+      "temporada": "navidad",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "navideno"
     }
   }
 ]

@@ -51,3 +51,4 @@ en_uso:
   - 200
   - 2400
   - 3200
+categoria: entrenamiento  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)

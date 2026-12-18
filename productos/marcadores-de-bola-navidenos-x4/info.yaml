@@ -126,3 +126,4 @@ ficha:
   publico: Cualquier golfista; regalo chico de amigo invisible.
   ocasion: Navidad y fiestas; todo el año en otros motivos.
 uso_dificil_en_foto: false
+categoria: regalo  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)

@@ -57,3 +57,4 @@ en_uso:
   - 2400
   - 3200
 palabra: "COLECCIÓN"
+categoria: decoracion  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)

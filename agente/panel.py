@@ -187,8 +187,17 @@ def armar(hoy=None):
     meta = {"actualizado": datetime.now(ARG).strftime("%Y-%m-%d %H:%M"), "hoy": hoy.isoformat(),
             "commit": _git("rev-parse", "--short", "HEAD"),
             "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"}
+    # ---- Lo que aprendió el agente (agente/aprendizaje.py) ----
+    apr = _json("contenido/aprendizajes.json", {})
+    doc_aprendizajes = {"fecha": apr.get("fecha"), "piezas_medidas": apr.get("piezas_medidas", 0),
+                        "permiso_insights": apr.get("permiso_insights"),
+                        "conclusiones": [{k: c.get(k) for k in ("texto", "estado", "aplica")}
+                                         for c in (apr.get("conclusiones") or [])[:8]],
+                        "cambios": (apr.get("cambios") or [])[:6],
+                        "prueba": {k: (apr.get("prueba") or {}).get(k) for k in ("que", "desde", "hasta", "a", "b")}
+                        if apr.get("prueba") else None}
     docs = {"meta": meta, "hoy": doc_hoy, "contenido": doc_contenido, "ventas": doc_ventas,
-            "precios": doc_precios, "creditos": doc_creditos}
+            "precios": doc_precios, "creditos": doc_creditos, "aprendizajes": doc_aprendizajes}
     return docs, list(dict.fromkeys(quiero))
 
 

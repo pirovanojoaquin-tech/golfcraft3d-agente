@@ -143,3 +143,4 @@ ficha:
   publico: Golfista habitual que quiere ordenar y lucir sus palos; regalo para el golfista de la casa.
   ocasion: Todo el año; regalo de Navidad y Día del Padre.
 uso_dificil_en_foto: false
+categoria: decoracion  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)

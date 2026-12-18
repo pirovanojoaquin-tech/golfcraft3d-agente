@@ -122,3 +122,4 @@ ficha:
   publico: Golfista que practica putt en casa; regalo para el que entrena.
   ocasion: Vacaciones y fiestas (edición bastón de caramelo), todo el año en otros colores.
 uso_dificil_en_foto: true
+categoria: entrenamiento  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)

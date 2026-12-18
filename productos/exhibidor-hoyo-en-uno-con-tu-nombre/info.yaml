@@ -42,3 +42,4 @@ colores_png:
 - rojo
 - amarillo
 palabra: "HOYO EN UNO"
+categoria: regalo  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)

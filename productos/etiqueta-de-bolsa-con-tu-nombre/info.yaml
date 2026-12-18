@@ -59,3 +59,4 @@ en_uso:
   - 1340
   - 1600
 palabra: "BOLSA"
+categoria: accesorio  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)

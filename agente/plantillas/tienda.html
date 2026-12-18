@@ -807,6 +807,15 @@ const obs = new IntersectionObserver(es => es.forEach(e => {
 document.querySelectorAll(".carta, .aparecer").forEach((el, i) => {
   if (el.classList.contains("carta")) el.style.transitionDelay = `${(i % 4) * 80}ms`; obs.observe(el);
 });
+
+// ---------- contador anónimo de clics en WhatsApp (aprendizaje del agente: agente/metricas.py) ----------
+// Suma 1 a un número público por producto (sin cookies ni datos del visitante). Nunca frena el clic.
+document.addEventListener("click", ev => {
+  const a = ev.target.closest && ev.target.closest('a[href*="wa.me"]');
+  if (!a) return;
+  const clave = ("wa-" + (a.id === "p-wa" && slides[actual] ? slides[actual].slug : a.id === "flotante" ? "general" : "combo")).slice(0, 64);
+  try { fetch(`https://abacus.jasoncameron.dev/hit/golfcraft3d-web/${clave}`, { mode: "no-cors", keepalive: true }).catch(() => {}); } catch (e) {}
+}, true);
 </script>
 </body>
 </html>

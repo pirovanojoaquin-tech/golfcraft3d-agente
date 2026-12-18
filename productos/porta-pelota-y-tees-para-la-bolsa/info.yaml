@@ -60,3 +60,4 @@ en_uso:
   - 1600
 problema: "Revolver el fondo de la bolsa buscando un tee y una pelota en cada salida."
 palabra: "TEES"
+categoria: accesorio  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)

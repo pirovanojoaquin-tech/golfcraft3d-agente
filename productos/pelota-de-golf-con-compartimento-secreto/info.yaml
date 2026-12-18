@@ -34,3 +34,4 @@ colores_png:
 - rojo
 - azul
 ml_categoria: MLA1347
+categoria: regalo  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)

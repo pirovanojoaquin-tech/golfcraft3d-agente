@@ -57,3 +57,4 @@ en_uso:
   - 1600
 ml_categoria: MLA1345
 palabra: "INICIAL"
+categoria: regalo  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)

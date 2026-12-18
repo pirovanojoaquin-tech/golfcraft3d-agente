@@ -33,3 +33,4 @@ colores_png:
 - negro
 - azul
 - verde
+categoria: accesorio  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)

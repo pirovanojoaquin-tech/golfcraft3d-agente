@@ -265,13 +265,36 @@ def temas_previos(items, fecha):
     return [i["estilo"] for i in previos[-6:]]
 
 
+DIM_TEMA = {"plantilla": "portada", "fondo": "fondo", "titulo": "titulo"}  # dimensión de la prueba A/B -> clave del tema
+
+
+def aprendido():
+    """Aprendizaje automático (contenido/aprendizajes.json): pesos, horarios aprendidos y prueba A/B de la semana."""
+    from . import aprendizaje
+    return aprendizaje.cargar()
+
+
+def prueba_del_dia(apr, fecha, formato="post"):
+    from . import aprendizaje
+    return aprendizaje.rama(fecha, formato, apr)
+
+
+def etiquetas_historia(h):
+    con_carpi = h["tipo"] == "foto" and h.get("pose", "senala") not in (False, "no") or bool(h.get("carpi")) \
+        or bool(h.get("mascota"))
+    return {"plantilla": "producto" if h.get("producto") else "texto", "carpi": con_carpi}
+
+
 def procesar(plan, reemplazar=False, desde=None, hasta=None):
+    from . import etiquetas
     items = calendario.cargar()
+    apr = aprendido()
+    pesos_post = (apr.get("pesos") or {}).get("post") or {}
     if desde:  # rehacer solo desde una fecha (los días anteriores del plan quedan como están)
         plan = dict(plan, dias=[d for d in plan["dias"] if str(d["fecha"]) >= desde])
     if hasta:  # ... y hasta otra (los siguientes también quedan como están)
         plan = dict(plan, dias=[d for d in plan["dias"] if str(d["fecha"]) <= hasta])
-    horarios = CONFIG["horarios"]
+    horarios = dict(CONFIG["horarios"], **(apr.get("horarios") or {}))  # horarios aprendidos (solo conclusiones firmes)
     nuevos = []
     anteriores = None
     for dia in plan["dias"]:
@@ -280,7 +303,9 @@ def procesar(plan, reemplazar=False, desde=None, hasta=None):
         rel = lambda p: p.relative_to(RAIZ).as_posix()
         if anteriores is None:
             anteriores = temas_previos(items, fecha)
-        tema = disenio.elegir_tema(fecha, anteriores)
+        ab = prueba_del_dia(apr, fecha, "post")
+        forzar = {DIM_TEMA[ab["dimension"]]: ab["valor"]} if ab and ab["dimension"] in DIM_TEMA else None
+        tema = disenio.elegir_tema(fecha, anteriores, pesos_post, forzar)
         tema.update(dia.get("estilo") or {})
         if anteriores and all(tema.get(k) == anteriores[-1].get(k) for k in ("portada", "combo")):
             sys.exit(f"{fecha}: el estilo fijado repite la portada y los colores del día anterior")
@@ -295,12 +320,33 @@ def procesar(plan, reemplazar=False, desde=None, hasta=None):
             rutas = []
             for n, s in enumerate(p["slides"], 1):
                 rutas.append(rel(disenio.guardar(render_slide(s, p.get("producto")), carpeta / f"post-{n}.jpg")))
-            nuevos.append({
+            entrada = {
                 "id": f"{fecha}-post", "fecha": fecha, "hora": horarios["post"],
                 "tipo": "CAROUSEL" if len(rutas) > 1 else "IMAGE",
                 "producto": p.get("producto"), "imagenes": rutas,
                 "caption": armar_caption(p["caption"]), "estado": "pendiente", "estilo": estilo,
-            })
+            }
+            # prueba A/B de la semana (AGENTE.md > Aprendizaje automático): la rama del día queda en las etiquetas
+            prueba = None
+            if ab and ab["dimension"] == "hora" and not dia.get("hora_post"):
+                entrada["hora"] = ab["valor"]
+                prueba = ab
+            elif ab and ab["dimension"] in DIM_TEMA and tema.get(DIM_TEMA[ab["dimension"]]) == ab["valor"]:
+                prueba = ab
+            elif ab and ab["dimension"] == "gancho":
+                if etiquetas.gancho(entrada["caption"]) == ab["valor"]:
+                    prueba = ab
+                else:
+                    print(f"Aviso {fecha}: prueba A/B {ab['id']}: hoy el caption tendría que arrancar con "
+                          f"{ab['valor']} (rama {ab['rama'].upper()}); no cuenta para la prueba.", file=sys.stderr)
+            elif ab:
+                print(f"Aviso {fecha}: la prueba A/B {ab['id']} no se pudo aplicar hoy (repetía lo de ayer o el plan "
+                      "fija ese estilo).", file=sys.stderr)
+            if dia.get("hora_post"):
+                entrada["hora"] = str(dia["hora_post"])
+            entrada["etiquetas"] = etiquetas.para_nueva(entrada, {
+                "prueba": f"{prueba['id']}:{prueba['rama']}" if prueba else None, "carpi": True})
+            nuevos.append(entrada)
 
         if "reel" in dia:
             # reel del producto del día: acá solo se agenda; el video lo arma `python -m agente.reel --plan <plan>`
@@ -308,19 +354,25 @@ def procesar(plan, reemplazar=False, desde=None, hasta=None):
             rl = dia["reel"]
             slug = rl.get("producto") or dia.get("post", {}).get("producto")
             producto(slug)
-            nuevos.append({
+            entrada = {
                 "id": f"{fecha}-reel", "fecha": fecha, "hora": rl.get("hora") or horarios.get("reel", "19:00"), "tipo": "REEL",
                 "producto": slug, "imagenes": [rel(carpeta / "reel.mp4")],
                 "caption": armar_caption(rl.get("caption") or dia["post"]["caption"]), "estado": "pendiente",
-            })
+            }
+            entrada["etiquetas"] = etiquetas.para_nueva(entrada, {
+                "gancho": etiquetas.gancho(rl.get("gancho")) or None, "atmosfera": rl.get("atmosfera"),
+                "plantilla": "ia" if rl.get("ia") else "en-uso", "carpi": False, "voz": False})
+            nuevos.append(entrada)
 
         for n, h in enumerate(dia.get("historias", []), 1):
             ruta = rel(disenio.guardar(render_historia(h), carpeta / f"historia-{n}.jpg"))
-            nuevos.append({
+            entrada = {
                 "id": f"{fecha}-historia-{n}", "fecha": fecha, "hora": horarios[f"historia-{n}"],
                 "tipo": "STORY", "producto": h.get("producto"), "imagenes": [ruta],
                 "estado": "pendiente", "estilo": estilo,
-            })
+            }
+            entrada["etiquetas"] = etiquetas.para_nueva(entrada, etiquetas_historia(h))
+            nuevos.append(entrada)
 
     ids_nuevos = {n["id"] for n in nuevos}
     choques = [i["id"] for i in items if i["id"] in ids_nuevos]

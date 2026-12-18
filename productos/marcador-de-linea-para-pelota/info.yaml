@@ -37,3 +37,4 @@ colores_png:
 - amarillo
 problema: "Dibujar la línea de la pelota a mano alzada y que salga torcida."
 palabra: "MARCA"
+categoria: accesorio  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)

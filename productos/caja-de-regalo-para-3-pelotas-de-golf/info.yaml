@@ -141,3 +141,4 @@ ficha:
   publico: Quien regala a un golfista; regalo de último momento.
   ocasion: Navidad, amigo invisible, cumpleaños.
 uso_dificil_en_foto: false
+categoria: regalo  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)

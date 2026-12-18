@@ -36,3 +36,4 @@ colores_png:
 - amarillo
 problema: "El putter se abre o se cierra en el golpe y la bola sale torcida."
 palabra: "LÍNEA"
+categoria: entrenamiento  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)

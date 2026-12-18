@@ -59,3 +59,4 @@ en_uso:
   - 3185
 problema: "Los putts cortos se quedan cortos: en el living no tenés presión y en la cancha no entran."
 palabra: "PUTT"
+categoria: entrenamiento  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)

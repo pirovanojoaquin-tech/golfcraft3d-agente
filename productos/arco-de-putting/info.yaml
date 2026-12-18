@@ -35,3 +35,4 @@ colores_png:
 - rojo
 - azul
 palabra: "PUTT"
+categoria: entrenamiento  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)

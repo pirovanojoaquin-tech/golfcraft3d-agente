@@ -36,3 +36,4 @@ colores_png:
 - azul
 ml_categoria: MLA2550
 palabra: "VARILLAS"
+categoria: entrenamiento  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)

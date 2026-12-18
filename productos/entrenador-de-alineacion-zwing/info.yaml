@@ -42,3 +42,4 @@ colores_png:
 - blanco
 - rojo
 - azul
+categoria: entrenamiento  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)

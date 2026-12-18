@@ -60,3 +60,4 @@ en_uso:
   - 1600
 problema: "Dejar los palos tirados en el pasto mojado del green, y olvidarlos ahí."
 palabra: "GREEN"
+categoria: accesorio  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)

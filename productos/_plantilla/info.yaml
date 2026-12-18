@@ -10,3 +10,4 @@ personalizable: "Inicial, nombre o logo; colores a elección"
 precio: null          # ej: 8500 — si queda en null, el agente dice "consultá por DM"
 destacado: false      # true = aparece más seguido
 notas: ""             # cualquier dato útil para los textos (medidas, material, uso)
+categoria: entrenamiento  # entrenamiento | accesorio | regalo | decoracion (la usa el aprendizaje automático)

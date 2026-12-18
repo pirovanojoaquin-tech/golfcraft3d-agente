@@ -61,3 +61,4 @@ en_uso:
   - 3185
 problema: "No tener control de la distancia en los putts largos: te pasás o te quedás corto."
 palabra: "METROS"
+categoria: entrenamiento  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)

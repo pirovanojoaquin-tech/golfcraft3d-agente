@@ -5,6 +5,8 @@ name: Negocio automático
 # - lunes: precios según filamento en Mercado Libre + inflación (agente/precios.py), destacadas de Instagram y
 #   resumen de créditos de ElevenLabs (agente/creditos.py); todos los días, alerta si queda menos del 20 %.
 # - todos los días: foto de datos del panel del dueño (agente/panel.py -> contenido/panel.json).
+# - todos los días: métricas de IG/ML/web (agente/metricas.py); lunes: aprendizaje semanal (agente/aprendizaje.py,
+#   contenido/aprendizajes.json + .md, y Aprendizajes.md en la bóveda si GH_PAT llega a golfcraft3d-cerebro).
 # Todo lo que cambia va a contenido/novedades.jsonl y sale en el resumen de Telegram de las 20:30.
 # Respaldo: publicar.yml (lo despierta el Apps Script cada 15 min) la lanza si hoy no corrió.
 
@@ -14,7 +16,7 @@ on:
   workflow_dispatch:
     inputs:
       accion:
-        description: "diario | precios (fuerza precios aunque no sea lunes) | simular"
+        description: "diario | precios (fuerza precios aunque no sea lunes) | aprender (métricas + aprendizaje ya) | simular"
         required: false
         default: diario
 
@@ -35,6 +37,7 @@ jobs:
       ML_REFRESH_TOKEN: ${{ secrets.ML_REFRESH_TOKEN }}
       ML_ACCESS_TOKEN: ${{ secrets.ML_ACCESS_TOKEN }}
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}   # métricas de Instagram (solo lectura)
       GH_TOKEN: ${{ secrets.GH_PAT }}
       ACCION: ${{ inputs.accion || 'diario' }}
     steps:
@@ -47,11 +50,21 @@ jobs:
 
       - run: pip install -r requirements.txt
 
+      - name: Bóveda privada (para escribir Aprendizajes.md; si el token no llega, sigue sin ella)
+        continue-on-error: true
+        run: |
+          if git clone --depth 1 "https://x-access-token:${GH_TOKEN}@github.com/pirovanojoaquin-tech/golfcraft3d-cerebro.git" "$RUNNER_TEMP/cerebro"; then
+            echo "BOVEDA=$RUNNER_TEMP/cerebro" >> "$GITHUB_ENV"
+          else
+            echo "Sin acceso a la bóveda: Aprendizajes.md queda solo en contenido/aprendizajes.md"
+          fi
+
       - name: Rutina
         run: |
           case "$ACCION" in
             precios) python -m agente.negocio diario --precios ;;
-            simular) python -m agente.negocio diario --simular --precios ;;
+            aprender) python -m agente.negocio aprender ;;
+            simular) python -m agente.negocio diario --simular --precios --aprender ;;
             *) python -m agente.negocio diario ;;
           esac
 
@@ -61,7 +74,7 @@ jobs:
         run: python -m agente.panel armar
 
       - name: Reels de Carpi pendientes (con voz si hay saldo; si no, sin voz)
-        if: env.ACCION != 'simular'
+        if: env.ACCION != 'simular' && env.ACCION != 'aprender'
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}  # opcional: sin él, si falta la voz sale sin voz
         run: |
@@ -76,7 +89,8 @@ jobs:
         run: |
           git config user.name "golfcraft3d-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for f in contenido/negocio.json contenido/promos.json contenido/precios.json contenido/novedades.jsonl \
+          for f in contenido/metricas.json contenido/aprendizajes.json contenido/aprendizajes.md \
+                   contenido/negocio.json contenido/promos.json contenido/precios.json contenido/novedades.jsonl \
                    contenido/mercadolibre.json contenido/destacadas.json contenido/creditos.json contenido/media/destacadas contenido/panel.json \
                    contenido/calendario.json contenido/media/*/reel.mp4 contenido/media/*/reel.musica.txt \
                    assets/mascota/reels/*/voz.mp3 assets/mascota/reels/*/palabras.json \
@@ -89,6 +103,18 @@ jobs:
               git pull --rebase origin main && git push origin HEAD:main && break
               sleep $((i * 5))
             done
+          fi
+
+      - name: Aprendizajes a la bóveda privada
+        if: success() && env.ACCION != 'simular' && env.BOVEDA
+        continue-on-error: true
+        run: |
+          cd "$BOVEDA"
+          if [ -f Aprendizajes.md ] && [ -n "$(git status --porcelain Aprendizajes.md)" ]; then
+            git config user.name "golfcraft3d-bot"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add Aprendizajes.md && git commit -m "Aprendizajes $(date -u +'%F')"
+            for i in 1 2 3; do git pull --rebase && git push && break; sleep $((i * 5)); done
           fi
 
       - name: Telegram que esperaban el push (portada de la destacada nueva)

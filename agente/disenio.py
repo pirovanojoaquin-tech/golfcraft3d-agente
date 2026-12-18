@@ -214,12 +214,18 @@ def tema_marca():
             "cierre": "centro", "combo": 0, "claro": 1}
 
 
-def elegir_tema(fecha, anteriores=()):
+def elegir_tema(fecha, anteriores=(), pesos=None, forzar=None):
     """Tema visual del día. `anteriores`: temas de los días previos (el último es el de ayer).
 
     Nunca repite con el día anterior la portada, la combinación de colores, el fondo, la tipografía ni el cierre,
     y evita las portadas de los últimos 4 días. Es determinístico por fecha (rehacer un plan da lo mismo).
+    `pesos` (aprendizaje automático, `contenido/aprendizajes.json > pesos > post`): {dimension: {valor: peso}} con
+    dimension = plantilla | fondo | titulo | colores; entre las opciones permitidas elige más seguido las que rinden
+    mejor (nunca descarta ninguna). `forzar`: {portada|fondo|titulo: valor} de la prueba A/B del día; se respeta
+    solo si no repite lo de ayer.
     """
+    pesos = pesos or {}
+    clave_peso = {"portada": "plantilla", "fondo": "fondo", "titulo": "titulo", "cierre": "cierre"}
     fecha = fecha if isinstance(fecha, dt.date) else dt.date.fromisoformat(str(fecha))
     temp = temporada(fecha)
     combos = _combos(temp)
@@ -228,8 +234,15 @@ def elegir_tema(fecha, anteriores=()):
     recientes = [a.get("portada") for a in anteriores[-4:]]
 
     def elegir(opciones, clave, evitar=()):
+        if forzar and forzar.get(clave) in opciones and forzar[clave] != ayer.get(clave):
+            return forzar[clave]
         libres = [o for o in opciones if o != ayer.get(clave) and o not in evitar] or \
                  [o for o in opciones if o != ayer.get(clave)] or list(opciones)
+        p = pesos.get(clave_peso.get(clave, clave)) or {}
+        if clave == "combo" and pesos.get("colores"):
+            p = {i: pesos["colores"].get(combos[i]["nombre"], 1.0) for i in libres}
+        if p:
+            return rnd.choices(libres, weights=[float(p.get(o, 1.0)) for o in libres])[0]
         return rnd.choice(libres)
 
     oscuros = [i for i, c in enumerate(combos) if not _claro(c["fondo"])]

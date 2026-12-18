@@ -51,6 +51,7 @@ TIPOS = {
     "web": ("Web", "🌐"),
     "ml": ("Mercado Libre", "🟡"),
     "instagram": ("Instagram", "📸"),
+    "aprendizaje": ("Lo que aprendí (y qué cambio)", "🧠"),
     "reporte": ("Reportes", "📊"),
     "otro": ("Otros", "•"),
 }

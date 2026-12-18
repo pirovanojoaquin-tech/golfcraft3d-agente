@@ -38,3 +38,4 @@ colores_png:
 ml_categoria: MLA2550
 problema: "Practicás el swing sin una referencia y no te das cuenta de que salís del plano."
 palabra: "SWING"
+categoria: entrenamiento  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)

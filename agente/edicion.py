@@ -97,8 +97,30 @@ def clave(e):
     return f"{e['transicion']}+{e['movimiento']}+{e['textos']}+{e['ritmo']}"
 
 
+def aprendido(reel_id=None):
+    """Pesos de los reels y rama de la prueba A/B (contenido/aprendizajes.json, AGENTE.md > Aprendizaje automático)."""
+    try:
+        from . import aprendizaje
+        apr = aprendizaje.cargar()
+    except Exception:
+        return {}, None
+    pesos = (apr.get("pesos") or {}).get("reel") or {}
+    ab = None
+    p = apr.get("prueba")
+    item = next((i for i in calendario.cargar() if i["id"] == reel_id), None) if reel_id else None
+    if p and p.get("formato") == "reel" and item and p["desde"] <= item["fecha"] <= p["hasta"]:
+        en_prueba = sorted(i["id"] for i in calendario.cargar() if i.get("tipo") == "REEL"
+                           and p["desde"] <= i["fecha"] <= p["hasta"])
+        ab = aprendizaje.rama(item["fecha"], "reel", apr, indice=en_prueba.index(reel_id))
+    return pesos, ab
+
+
 def elegir(atmosfera=None, reel_id=None, preferida=None):
-    """Combinación de edición + música para un reel, distinta de la del reel anterior."""
+    """Combinación de edición + música para un reel, distinta de la del reel anterior.
+
+    Aprendizaje automático: entre las combinaciones permitidas por la atmósfera, prefiere las transiciones,
+    movimientos, textos y ritmos que mejor rindieron (pesos de contenido/aprendizajes.json) sin repetir nunca la
+    combinación del reel anterior; si hay una prueba A/B de reels, fija la rama que le toca a este reel."""
     atm = normal(atmosfera)
     a = ATMOSFERAS[atm]
     previos = reels_previos(reel_id)
@@ -106,18 +128,32 @@ def elegir(atmosfera=None, reel_id=None, preferida=None):
     ant_e = ant["edicion"] if ant else {}
     combos = [dict(atmosfera=atm, transicion=t, movimiento=m, textos=x, ritmo=r)
               for t, m, x, r in itertools.product(a["transiciones"], a["movimientos"], a["textos"], a["ritmo"])]
+    pesos, ab = aprendido(reel_id)
+    if ab and ab["dimension"] in ("transicion", "movimiento", "textos", "ritmo"):
+        forzadas = [c for c in combos if c[ab["dimension"]] == ab["valor"]]
+        if forzadas:
+            combos = forzadas
+        else:
+            ab = None
     usadas = [clave(i["edicion"]) for i in previos if i.get("edicion")]
     semilla = reel_id or ""
 
-    def puntaje(c):  # menos coincidencias con el anterior, después lo menos usado, después variedad por semilla
+    def bono(c):  # suma de log(peso) de lo aprendido (0 = sin datos)
+        import math
+        return sum(math.log(float((pesos.get(k) or {}).get(c[k], 1.0))) for k in ("transicion", "movimiento", "textos", "ritmo"))
+
+    def puntaje(c):  # nunca la del anterior; menos coincidencias; lo que mejor rinde y lo menos usado; semilla
         iguales = sum(c[k] == ant_e.get(k) for k in ("transicion", "movimiento", "textos", "ritmo"))
         h = int(hashlib.md5((semilla + clave(c)).encode()).hexdigest(), 16) % 1000
-        return (clave(c) == clave(ant_e) if ant_e else False, iguales, usadas.count(clave(c)), h)
+        return (clave(c) == clave(ant_e) if ant_e else False, iguales,
+                round(0.15 * usadas.count(clave(c)) - bono(c), 3), h)
 
     e = min(combos, key=puntaje)
     e["transiciones"] = _rotar(a["transiciones"], e["transicion"])
     e["movimientos"] = _rotar(a["movimientos"], e["movimiento"])
-    e["musica"] = elegir_musica(atm, preferida, previos)
+    e["musica"] = elegir_musica(atm, preferida, previos, pesos.get("musica"))
+    if ab:
+        e["prueba"] = f"{ab['id']}:{ab['rama']}"
     return e
 
 
@@ -126,7 +162,7 @@ def _rotar(lista, primero):
     return lista[i:] + lista[:i]
 
 
-def elegir_musica(atmosfera, preferida=None, previos=None):
+def elegir_musica(atmosfera, preferida=None, previos=None, pesos=None):
     previos = reels_previos() if previos is None else previos
     ultima = next((i.get("musica") for i in reversed(previos) if i.get("musica")), None)
     existe = lambda m: (MUSICA_DIR / f"{m}.mp3").exists()  # noqa: E731
@@ -135,6 +171,8 @@ def elegir_musica(atmosfera, preferida=None, previos=None):
     usos = [i.get("musica") for i in previos]
     pool = [m for m in MUSICA[normal(atmosfera)] if m != ultima and existe(m)] or \
         [m.stem for m in sorted(MUSICA_DIR.glob("*.mp3")) if m.stem != ultima]
+    # aprendizaje: las pistas que rindieron claramente peor quedan afuera si hay otras
+    pool = [m for m in pool if float((pesos or {}).get(m, 1.0)) >= 0.8] or pool
     # la menos usada últimamente
     return min(pool, key=lambda m: (max((k for k, u in enumerate(usos) if u == m), default=-1), pool.index(m)))
 
@@ -158,6 +196,8 @@ def registrar(reel_id, e, ambiente=None, extra=None):
         if i["id"] == reel_id:
             i["edicion"] = {k: e[k] for k in ("atmosfera", "transicion", "movimiento", "textos", "ritmo")}
             i["musica"] = e["musica"]
+            if e.get("prueba"):  # rama de la prueba A/B (aprendizaje automático)
+                i.setdefault("etiquetas", {})["prueba"] = e["prueba"]
             if ambiente:
                 i["ambiente"] = ambiente
             i.update(extra or {})
