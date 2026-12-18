@@ -1041,8 +1041,8 @@ def alfombra(obj, textura="fondos/hoyo-cenital.jpg", ancho_textura_mm=1500, desp
                       (0, 0, 0), (0, 0, 0))
         visibles.append(suelo)
     encuadre = [obj]
-    for k, (x, y) in enumerate(pelotas_sueltas or []):
-        b = pelota((x, y, 21.4), mm, f"Suelta{k}")
+    for k, (x, y, *z) in enumerate(pelotas_sueltas or []):   # [x, y] o [x, y, z]: z = altura del apoyo (ej: un canal)
+        b = pelota((x, y, 21.4 + (z[0] if z else 0)), mm, f"Suelta{k}")
         visibles.append(b)
     if putter:
         tx, ty = putter if isinstance(putter, (list, tuple)) else (obj.dimensions.x / mm / 2 * -1 + 22, -95)
@@ -1128,3 +1128,80 @@ def mesa(obj, textura="fondos/madera-oscura.jpg", ancho_textura_mm=900, desplaza
 
 
 ESCENAS.update({"alfombra": alfombra, "mesa": mesa})
+
+def agua(color="#3FA7C9"):
+    """Agua de pileta: transparente con un poco de color y ondas suaves (relieve de ruido)."""
+    m = bpy.data.materials.new("Agua")
+    m.use_nodes = True
+    n, l = m.node_tree.nodes, m.node_tree.links
+    p = n["Principled BSDF"]
+    p.inputs["Base Color"].default_value = hex_a_lineal(color)
+    p.inputs["Roughness"].default_value = 0.04
+    p.inputs["IOR"].default_value = 1.33
+    tr = "Transmission Weight" if "Transmission Weight" in p.inputs else "Transmission"
+    p.inputs[tr].default_value = 0.92
+    coord = n.new("ShaderNodeTexCoord")
+    ruido = n.new("ShaderNodeTexNoise")
+    ruido.inputs["Scale"].default_value = 3.0
+    ruido.inputs["Detail"].default_value = 4.0
+    rel = n.new("ShaderNodeBump")
+    rel.inputs["Strength"].default_value = 0.35
+    l.new(coord.outputs["Object"], ruido.inputs["Vector"])
+    l.new(ruido.outputs["Fac"], rel.inputs["Height"])
+    l.new(rel.outputs["Normal"], p.inputs["Normal"])
+    return m
+
+
+def azulejos(color="#8FD3E8", junta="#E9F4F7", tam_mm=50, mm=1.0):
+    m = bpy.data.materials.new("Azulejos")
+    m.use_nodes = True
+    n, l = m.node_tree.nodes, m.node_tree.links
+    p = n["Principled BSDF"]
+    coord = n.new("ShaderNodeTexCoord")
+    lad = n.new("ShaderNodeTexBrick")
+    lad.inputs["Color1"].default_value = hex_a_lineal(color)
+    lad.inputs["Color2"].default_value = hex_a_lineal(color)
+    lad.inputs["Mortar"].default_value = hex_a_lineal(junta)
+    lad.inputs["Scale"].default_value = 1 / (tam_mm * mm)
+    lad.inputs["Mortar Size"].default_value = 0.03
+    lad.offset = 0.0
+    l.new(coord.outputs["Object"], lad.inputs["Vector"])
+    l.new(lad.outputs["Color"], p.inputs["Base Color"])
+    p.inputs["Roughness"].default_value = 0.35
+    return m
+
+
+def pileta(obj, nivel_mm=110, profundidad_mm=600, color_agua="#3FA7C9", fstop=5.0, borde=True):
+    """Producto flotando en una pileta (18/12/2026, hoyo flotante): agua transparente con ondas a `nivel_mm` sobre la
+    base del producto, fondo de azulejos celestes y, opcional, el borde de la pileta atrás. Luz de sol de verano."""
+    mm = obj["escala"]
+    obj["sin_escenario"] = True
+    visibles = [obj]
+    y_borde = 1225 if borde else 4000
+    sup = plano("PisoAgua", 8000 * mm, 8000 * mm, agua(color_agua), (0, (y_borde - 4000) * mm, nivel_mm * mm), (0, 0, 0))
+    sup["superficie"] = True
+    fondo = plano("PisoPileta", 8000 * mm, 8000 * mm, azulejos(mm=mm), (0, 0, (nivel_mm - profundidad_mm) * mm), (0, 0, 0))
+    fondo["superficie"] = True
+    visibles += [sup, fondo]
+    if borde:   # borde de la pileta (piedra clara) lejos, atrás
+        b = caja_redondeada("PiedraBorde", (6000 * mm, 350 * mm, 60 * mm), liso("#E6DFD2", 0.8), 4 * mm,
+                            (0, 1400 * mm, (nivel_mm + 70) * mm))
+        b["superficie"] = True
+        pared = plano("ParedPileta", 6000 * mm, profundidad_mm * mm, azulejos(mm=mm), (0, 1225 * mm, (nivel_mm - profundidad_mm / 2) * mm),
+                      (math.radians(90), 0, 0))
+        pared["superficie"] = True
+        solado = plano("PisoSolado", 8000 * mm, 4000 * mm, liso("#D9D2C3", 0.85), (0, 3225 * mm, (nivel_mm + 100) * mm), (0, 0, 0))
+        solado["superficie"] = True
+        visibles += [b, pared, solado]
+    bpy.ops.object.light_add(type="SUN", location=(0, 0, 3000 * mm))
+    sol = bpy.context.active_object
+    sol.data.energy = 4.5
+    sol.data.angle = math.radians(2)
+    sol.rotation_euler = (math.radians(35), 0, math.radians(-30))
+    mundo((0.62, 0.8, 0.98), 0.9)
+    obj["dof"] = fstop
+    obj["ancla"] = (0, 0, 0)
+    return [obj], visibles
+
+
+ESCENAS["pileta"] = pileta

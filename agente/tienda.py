@@ -165,6 +165,16 @@ def productos(salida, previa=False):
             (salida / "3d").mkdir(exist_ok=True)
             shutil.copy(glb, salida / "3d" / f"{slug}.glb")
             modelo = f"3d/{slug}.glb"
+        # giro de 360° pre-renderizado (Colección Golf, 18/12/2026): cuadros webp del color principal, sin GLB
+        giro, giro_color = 0, None
+        if not modelo and info.get("giro_dir") and (RAIZ / info["giro_dir"]).exists():
+            sub = next((d for d in sorted((RAIZ / info["giro_dir"]).iterdir()) if d.is_dir()), None)
+            cuadros = sorted(sub.glob("*.webp")) if sub else []
+            if cuadros:
+                (salida / "img" / slug / "giro").mkdir(parents=True, exist_ok=True)
+                for k, f in enumerate(cuadros):
+                    shutil.copy(f, salida / "img" / slug / "giro" / f"{k:02d}.webp")
+                giro, giro_color = len(cuadros), sub.name
         muestra = any(isinstance(x, dict) and x.get("foto") for x in info.get("piezas") or [])
         medidas = info.get("medidas_mm") or {}
         base = precio_unidad(float(info.get("precio") or 0))
@@ -178,7 +188,8 @@ def productos(salida, previa=False):
             "precio": precio(fila["precio"]) if en_ml and fila else None,
             "destacado": bool(info.get("destacado")),
             "problema": (info.get("problema") or "").strip(), "palabra": palabra(slug, info),
-            "modelo": modelo, "muestra": muestra, "precio_web": base,
+            "modelo": modelo, "giro": giro, "giro_color": giro_color, "muestra": muestra, "precio_web": base,
+            "autor": (f"Diseño original de {info['autor_original']}, con permiso" if info.get("autor_original") else None),
             "medidas": [round(medidas[k]) for k in ("largo", "ancho", "alto") if medidas.get(k)],
             "navideno": any(k in slug for k in NAVIDENOS),
             "personalizable": "nombre" in slug or "inicial" in slug,

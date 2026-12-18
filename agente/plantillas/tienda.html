@@ -87,6 +87,8 @@ nav a.link:hover { opacity: 1; background: rgba(255, 255, 255, .12); }
 
 /* escenario del producto */
 .producto { position: relative; aspect-ratio: 1; width: 100%; max-height: 72vh; margin: auto; }
+.producto .giro { position: absolute; inset: 0; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.producto .giro:active { cursor: grabbing; }
 .producto model-viewer, .producto .foto-producto { position: absolute; inset: 0; width: 100%; height: 100%; background: transparent;
   --poster-color: transparent; --progress-bar-color: rgba(255, 255, 255, .7); --progress-bar-height: 3px; }
 .producto .foto-producto { object-fit: contain; padding: 8%; filter: drop-shadow(0 40px 40px rgba(0, 0, 0, .35)); }
@@ -573,7 +575,24 @@ function capaPara(p) {
       min-camera-orbit="auto auto 40%" ar ar-modes="webxr scene-viewer quick-look" ar-scale="fixed" ar-placement="floor"
       xr-environment loading="eager" reveal="auto"><div slot="progress-bar"></div><div slot="ar-button" hidden></div></model-viewer>`;
   }
+  if (p.giro && color === p.giro_color) {
+    return `<div class="giro" data-n="${p.giro}" aria-label="${esc(p.nombre)}: arrastrá para girarlo"><img class="foto-producto" src="img/${p.slug}/giro/00.webp" alt="${esc(p.nombre)}" width="720" height="720" draggable="false"></div>`;
+  }
   return `<img class="foto-producto" src="${posterDe(p, color)}" alt="${esc(p.nombre)}" width="720" height="720">`;
+}
+// giro de 360° con cuadros pre-renderizados (modelos de otros autores con permiso: sin archivo 3D en la web)
+function activarGiro(p) {
+  const g = $("#capa .giro"); if (!g) return;
+  const img = g.querySelector("img"), n = +g.dataset.n, src = k => `img/${p.slug}/giro/${String(k).padStart(2, "0")}.webp`;
+  for (let k = 1; k < n; k++) { const pre = new Image(); pre.src = src(k); }
+  let k = 0, auto = true, x = null, k0 = 0;
+  const ver = j => { k = ((j % n) + n) % n; img.src = src(k); };
+  const paso = () => { if (!auto || !g.isConnected) return; ver(k + 1); setTimeout(paso, 110); };
+  setTimeout(paso, 600);
+  g.addEventListener("pointerdown", e => { auto = false; x = e.clientX; k0 = k; g.setPointerCapture(e.pointerId); e.stopPropagation(); });
+  g.addEventListener("pointermove", e => { if (x !== null) ver(k0 - Math.round((e.clientX - x) / 12)); });
+  g.addEventListener("pointerup", () => { x = null; });
+  g.addEventListener("contextmenu", e => e.preventDefault());
 }
 function pintar(p, nombreColor) {
   const hex = p.colores.find(c => c.nombre === nombreColor)?.hex;
@@ -584,6 +603,8 @@ function pintar(p, nombreColor) {
       if (m) m.pbrMetallicRoughness.setBaseColorFactor(hex);
     };
     if (mv.loaded) aplicar(); else mv.addEventListener("load", aplicar, { once: true });
+  } else if (p.giro) {
+    $("#capa").innerHTML = capaPara(p); activarGiro(p);
   } else {
     const img = $("#capa img");
     if (img) { img.style.opacity = ".2"; const n = new Image(); n.src = posterDe(p, nombreColor); n.onload = () => { img.src = n.src; img.style.opacity = ""; }; }
@@ -676,7 +697,7 @@ function ir(i, dir = 1) {
     const u = precioUnidad(p, 1);
     $("#h-desde").innerHTML = `Desde <strong>${plata(u.unidad)}${u.unidad < u.lista ? `<s>${plata(u.lista)}</s>` : ""}</strong>`;
     $("#h-muestra").hidden = !p.muestra; $("#h-muestra").textContent = /palos/.test(p.slug) ? "Los palos son de muestra: no vienen incluidos" : "Las pelotas son de muestra: no vienen incluidas";
-    $("#capa").innerHTML = capaPara(p);
+    $("#capa").innerHTML = capaPara(p); activarGiro(p);
     $("#ayuda-3d").hidden = $("#zoom").hidden = !p.modelo;
     armarPanel(p);
     if (p.modelo) cargarVisor().then(() => { const mv = $("#capa model-viewer"); if (mv) { pintar(p, estado.color); mv.addEventListener("load", () => $("#ayuda-3d").style.opacity = 1, { once: true }); } });
@@ -715,7 +736,7 @@ hero.addEventListener("keydown", e => {
 });
 $("#producto").addEventListener("pointerdown", pausar);
 let x0 = null, y0 = 0;
-hero.addEventListener("pointerdown", e => { if (e.target.closest("model-viewer, button, a")) return; x0 = e.clientX; y0 = e.clientY; });
+hero.addEventListener("pointerdown", e => { if (e.target.closest("model-viewer, .giro, button, a")) return; x0 = e.clientX; y0 = e.clientY; });
 hero.addEventListener("pointerup", e => {
   if (x0 === null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
   if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) { pausar(); ir2(actual + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1); }
@@ -747,7 +768,7 @@ $("#menu").innerHTML = PRODUCTOS.map((p, i) => {
   const f = FONDOS[(i + 1) % FONDOS.length];
   const u = precioUnidad(p, 1);
   const etiquetaPromo = u.unidad < u.lista ? `-${Math.round((1 - u.unidad / u.lista) * 100)}%` : (p.promo?.etiqueta && p.ml ? `${p.promo.etiqueta} en ML` : "");
-  const ins = [etiquetaPromo ? `<span class="insignia promo">${esc(etiquetaPromo)}</span>` : "", p.modelo ? '<span class="insignia d3">3D</span>' : "",
+  const ins = [etiquetaPromo ? `<span class="insignia promo">${esc(etiquetaPromo)}</span>` : "", p.modelo ? '<span class="insignia d3">3D</span>' : (p.giro ? '<span class="insignia d3">360°</span>' : ""),
                p.ml ? '<span class="insignia ml">Mercado Libre</span>' : "", p.nuevo ? '<span class="insignia">Nuevo</span>' : ""].join("");
   const img = p.en_uso ? `<img src="img/${p.slug}/en-uso.webp" alt="${esc(p.nombre)} en uso" loading="lazy" width="720" height="720">`
                        : `<span class="palabrita" aria-hidden="true" style="--n:${Math.max(p.palabra.length, 4)}">${esc(p.palabra)}</span><img class="render" src="${posterDe(p)}" alt="${esc(p.nombre)}" loading="lazy" width="720" height="720">`;

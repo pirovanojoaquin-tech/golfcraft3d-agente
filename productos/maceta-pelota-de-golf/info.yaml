@@ -1,6 +1,7 @@
 nombre: Maceta pelota de golf
-descripcion: Maceta con forma de pelota de golf, con hoyuelos en toda la superficie, para suculentas y cactus chicos
-  (boca de 10 cm). Queda en el escritorio, la repisa o el club house. Diseño original de Jake Bartlett, con permiso.
+descripcion: Maceta con forma de pelota de golf, con hoyuelos en toda la superficie,
+  para suculentas y cactus chicos (boca de 10 cm). Queda en el escritorio, la repisa
+  o el club house. Diseño original de Jake Bartlett, con permiso.
 personalizable: Color a elección (10 colores de PLA)
 precio: 14200
 gramos: 117.9
@@ -17,7 +18,8 @@ diseno: maceta-pelota-de-golf
 autor: Jake Bartlett
 autor_original: Jake Bartlett
 titulo_original: 3.5" Golf Ball Planter
-licencia: Permiso del autor para vender impresiones (informado por el dueño el 18/12/2026; comprobante pendiente)
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 18/12/2026;
+  comprobante pendiente)
 mencion: Diseño original de Jake Bartlett, con permiso.
 sin_3d: true
 printables_id: null
@@ -31,14 +33,14 @@ armado: 'Una sola pieza. Sin agujero de drenaje: para suculentas y cactus.'
 escala: null
 reel: false
 ml_titulo: Maceta Pelota De Golf Suculentas Cactus Deco Regalo Golfista
-problema: Las macetas comunes no dicen nada; esta es una pelota de golf gigante con hoyuelos para la suculenta del
-  escritorio o la repisa.
+problema: Las macetas comunes no dicen nada; esta es una pelota de golf gigante con
+  hoyuelos para la suculenta del escritorio o la repisa.
 palabra: DECO
 categoria: decoracion
 ficha:
   que_es: Una maceta con forma de pelota de golf, con hoyuelos.
-  para_que_sirve: Tener una suculenta o un cactus en el escritorio o la repisa con onda de golf. Regalo para el
-    golfista.
+  para_que_sirve: Tener una suculenta o un cactus en el escritorio o la repisa con
+    onda de golf. Regalo para el golfista.
   como_se_usa:
   - Se pone tierra y una suculenta o un cactus chico.
   - Se apoya en la repisa, el escritorio o la ventana.
@@ -165,3 +167,14 @@ tomas:
   tam:
   - 1200
   - 460
+medidas_mm:
+  largo: 128
+  ancho: 127
+  alto: 97
+colores_png:
+- blanco
+- verde
+- amarillo
+- negro
+- rojo
+- azul
