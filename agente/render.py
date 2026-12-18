@@ -40,6 +40,8 @@ def args():
     ap.add_argument("--cuadros", type=int, default=0,
                     help="reel: renderiza N cuadros con el producto dando una vuelta (salida_000.png, ...)")
     ap.add_argument("--sin-piso", action="store_true", help="sin piso (para montar sobre una foto)")
+    ap.add_argument("--solo-revisar", action="store_true",
+                    help="arma la escena, controla choques producto/utilería (escenas.revisar_choques) y sale sin renderizar")
     ap.add_argument("--luz-relativa", action="store_true",
                     help="las luces giran con la cámara (misma iluminación que la vista normal, desde cualquier giro)")
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
@@ -254,7 +256,15 @@ def main():
         import os
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import escenas
-        visibles, _ = escenas.construir(a.escena, obj, **json.loads(a.escena_params))
+        try:
+            visibles, _ = escenas.construir(a.escena, obj, **json.loads(a.escena_params))
+        except escenas.ChoqueError as e:
+            # la utilería atraviesa el producto y no se pudo corregir: esta toma no se renderiza (en_uso la descarta)
+            print(str(e))
+            sys.exit(3)
+        if a.solo_revisar:
+            print("REVISION OK")
+            return
     propia = obj.get("sin_escenario")  # escena completa (escenas.py): trae su pared/mesa, sus luces y su mundo
     # con colores claros (blanco, amarillo, piel) el fondo pasa a gris verdoso para que contraste
     if propia:

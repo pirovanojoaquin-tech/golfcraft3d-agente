@@ -30,6 +30,10 @@ Las piezas `foto: true` del producto (pelotas, palos de muestra) no van: la esce
 (con `con_extras: true` en la toma, sí).
 Cada toma deja productos/<slug>/fotos/<nombre>.jpg (1080x1350). La primera también queda como en-uso.jpg.
     python -m agente.en_uso <slug> --tomas [--solo uso-2] [--muestras 24] [--prueba /tmp/pruebas]
+CONTROL DE CHOQUES (desde 18/12/2026): ninguna toma sale con la utilería (palos, pelotas, tees, putter) metida en el
+producto. escenas.revisar_choques (Blender) controla la utilería de la escena y choques_extras (trimesh) las piezas
+`foto: true`; lo que se puede se corre y se avisa, lo que no se descarta. Revisión rápida sin renderizar:
+    python -m agente.en_uso <slug> --tomas --revisar
 """
 import argparse
 import json
@@ -88,8 +92,75 @@ def generar(slug, color=None, muestras=32):
     return destino
 
 
-def render_toma(info, toma, color, destino, muestras=24, tam=(1080, 1350)):
-    """Una toma = escena 3D completa (producto real + superficie con foto real + luces) renderizada con Blender."""
+class TomaDescartada(RuntimeError):
+    """La utilería de la escena (palos, pelotas, tees, putter) atraviesa el producto y no se pudo corregir."""
+
+
+TOLERANCIA_EXTRAS_MM = 0.6
+_CORREGIDAS = Path(tempfile.mkdtemp(prefix="extras-"))
+
+
+def _hundimiento(cuerpo, pts):
+    import trimesh
+    lo, hi = cuerpo.bounds
+    pts = pts[((pts >= lo - 1) & (pts <= hi + 1)).all(axis=1)]
+    return float(trimesh.proximity.signed_distance(cuerpo, pts).max()) if len(pts) else -1.0
+
+
+def choques_extras(info, corregir=True):
+    """Control de choques de las piezas `foto: true` del producto (pelotas, palos de muestra) que entran a la escena
+    unidas al STL (`con_extras`) y a las fotos de estudio. Con trimesh: puntos sobre la superficie de cada pieza
+    extra y distancia con signo al producto (positiva = adentro). Si una se mete más que la tolerancia, se busca el
+    desplazamiento mínimo (hacia arriba o alejándola del centro del producto, hasta 10 mm) que la deja apoyada sin
+    atravesarlo y se guarda un STL corregido. Devuelve (info con las rutas corregidas, avisos, sin_arreglo)."""
+    import copy
+
+    import numpy as np
+    import trimesh
+    producto = [RAIZ / p["ruta"] for p in info["piezas"] if p.get("ruta") and not p.get("foto")]
+    if not producto or not any(p.get("foto") and p.get("ruta") for p in info["piezas"]):
+        return info, [], []
+    cuerpo = trimesh.util.concatenate([trimesh.load(str(r), force="mesh") for r in producto])
+    nuevo, avisos, malos = copy.deepcopy(info), [], []
+    for pieza in nuevo["piezas"]:
+        if not (pieza.get("foto") and pieza.get("ruta")):
+            continue
+        extra = trimesh.load(str(RAIZ / pieza["ruta"]), force="mesh")
+        pts = trimesh.sample.sample_surface_even(extra, 5000)[0]
+        h = _hundimiento(cuerpo, pts)
+        if h <= TOLERANCIA_EXTRAS_MM:
+            continue
+        nombre = Path(pieza["ruta"]).name
+        if not corregir:
+            malos.append((nombre, round(h, 1)))
+            continue
+        lejos = extra.centroid - cuerpo.centroid
+        lejos = lejos / (np.linalg.norm(lejos) or 1)
+        mejor = None
+        for d in (np.array([0.0, 0.0, 1.0]), lejos):
+            for paso in np.arange(0.25, 10.01, 0.25):
+                if mejor is not None and paso >= mejor[0]:
+                    break
+                if _hundimiento(cuerpo, pts + d * paso) <= TOLERANCIA_EXTRAS_MM:
+                    mejor = (paso, d)
+                    break
+        if mejor is None:
+            malos.append((nombre, round(h, 1)))
+            continue
+        paso, d = mejor
+        extra.apply_translation(d * paso)
+        ruta = _CORREGIDAS / f"{Path(pieza['ruta']).stem}-corregida.stl"
+        extra.export(str(ruta))
+        pieza["ruta"] = str(ruta)
+        avisos.append(f"{nombre} se metía {h:.1f} mm en el producto: corrida {paso:.2f} mm "
+                      f"({'hacia arriba' if d[2] == 1 and not d[:2].any() else 'hacia afuera'})")
+    return nuevo, avisos, malos
+
+
+def render_toma(info, toma, color, destino, muestras=24, tam=(1080, 1350), solo_revisar=False):
+    """Una toma = escena 3D completa (producto real + superficie con foto real + luces) renderizada con Blender.
+    Antes de renderizar, escenas.revisar_choques controla que la utilería no se meta en el producto: si se metía y
+    se pudo correr, avisa ("CHOQUE corregido"); si no, la toma se descarta (TomaDescartada)."""
     cmd = ["blender", "-b", "-P", str(RAIZ / "agente" / "render.py"), "--", str(stl_del_producto(info)), str(destino),
            "--color", CONFIG["colores"][color], "--angulo", str(toma.get("angulo", 15)), "--giro",
            str(toma.get("giro", 30)), "--tam", str(tam[0]), "--alto", str(tam[1]), "--muestras", str(muestras),
@@ -99,7 +170,18 @@ def render_toma(info, toma, color, destino, muestras=24, tam=(1080, 1350)):
                                      if p.get("color") and p.get("ruta") and (not p.get("foto") or toma.get("con_extras"))])]
     png = Path(str(destino) + ".png")
     cmd[cmd.index(str(destino))] = str(png)
+    if solo_revisar:
+        cmd.append("--solo-revisar")
     r = subprocess.run(cmd, capture_output=True, text=True)
+    for linea in r.stdout.splitlines():
+        if linea.startswith(("CHOQUE", "AVISO")) or (solo_revisar and linea.startswith("REVISADOS")):
+            print(f"  {destino.name}: {linea}", file=sys.stderr)
+    if "CHOQUE:" in r.stdout:
+        raise TomaDescartada(next(l for l in r.stdout.splitlines() if l.startswith("CHOQUE:")))
+    if solo_revisar:
+        if "REVISION OK" not in r.stdout:
+            raise RuntimeError(f"Falló la revisión de {destino.name}: {r.stdout[-1500:]}")
+        return destino
     if not png.exists():
         raise RuntimeError(f"Falló el render de {destino.name}: {r.stdout[-1500:]}")
     im = Image.open(png).convert("RGB")
@@ -113,7 +195,7 @@ def render_toma(info, toma, color, destino, muestras=24, tam=(1080, 1350)):
     return destino
 
 
-def generar_tomas(slug, muestras=24, solo=None, prueba=None):
+def generar_tomas(slug, muestras=24, solo=None, prueba=None, revisar=False):
     carpeta = RAIZ / "productos" / slug
     info = yaml.safe_load((carpeta / "info.yaml").read_text(encoding="utf-8"))
     ficha = info.get("ficha") or {}
@@ -127,28 +209,59 @@ def generar_tomas(slug, muestras=24, solo=None, prueba=None):
     if ficha.get("errores_a_evitar") and not prueba:
         print(f"{slug}: revisá que ninguna toma caiga en: " + "; ".join(ficha["errores_a_evitar"]))
     hechas = []
+    info_extras = None
     for k, toma in enumerate(tomas):
         if solo and toma["nombre"] != solo:
             continue
+        info_toma = info
+        if toma.get("con_extras"):   # piezas `foto: true` unidas al producto: control de choques con trimesh
+            if info_extras is None:
+                info_extras = choques_extras(info)
+                for aviso in info_extras[1]:
+                    print(f"CHOQUE corregido {slug}: {aviso}", file=sys.stderr)
+            info_toma, _, malos = info_extras
+            if malos:
+                txt = ", ".join(f"{n} se mete {h} mm" for n, h in malos)
+                print(f"{slug} {toma['nombre']}: DESCARTAR — piezas extra atraviesan el producto ({txt})"
+                      if revisar else f"AVISO {slug} {toma['nombre']}: toma descartada, piezas extra atraviesan el "
+                      f"producto ({txt}). Corregí el .scad de las piezas `foto: true`.", file=sys.stdout if revisar
+                      else sys.stderr)
+                continue
         colores = toma.get("colores") or [toma.get("color") or (info.get("colores") or ["verde"])[0]]
         for color in colores:
             nombre = toma["nombre"] + (f"-{color}" if toma.get("colores") else "")
             destino = carpeta / "fotos" / f"{nombre}.jpg"
             tam = tuple(toma.get("tam", (1080, 1350)))
-            if prueba:   # vista rápida (mitad de tamaño, pocas muestras) en otra carpeta, para ajustar la receta
-                destino = Path(prueba) / f"{slug}-{nombre}.jpg"
-                destino.parent.mkdir(parents=True, exist_ok=True)
-                render_toma(info, toma, color, destino, 3, (tam[0] // 2, tam[1] // 2))
-                print(destino)
-                hechas.append(destino)
+            if revisar:   # solo el control de choques (arma cada escena sin renderizar)
+                try:
+                    render_toma(info_toma, toma, color, Path(tempfile.gettempdir()) / f"{slug}-{nombre}.jpg",
+                                solo_revisar=True)
+                    print(f"{slug} {nombre}: sin choques")
+                except TomaDescartada as e:
+                    print(f"{slug} {nombre}: DESCARTAR — {e}")
                 continue
-            render_toma(info, toma, color, destino, toma.get("muestras", muestras), tam)
-            print(f"{slug}: {destino.relative_to(RAIZ)}")
-            hechas.append(destino)
-            if k == 0 and not toma.get("colores"):
-                import shutil
-                shutil.copy(destino, carpeta / "fotos" / "en-uso.jpg")
+            try:
+                hechas += _una_toma(slug, carpeta, info_toma, toma, k, color, nombre, destino, tam, muestras, prueba)
+            except TomaDescartada as e:
+                # no se publica una toma con la utilería atravesando el producto: queda la foto anterior (si había)
+                print(f"AVISO {slug} {nombre}: toma descartada, la utilería atraviesa el producto ({e}). "
+                      "Corregí la receta (posición de props/params de la escena).", file=sys.stderr)
     return hechas
+
+
+def _una_toma(slug, carpeta, info, toma, k, color, nombre, destino, tam, muestras, prueba):
+    if prueba:   # vista rápida (mitad de tamaño, pocas muestras) en otra carpeta, para ajustar la receta
+        destino = Path(prueba) / f"{slug}-{nombre}.jpg"
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        render_toma(info, toma, color, destino, 3, (tam[0] // 2, tam[1] // 2))
+        print(destino)
+        return [destino]
+    render_toma(info, toma, color, destino, toma.get("muestras", muestras), tam)
+    print(f"{slug}: {destino.relative_to(RAIZ)}")
+    if k == 0 and not toma.get("colores"):
+        import shutil
+        shutil.copy(destino, carpeta / "fotos" / "en-uso.jpg")
+    return [destino]
 
 
 def main():
@@ -159,9 +272,11 @@ def main():
     ap.add_argument("--tomas", action="store_true", help="renderiza las tomas en uso de info.yaml > tomas")
     ap.add_argument("--solo", help="con --tomas: solo la toma con ese nombre")
     ap.add_argument("--prueba", help="con --tomas: vista rápida en esta carpeta (no toca las fotos del producto)")
+    ap.add_argument("--revisar", action="store_true",
+                    help="con --tomas: solo controla que la utilería no atraviese el producto (sin renderizar)")
     a = ap.parse_args()
     if a.tomas:
-        generar_tomas(a.slug, a.muestras, a.solo, a.prueba)
+        generar_tomas(a.slug, a.muestras, a.solo, a.prueba, a.revisar)
     else:
         generar(a.slug, a.color, a.muestras)
 

@@ -83,20 +83,22 @@ en_uso_anterior:
   - 900
   escala: 1.6
 palabra: "PARED"
+# 18/12: cámaras un poco más bajas (desde abajo de las cabezas) para que se vean las horquillas con las varillas
+# adentro de la ranura (la escena `pared` ahora deja el soporte contra la pared y las cabezas apoyadas de verdad).
 tomas:
 - nombre: uso-1
   escena: pared
   params: {textura: fondos/madera-clara.jpg, palos: [putter, hierro, wedge]}
   color: negro
-  angulo: 12
-  giro: 40
-  margen: 1.3
+  angulo: 2
+  giro: 20
+  margen: 1.4
 - nombre: uso-2
   escena: pared
   params: {color_pared: '#EDE6DA', palos: [wedge, hierro, hierro]}
   color: negro
-  angulo: 18
-  giro: 34
+  angulo: -2
+  giro: 30
   margen: 1.15
 - nombre: uso-3
   escena: pared
@@ -111,16 +113,16 @@ tomas:
   escena: pared
   params: {color_pared: '#F1ECE3', palos: [putter, hierro, wedge]}
   colores: [negro, blanco, gris]
-  angulo: 14
-  giro: 30
-  margen: 1.05
+  angulo: -4
+  giro: 26
+  margen: 1.2
   tam: [1200, 460]
 - nombre: uso-4
   escena: pared
   params: {color_pared: '#7A1F22'}
   color: blanco
-  angulo: 10
-  giro: 28
+  angulo: -4
+  giro: 24
   margen: 1.2
 ficha:
   que_es: Un soporte que se atornilla a la pared y cuelga tres palos de golf por la cabeza.
@@ -135,7 +137,7 @@ ficha:
   - Pared pintada (crema o roja de fiestas) con el soporte en otro color, de cerca, mostrando las caras de los palos.
   - Pared verde con zócalo y piso de madera, los palos enteros con los grips abajo (escala real en la casa).
   errores_a_evitar:
-  - Mostrarlo apoyado en una mesa o en el piso: va atornillado a la pared.
+  - "Mostrarlo apoyado en una mesa o en el piso: va atornillado a la pared."
   - Palos de juguete o cabezas inventadas; las cabezas se ven del lado de la cara, no de espaldas.
   - Palos acostados o colgados al revés (la cabeza siempre arriba).
   uso_dificil_en_foto: false

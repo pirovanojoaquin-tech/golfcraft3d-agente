@@ -749,6 +749,37 @@ def entrada(slug):
                     f"(te quedan ~{plata(f['ganancia'])})\n<a href=\"{nuevo.get('permalink', '')}\">Ver publicación</a>")
 
 
+def fotos(slug):
+    """Rehace las fotos de ML de un aviso YA publicado (y de su pack de entrada) con las fotos en uso actuales del
+    producto y las cambia en el aviso. Para cuando se corrigen las tomas en uso (18/12/2026: soporte de pared, las
+    varillas atravesaban el soporte). Las fotos de las variantes de color (si las hay) quedan como estaban."""
+    from . import fotos_ml
+    estado = cargar()
+    p = estado["productos"].get(slug) or {}
+    if p.get("estado") != "publicado" or not p.get("item_id"):
+        print(f"{slug}: no tiene aviso publicado en ML; las fotos nuevas salen solas al proponerlo")
+        return
+    avisos = [("ml", p["pack"], p["item_id"])]
+    if (p.get("entrada") or {}).get("item_id"):
+        avisos.append((f"ml-x{p['entrada']['pack']}", p["entrada"]["pack"], p["entrada"]["item_id"]))
+    for carpeta, n, _ in avisos:
+        fotos_ml.generar(slug, n, carpeta)
+    sha = subir(f"Mercado Libre: fotos nuevas de {slug}", [f"productos/{slug}/fotos/{c}" for c, _, _ in avisos])
+    for carpeta, n, item_id in avisos:
+        dir_ = RAIZ / "productos" / slug / "fotos" / carpeta
+        nuevas = [{"source": url_foto(slug, x.name, sha, carpeta)} for x in sorted(dir_.glob("[0-9]*-*.jpg"))]
+        it = api("GET", f"/items/{item_id}")
+        # las fotos que usan las variantes de color se mantienen (por id), si no ML las desarma
+        de_variantes = {pid for v in it.get("variations") or [] for pid in v.get("picture_ids") or []}
+        viejas = [{"id": f["id"]} for f in it.get("pictures") or [] if f["id"] in de_variantes]
+        api("PUT", f"/items/{item_id}", json={"pictures": (nuevas[:12 - len(viejas)] + viejas)})
+        print(f"{slug} {carpeta}: {len(nuevas)} fotos nuevas en {item_id}")
+    estado = cargar()
+    estado["productos"][slug]["sha_fotos"] = sha
+    guardar(estado)
+    novedades.anotar("ml", f"Fotos nuevas en Mercado Libre: {info_producto(slug)['nombre']} (tomas en uso corregidas)")
+
+
 def avisos_publicados(estado):
     """(slug, etiqueta, item_id) de todos los avisos: el principal y el pack de entrada."""
     for slug, p in estado["productos"].items():
@@ -1099,7 +1130,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     for c in ("pendientes", "aprobaciones", "revisar", "link", "diagnostico", "titulos", "reporte", "calidad", "mejorar_calidad", "mayoristas_todos"):
         sub.add_parser(c)
-    for c in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada"):
+    for c in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada", "fotos"):
         sub.add_parser(c).add_argument("slug")
     sb = sub.add_parser("subir")
     sb.add_argument("mensaje")
@@ -1125,7 +1156,7 @@ def main():
                 entrada(slug)
             except ErrorML as e:
                 print(f"{slug}: {e}")
-    elif a.cmd in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada"):
+    elif a.cmd in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada", "fotos"):
         globals()[a.cmd](a.slug)
     elif a.cmd == "subir":
         print(subir(a.mensaje, a.rutas))

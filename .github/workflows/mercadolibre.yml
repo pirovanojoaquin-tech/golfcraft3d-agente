@@ -5,6 +5,7 @@ name: Mercado Libre
 # - publicar: publica lo aprobado con "ML SI <código>" (lo lanza telegram.yml).
 # - evento: venta, pregunta o cambio en un aviso (lo lanza el Apps Script al instante).
 # - revisar: cada hora, renueva el permiso y repasa ventas y preguntas por si se perdió un aviso.
+# - fotos: rehace las fotos de ML de un aviso ya publicado con las tomas en uso actuales y las cambia en el aviso.
 # - autorizar: la primera vez, cuando el dueño autoriza la app (lo lanza el Apps Script).
 # El repo es público: los datos de compradores nunca se imprimen ni se guardan acá.
 
@@ -15,7 +16,7 @@ on:
   workflow_dispatch:
     inputs:
       accion:
-        description: "proponer | publicar | rechazar | evento | revisar | autorizar | link | diagnostico | calidad | titulos | entrada | reporte"
+        description: "proponer | publicar | rechazar | evento | revisar | autorizar | link | diagnostico | calidad | titulos | entrada | reporte | fotos"
         required: true
         default: revisar
       producto:
@@ -80,6 +81,10 @@ jobs:
       - name: Publicar
         if: env.ACCION == 'publicar'
         run: python -m agente.mercadolibre publicar "$PRODUCTO"
+
+      - name: Fotos nuevas en un aviso publicado (tomas en uso corregidas)
+        if: env.ACCION == 'fotos'
+        run: python -m agente.mercadolibre fotos "$PRODUCTO"
 
       - name: Rechazar
         if: env.ACCION == 'rechazar'

@@ -208,8 +208,211 @@ def apoyado(obj, ancho=14.0, para_foto=True):
 ESCENAS = {"gorra": gorra, "apoyado": apoyado}
 
 
-def construir(nombre, obj, **params):
-    return ESCENAS[nombre](obj, **params)
+def construir(nombre, obj, revisar=True, **params):
+    """Arma la escena y, después, controla que la utilería (palos, pelotas, tees, putter...) no atraviese el
+    producto (ver revisar_choques). Si choca y no se puede corregir, levanta ChoqueError: esa toma se descarta."""
+    encuadre, visibles = ESCENAS[nombre](obj, **params)
+    if revisar:
+        revisar_choques(obj, visibles)
+    return encuadre, visibles
+
+
+# ---------- control de choques (desde 18/12/2026) ----------
+# Pasó en la escena "pared": el soporte quedó corrido y las varillas de los palos lo atravesaban. Después de armar
+# CUALQUIER escena, cada objeto de utilería se compara con el STL real del producto: intersección de triángulos
+# (BVHTree.overlap) y, donde se tocan, cuánto se mete uno dentro del otro (puntos muestreados sobre los triángulos
+# que se cruzan, del lado de adentro de la otra malla). Un roce (≤ TOLERANCIA_MM) es apoyo y está bien; más que eso
+# es un choque. Se intenta corregir alejando el grupo del producto; si no alcanza, ChoqueError (la toma se descarta).
+
+TOLERANCIA_MM = 0.6
+SUPERFICIES = ("Pared", "Piso", "Zocalo", "Mesa", "Alfombra")   # lo que el producto toca a propósito
+
+
+class ChoqueError(RuntimeError):
+    pass
+
+
+def _bvh_mundo(o, dg):
+    """BVHTree de un objeto en coordenadas del mundo (con sus modificadores: bisel, espesor...)."""
+    from mathutils.bvhtree import BVHTree
+    ev = o.evaluated_get(dg)
+    me = ev.to_mesh()
+    mw = o.matrix_world
+    verts = [mw @ v.co for v in me.vertices]
+    tris = [tuple(t.vertices) for t in me.loop_triangles] if me.loop_triangles else []
+    if not tris:
+        me.calc_loop_triangles()
+        tris = [tuple(t.vertices) for t in me.loop_triangles]
+    ev.to_mesh_clear()
+    return BVHTree.FromPolygons(verts, tris, all_triangles=True), verts, tris
+
+
+def _caja(verts):
+    return (Vector([min(v[i] for v in verts) for i in range(3)]), Vector([max(v[i] for v in verts) for i in range(3)]))
+
+
+_RAYOS = (Vector((0.267, 0.534, 0.802)), Vector((-0.802, 0.267, 0.534)), Vector((0.534, -0.802, 0.267)))
+
+
+def _adentro(arbol, p, eps):
+    """Punto dentro de una malla cerrada: cantidad impar de cruces de un rayo (mayoría de 3 rayos). No depende de
+    para dónde miren las normales (algunas mallas de utilería las tienen al revés)."""
+    votos = 0
+    for d in _RAYOS:
+        o, cruces = p, 0
+        for _ in range(64):
+            loc = arbol.ray_cast(o, d)[0]
+            if loc is None:
+                break
+            cruces += 1
+            o = loc + d * eps
+        votos += cruces % 2
+    return votos >= 2
+
+
+def _hundimiento(verts_a, tris_a, idx_a, arbol_b, caja_b, paso, eps):
+    """Cuánto se meten dentro de B los triángulos `idx_a` de A (máximo, en unidades de la escena)."""
+    lo, hi = caja_b
+    limite = min(hi - lo) / 2          # un punto adentro de B no puede estar más lejos que esto de su superficie
+    peor = 0.0
+    for i in idx_a:
+        a, b, c = (verts_a[k] for k in tris_a[i])
+        largo = max((b - a).length, (c - a).length, (c - b).length)
+        n = max(2, min(80, int(largo / paso) + 1))
+        for u in range(n + 1):
+            for w in range(n + 1 - u):
+                p = a + (b - a) * (u / n) + (c - a) * (w / n)
+                if any(p[k] < lo[k] or p[k] > hi[k] for k in range(3)):
+                    continue
+                co, _, _, d = arbol_b.find_nearest(p)
+                if co is None or d <= peor or d > limite:
+                    continue
+                if _adentro(arbol_b, p, eps):
+                    peor = d
+    return peor
+
+
+def choque(obj_info, grupo, dg, mm):
+    """Hundimiento máximo (mm) entre el producto y un grupo de objetos (0 si no se tocan)."""
+    arbol_p, verts_p, tris_p = obj_info
+    caja_p = _caja(verts_p)
+    eps = 0.01 * mm
+    peor = 0.0
+    for o in grupo:
+        arbol_o, verts_o, tris_o = _bvh_mundo(o, dg)
+        if not verts_o:
+            continue
+        caja_o = _caja(verts_o)
+        pares = arbol_p.overlap(arbol_o)
+        if not pares:
+            # sin cruces de superficie igual puede estar entero adentro (o el producto entero dentro de él)
+            if _adentro(arbol_p, verts_o[0], eps):
+                peor = max(peor, arbol_p.find_nearest(verts_o[0])[3])
+            if _adentro(arbol_o, verts_p[0], eps):
+                peor = max(peor, arbol_o.find_nearest(verts_p[0])[3])
+            continue
+        paso = 0.8 * mm
+        peor = max(peor, _hundimiento(verts_o, tris_o, {j for _, j in pares}, arbol_p, caja_p, paso, eps),
+                   _hundimiento(verts_p, tris_p, {i for i, _ in pares}, arbol_o, caja_o, paso, eps))
+    return peor / mm
+
+
+def _grupos(obj, visibles):
+    grupos = {}
+    for o in visibles:
+        if o is obj or o.type not in ("MESH", "CURVE") or o.hide_render or o.get("superficie"):
+            continue
+        if o.name.startswith(SUPERFICIES) or o.is_shadow_catcher:
+            continue
+        dims = o.dimensions
+        if min(dims) < 1e-6:   # planos sueltos (sin volumen): son superficies
+            continue
+        grupos.setdefault(o.get("grupo") or o.name, []).append(o)
+    return grupos
+
+
+def revisar_choques(obj, visibles, corregir=True, informe=None):
+    """Controla (y si puede, corrige) que la utilería no atraviese el producto. Devuelve la lista de avisos.
+    Corrección: aleja el grupo del producto de a 1 mm (desde el centro del producto hacia el del grupo) hasta 40 mm.
+    Si no hay forma, levanta ChoqueError."""
+    mm = obj["escala"]
+    bpy.context.view_layer.update()
+    dg = bpy.context.evaluated_depsgraph_get()
+    info_p = _bvh_mundo(obj, dg)
+    caja_p = _caja(info_p[1])
+    margen = Vector((2, 2, 2)) * mm
+    avisos, fatales, cerca = [], [], []
+    for nombre, grupo in _grupos(obj, visibles).items():
+        vs = [o.matrix_world @ Vector(c) for o in grupo for c in o.bound_box]
+        lo, hi = _caja(vs)
+        if any(lo[i] > caja_p[1][i] + margen[i] or hi[i] < caja_p[0][i] - margen[i] for i in range(3)):
+            continue   # ni cerca del producto
+        h = choque(info_p, grupo, dg, mm)
+        cerca.append(f"{nombre} {h:.1f}")
+        if h <= TOLERANCIA_MM:
+            continue
+        if not corregir:
+            fatales.append(f"{nombre}: se mete {h:.1f} mm en el producto")
+            continue
+        centro_p = (caja_p[0] + caja_p[1]) / 2
+        d = ((lo + hi) / 2 - centro_p)
+        d = d.normalized() if d.length > 1e-9 else Vector((0, -1, 0))
+        movido = None
+        for k in range(1, 41):
+            for o in grupo:
+                o.location += d * mm
+            bpy.context.view_layer.update()
+            if choque(info_p, grupo, bpy.context.evaluated_depsgraph_get(), mm) <= TOLERANCIA_MM:
+                movido = k
+                break
+        if movido:
+            avisos.append(f"{nombre}: se metía {h:.1f} mm en el producto; corregido (alejado {movido} mm)")
+        else:
+            for o in grupo:
+                o.location -= d * 40 * mm
+            fatales.append(f"{nombre}: se mete {h:.1f} mm en el producto y no se pudo corregir")
+    print("REVISADOS (utilería cerca del producto, mm hundidos): " + (", ".join(cerca) or "ninguna"))
+    for a in avisos:
+        print(f"CHOQUE corregido: {a}")
+    if informe is not None:
+        informe += avisos + fatales
+    if fatales:
+        raise ChoqueError("CHOQUE: " + "; ".join(fatales))
+    return avisos
+
+
+def asentar(obj, grupo, direccion=(0, 0, -1), recorrido_mm=60, juego_mm=0.2):
+    """Baja (o mueve en `direccion`) un grupo de objetos hasta que apoya en el producto, sin atravesarlo:
+    busca el mayor avance sin choque (bisección) y deja `juego_mm` de aire. Devuelve el avance en mm, o None si
+    en todo el recorrido no toca nada (no hay dónde apoyarlo)."""
+    mm = obj["escala"]
+    d = Vector(direccion).normalized()
+    dg = bpy.context.evaluated_depsgraph_get()
+    info_p = _bvh_mundo(obj, dg)
+    base = [o.location.copy() for o in grupo]
+
+    def poner(t):
+        for o, b in zip(grupo, base):
+            o.location = b + d * (t * mm)
+        bpy.context.view_layer.update()
+        return choque(info_p, grupo, bpy.context.evaluated_depsgraph_get(), mm) > 0.05
+
+    # se arranca de atrás (-recorrido) para salir de cualquier choque inicial
+    lejos, cerca = -recorrido_mm, recorrido_mm
+    if poner(lejos):
+        poner(0)
+        return None
+    if not poner(cerca):
+        poner(0)
+        return None
+    for _ in range(20):
+        medio = (lejos + cerca) / 2
+        if poner(medio):
+            cerca = medio
+        else:
+            lejos = medio
+    poner(lejos - juego_mm)
+    return lejos - juego_mm
 
 
 # ---------- escenas completas (desde 18/12/2026): todo en 3D, con fotos reales como textura ----------
@@ -339,8 +542,12 @@ def _cabeza_palo(tipo, mm, cara=1):
     def punto(u, v, x=0.0):
         return (talon + t * u + n * v + Vector((x, 0, 0))) * mm
 
-    piezas = [revolucion("Cuello", [(0, 6.2 * mm), (alto_cuello * 0.6 * mm, 5.4 * mm), ((alto_cuello + 4) * mm, 5.0 * mm)],
-                         acero if tipo != "putter" else oscuro, (0, 0, 0), tuple(punto(-2, 2)))]
+    # hosel: en los hierros se ensancha hacia la cabeza (de 12 a 18 mm, como uno real) y se traba en el borde de la
+    # ranura de 16 mm; el putter apoya con la paleta (más ancha que la ranura)
+    perfil_cuello = ([(0, 6.2 * mm), (alto_cuello * 0.6 * mm, 5.4 * mm), ((alto_cuello + 4) * mm, 5.0 * mm)]
+                     if tipo == "putter" else
+                     [(0, 6.0 * mm), (alto_cuello * 0.5 * mm, 7.4 * mm), ((alto_cuello + 4) * mm, 9.0 * mm)])
+    piezas = [revolucion("Cuello", perfil_cuello, acero if tipo != "putter" else oscuro, (0, 0, 0), tuple(punto(-2, 2)))]
     if tipo == "putter":
         largo, alto, esp = 96, 24, 22
         perfil = [(0, 0), (largo, 0), (largo, alto), (0, alto)]
@@ -380,25 +587,46 @@ def _cabeza_palo(tipo, mm, cara=1):
     return piezas
 
 
+def params_scad(ruta):
+    """Lee las variables `nombre = número;` de un .scad (para que la escena use las medidas reales del modelo)."""
+    import re
+    try:
+        texto = open(ruta, encoding="utf-8").read()
+    except OSError:
+        return {}
+    return {k: float(v) for k, v in re.findall(r"^\s*(\w+)\s*=\s*(-?[\d.]+)\s*;", texto, re.M)}
+
+
+def caja_malla(obj):
+    """Caja (mín, máx) de la malla leyendo los vértices: obj.bound_box queda viejo hasta que Blender actualiza
+    (por eso el 18/12 el soporte quedaba corrido y los palos lo atravesaban)."""
+    return _caja([v.co for v in obj.data.vertices])
+
+
 def pared(obj, textura="fondos/madera-clara.jpg", ancho_textura_mm=1100, palos=("putter", "hierro", "wedge"),
           largo_palo=900, color_grip="#1C1C1C", desplazar=(0.0, 0.0), luz_lateral=1.0, color_pared=None,
-          piso=None, ancho_piso_mm=1400, altura_mm=1000, completo=False, solo=None, guirnalda=False):
-    """Soporte atornillado a una pared con palos de verdad colgados por la cabeza: la varilla pasa por la horquilla
-    y la cabeza queda apoyada arriba, con la punta hacia afuera de la pared. La pared es una foto de fondos/ a escala
-    real (`textura`) o pintura lisa (`color_pared`). Origen = centro de la placa sobre la pared; arriba = +Z;
-    afuera = -Y. `completo` encuadra los palos enteros (con `piso`, a `altura_mm` del piso); `solo` = índice de una
-    horquilla para un primer plano. Medidas del modelo.scad: placa 170 x 46, horquillas a 23 mm de la pared."""
+          piso=None, ancho_piso_mm=1400, altura_mm=1000, completo=False, solo=None, guirnalda=False,
+          scad="disenos/soporte-de-pared-para-3-palos/modelo.scad", varilla_mm=9.5):
+    """Soporte atornillado a una pared con palos de verdad colgados por la cabeza: la varilla pasa por el centro de
+    la ranura de cada horquilla y la cabeza queda apoyada arriba (sobre el brazo y los topes), con la punta hacia
+    afuera de la pared. La pared es una foto de fondos/ a escala real (`textura`) o pintura lisa (`color_pared`).
+    Origen = centro de la placa sobre la pared; arriba = +Z; afuera = -Y. `completo` encuadra los palos enteros
+    (con `piso`, a `altura_mm` del piso); `solo` = índice de una horquilla para un primer plano.
+    Las medidas (placa, horquillas, ranura) se leen de `scad` (modelo.scad): la ranura empieza a placa + 10 - ranura/2
+    de la pared y sale hasta `salida`; la varilla va centrada en X y a placa + 10 + ranura/2 de la pared (donde la
+    ranura ya es recta y tiene todo su ancho), con `varilla_mm` de diámetro en el cuello (menor que la ranura)."""
     import os
     mm = obj["escala"]
+    raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    P = {"largo": 170, "alto": 46, "placa": 5, "n_palos": 3, "salida": 52, "ranura": 16, "diente": 6, "grosor": 14}
+    P.update(params_scad(os.path.join(raiz, scad)))
     # el STL viene acostado (placa en XY, horquillas hacia +Z): se para contra la pared
     obj.data.transform(Matrix.Rotation(math.radians(90), 4, "X"))
-    bb = [Vector(c) for c in obj.bound_box]
-    centro = Vector(((min(v.x for v in bb) + max(v.x for v in bb)) / 2, max(v.y for v in bb),
-                     (min(v.z for v in bb) + max(v.z for v in bb)) / 2))
+    lo, hi = caja_malla(obj)
+    centro = Vector(((lo.x + hi.x) / 2, hi.y, (lo.z + hi.z) / 2))
     obj.data.transform(Matrix.Translation(-centro))
     obj.data.update()
     obj["sin_escenario"] = True
-    raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     mat_pared = (pintura(color_pared) if color_pared else
                  foto_material(os.path.join(raiz, textura), ancho_textura_mm, 3000, 0.75, desplazar=desplazar))
     muro = plano("Pared", 3000 * mm, 3000 * mm, mat_pared, (0, 0.05 * mm, 0), (math.radians(90), 0, 0))
@@ -409,25 +637,35 @@ def pared(obj, textura="fondos/madera-clara.jpg", ancho_textura_mm=1100, palos=(
         zocalo = caja_redondeada("Zocalo", (3000 * mm, 12 * mm, 90 * mm), pintura("#F2EEE6", 0.5), 1 * mm,
                                  (0, -6 * mm, (-altura_mm + 45) * mm))
         visibles += [suelo, zocalo]
-    paso = 170 / 3
+    n = int(P["n_palos"])
+    paso = P["largo"] / n
+    eje_y = -(P["placa"] + 10 + P["ranura"] / 2)        # centro de la ranura (profundidad desde la pared)
+    tope = (P["grosor"] / 2) + 0.5                      # arriba del brazo (la horquilla está centrada en la placa)
+    r_var = min(varilla_mm, P["ranura"] - 3) / 2
     goma = liso(color_grip, 0.7)
     for i, tipo in enumerate(palos):
-        if not tipo:
+        if not tipo or i >= n:
             continue
-        x = (i - 1) * paso
-        eje_y, tope = -23, 7.5
+        x = (i + 0.5) * paso - P["largo"] / 2           # centro de la ranura de la horquilla i
         # varilla de acero (afinada) que baja desde la horquilla y grip de goma al final
-        var = revolucion("Varilla", [(0, 4.6 * mm), (largo_palo * 0.7 * mm, 6.2 * mm), (largo_palo * mm, 7.2 * mm)],
+        var = revolucion("Varilla", [(0, r_var * mm), (largo_palo * 0.7 * mm, (r_var + 1.4) * mm),
+                                     (largo_palo * mm, (r_var + 2.4) * mm)],
                          metal("#D5D8DC", 0.12), (x * mm, eje_y * mm, (tope + 4) * mm),
                          (x * mm, eje_y * mm, (tope + 4 - largo_palo) * mm), lados=32)
         grip = revolucion("Grip", [(0, 7.6 * mm), (40 * mm, 10.5 * mm), (270 * mm, 12 * mm), (272 * mm, 6 * mm)], goma,
                           (x * mm, eje_y * mm, (tope + 4 - largo_palo + 270) * mm),
                           (x * mm, eje_y * mm, (tope + 4 - largo_palo - 10) * mm), lados=32)
-        visibles += [var, grip]
         partes = _cabeza_palo(tipo, mm)
-        for p in partes:
-            p.data.transform(Matrix.Translation(Vector((x, eje_y, tope)) * mm))
-            p.data.update()
+        for p_ in partes:
+            p_.data.transform(Matrix.Translation(Vector((x, eje_y, tope)) * mm))
+            p_.data.update()
+        palo = [var, grip] + partes
+        for p_ in palo:
+            p_["grupo"] = f"palo{i}"
+        # el palo cuelga: baja hasta que la cabeza apoya en la horquilla (brazo / topes), sin atravesarla
+        if asentar(obj, palo, (0, 0, -1), recorrido_mm=40) is None:
+            print(f"AVISO pared: el palo {i} ({tipo}) no apoya en la horquilla")
+        visibles += [var, grip]
         if solo is None or solo == i:
             encuadre += partes
         if completo:
@@ -443,7 +681,7 @@ def pared(obj, textura="fondos/madera-clara.jpg", ancho_textura_mm=1100, palos=(
     obj["ancla"] = (0, 0, 0)
     if solo is not None:
         # primer plano de una horquilla: se encuadra esa sola (la placa queda cortada por el borde)
-        x = (solo - 1) * paso
+        x = (solo + 0.5) * paso - P["largo"] / 2
         bpy.ops.mesh.primitive_cube_add(size=1, location=(x * mm, -40 * mm, 25 * mm))
         caja = bpy.context.active_object
         caja.scale = (110 * mm, 80 * mm, 110 * mm)

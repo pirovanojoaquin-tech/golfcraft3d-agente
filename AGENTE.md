@@ -590,6 +590,41 @@ Objetivo: productos originales de GolfCraft3D, sin depender de licencias de terc
 > **Desde el 18/12/2026 se usan las `tomas` (escena 3D completa, ver "Producto en uso y Carpi en todas las piezas").**
 > Lo de abajo (render pegado sobre una foto) queda solo como plan B para casos que ninguna escena cubra.
 
+### Control de choques (OBLIGATORIO, desde 18/12/2026, lo vio el dueño en una historia publicada)
+
+> En la escena del soporte de pared para 3 palos las varillas **atravesaban el cuerpo del soporte** en vez de entrar
+> por la ranura de cada horquilla. Causa: `pared()` recentraba el soporte con `obj.bound_box`, que Blender no
+> actualiza hasta el próximo refresco → el soporte quedaba 23 mm despegado de la pared y 26 mm más abajo.
+
+Ningún objeto de utilería (palos, pelotas, tees, putter, regalos, ramas...) puede meterse en el producto. Hay dos
+controles automáticos y los dos corren solos en cada `python -m agente.en_uso <slug> --tomas`:
+
+1. **Utilería de la escena** (`agente/escenas.py > revisar_choques`, lo llama `construir()` después de armar
+   CUALQUIER escena): cada objeto (o grupo: `o["grupo"]`, ej. un palo entero) se compara con el STL real del
+   producto dentro de Blender: cruces de triángulos (`BVHTree.overlap`) y, donde se cruzan, cuánto se mete
+   (puntos muestreados, adentro/afuera por paridad de rayos). Hasta `TOLERANCIA_MM` (0,6 mm) es apoyo; más es choque.
+   Si choca, lo **corre** de a 1 mm alejándolo del producto (hasta 40 mm) y avisa `CHOQUE corregido`; si no se
+   puede, `ChoqueError` → la toma se **descarta** (no se pisa la foto anterior) y `en_uso.py` avisa
+   `AVISO ... toma descartada`. Las superficies (`Pared`, `Piso`, `Zocalo`, `Mesa`, `Alfombra`, planos y
+   `is_shadow_catcher`) no cuentan: el producto se apoya en ellas a propósito.
+2. **Piezas `foto: true` del producto** (pelotas, palos de muestra, tees que van unidos al STL con
+   `con_extras` y en las fotos de estudio): `agente/en_uso.py > choques_extras` con **trimesh** (distancia con signo
+   de puntos de la pieza extra al producto). Si se mete, busca el desplazamiento mínimo (arriba o hacia afuera,
+   hasta 10 mm) y usa un STL corregido en esa toma; si no alcanza, descarta la toma. **Arreglá también el `.scad`**
+   de la pieza para que las fotos de estudio salgan bien (el 18/12: putter de `cabezas.scad` del soporte, tees de
+   `pelotas.scad` de la caja y altura de la pelota del gorro).
+
+- **Revisar sin renderizar** (rápido, siempre antes de dar por buena una receta nueva):
+  `python -m agente.en_uso <slug> --tomas --revisar` → por toma: `sin choques` o `DESCARTAR — ...`, y qué utilería
+  quedó cerca del producto con cuántos mm se mete (`REVISADOS ...`).
+- **Al armar una escena nueva:** poné la utilería con las medidas reales del modelo (leelas del `.scad` con
+  `params_scad()`, como hace `pared`), calculá cajas con `caja_malla(obj)` (nunca `obj.bound_box` después de
+  transformar la malla) y, si algo tiene que apoyarse sobre el producto, usá `asentar(obj, grupo)` (lo baja hasta
+  que toca sin atravesarlo).
+- Escena `pared`: cada varilla (9,5 mm, menor que la ranura de 16) pasa por el centro de la ranura de su horquilla,
+  a `placa + 10 + ranura/2` de la pared; el palo baja con `asentar` hasta que la cabeza (putter) o el hosel que se
+  ensancha (hierros, de 12 a 18 mm) apoya en la horquilla.
+
 La portada de los carruseles y la 2ª foto de Mercado Libre muestran el producto **usándose** sobre una foto
 real (licencia Unsplash: uso comercial gratis). Todo lo pesado lo hace GitHub; vos solo armás la receta:
 
