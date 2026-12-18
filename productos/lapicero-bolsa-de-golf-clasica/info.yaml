@@ -55,6 +55,7 @@ ficha:
   uso_dificil_en_foto_motivo: Se entiende con los lápices puestos.
   publico: Golfista que trabaja en oficina; regalo de amigo invisible o de fin de año.
   ocasion: Regalo de fin de año, Navidad, Día del Padre.
+  colores_motivo: 'Negro primero: bolsa clásica elegante en el escritorio.'
 uso_dificil_en_foto: false
 listo_para_planificar: true
 estreno_desde: '2026-12-24'
@@ -117,6 +118,9 @@ tomas:
       pos:
       - 130
       - -70
+    encuadrar:
+    - Lapiz
+    - Birome
   color: negro
   angulo: 14
   giro: -30
@@ -133,6 +137,9 @@ tomas:
     - *id002
     - *id003
     - *id004
+    encuadrar:
+    - Lapiz
+    - Birome
   color: blanco
   angulo: 20
   giro: 35
@@ -165,6 +172,9 @@ tomas:
     - *id002
     - *id003
     - *id004
+    encuadrar:
+    - Lapiz
+    - Birome
   colores:
   - negro
   - blanco
@@ -175,3 +185,14 @@ tomas:
   tam:
   - 1200
   - 460
+medidas_mm:
+  largo: 94
+  ancho: 57
+  alto: 131
+colores_png:
+- negro
+- blanco
+- verde
+- rojo
+- azul
+- amarillo
