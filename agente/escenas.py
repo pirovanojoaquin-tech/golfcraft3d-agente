@@ -1184,8 +1184,8 @@ def pileta(obj, nivel_mm=110, profundidad_mm=600, color_agua="#3FA7C9", fstop=5.
     fondo["superficie"] = True
     visibles += [sup, fondo]
     if borde:   # borde de la pileta (piedra clara) lejos, atrás
-        b = caja_redondeada("PiedraBorde", (6000 * mm, 350 * mm, 60 * mm), liso("#E6DFD2", 0.8), 4 * mm,
-                            (0, 1400 * mm, (nivel_mm + 70) * mm))
+        b = caja_redondeada("PiedraBorde", (6000 * mm, 350 * mm, 110 * mm), liso("#E6DFD2", 0.8), 4 * mm,
+                            (0, 1400 * mm, (nivel_mm + 45) * mm))
         b["superficie"] = True
         pared = plano("ParedPileta", 6000 * mm, profundidad_mm * mm, azulejos(mm=mm), (0, 1225 * mm, (nivel_mm - profundidad_mm / 2) * mm),
                       (math.radians(90), 0, 0))
@@ -1198,7 +1198,7 @@ def pileta(obj, nivel_mm=110, profundidad_mm=600, color_agua="#3FA7C9", fstop=5.
     sol.data.energy = 4.5
     sol.data.angle = math.radians(2)
     sol.rotation_euler = (math.radians(35), 0, math.radians(-30))
-    mundo((0.62, 0.8, 0.98), 0.9)
+    mundo((0.62, 0.8, 0.98), 1.5)
     obj["dof"] = fstop
     obj["ancla"] = (0, 0, 0)
     return [obj], visibles

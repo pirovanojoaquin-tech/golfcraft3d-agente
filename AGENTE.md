@@ -627,6 +627,34 @@ nada, se busca y se diseña como siempre. Pasos (rutina del miércoles, y del lu
    avisá en novedades (`producto`).
 6. Anotá en la bóveda qué se hizo con cada diseño del dueño (Decisiones).
 
+## Modelos con permiso: Colección Golf (18/12/2026, decisión del dueño)
+
+El dueño tiene permiso de los autores de MakerWorld para **vender las impresiones** de 13 modelos (bóveda privada,
+`Modelos con permiso/`). El permiso es para vender impresiones, **no para redistribuir los archivos**:
+- Los STL **nunca** van al repo público: quedan en la bóveda y, para trabajar, en `disenos/<slug>/modelo-privado/`
+  (en `.gitignore`). Se commitean solo `info.yaml`, renders e imágenes. Para regenerar fotos en otra sesión, copiá las
+  piezas de la bóveda (`info.yaml > piezas[].origen_boveda`) a `modelo-privado/` con los mismos nombres. Las vistas
+  armadas (`modelo_vista`, `vista-abierta.stl`, `*-vista.stl`) también son privadas: se rearman con las piezas.
+- **Sin modelo 3D en la web** (`sin_3d: true`, `modelos3d.py` los saltea y no hay "Probalo en tu casa"). En su lugar,
+  **giro de 360°** con cuadros pre-renderizados (`productos/<slug>/fotos/giro/<color>/NN.webp`, `giro_dir` en el
+  info.yaml): la web lo muestra con insignia "360°" y se gira arrastrando; al elegir otro color muestra el render de
+  ese color. `reel.py`/`clip.py` usan esos cuadros para el tramo "detalle" (en GitHub no está el STL).
+  **No se publica ningún GLB de estos productos, tampoco uno "de exhibición" decimado u ofuscado**: sigue siendo
+  distribuir la malla del autor.
+- **Autor siempre visible:** `autor_original`, `titulo_original` y la frase "Diseño original de <autor>, con permiso."
+  al final de la `descripcion` (web y ML). En los captions, sumala en la última línea antes de los hashtags.
+- Campos propios: `origen: tercero_con_permiso`, `coleccion: golf-con-permiso`, `listo_para_planificar`,
+  `estreno_desde: 2026-12-24` y `orden_estreno` (1 = primero). **Rutina del miércoles 23/12:** estos productos van
+  **antes que cualquier otro**, uno por día desde el 24/12 en el orden de `orden_estreno`, con sus tomas `uso-1..3`,
+  `colores-*.jpg` y `portada-carpi.jpg` (referencia de portada). Los de `reel: true` llevan reel en uso; si
+  `uso_dificil_en_foto: true`, reel con IA (regla de siempre).
+- En pausa (con el motivo en `disenos/<slug>/info.yaml`): entrenador de precisión para putt (falta saber cómo se
+  arma), ajedrez de golf (precio irreal) y dispensador con pedal (35 piezas sin armado, autor sin confirmar).
+- Apoya celular: sin logos de Titleist, TaylorMade, Callaway, Cobra ni PING (ya venían borrados, lleva el de
+  GolfCraft3D). Lapicero compacto: se tapó el logo de TaylorMade con un emblema liso. Estuche de cartas: sin "Play Nine".
+- Escenas nuevas en `escenas.py`: utilería de casa para `mesa > props` (`lapiz`, `birome`, `planta`, `lata`, `cartas`,
+  `telefono` con foto en pantalla, `tee`) y la escena `pileta` (agua con ondas, azulejos, borde y sol).
+
 ## Diseños propios (entrenamiento de golf)
 
 Objetivo: productos originales de GolfCraft3D, sin depender de licencias de terceros.
