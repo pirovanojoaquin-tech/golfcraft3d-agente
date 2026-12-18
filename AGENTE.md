@@ -481,6 +481,24 @@ Vale para los modelos de terceros y para los diseños propios. No cambies nada d
 - Descartá lo que sea solo lindo, lo que necesite piezas que no imprimimos (resortes, imanes, electrónica)
   salvo que sean muy comunes, y lo que ya tengamos parecido en `productos/`.
 
+## Elegir los colores de cada producto (18/12/2026, pedido del dueño, OBLIGATORIO)
+
+El verde es el color de la MARCA (logo, fondos, Carpi), no el color por defecto de los productos. Si todo sale
+verde, el producto desaparece (verde sobre pasto, verde sobre fondo verde) y el catálogo se ve monótono. Para cada
+producto, el agente decide con criterio:
+- **Color principal** (`info.yaml > colores[0]` y `colores_png[0]`, el que se muestra primero en IG, ML y la web y
+  el de la imagen en uso) según **función y contexto**: que contraste con donde se usa (en el green o el pasto:
+  blanco, negro, rojo, amarillo o naranja; nunca verde sobre pasto), que se vea elegante en la bolsa o la pared
+  (negro, blanco, gris), y que tenga sentido en la ocasión (rojo y blanco en Navidad, dorado o crema para regalos).
+- **Combinaciones AMS** pensadas como producto comercial: 2 o 3 colores que combinen (cuerpo + detalle + logo), por
+  ejemplo negro + blanco, blanco + rojo, gris + amarillo flúo. Anotalas en `info.yaml > combinaciones` con un nombre
+  ("Clásico", "Alta visibilidad", "Navidad") y mostralas en el slide "Elegí tu color".
+- **Variedad en el catálogo:** que los productos seguidos en el feed y en la web no repitan el mismo color
+  principal. Mirá la grilla antes de cerrar la semana.
+- **Aprender de los datos:** con `contenido/metricas.json` y las ventas, el aprendizaje automático puede ajustar qué
+  colores muestran primero (los que más interacción o ventas traen), siempre dentro de estas reglas.
+Anotá en la ficha (`ficha > colores_motivo`) en una frase por qué elegiste ese color principal.
+
 ## Entender el producto antes de hacer nada (OBLIGATORIO, 17/12/2026, pedido del dueño)
 
 Antes de generar imágenes, reels, textos o precios de CUALQUIER producto (los que sube el dueño al panel y
