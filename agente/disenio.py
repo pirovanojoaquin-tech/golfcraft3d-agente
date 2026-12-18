@@ -1137,7 +1137,7 @@ def slide_pasos_foto(titulo, pasos, foto, carpi_dice=None):
     return im.convert("RGB")
 
 
-def slide_colores_fotos(items, titulo="Elegí tu color", subtitulo="10 colores de PLA disponibles"):
+def slide_colores_fotos(items, titulo="Elegí tu color", subtitulo="10 colores de PLA disponibles", foco=(0.5, 0.5)):
     """Tabla de colores con el producto EN USO en cada color. items: [(foto PIL, nombre), ...] (hasta 6)."""
     c = combo("claro")
     im = _fondo_base(POST, c["fondo"], TEMA.get("fondo", "radial"))
@@ -1157,7 +1157,7 @@ def slide_colores_fotos(items, titulo="Elegí tu color", subtitulo="10 colores d
     for n, (foto, nombre) in enumerate(items[:6]):
         cx, cy = 60 + (n % cols) * (cw + gap), 250 + (n // cols) * (ch + gap)
         _sombra(im, (cx, cy, cx + cw, cy + ch), 26, 18, 70, (0, 10))
-        tarjeta = llenar(foto, (cw, ch), (0.5, 0.5))
+        tarjeta = llenar(foto, (cw, ch), foco)
         im.paste(tarjeta, (cx, cy), _mascara_redondeada((cw, ch), 26))
         d = ImageDraw.Draw(im)
         pastilla(d, (cx + 40 + d.textlength(nombre.capitalize(), font=fuente(32, 800)) / 2 + 28, cy + ch - 84)

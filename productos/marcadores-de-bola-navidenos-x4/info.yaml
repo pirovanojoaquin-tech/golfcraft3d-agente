@@ -99,9 +99,9 @@ tomas:
   con_extras: true
 - nombre: colores
   escena: alfombra
-  params: {textura: fondos/green-cenital.jpg, ancho_textura_mm: 600, putter: false, pelotas_sueltas: [], desplazar: [0.1, 0.0], fstop: 2.0, ancho_alfombra_mm: 3000}
+  params: {textura: fondos/green-cenital.jpg, ancho_textura_mm: 600, putter: false, pelotas_sueltas: [], desplazar: [0.1, 0.0], fstop: 2.8, ancho_alfombra_mm: 3000, encuadre_mm: [0, 0, 15, 175, 80, 40]}
   colores: [rojo, verde, azul]
-  angulo: 30
+  angulo: 50
   giro: -20
   margen: 1.05
   tam: [1200, 460]

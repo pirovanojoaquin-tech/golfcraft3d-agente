@@ -63,7 +63,7 @@ dias:
         Edición bastón de caramelo 🍭 Diseño exclusivo GolfCraft3D.
         #putting #practicadegolf #entrenamientogolf #diseñopropio
       slides:
-        - {tipo: "portada", foto: "uso-1.jpg", titulo: "Pateá 5 seguidas sin agacharte", subtitulo: "Dispensador de pelotas para el putt", etiqueta: "Nuevo"}
+        - {tipo: "portada", carpi: "senala", foto: "uso-1.jpg", titulo: "Pateá 5 seguidas sin agacharte", subtitulo: "Dispensador de pelotas para el putt", etiqueta: "Nuevo"}
         - {tipo: "uso", foto: "uso-2.jpg", titulo: "La siguiente ya está lista", texto: "Rueda sola al bolsillo y la sacás con la punta del putter", carpi: "Con calma, pero sin agacharse 50 veces.", expresion: "tranquilo"}
         - {tipo: "pasos", foto: "uso-3.jpg", titulo: "Cómo se usa", pasos: ["Cargá 5 pelotas atrás", "Ruedan solas al bolsillo de adelante", "Sacala con la punta del putter y pateá"]}
         - {tipo: "colores", titulo: "Elegí tu color"}
@@ -105,10 +105,10 @@ dias:
         Un regalo chico que se usa todas las salidas ⛳ Diseño exclusivo GolfCraft3D.
         #marcadordebola #amigoinvisible #regalogolf #diseñopropio
       slides:
-        - {tipo: "portada", foto: "uso-1.jpg", titulo: "Marcá la bola con onda", subtitulo: "Marcadores de bola navideños x4", etiqueta: "Nuevo"}
+        - {tipo: "portada", carpi: "senala", foto: "uso-1.jpg", titulo: "Marcá la bola con onda", subtitulo: "Marcadores de bola navideños x4", etiqueta: "Nuevo"}
         - {tipo: "uso", foto: "uso-3.jpg", titulo: "Detrás de la bola, en el green", texto: "25 mm, motivo en relieve que no se gasta", carpi: "Marcá antes de levantar. Regla y estilo.", expresion: "pulgar"}
         - {tipo: "uso", foto: "uso-2.jpg", titulo: "El regalo del amigo invisible", texto: "Copo, estrella, pino y campana: un pack de 4"}
-        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "colores", titulo: "Elegí tu color", foco: [0.5, 0.8]}
         - {tipo: "cta_producto", foto: "uso-2.jpg", nombre_corto: "los marcadores navideños"}
     historias:
       - {tipo: "foto", producto: "marcadores-de-bola-navidenos-x4", foto: "uso-1.jpg", etiqueta: "Nuevo", titulo: "Marcadores navideños", subtitulo: "Pack de 4"}
@@ -147,7 +147,7 @@ dias:
         ¡Felices fiestas de parte de GolfCraft3D! 🎄 Diseño exclusivo, en tus colores.
         #regalogolf #navidad #pelotasdegolf #diseñopropio
       slides:
-        - {tipo: "portada", foto: "uso-1.jpg", titulo: "El regalo ya viene envuelto", subtitulo: "Caja de regalo para 3 pelotas", etiqueta: "Nuevo"}
+        - {tipo: "portada", carpi: "senala", foto: "uso-1.jpg", titulo: "El regalo ya viene envuelto", subtitulo: "Caja de regalo para 3 pelotas", etiqueta: "Nuevo"}
         - {tipo: "uso", foto: "uso-2.jpg", titulo: "La caja es el moño", texto: "Tapa con cinta y moño en relieve, 3 pelotas adentro", carpi: "Abrís la tapa y... ¡pelotas!", expresion: "sorprendido"}
         - {tipo: "uso", foto: "uso-3.jpg", titulo: "Y después del 24", texto: "Guarda pelotas, tees y marcador en la bolsa o el auto"}
         - {tipo: "colores", titulo: "Elegí tu color"}

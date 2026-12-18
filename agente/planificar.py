@@ -155,7 +155,7 @@ def render_slide(s, slug_default, dia=None):
         fotos_ = sorted((PRODUCTOS / slug / "fotos").glob("colores-*.jpg"),
                         key=lambda p: orden.index(p.stem[8:]) if p.stem[8:] in orden else 99)
         return disenio.slide_colores_fotos([(disenio.cargar_foto(p), p.stem[8:]) for p in fotos_],
-                                           s.get("titulo", "Elegí tu color"))
+                                           s.get("titulo", "Elegí tu color"), foco=tuple(s.get("foco", (0.5, 0.5))))
     if tipo == "colores":
         info = producto(slug)
         colores = info.get("colores_png") or sys.exit(f"{slug} no tiene renders por color (renders.yml)")
