@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 30,
+  "siguiente": 31,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -1733,6 +1733,58 @@
         "precio": 10000,
         "ganancia": 4938
       }
+    },
+    "soporte-de-pared-para-3-palos": {
+      "codigo": 30,
+      "estado": "propuesto",
+      "pack": 1,
+      "categoria": "MLA1347",
+      "categoria_nombre": "Golf > Otros",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 12400,
+          "comision": 4644,
+          "envio": 0,
+          "filamento": 1731,
+          "ganancia": 6025
+        },
+        {
+          "pack": 2,
+          "precio": 24800,
+          "comision": 10608,
+          "envio": 0,
+          "filamento": 3461,
+          "ganancia": 10731
+        },
+        {
+          "pack": 3,
+          "precio": 35400,
+          "comision": 5664,
+          "envio": 0,
+          "filamento": 5192,
+          "ganancia": 24544
+        },
+        {
+          "pack": 5,
+          "precio": 55800,
+          "comision": 8928,
+          "envio": 0,
+          "filamento": 8653,
+          "ganancia": 38219
+        },
+        {
+          "pack": 10,
+          "precio": 105400,
+          "comision": 16864,
+          "envio": 0,
+          "filamento": 17306,
+          "ganancia": 71230
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2026-12-18"
     }
   }
 }
