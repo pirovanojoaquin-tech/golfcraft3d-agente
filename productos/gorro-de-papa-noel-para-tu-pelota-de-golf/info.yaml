@@ -126,7 +126,7 @@ tomas:
   angulo: 4
   giro: -12
   margen: 1.0
-  tam: [1200, 460]
+  tam: [600, 1000]
   con_extras: true
 ficha:
   que_es: Un gorrito de Papá Noel que se calza a presión en cualquier pelota de golf, con argolla para colgar.

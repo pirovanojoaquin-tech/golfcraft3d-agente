@@ -1148,7 +1148,8 @@ def slide_colores_fotos(items, titulo="Elegí tu color", subtitulo="10 colores d
     texto_bloque(d, (60, 170), subtitulo, fuente(34, 500), _suave(c["texto"], c["fondo"]), 960, 1.2, centrado=True)
     n_ = min(len(items), 6)
     # hasta 3 colores: una fila apaisada por color (los productos largos entran enteros); más: grilla
-    cols = 1 if n_ <= 3 else (2 if n_ == 4 else 3)
+    vertical = items and items[0][0].height > items[0][0].width   # producto alto (ej: colgado): columnas
+    cols = (3 if vertical else 1) if n_ <= 3 else (2 if n_ == 4 else 3)
     filas = (n_ + cols - 1) // cols
     gap = 24
     cw = (960 - gap * (cols - 1)) // cols

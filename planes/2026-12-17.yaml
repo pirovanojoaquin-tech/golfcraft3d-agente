@@ -130,7 +130,7 @@ dias:
         - {tipo: "uso", foto: "uso-2.jpg", titulo: "Cualquier pelota, un adorno", texto: "Entra a presión, con banda y pompón blancos", pose: "senala"}
         - {tipo: "pasos", foto: "uso-3.jpg", titulo: "Cómo se usa", pasos: ["Elegí tu pelota especial", "Calzala a presión en el gorro", "Colgala del árbol con la argolla"], carpi: "¡La del hoyo en uno!"}
         - {tipo: "colores", titulo: "Elegí tu color"}
-        - {tipo: "cta_producto", foto: "uso-2.jpg", nombre_corto: "el gorro para tu pelota"}
+        - {tipo: "cta_producto", foto: "uso-2.jpg", nombre_corto: "el gorro navideño"}
     historias:
       - {tipo: "foto", producto: "gorro-de-papa-noel-para-tu-pelota-de-golf", foto: "uso-1.jpg", etiqueta: "Nuevo", titulo: "Tu pelota, al árbol", subtitulo: "Gorro de Papá Noel"}
       - {tipo: "texto", etiqueta: "Regalos", titulo: "Todavía llegás", texto: "Imprimimos a pedido y en tu color. Escribinos por DM y te ayudamos a elegir el regalo.", mascota: "contento"}
