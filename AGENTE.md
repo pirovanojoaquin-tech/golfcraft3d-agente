@@ -114,6 +114,22 @@ y `tienda.yml` se rearma todos los días. **Cada 2 semanas (lunes de semana ISO 
 3. **Siempre la misma identidad:** verde #016040, crema #F4F1EA, logo y Montserrat (+ DM Serif Display en los nombres y Oswald en la palabra gigante). El acento de temporada es solo
    un detalle. Revisá las capturas de nuevo, commit + push y anotá en novedades (`web`) qué cambió.
 
+**Hacia dónde evoluciona la web (18/12/2026, pedido del dueño).** Cada mejora periódica de la web (cada 2
+semanas, y cada vez que se toque la tienda) tiene que sumar **más animación e interactividad**, nunca menos y
+nunca volver a algo estático. Ideas para ir sumando, de a una o dos por vez y bien terminadas:
+- **Animaciones al hacer scroll:** el producto entra girando, se desarma mostrando sus piezas (vista explotada) y
+  se vuelve a armar; secciones que aparecen con movimiento suave.
+- **Carpi animado** y reaccionando: saluda al entrar, señala el producto, festeja al tocar "Pedir"; globos de
+  diálogo con sus frases.
+- **Interacción con el producto:** probar colores y combinaciones AMS en vivo, "antes y después" con un
+  deslizador (el problema contra la solución), mini demos de uso (la bola entrando en la copa, el palo colgándose).
+- **Mini juegos de golf** livianos (por ejemplo, embocar un putt con el dedo) que terminen mostrando un producto o
+  un cupón.
+- **Micro-animaciones** en botones, tarjetas, precios y promos, y transiciones entre secciones.
+Siempre: rápida en el celular (respetar `prefers-reduced-motion` y cargar lo pesado después del primer pintado),
+la misma identidad (verde #016040, crema, Montserrat, Carpi) y revisión con capturas y un video corto antes de
+publicar. Anotá en novedades (`web`) qué animación o interacción nueva sumaste.
+
 **Web 3D (desde 17/12/2026, pedido del dueño).** La web es un hero a pantalla completa tipo carrusel con el
 producto **real en 3D**; la arma sola `tienda.yml` como siempre (datos de `productos/`, precios, ML, promos y temporada).
 - **Hero:** hasta 8 productos (`tienda.py > heroe`): los que resuelven un problema (`info.yaml > problema`, con 3D
