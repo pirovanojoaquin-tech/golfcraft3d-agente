@@ -8,22 +8,25 @@ Permiso de insights de Instagram: **sí**.
 
 ## Conclusiones
 
-- En los posts, la atmósfera «tranquilo» rinde +115% que el resto (36 piezas, firme)
-- En los posts, la categoría «general» rinde -41% que el resto (13 piezas, firme)
-- En los posts, la atmósfera «navideno» rinde -54% que el resto (8 piezas, firme)
-- En los posts, el día «domingo» rinde -50% que el resto (6 piezas, firme)
-- En los posts, el horario «12:30» rinde -34% que el resto (43 piezas, provisoria) → **ajusto el peso**
-- En los posts, el día «sabado» rinde +73% que el resto (7 piezas, provisoria)
-- En los reels, el gancho «pregunta» rinde +151% que el resto (3 piezas, provisoria)
-- En los posts, la categoría «accesorio» rinde +30% que el resto (12 piezas, provisoria)
-- En los reels, el gancho «situacion» rinde -60% que el resto (4 piezas, provisoria)
-- En los posts, el día «lunes» rinde +37% que el resto (6 piezas, provisoria)
-- En los posts, el día «jueves» rinde -22% que el resto (7 piezas, provisoria)
-- En los reels, la categoría «accesorio» rinde -16% que el resto (3 piezas, provisoria)
+- En los posts, el horario «12:30» rinde +63% que el resto (43 piezas, provisoria)
+- En los posts, el día «lunes» rinde +358% que el resto (6 piezas, provisoria)
+- En los posts, la categoría «general» rinde -62% que el resto (13 piezas, provisoria)
+- En los reels, el gancho «pregunta» rinde +263% que el resto (3 piezas, provisoria)
+- En los posts, la categoría «accesorio» rinde +59% que el resto (12 piezas, provisoria)
+- En los posts, el gancho «pregunta» rinde -22% que el resto (21 piezas, provisoria)
+- En los reels, la categoría «accesorio» rinde +151% que el resto (3 piezas, provisoria)
+- En los posts, el día «domingo» rinde -74% que el resto (6 piezas, provisoria)
+- En los posts, la categoría «regalo» rinde +63% que el resto (5 piezas, provisoria)
+- En los posts, el día «martes» rinde +51% que el resto (6 piezas, provisoria)
+- En los reels, el gancho «situacion» rinde -72% que el resto (4 piezas, provisoria)
+- En los posts, el día «viernes» rinde -48% que el resto (6 piezas, provisoria)
+- En los posts, la categoría «entrenamiento» rinde +20% que el resto (13 piezas, provisoria)
+- En los posts, el día «miercoles» rinde +40% que el resto (6 piezas, provisoria)
+- En los posts, el día «sabado» rinde -17% que el resto (7 piezas, provisoria)
 
 ## Qué cambia esta semana
 
-- En los posts, el horario «12:30» rinde peor: evito ese horario (peso 1.00 → 0.83).
+- Nada: los pesos quedan como estaban.
 
 ## Prueba A/B de la semana
 
@@ -42,4 +45,4 @@ Las conclusiones marcadas «informa» (categoría, gancho, Carpi, voz, día) las
 
 ## Historial
 
-- 2026-12-18: 54 piezas medidas; 12 conclusiones (4 firmes); 1 cambios; prueba: portada-collage-vs-sangre
+- 2026-12-18: 54 piezas medidas; 15 conclusiones (0 firmes); 0 cambios; prueba: portada-collage-vs-sangre

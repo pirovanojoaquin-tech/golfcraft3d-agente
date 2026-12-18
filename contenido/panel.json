@@ -1,9 +1,9 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-18 04:13",
+   "actualizado": "2026-12-18 04:14",
    "hoy": "2026-12-18",
-   "commit": "1e25e9f",
+   "commit": "436ece4",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
@@ -413,9 +413,9 @@
    ],
    "novedades": [
     {
-     "fecha": "2026-12-18 04:13",
+     "fecha": "2026-12-18 04:14",
      "tipo": "aprendizaje",
-     "texto": "🧠 En los posts, el horario «12:30» rinde peor: evito ese horario (peso 1.00 → 0.83).\n• Prueba nueva de la semana: portada collage (foto en uso + 2 tomas) contra foto a sangre (alterno collage y sangre hasta el 30/12)."
+     "texto": "🧠 Aprendí: En los posts, el horario «12:30» rinde +63% que el resto (43 piezas, provisoria). Todavía no alcanza para cambiar nada.\n• Prueba nueva de la semana: portada collage (foto en uso + 2 tomas) contra foto a sangre (alterno collage y sangre hasta el 30/12)."
     },
     {
      "fecha": "2026-12-18 00:59",
@@ -1910,49 +1910,47 @@
    "permiso_insights": "sí",
    "conclusiones": [
     {
-     "texto": "En los posts, la atmósfera «tranquilo» rinde +115% que el resto (36 piezas, firme)",
-     "estado": "firme",
-     "aplica": "informa"
-    },
-    {
-     "texto": "En los posts, la categoría «general» rinde -41% que el resto (13 piezas, firme)",
-     "estado": "firme",
-     "aplica": "informa"
-    },
-    {
-     "texto": "En los posts, la atmósfera «navideno» rinde -54% que el resto (8 piezas, firme)",
-     "estado": "firme",
-     "aplica": "informa"
-    },
-    {
-     "texto": "En los posts, el día «domingo» rinde -50% que el resto (6 piezas, firme)",
-     "estado": "firme",
-     "aplica": "informa"
-    },
-    {
-     "texto": "En los posts, el horario «12:30» rinde -34% que el resto (43 piezas, provisoria)",
-     "estado": "provisoria",
-     "aplica": "peso"
-    },
-    {
-     "texto": "En los posts, el día «sabado» rinde +73% que el resto (7 piezas, provisoria)",
+     "texto": "En los posts, el horario «12:30» rinde +63% que el resto (43 piezas, provisoria)",
      "estado": "provisoria",
      "aplica": "informa"
     },
     {
-     "texto": "En los reels, el gancho «pregunta» rinde +151% que el resto (3 piezas, provisoria)",
+     "texto": "En los posts, el día «lunes» rinde +358% que el resto (6 piezas, provisoria)",
      "estado": "provisoria",
      "aplica": "informa"
     },
     {
-     "texto": "En los posts, la categoría «accesorio» rinde +30% que el resto (12 piezas, provisoria)",
+     "texto": "En los posts, la categoría «general» rinde -62% que el resto (13 piezas, provisoria)",
+     "estado": "provisoria",
+     "aplica": "informa"
+    },
+    {
+     "texto": "En los reels, el gancho «pregunta» rinde +263% que el resto (3 piezas, provisoria)",
+     "estado": "provisoria",
+     "aplica": "informa"
+    },
+    {
+     "texto": "En los posts, la categoría «accesorio» rinde +59% que el resto (12 piezas, provisoria)",
+     "estado": "provisoria",
+     "aplica": "informa"
+    },
+    {
+     "texto": "En los posts, el gancho «pregunta» rinde -22% que el resto (21 piezas, provisoria)",
+     "estado": "provisoria",
+     "aplica": "informa"
+    },
+    {
+     "texto": "En los reels, la categoría «accesorio» rinde +151% que el resto (3 piezas, provisoria)",
+     "estado": "provisoria",
+     "aplica": "informa"
+    },
+    {
+     "texto": "En los posts, el día «domingo» rinde -74% que el resto (6 piezas, provisoria)",
      "estado": "provisoria",
      "aplica": "informa"
     }
    ],
-   "cambios": [
-    "En los posts, el horario «12:30» rinde peor: evito ese horario (peso 1.00 → 0.83)."
-   ],
+   "cambios": [],
    "prueba": {
     "que": "portada collage (foto en uso + 2 tomas) contra foto a sangre",
     "desde": "2026-12-24",

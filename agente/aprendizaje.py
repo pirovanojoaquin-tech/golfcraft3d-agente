@@ -5,10 +5,13 @@ Ciclo semanal: medir (agente/metricas.py, todos los días) → etiquetar (agente
 (este módulo)** → aplicar (pesos que usan planificar.py / disenio.py, edicion.py y los horarios) → avisar
 (novedades, Telegram de las 20:30) → una prueba A/B nueva por semana.
 
-Rendimiento de cada pieza, siempre comparado con las de su mismo formato (post, reel, historia) de los últimos 60 días:
+Rendimiento de cada pieza, comparado con las de su mismo formato (post, reel, historia) publicadas cerca en el tiempo:
 - con el permiso de insights: promedio de (alcance / mediana) y (interacción ponderada por alcance / mediana), donde
   interacción = me gusta + 2·comentarios + 3·guardados + 3·compartidas; en los reels se suma la retención / mediana;
 - sin el permiso: (me gusta + 2·comentarios + 1) / mediana. Las historias solo cuentan con insights.
+
+Cada pieza se compara con las de su formato publicadas cerca (±10 días), para que el crecimiento de la cuenta y la
+temporada no se confundan con el efecto de una plantilla u horario.
 
 Cuidado estadístico: se trabaja con el logaritmo del rendimiento. Para cada etiqueta (ej. portada «collage») se
 compara su media con la del resto del formato:
@@ -46,20 +49,22 @@ from .calendario import RAIZ
 ARCHIVO = RAIZ / "contenido" / "aprendizajes.json"
 MD = RAIZ / "contenido" / "aprendizajes.md"
 VENTANA_DIAS = 60
+VECINDAD_DIAS = 10
 MIN_N, FIRME_N, ENCOGER = 3, 6, 6
 PESO_MIN, PESO_MAX = 0.6, 1.6
 
 DIMENSIONES = {
-    "post": ["plantilla", "colores", "fondo", "titulo", "gancho", "hora", "dia", "categoria", "carpi", "atmosfera"],
+    "post": ["plantilla", "colores", "fondo", "titulo", "gancho", "hora", "dia", "categoria", "carpi"],
     "reel": ["plantilla", "transicion", "movimiento", "textos", "ritmo", "atmosfera", "musica", "gancho", "hora",
              "carpi", "voz", "categoria"],
     "historia": ["plantilla", "hora", "carpi", "categoria"],
 }
 COMBINACIONES = {"post": [("plantilla", "gancho"), ("plantilla", "colores")], "reel": [("atmosfera", "ritmo")]}
 # Lo único que el agente cambia solo (pesos). Todo lo demás es conclusión para la rutina, dentro de las reglas del dueño.
-AJUSTABLES = {"post": {"plantilla", "fondo", "titulo", "colores", "hora"},
+AJUSTABLES = {"post": {"plantilla", "fondo", "titulo", "colores"},
               "reel": {"transicion", "movimiento", "textos", "ritmo", "musica"},
-              "historia": {"hora"}}
+              "historia": set()}
+# El horario no va como peso: se cambia solo con una conclusión firme (horarios_aprendidos).
 REGLAS_DEL_DUENO = ["precio mínimo $5.000 y fórmula de precios", "Carpi en todas las portadas y ≥1 de cada 3 reels",
                     "identidad visual (logo, verde #016040, crema, tipografías)", "licencias", "foco en golf",
                     "publicidad paga (la decide el dueño)"]
@@ -105,8 +110,17 @@ def _interaccion(ig):
             + 3 * ig.get("compartidas", 0) + 2 * ig.get("respuestas", 0))
 
 
+def _vecinas(p, ps, dias=VECINDAD_DIAS, minimo=4):
+    """Piezas del mismo formato publicadas cerca (±`dias`): la base de comparación de cada pieza. Así el crecimiento
+    o la caída de la cuenta y la temporada no se confunden con el efecto de una plantilla u horario."""
+    f0 = date.fromisoformat(p["fecha"])
+    cerca = [q for q in ps if abs((date.fromisoformat(q["fecha"]) - f0).days) <= dias]
+    return cerca if len(cerca) >= minimo else ps
+
+
 def piezas_con_rendimiento(m, hoy):
-    """Lista de (pieza, formato, rendimiento) con el rendimiento relativo a la mediana de su formato."""
+    """Lista de (pieza, formato, rendimiento): rendimiento relativo a la mediana de las piezas del mismo formato
+    publicadas cerca en el tiempo (±10 días; si hay menos de 4, las de los últimos 60 días)."""
     desde = (hoy - timedelta(days=VENTANA_DIAS)).isoformat()
     grupos = {}
     for pid, p in m.get("piezas", {}).items():
@@ -122,21 +136,23 @@ def piezas_con_rendimiento(m, hoy):
         con_alcance = [p for p in ps if p["ig"].get("alcance")]
         if len(con_alcance) >= max(3, len(ps) // 2):
             ps = con_alcance
-            med_a = st.median(p["ig"]["alcance"] for p in ps) or 1
-            tasas = [_interaccion(p["ig"]) / p["ig"]["alcance"] for p in ps]
-            med_t = st.median(tasas) or 1e-3
-            rets = [p["ig"].get("retencion") for p in ps if p["ig"].get("retencion")]
-            med_r = st.median(rets) if rets else None
-            for p, t in zip(ps, tasas):
-                partes = [p["ig"]["alcance"] / med_a, max(t, 1e-4) / med_t]
-                if med_r and p["ig"].get("retencion"):
-                    partes.append(p["ig"]["retencion"] / med_r)
+            for p in ps:
+                p["_tasa"] = max(_interaccion(p["ig"]) / p["ig"]["alcance"], 1e-4)
+            hay_ret = any(p["ig"].get("retencion") for p in ps)
+            for p in ps:
+                vs = _vecinas(p, ps)
+                partes = [p["ig"]["alcance"] / (st.median(q["ig"]["alcance"] for q in vs) or 1),
+                          p["_tasa"] / (st.median(q["_tasa"] for q in vs) or 1e-3)]
+                rets = [q["ig"]["retencion"] for q in vs if q["ig"].get("retencion")]
+                if p["ig"].get("retencion") and rets:
+                    partes.append(p["ig"]["retencion"] / st.median(rets))
                 salida.append((p, f, max(st.mean(partes), 0.05)))
-            metodo[f] = "alcance + interacción" + (" + retención" if med_r else "") + " (insights)"
+            metodo[f] = "alcance + interacción" + (" + retención" if hay_ret else "") + " (insights)"
         else:
-            vals = [p["ig"].get("me_gusta", 0) + 2 * p["ig"].get("comentarios", 0) + 1 for p in ps]
-            med = st.median(vals) or 1
-            salida += [(p, f, v / med) for p, v in zip(ps, vals)]
+            for p in ps:
+                p["_v"] = p["ig"].get("me_gusta", 0) + 2 * p["ig"].get("comentarios", 0) + 1
+            for p in ps:
+                salida.append((p, f, p["_v"] / (st.median(q["_v"] for q in _vecinas(p, ps)) or 1)))
             metodo[f] = "me gusta + comentarios (sin permiso de insights)"
     return salida, metodo
 
@@ -317,7 +333,8 @@ def conclusiones(analisis):
             for v, s in vals.items():
                 if abs(s["efecto"]) >= 0.15:
                     out.append({"formato": f, "dimension": d, "valor": v, **s,
-                                "aplica": "peso" if d in AJUSTABLES.get(f, set()) else "informa",
+                                "aplica": "peso" if d in AJUSTABLES.get(f, set()) else
+                                ("horario" if d == "hora" and s["estado"] == "firme" else "informa"),
                                 "texto": frase_conclusion(f, d, v, s)})
     out.sort(key=lambda c: (c["estado"] != "firme", -abs(c["efecto"]) * c["n"]))
     return out[:25]
@@ -368,7 +385,8 @@ def escribir_md(a, ruta, publico=True):
          "", f"Cómo se mide: {', '.join(f'{FORMATO_PL[f]}: {m}' for f, m in a.get('metodo', {}).items()) or 'todavía sin piezas medidas'}.",
          f"Permiso de insights de Instagram: **{a.get('permiso_insights')}**.", "", "## Conclusiones", ""]
     if a["conclusiones"]:
-        L += [f"- {c['texto']}{' → **ajusto el peso**' if c['aplica'] == 'peso' else ''}" for c in a["conclusiones"]]
+        marca = {"peso": " → **ajusto el peso**", "horario": " → **puede mover el horario**"}
+        L += [f"- {c['texto']}{marca.get(c['aplica'], '')}" for c in a["conclusiones"]]
     else:
         L.append("- Todavía no hay diferencias claras (faltan piezas medidas): sigo variando y midiendo.")
     L += ["", "## Qué cambia esta semana", ""]

@@ -175,15 +175,17 @@ publicidad paga.
    Carpi, voz, producto, **categoría** (`info.yaml > categoria`: entrenamiento | accesorio | regalo | decoracion; en un
    producto nuevo, completala), temporada y rama de la prueba A/B. `planificar.py` las guarda en cada entrada nueva del
    calendario (`etiquetas`); las viejas se deducen. `python -m agente.etiquetas <id>` las muestra.
-3. **Analizar los lunes (`agente/aprendizaje.py`).** Rendimiento de cada pieza contra la mediana de su formato (60 días):
+3. **Analizar los lunes (`agente/aprendizaje.py`).** Rendimiento de cada pieza contra la mediana de las piezas de su
+   formato publicadas **cerca en el tiempo (±10 días)**, así el crecimiento de la cuenta y la temporada no se confunden
+   con el efecto de una plantilla u horario:
    alcance + interacción (me gusta + 2·comentarios + 3·guardados + 3·compartidas, por alcance) + retención en reels; sin
    insights, me gusta + 2·comentarios. Compara cada etiqueta y algunas combinaciones (plantilla + gancho, plantilla +
    colores, atmósfera + ritmo) contra el resto en escala logarítmica: **< 3 piezas = sin datos; ≥ 3 = provisoria; ≥ 6 por
    lado y diferencia > 2 errores estándar = firme.** El peso se encoge según la muestra (n/(n+6)), a mitad de camino si
    es provisoria, y queda entre 0,6 y 1,6 (nunca descarta una opción). También resume ML por categoría y los clics de la
    web. Escribe `contenido/aprendizajes.json` (pesos, horarios, conclusiones, prueba, historial),
-   `contenido/aprendizajes.md` y `Aprendizajes.md` en la bóveda (si `GH_PAT` llega al repo privado; si no, copialo vos
-   en la rutina del lunes).
+   `contenido/aprendizajes.md` y `Aprendizajes.md` en la bóveda (solo si `GH_PAT` llega al repo privado: al 18/12 da
+   403, así que **copialo vos en la rutina del lunes**).
 4. **Aplicar.** Solo lo de `AJUSTABLES`:
    - `planificar.py` → `disenio.elegir_tema(..., pesos, forzar)`: elige más seguido la portada, el fondo, la tipografía
      y los colores que rinden (siempre entre los permitidos y sin repetir lo de ayer);

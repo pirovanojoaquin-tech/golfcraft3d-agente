@@ -143,7 +143,8 @@ a{color:var(--verde2)}
       <div><h3>Publicado (últimos 3 días)</h3><ul class="list" id="hoy-publicados"></ul></div>
     </div>
     <div class="cols">
-      <div><h3>Últimas novedades del agente</h3><ul class="list" id="hoy-novedades"></ul></div>
+      <div><h3>Lo que aprendió el agente</h3><div id="aprendio"></div>
+        <h3>Últimas novedades del agente</h3><ul class="list" id="hoy-novedades"></ul></div>
       <div><h3>Fallas</h3><ul class="list" id="hoy-fallas"></ul>
         <h3>Pedile algo al agente</h3>
         <form id="f-pedido" class="card">
@@ -516,8 +517,23 @@ $("#f-pedido").addEventListener("submit", async e => {
   finally { $("#pedido-btn").disabled = false; }
 });
 
+/* ---------- Lo que aprendió el agente (contenido/aprendizajes.json) ---------- */
+function pintarAprendio() {
+  const a = D.aprendizajes;
+  if (!a || !a.fecha) { $("#aprendio").innerHTML = vacio("El primer análisis sale el lunes: el agente mide cada publicación y aprende qué funciona."); return; }
+  const cs = (a.conclusiones || []).slice(0, 5);
+  const ch = (a.cambios || []).slice(0, 4);
+  const p = a.prueba;
+  $("#aprendio").innerHTML = `<div class="card">
+    <p class="note">Análisis del ${esc(fechaCorta(a.fecha))} · ${esc(a.piezas_medidas || 0)} piezas medidas · insights de Instagram: ${esc(a.permiso_insights || "—")}</p>
+    <ul class="list">${cs.length ? cs.map(c => `<li class="row"><span class="tag ${c.estado === "firme" ? "ok" : "proceso"}">${esc(c.estado)}</span><p>${esc(c.texto)}</p><span class="t">${c.aplica === "peso" ? "aplica" : "informa"}</span></li>`).join("") : `<li class="row"><span class="tag">—</span><p>Todavía no hay diferencias claras: sigue variando y midiendo.</p><span></span></li>`}</ul>
+    ${ch.length ? `<h3 style="margin-top:14px">Qué cambia</h3><ul class="list">${ch.map(x => `<li class="row"><span class="tag ok">cambio</span><p>${esc(x)}</p><span></span></li>`).join("")}</ul>` : ""}
+    ${p ? `<p style="margin:12px 0 0"><b>Prueba A/B de la semana:</b> ${esc(p.que)} (${esc(fechaCorta(p.desde))} al ${esc(fechaCorta(p.hasta))}).</p>` : ""}
+  </div>`;
+}
+
 /* ---------- datos ---------- */
-const PINTAR = {hoy: pintarHoy, contenido: pintarContenido, ventas: pintarVentas, precios: pintarPrecios, creditos: pintarCreditos};
+const PINTAR = {aprendio: pintarAprendio, hoy: pintarHoy, contenido: pintarContenido, ventas: pintarVentas, precios: pintarPrecios, creditos: pintarCreditos};
 for (const k in PINTAR) PINTAR[k]();
 pintarDisenos();
 const est = $("#estado");
