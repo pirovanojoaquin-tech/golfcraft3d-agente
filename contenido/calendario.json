@@ -2717,7 +2717,7 @@
     "imagenes": [
       "contenido/media/2026-12-18/historia-3.jpg"
     ],
-    "estado": "pendiente",
+    "estado": "publicado",
     "estilo": {
       "nombre": "revista·rojo-nieve-dorado·rayas·serif",
       "temporada": "fiestas",
@@ -2727,7 +2727,9 @@
       "cierre": "centro",
       "combo": 0,
       "claro": 5
-    }
+    },
+    "ig_media_id": "18104468477386837",
+    "publicado_en": "2026-12-18T20:43:43-03:00"
   },
   {
     "id": "2026-12-19-historia-1",
