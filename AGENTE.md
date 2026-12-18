@@ -232,9 +232,12 @@ publicidad paga.
 **Panel:** https://claude.ai/artifact/L66djZPVVXBrujH1i7nDnH (Artifact privado de claude.ai; solo lo abre el dueño).
 Secciones: **Hoy** (lo publicado, lo que viene, novedades, fallas y "Pedile algo al agente"), **Contenido** (grilla,
 próximos posts/historias/reels con vista previa, destacadas), **Ventas y ML**, **Precios**, **Créditos de IA** y
-**Mis diseños** (el dueño sube uno o varios productos de una vez, cada uno con 1 a 10 piezas .stl/.3mf/.step o un
-.zip, con nombre, y opcionales problema, descripción, colores y fotos; cada pieza va en el color del cliente o en un
-color fijo AMS).
+**Mis diseños** (el dueño suelta archivos, carpetas enteras o un .zip; el panel los agrupa solo: cada carpeta es un
+producto y los archivos sueltos con nombre parecido —cuerpo/tapa/logo, _parte1/_parte2— van juntos. Cada producto
+tiene 1 a 10 piezas .stl/.3mf/.step con vista 3D, nombre y opcionales "para qué sirve", colores y fotos. Por defecto
+la pieza más grande es la principal (color del cliente) y las chicas o con logo/letras en el nombre van en color fijo
+AMS; el dueño lo cambia tocando la pieza. La lista muestra el estado en palabras: Pendiente, "El agente lo está
+preparando", Publicado (con link), En pausa (motivo en una frase + qué hacer) y Cancelado por vos).
 Página: `herramientas/panel/panel.plantilla.html` → `python -m agente.panel pagina` → publicar
 `herramientas/panel/panel.html` con la herramienta Artifact y `url` del panel (nunca uno nuevo; sin `capabilities`
 para conservar las que tiene: `db` con reglas de escritura solo para editores y `assets`).
@@ -248,6 +251,14 @@ para conservar las que tiene: `db` con reglas de escritura solo para editores y 
   (principales primero), `archivo` (copia de la primera pieza; las cargas viejas de un solo archivo traen solo
   `archivo`, sin `piezas`), `fotos` [{id, url}], `vista`, `medidas`, `estado`
   (`pendiente` | `en_proceso` | `publicado` | `descartado`), `motivo`, `link`, `carpeta`, `historial` [{fecha, estado, nota}].
+  `descripcion` ahora suele venir vacía (el panel ya no la pide): escribila vos. Campos opcionales: `accion` (frase
+  corta de "qué hacer" que el panel muestra en una carga en pausa; si no está, el panel la arma), `licencia_ok: true`
+  (el dueño tocó «Es mío, seguir»: confirma que el diseño es suyo o que tiene la licencia comercial, así que una
+  pausa por licencia ya no aplica) y `version_propia: true` (el dueño pidió que diseñes una versión nuestra desde
+  cero; viene con un `pedidos/<id>` que lo dice).
+  Panel: `descartado` con `motivo` "Lo descartó el dueño" (o igual a la última nota del historial) se muestra como
+  "Cancelado por vos"; cualquier otro `descartado` se muestra "En pausa". Escribí el `motivo` con una **primera frase
+  corta** (es la que se ve en la tarjeta) y el detalle después.
   El archivo 3D está guardado como **texto base64** (los assets del Artifact no aceptan STL/3MF/STEP binarios).
 - `pedidos/<id>`: `{texto, estado: nuevo|hecho, creado, respuesta}`. En cada rutina leé los `nuevo`, hacé lo que
   se pueda (si choca con una regla de este archivo, explicá por qué en `respuesta`) y marcalos `hecho` con una
@@ -591,7 +602,9 @@ nada, se busca y se diseña como siempre. Pasos (rutina del miércoles, y del lu
    como acentos AMS en los renders. Calcula el precio con la fórmula. Desde ahí sigue como
    cualquier producto: aprobar, imagen en uso, posts, reel, web y ML (`auto_publicar`). Marcá en `historial` cada
    paso (ej: "Laminado: 18 g, 52 min, $2.200").
-5. Cuando sale publicado: `estado: publicado` y `link` (el aviso de ML o el post de Instagram). Si el archivo no
+5. Cuando sale publicado: `estado: publicado` y `link` (el aviso de ML o el post de Instagram). Si la carga trae
+   `licencia_ok: true`, no la pauses por licencia (anotalo en la bóveda); si trae `version_propia: true`, atendé el
+   pedido asociado y dejá la carga como está. Si el archivo no
    sirve (no abre, no se puede imprimir, no es un producto de golf): `estado: descartado` con `motivo` claro y
    avisá en novedades (`producto`).
 6. Anotá en la bóveda qué se hizo con cada diseño del dueño (Decisiones).
