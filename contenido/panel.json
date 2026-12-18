@@ -1,63 +1,13 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-17 14:15",
-   "hoy": "2026-12-17",
-   "commit": "3cb091d",
+   "actualizado": "2026-12-18 04:13",
+   "hoy": "2026-12-18",
+   "commit": "1e25e9f",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
    "publicados": [
-    {
-     "id": "2026-12-14-historia-1",
-     "fecha": "2026-12-14",
-     "hora": "10:00",
-     "tipo": "STORY",
-     "producto": "posa-palos-para-el-green",
-     "nombre": "Posa palos para el green",
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-14-post",
-     "fecha": "2026-12-14",
-     "hora": "12:30",
-     "tipo": "CAROUSEL",
-     "producto": "posa-palos-para-el-green",
-     "nombre": "Posa palos para el green",
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-14-historia-2",
-     "fecha": "2026-12-14",
-     "hora": "16:00",
-     "tipo": "STORY",
-     "producto": null,
-     "nombre": null,
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-14-reel",
-     "fecha": "2026-12-14",
-     "hora": "19:00",
-     "tipo": "REEL",
-     "producto": "posa-palos-para-el-green",
-     "nombre": "Posa palos para el green",
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-14-historia-3",
-     "fecha": "2026-12-14",
-     "hora": "20:30",
-     "tipo": "STORY",
-     "producto": null,
-     "nombre": null,
-     "estado": "publicado",
-     "mascota": null
-    },
     {
      "id": "2026-12-15-historia-1",
      "fecha": "2026-12-15",
@@ -157,9 +107,7 @@
      "nombre": "Recogepelotas para el putter",
      "estado": "publicado",
      "mascota": null
-    }
-   ],
-   "proximos": [
+    },
     {
      "id": "2026-12-17-historia-2",
      "fecha": "2026-12-17",
@@ -167,7 +115,7 @@
      "tipo": "STORY",
      "producto": null,
      "nombre": null,
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
     },
     {
@@ -177,7 +125,7 @@
      "tipo": "REEL",
      "producto": "recogepelotas-para-el-putter",
      "nombre": "Recogepelotas para el putter",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
     },
     {
@@ -187,9 +135,11 @@
      "tipo": "STORY",
      "producto": null,
      "nombre": null,
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
-    },
+    }
+   ],
+   "proximos": [
     {
      "id": "2026-12-18-historia-1",
      "fecha": "2026-12-18",
@@ -463,6 +413,16 @@
    ],
    "novedades": [
     {
+     "fecha": "2026-12-18 04:13",
+     "tipo": "aprendizaje",
+     "texto": "🧠 En los posts, el horario «12:30» rinde peor: evito ese horario (peso 1.00 → 0.83).\n• Prueba nueva de la semana: portada collage (foto en uso + 2 tomas) contra foto a sangre (alterno collage y sangre hasta el 30/12)."
+    },
+    {
+     "fecha": "2026-12-18 00:59",
+     "tipo": "producto",
+     "texto": "Mis diseños: los 14 archivos cargados el 17/12 quedaron en pausa por licencia. Según sus propios datos son modelos de MakerWorld de otros diseñadores, con licencias que no permiten vender (uso personal o no comercial). Si alguno es tuyo o tenés la licencia comercial, avisá en el panel y tocá «Volver a pendiente»: lo preparo entero. Detalle en el panel."
+    },
+    {
      "fecha": "2026-12-17 12:46",
      "tipo": "ml",
      "texto": "Pack de entrada en ML: Recogepelotas para el putter x1 a $10.000 · ver aviso"
@@ -504,57 +464,6 @@
     "url": "/_blob/b480d9f11451310aaaa336d1216ade16"
    },
    "proximos": [
-    {
-     "id": "2026-12-17-historia-2",
-     "fecha": "2026-12-17",
-     "hora": "16:00",
-     "tipo": "STORY",
-     "producto": null,
-     "nombre": null,
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-17/historia-2.jpg",
-       "url": "/_blob/36100a6bcf6527fc8f9a6ffd87a39b96"
-      }
-     ],
-     "caption": ""
-    },
-    {
-     "id": "2026-12-17-reel",
-     "fecha": "2026-12-17",
-     "hora": "19:00",
-     "tipo": "REEL",
-     "producto": "recogepelotas-para-el-putter",
-     "nombre": "Recogepelotas para el putter",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-17/reel.mp4",
-       "url": "/_blob/87812e44bf2cd4fc399b1a278c973694"
-      }
-     ],
-     "caption": "Cien putts de práctica son cien veces agacharse a buscar la bola 😅\n\nEl recogepelotas se encastra en la punta del grip del putter: apoyás la copa sobre la bola, apretás y la levantás sin agacharte. Entra en grips de 25 a 28 mm.\n\nDiseño exclusivo GolfCraft3D, en el color que quieras.\n#putting #practicadegolf #accesoriosdegolf #diseñopropio\n#golf #golfargentina #impresion3d #golfcraft3d"
-    },
-    {
-     "id": "2026-12-17-historia-3",
-     "fecha": "2026-12-17",
-     "hora": "20:30",
-     "tipo": "STORY",
-     "producto": null,
-     "nombre": null,
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-17/historia-3.jpg",
-       "url": "/_blob/00e97f1571304bdeef4a1979ce6a210e"
-      }
-     ],
-     "caption": ""
-    },
     {
      "id": "2026-12-18-historia-1",
      "fecha": "2026-12-18",
@@ -603,7 +512,7 @@
        "url": "/_blob/be7366d7bfce56e85713d8804d9f21a5"
       }
      ],
-     "caption": "¿Tus palos favoritos viven tirados en el fondo del placard? 🏌️\n\nEste soporte se atornilla a la pared y cuelga tres palos por la cabeza: el putter de los domingos, el driver o los que más querés. Ordena el rincón de golf y los deja a la vista. Agujeros avellanados para tornillos de 4 mm.\n\nUn regalo distinto para estas fiestas 🎄 Diseño exclusivo GolfCraft3D.\n#decoraciongolf #putter #regalogolf #diseñopropio\n#golf #golfargentina #impresion3d #golfcraft3d"
+     "caption": "¿Tus palos favoritos viven tirados en el fondo del placard? 🏌️\n\nEste soporte se atornilla a la pared y cuelga tres palos por la cabeza: el putter de los domingos, los hierros o los que más querés. Ordena el rincón de golf y los deja a la vista. Agujeros avellanados para tornillos de 4 mm.\n\nUn regalo distinto para estas fiestas 🎄 Diseño exclusivo GolfCraft3D.\n#decoraciongolf #putter #regalogolf #diseñopropio\n#golf #golfargentina #impresion3d #golfcraft3d"
     },
     {
      "id": "2026-12-18-historia-2",
@@ -1958,7 +1867,7 @@
    "disponible_mes": 0,
    "gastado_semana": 1732,
    "disponible_semana": 0,
-   "proyeccion_mes": 53677,
+   "proyeccion_mes": 50852,
    "restante_pct": 0.0,
    "reels_con_voz": 1,
    "reels_registrados": 2,
@@ -1994,14 +1903,68 @@
      "estimado": true
     }
    ]
+  },
+  "aprendizajes": {
+   "fecha": "2026-12-18",
+   "piezas_medidas": 54,
+   "permiso_insights": "sí",
+   "conclusiones": [
+    {
+     "texto": "En los posts, la atmósfera «tranquilo» rinde +115% que el resto (36 piezas, firme)",
+     "estado": "firme",
+     "aplica": "informa"
+    },
+    {
+     "texto": "En los posts, la categoría «general» rinde -41% que el resto (13 piezas, firme)",
+     "estado": "firme",
+     "aplica": "informa"
+    },
+    {
+     "texto": "En los posts, la atmósfera «navideno» rinde -54% que el resto (8 piezas, firme)",
+     "estado": "firme",
+     "aplica": "informa"
+    },
+    {
+     "texto": "En los posts, el día «domingo» rinde -50% que el resto (6 piezas, firme)",
+     "estado": "firme",
+     "aplica": "informa"
+    },
+    {
+     "texto": "En los posts, el horario «12:30» rinde -34% que el resto (43 piezas, provisoria)",
+     "estado": "provisoria",
+     "aplica": "peso"
+    },
+    {
+     "texto": "En los posts, el día «sabado» rinde +73% que el resto (7 piezas, provisoria)",
+     "estado": "provisoria",
+     "aplica": "informa"
+    },
+    {
+     "texto": "En los reels, el gancho «pregunta» rinde +151% que el resto (3 piezas, provisoria)",
+     "estado": "provisoria",
+     "aplica": "informa"
+    },
+    {
+     "texto": "En los posts, la categoría «accesorio» rinde +30% que el resto (12 piezas, provisoria)",
+     "estado": "provisoria",
+     "aplica": "informa"
+    }
+   ],
+   "cambios": [
+    "En los posts, el horario «12:30» rinde peor: evito ese horario (peso 1.00 → 0.83)."
+   ],
+   "prueba": {
+    "que": "portada collage (foto en uso + 2 tomas) contra foto a sangre",
+    "desde": "2026-12-24",
+    "hasta": "2026-12-30",
+    "a": "collage",
+    "b": "sangre"
+   }
   }
  },
  "medios_pedidos": [
   "contenido/grilla/2026-12-23.jpg",
   "contenido/media/destacadas/navidad.jpg",
-  "contenido/media/2026-12-17/historia-2.jpg",
-  "contenido/media/2026-12-17/reel.mp4",
-  "contenido/media/2026-12-17/historia-3.jpg",
   "contenido/media/2026-12-18/historia-1.jpg",
   "contenido/media/2026-12-18/post-1.jpg",
   "contenido/media/2026-12-18/post-2.jpg",

@@ -1,0 +1,4060 @@
+{
+ "actualizado": "2026-12-18 04:13",
+ "ml": {
+  "2026-12-15": {
+   "anillo-de-precision-para-el-putt": {
+    "avisos": 2,
+    "categoria": "entrenamiento",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "arco-de-putting": {
+    "avisos": 1,
+    "categoria": "entrenamiento",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 1
+   },
+   "arreglapiques-con-marcador": {
+    "avisos": 2,
+    "categoria": "accesorio",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 1
+   },
+   "clip-de-gorra-para-tee": {
+    "avisos": 2,
+    "categoria": "accesorio",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 1
+   },
+   "conos-de-distancia-para-putt-x5": {
+    "avisos": 1,
+    "categoria": "entrenamiento",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "devolucion-de-bola-para-el-putt": {
+    "avisos": 1,
+    "categoria": "entrenamiento",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "entrenador-de-alineacion-zwing": {
+    "avisos": 1,
+    "categoria": "entrenamiento",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "entrenador-de-presion-para-el-putt": {
+    "avisos": 1,
+    "categoria": "entrenamiento",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "exhibidor-de-pared-para-12-pelotas": {
+    "avisos": 1,
+    "categoria": "decoracion",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "guia-de-agarre-para-el-palo": {
+    "avisos": 2,
+    "categoria": "entrenamiento",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "marcador-de-bola": {
+    "avisos": 2,
+    "categoria": "accesorio",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 1
+   },
+   "marcador-de-linea-para-pelota": {
+    "avisos": 2,
+    "categoria": "accesorio",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 1
+   },
+   "marcadores-de-bola-con-tu-inicial-x4": {
+    "avisos": 2,
+    "categoria": "regalo",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 1
+   },
+   "pack-de-8-tees-de-golf": {
+    "avisos": 2,
+    "categoria": "accesorio",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "porta-guante-de-golf": {
+    "avisos": 2,
+    "categoria": "accesorio",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "regulador-de-altura-de-tee": {
+    "avisos": 2,
+    "categoria": "accesorio",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 1
+   },
+   "riel-de-golpe-para-el-putt": {
+    "avisos": 1,
+    "categoria": "entrenamiento",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "soporte-de-plano-de-swing": {
+    "avisos": 2,
+    "categoria": "entrenamiento",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 3
+   },
+   "trofeo-de-golf": {
+    "avisos": 1,
+    "categoria": "regalo",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "union-en-t-para-varillas-de-alineacion": {
+    "avisos": 2,
+    "categoria": "entrenamiento",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   }
+  }
+ },
+ "no_soportadas": {},
+ "permisos": {
+  "detalle": "El token tiene el permiso de insights",
+  "insights": true,
+  "probado": "2026-12-18 04:12",
+  "token": true
+ },
+ "piezas": {
+  "2026-10-18-historia-prueba": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "domingo",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "11:25",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-18",
+   "final": true,
+   "hora": "11:25",
+   "tipo": "STORY"
+  },
+  "2026-10-19-historia-1": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "accesorio",
+    "dia": "lunes",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "regulador-de-altura-de-tee",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-19",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-10-19-historia-2": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "lunes",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-19",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-10-19-historia-3": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "lunes",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-19",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-10-19-post": {
+   "edad_h": 1428,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "accesorio",
+    "dia": "lunes",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "pregunta",
+    "hora": "12:30",
+    "producto": "regulador-de-altura-de-tee",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-19",
+   "final": true,
+   "hora": "12:30",
+   "ig": {
+    "alcance": 18,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 3,
+    "me_gusta": 3,
+    "vistas": 54
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-10-20-historia-1": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "regalo",
+    "dia": "martes",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "pelota-de-golf-con-compartimento-secreto",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-20",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-10-20-historia-2": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "martes",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-20",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-10-20-historia-3": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "accesorio",
+    "dia": "martes",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "producto",
+    "producto": "regulador-de-altura-de-tee",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-20",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-10-20-post": {
+   "edad_h": 1407,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "regalo",
+    "dia": "martes",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "situacion",
+    "hora": "12:30",
+    "producto": "pelota-de-golf-con-compartimento-secreto",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-20",
+   "final": true,
+   "hora": "12:30",
+   "ig": {
+    "alcance": 14,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 1,
+    "me_gusta": 1,
+    "vistas": 47
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-10-21-historia-1": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "entrenamiento",
+    "dia": "miercoles",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "guia-de-agarre-para-el-palo",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-21",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-10-21-historia-2": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "miercoles",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-21",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-10-21-historia-3": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "accesorio",
+    "dia": "miercoles",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "producto",
+    "producto": "regulador-de-altura-de-tee",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-21",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-10-21-post": {
+   "edad_h": 1383,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "entrenamiento",
+    "dia": "miercoles",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "situacion",
+    "hora": "12:30",
+    "producto": "guia-de-agarre-para-el-palo",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-21",
+   "final": true,
+   "hora": "12:30",
+   "ig": {
+    "alcance": 14,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 2,
+    "me_gusta": 2,
+    "vistas": 43
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-10-22-historia-1": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "accesorio",
+    "dia": "jueves",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "clip-de-gorra-para-tee",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-22",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-10-22-historia-2": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "jueves",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-22",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-10-22-historia-3": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "regalo",
+    "dia": "jueves",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "producto",
+    "producto": "pelota-de-golf-con-compartimento-secreto",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-22",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-10-22-post": {
+   "edad_h": 1359,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "accesorio",
+    "dia": "jueves",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "pregunta",
+    "hora": "12:30",
+    "producto": "clip-de-gorra-para-tee",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-22",
+   "final": true,
+   "hora": "12:30",
+   "ig": {
+    "alcance": 17,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 1,
+    "me_gusta": 1,
+    "vistas": 46
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-10-23-historia-1": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "accesorio",
+    "dia": "viernes",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "marcador-de-bola",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-23",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-10-23-historia-2": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "viernes",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-23",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-10-23-historia-3": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "viernes",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-23",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-10-23-post": {
+   "edad_h": 1335,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "accesorio",
+    "dia": "viernes",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "situacion",
+    "hora": "12:30",
+    "producto": "marcador-de-bola",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-23",
+   "final": true,
+   "hora": "12:30",
+   "ig": {
+    "alcance": 13,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 2,
+    "me_gusta": 2,
+    "vistas": 39
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-10-24-historia-1": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "sabado",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-24",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-10-24-historia-2": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "sabado",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-24",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-10-24-historia-3": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "entrenamiento",
+    "dia": "sabado",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "producto",
+    "producto": "guia-de-agarre-para-el-palo",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-24",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-10-24-historia-web": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "sabado",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "19:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-24",
+   "final": true,
+   "hora": "19:00",
+   "tipo": "STORY"
+  },
+  "2026-10-24-post": {
+   "edad_h": 1311,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "accesorio",
+    "dia": "sabado",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "situacion",
+    "hora": "12:30",
+    "producto": "clip-de-gorra-para-tee",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-24",
+   "final": true,
+   "hora": "12:30",
+   "ig": {
+    "alcance": 18,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 5,
+    "me_gusta": 5,
+    "vistas": 58
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-10-24-post-web": {
+   "edad_h": 1328,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "sabado",
+    "formato": "post",
+    "franja": "noche",
+    "gancho": "situacion",
+    "hora": "19:00",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-24",
+   "final": true,
+   "hora": "19:00",
+   "ig": {
+    "alcance": 11,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 1,
+    "me_gusta": 1,
+    "vistas": 41
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-10-25-historia-1": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "regalo",
+    "dia": "domingo",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "pelota-de-golf-con-compartimento-secreto",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-25",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-10-25-historia-2": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "domingo",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-25",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-10-25-historia-3": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "domingo",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-25",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-10-25-post": {
+   "edad_h": 1287,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "regalo",
+    "dia": "domingo",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "pregunta",
+    "hora": "12:30",
+    "producto": "pelota-de-golf-con-compartimento-secreto",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-25",
+   "final": true,
+   "hora": "12:30",
+   "ig": {
+    "alcance": 20,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 0,
+    "me_gusta": 0,
+    "vistas": 52
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-10-26-historia-1": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "entrenamiento",
+    "dia": "lunes",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "arco-de-putting",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-26",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-10-26-historia-2": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "lunes",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-26",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-10-26-historia-3": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "lunes",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-26",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-10-26-post": {
+   "edad_h": 1263,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "entrenamiento",
+    "dia": "lunes",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "pregunta",
+    "hora": "12:30",
+    "producto": "arco-de-putting",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-26",
+   "final": true,
+   "hora": "12:30",
+   "ig": {
+    "alcance": 18,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 1,
+    "me_gusta": 1,
+    "vistas": 42
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-10-27-historia-1": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "accesorio",
+    "dia": "martes",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "pack-de-8-tees-de-golf",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-27",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-10-27-historia-2": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "martes",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-27",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-10-27-historia-3": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "martes",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-27",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-10-27-post": {
+   "edad_h": 1239,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "accesorio",
+    "dia": "martes",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "situacion",
+    "hora": "12:30",
+    "producto": "pack-de-8-tees-de-golf",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-27",
+   "final": true,
+   "hora": "12:30",
+   "ig": {
+    "alcance": 20,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 1,
+    "me_gusta": 1,
+    "vistas": 52
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-10-28-historia-1": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "accesorio",
+    "dia": "miercoles",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "regulador-de-altura-de-tee",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-28",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-10-28-historia-2": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "miercoles",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-28",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-10-28-historia-3": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "miercoles",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-28",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-10-28-post": {
+   "edad_h": 1215,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "miercoles",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "pregunta",
+    "hora": "12:30",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-28",
+   "final": true,
+   "hora": "12:30",
+   "ig": {
+    "alcance": 19,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 0,
+    "me_gusta": 0,
+    "vistas": 45
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-10-29-historia-1": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "entrenamiento",
+    "dia": "jueves",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "entrenador-de-alineacion-zwing",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-29",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-10-29-historia-2": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "jueves",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-29",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-10-29-historia-3": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "jueves",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-29",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-10-29-post": {
+   "edad_h": 1191,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "entrenamiento",
+    "dia": "jueves",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "pregunta",
+    "hora": "12:30",
+    "producto": "entrenador-de-alineacion-zwing",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-29",
+   "final": true,
+   "hora": "12:30",
+   "ig": {
+    "alcance": 22,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 1,
+    "me_gusta": 1,
+    "vistas": 46
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-10-30-historia-1": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "accesorio",
+    "dia": "viernes",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "marcador-de-bola",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-30",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-10-30-historia-2": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "viernes",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-30",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-10-30-historia-3": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "regalo",
+    "dia": "viernes",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "producto",
+    "producto": "trofeo-de-golf",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-30",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-10-30-post": {
+   "edad_h": 1167,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "viernes",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "pregunta",
+    "hora": "12:30",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-30",
+   "final": true,
+   "hora": "12:30",
+   "ig": {
+    "alcance": 13,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 2,
+    "me_gusta": 2,
+    "vistas": 44
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-10-31-historia-1": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "regalo",
+    "dia": "sabado",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "trofeo-de-golf",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-31",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-10-31-historia-2": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "sabado",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-31",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-10-31-historia-3": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "sabado",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-31",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-10-31-post": {
+   "edad_h": 1143,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "regalo",
+    "dia": "sabado",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "pregunta",
+    "hora": "12:30",
+    "producto": "trofeo-de-golf",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-10-31",
+   "final": true,
+   "hora": "12:30",
+   "ig": {
+    "alcance": 17,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 1,
+    "me_gusta": 1,
+    "vistas": 31
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-11-01-historia-1": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "regalo",
+    "dia": "domingo",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "pelota-de-golf-con-compartimento-secreto",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-01",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-11-01-historia-2": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "domingo",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-01",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-11-01-historia-3": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "entrenamiento",
+    "dia": "domingo",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "producto",
+    "producto": "guia-de-agarre-para-el-palo",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-01",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-11-01-post": {
+   "edad_h": 1119,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "domingo",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "pregunta",
+    "hora": "12:30",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-01",
+   "final": true,
+   "hora": "12:30",
+   "ig": {
+    "alcance": 12,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 0,
+    "me_gusta": 0,
+    "vistas": 38
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-11-02-historia-1": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "entrenamiento",
+    "dia": "lunes",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "riel-de-golpe-para-el-putt",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-02",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-11-02-historia-2": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "lunes",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-02",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-11-02-historia-3": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "lunes",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-02",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-11-02-post": {
+   "edad_h": 1095,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "entrenamiento",
+    "dia": "lunes",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "pregunta",
+    "hora": "12:30",
+    "producto": "riel-de-golpe-para-el-putt",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-02",
+   "final": true,
+   "hora": "12:30",
+   "ig": {
+    "alcance": 17,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 0,
+    "me_gusta": 0,
+    "vistas": 47
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-11-03-historia-1": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "entrenamiento",
+    "dia": "martes",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "soporte-de-celular-para-varilla",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-03",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-11-03-historia-2": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "martes",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-03",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-11-03-historia-3": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "martes",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-03",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-11-03-post": {
+   "edad_h": 1071,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "entrenamiento",
+    "dia": "martes",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "pregunta",
+    "hora": "12:30",
+    "producto": "soporte-de-celular-para-varilla",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-03",
+   "final": true,
+   "hora": "12:30",
+   "ig": {
+    "alcance": 23,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 1,
+    "me_gusta": 1,
+    "vistas": 55
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-11-04-historia-1": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "accesorio",
+    "dia": "miercoles",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "marcador-de-linea-para-pelota",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-04",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-11-04-historia-2": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "miercoles",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-04",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-11-04-historia-3": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "miercoles",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-04",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-11-04-post": {
+   "edad_h": 1047,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "accesorio",
+    "dia": "miercoles",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "situacion",
+    "hora": "12:30",
+    "producto": "marcador-de-linea-para-pelota",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-04",
+   "final": true,
+   "hora": "12:30",
+   "ig": {
+    "alcance": 19,
+    "comentarios": 0,
+    "compartidas": 1,
+    "guardados": 0,
+    "interacciones": 1,
+    "me_gusta": 0,
+    "vistas": 44
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-11-05-historia-1": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "entrenamiento",
+    "dia": "jueves",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "soporte-de-plano-de-swing",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-05",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-11-05-historia-2": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "jueves",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-05",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-11-05-historia-3": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "jueves",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-05",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-11-05-post": {
+   "edad_h": 1023,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "entrenamiento",
+    "dia": "jueves",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "pregunta",
+    "hora": "12:30",
+    "producto": "soporte-de-plano-de-swing",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-05",
+   "final": true,
+   "hora": "12:30",
+   "ig": {
+    "alcance": 16,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 0,
+    "me_gusta": 0,
+    "vistas": 34
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-11-06-historia-1": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "entrenamiento",
+    "dia": "viernes",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "anillo-de-precision-para-el-putt",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-06",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-11-06-historia-2": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "viernes",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-06",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-11-06-historia-3": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "viernes",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-06",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-11-06-post": {
+   "edad_h": 999,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "entrenamiento",
+    "dia": "viernes",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "situacion",
+    "hora": "12:30",
+    "producto": "anillo-de-precision-para-el-putt",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-06",
+   "final": true,
+   "hora": "12:30",
+   "ig": {
+    "alcance": 17,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 0,
+    "me_gusta": 0,
+    "vistas": 41
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-11-07-historia-1": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "entrenamiento",
+    "dia": "sabado",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "union-en-t-para-varillas-de-alineacion",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-07",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-11-07-historia-2": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "sabado",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-07",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-11-07-historia-3": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "sabado",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-07",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-11-07-post": {
+   "edad_h": 975,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "entrenamiento",
+    "dia": "sabado",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "situacion",
+    "hora": "12:30",
+    "producto": "union-en-t-para-varillas-de-alineacion",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-07",
+   "final": true,
+   "hora": "12:30",
+   "ig": {
+    "alcance": 14,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 0,
+    "me_gusta": 0,
+    "vistas": 51
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-11-08-historia-1": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "entrenamiento",
+    "dia": "domingo",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "adaptador-de-varilla-para-el-grip",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-08",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-11-08-historia-2": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "domingo",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-08",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-11-08-historia-3": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "domingo",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-08",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-11-08-post": {
+   "edad_h": 951,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "entrenamiento",
+    "dia": "domingo",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "pregunta",
+    "hora": "12:30",
+    "producto": "adaptador-de-varilla-para-el-grip",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-08",
+   "final": true,
+   "hora": "12:30",
+   "ig": {
+    "alcance": 16,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 0,
+    "me_gusta": 0,
+    "vistas": 36
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-11-09-historia-1": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "entrenamiento",
+    "dia": "lunes",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "devolucion-de-bola-para-el-putt",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-09",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-11-09-historia-2": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "lunes",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-09",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-11-09-historia-3": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "lunes",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-09",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-11-09-post": {
+   "edad_h": 927,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "entrenamiento",
+    "dia": "lunes",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "pregunta",
+    "hora": "12:30",
+    "producto": "devolucion-de-bola-para-el-putt",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-09",
+   "final": true,
+   "hora": "12:30",
+   "ig": {
+    "alcance": 18,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 1,
+    "me_gusta": 1,
+    "vistas": 43
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-11-10-historia-1": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "entrenamiento",
+    "dia": "martes",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "entrenador-de-presion-para-el-putt",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-10",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-11-10-historia-2": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "martes",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-10",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-11-10-historia-3": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "martes",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-10",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-11-10-post": {
+   "edad_h": 903,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "entrenamiento",
+    "dia": "martes",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "situacion",
+    "hora": "12:30",
+    "producto": "entrenador-de-presion-para-el-putt",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-10",
+   "final": true,
+   "hora": "12:30",
+   "ig": {
+    "alcance": 26,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 1,
+    "me_gusta": 1,
+    "vistas": 60
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-11-10-reel": {
+   "duracion_s": 11.2,
+   "edad_h": 897,
+   "etiquetas": {
+    "carpi": false,
+    "categoria": "entrenamiento",
+    "dia": "martes",
+    "formato": "reel",
+    "franja": "noche",
+    "gancho": "situacion",
+    "hora": "19:00",
+    "plantilla": "en-uso",
+    "producto": "entrenador-de-presion-para-el-putt",
+    "temporada": "primavera",
+    "voz": false
+   },
+   "fecha": "2026-11-10",
+   "final": true,
+   "hora": "19:00",
+   "ig": {
+    "alcance": 163,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 1,
+    "me_gusta": 1,
+    "retencion": 0.295,
+    "tiempo_medio_ms": 3309,
+    "tiempo_total_ms": 536126,
+    "vistas": 186
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "REEL"
+  },
+  "2026-11-11-historia-1": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "regalo",
+    "dia": "miercoles",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "marcadores-de-bola-con-tu-inicial-x4",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-11",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-11-11-historia-2": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "miercoles",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-11",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-11-11-historia-3": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "miercoles",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-11",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-11-11-post": {
+   "edad_h": 880,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "regalo",
+    "dia": "miercoles",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "invitacion",
+    "hora": "12:30",
+    "producto": "marcadores-de-bola-con-tu-inicial-x4",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-11",
+   "final": true,
+   "hora": "12:30",
+   "ig": {
+    "alcance": 24,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 1,
+    "me_gusta": 1,
+    "vistas": 56
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-11-12-historia-1": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "accesorio",
+    "dia": "jueves",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "arreglapiques-con-marcador",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-12",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-11-12-historia-2": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "jueves",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-12",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-11-12-historia-3": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "jueves",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-12",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-11-12-post": {
+   "edad_h": 855,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "accesorio",
+    "dia": "jueves",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "invitacion",
+    "hora": "12:30",
+    "producto": "arreglapiques-con-marcador",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-12",
+   "final": true,
+   "hora": "12:30",
+   "ig": {
+    "alcance": 16,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 0,
+    "me_gusta": 0,
+    "vistas": 53
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-11-13-historia-1": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "accesorio",
+    "dia": "viernes",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "porta-guante-de-golf",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-13",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-11-13-historia-2": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "viernes",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-13",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-11-13-historia-3": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "viernes",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-13",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-11-13-post": {
+   "edad_h": 831,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "accesorio",
+    "dia": "viernes",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "situacion",
+    "hora": "12:30",
+    "producto": "porta-guante-de-golf",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-13",
+   "final": true,
+   "hora": "12:30",
+   "ig": {
+    "alcance": 10,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 0,
+    "me_gusta": 0,
+    "vistas": 40
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-11-14-historia-1": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "decoracion",
+    "dia": "sabado",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "exhibidor-de-pared-para-12-pelotas",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-14",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-11-14-historia-2": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "sabado",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-14",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-11-14-historia-3": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "sabado",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-14",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-11-14-post": {
+   "edad_h": 807,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "decoracion",
+    "dia": "sabado",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "pregunta",
+    "hora": "12:30",
+    "producto": "exhibidor-de-pared-para-12-pelotas",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-14",
+   "final": true,
+   "hora": "12:30",
+   "ig": {
+    "alcance": 10,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 1,
+    "interacciones": 2,
+    "me_gusta": 1,
+    "vistas": 35
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-11-14-reel": {
+   "duracion_s": 11.2,
+   "edad_h": 801,
+   "etiquetas": {
+    "carpi": false,
+    "categoria": "decoracion",
+    "dia": "sabado",
+    "formato": "reel",
+    "franja": "noche",
+    "gancho": "pregunta",
+    "hora": "19:00",
+    "plantilla": "en-uso",
+    "producto": "exhibidor-de-pared-para-12-pelotas",
+    "temporada": "primavera",
+    "voz": false
+   },
+   "fecha": "2026-11-14",
+   "final": true,
+   "hora": "19:00",
+   "ig": {
+    "alcance": 130,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 1,
+    "me_gusta": 1,
+    "retencion": 0.338,
+    "tiempo_medio_ms": 3787,
+    "tiempo_total_ms": 492408,
+    "vistas": 163
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "REEL"
+  },
+  "2026-11-15-historia-1": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "domingo",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-15",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-11-15-historia-2": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "domingo",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-15",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-11-15-historia-3": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "domingo",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-15",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-11-15-post": {
+   "edad_h": 783,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "domingo",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "pregunta",
+    "hora": "12:30",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-15",
+   "final": true,
+   "hora": "12:30",
+   "ig": {
+    "alcance": 11,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 0,
+    "me_gusta": 0,
+    "vistas": 24
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-11-16-historia-1": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "entrenamiento",
+    "dia": "lunes",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "conos-de-distancia-para-putt-x5",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-16",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-11-16-historia-2": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "lunes",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-16",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-11-16-historia-3": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "lunes",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-16",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-11-16-post": {
+   "edad_h": 759,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "entrenamiento",
+    "dia": "lunes",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "situacion",
+    "hora": "12:30",
+    "producto": "conos-de-distancia-para-putt-x5",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-16",
+   "final": true,
+   "hora": "12:30",
+   "ig": {
+    "alcance": 13,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 1,
+    "me_gusta": 1,
+    "vistas": 35
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-11-16-reel": {
+   "duracion_s": 11.2,
+   "edad_h": 753,
+   "etiquetas": {
+    "carpi": false,
+    "categoria": "entrenamiento",
+    "dia": "lunes",
+    "formato": "reel",
+    "franja": "noche",
+    "gancho": "situacion",
+    "hora": "19:00",
+    "plantilla": "en-uso",
+    "producto": "conos-de-distancia-para-putt-x5",
+    "temporada": "primavera",
+    "voz": false
+   },
+   "fecha": "2026-11-16",
+   "final": true,
+   "hora": "19:00",
+   "ig": {
+    "alcance": 138,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 0,
+    "me_gusta": 0,
+    "retencion": 0.266,
+    "tiempo_medio_ms": 2984,
+    "tiempo_total_ms": 423818,
+    "vistas": 157
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "REEL"
+  },
+  "2026-11-17-historia-1": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "martes",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-17",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-11-17-historia-2": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "martes",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-17",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-11-17-historia-3": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "martes",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-17",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-11-17-post": {
+   "edad_h": 735,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "martes",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "dato",
+    "hora": "12:30",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-17",
+   "final": true,
+   "hora": "12:30",
+   "ig": {
+    "alcance": 10,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 1,
+    "me_gusta": 1,
+    "vistas": 50
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-11-18-historia-1": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "accesorio",
+    "dia": "miercoles",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "porta-pelota-y-tees-para-la-bolsa",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-18",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-11-18-historia-2": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "miercoles",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-18",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-11-18-historia-3": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "miercoles",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-18",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-11-18-post": {
+   "edad_h": 711,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "accesorio",
+    "dia": "miercoles",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "pregunta",
+    "hora": "12:30",
+    "producto": "porta-pelota-y-tees-para-la-bolsa",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-18",
+   "final": true,
+   "hora": "12:30",
+   "ig": {
+    "alcance": 17,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 0,
+    "me_gusta": 0,
+    "vistas": 47
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-11-18-reel": {
+   "duracion_s": 11.2,
+   "edad_h": 705,
+   "etiquetas": {
+    "carpi": false,
+    "categoria": "accesorio",
+    "dia": "miercoles",
+    "formato": "reel",
+    "franja": "noche",
+    "gancho": "pregunta",
+    "hora": "19:00",
+    "plantilla": "en-uso",
+    "producto": "porta-pelota-y-tees-para-la-bolsa",
+    "temporada": "primavera",
+    "voz": false
+   },
+   "fecha": "2026-11-18",
+   "final": true,
+   "hora": "19:00",
+   "ig": {
+    "alcance": 117,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 0,
+    "me_gusta": 0,
+    "retencion": 0.336,
+    "tiempo_medio_ms": 3767,
+    "tiempo_total_ms": 440845,
+    "vistas": 151
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "REEL"
+  },
+  "2026-11-19-historia-1": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "accesorio",
+    "dia": "jueves",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "etiqueta-de-bolsa-con-tu-nombre",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-19",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-11-19-historia-2": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "jueves",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-19",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-11-19-historia-3": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "jueves",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-19",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-11-19-post": {
+   "edad_h": 687,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "accesorio",
+    "dia": "jueves",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "situacion",
+    "hora": "12:30",
+    "producto": "etiqueta-de-bolsa-con-tu-nombre",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-19",
+   "final": true,
+   "hora": "12:30",
+   "ig": {
+    "alcance": 12,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 0,
+    "me_gusta": 0,
+    "vistas": 30
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-11-20-historia-1": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "viernes",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-20",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-11-20-historia-2": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "viernes",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-20",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-11-20-historia-3": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "viernes",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-20",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-11-20-post": {
+   "edad_h": 663,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "viernes",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "situacion",
+    "hora": "12:30",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-20",
+   "final": true,
+   "hora": "12:30",
+   "ig": {
+    "alcance": 16,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 2,
+    "me_gusta": 2,
+    "vistas": 41
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-11-21-historia-1": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "entrenamiento",
+    "dia": "sabado",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "soporte-de-alineacion-para-launch-monitor",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-21",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-11-21-historia-2": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "sabado",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-21",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-11-21-historia-3": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "sabado",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-21",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-11-21-post": {
+   "edad_h": 639,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "entrenamiento",
+    "dia": "sabado",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "pregunta",
+    "hora": "12:30",
+    "producto": "soporte-de-alineacion-para-launch-monitor",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-21",
+   "final": true,
+   "hora": "12:30",
+   "ig": {
+    "alcance": 31,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 4,
+    "me_gusta": 4,
+    "vistas": 69
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-11-22-historia-1": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "domingo",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-22",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-11-22-historia-2": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "domingo",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-22",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-11-22-historia-3": {
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "domingo",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-22",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-11-22-post": {
+   "edad_h": 615,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "domingo",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "pregunta",
+    "hora": "12:30",
+    "producto": "general",
+    "temporada": "primavera"
+   },
+   "fecha": "2026-11-22",
+   "final": true,
+   "hora": "12:30",
+   "ig": {
+    "alcance": 15,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 1,
+    "me_gusta": 1,
+    "vistas": 29
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-12-10-historia-1": {
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": false,
+    "categoria": "regalo",
+    "dia": "jueves",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "exhibidor-hoyo-en-uno-con-tu-nombre",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-10",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-12-10-historia-2": {
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "jueves",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-10",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-12-10-historia-3": {
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "jueves",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-10",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-12-10-post": {
+   "edad_h": 183,
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": false,
+    "categoria": "regalo",
+    "dia": "jueves",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "situacion",
+    "hora": "12:30",
+    "producto": "exhibidor-hoyo-en-uno-con-tu-nombre",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-10",
+   "hora": "12:30",
+   "ig": {
+    "alcance": 22,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 0,
+    "me_gusta": 0,
+    "vistas": 52
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-12-10-reel": {
+   "duracion_s": 11.2,
+   "edad_h": 177,
+   "etiquetas": {
+    "carpi": false,
+    "categoria": "regalo",
+    "dia": "jueves",
+    "formato": "reel",
+    "franja": "noche",
+    "gancho": "situacion",
+    "hora": "19:00",
+    "plantilla": "en-uso",
+    "producto": "exhibidor-hoyo-en-uno-con-tu-nombre",
+    "temporada": "navidad",
+    "voz": false
+   },
+   "fecha": "2026-12-10",
+   "hora": "19:00",
+   "ig": {
+    "alcance": 20,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 0,
+    "me_gusta": 0,
+    "retencion": 0.352,
+    "tiempo_medio_ms": 3942,
+    "tiempo_total_ms": 86738,
+    "vistas": 29
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "REEL"
+  },
+  "2026-12-11-historia-1": {
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "viernes",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-11",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-12-11-historia-2": {
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "viernes",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-11",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-12-11-historia-3": {
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "viernes",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-11",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-12-11-post": {
+   "edad_h": 159,
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "viernes",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "pregunta",
+    "hora": "12:30",
+    "producto": "general",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-11",
+   "hora": "12:30",
+   "ig": {
+    "alcance": 16,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 0,
+    "me_gusta": 0,
+    "vistas": 39
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-12-12-historia-1": {
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "sabado",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-12",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-12-12-historia-2": {
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "sabado",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-12",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-12-12-historia-3": {
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "sabado",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-12",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-12-12-post": {
+   "edad_h": 135,
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "sabado",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "situacion",
+    "hora": "12:30",
+    "producto": "general",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-12",
+   "hora": "12:30",
+   "ig": {
+    "alcance": 13,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 0,
+    "me_gusta": 0,
+    "vistas": 42
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-12-13-historia-1": {
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "domingo",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-13",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-12-13-historia-2": {
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "domingo",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-13",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-12-13-historia-3": {
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "domingo",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-13",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-12-13-post": {
+   "edad_h": 111,
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "domingo",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "situacion",
+    "hora": "12:30",
+    "producto": "general",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-13",
+   "hora": "12:30",
+   "ig": {
+    "alcance": 10,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 0,
+    "me_gusta": 0,
+    "vistas": 25
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-12-14-historia-1": {
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": false,
+    "categoria": "accesorio",
+    "dia": "lunes",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "posa-palos-para-el-green",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-14",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-12-14-historia-2": {
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "lunes",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-14",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-12-14-historia-3": {
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "lunes",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-14",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-12-14-post": {
+   "edad_h": 88,
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": false,
+    "categoria": "accesorio",
+    "dia": "lunes",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "pregunta",
+    "hora": "12:30",
+    "producto": "posa-palos-para-el-green",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-14",
+   "hora": "12:30",
+   "ig": {
+    "alcance": 21,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 1,
+    "me_gusta": 1,
+    "vistas": 49
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-12-14-reel": {
+   "duracion_s": 11.2,
+   "edad_h": 81,
+   "etiquetas": {
+    "carpi": false,
+    "categoria": "accesorio",
+    "dia": "lunes",
+    "formato": "reel",
+    "franja": "noche",
+    "gancho": "pregunta",
+    "hora": "19:00",
+    "plantilla": "en-uso",
+    "producto": "posa-palos-para-el-green",
+    "temporada": "navidad",
+    "voz": false
+   },
+   "fecha": "2026-12-14",
+   "hora": "19:00",
+   "ig": {
+    "alcance": 116,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 1,
+    "me_gusta": 1,
+    "retencion": 0.412,
+    "tiempo_medio_ms": 4611,
+    "tiempo_total_ms": 548724,
+    "vistas": 141
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "REEL"
+  },
+  "2026-12-15-historia-1": {
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "martes",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-15",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-12-15-historia-2": {
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "martes",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-15",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-12-15-historia-3": {
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "martes",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-15",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-12-15-post": {
+   "edad_h": 63,
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "martes",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "situacion",
+    "hora": "12:30",
+    "producto": "general",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-15",
+   "hora": "12:30",
+   "ig": {
+    "alcance": 8,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 0,
+    "me_gusta": 0,
+    "vistas": 26
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-12-16-historia-1": {
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "miercoles",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-16",
+   "final": true,
+   "hora": "10:00",
+   "tipo": "STORY"
+  },
+  "2026-12-16-historia-2": {
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "miercoles",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-16",
+   "final": true,
+   "hora": "16:00",
+   "tipo": "STORY"
+  },
+  "2026-12-16-historia-3": {
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "miercoles",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-16",
+   "final": true,
+   "hora": "20:30",
+   "tipo": "STORY"
+  },
+  "2026-12-16-post": {
+   "edad_h": 39,
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "miercoles",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "dato",
+    "hora": "12:30",
+    "producto": "general",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-16",
+   "hora": "12:30",
+   "ig": {
+    "alcance": 6,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 0,
+    "me_gusta": 0,
+    "vistas": 15
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-12-17-historia-1": {
+   "edad_h": 18,
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": false,
+    "categoria": "accesorio",
+    "dia": "jueves",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "recogepelotas-para-el-putter",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-17",
+   "hora": "10:00",
+   "ig": {
+    "alcance": 13,
+    "compartidas": 0,
+    "interacciones": 0,
+    "respuestas": 0,
+    "vistas": 15
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "STORY"
+  },
+  "2026-12-17-historia-2": {
+   "edad_h": 12,
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "jueves",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-17",
+   "hora": "16:00",
+   "ig": {
+    "alcance": 10,
+    "compartidas": 0,
+    "interacciones": 0,
+    "respuestas": 0,
+    "vistas": 10
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "STORY"
+  },
+  "2026-12-17-historia-3": {
+   "edad_h": 7,
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": false,
+    "categoria": "general",
+    "dia": "jueves",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-17",
+   "hora": "20:30",
+   "ig": {
+    "alcance": 6,
+    "compartidas": 0,
+    "interacciones": 0,
+    "respuestas": 0,
+    "vistas": 7
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "STORY"
+  },
+  "2026-12-17-post": {
+   "edad_h": 15,
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": false,
+    "categoria": "accesorio",
+    "dia": "jueves",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "situacion",
+    "hora": "12:30",
+    "producto": "recogepelotas-para-el-putter",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-17",
+   "hora": "12:30",
+   "ig": {
+    "alcance": 17,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 1,
+    "me_gusta": 1,
+    "vistas": 41
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "CAROUSEL"
+  },
+  "2026-12-17-reel": {
+   "duracion_s": 11.2,
+   "edad_h": 9,
+   "etiquetas": {
+    "atmosfera": "tranquilo",
+    "carpi": false,
+    "categoria": "accesorio",
+    "dia": "jueves",
+    "edicion": "fundido+push_in+caja+medio",
+    "formato": "reel",
+    "franja": "noche",
+    "gancho": "situacion",
+    "hora": "19:00",
+    "movimiento": "push_in",
+    "musica": "life-of-riley",
+    "plantilla": "en-uso",
+    "producto": "recogepelotas-para-el-putter",
+    "ritmo": "medio",
+    "temporada": "navidad",
+    "textos": "caja",
+    "transicion": "fundido",
+    "voz": false
+   },
+   "fecha": "2026-12-17",
+   "hora": "19:00",
+   "ig": {
+    "alcance": 29,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 0,
+    "me_gusta": 0,
+    "retencion": 0.387,
+    "tiempo_medio_ms": 4331,
+    "tiempo_total_ms": 99631,
+    "vistas": 32
+   },
+   "medido": "2026-12-18 04:12",
+   "tipo": "REEL"
+  }
+ },
+ "web": {
+  "dias": {
+   "2026-12-18": {
+    "nuevos": {},
+    "totales": {}
+   }
+  },
+  "estado": "ok",
+  "fuente": "https://abacus.jasoncameron.dev (golfcraft3d-web)",
+  "total": 0,
+  "totales": {}
+ }
+}

@@ -1,0 +1,436 @@
+{
+ "fecha": "2026-12-18",
+ "pesos": {
+  "post": {
+   "hora": {
+    "12:30": 0.831
+   }
+  }
+ },
+ "horarios": {},
+ "conclusiones": [
+  {
+   "formato": "post",
+   "dimension": "atmosfera",
+   "valor": "tranquilo",
+   "n": 36,
+   "resto": 8,
+   "efecto": 1.153,
+   "se": 0.292,
+   "estado": "firme",
+   "peso": 1.6,
+   "aplica": "informa",
+   "texto": "En los posts, la atmósfera «tranquilo» rinde +115% que el resto (36 piezas, firme)"
+  },
+  {
+   "formato": "post",
+   "dimension": "categoria",
+   "valor": "general",
+   "n": 13,
+   "resto": 31,
+   "efecto": -0.407,
+   "se": 0.247,
+   "estado": "firme",
+   "peso": 0.7,
+   "aplica": "informa",
+   "texto": "En los posts, la categoría «general» rinde -41% que el resto (13 piezas, firme)"
+  },
+  {
+   "formato": "post",
+   "dimension": "atmosfera",
+   "valor": "navideno",
+   "n": 8,
+   "resto": 36,
+   "efecto": -0.535,
+   "se": 0.292,
+   "estado": "firme",
+   "peso": 0.645,
+   "aplica": "informa",
+   "texto": "En los posts, la atmósfera «navideno» rinde -54% que el resto (8 piezas, firme)"
+  },
+  {
+   "formato": "post",
+   "dimension": "dia",
+   "valor": "domingo",
+   "n": 6,
+   "resto": 38,
+   "efecto": -0.497,
+   "se": 0.328,
+   "estado": "firme",
+   "peso": 0.709,
+   "aplica": "informa",
+   "texto": "En los posts, el día «domingo» rinde -50% que el resto (6 piezas, firme)"
+  },
+  {
+   "formato": "post",
+   "dimension": "hora",
+   "valor": "12:30",
+   "n": 43,
+   "resto": 1,
+   "efecto": -0.344,
+   "se": 0.755,
+   "estado": "provisoria",
+   "peso": 0.831,
+   "aplica": "peso",
+   "texto": "En los posts, el horario «12:30» rinde -34% que el resto (43 piezas, provisoria)"
+  },
+  {
+   "formato": "post",
+   "dimension": "dia",
+   "valor": "sabado",
+   "n": 7,
+   "resto": 37,
+   "efecto": 0.73,
+   "se": 0.308,
+   "estado": "provisoria",
+   "peso": 1.159,
+   "aplica": "informa",
+   "texto": "En los posts, el día «sabado» rinde +73% que el resto (7 piezas, provisoria)"
+  },
+  {
+   "formato": "reel",
+   "dimension": "gancho",
+   "valor": "pregunta",
+   "n": 3,
+   "resto": 4,
+   "efecto": 1.509,
+   "se": 0.666,
+   "estado": "provisoria",
+   "peso": 1.166,
+   "aplica": "informa",
+   "texto": "En los reels, el gancho «pregunta» rinde +151% que el resto (3 piezas, provisoria)"
+  },
+  {
+   "formato": "post",
+   "dimension": "categoria",
+   "valor": "accesorio",
+   "n": 12,
+   "resto": 32,
+   "efecto": 0.295,
+   "se": 0.253,
+   "estado": "provisoria",
+   "peso": 1.09,
+   "aplica": "informa",
+   "texto": "En los posts, la categoría «accesorio» rinde +30% que el resto (12 piezas, provisoria)"
+  },
+  {
+   "formato": "reel",
+   "dimension": "gancho",
+   "valor": "situacion",
+   "n": 4,
+   "resto": 3,
+   "efecto": -0.601,
+   "se": 0.666,
+   "estado": "provisoria",
+   "peso": 0.832,
+   "aplica": "informa",
+   "texto": "En los reels, el gancho «situacion» rinde -60% que el resto (4 piezas, provisoria)"
+  },
+  {
+   "formato": "post",
+   "dimension": "dia",
+   "valor": "lunes",
+   "n": 6,
+   "resto": 38,
+   "efecto": 0.367,
+   "se": 0.328,
+   "estado": "provisoria",
+   "peso": 1.081,
+   "aplica": "informa",
+   "texto": "En los posts, el día «lunes» rinde +37% que el resto (6 piezas, provisoria)"
+  },
+  {
+   "formato": "post",
+   "dimension": "dia",
+   "valor": "jueves",
+   "n": 7,
+   "resto": 37,
+   "efecto": -0.225,
+   "se": 0.308,
+   "estado": "provisoria",
+   "peso": 0.934,
+   "aplica": "informa",
+   "texto": "En los posts, el día «jueves» rinde -22% que el resto (7 piezas, provisoria)"
+  },
+  {
+   "formato": "reel",
+   "dimension": "categoria",
+   "valor": "accesorio",
+   "n": 3,
+   "resto": 4,
+   "efecto": -0.163,
+   "se": 0.666,
+   "estado": "provisoria",
+   "peso": 0.971,
+   "aplica": "informa",
+   "texto": "En los reels, la categoría «accesorio» rinde -16% que el resto (3 piezas, provisoria)"
+  }
+ ],
+ "prueba": {
+  "id": "portada-collage-vs-sangre",
+  "formato": "post",
+  "dimension": "plantilla",
+  "a": "collage",
+  "b": "sangre",
+  "aplica": "planificar",
+  "que": "portada collage (foto en uso + 2 tomas) contra foto a sangre",
+  "desde": "2026-12-24",
+  "hasta": "2026-12-30",
+  "creada": "2026-12-18"
+ },
+ "pruebas": [],
+ "metodo": {
+  "post": "alcance + interacción (insights)",
+  "reel": "alcance + interacción + retención (insights)",
+  "historia": "alcance + interacción (insights)"
+ },
+ "piezas_medidas": 54,
+ "permiso_insights": "sí",
+ "analisis": {
+  "post": {
+   "gancho": {
+    "pregunta": {
+     "n": 21,
+     "resto": 23,
+     "efecto": 0.124,
+     "se": 0.225,
+     "estado": "provisoria",
+     "peso": 1.046
+    },
+    "situacion": {
+     "n": 19,
+     "resto": 25,
+     "efecto": 0.011,
+     "se": 0.227,
+     "estado": "provisoria",
+     "peso": 1.004
+    }
+   },
+   "hora": {
+    "12:30": {
+     "n": 43,
+     "resto": 1,
+     "efecto": -0.344,
+     "se": 0.755,
+     "estado": "provisoria",
+     "peso": 0.831
+    }
+   },
+   "dia": {
+    "lunes": {
+     "n": 6,
+     "resto": 38,
+     "efecto": 0.367,
+     "se": 0.328,
+     "estado": "provisoria",
+     "peso": 1.081
+    },
+    "martes": {
+     "n": 6,
+     "resto": 38,
+     "efecto": 0.075,
+     "se": 0.328,
+     "estado": "provisoria",
+     "peso": 1.018
+    },
+    "miercoles": {
+     "n": 6,
+     "resto": 38,
+     "efecto": -0.082,
+     "se": 0.328,
+     "estado": "provisoria",
+     "peso": 0.979
+    },
+    "jueves": {
+     "n": 7,
+     "resto": 37,
+     "efecto": -0.225,
+     "se": 0.308,
+     "estado": "provisoria",
+     "peso": 0.934
+    },
+    "viernes": {
+     "n": 6,
+     "resto": 38,
+     "efecto": 0.056,
+     "se": 0.328,
+     "estado": "provisoria",
+     "peso": 1.014
+    },
+    "sabado": {
+     "n": 7,
+     "resto": 37,
+     "efecto": 0.73,
+     "se": 0.308,
+     "estado": "provisoria",
+     "peso": 1.159
+    },
+    "domingo": {
+     "n": 6,
+     "resto": 38,
+     "efecto": -0.497,
+     "se": 0.328,
+     "estado": "firme",
+     "peso": 0.709
+    }
+   },
+   "categoria": {
+    "accesorio": {
+     "n": 12,
+     "resto": 32,
+     "efecto": 0.295,
+     "se": 0.253,
+     "estado": "provisoria",
+     "peso": 1.09
+    },
+    "regalo": {
+     "n": 5,
+     "resto": 39,
+     "efecto": 0.058,
+     "se": 0.355,
+     "estado": "provisoria",
+     "peso": 1.013
+    },
+    "entrenamiento": {
+     "n": 13,
+     "resto": 31,
+     "efecto": 0.068,
+     "se": 0.247,
+     "estado": "provisoria",
+     "peso": 1.023
+    },
+    "general": {
+     "n": 13,
+     "resto": 31,
+     "efecto": -0.407,
+     "se": 0.247,
+     "estado": "firme",
+     "peso": 0.7
+    }
+   },
+   "atmosfera": {
+    "tranquilo": {
+     "n": 36,
+     "resto": 8,
+     "efecto": 1.153,
+     "se": 0.292,
+     "estado": "firme",
+     "peso": 1.6
+    },
+    "navideno": {
+     "n": 8,
+     "resto": 36,
+     "efecto": -0.535,
+     "se": 0.292,
+     "estado": "firme",
+     "peso": 0.645
+    }
+   }
+  },
+  "reel": {
+   "gancho": {
+    "situacion": {
+     "n": 4,
+     "resto": 3,
+     "efecto": -0.601,
+     "se": 0.666,
+     "estado": "provisoria",
+     "peso": 0.832
+    },
+    "pregunta": {
+     "n": 3,
+     "resto": 4,
+     "efecto": 1.509,
+     "se": 0.666,
+     "estado": "provisoria",
+     "peso": 1.166
+    }
+   },
+   "categoria": {
+    "accesorio": {
+     "n": 3,
+     "resto": 4,
+     "efecto": -0.163,
+     "se": 0.666,
+     "estado": "provisoria",
+     "peso": 0.971
+    }
+   }
+  }
+ },
+ "cambios": [
+  "En los posts, el horario «12:30» rinde peor: evito ese horario (peso 1.00 → 0.83)."
+ ],
+ "ml": {
+  "fecha": "2026-12-15",
+  "categorias": {
+   "entrenamiento": {
+    "avisos": 14,
+    "visitas_7d": 4,
+    "preguntas": 0,
+    "ventas": 0
+   },
+   "accesorio": {
+    "avisos": 14,
+    "visitas_7d": 5,
+    "preguntas": 0,
+    "ventas": 0
+   },
+   "decoracion": {
+    "avisos": 1,
+    "visitas_7d": 0,
+    "preguntas": 0,
+    "ventas": 0
+   },
+   "regalo": {
+    "avisos": 3,
+    "visitas_7d": 1,
+    "preguntas": 0,
+    "ventas": 0
+   }
+  },
+  "top": [
+   {
+    "producto": "soporte-de-plano-de-swing",
+    "visitas_7d": 3,
+    "preguntas": 0,
+    "ventas": 0
+   },
+   {
+    "producto": "arco-de-putting",
+    "visitas_7d": 1,
+    "preguntas": 0,
+    "ventas": 0
+   },
+   {
+    "producto": "arreglapiques-con-marcador",
+    "visitas_7d": 1,
+    "preguntas": 0,
+    "ventas": 0
+   },
+   {
+    "producto": "clip-de-gorra-para-tee",
+    "visitas_7d": 1,
+    "preguntas": 0,
+    "ventas": 0
+   },
+   {
+    "producto": "marcador-de-bola",
+    "visitas_7d": 1,
+    "preguntas": 0,
+    "ventas": 0
+   }
+  ]
+ },
+ "web": {
+  "estado": "ok",
+  "total": 0,
+  "semana": {}
+ },
+ "historial": [
+  {
+   "fecha": "2026-12-18",
+   "resumen": "54 piezas medidas; 12 conclusiones (4 firmes); 1 cambios; prueba: portada-collage-vs-sangre"
+  }
+ ]
+}
