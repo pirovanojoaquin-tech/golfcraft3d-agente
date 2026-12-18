@@ -216,7 +216,9 @@ publicidad paga.
 **Panel:** https://claude.ai/artifact/L66djZPVVXBrujH1i7nDnH (Artifact privado de claude.ai; solo lo abre el dueño).
 Secciones: **Hoy** (lo publicado, lo que viene, novedades, fallas y "Pedile algo al agente"), **Contenido** (grilla,
 próximos posts/historias/reels con vista previa, destacadas), **Ventas y ML**, **Precios**, **Créditos de IA** y
-**Mis diseños** (el dueño sube .stl/.3mf/.step con nombre, descripción, problema, colores y fotos).
+**Mis diseños** (el dueño sube uno o varios productos de una vez, cada uno con 1 a 10 piezas .stl/.3mf/.step o un
+.zip, con nombre, y opcionales problema, descripción, colores y fotos; cada pieza va en el color del cliente o en un
+color fijo AMS).
 Página: `herramientas/panel/panel.plantilla.html` → `python -m agente.panel pagina` → publicar
 `herramientas/panel/panel.html` con la herramienta Artifact y `url` del panel (nunca uno nuevo; sin `capabilities`
 para conservar las que tiene: `db` con reglas de escritura solo para editores y `assets`).
@@ -224,8 +226,11 @@ para conservar las que tiene: `db` con reglas de escritura solo para editores y 
 **Base de datos del panel** (herramienta ArtifactData con la `url` del panel):
 - `panel/{meta,hoy,contenido,ventas,precios,creditos}`: foto de los datos públicos de este repo. El panel no puede
   leer GitHub, así que se la publica el agente. **Nunca datos de compradores** (solo producto, cantidades y totales).
-- `disenos/<id>`: cargas del dueño. Campos: `nombre`, `descripcion`, `problema`, `colores`, `archivo` (`id`, `url`,
-  `nombre`, `formato`, `bytes`, `codificacion: base64`), `fotos` [{id, url}], `vista`, `medidas`, `estado`
+- `disenos/<id>`: cargas del dueño (un documento por producto). Campos: `nombre`, `descripcion`, `problema`,
+  `colores` (sugeridos para la pieza principal), `piezas` [{`id`, `url`, `nombre`, `formato`, `bytes`,
+  `codificacion: base64`, `rol`: `principal` | `fijo` | `zip`, `color`: null o un color de `config.yaml`}]
+  (principales primero), `archivo` (copia de la primera pieza; las cargas viejas de un solo archivo traen solo
+  `archivo`, sin `piezas`), `fotos` [{id, url}], `vista`, `medidas`, `estado`
   (`pendiente` | `en_proceso` | `publicado` | `descartado`), `motivo`, `link`, `carpeta`, `historial` [{fecha, estado, nota}].
   El archivo 3D está guardado como **texto base64** (los assets del Artifact no aceptan STL/3MF/STEP binarios).
 - `pedidos/<id>`: `{texto, estado: nuevo|hecho, creado, respuesta}`. En cada rutina leé los `nuevo`, hacé lo que
@@ -546,16 +551,28 @@ comprar licencia comercial al autor" (muchos creadores la venden), o hacé nuest
 Cuando haya que sumar un producto nuevo, **primero se usan los diseños que el dueño subió al panel**; si no subió
 nada, se busca y se diseña como siempre. Pasos (rutina del miércoles, y del lunes si hay cargas):
 1. `ArtifactData query` de `disenos` con `estado == pendiente` (url del panel). Si no hay, seguí con lo de siempre.
-2. Por cada carga: pasala a `en_proceso` (con `if_version`, sumando al `historial`). Bajá el archivo con
-   `Artifact read` (url del panel, `path` = `archivo.id`, `out_dir` = `.panel/bajadas`) y decodificalo:
-   `python -m agente.panel bajar .panel/bajadas/<id>.txt .panel/bajadas/<nombre original>`.
+2. Por cada carga: pasala a `en_proceso` (con `if_version`, sumando al `historial`). **Piezas:** si tiene `piezas`,
+   son todas (una o más); si no (cargas viejas), la única es `archivo`. Bajalas con `Artifact read` **de a una**
+   (url del panel, `path` = `piezas[i].id`, `out_dir` = `.panel/bajadas`; `paths` no sirve para assets) y
+   decodificá cada una:
+   `python -m agente.panel bajar .panel/bajadas/<id>.txt .panel/bajadas/<carga>/<nombre original>`.
    Bajá también las fotos (`fotos[].id`), si las hay: sirven de referencia y, si son buenas, como fotos reales.
-3. `python -m agente.panel diseno <carpeta> --modelo <archivo> --nombre "..." --descripcion "..." --problema "..."
-   --colores a,b,c --carga <id>`: crea `disenos/<carpeta>/` con `modelo.<ext>` e `info.yaml` (origen `dueño`,
-   licencia `Diseño propio`). Si el dueño no completó el problema o la descripción, escribilos vos (Regla de oro).
+   Una pieza `rol: zip` es un .zip que el panel no pudo abrir: decodificala igual y pasala tal cual a `diseno`
+   (la descomprime y toma solo .stl/.3mf/.step/.stp/.obj). Si adentro hay **varias carpetas con productos
+   distintos**, descomprimilo vos (`unzip -d`) y armá un diseño por carpeta.
+3. `python -m agente.panel diseno <carpeta> --modelo <pieza 1> [--modelo <pieza 2> ...] --nombre "..."
+   --descripcion "..." --problema "..." --colores a,b,c --carga <id>`: un `--modelo` por pieza, **las de
+   `rol: fijo` como `ruta:color`** (ej: `--modelo .panel/bajadas/d-x/logo.stl:blanco`). Crea `disenos/<carpeta>/` con
+   las piezas e `info.yaml` (origen `dueño`, licencia `Diseño propio`) con `piezas` AMS: primero las del color del
+   cliente y después `{archivo, color}` las de color fijo (un solo archivo queda `modelo.<ext>`, como antes).
+   Las piezas tienen que venir en sus coordenadas de armado (exportadas juntas desde el CAD/Bambu Studio); si
+   llegan todas en el origen o encimadas mal, acomodalas (o pedíselo al dueño en el `motivo`) antes de preparar.
+   Si el dueño no completó el problema o la descripción, escribilos vos (Regla de oro).
    Revisá medidas y que se imprima sin soportes; si falta algo, se lo decís en el `motivo` y no lo descartes por eso.
-4. Commit + push y lanzá `preparar.yml` con `"id": "propio:<carpeta>"` y los colores sugeridos: lamina con
-   prusa-slicer (gramos y tiempo), calcula el precio con la fórmula y hace los renders. Desde ahí sigue como
+4. Commit + push y lanzá `preparar.yml` con `"id": "propio:<carpeta>"` y los colores sugeridos: **lamina todas las
+   piezas** con prusa-slicer y suma gramos y tiempo (el precio sale del total), **une las piezas del color del
+   cliente** en `principal-unida.stl` (así renders, fotos en uso y web las muestran juntas) y suma las de color fijo
+   como acentos AMS en los renders. Calcula el precio con la fórmula. Desde ahí sigue como
    cualquier producto: aprobar, imagen en uso, posts, reel, web y ML (`auto_publicar`). Marcá en `historial` cada
    paso (ej: "Laminado: 18 g, 52 min, $2.200").
 5. Cuando sale publicado: `estado: publicado` y `link` (el aviso de ML o el post de Instagram). Si el archivo no

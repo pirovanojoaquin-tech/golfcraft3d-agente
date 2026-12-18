@@ -77,6 +77,30 @@ def a_stl(ruta):
     return salida
 
 
+def leer_triangulos(ruta):
+    """Triángulos de un STL binario o ASCII: lista de (normal, v1, v2, v3), cada uno con 3 floats."""
+    import struct
+    datos = Path(ruta).read_bytes()
+    if len(datos) >= 84:
+        n = struct.unpack_from("<I", datos, 80)[0]
+        if len(datos) == 84 + n * 50:
+            return [tuple(struct.unpack_from("<3f", datos, 84 + i * 50 + 12 * k) for k in range(4)) for i in range(n)]
+    nums = re.findall(r"vertex\s+(\S+)\s+(\S+)\s+(\S+)", datos.decode("utf-8", "ignore"))
+    v = [tuple(float(x) for x in m) for m in nums]
+    return [((0.0, 0.0, 0.0), v[i], v[i + 1], v[i + 2]) for i in range(0, len(v) - 2, 3)]
+
+
+def unir_stl(rutas, salida):
+    """Junta varios STL (en sus mismas coordenadas) en un STL binario."""
+    import struct
+    tris = [t for r in rutas for t in leer_triangulos(r)]
+    with open(salida, "wb") as f:
+        f.write(b"GolfCraft3D: piezas unidas".ljust(80, b" ") + struct.pack("<I", len(tris)))
+        for t in tris:
+            f.write(struct.pack("<12fH", *t[0], *t[1], *t[2], *t[3], 0))
+    return salida
+
+
 def tmf_a_stl(ruta, salida):
     """Junta todas las mallas de un .3mf (incluye los 3D/Objects/*.model de Bambu) en un STL binario.
     Aplica la transformación de cada componente y de cada pieza de la placa."""
@@ -352,6 +376,17 @@ def preparar_propio(slug_diseno, fecha, colores=None, muestras=64):
                        **({"color": color_fijo} if color_fijo else {}), **({"foto": True} if solo_foto else {})})
         if color_fijo and len(stls) > 1:
             acentos.append((stl, color_fijo))
+    # varias piezas en el color del cliente (ej: cuerpo + tapa que subió el dueño): se unen en un solo STL
+    # para que renders, fotos en uso y web las muestren juntas como la pieza principal
+    principales = [i for i, p in enumerate(piezas) if not p.get("color") and not p.get("foto")]
+    if len(principales) > 1:
+        unida = base / "principal-unida.stl"
+        unir_stl([stls[i] for i in principales], unida)
+        primera = {"archivo": unida.name, "ruta": unida.relative_to(RAIZ).as_posix(),
+                   "gramos": round(sum(piezas[i]["gramos"] for i in principales), 1),
+                   "partes": [piezas[i]["archivo"] for i in principales]}
+        piezas = [primera] + [p for i, p in enumerate(piezas) if i not in principales]
+        stls[0] = unida
     return terminar(carpeta, piezas, gramos, minutos, stls[0], colores, muestras, {
         "nombre": info["nombre"],
         "descripcion": info.get("descripcion", ""),

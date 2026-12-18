@@ -17,7 +17,8 @@ Uso:
     python -m agente.panel lote DIR                    # un .json por documento para ArtifactData batch
     python -m agente.panel bajar <asset.txt> <destino.stl>   # decodifica una carga del dueño
     python -m agente.panel pagina                      # herramientas/panel/panel.html (la página del Artifact)
-    python -m agente.panel diseno <carpeta> --modelo <archivo> --nombre ... [--problema ...] [--descripcion ...]
+    python -m agente.panel diseno <carpeta> --modelo <archivo> [--modelo logo.stl:blanco ...] --nombre ... [--problema ...]
+        (varias piezas: un --modelo por pieza, `ruta:color` = color fijo AMS; también acepta un .zip)
 """
 import argparse
 import base64
@@ -283,26 +284,76 @@ def slug(texto):
     return re.sub(r"[^a-z0-9]+", "-", t).strip("-")[:60]
 
 
-def diseno(carpeta, modelo, nombre, descripcion="", problema="", colores=None, carga=None):
-    """disenos/<carpeta>/ con el modelo del dueño e info.yaml (origen dueño, diseño propio)."""
+def _piezas_de(modelos, base):
+    """[(Path, color o None)] desde --modelo (ruta o ruta:color) y .zip (se descomprimen: solo los archivos 3D)."""
+    import zipfile
+    colores = set((yaml.safe_load((RAIZ / "config.yaml").read_text(encoding="utf-8")) or {}).get("colores", {}))
+    salida = []
+    for m in modelos:
+        ruta, color = m, None
+        if ":" in m and m.rsplit(":", 1)[1] in colores:
+            ruta, color = m.rsplit(":", 1)
+        ruta = Path(ruta)
+        if ruta.suffix.lower() == ".zip":
+            tmp = base / ".zip"
+            with zipfile.ZipFile(ruta) as z:
+                for nombre in sorted(z.namelist()):
+                    partes = Path(nombre).parts
+                    if (nombre.endswith("/") or Path(nombre).suffix.lower() not in EXT_3D
+                            or any(x.startswith((".", "__MACOSX")) for x in partes)):
+                        continue
+                    destino = tmp / Path(nombre).name
+                    destino.parent.mkdir(parents=True, exist_ok=True)
+                    destino.write_bytes(z.read(nombre))
+                    salida.append((destino, color))
+            continue
+        if ruta.suffix.lower() not in EXT_3D:
+            raise SystemExit(f"formato no soportado: {ruta.suffix} (usar {', '.join(EXT_3D)} o .zip)")
+        salida.append((ruta, color))
+    if not salida:
+        raise SystemExit("no hay archivos 3D en lo que pasaste")
+    if len(salida) > 10:
+        raise SystemExit(f"{len(salida)} piezas: el máximo es 10 por producto")
+    return salida
+
+
+def diseno(carpeta, modelos, nombre, descripcion="", problema="", colores=None, carga=None):
+    """disenos/<carpeta>/ con el o los modelos del dueño e info.yaml (origen dueño, diseño propio).
+
+    Un archivo: modelo.<ext>. Varios (o un .zip): cada pieza con su nombre; primero las del color que elige el
+    cliente y después las de color fijo (AMS) como {archivo, color}. preparar.py une las principales en una.
+    """
+    import shutil
+    if isinstance(modelos, (str, Path)):
+        modelos = [str(modelos)]
     base = RAIZ / "disenos" / carpeta
     base.mkdir(parents=True, exist_ok=True)
-    modelo = Path(modelo)
-    if modelo.suffix.lower() not in EXT_3D:
-        raise SystemExit(f"formato no soportado: {modelo.suffix} (usar {', '.join(EXT_3D)})")
-    destino = base / ("modelo" + modelo.suffix.lower())
-    if modelo.resolve() != destino.resolve():
-        destino.write_bytes(modelo.read_bytes())
+    lista = _piezas_de(modelos, base)
+    usados, piezas = set(), []
+    for ruta, color in sorted(lista, key=lambda x: x[1] is not None):  # principales primero (orden estable)
+        if len(lista) == 1:
+            nombre_archivo = "modelo" + ruta.suffix.lower()
+        else:
+            raiz = slug(ruta.stem) or "pieza"
+            nombre_archivo, n = raiz + ruta.suffix.lower(), 2
+            while nombre_archivo in usados:
+                nombre_archivo, n = f"{raiz}-{n}{ruta.suffix.lower()}", n + 1
+        usados.add(nombre_archivo)
+        destino = base / nombre_archivo
+        if ruta.resolve() != destino.resolve():
+            destino.write_bytes(ruta.read_bytes())
+        piezas.append({"archivo": nombre_archivo, "color": color} if color else nombre_archivo)
+    shutil.rmtree(base / ".zip", ignore_errors=True)
     info = {"nombre": nombre, "descripcion": descripcion, "problema": problema,
             "inspiracion": "Diseño del dueño de GolfCraft3D, cargado desde el panel.",
             "origen": "dueño", "autor": "GolfCraft3D (diseño del dueño)", "licencia": "Diseño propio",
-            "piezas": [destino.name]}
+            "piezas": piezas}
     if colores:
         info["colores"] = colores
     if carga:
         info["carga_panel"] = carga
     (base / "info.yaml").write_text(yaml.safe_dump(info, allow_unicode=True, sort_keys=False), encoding="utf-8")
-    print(base.relative_to(RAIZ))
+    print(base.relative_to(RAIZ), "·", len(piezas), "pieza(s)")
 
 
 def pagina(salida=None):
@@ -341,7 +392,8 @@ def main():
     b.add_argument("destino")
     d = sub.add_parser("diseno")
     d.add_argument("carpeta")
-    d.add_argument("--modelo", required=True)
+    d.add_argument("--modelo", required=True, action="append",
+                   help="archivo 3D o .zip; repetilo por pieza. Pieza de color fijo (AMS): ruta:color (ej: logo.stl:blanco)")
     d.add_argument("--nombre", required=True)
     d.add_argument("--descripcion", default="")
     d.add_argument("--problema", default="")

@@ -105,7 +105,32 @@ textarea{min-height:80px;resize:vertical}
 .dis select{width:auto;min-width:150px}
 .thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.thumbs img{width:54px;height:54px;object-fit:cover;border-radius:8px}
 .hist{font-size:13px;color:var(--mute);margin-top:6px}
-canvas.prev{width:160px;height:160px;border-radius:12px;background:var(--chip)}
+.carga{display:grid;gap:14px}
+.modo button{flex:1 1 200px;justify-content:center}
+#d-aviso{margin:0}#d-aviso:empty,.g-msg:empty,.p-msg:empty{display:none}
+#fs-grupos{border:0;padding:0;margin:0;min-width:0}
+.grupos{display:grid;gap:12px}
+.grupo{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--bg);display:grid;gap:10px}
+.grupo.on{outline:3px dashed var(--verde2);outline-offset:2px}.grupo.err{border-color:var(--rojo)}
+.g-cab{display:grid;grid-template-columns:72px minmax(0,1fr) 44px;gap:10px;align-items:start}
+canvas.mini{width:72px;height:72px;border-radius:10px;background:var(--chip)}
+.x{font:inherit;font-size:18px;line-height:1;background:none;border:0;color:var(--mute);width:44px;height:44px;border-radius:10px;cursor:pointer}
+.x:hover{background:var(--chip);color:var(--rojo)}
+.piezas{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pieza{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:6px 8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 4px 10px 12px}
+.pieza.ok{border-color:var(--verde2)}.pieza.err{border-color:var(--rojo)}
+.p-info b{display:block;font-size:14px;overflow-wrap:anywhere}
+.p-sel,.pieza .prog,.p-msg{grid-column:1/-1;margin-right:8px}
+.p-sel{display:flex;flex-wrap:wrap;gap:8px}
+.p-sel label{flex:1 1 170px;font-size:12px;color:var(--mute);gap:4px}
+.p-sel select{font-size:15px;padding:8px 10px}
+.sw{display:inline-block;width:12px;height:12px;border-radius:50%;border:1px solid rgba(0,0,0,.25);vertical-align:-1px;margin-right:5px}
+.g-acc{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn.chico{padding:8px 14px;font-size:14px}
+.grupo details summary{list-style:none;cursor:pointer;font-weight:600;font-size:14px;min-height:44px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.grupo summary::-webkit-details-marker{display:none}.grupo summary::before{content:"▸";color:var(--verde2);transition:transform .2s}.grupo details[open] summary::before{transform:rotate(90deg)}
+.g-mas{display:grid;gap:12px;padding-top:4px}
+.pie{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .note{font-size:13px;color:var(--mute)}
 a{color:var(--verde2)}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 10px;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}
@@ -206,21 +231,20 @@ a{color:var(--verde2)}
     <h2 id="h-dis">Mis diseños</h2>
     <p class="sub">Subí tus modelos. Cuando el agente tenga que sumar un producto nuevo, usa primero estos: los lamina, les pone precio, hace renders, posts, reel y Mercado Libre.</p>
     <div class="cols">
-      <form id="f-diseno" class="card" novalidate>
-        <div class="drop" id="drop" tabindex="0" role="button" aria-label="Elegir archivo 3D">
-          <b>Arrastrá acá tu archivo .stl, .3mf o .step</b><span class="note">o tocá para elegirlo (hasta 24 MB)</span>
-          <span id="archivo-nombre" class="msg"></span>
-          <input type="file" id="archivo" accept=".stl,.3mf,.step,.stp">
+      <div id="f-diseno" class="card carga">
+        <div class="chips modo" id="d-modo" role="group" aria-label="Cómo agrupar los archivos que soltás">
+          <button type="button" data-m="uno" aria-pressed="true">Un producto con varias piezas</button><button type="button" data-m="varios" aria-pressed="false">Un producto por archivo</button>
         </div>
-        <canvas class="prev" id="prev" width="320" height="320" hidden></canvas>
-        <label for="d-nombre">Nombre<input type="text" id="d-nombre" maxlength="80" required placeholder="Ej: Soporte de celular para el carrito"></label>
-        <label for="d-desc">Descripción corta<textarea id="d-desc" maxlength="400" placeholder="Qué es y cómo se usa"></textarea></label>
-        <label for="d-problema">¿Qué problema resuelve? <small>Una frase, como la diría un golfista</small><input type="text" id="d-problema" maxlength="200" placeholder="Ej: no tener dónde apoyar el celular para grabar el swing"></label>
-        <div><b style="font-size:14px">Colores sugeridos</b><div class="chips" id="d-colores" role="group" aria-label="Colores sugeridos" style="margin-top:6px"></div></div>
-        <label for="d-fotos">Fotos (opcional)<input type="file" id="d-fotos" accept="image/*" multiple></label>
-        <div class="prog" hidden id="prog"><span></span></div>
-        <div><button class="btn" id="d-btn" type="submit">Subir diseño</button> <span class="msg" id="d-msg" role="status"></span></div>
-      </form>
+        <div class="drop" id="drop" tabindex="0" role="button" aria-label="Elegir archivos 3D o un .zip">
+          <b>Arrastrá acá tus archivos .stl, .3mf, .step o un .zip</b>
+          <span class="note">o tocá para elegirlos · hasta 10 piezas por producto y 24 MB por archivo · en un .zip, cada carpeta es un producto</span>
+          <input type="file" id="archivo" multiple accept=".stl,.3mf,.step,.stp,.zip">
+        </div>
+        <p class="msg" id="d-aviso" role="status"></p>
+        <fieldset id="fs-grupos"><div id="grupos" class="grupos"></div></fieldset>
+        <div class="pie" id="d-pie" hidden><button class="btn" id="d-btn" type="button">Subir todos</button><button class="btn sec" id="d-limpiar" type="button">Vaciar</button><span class="msg" id="d-msg" role="status"></span></div>
+        <p class="note" style="margin:0">Cada pieza va en el <b>color del cliente</b> (la principal) o en un <b>color fijo</b> (AMS: logo, letras, detalles). Para pasar una pieza a otro producto, soltala sobre ese producto o usá «Pasar a».</p>
+      </div>
       <div>
         <div class="chips" id="filtro-dis" role="group" aria-label="Estado">
           <button type="button" data-e="" aria-pressed="true">Todos</button><button type="button" data-e="pendiente" aria-pressed="false">Pendientes</button><button type="button" data-e="en_proceso" aria-pressed="false">En proceso</button><button type="button" data-e="publicado" aria-pressed="false">Publicados</button><button type="button" data-e="descartado" aria-pressed="false">Descartados</button>
@@ -366,105 +390,283 @@ function pintarCreditos() {
   $("#cred-mov tbody").innerHTML = (c.movimientos || []).map(m => `<tr><td>${esc(m.fecha)}</td><td>${esc(m.concepto)}${m.estimado ? ' <span class="note">(estimado)</span>' : ""}</td><td class="num">${esc(num(m.creditos))}</td></tr>`).join("") || `<tr><td colspan="3">Sin gastos registrados.</td></tr>`;
 }
 
-/* ---------- Mis diseños ---------- */
-let colSel = new Set(), archivo = null, vistaBlob = null, medidas = null, filtroDis = "", disenos = [];
-$("#d-colores").innerHTML = Object.entries(COLORES).map(([n,c]) => `<button type="button" data-c="${n}" aria-pressed="false"><i style="background:${c}"></i>${n}</button>`).join("");
-$("#d-colores").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const c = b.dataset.c; colSel.has(c) ? colSel.delete(c) : colSel.add(c); b.setAttribute("aria-pressed", colSel.has(c)); });
+/* ---------- Mis diseños: uno o varios productos por carga, cada uno con una o más piezas ---------- */
+const EXT_3D = [".stl",".3mf",".step",".stp"], EXT_FOTO = [".jpg",".jpeg",".png",".webp"], MAX_MB = 24, MAX_PIEZAS = 10, MAX_FOTOS = 6;
+let filtroDis = "", disenos = [], grupos = [], seq = 0, modo = "uno", subiendo = false;
+try { const m = localStorage.getItem("gc-modo"); if (m === "uno" || m === "varios") modo = m; } catch (e) {}
+const nid = p => p + (++seq).toString(36) + Date.now().toString(36).slice(-4);
+const extDe = n => ((String(n).match(/\.[^.\/]+$/) || [""])[0]).toLowerCase();
+const mb = b => (b / 1048576).toFixed(b < 1048576 ? 2 : 1).replace(".", ",") + " MB";
+const sugerido = n => String(n).split("/").pop().replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ").replace(/\s+/g, " ").trim();
+const grupoDe = id => grupos.find(g => g.id === id);
+const aviso = (t, err) => { const a = $("#d-aviso"); a.className = "msg" + (err ? " err" : ""); a.textContent = t || ""; };
+const ARCOIRIS = "conic-gradient(#C62828,#F2C200,#1B7A3E,#00A3C4,#1E4FBF,#C62828)";
+
+function marcarModo() { for (const b of $("#d-modo").children) b.setAttribute("aria-pressed", b.dataset.m === modo); }
+marcarModo();
+$("#d-modo").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; modo = b.dataset.m; marcarModo(); try { localStorage.setItem("gc-modo", modo); } catch (e) {} });
+
+function nuevoGrupo(nombre) { const g = {id: nid("g"), nombre: nombre || "", problema: "", descripcion: "", colores: new Set(), fotos: [], piezas: [], msg: "", err: false}; grupos.push(g); return g; }
+function agregar(g, file, nombre, avisos) {
+  const n = nombre || file.name, ext = extDe(n);
+  if (!EXT_3D.includes(ext) && ext !== ".zip") { avisos.push(`${n}: ese formato no va (.stl, .3mf, .step o .zip)`); return false; }
+  if (file.size > MAX_MB * 1048576) { avisos.push(`${n}: pesa más de ${MAX_MB} MB, exportalo más liviano`); return false; }
+  if (g.piezas.length >= MAX_PIEZAS) { avisos.push(`${n}: "${g.nombre}" ya tiene ${MAX_PIEZAS} piezas`); return false; }
+  const p = {id: nid("p"), file, nombre: n.split("/").pop(), bytes: file.size, formato: ext.slice(1), color: "", subido: null, estado: "", msg: "", pct: 0, tris: null};
+  g.piezas.push(p);
+  if (!g.nombre) g.nombre = sugerido(n);
+  if (ext === ".stl") p.lectura = file.arrayBuffer().then(b => { p.tris = leerSTL(b); }).catch(() => {}).then(() => dibujarGrupo(grupoDe(g.id) || g));
+  return true;
+}
+function quitarGrupo(id) { grupos = grupos.filter(g => g.id !== id); }
+
+/* .zip: cada carpeta es un producto; los archivos sueltos van a uno con el nombre del .zip */
+let jszip = null;
+function cargarJSZip() {
+  if (window.JSZip) return Promise.resolve(window.JSZip);
+  if (!jszip) jszip = new Promise((ok, mal) => {
+    const s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";
+    s.onload = () => window.JSZip ? ok(window.JSZip) : mal(new Error("sin JSZip")); s.onerror = () => { jszip = null; mal(new Error("no cargó")); };
+    document.head.appendChild(s);
+  });
+  return jszip;
+}
+async function abrirZip(file, avisos) {
+  let Z = null; try { Z = await cargarJSZip(); } catch (e) {}
+  if (!Z) { const g = nuevoGrupo(sugerido(file.name)); agregar(g, file, file.name, avisos); avisos.push(`${file.name}: no lo pude abrir acá; se sube entero y el agente lo descomprime`); return; }
+  let zip; try { zip = await Z.loadAsync(file); } catch (e) { avisos.push(`${file.name}: el .zip está dañado o tiene contraseña`); return; }
+  const ents = Object.values(zip.files).filter(e => !e.dir && !/(^|\/)(__MACOSX|\.)/.test(e.name) && [...EXT_3D, ...EXT_FOTO].includes(extDe(e.name)));
+  let rutas = ents.map(e => e.name.split("/"));
+  while (rutas.length && rutas.every(r => r.length > 1 && r[0] === rutas[0][0])) rutas = rutas.map(r => r.slice(1));  // una sola carpeta raíz: se saca
+  const porCarpeta = new Map();
+  ents.forEach((e, i) => { const r = rutas[i]; const k = r.length > 1 ? r[0] : ""; if (!porCarpeta.has(k)) porCarpeta.set(k, []); porCarpeta.get(k).push([e, r.join("/")]); });
+  let n3d = 0;
+  for (const [carpeta, lista] of porCarpeta) {
+    const sueltos = !carpeta && modo === "varios";
+    let g = sueltos ? null : nuevoGrupo(sugerido(carpeta || file.name));
+    for (const [e, ruta] of lista) {
+      const ext = extDe(ruta);
+      const f = new File([await e.async("blob")], ruta.split("/").pop());
+      if (EXT_FOTO.includes(ext)) { if (g && g.fotos.length < MAX_FOTOS) g.fotos.push(f); continue; }
+      if (sueltos) g = nuevoGrupo(sugerido(ruta));
+      if (agregar(g, f, ruta, avisos)) n3d++; else if (sueltos && !g.piezas.length) quitarGrupo(g.id);
+    }
+    if (g && !g.piezas.length) { quitarGrupo(g.id); if (carpeta) avisos.push(`${file.name}/${carpeta}: no tiene archivos 3D`); }
+  }
+  if (!n3d) avisos.push(`${file.name}: no encontré archivos .stl, .3mf ni .step adentro`);
+}
+
+async function entrada(lista, destino) {
+  const files = [...lista]; if (!files.length || subiendo) return;
+  const avisos = []; aviso("Leyendo archivos…");
+  const sueltos = [];
+  for (const f of files) { if (extDe(f.name) === ".zip" && !destino) await abrirZip(f, avisos); else sueltos.push(f); }
+  if (sueltos.length) {
+    if (destino) for (const f of sueltos) agregar(destino, f, null, avisos);
+    else if (modo === "uno") { const g = nuevoGrupo(""); for (const f of sueltos) agregar(g, f, null, avisos); if (!g.piezas.length) quitarGrupo(g.id); }
+    else for (const f of sueltos) { const g = nuevoGrupo(""); if (!agregar(g, f, null, avisos)) quitarGrupo(g.id); }
+  }
+  pintarGrupos(); aviso(avisos.join(" · "), avisos.length > 0);
+}
 const drop = $("#drop"), inp = $("#archivo");
 drop.addEventListener("click", e => { if (e.target !== inp) inp.click(); });
 drop.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inp.click(); } });
 drop.addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("on"); });
 drop.addEventListener("dragleave", () => drop.classList.remove("on"));
-drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("on"); if (e.dataTransfer.files[0]) elegir(e.dataTransfer.files[0]); });
-inp.addEventListener("change", () => { if (inp.files[0]) elegir(inp.files[0]); });
+drop.addEventListener("drop", e => { e.preventDefault(); drop.classList.remove("on"); entrada(e.dataTransfer.files); });
+inp.addEventListener("change", () => { entrada(inp.files); inp.value = ""; });
 
-async function elegir(f) {
-  const ext = (f.name.match(/\.[^.]+$/) || [""])[0].toLowerCase();
-  const msg = $("#d-msg"); msg.className = "msg"; msg.textContent = "";
-  if (![".stl",".3mf",".step",".stp"].includes(ext)) { archivo = null; $("#archivo-nombre").textContent = ""; msg.className = "msg err"; msg.textContent = "Ese formato no va: subí .stl, .3mf o .step."; return; }
-  if (f.size > 24 * 1024 * 1024) { archivo = null; msg.className = "msg err"; msg.textContent = "El archivo pesa más de 24 MB: exportalo más liviano."; return; }
-  archivo = f; vistaBlob = null; medidas = null;
-  $("#archivo-nombre").textContent = f.name + " · " + (f.size / 1024 / 1024).toFixed(2) + " MB";
-  if (!$("#d-nombre").value) $("#d-nombre").value = f.name.replace(/\.[^.]+$/, "").replace(/[-_]+/g, " ");
-  const cv = $("#prev"); cv.hidden = true;
-  if (ext === ".stl") {
-    try { const tris = leerSTL(await f.arrayBuffer()); if (tris) { dibujar(cv, tris); cv.hidden = false; vistaBlob = await new Promise(r => cv.toBlob(r, "image/png")); } }
-    catch (e) { /* sin vista previa */ }
-  }
+/* lista de productos por subir */
+const opColor = c => `<option value="">Del cliente (principal)</option>` + Object.keys(COLORES).map(n => `<option value="${n}"${c === n ? " selected" : ""}>Fijo: ${n}</option>`).join("");
+function htmlPieza(g, p) {
+  const otros = grupos.filter(o => o !== g);
+  const mover = otros.length || g.piezas.length > 1 ? `<label>Pasar a<select data-f="mover"><option value="">Queda en este producto</option>${otros.map(o => `<option value="${o.id}">${esc(o.nombre || "Producto sin nombre")}</option>`).join("")}${g.piezas.length > 1 ? `<option value="nuevo">Un producto nuevo</option>` : ""}</select></label>` : "";
+  const color = p.formato === "zip" ? `<span class="note">El agente lo descomprime y arma las piezas.</span>`
+    : `<label><span><i class="sw" style="background:${p.color ? COLORES[p.color] : ARCOIRIS}"></i>Color</span><select data-f="color">${opColor(p.color)}</select></label>`;
+  const cls = p.estado === "err" ? " err" : p.estado === "ok" ? " ok" : "";
+  return `<li class="pieza${cls}" data-p="${p.id}"><div class="p-info"><b>${esc(p.nombre)}</b><span class="note">${mb(p.bytes)} · ${esc(p.formato.toUpperCase())}${p.subido ? " · ya subida" : ""}</span></div>`
+    + `<button type="button" class="x" data-acc="quitar-pieza" aria-label="Quitar ${esc(p.nombre)}">✕</button><div class="p-sel">${color}${mover}</div>`
+    + `<div class="prog"${p.estado === "subiendo" || p.estado === "ok" ? "" : " hidden"}><span style="width:${p.pct}%"></span></div><span class="msg p-msg${cls}">${esc(p.msg)}</span></li>`;
 }
+function htmlGrupo(g, i) {
+  const chips = Object.entries(COLORES).map(([n, c]) => `<button type="button" data-c="${n}" aria-pressed="${g.colores.has(n)}"><i style="background:${c}"></i>${n}</button>`).join("");
+  return `<article class="grupo${g.err ? " err" : ""}" data-g="${g.id}">
+    <div class="g-cab"><canvas class="mini" width="192" height="192" aria-hidden="true"></canvas>
+      <label>Producto ${i + 1}: nombre<input type="text" data-f="nombre" maxlength="80" value="${esc(g.nombre)}" placeholder="Ej: Soporte de celular para el carrito"></label>
+      <button type="button" class="x" data-acc="quitar-grupo" aria-label="Quitar ${esc(g.nombre || "este producto")}">✕</button></div>
+    <ul class="piezas">${g.piezas.map(p => htmlPieza(g, p)).join("")}</ul>
+    <div class="g-acc"><button type="button" class="btn sec chico" data-acc="agregar">+ Agregar piezas</button><span class="note">${g.piezas.length} de ${MAX_PIEZAS} piezas${g.fotos.length ? ` · ${g.fotos.length} foto${g.fotos.length > 1 ? "s" : ""}` : ""}</span></div>
+    <details${g.abierto ? " open" : ""}><summary>Más datos <span class="note">(opcional: si los dejás vacíos, el agente los completa)</span></summary><div class="g-mas">
+      <label>¿Qué problema resuelve? <small>Una frase, como la diría un golfista</small><input type="text" data-f="problema" maxlength="200" value="${esc(g.problema)}" placeholder="Ej: no tener dónde apoyar el celular para grabar el swing"></label>
+      <label>Descripción corta<textarea data-f="descripcion" maxlength="400" placeholder="Qué es y cómo se usa">${esc(g.descripcion)}</textarea></label>
+      <div><b style="font-size:14px">Colores sugeridos para la pieza principal</b><div class="chips" role="group" aria-label="Colores sugeridos" style="margin-top:6px">${chips}</div></div>
+      <label>Fotos<input type="file" data-f="fotos" accept="image/*" multiple></label></div></details>
+    <p class="msg g-msg${g.err ? " err" : ""}" role="status">${esc(g.msg)}</p></article>`;
+}
+function pintarGrupos() {
+  $("#grupos").innerHTML = grupos.map(htmlGrupo).join("");
+  $("#d-pie").hidden = !grupos.length;
+  const n = grupos.reduce((s, g) => s + g.piezas.length, 0);
+  $("#d-btn").textContent = grupos.length > 1 ? `Subir todos (${grupos.length} productos, ${n} archivos)` : n > 1 ? `Subir (${n} piezas)` : "Subir";
+  grupos.forEach(dibujarGrupo);
+}
+function marcar(p) {
+  const li = document.querySelector(`[data-p="${p.id}"]`); if (!li) return;
+  li.className = "pieza" + (p.estado === "err" ? " err" : p.estado === "ok" ? " ok" : "");
+  const pr = li.querySelector(".prog"); pr.hidden = !(p.estado === "subiendo" || p.estado === "ok"); pr.firstChild.style.width = p.pct + "%";
+  const m = li.querySelector(".p-msg"); m.className = "msg p-msg" + (p.estado === "err" ? " err" : p.estado === "ok" ? " ok" : ""); m.textContent = p.msg;
+}
+function marcarG(g) {
+  const a = document.querySelector(`[data-g="${g.id}"]`); if (!a) return;
+  a.classList.toggle("err", g.err); const m = a.querySelector(".g-msg"); m.className = "msg g-msg" + (g.err ? " err" : ""); m.textContent = g.msg;
+}
+const G = $("#grupos");
+G.addEventListener("input", e => {
+  const a = e.target.closest("[data-g]"); const g = a && grupoDe(a.dataset.g); const f = e.target.dataset.f; if (!g) return;
+  if (f === "nombre" || f === "problema" || f === "descripcion") g[f] = e.target.value;
+  if (f === "nombre") for (const o of document.querySelectorAll(`option[value="${g.id}"]`)) o.textContent = g.nombre || "Producto sin nombre";
+});
+G.addEventListener("change", e => {
+  const a = e.target.closest("[data-g]"); const g = a && grupoDe(a.dataset.g); const f = e.target.dataset.f; if (!g) return;
+  const li = e.target.closest("[data-p]"); const p = li && g.piezas.find(x => x.id === li.dataset.p);
+  if (f === "color" && p) { p.color = e.target.value; li.querySelector(".sw").style.background = p.color ? COLORES[p.color] : ARCOIRIS; g.vista = null; dibujarGrupo(g); }
+  else if (f === "mover" && p) {
+    let d = e.target.value === "nuevo" ? nuevoGrupo(sugerido(p.nombre)) : grupoDe(e.target.value); if (!d) return;
+    if (d.piezas.length >= MAX_PIEZAS) { aviso(`"${d.nombre}" ya tiene ${MAX_PIEZAS} piezas.`, true); e.target.value = ""; return; }
+    g.piezas = g.piezas.filter(x => x !== p); d.piezas.push(p); g.vista = d.vista = null;
+    if (!g.piezas.length) quitarGrupo(g.id);
+    pintarGrupos();
+  } else if (f === "fotos") { g.fotos = [...e.target.files].slice(0, MAX_FOTOS); g.fotosSubidas = null; a.querySelector(".g-acc .note").textContent = `${g.piezas.length} de ${MAX_PIEZAS} piezas · ${g.fotos.length} foto${g.fotos.length === 1 ? "" : "s"}`; }
+});
+G.addEventListener("click", e => {
+  const a = e.target.closest("[data-g]"); const g = a && grupoDe(a.dataset.g); if (!g) return;
+  const chip = e.target.closest("[data-c]");
+  if (chip) { const c = chip.dataset.c; g.colores.has(c) ? g.colores.delete(c) : g.colores.add(c); chip.setAttribute("aria-pressed", g.colores.has(c)); g.vista = null; dibujarGrupo(g); return; }
+  const b = e.target.closest("[data-acc]"); if (!b) return;
+  if (b.dataset.acc === "quitar-grupo") { quitarGrupo(g.id); pintarGrupos(); }
+  else if (b.dataset.acc === "quitar-pieza") { const id = b.closest("[data-p]").dataset.p; g.piezas = g.piezas.filter(x => x.id !== id); g.vista = null; if (!g.piezas.length) quitarGrupo(g.id); pintarGrupos(); }
+  else if (b.dataset.acc === "agregar") { const i = document.createElement("input"); i.type = "file"; i.multiple = true; i.accept = ".stl,.3mf,.step,.stp"; i.onchange = () => entrada(i.files, g); i.click(); }
+});
+G.addEventListener("toggle", e => { const a = e.target.closest("[data-g]"); const g = a && grupoDe(a.dataset.g); if (g) g.abierto = e.target.open; }, true);
+G.addEventListener("dragover", e => { const a = e.target.closest("[data-g]"); if (!a) return; e.preventDefault(); a.classList.add("on"); });
+G.addEventListener("dragleave", e => { const a = e.target.closest("[data-g]"); if (a && !a.contains(e.relatedTarget)) a.classList.remove("on"); });
+G.addEventListener("drop", e => { const a = e.target.closest("[data-g]"); if (!a) return; e.preventDefault(); a.classList.remove("on"); entrada(e.dataTransfer.files, grupoDe(a.dataset.g)); });
+$("#d-limpiar").addEventListener("click", () => { if (subiendo) return; grupos = []; pintarGrupos(); aviso(""); $("#d-msg").textContent = ""; });
+
+/* vista previa: todas las piezas STL juntas, cada una en su color */
 function leerSTL(buf) {
   const dv = new DataView(buf); const tris = [];
   const n = buf.byteLength >= 84 ? dv.getUint32(80, true) : 0;
-  if (buf.byteLength === 84 + n * 50 && n > 0) {
-    const paso = Math.max(1, Math.floor(n / 60000));
+  const bin = n > 0 && buf.byteLength === 84 + n * 50;
+  if (bin) {
+    const paso = Math.max(1, Math.floor(n / 30000));
     for (let i = 0; i < n; i += paso) { const o = 84 + i * 50 + 12; const t = []; for (let k = 0; k < 9; k++) t.push(dv.getFloat32(o + k * 4, true)); tris.push(t); }
   } else {
     const txt = new TextDecoder().decode(buf); const re = /vertex\s+(\S+)\s+(\S+)\s+(\S+)/g; let m, v = [];
     while ((m = re.exec(txt))) { v.push(+m[1], +m[2], +m[3]); if (v.length === 9) { tris.push(v); v = []; } }
   }
   if (!tris.length) return null;
-  let mn = [1e9,1e9,1e9], mx = [-1e9,-1e9,-1e9];
-  for (const t of tris) for (let k = 0; k < 9; k++) { const a = k % 3; if (t[k] < mn[a]) mn[a] = t[k]; if (t[k] > mx[a]) mx[a] = t[k]; }
-  medidas = {x: +(mx[0]-mn[0]).toFixed(1), y: +(mx[1]-mn[1]).toFixed(1), z: +(mx[2]-mn[2]).toFixed(1), triangulos: buf.byteLength === 84 + n * 50 ? n : tris.length};
-  tris.mn = mn; tris.mx = mx; return tris;
+  tris.total = bin ? n : tris.length; return tris;
 }
-function dibujar(cv, tris) {
-  const g = cv.getContext("2d"), W = cv.width; g.fillStyle = "#F4F1EA"; g.fillRect(0, 0, W, W);
-  const c = [0,1,2].map(a => (tris.mn[a] + tris.mx[a]) / 2);
+function hexDe(g, p) { return p.color ? COLORES[p.color] : (COLORES[[...g.colores][0]] || COLORES.verde); }
+function medidasDe(g) {
+  const ps = g.piezas.filter(p => p.tris); if (!ps.length) return null;
+  const mn = [1e9,1e9,1e9], mx = [-1e9,-1e9,-1e9]; let total = 0;
+  for (const p of ps) { total += p.tris.total; for (const t of p.tris) for (let k = 0; k < 9; k++) { const a = k % 3; if (t[k] < mn[a]) mn[a] = t[k]; if (t[k] > mx[a]) mx[a] = t[k]; } }
+  return {x: +(mx[0]-mn[0]).toFixed(1), y: +(mx[1]-mn[1]).toFixed(1), z: +(mx[2]-mn[2]).toFixed(1), triangulos: total, piezas_medidas: ps.length, mn, mx};
+}
+function dibujar(cv, g) {
+  const m = medidasDe(g); const ctx = cv.getContext("2d"), W = cv.width;
+  ctx.fillStyle = "#F4F1EA"; ctx.fillRect(0, 0, W, W); if (!m) return false;
+  const c = [0,1,2].map(a => (m.mn[a] + m.mx[a]) / 2);
   const ry = -0.7, rx = 0.6, cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx);
   const P = (x, y, z) => { x -= c[0]; y -= c[1]; z -= c[2]; const x1 = x * cy - y * sy, y1 = x * sy + y * cy; return [x1, y1 * cx - z * sx, y1 * sx + z * cx]; };
-  const caras = tris.map(t => { const a = P(t[0],t[1],t[2]), b = P(t[3],t[4],t[5]), d = P(t[6],t[7],t[8]);
-    const u = [b[0]-a[0],b[1]-a[1],b[2]-a[2]], v = [d[0]-a[0],d[1]-a[1],d[2]-a[2]];
-    const nz = [u[1]*v[2]-u[2]*v[1], u[2]*v[0]-u[0]*v[2], u[0]*v[1]-u[1]*v[0]]; const L = Math.hypot(...nz) || 1;
-    return {p: [a,b,d], z: (a[1]+b[1]+d[1]) / 3, l: Math.abs((nz[0]*-0.3 + nz[1]*-0.5 + nz[2]*0.8) / L)}; });
+  const caras = [];
+  for (const p of g.piezas) {
+    if (!p.tris) continue; const h = hexDe(g, p); const rgb = [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+    for (const t of p.tris) { const a = P(t[0],t[1],t[2]), b = P(t[3],t[4],t[5]), d = P(t[6],t[7],t[8]);
+      const u = [b[0]-a[0],b[1]-a[1],b[2]-a[2]], v = [d[0]-a[0],d[1]-a[1],d[2]-a[2]];
+      const nz = [u[1]*v[2]-u[2]*v[1], u[2]*v[0]-u[0]*v[2], u[0]*v[1]-u[1]*v[0]]; const L = Math.hypot(...nz) || 1;
+      caras.push({p: [a,b,d], z: (a[1]+b[1]+d[1]) / 3, l: Math.abs((nz[0]*-0.3 + nz[1]*-0.5 + nz[2]*0.8) / L), rgb}); }
+  }
   let s = 0; for (const f of caras) for (const q of f.p) s = Math.max(s, Math.abs(q[0]), Math.abs(q[2]));
   const k = (W * 0.42) / (s || 1);
   caras.sort((a, b) => b.z - a.z);
-  for (const f of caras) { const L = 0.35 + 0.65 * f.l; g.fillStyle = `rgb(${Math.round(1 + 120 * L)},${Math.round(70 + 140 * L)},${Math.round(45 + 90 * L)})`; g.beginPath(); f.p.forEach((q, i) => { const X = W/2 + q[0]*k, Y = W/2 - q[2]*k; i ? g.lineTo(X, Y) : g.moveTo(X, Y); }); g.closePath(); g.fill(); }
+  for (const f of caras) { const L = 0.4 + 0.6 * f.l; ctx.fillStyle = `rgb(${f.rgb.map(v => Math.round(v * L + 18 * (1 - L))).join(",")})`; ctx.beginPath(); f.p.forEach((q, i) => { const X = W/2 + q[0]*k, Y = W/2 - q[2]*k; i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); }); ctx.closePath(); ctx.fill(); }
+  return true;
+}
+function dibujarGrupo(g) { const cv = document.querySelector(`[data-g="${g.id}"] canvas.mini`); if (cv) dibujar(cv, g); }
+async function vistaDe(g) {
+  await Promise.all(g.piezas.map(p => p.lectura).filter(Boolean));
+  const cv = document.createElement("canvas"); cv.width = cv.height = 320;
+  return dibujar(cv, g) ? new Promise(r => cv.toBlob(r, "image/png")) : null;
 }
 function b64(buf) {
   const u = new Uint8Array(buf); let s = ""; const T = 0x8000;
   for (let i = 0; i < u.length; i += T) s += String.fromCharCode.apply(null, u.subarray(i, i + T));
   return btoa(s);
 }
-const prog = v => { $("#prog").hidden = v == null; $("#prog span").style.width = (v || 0) + "%"; };
 
+/* subir todo: sigue aunque falle una pieza; lo que falla queda en la lista, en rojo, para reintentar */
 let db = null, assets = null;
-$("#f-diseno").addEventListener("submit", async e => {
-  e.preventDefault();
-  const msg = $("#d-msg"); msg.className = "msg";
-  const nombre = $("#d-nombre").value.trim();
-  if (!archivo) { msg.className = "msg err"; msg.textContent = "Falta el archivo 3D."; return; }
-  if (!nombre) { msg.className = "msg err"; msg.textContent = "Ponele un nombre."; $("#d-nombre").focus(); return; }
+const ORDEN = {principal: 0, fijo: 1, zip: 2};
+$("#d-btn").addEventListener("click", async () => {
+  const msg = $("#d-msg"); msg.className = "msg"; msg.textContent = "";
+  if (subiendo || !grupos.length) return;
+  const sinNombre = grupos.find(g => !g.nombre.trim());
+  if (sinNombre) { msg.className = "msg err"; msg.textContent = "Ponele nombre a cada producto."; const i = document.querySelector(`[data-g="${sinNombre.id}"] [data-f=nombre]`); if (i) i.focus(); return; }
   if (!db || !assets) { msg.className = "msg err"; msg.textContent = "Para subir tenés que abrir el panel con tu cuenta (dueño o editor)."; return; }
-  const btn = $("#d-btn"); btn.disabled = true;
-  try {
-    msg.textContent = "Subiendo el modelo…"; prog(10);
-    const ext = archivo.name.split(".").pop().toLowerCase();
-    const texto = b64(await archivo.arrayBuffer()); prog(30);
-    const up = await assets.upload(new Blob([texto], {type: "text/plain"}), {type: "text/plain"}); prog(65);
-    let vista = null;
-    if (vistaBlob) { const v = await assets.upload(vistaBlob, {type: "image/png"}); vista = {id: v.id, url: v.url}; }
-    const fotos = [];
-    for (const f of [...$("#d-fotos").files].slice(0, 6)) { msg.textContent = "Subiendo fotos…"; const r = await assets.upload(f, f.type ? {type: f.type} : undefined); fotos.push({id: r.id, url: r.url}); }
-    prog(90);
-    const id = "d-" + Date.now().toString(36);
-    const t = ahora();
-    await db.doc("disenos/" + id).set({
-      nombre, descripcion: $("#d-desc").value.trim(), problema: $("#d-problema").value.trim(), colores: [...colSel],
-      archivo: {id: up.id, url: up.url, nombre: archivo.name, formato: ext, bytes: archivo.size, codificacion: "base64"},
-      vista, fotos, medidas, estado: "pendiente", motivo: null, link: null, carpeta: null,
-      creado: t, actualizado: t, historial: [{fecha: t, estado: "pendiente", nota: "Cargado desde el panel"}]
-    });
-    prog(100); msg.className = "msg ok"; msg.textContent = "Listo. Quedó pendiente: el agente lo toma en la próxima rutina.";
-    $("#f-diseno").reset(); archivo = null; vistaBlob = null; medidas = null; colSel.clear(); $("#prev").hidden = true; $("#archivo-nombre").textContent = "";
-    for (const b of $("#d-colores").children) b.setAttribute("aria-pressed", "false");
-  } catch (err) {
-    msg.className = "msg err"; msg.textContent = "No se pudo subir: " + (err && (err.message || err.code) || "error") + ". Probá de nuevo.";
-  } finally { btn.disabled = false; setTimeout(() => prog(null), 800); }
+  subiendo = true; $("#fs-grupos").disabled = $("#d-btn").disabled = $("#d-limpiar").disabled = true;
+  const total = grupos.reduce((s, g) => s + g.piezas.filter(p => !p.subido).length, 0);
+  let hechas = 0, okG = 0, malG = 0;
+  for (const g of grupos) {
+    g.err = false; g.msg = ""; marcarG(g);
+    for (const p of g.piezas) {
+      if (p.subido) continue;
+      hechas++; msg.textContent = `Subiendo ${hechas} de ${total}: ${p.nombre}`;
+      p.estado = "subiendo"; p.pct = 12; p.msg = "Preparando…"; marcar(p);
+      try {
+        const texto = b64(await p.file.arrayBuffer()); p.pct = 45; p.msg = "Subiendo…"; marcar(p);
+        const up = await assets.upload(new Blob([texto], {type: "text/plain"}), {type: "text/plain"});
+        p.subido = {id: up.id, url: up.url}; p.estado = "ok"; p.pct = 100; p.msg = "Subida";
+      } catch (err) { p.estado = "err"; p.pct = 0; p.msg = "Falló: " + (err && (err.message || err.code) || "error") + ". Se reintenta con «Subir todos»."; }
+      marcar(p);
+    }
+    if (g.piezas.some(p => !p.subido)) { g.err = true; g.msg = "Falló alguna pieza: el producto no se guardó todavía."; malG++; marcarG(g); continue; }
+    try {
+      g.msg = "Guardando la ficha…"; marcarG(g);
+      if (!g.fotosSubidas) { const fs = []; for (const f of g.fotos.slice(0, MAX_FOTOS)) { const r = await assets.upload(f, f.type ? {type: f.type} : undefined); fs.push({id: r.id, url: r.url}); } g.fotosSubidas = fs; }
+      if (!g.vista) { const bl = await vistaDe(g); if (bl) { const v = await assets.upload(bl, {type: "image/png"}); g.vista = {id: v.id, url: v.url}; } }
+      const piezas = g.piezas.map(p => ({id: p.subido.id, url: p.subido.url, nombre: p.nombre, formato: p.formato, bytes: p.bytes, codificacion: "base64",
+        rol: p.formato === "zip" ? "zip" : (p.color ? "fijo" : "principal"), color: p.color || null})).sort((a, b) => ORDEN[a.rol] - ORDEN[b.rol]);
+      const pr = piezas[0], m = medidasDe(g), t = ahora();
+      g.docId = g.docId || "d-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+      await db.doc("disenos/" + g.docId).set({
+        nombre: g.nombre.trim(), descripcion: g.descripcion.trim(), problema: g.problema.trim(), colores: [...g.colores],
+        archivo: {id: pr.id, url: pr.url, nombre: pr.nombre, formato: pr.formato, bytes: pr.bytes, codificacion: "base64"},
+        piezas, vista: g.vista || null, fotos: g.fotosSubidas, medidas: m ? {x: m.x, y: m.y, z: m.z, triangulos: m.triangulos} : null,
+        estado: "pendiente", motivo: null, link: null, carpeta: null, creado: t, actualizado: t,
+        historial: [{fecha: t, estado: "pendiente", nota: piezas.length > 1 ? `Cargado desde el panel (${piezas.length} piezas)` : "Cargado desde el panel"}]
+      });
+      g.hecho = true; okG++;
+    } catch (err) { g.err = true; g.msg = "No se pudo guardar: " + (err && (err.message || err.code) || "error") + ". Probá de nuevo."; malG++; marcarG(g); }
+  }
+  grupos = grupos.filter(g => !g.hecho);
+  subiendo = false; $("#fs-grupos").disabled = $("#d-btn").disabled = $("#d-limpiar").disabled = false;
+  pintarGrupos(); aviso("");
+  const out = grupos.length ? msg : $("#d-aviso");
+  out.className = "msg " + (malG ? "err" : "ok");
+  out.textContent = (okG ? `Listo: ${okG === 1 ? "1 producto quedó pendiente" : okG + " productos quedaron pendientes"}; el agente los toma en la próxima rutina.` : "")
+    + (malG ? ` ${malG === 1 ? "1 producto tuvo" : malG + " productos tuvieron"} fallas: quedan arriba, marcados en rojo. Tocá «Subir todos» para reintentar.` : "");
 });
+pintarGrupos();
 
 $("#filtro-dis").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; filtroDis = b.dataset.e; for (const x of $("#filtro-dis").children) x.setAttribute("aria-pressed", x === b); pintarDisenos(); });
+const archivos = d => {
+  const ps = Array.isArray(d.piezas) && d.piezas.length ? d.piezas : (d.archivo ? [d.archivo] : []);
+  if (ps.length < 2) return (ps[0] && ps[0].nombre) || "";
+  return ps.length + " piezas: " + ps.map(p => p.nombre + (p.rol === "fijo" && p.color ? " (" + p.color + ")" : p.rol === "zip" ? " (zip)" : "")).join(", ");
+};
 function pintarDisenos() {
   const l = disenos.filter(d => !filtroDis || d.estado === filtroDis);
   if (!disenos.length) { $("#lista-dis").innerHTML = vacio("Todavía no subiste diseños. Cuando subas uno, el agente lo usa antes de buscar productos afuera."); return; }
@@ -478,7 +680,7 @@ function pintarDisenos() {
       ${d.motivo ? `<p><b>Motivo:</b> ${esc(d.motivo)}</p>` : ""}
       ${d.problema ? `<p><b>Problema:</b> ${esc(d.problema)}</p>` : ""}
       ${d.descripcion ? `<p>${esc(d.descripcion)}</p>` : ""}
-      <p>${esc((d.archivo && d.archivo.nombre) || "")}${med ? " · " + esc(med) : ""}${(d.colores || []).length ? " · " + esc(d.colores.join(", ")) : ""}</p>
+      <p>${esc(archivos(d))}${med ? " · " + esc(med) : ""}${(d.colores || []).length ? " · " + esc(d.colores.join(", ")) : ""}</p>
       ${d.carpeta ? `<p>Carpeta: ${esc(d.carpeta)}</p>` : ""}
       ${(d.fotos || []).length ? `<div class="thumbs">${d.fotos.filter(f => blob(f.url)).map(f => `<img src="${esc(f.url)}" alt="">`).join("")}</div>` : ""}
       <div class="hist">${(d.historial || []).slice(-3).map(h => esc(h.fecha + " · " + (ESTADOS[h.estado] || h.estado) + (h.nota ? ": " + h.nota : ""))).join("<br>")}</div>
@@ -557,7 +759,7 @@ const espera = setTimeout(() => { est.textContent = "Sin conexión a los datos";
     pintarPedidos();
   }, () => {});
   assets = await cl.use("assets");
-  if (!assets) { $("#d-btn").disabled = true; $("#d-msg").textContent = "Solo el dueño o un editor puede subir diseños."; }
+  if (!assets) { $("#d-btn").disabled = true; aviso("Solo el dueño o un editor puede subir diseños.", true); }
 })();
 }
 </script>
