@@ -95,9 +95,9 @@ tomas:
   escena: pared
   params: {color_pared: '#EDE6DA', palos: [wedge, hierro, hierro]}
   color: negro
-  angulo: 16
-  giro: -38
-  margen: 1.2
+  angulo: 18
+  giro: 34
+  margen: 1.15
 - nombre: uso-3
   escena: pared
   params: {color_pared: '#1E4634', piso: fondos/madera-oscura.jpg, completo: true}

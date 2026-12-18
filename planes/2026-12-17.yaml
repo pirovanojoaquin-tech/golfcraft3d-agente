@@ -1,6 +1,8 @@
 # Semana del 17 al 23/12/2026 (modo automático). Rehecho el 17/12 (pedido del dueño: "siempre lo mismo, muy feo"):
 # un producto nuevo por día, todos con imagen en uso, plantillas que cambian cada día con la paleta de fiestas
 # (rojo, verde, dorado, nieve) y Carpi en los cierres e historias. 5 diseños propios navideños nuevos.
+# 18/12 (pedido del dueño): del 18 al 23 rehecho con el producto EN USO en todas las piezas (tomas 3D de
+# agente/en_uso.py) y Carpi en portada, slide del medio, cierre e historias de producto.
 # El 17 queda como estaba (ya generado); se procesó con: python -m agente.planificar planes/2026-12-17.yaml --reemplazar --desde 2026-12-18
 dias:
   - fecha: 2026-12-17
