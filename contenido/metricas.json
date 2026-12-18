@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-18 08:14",
+ "actualizado": "2026-12-18 13:49",
  "ml": {
   "2026-12-15": {
    "anillo-de-precision-para-el-putt": {
@@ -148,7 +148,7 @@
  "permisos": {
   "detalle": "El token tiene el permiso de insights",
   "insights": true,
-  "probado": "2026-12-18 08:14",
+  "probado": "2026-12-18 13:49",
   "token": true
  },
  "piezas": {
@@ -3327,6 +3327,7 @@
     "temporada": "navidad"
    },
    "fecha": "2026-12-10",
+   "final": true,
    "hora": "12:30",
    "ig": {
     "alcance": 23,
@@ -3342,7 +3343,7 @@
   },
   "2026-12-10-reel": {
    "duracion_s": 11.2,
-   "edad_h": 181,
+   "edad_h": 187,
    "etiquetas": {
     "carpi": false,
     "categoria": "regalo",
@@ -3370,7 +3371,7 @@
     "tiempo_total_ms": 97195,
     "vistas": 31
    },
-   "medido": "2026-12-18 08:14",
+   "medido": "2026-12-18 13:49",
    "tipo": "REEL"
   },
   "2026-12-11-historia-1": {
@@ -3428,7 +3429,7 @@
    "tipo": "STORY"
   },
   "2026-12-11-post": {
-   "edad_h": 164,
+   "edad_h": 169,
    "etiquetas": {
     "atmosfera": "navideno",
     "carpi": false,
@@ -3452,7 +3453,7 @@
     "me_gusta": 0,
     "vistas": 39
    },
-   "medido": "2026-12-18 08:14",
+   "medido": "2026-12-18 13:49",
    "tipo": "CAROUSEL"
   },
   "2026-12-12-historia-1": {
@@ -3510,7 +3511,7 @@
    "tipo": "STORY"
   },
   "2026-12-12-post": {
-   "edad_h": 140,
+   "edad_h": 145,
    "etiquetas": {
     "atmosfera": "navideno",
     "carpi": false,
@@ -3534,7 +3535,7 @@
     "me_gusta": 0,
     "vistas": 42
    },
-   "medido": "2026-12-18 08:14",
+   "medido": "2026-12-18 13:49",
    "tipo": "CAROUSEL"
   },
   "2026-12-13-historia-1": {
@@ -3592,7 +3593,7 @@
    "tipo": "STORY"
   },
   "2026-12-13-post": {
-   "edad_h": 116,
+   "edad_h": 121,
    "etiquetas": {
     "atmosfera": "navideno",
     "carpi": false,
@@ -3616,7 +3617,7 @@
     "me_gusta": 0,
     "vistas": 25
    },
-   "medido": "2026-12-18 08:14",
+   "medido": "2026-12-18 13:49",
    "tipo": "CAROUSEL"
   },
   "2026-12-14-historia-1": {
@@ -3674,7 +3675,7 @@
    "tipo": "STORY"
   },
   "2026-12-14-post": {
-   "edad_h": 92,
+   "edad_h": 97,
    "etiquetas": {
     "atmosfera": "navideno",
     "carpi": false,
@@ -3698,12 +3699,12 @@
     "me_gusta": 1,
     "vistas": 50
    },
-   "medido": "2026-12-18 08:14",
+   "medido": "2026-12-18 13:49",
    "tipo": "CAROUSEL"
   },
   "2026-12-14-reel": {
    "duracion_s": 11.2,
-   "edad_h": 85,
+   "edad_h": 91,
    "etiquetas": {
     "carpi": false,
     "categoria": "accesorio",
@@ -3731,7 +3732,7 @@
     "tiempo_total_ms": 558325,
     "vistas": 142
    },
-   "medido": "2026-12-18 08:14",
+   "medido": "2026-12-18 13:49",
    "tipo": "REEL"
   },
   "2026-12-15-historia-1": {
@@ -3789,7 +3790,7 @@
    "tipo": "STORY"
   },
   "2026-12-15-post": {
-   "edad_h": 68,
+   "edad_h": 73,
    "etiquetas": {
     "atmosfera": "navideno",
     "carpi": false,
@@ -3813,7 +3814,7 @@
     "me_gusta": 0,
     "vistas": 27
    },
-   "medido": "2026-12-18 08:14",
+   "medido": "2026-12-18 13:49",
    "tipo": "CAROUSEL"
   },
   "2026-12-16-historia-1": {
@@ -3871,7 +3872,7 @@
    "tipo": "STORY"
   },
   "2026-12-16-post": {
-   "edad_h": 43,
+   "edad_h": 49,
    "etiquetas": {
     "atmosfera": "navideno",
     "carpi": false,
@@ -3893,9 +3894,9 @@
     "guardados": 0,
     "interacciones": 0,
     "me_gusta": 0,
-    "vistas": 16
+    "vistas": 18
    },
-   "medido": "2026-12-18 08:14",
+   "medido": "2026-12-18 13:49",
    "tipo": "CAROUSEL"
   },
   "2026-12-17-historia-1": {
@@ -3913,6 +3914,7 @@
     "temporada": "navidad"
    },
    "fecha": "2026-12-17",
+   "final": true,
    "hora": "10:00",
    "ig": {
     "alcance": 19,
@@ -3925,7 +3927,7 @@
    "tipo": "STORY"
   },
   "2026-12-17-historia-2": {
-   "edad_h": 16,
+   "edad_h": 22,
    "etiquetas": {
     "atmosfera": "navideno",
     "carpi": false,
@@ -3941,17 +3943,17 @@
    "fecha": "2026-12-17",
    "hora": "16:00",
    "ig": {
-    "alcance": 15,
+    "alcance": 17,
     "compartidas": 0,
     "interacciones": 0,
     "respuestas": 0,
-    "vistas": 17
+    "vistas": 20
    },
-   "medido": "2026-12-18 08:14",
+   "medido": "2026-12-18 13:49",
    "tipo": "STORY"
   },
   "2026-12-17-historia-3": {
-   "edad_h": 12,
+   "edad_h": 17,
    "etiquetas": {
     "atmosfera": "navideno",
     "carpi": false,
@@ -3967,17 +3969,17 @@
    "fecha": "2026-12-17",
    "hora": "20:30",
    "ig": {
-    "alcance": 11,
+    "alcance": 13,
     "compartidas": 0,
     "interacciones": 0,
     "respuestas": 0,
-    "vistas": 14
+    "vistas": 17
    },
-   "medido": "2026-12-18 08:14",
+   "medido": "2026-12-18 13:49",
    "tipo": "STORY"
   },
   "2026-12-17-post": {
-   "edad_h": 19,
+   "edad_h": 25,
    "etiquetas": {
     "atmosfera": "navideno",
     "carpi": false,
@@ -3999,14 +4001,14 @@
     "guardados": 0,
     "interacciones": 1,
     "me_gusta": 1,
-    "vistas": 45
+    "vistas": 47
    },
-   "medido": "2026-12-18 08:14",
+   "medido": "2026-12-18 13:49",
    "tipo": "CAROUSEL"
   },
   "2026-12-17-reel": {
    "duracion_s": 11.2,
-   "edad_h": 13,
+   "edad_h": 19,
    "etiquetas": {
     "atmosfera": "tranquilo",
     "carpi": false,
@@ -4030,19 +4032,77 @@
    "fecha": "2026-12-17",
    "hora": "19:00",
    "ig": {
-    "alcance": 32,
+    "alcance": 33,
     "comentarios": 0,
     "compartidas": 0,
     "guardados": 0,
     "interacciones": 0,
     "me_gusta": 0,
-    "retencion": 0.38,
-    "tiempo_medio_ms": 4252,
-    "tiempo_total_ms": 110576,
-    "vistas": 36
+    "retencion": 0.369,
+    "tiempo_medio_ms": 4128,
+    "tiempo_total_ms": 111456,
+    "vistas": 37
    },
-   "medido": "2026-12-18 08:14",
+   "medido": "2026-12-18 13:49",
    "tipo": "REEL"
+  },
+  "2026-12-18-historia-1": {
+   "edad_h": 4,
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": true,
+    "categoria": "decoracion",
+    "dia": "viernes",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "soporte-de-pared-para-3-palos",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-18",
+   "hora": "10:00",
+   "ig": {
+    "alcance": 5,
+    "compartidas": 0,
+    "interacciones": 0,
+    "respuestas": 0,
+    "vistas": 8
+   },
+   "medido": "2026-12-18 13:49",
+   "tipo": "STORY"
+  },
+  "2026-12-18-post": {
+   "edad_h": 1,
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": true,
+    "categoria": "decoracion",
+    "colores": "rojo-nieve-dorado",
+    "dia": "viernes",
+    "fondo": "rayas",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "pregunta",
+    "hora": "12:30",
+    "plantilla": "revista",
+    "producto": "soporte-de-pared-para-3-palos",
+    "temporada": "navidad",
+    "titulo": "serif"
+   },
+   "fecha": "2026-12-18",
+   "hora": "12:30",
+   "ig": {
+    "alcance": 1,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 0,
+    "me_gusta": 0,
+    "vistas": 2
+   },
+   "medido": "2026-12-18 13:49",
+   "tipo": "CAROUSEL"
   }
  },
  "web": {

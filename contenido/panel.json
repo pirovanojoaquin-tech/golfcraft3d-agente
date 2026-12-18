@@ -1,9 +1,9 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-18 08:14",
+   "actualizado": "2026-12-18 13:49",
    "hoy": "2026-12-18",
-   "commit": "585041b",
+   "commit": "fb6c648",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
@@ -137,9 +137,7 @@
      "nombre": null,
      "estado": "publicado",
      "mascota": null
-    }
-   ],
-   "proximos": [
+    },
     {
      "id": "2026-12-18-historia-1",
      "fecha": "2026-12-18",
@@ -147,7 +145,7 @@
      "tipo": "STORY",
      "producto": "soporte-de-pared-para-3-palos",
      "nombre": "Soporte de pared para 3 palos",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
     },
     {
@@ -157,9 +155,11 @@
      "tipo": "CAROUSEL",
      "producto": "soporte-de-pared-para-3-palos",
      "nombre": "Soporte de pared para 3 palos",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
-    },
+    }
+   ],
+   "proximos": [
     {
      "id": "2026-12-18-historia-2",
      "fecha": "2026-12-18",
@@ -413,6 +413,16 @@
    ],
    "novedades": [
     {
+     "fecha": "2026-12-18 12:46",
+     "tipo": "producto",
+     "texto": "Publicado en Mercado Libre: Soporte de pared para 3 palos x1 a $12.400 (te quedan ~$6.025) · ver aviso"
+    },
+    {
+     "fecha": "2026-12-18 12:44",
+     "tipo": "producto",
+     "texto": "Estreno en Instagram y en la web: Soporte de pared para 3 palos (Mercado Libre se publica solo enseguida)"
+    },
+    {
      "fecha": "2026-12-18 04:14",
      "tipo": "aprendizaje",
      "texto": "🧠 Aprendí: En los posts, el horario «12:30» rinde +63% que el resto (43 piezas, provisoria). Todavía no alcanza para cambiar nada.\n• Prueba nueva de la semana: portada collage (foto en uso + 2 tomas) contra foto a sangre (alterno collage y sangre hasta el 30/12)."
@@ -464,56 +474,6 @@
     "url": "/_blob/b480d9f11451310aaaa336d1216ade16"
    },
    "proximos": [
-    {
-     "id": "2026-12-18-historia-1",
-     "fecha": "2026-12-18",
-     "hora": "10:00",
-     "tipo": "STORY",
-     "producto": "soporte-de-pared-para-3-palos",
-     "nombre": "Soporte de pared para 3 palos",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-18/historia-1.jpg",
-       "url": "/_blob/acff34f72e7c039914a61cb5f00afd2c"
-      }
-     ],
-     "caption": ""
-    },
-    {
-     "id": "2026-12-18-post",
-     "fecha": "2026-12-18",
-     "hora": "12:30",
-     "tipo": "CAROUSEL",
-     "producto": "soporte-de-pared-para-3-palos",
-     "nombre": "Soporte de pared para 3 palos",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-18/post-1.jpg",
-       "url": "/_blob/d3696e99a82662497a3774b759b36fef"
-      },
-      {
-       "ruta": "contenido/media/2026-12-18/post-2.jpg",
-       "url": "/_blob/7b9fe2609fc2b0093254dfb62be4e807"
-      },
-      {
-       "ruta": "contenido/media/2026-12-18/post-3.jpg",
-       "url": "/_blob/a49912150274f1499df0a3fc5e8978fc"
-      },
-      {
-       "ruta": "contenido/media/2026-12-18/post-4.jpg",
-       "url": "/_blob/abdd5ed1a907af02e17bc87e2480e011"
-      },
-      {
-       "ruta": "contenido/media/2026-12-18/post-5.jpg",
-       "url": "/_blob/be7366d7bfce56e85713d8804d9f21a5"
-      }
-     ],
-     "caption": "¿Tus palos favoritos viven tirados en el fondo del placard? 🏌️\n\nEste soporte se atornilla a la pared y cuelga tres palos por la cabeza: el putter de los domingos, los hierros o los que más querés. Ordena el rincón de golf y los deja a la vista. Agujeros avellanados para tornillos de 4 mm.\n\nUn regalo distinto para estas fiestas 🎄 Diseño exclusivo GolfCraft3D.\n#decoraciongolf #putter #regalogolf #diseñopropio\n#golf #golfargentina #impresion3d #golfcraft3d"
-    },
     {
      "id": "2026-12-18-historia-2",
      "fecha": "2026-12-18",
@@ -1370,7 +1330,7 @@
      "productos": 24
     }
    ],
-   "ml_publicados": 26
+   "ml_publicados": 27
   },
   "precios": {
    "produccion": {
@@ -1803,7 +1763,12 @@
      "gramos": 50.9,
      "tiempo": "1 h 48 min",
      "origen": "propio",
-     "ml": null
+     "ml": {
+      "pack": 1,
+      "precio": 12400,
+      "entrada": null,
+      "pack_entrada": null
+     }
     },
     {
      "slug": "soporte-de-plano-de-swing",
@@ -1963,12 +1928,6 @@
  "medios_pedidos": [
   "contenido/grilla/2026-12-23.jpg",
   "contenido/media/destacadas/navidad.jpg",
-  "contenido/media/2026-12-18/historia-1.jpg",
-  "contenido/media/2026-12-18/post-1.jpg",
-  "contenido/media/2026-12-18/post-2.jpg",
-  "contenido/media/2026-12-18/post-3.jpg",
-  "contenido/media/2026-12-18/post-4.jpg",
-  "contenido/media/2026-12-18/post-5.jpg",
   "contenido/media/2026-12-18/historia-2.jpg",
   "contenido/media/2026-12-18/reel.mp4",
   "contenido/media/2026-12-18/historia-3.jpg",
