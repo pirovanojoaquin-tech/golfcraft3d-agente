@@ -91,6 +91,10 @@ def generar(slug, forzar=False):
 
     carpeta = RAIZ / "productos" / slug
     info = yaml.safe_load((carpeta / "info.yaml").read_text(encoding="utf-8"))
+    if info.get("autor_original") or info.get("sin_3d"):
+        # Colección Golf (modelos de otros autores con permiso para vender impresiones, 18/12/2026): sin GLB en la
+        # web, porque el permiso no cubre redistribuir el archivo. Se muestran fotos y renders.
+        return None
     lista = piezas(info)
     if not lista:
         return None

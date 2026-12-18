@@ -1,0 +1,76 @@
+nombre: Soporte de celular Caddie
+descripcion: 'Soporte de escritorio con forma de bolsa de golf: el celular se apoya en el frente, parado o acostado,
+  para ver videos de swing, el score o hacer videollamadas. Sirve para cualquier celular (con o sin funda). Diseño
+  original de Jabz94, con permiso.'
+personalizable: Color a elección (10 colores de PLA)
+precio: 9500
+gramos: 78.9
+tiempo: 2 h 59 min
+colores:
+- verde
+- negro
+- blanco
+destacado: false
+notas: 'El archivo de la bóveda ya viene sin los logos de Titleist, TaylorMade, Callaway, Cobra ni PING y con el
+  logo de GolfCraft3D en relieve (costado). Quedan 3 marquitas de menos de 4 mm (restos del borrado, no se reconoce
+  ninguna marca): se probó rellenarlas editando la malla y la superficie quedaba peor, así que se dejaron. Revisar
+  en la primera impresión.'
+origen: tercero_con_permiso
+coleccion: golf-con-permiso
+diseno: soporte-de-celular-caddie
+autor: Jabz94
+autor_original: Jabz94
+titulo_original: Golf Bag Phone Stand — 6 Styles
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 18/12/2026; comprobante pendiente)
+mencion: Diseño original de Jabz94, con permiso.
+sin_3d: true
+printables_id: null
+url: null
+piezas:
+- archivo: cuerpo.stl
+  ruta: disenos/soporte-de-celular-caddie/modelo-privado/cuerpo.stl
+  gramos: 74.3
+  origen_boveda: Modelos con permiso/13 - Soporte de celular Caddie/01 - Cuerpo del soporte.stl
+- archivo: pata-izquierda.stl
+  ruta: disenos/soporte-de-celular-caddie/modelo-privado/pata-izquierda.stl
+  gramos: 2.3
+  origen_boveda: Modelos con permiso/13 - Soporte de celular Caddie/02 - Pata izquierda.stl
+- archivo: pata-derecha.stl
+  ruta: disenos/soporte-de-celular-caddie/modelo-privado/pata-derecha.stl
+  gramos: 2.3
+  origen_boveda: Modelos con permiso/13 - Soporte de celular Caddie/03 - Pata derecha.stl
+armado: Las dos patas se encastran abajo del cuerpo (sin tornillos ni pegamento).
+escala: null
+reel: true
+ml_titulo: Soporte Celular Escritorio Bolsa De Golf Regalo Golfista
+problema: El celular queda tirado en el escritorio y para ver un video de swing o una videollamada hay que sostenerlo;
+  este lo deja parado y a la vista.
+palabra: CADDIE
+categoria: regalo
+ficha:
+  que_es: Un soporte de celular para el escritorio con forma de bolsa de golf.
+  para_que_sirve: Dejar el celular parado y a la vista para ver videos de swing, el score o hacer videollamadas
+    sin sostenerlo. Regalo para el golfista que trabaja en la compu.
+  como_se_usa:
+  - Se apoya en el escritorio o la mesa de luz.
+  - Se calza el celular en el frente, apoyado en el borde de abajo.
+  - Queda inclinado para verlo cómodo; sirve con funda.
+  donde_y_cuando: En el escritorio de la oficina o de casa, en la mesa de luz o en el club house, todo el año.
+  escenas:
+  - Escritorio de madera con el soporte y un celular puesto mostrando un video de golf, de frente y un poco de costado.
+  - 'Pared crema y mesa clara: el soporte con el celular puesto, más de cerca, que se vea que el celular apoya en
+    el borde.'
+  - Mesa oscura con una pelota y unos tees al lado del soporte con el celular.
+  errores_a_evitar:
+  - Mostrarlo sin un celular puesto (no se entiende para qué sirve).
+  - 'Mostrarlo en un green o en la cancha: es de escritorio.'
+  - Logos de marcas de golf en el soporte o en la pantalla.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Se entiende en una foto con el celular puesto.
+  publico: Golfista que trabaja en la compu; regalo de amigo invisible, Navidad o Día del Padre.
+  ocasion: Regalo de Navidad, amigo invisible, Día del Padre; uso diario en el escritorio.
+uso_dificil_en_foto: false
+listo_para_planificar: true
+estreno_desde: '2026-12-24'
+orden_estreno: 1
+giro_dir: productos/soporte-de-celular-caddie/fotos/giro

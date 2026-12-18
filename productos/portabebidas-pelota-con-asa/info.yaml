@@ -1,0 +1,148 @@
+nombre: Portalatas pelota de golf con asa de tee
+descripcion: 'Portalatas con forma de pelota de golf gigante y un tee como asa: entra una lata estándar de 354 ml.
+  Para el quincho, el asado o el 19° hoyo. Diseño original de jgentry, con permiso.'
+personalizable: Color a elección (10 colores de PLA)
+precio: 32600
+gramos: 270.9
+tiempo: 10 h 26 min
+colores:
+- blanco
+- amarillo
+- verde
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso
+diseno: portabebidas-pelota-con-asa
+autor: jgentry
+autor_original: jgentry
+titulo_original: Golf ball koozie
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 18/12/2026; comprobante pendiente)
+mencion: Diseño original de jgentry, con permiso.
+sin_3d: true
+printables_id: null
+url: null
+piezas:
+- archivo: cuerpo.stl
+  ruta: disenos/portabebidas-pelota-con-asa/modelo-privado/cuerpo.stl
+  gramos: 270.9
+  origen_boveda: Modelos con permiso/10 - Portabebidas Pelota con asa.stl
+armado: Una sola pieza.
+escala: null
+reel: false
+ml_titulo: Portalatas Pelota De Golf Con Asa Tee Porta Lata Regalo
+problema: En el 19° hoyo la lata se calienta en la mano; este portalatas es una pelota de golf gigante con un tee
+  de asa.
+palabra: 19° HOYO
+categoria: regalo
+ficha:
+  que_es: Un portalatas con forma de pelota de golf gigante y un tee como asa.
+  para_que_sirve: Sostener la lata sin que se caliente en la mano; regalo divertido para el golfista.
+  como_se_usa:
+  - Se mete una lata estándar de 354 ml.
+  - Se agarra del tee, que hace de asa.
+  donde_y_cuando: En el quincho, el asado, la pileta o el 19° hoyo, en verano y en las fiestas.
+  escenas:
+  - Mesa de madera con el portalatas y una lata adentro, de costado para que se vea el tee de asa.
+  - Mesa clara con pared verde, el portalatas blanco con la lata, más de cerca.
+  - Dos portalatas de distinto color con latas.
+  errores_a_evitar:
+  - Mostrarlo vacío.
+  - Una lata más grande que la boca.
+  - Mostrarlo en el green.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Se entiende con la lata puesta.
+  publico: Golfista que junta amigos; regalo de amigo invisible.
+  ocasion: Verano, fiestas, Día del Padre.
+uso_dificil_en_foto: false
+listo_para_planificar: true
+estreno_desde: '2026-12-24'
+orden_estreno: 8
+giro_dir: productos/portabebidas-pelota-con-asa/fotos/giro
+tomas:
+- nombre: uso-1
+  escena: mesa
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#1E3A2C'
+    luces: false
+    fstop: 3.0
+    props:
+    - tipo: lata
+      pos:
+      - 24.4
+      - -0.2
+      - 16.6
+      radio: 32.5
+      color: '#C62828'
+    - tipo: pelota
+      pos:
+      - 170
+      - -90
+  color: blanco
+  angulo: 16
+  giro: -25
+  margen: 1.2
+- nombre: uso-2
+  escena: mesa
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#1E3A2C'
+    luces: false
+    fstop: 2.6
+    props:
+    - tipo: lata
+      pos:
+      - 24.4
+      - -0.2
+      - 16.6
+      radio: 32.5
+      color: '#C9CDD2'
+  color: amarillo
+  angulo: 20
+  giro: 200
+  margen: 1.15
+- nombre: uso-3
+  escena: mesa
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#EFE6D8'
+    luces: false
+    fstop: 2.0
+    props:
+    - tipo: lata
+      pos:
+      - 24.4
+      - -0.2
+      - 16.6
+      radio: 32.5
+      color: '#2E7D32'
+  color: verde
+  angulo: 12
+  giro: 90
+  margen: 1.1
+- nombre: colores
+  escena: mesa
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#1E3A2C'
+    luces: false
+    fstop: 2.4
+    props:
+    - tipo: lata
+      pos:
+      - 24.4
+      - -0.2
+      - 16.6
+      radio: 32.5
+      color: '#C62828'
+  colores:
+  - blanco
+  - amarillo
+  - verde
+  angulo: 14
+  giro: -25
+  margen: 1.5
+  tam:
+  - 1200
+  - 460

@@ -1,0 +1,12 @@
+nombre: Soporte de celular Caddie
+autor_original: Jabz94
+titulo_original: Golf Bag Phone Stand — 6 Styles
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 18/12/2026; comprobante pendiente)
+estado: listo
+producto: productos/soporte-de-celular-caddie
+archivos: 'Privados: en la bóveda (Modelos con permiso/) y en modelo-privado/ solo en local (no se suben al repo
+  público).'
+piezas:
+- cuerpo.stl
+- pata-izquierda.stl
+- pata-derecha.stl

@@ -161,7 +161,8 @@ def render_toma(info, toma, color, destino, muestras=24, tam=(1080, 1350), solo_
     """Una toma = escena 3D completa (producto real + superficie con foto real + luces) renderizada con Blender.
     Antes de renderizar, escenas.revisar_choques controla que la utilería no se meta en el producto: si se metía y
     se pudo correr, avisa ("CHOQUE corregido"); si no, la toma se descarta (TomaDescartada)."""
-    cmd = ["blender", "-b", "-P", str(RAIZ / "agente" / "render.py"), "--", str(stl_del_producto(info)), str(destino),
+    modelo = RAIZ / toma["modelo"] if toma.get("modelo") else stl_del_producto(info)   # toma con otro armado (ej: abierto)
+    cmd = ["blender", "-b", "-P", str(RAIZ / "agente" / "render.py"), "--", str(modelo), str(destino),
            "--color", CONFIG["colores"][color], "--angulo", str(toma.get("angulo", 15)), "--giro",
            str(toma.get("giro", 30)), "--tam", str(tam[0]), "--alto", str(tam[1]), "--muestras", str(muestras),
            "--escena", toma["escena"], "--escena-params", json.dumps(toma.get("params", {})),

@@ -1,0 +1,150 @@
+nombre: Portabebidas bolsa de golf
+descripcion: 'Portalatas con forma de bolsa de golf, con asa y bolsillos en relieve: entra una lata estándar de
+  354 ml. Para el 19° hoyo, el quincho o la pileta. Diseño original de CHurc, con permiso.'
+personalizable: Color a elección (10 colores de PLA)
+precio: 19900
+gramos: 165.7
+tiempo: 6 h 10 min
+colores:
+- blanco
+- negro
+- rojo
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso
+diseno: portabebidas-bolsa-de-golf
+autor: CHurc
+autor_original: CHurc
+titulo_original: Golf Bag Can Holder - Koozie
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 18/12/2026; comprobante pendiente)
+mencion: Diseño original de CHurc, con permiso.
+sin_3d: true
+printables_id: null
+url: null
+piezas:
+- archivo: cuerpo.stl
+  ruta: disenos/portabebidas-bolsa-de-golf/modelo-privado/cuerpo.stl
+  gramos: 165.7
+  origen_boveda: Modelos con permiso/11 - Portabebidas Bolsa de golf.stl
+armado: Una sola pieza.
+escala: null
+reel: false
+ml_titulo: Portalatas Bolsa De Golf Porta Lata Cerveza Regalo Golfista
+problema: La lata se calienta en la mano y moja la mesa; este portalatas con forma de bolsa de golf la sostiene
+  con asa y queda de adorno en el 19° hoyo.
+palabra: BIRDIE
+categoria: regalo
+ficha:
+  que_es: Un portalatas con forma de bolsa de golf, con asa.
+  para_que_sirve: Sostener la lata de cerveza o gaseosa sin que se caliente en la mano ni moje la mesa. Regalo divertido
+    para el golfista.
+  como_se_usa:
+  - Se mete una lata estándar de 354 ml desde arriba.
+  - Se agarra del asa.
+  - Después queda de adorno en el bar o el escritorio.
+  donde_y_cuando: En el 19° hoyo, el quincho, el asado o la pileta, en verano y en las fiestas.
+  escenas:
+  - Mesa de madera con el portalatas y una lata adentro, de costado para que se vea la bolsa y el asa.
+  - 'Mesa clara con pared verde: dos portalatas de distinto color con latas.'
+  - Detalle de cerca del asa y la lata asomando arriba.
+  errores_a_evitar:
+  - Mostrarlo vacío.
+  - Ponerle una lata más grande que la boca (473 ml no entra).
+  - Mostrarlo en el green.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Se entiende con la lata puesta.
+  publico: Golfista que junta amigos en el quincho; regalo de amigo invisible.
+  ocasion: Verano, fiestas, Navidad, Día del Padre.
+uso_dificil_en_foto: false
+listo_para_planificar: true
+estreno_desde: '2026-12-24'
+orden_estreno: 2
+giro_dir: productos/portabebidas-bolsa-de-golf/fotos/giro
+tomas:
+- nombre: uso-1
+  escena: mesa
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#1E3A2C'
+    luces: false
+    fstop: 3.0
+    props:
+    - tipo: lata
+      pos:
+      - -12.9
+      - 0
+      - 0
+      radio: 32.8
+      color: '#C62828'
+    - tipo: pelota
+      pos:
+      - 140
+      - -80
+  color: blanco
+  angulo: 14
+  giro: -30
+  margen: 1.2
+- nombre: uso-2
+  escena: mesa
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#1E3A2C'
+    luces: false
+    fstop: 2.6
+    props:
+    - tipo: lata
+      pos:
+      - -12.9
+      - 0
+      - 0
+      radio: 32.8
+      color: '#C9CDD2'
+  color: negro
+  angulo: 18
+  giro: 150
+  margen: 1.15
+- nombre: uso-3
+  escena: mesa
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#EFE6D8'
+    luces: false
+    fstop: 2.0
+    props:
+    - tipo: lata
+      pos:
+      - -12.9
+      - 0
+      - 0
+      radio: 32.8
+      color: '#1E4FBF'
+  color: rojo
+  angulo: 10
+  giro: 20
+  margen: 1.05
+- nombre: colores
+  escena: mesa
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#1E3A2C'
+    luces: false
+    fstop: 2.4
+    props:
+    - tipo: lata
+      pos:
+      - -12.9
+      - 0
+      - 0
+      radio: 32.8
+      color: '#C62828'
+  colores:
+  - blanco
+  - negro
+  - rojo
+  angulo: 14
+  giro: -30
+  margen: 1.6
+  tam:
+  - 1200
+  - 460

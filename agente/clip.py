@@ -133,9 +133,9 @@ def sombra_texto(capa, radio=10, fuerza=170):
 
 def frames_giro(info, color, cuadros=100):
     """Render 3D del producto girando (si hay blender). Devuelve lista de PNG o None."""
-    if not shutil.which("blender"):
-        return None
     from .reel import renderizar_cuadros
+    if not shutil.which("blender") and not info.get("giro_dir"):
+        return None
     carpeta = Path(tempfile.mkdtemp())
     try:
         renderizar_cuadros(info, color, 22, cuadros, carpeta)

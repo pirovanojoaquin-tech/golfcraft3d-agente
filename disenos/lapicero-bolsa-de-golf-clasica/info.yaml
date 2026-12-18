@@ -1,0 +1,10 @@
+nombre: Lapicero bolsa de golf clásica
+autor_original: BUZZ3D
+titulo_original: Golf Bag Pencil Holder
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 18/12/2026; comprobante pendiente)
+estado: listo
+producto: productos/lapicero-bolsa-de-golf-clasica
+archivos: 'Privados: en la bóveda (Modelos con permiso/) y en modelo-privado/ solo en local (no se suben al repo
+  público).'
+piezas:
+- cuerpo.stl

@@ -1,0 +1,212 @@
+nombre: Cuenco green para pelotas y llaves
+descripcion: Cuenco con hoyuelos de pelota de golf (17 cm de diámetro) para juntar pelotas, tees, marcadores o las
+  llaves en la entrada, el escritorio o el club house. Diseño original de Dominik´s 3D druck, con permiso.
+personalizable: Color a elección (10 colores de PLA)
+precio: 13800
+gramos: 114.7
+tiempo: 3 h 43 min
+colores:
+- blanco
+- verde
+- negro
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso
+diseno: cuenco-green
+autor: Dominik´s 3D druck
+autor_original: Dominik´s 3D druck
+titulo_original: Golfball Bowl – Schale im Golfball-Design
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 18/12/2026; comprobante pendiente)
+mencion: Diseño original de Dominik´s 3D druck, con permiso.
+sin_3d: true
+printables_id: null
+url: null
+piezas:
+- archivo: cuerpo.stl
+  ruta: disenos/cuenco-green/modelo-privado/cuerpo.stl
+  gramos: 114.7
+  origen_boveda: Modelos con permiso/08 - Cuenco Green.stl
+armado: Una sola pieza.
+escala: null
+reel: false
+ml_titulo: Cuenco Pelota De Golf Vacia Bolsillos Organizador Pelotas Tees
+problema: Pelotas, tees, marcadores y llaves sueltos en la entrada o el escritorio; este cuenco con hoyuelos de
+  pelota de golf los junta en un lugar.
+palabra: ORDEN
+categoria: accesorio
+ficha:
+  que_es: Un cuenco redondo con hoyuelos de pelota de golf.
+  para_que_sirve: Juntar pelotas, tees, marcadores o las llaves en un solo lugar, para no salir a la cancha sin
+    nada. Regalo práctico.
+  como_se_usa:
+  - Se apoya en la mesa de la entrada, el escritorio o el mueble del garage.
+  - Se dejan ahí las pelotas, tees, marcadores y las llaves al llegar.
+  donde_y_cuando: En la entrada de casa, el escritorio, el garage o el club house, todo el año.
+  escenas:
+  - Mesa de madera con el cuenco lleno de pelotas de golf y unos tees.
+  - 'Mesa clara con pared crema: el cuenco con pelotas, de más arriba para ver adentro.'
+  - Detalle de los hoyuelos del borde, de cerca, con pelotas.
+  errores_a_evitar:
+  - Mostrarlo vacío.
+  - Mostrarlo en el green.
+  - Pelotas flotando o atravesando el cuenco.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Se entiende con las pelotas adentro.
+  publico: Golfista habitual; regalo práctico.
+  ocasion: Todo el año; Navidad y Día del Padre.
+uso_dificil_en_foto: false
+listo_para_planificar: true
+estreno_desde: '2026-12-24'
+orden_estreno: 7
+giro_dir: productos/cuenco-green/fotos/giro
+tomas:
+- nombre: uso-1
+  escena: mesa
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#1E3A2C'
+    luces: false
+    fstop: 3.0
+    props:
+    - tipo: pelota
+      pos:
+      - -28
+      - -18
+      - 4
+    - tipo: pelota
+      pos:
+      - 22
+      - -25
+      - 4
+    - tipo: pelota
+      pos:
+      - 0
+      - 26
+      - 4
+    - tipo: pelota
+      pos:
+      - -6
+      - 0
+      - 40
+    - tipo: tee
+      desde:
+      - 40
+      - 10
+      - 8
+      hacia:
+      - 62
+      - -30
+      - 20
+    - tipo: tee
+      desde:
+      - -50
+      - 25
+      - 9
+      hacia:
+      - -30
+      - 52
+      - 22
+      color: '#C62828'
+  color: blanco
+  angulo: 34
+  giro: -15
+  margen: 1.1
+- nombre: uso-2
+  escena: mesa
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#EFE6D8'
+    luces: false
+    fstop: 2.6
+    props:
+    - tipo: pelota
+      pos:
+      - -28
+      - -18
+      - 4
+    - tipo: pelota
+      pos:
+      - 22
+      - -25
+      - 4
+    - tipo: pelota
+      pos:
+      - 0
+      - 26
+      - 4
+    - tipo: pelota
+      pos:
+      - -150
+      - -70
+  color: verde
+  angulo: 50
+  giro: 20
+  margen: 1.15
+- nombre: uso-3
+  escena: mesa
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#7A1F22'
+    luces: false
+    fstop: 1.8
+    props:
+    - tipo: pelota
+      pos:
+      - -28
+      - -18
+      - 4
+    - tipo: pelota
+      pos:
+      - 22
+      - -25
+      - 4
+    - tipo: pelota
+      pos:
+      - 0
+      - 26
+      - 4
+    encuadre_mm:
+    - 0
+    - -60
+    - 30
+    - 120
+    - 60
+    - 60
+  color: negro
+  angulo: 18
+  giro: 5
+  margen: 1.0
+- nombre: colores
+  escena: mesa
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#1E3A2C'
+    luces: false
+    fstop: 2.4
+    props:
+    - tipo: pelota
+      pos:
+      - -28
+      - -18
+      - 4
+    - tipo: pelota
+      pos:
+      - 22
+      - -25
+      - 4
+    - tipo: pelota
+      pos:
+      - 0
+      - 26
+      - 4
+  colores:
+  - blanco
+  - verde
+  - negro
+  angulo: 30
+  giro: 0
+  margen: 1.1
+  tam:
+  - 1200
+  - 460

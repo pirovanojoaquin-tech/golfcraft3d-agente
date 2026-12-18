@@ -1,0 +1,10 @@
+nombre: Maceta pelota de golf
+autor_original: Jake Bartlett
+titulo_original: 3.5" Golf Ball Planter
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 18/12/2026; comprobante pendiente)
+estado: listo
+producto: productos/maceta-pelota-de-golf
+archivos: 'Privados: en la bóveda (Modelos con permiso/) y en modelo-privado/ solo en local (no se suben al repo
+  público).'
+piezas:
+- cuerpo.stl

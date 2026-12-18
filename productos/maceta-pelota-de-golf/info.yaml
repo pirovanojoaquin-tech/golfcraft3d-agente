@@ -1,0 +1,167 @@
+nombre: Maceta pelota de golf
+descripcion: Maceta con forma de pelota de golf, con hoyuelos en toda la superficie, para suculentas y cactus chicos
+  (boca de 10 cm). Queda en el escritorio, la repisa o el club house. Diseño original de Jake Bartlett, con permiso.
+personalizable: Color a elección (10 colores de PLA)
+precio: 14200
+gramos: 117.9
+tiempo: 4 h 00 min
+colores:
+- blanco
+- verde
+- amarillo
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso
+diseno: maceta-pelota-de-golf
+autor: Jake Bartlett
+autor_original: Jake Bartlett
+titulo_original: 3.5" Golf Ball Planter
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 18/12/2026; comprobante pendiente)
+mencion: Diseño original de Jake Bartlett, con permiso.
+sin_3d: true
+printables_id: null
+url: null
+piezas:
+- archivo: cuerpo.stl
+  ruta: disenos/maceta-pelota-de-golf/modelo-privado/cuerpo.stl
+  gramos: 117.9
+  origen_boveda: Modelos con permiso/05 - Maceta Pelota de golf.stl
+armado: 'Una sola pieza. Sin agujero de drenaje: para suculentas y cactus.'
+escala: null
+reel: false
+ml_titulo: Maceta Pelota De Golf Suculentas Cactus Deco Regalo Golfista
+problema: Las macetas comunes no dicen nada; esta es una pelota de golf gigante con hoyuelos para la suculenta del
+  escritorio o la repisa.
+palabra: DECO
+categoria: decoracion
+ficha:
+  que_es: Una maceta con forma de pelota de golf, con hoyuelos.
+  para_que_sirve: Tener una suculenta o un cactus en el escritorio o la repisa con onda de golf. Regalo para el
+    golfista.
+  como_se_usa:
+  - Se pone tierra y una suculenta o un cactus chico.
+  - Se apoya en la repisa, el escritorio o la ventana.
+  - Se riega poco (no tiene agujero de drenaje).
+  donde_y_cuando: En la repisa, el escritorio o la ventana, todo el año.
+  escenas:
+  - Repisa de madera con la maceta y una suculenta, pared verde atrás.
+  - Escritorio claro con la maceta, una pelota de golf de verdad al lado para comparar.
+  - Detalle de los hoyuelos y la planta, de cerca.
+  errores_a_evitar:
+  - Mostrarla vacía.
+  - Mostrarla en el pasto o en el green.
+  - Plantas que atraviesan la maceta.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Se entiende con la planta puesta.
+  publico: Golfista o regalo para alguien que juega; decoración de oficina.
+  ocasion: Regalo de cumpleaños, Navidad, Día del Padre.
+uso_dificil_en_foto: false
+listo_para_planificar: true
+estreno_desde: '2026-12-24'
+orden_estreno: 6
+giro_dir: productos/maceta-pelota-de-golf/fotos/giro
+tomas:
+- nombre: uso-1
+  escena: mesa
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#1E3A2C'
+    luces: false
+    fstop: 3.2
+    props:
+    - tipo: planta
+      pos:
+      - 0
+      - 0
+      - 82
+      radio: 48
+    - tipo: pelota
+      pos:
+      - 150
+      - -60
+  color: blanco
+  angulo: 16
+  giro: -20
+  margen: 1.2
+- nombre: uso-2
+  escena: mesa
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#EFE6D8'
+    luces: false
+    fstop: 2.4
+    props:
+    - tipo: planta
+      pos:
+      - 0
+      - 0
+      - 82
+      radio: 48
+      color: '#6E9B5F'
+    - tipo: pelota
+      pos:
+      - -120
+      - -90
+    - tipo: tee
+      desde:
+      - -60
+      - -130
+      - 0.5
+      hacia:
+      - -10
+      - -150
+      - 3
+  color: verde
+  angulo: 28
+  giro: 25
+  margen: 1.15
+- nombre: uso-3
+  escena: mesa
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#1E3A2C'
+    luces: false
+    fstop: 1.8
+    props:
+    - tipo: planta
+      pos:
+      - 0
+      - 0
+      - 82
+      radio: 48
+    encuadre_mm:
+    - 0
+    - -30
+    - 60
+    - 130
+    - 80
+    - 90
+  color: amarillo
+  angulo: 24
+  giro: 10
+  margen: 1.0
+- nombre: colores
+  escena: mesa
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#1E3A2C'
+    luces: false
+    fstop: 2.4
+    props:
+    - tipo: planta
+      pos:
+      - 0
+      - 0
+      - 82
+      radio: 48
+  colores:
+  - blanco
+  - verde
+  - amarillo
+  angulo: 22
+  giro: 0
+  margen: 1.6
+  tam:
+  - 1200
+  - 460

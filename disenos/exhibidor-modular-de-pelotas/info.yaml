@@ -1,0 +1,15 @@
+nombre: Exhibidor modular de pelotas de golf
+autor_original: dusti
+titulo_original: Modular & Stackable Golf Ball Display Stand+Mount
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 18/12/2026; comprobante pendiente)
+estado: listo
+producto: productos/exhibidor-modular-de-pelotas
+archivos: 'Privados: en la bóveda (Modelos con permiso/) y en modelo-privado/ solo en local (no se suben al repo
+  público).'
+piezas:
+- estante-inferior.stl
+- estante-intermedio-a.stl
+- estante-intermedio-b.stl
+- estante-superior.stl
+- anclaje-derecho.stl
+- anclaje-izquierdo.stl

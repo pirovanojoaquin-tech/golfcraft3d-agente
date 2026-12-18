@@ -1,0 +1,14 @@
+nombre: Hoyo flotante con bandera para la pileta
+autor_original: thelightspd
+titulo_original: Chlorine Tablet Float Put Put Golf Green with Flag
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 18/12/2026; comprobante pendiente)
+estado: listo
+producto: productos/hoyo-flotante-con-bandera-para-pileta
+archivos: 'Privados: en la bóveda (Modelos con permiso/) y en modelo-privado/ solo en local (no se suben al repo
+  público).'
+piezas:
+- flotador.stl
+- tapa.stl
+- copa.stl
+- mastil.stl
+- bandera.stl

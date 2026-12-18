@@ -9,7 +9,7 @@ Las escenas dependen de cómo viene orientado cada modelo: se definen a mano por
 import math
 
 import bpy
-from mathutils import Matrix, Vector
+from mathutils import Euler, Matrix, Vector
 
 
 def hex_a_lineal(h):
@@ -861,6 +861,158 @@ def caja_encuadre(caja, mm):
     return c
 
 
+
+# ---------- utilería de escritorio y casa (18/12/2026, Colección Golf) ----------
+
+def _rotar(objs, rot, centro_mm, mm):
+    """Rota (grados XYZ) y ubica un grupo de objetos armados en el origen (mm)."""
+    R = Matrix.Translation(Vector(centro_mm) * mm) @ Euler([math.radians(a) for a in rot], "XYZ").to_matrix().to_4x4()
+    for o in objs:
+        o.data.transform(R)
+        o.data.update()
+    return objs
+
+
+def lapiz(desde, hacia, mm, color="#E8B417", nombre="Lapiz"):
+    """Lápiz hexagonal (mm) con punta de madera y mina; `desde` = punta trasera, `hacia` = la punta."""
+    L = (Vector(hacia) - Vector(desde)).length
+    eje = (Vector(hacia) - Vector(desde)).normalized()
+    cuerpo = revolucion(nombre, [(0, 3.6 * mm), ((L - 18) * mm, 3.6 * mm)], liso(color, 0.4),
+                        Vector(desde) * mm, Vector(desde) * mm + eje * (L - 18) * mm, lados=6)
+    goma = revolucion(nombre + "Goma", [(0, 3.4 * mm), (7 * mm, 3.4 * mm)], liso("#E58A9B", 0.7),
+                      (Vector(desde) - eje * 7) * mm, Vector(desde) * mm, lados=24)
+    punta = revolucion(nombre + "Punta", [(0, 3.4 * mm), (15 * mm, 1.0 * mm), (18 * mm, 0.2 * mm)],
+                       liso("#E2C9A0", 0.7), Vector(desde) * mm + eje * (L - 18) * mm, Vector(hacia) * mm, lados=24)
+    for o in (cuerpo, goma, punta):
+        o["grupo"] = nombre
+    return [cuerpo, goma, punta]
+
+
+def birome(desde, hacia, mm, color="#1E4FBF", nombre="Birome"):
+    L = (Vector(hacia) - Vector(desde)).length
+    eje = (Vector(hacia) - Vector(desde)).normalized()
+    cuerpo = revolucion(nombre, [(0, 4.2 * mm), ((L - 14) * mm, 4.2 * mm), ((L - 3) * mm, 1.6 * mm), (L * mm, 0.6 * mm)],
+                        liso("#F2F2F2", 0.25), Vector(desde) * mm, Vector(hacia) * mm, lados=24)
+    tapa = revolucion(nombre + "Tapa", [(0, 4.6 * mm), (16 * mm, 4.6 * mm), (18 * mm, 3 * mm)], liso(color, 0.35),
+                      (Vector(desde) - eje * 4) * mm, (Vector(desde) + eje * 14) * mm, lados=24)
+    for o in (cuerpo, tapa):
+        o["grupo"] = nombre
+    return [cuerpo, tapa]
+
+
+def planta(pos, radio, mm, color="#5E8C5A", nombre="Planta", semilla=2):
+    """Suculenta en roseta (mm): `pos` = centro de la tierra; las hojas salen hacia arriba y afuera."""
+    import random
+    rnd = random.Random(semilla)
+    x, y, z = pos
+    objs = []
+    bpy.ops.mesh.primitive_cylinder_add(radius=radio * mm, depth=4 * mm, location=(x * mm, y * mm, (z - 2) * mm))
+    tierra = bpy.context.active_object
+    tierra.name = nombre + "Tierra"
+    tierra.data.materials.append(tela("#3B2A1E"))
+    objs.append(tierra)
+    verde, verde2 = liso(color, 0.45), liso("#7FA77A", 0.5)
+    anillos = [(0.0, 5, 0.38, 70), (0.25, 8, 0.55, 55), (0.5, 11, 0.7, 38), (0.75, 13, 0.82, 22)]
+    for k, (desfase, n, largo, incl) in enumerate(anillos):
+        for j in range(n):
+            a = 2 * math.pi * (j + desfase + rnd.uniform(-0.1, 0.1)) / n
+            L = radio * largo * rnd.uniform(0.9, 1.1)
+            bpy.ops.mesh.primitive_uv_sphere_add(radius=1, segments=16, ring_count=8)
+            h = bpy.context.active_object
+            h.name = f"{nombre}Hoja"
+            h.scale = (L * mm / 2, L * 0.32 * mm, L * 0.12 * mm)
+            h.rotation_euler = (0, -math.radians(incl), a)
+            centro = Vector((math.cos(a), math.sin(a), 0)) * (L / 2) * math.cos(math.radians(incl))
+            h.location = (Vector((x, y, z + 2 + (L / 2) * math.sin(math.radians(incl)) * 0.9)) + centro) * mm
+            bpy.ops.object.transform_apply(location=True, rotation=True, scale=True)
+            bpy.ops.object.shade_smooth()
+            h.data.materials.append(verde if k % 2 else verde2)
+            objs.append(h)
+    for o in objs:
+        o["grupo"] = nombre
+    return objs
+
+
+def lata(pos, mm, color="#C62828", alto=122, radio=33, nombre="Lata"):
+    """Lata de gaseosa/cerveza (mm): `pos` = centro de la base."""
+    x, y, z = pos
+    perfil = [(0, (radio - 4) * mm), (4 * mm, radio * mm), ((alto - 12) * mm, radio * mm), ((alto - 2) * mm, (radio - 5) * mm),
+              (alto * mm, (radio - 5) * mm)]
+    cuerpo = revolucion(nombre, perfil, metal(color, 0.25), Vector((x, y, z)) * mm, Vector((x, y, z + alto)) * mm)
+    tapa = revolucion(nombre + "Tapa", [(0, (radio - 5) * mm), (1 * mm, (radio - 5.5) * mm)], metal("#C9CDD2", 0.2),
+                      Vector((x, y, z + alto - 1)) * mm, Vector((x, y, z + alto)) * mm)
+    for o in (cuerpo, tapa):
+        o["grupo"] = nombre
+    return [cuerpo, tapa]
+
+
+def cartas(pos, tam, mm, rot=(0, 0, 0), color="#B3121F", nombre="Cartas"):
+    """Mazo de cartas (mm): caja blanca con el dorso de color arriba; `pos` = centro de la base."""
+    w, d, h = tam
+    mazo = caja_redondeada(nombre, (w * mm, d * mm, h * mm), liso("#F4F1EA", 0.6), 2.5 * mm, (0, 0, h / 2 * mm))
+    dorso = caja_redondeada(nombre + "Dorso", ((w - 0.4) * mm, (d - 0.4) * mm, 0.6 * mm), liso(color, 0.5), 2.4 * mm,
+                            (0, 0, (h + 0.1) * mm))
+    marco = caja_redondeada(nombre + "Marco", ((w - 10) * mm, (d - 10) * mm, 0.7 * mm), liso("#F4F1EA", 0.5), 2 * mm,
+                            (0, 0, (h + 0.2) * mm))
+    objs = [mazo, dorso, marco]
+    for o in objs:
+        o["grupo"] = nombre
+    return _rotar(objs, rot, pos, mm)
+
+
+def telefono(pos, rot, mm, tam=(75, 160, 8), pantalla="fondos/green-bajo.jpg", nombre="Telefono"):
+    """Celular genérico (mm) con una foto en la pantalla: armado acostado (pantalla hacia +Z), después rota `rot`
+    (grados XYZ) y se ubica con su centro en `pos`."""
+    import os
+    w, d, h = tam
+    cuerpo = caja_redondeada(nombre, (w * mm, d * mm, h * mm), metal("#2B2D31", 0.35), 7 * mm, (0, 0, 0))
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, (h / 2 + 0.05) * mm))
+    pan = bpy.context.active_object
+    pan.name = nombre + "Pantalla"
+    pan.scale = ((w - 5) * mm, (d - 5) * mm, 1)
+    bpy.ops.object.transform_apply(scale=True)
+    m = bpy.data.materials.new("Pantalla")
+    m.use_nodes = True
+    n_, l_ = m.node_tree.nodes, m.node_tree.links
+    p = n_["Principled BSDF"]
+    raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    tex = n_.new("ShaderNodeTexImage")
+    tex.image = bpy.data.images.load(os.path.join(raiz, pantalla))
+    l_.new(tex.outputs["Color"], p.inputs["Base Color"])
+    em = "Emission Color" if "Emission Color" in p.inputs else "Emission"
+    l_.new(tex.outputs["Color"], p.inputs[em])
+    if "Emission Strength" in p.inputs:
+        p.inputs["Emission Strength"].default_value = 0.6
+    p.inputs["Roughness"].default_value = 0.08
+    pan.data.materials.append(m)
+    pan["superficie"] = True
+    objs = [cuerpo, pan]
+    for o in objs:
+        o["grupo"] = nombre
+    return _rotar(objs, rot, pos, mm)
+
+
+def utileria(p, mm, k=0):
+    """Objetos de casa/escritorio para `mesa > props` (tipos nuevos del 18/12/2026)."""
+    t = p["tipo"]
+    if t == "lapiz":
+        return lapiz(p["desde"], p["hacia"], mm, p.get("color", "#E8B417"), f"Lapiz{k}")
+    if t == "birome":
+        return birome(p["desde"], p["hacia"], mm, p.get("color", "#1E4FBF"), f"Birome{k}")
+    if t == "planta":
+        return planta(p["pos"], p.get("radio", 40), mm, p.get("color", "#5E8C5A"), f"Planta{k}", semilla=k + 2)
+    if t == "lata":
+        return lata(p["pos"], mm, p.get("color", "#C62828"), p.get("alto", 122), p.get("radio", 33), f"Lata{k}")
+    if t == "cartas":
+        return cartas(p["pos"], p.get("tam", (63, 88, 20)), mm, p.get("rot", (0, 0, 0)), p.get("color", "#B3121F"),
+                      f"Cartas{k}")
+    if t == "telefono":
+        return telefono(p["pos"], p.get("rot", (0, 0, 0)), mm, p.get("tam", (75, 160, 8)),
+                        p.get("pantalla", "fondos/green-bajo.jpg"), f"Telefono{k}")
+    if t == "tee":
+        return [tee(Vector(p["desde"]) * mm, Vector(p["hacia"]) * mm, mm, p.get("color", "#E2C9A0"))]
+    return None
+
 # ---------- escenas completas: alfombra de putt, mesa navideña, árbol ----------
 
 def alfombra(obj, textura="fondos/hoyo-cenital.jpg", ancho_textura_mm=1500, desplazar=(0.0, 0.0), piso=None,
@@ -946,6 +1098,8 @@ def mesa(obj, textura="fondos/madera-oscura.jpg", ancho_textura_mm=900, desplaza
             visibles.append(pelota((pos[0], pos[1], 21.4 + (pos[2] if len(pos) > 2 else 0)), mm, f"P{k}"))
         elif t == "rama":
             visibles += rama_pino(p["desde"], p["hacia"], mm, p.get("aguja", 22), semilla=k + 1)
+        elif (extra := utileria(p, mm, k)) is not None:
+            visibles += extra
         elif t == "vela":
             visibles.append(revolucion("Vela", [(0, 30 * mm), (p.get("alto", 90) * mm, 30 * mm)], liso("#F3EEE2", 0.5),
                                        Vector(pos) * mm, (Vector(pos) + Vector((0, 0, p.get("alto", 90)))) * mm))

@@ -1,0 +1,80 @@
+nombre: Hoyo flotante con bandera para la pileta
+descripcion: 'Dosificador flotante de pastillas de cloro con forma de green: el flotador lleva el hoyo con su copa
+  y una bandera arriba, y la pastilla se disuelve de a poco. Para la pileta del golfista. Diseño original de thelightspd,
+  con permiso.'
+personalizable: Color a elección (10 colores de PLA)
+precio: 60300
+gramos: 501.9
+tiempo: 15 h 17 min
+colores:
+- verde
+- blanco
+- azul
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso
+diseno: hoyo-flotante-con-bandera-para-pileta
+autor: thelightspd
+autor_original: thelightspd
+titulo_original: Chlorine Tablet Float Put Put Golf Green with Flag
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 18/12/2026; comprobante pendiente)
+mencion: Diseño original de thelightspd, con permiso.
+sin_3d: true
+printables_id: null
+url: null
+piezas:
+- archivo: flotador.stl
+  ruta: disenos/hoyo-flotante-con-bandera-para-pileta/modelo-privado/flotador.stl
+  gramos: 295.1
+  origen_boveda: Modelos con permiso/02 - Hoyo flotante con bandera/01 - Cuerpo flotante.stl
+- archivo: tapa.stl
+  ruta: disenos/hoyo-flotante-con-bandera-para-pileta/modelo-privado/tapa.stl
+  gramos: 122.8
+  origen_boveda: Modelos con permiso/02 - Hoyo flotante con bandera/04 - Tapa con anclaje.stl
+- archivo: copa.stl
+  ruta: disenos/hoyo-flotante-con-bandera-para-pileta/modelo-privado/copa.stl
+  gramos: 41.2
+  origen_boveda: Modelos con permiso/02 - Hoyo flotante con bandera/02 - Copa del hoyo.stl
+- archivo: mastil.stl
+  ruta: disenos/hoyo-flotante-con-bandera-para-pileta/modelo-privado/mastil.stl
+  gramos: 23.6
+  origen_boveda: Modelos con permiso/02 - Hoyo flotante con bandera/03 - Mástil flexible.stl
+- archivo: bandera.stl
+  ruta: disenos/hoyo-flotante-con-bandera-para-pileta/modelo-privado/bandera.stl
+  gramos: 19.2
+  origen_boveda: Modelos con permiso/02 - Hoyo flotante con bandera/05 - Bandera articulada.stl
+armado: Se arma a rosca (sin tornillos). La pastilla de cloro no viene incluida.
+escala: null
+reel: true
+ml_titulo: Dosificador Flotante Cloro Pileta Green Golf Con Bandera
+problema: El dosificador de cloro de la pileta es feo y aburrido; este es un green flotante con hoyo y bandera que
+  hace lo mismo.
+palabra: VERANO
+categoria: decoracion
+ficha:
+  que_es: Un dosificador flotante de pastillas de cloro con forma de green de golf, con hoyo y bandera.
+  para_que_sirve: Clorar la pileta de a poco, como cualquier flotador de cloro, pero con onda de golf. Regalo para
+    el golfista que tiene pileta.
+  como_se_usa:
+  - Se pone la pastilla de cloro en el compartimiento del flotador.
+  - Se cierra a rosca y se coloca la bandera.
+  - Se deja flotando en la pileta; el cloro sale de a poco por las ranuras.
+  donde_y_cuando: En la pileta, en verano.
+  escenas:
+  - Agua de pileta celeste con el green flotando y la bandera arriba, a media distancia.
+  - De cerca, desde el borde, con el hoyo y la bandera bien a la vista y el agua alrededor.
+  - Plano bajo casi a ras del agua, con reflejos.
+  errores_a_evitar:
+  - 'Mostrarlo en una mesa o un green de verdad: flota en la pileta.'
+  - Mostrarlo hundido o volcado.
+  - Gente o caras en la foto.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Se entiende flotando en el agua.
+  publico: Golfista con pileta; regalo de verano y de Navidad (en Argentina es verano).
+  ocasion: Verano, Navidad y Reyes.
+uso_dificil_en_foto: false
+listo_para_planificar: true
+estreno_desde: '2026-12-24'
+orden_estreno: 4
+giro_dir: productos/hoyo-flotante-con-bandera-para-pileta/fotos/giro

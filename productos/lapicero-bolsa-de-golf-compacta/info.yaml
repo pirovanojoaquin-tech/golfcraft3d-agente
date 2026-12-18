@@ -1,0 +1,168 @@
+nombre: Lapicero bolsa de golf compacta
+descripcion: Lapicero chico con forma de bolsa de golf de 10 cm, para 4 o 5 biromes o lápices en el escritorio.
+  Diseño original de BourneToPrint3D, con permiso.
+personalizable: Color a elección (10 colores de PLA)
+precio: 5000
+gramos: 41.3
+tiempo: 1 h 38 min
+colores:
+- negro
+- blanco
+- rojo
+destacado: false
+notas: 'El original trae el logo de TaylorMade al frente: se tapó con un emblema redondo liso (unión booleana, malla
+  estanca). El logo de GolfCraft3D ya está en relieve atrás.'
+origen: tercero_con_permiso
+coleccion: golf-con-permiso
+diseno: lapicero-bolsa-de-golf-compacta
+autor: BourneToPrint3D
+autor_original: BourneToPrint3D
+titulo_original: Golf Bag style Pen Pot
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 18/12/2026; comprobante pendiente)
+mencion: Diseño original de BourneToPrint3D, con permiso.
+sin_3d: true
+printables_id: null
+url: null
+piezas:
+- archivo: cuerpo.stl
+  ruta: disenos/lapicero-bolsa-de-golf-compacta/modelo-privado/cuerpo.stl
+  gramos: 41.3
+  origen_boveda: Modelos con permiso/07 - Lapicero Bolsa compacta.stl
+armado: Una sola pieza.
+escala: null
+reel: false
+ml_titulo: Lapicero Bolsa De Golf Mini Portalapices Escritorio Regalo
+problema: Las biromes se pierden en el escritorio; esta bolsa de golf chiquita las tiene paradas como palos.
+palabra: ESCRITORIO
+categoria: regalo
+ficha:
+  que_es: Un lapicero chico con forma de bolsa de golf.
+  para_que_sirve: Tener las biromes paradas como palos en la bolsa; regalo chico para el golfista.
+  como_se_usa:
+  - Se apoya en el escritorio.
+  - Se ponen 4 o 5 biromes o lápices.
+  donde_y_cuando: En el escritorio de casa o la oficina, todo el año.
+  escenas:
+  - Escritorio de madera con el lapicero y biromes, de frente.
+  - Mesa clara con pared verde, el lapicero con lápices y una pelota al lado.
+  - De cerca, desde un costado.
+  errores_a_evitar:
+  - Mostrarlo vacío.
+  - Logos de marcas de golf (se sacó el de TaylorMade del original).
+  - Mostrarlo en el green.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Se entiende con las biromes puestas.
+  publico: Golfista de oficina; regalo chico de amigo invisible.
+  ocasion: Amigo invisible, fin de año.
+uso_dificil_en_foto: false
+listo_para_planificar: true
+estreno_desde: '2026-12-24'
+orden_estreno: 11
+giro_dir: productos/lapicero-bolsa-de-golf-compacta/fotos/giro
+tomas:
+- nombre: uso-1
+  escena: mesa
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#1E3A2C'
+    luces: false
+    fstop: 2.8
+    props:
+    - &id001
+      tipo: birome
+      desde:
+      - -4
+      - -11
+      - 23
+      hacia:
+      - -7
+      - -17
+      - 160
+      color: '#1E4FBF'
+    - &id002
+      tipo: lapiz
+      desde:
+      - 4
+      - -5
+      - 26
+      hacia:
+      - 7
+      - -6
+      - 170
+      color: '#E8B417'
+    - &id003
+      tipo: birome
+      desde:
+      - -3
+      - 4
+      - 23
+      hacia:
+      - -5
+      - 9
+      - 150
+      color: '#C62828'
+    - &id004
+      tipo: lapiz
+      desde:
+      - 4
+      - 6
+      - 26
+      hacia:
+      - 8
+      - 12
+      - 165
+      color: '#2E7D32'
+    - tipo: pelota
+      pos:
+      - 90
+      - -40
+  color: negro
+  angulo: 14
+  giro: -10
+  margen: 1.25
+- nombre: uso-2
+  escena: mesa
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#1E3A2C'
+    luces: false
+    fstop: 2.4
+    props: &id005
+    - *id001
+    - *id002
+    - *id003
+    - *id004
+  color: blanco
+  angulo: 18
+  giro: 25
+  margen: 1.2
+- nombre: uso-3
+  escena: mesa
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#EFE6D8'
+    luces: false
+    fstop: 2.0
+    props: *id005
+  color: rojo
+  angulo: 10
+  giro: -40
+  margen: 1.1
+- nombre: colores
+  escena: mesa
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#1E3A2C'
+    luces: false
+    fstop: 2.4
+    props: *id005
+  colores:
+  - negro
+  - blanco
+  - rojo
+  angulo: 12
+  giro: 0
+  margen: 2.4
+  tam:
+  - 1200
+  - 460

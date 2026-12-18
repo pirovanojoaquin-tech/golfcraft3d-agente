@@ -1,0 +1,83 @@
+nombre: Exhibidor modular de pelotas de golf
+descripcion: 'Exhibidor apilable para pelotas de golf de colección: 4 estantes de 5 pelotas que se encastran uno
+  arriba del otro y dos anclajes para la pared. Se pueden sumar más módulos. Diseño original de dusti, con permiso.'
+personalizable: Color a elección (10 colores de PLA)
+precio: 18100
+gramos: 150.7
+tiempo: 5 h 34 min
+colores:
+- negro
+- blanco
+- verde
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso
+diseno: exhibidor-modular-de-pelotas
+autor: dusti
+autor_original: dusti
+titulo_original: Modular & Stackable Golf Ball Display Stand+Mount
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 18/12/2026; comprobante pendiente)
+mencion: Diseño original de dusti, con permiso.
+sin_3d: true
+printables_id: null
+url: null
+piezas:
+- archivo: estante-inferior.stl
+  ruta: disenos/exhibidor-modular-de-pelotas/modelo-privado/estante-inferior.stl
+  gramos: 36.2
+  origen_boveda: Modelos con permiso/09 - Exhibidor modular de pelotas/01 - Estante inferior.stl
+- archivo: estante-intermedio-a.stl
+  ruta: disenos/exhibidor-modular-de-pelotas/modelo-privado/estante-intermedio-a.stl
+  gramos: 36.2
+  origen_boveda: Modelos con permiso/09 - Exhibidor modular de pelotas/02 - Estante intermedio A.stl
+- archivo: estante-intermedio-b.stl
+  ruta: disenos/exhibidor-modular-de-pelotas/modelo-privado/estante-intermedio-b.stl
+  gramos: 36.2
+  origen_boveda: Modelos con permiso/09 - Exhibidor modular de pelotas/03 - Estante intermedio B.stl
+- archivo: estante-superior.stl
+  ruta: disenos/exhibidor-modular-de-pelotas/modelo-privado/estante-superior.stl
+  gramos: 26.3
+  origen_boveda: Modelos con permiso/09 - Exhibidor modular de pelotas/04 - Estante superior.stl
+- archivo: anclaje-derecho.stl
+  ruta: disenos/exhibidor-modular-de-pelotas/modelo-privado/anclaje-derecho.stl
+  gramos: 7.9
+  origen_boveda: Modelos con permiso/09 - Exhibidor modular de pelotas/05 - Anclaje derecho.stl
+- archivo: anclaje-izquierdo.stl
+  ruta: disenos/exhibidor-modular-de-pelotas/modelo-privado/anclaje-izquierdo.stl
+  gramos: 7.9
+  origen_boveda: Modelos con permiso/09 - Exhibidor modular de pelotas/06 - Anclaje izquierdo.stl
+armado: Los estantes se encastran entre sí. Para colgarlo hacen falta 2 tornillos con tarugo (no incluidos).
+escala: null
+reel: false
+ml_titulo: Exhibidor Pelotas De Golf Coleccion Estante Pared Apilable
+problema: Las pelotas de recuerdo (de cada cancha, de un hoyo en uno) terminan en un cajón; este exhibidor apilable
+  las muestra en fila en la pared o el mueble.
+palabra: COLECCIÓN
+categoria: decoracion
+ficha:
+  que_es: Un exhibidor de estantes apilables para pelotas de golf de colección, con anclajes de pared.
+  para_que_sirve: Mostrar las pelotas de recuerdo de cada cancha o torneo en vez de tenerlas en un cajón. Para el
+    coleccionista y como regalo.
+  como_se_usa:
+  - Se apilan los estantes encastrándolos.
+  - Se fija a la pared con los dos anclajes (tornillos no incluidos) o se apoya en un mueble.
+  - Se pone una pelota en cada hueco.
+  donde_y_cuando: En la pared del escritorio, el living o el club house, todo el año.
+  escenas:
+  - Mueble de madera contra la pared con el exhibidor armado y lleno de pelotas.
+  - Pared crema, el exhibidor con pelotas, más de cerca.
+  - Detalle de un estante con las pelotas en sus huecos.
+  errores_a_evitar:
+  - Mostrarlo vacío o desarmado.
+  - Pelotas flotando entre estantes.
+  - Logos de marcas en las pelotas.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Se entiende armado con las pelotas.
+  publico: Golfista que junta pelotas de recuerdo; regalo.
+  ocasion: Navidad, Día del Padre, cumpleaños.
+uso_dificil_en_foto: false
+listo_para_planificar: true
+estreno_desde: '2026-12-24'
+orden_estreno: 10
+giro_dir: productos/exhibidor-modular-de-pelotas/fotos/giro

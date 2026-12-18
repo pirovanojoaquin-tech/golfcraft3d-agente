@@ -1,0 +1,10 @@
+nombre: Rampa de putt con retorno de bola
+autor_original: Max Perlov
+titulo_original: Golf Putting Ramp V1 (with ball return)
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 18/12/2026; comprobante pendiente)
+estado: listo
+producto: productos/rampa-de-putt-con-retorno
+archivos: 'Privados: en la bóveda (Modelos con permiso/) y en modelo-privado/ solo en local (no se suben al repo
+  público).'
+piezas:
+- cuerpo.stl

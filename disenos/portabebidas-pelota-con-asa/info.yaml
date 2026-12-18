@@ -1,0 +1,10 @@
+nombre: Portalatas pelota de golf con asa de tee
+autor_original: jgentry
+titulo_original: Golf ball koozie
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 18/12/2026; comprobante pendiente)
+estado: listo
+producto: productos/portabebidas-pelota-con-asa
+archivos: 'Privados: en la bóveda (Modelos con permiso/) y en modelo-privado/ solo en local (no se suben al repo
+  público).'
+piezas:
+- cuerpo.stl

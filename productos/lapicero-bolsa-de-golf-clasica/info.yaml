@@ -1,0 +1,177 @@
+nombre: Lapicero bolsa de golf clásica
+descripcion: 'Lapicero de escritorio con forma de bolsa de golf, con asa y 4 compartimentos como los separadores
+  de una bolsa de verdad: lápices, biromes, tijera y resaltadores, cada uno en su lugar. Diseño original de BUZZ3D,
+  con permiso.'
+personalizable: Color a elección (10 colores de PLA)
+precio: 15300
+gramos: 127.3
+tiempo: 4 h 40 min
+colores:
+- negro
+- blanco
+- verde
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso
+diseno: lapicero-bolsa-de-golf-clasica
+autor: BUZZ3D
+autor_original: BUZZ3D
+titulo_original: Golf Bag Pencil Holder
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 18/12/2026; comprobante pendiente)
+mencion: Diseño original de BUZZ3D, con permiso.
+sin_3d: true
+printables_id: null
+url: null
+piezas:
+- archivo: cuerpo.stl
+  ruta: disenos/lapicero-bolsa-de-golf-clasica/modelo-privado/cuerpo.stl
+  gramos: 127.3
+  origen_boveda: Modelos con permiso/14 - Lapicero Bolsa clásica.stl
+armado: Una sola pieza.
+escala: null
+reel: false
+ml_titulo: Lapicero Escritorio Bolsa De Golf Portalapices Regalo Golf
+problema: Lápices y biromes desparramados en el escritorio; este lapicero con forma de bolsa de golf los ordena
+  en 4 compartimentos.
+palabra: OFICINA
+categoria: regalo
+ficha:
+  que_es: Un lapicero de escritorio con forma de bolsa de golf y 4 compartimentos.
+  para_que_sirve: Ordenar lápices, biromes y resaltadores en el escritorio. Regalo para el golfista de la oficina.
+  como_se_usa:
+  - Se apoya en el escritorio.
+  - Se ponen los lápices y biromes en los 4 compartimentos, como palos en la bolsa.
+  donde_y_cuando: En el escritorio de la oficina o de casa, todo el año.
+  escenas:
+  - Escritorio de madera con el lapicero lleno de lápices y biromes, de costado para ver el asa.
+  - Pared crema y mesa clara, el lapicero con lápices de colores y una pelota de golf al lado.
+  - 'Vista de arriba de cerca: los 4 compartimentos con lápices.'
+  errores_a_evitar:
+  - Mostrarlo vacío.
+  - Mostrarlo en el green.
+  - Lápices atravesando las paredes.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Se entiende con los lápices puestos.
+  publico: Golfista que trabaja en oficina; regalo de amigo invisible o de fin de año.
+  ocasion: Regalo de fin de año, Navidad, Día del Padre.
+uso_dificil_en_foto: false
+listo_para_planificar: true
+estreno_desde: '2026-12-24'
+orden_estreno: 5
+giro_dir: productos/lapicero-bolsa-de-golf-clasica/fotos/giro
+tomas:
+- nombre: uso-1
+  escena: mesa
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#1E3A2C'
+    luces: false
+    fstop: 3.0
+    props:
+    - &id001
+      tipo: lapiz
+      desde:
+      - -7.3
+      - -9.2
+      - 19.5
+      hacia:
+      - -11
+      - -14
+      - 185
+      color: '#E8B417'
+    - &id002
+      tipo: lapiz
+      desde:
+      - 11.4
+      - 9.5
+      - 19.5
+      hacia:
+      - 15
+      - 13
+      - 192
+      color: '#C62828'
+    - &id003
+      tipo: birome
+      desde:
+      - -7.3
+      - 9.5
+      - 16
+      hacia:
+      - -11
+      - 13
+      - 168
+      color: '#1E4FBF'
+    - &id004
+      tipo: birome
+      desde:
+      - 11.4
+      - -9.2
+      - 16
+      hacia:
+      - 15
+      - -12
+      - 162
+      color: '#1E1E1E'
+    - tipo: pelota
+      pos:
+      - 130
+      - -70
+  color: negro
+  angulo: 14
+  giro: -30
+  margen: 1.15
+- nombre: uso-2
+  escena: mesa
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#EFE6D8'
+    luces: false
+    fstop: 2.6
+    props:
+    - *id001
+    - *id002
+    - *id003
+    - *id004
+  color: blanco
+  angulo: 20
+  giro: 35
+  margen: 1.1
+- nombre: uso-3
+  escena: mesa
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#1E3A2C'
+    luces: false
+    fstop: 4
+    props:
+    - *id001
+    - *id002
+    - *id003
+    - *id004
+  color: verde
+  angulo: 70
+  giro: 0
+  margen: 1.1
+- nombre: colores
+  escena: mesa
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#1E3A2C'
+    luces: false
+    fstop: 2.4
+    props:
+    - *id001
+    - *id002
+    - *id003
+    - *id004
+  colores:
+  - negro
+  - blanco
+  - verde
+  angulo: 15
+  giro: -25
+  margen: 2.2
+  tam:
+  - 1200
+  - 460

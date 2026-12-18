@@ -26,6 +26,9 @@ ORDEN_COLORES = ["negro", "blanco", "rojo", "azul", "verde", "amarillo", "cian",
 
 
 def stl_del_producto(info):
+    # productos de varias piezas sueltas (Colección Golf, 18/12/2026): STL armado solo para las fotos
+    if info.get("modelo_vista"):
+        return RAIZ / info["modelo_vista"]
     pieza = info["piezas"][0]
     if pieza.get("ruta"):
         return RAIZ / pieza["ruta"]

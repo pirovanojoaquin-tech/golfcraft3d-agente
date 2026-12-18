@@ -55,7 +55,24 @@ def capa_texto(dibujar):
     return capa
 
 
+def cuadros_guardados(info, color, cuadros, carpeta):
+    """Giro pre-renderizado (productos/<slug>/fotos/giro/<color>/NN.webp): lo usan los modelos de otros autores con
+    permiso (Colección Golf), cuyo STL no está en el repo público. Devuelve True si alcanzó."""
+    base = RAIZ / info["giro_dir"] if info.get("giro_dir") else None
+    if not base or not base.exists():
+        return False
+    sub = base / color if (base / color).exists() else next((d for d in sorted(base.iterdir()) if d.is_dir()), None)
+    fotos = sorted(sub.glob("*.webp")) if sub else []
+    if not fotos:
+        return False
+    for k in range(cuadros):
+        Image.open(fotos[k * len(fotos) // cuadros]).convert("RGBA").save(carpeta / f"f_{k:03d}.png")
+    return True
+
+
 def renderizar_cuadros(info, color, angulo, cuadros, carpeta, muestras=6):
+    if cuadros_guardados(info, color, cuadros, carpeta):
+        return
     acentos = [(RAIZ / p["ruta"], p["color"]) for p in info["piezas"][1:] if p.get("color") and p.get("ruta")]
     cmd = ["blender", "-b", "-P", str(RAIZ / "agente" / "render.py"), "--", str(stl_del_producto(info)),
            str(carpeta / "f.png"), "--color", CONFIG["colores"][color], "--angulo", str(angulo), "--giro", "35",

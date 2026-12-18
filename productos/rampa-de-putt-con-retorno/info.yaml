@@ -1,0 +1,63 @@
+nombre: Rampa de putt con retorno de bola
+descripcion: 'Hoyo de práctica de putt para la alfombra o el piso de casa: la bola sube la rampa, cae en el hoyo
+  y vuelve rodando por el canal hacia vos. Sin pilas ni piezas extra. Diseño original de Max Perlov, con permiso.'
+personalizable: Color a elección (10 colores de PLA)
+precio: 39000
+gramos: 324.2
+tiempo: 10 h 20 min
+colores:
+- verde
+- blanco
+- negro
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso
+diseno: rampa-de-putt-con-retorno
+autor: Max Perlov
+autor_original: Max Perlov
+titulo_original: Golf Putting Ramp V1 (with ball return)
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 18/12/2026; comprobante pendiente)
+mencion: Diseño original de Max Perlov, con permiso.
+sin_3d: true
+printables_id: null
+url: null
+piezas:
+- archivo: cuerpo.stl
+  ruta: disenos/rampa-de-putt-con-retorno/modelo-privado/cuerpo.stl
+  gramos: 324.2
+  origen_boveda: Modelos con permiso/03 - Rampa de putt con retorno.stl
+armado: Una sola pieza (se imprime parada, sin armado).
+escala: null
+reel: true
+ml_titulo: Hoyo Practica Putt Rampa Con Retorno De Pelota Golf Casa
+problema: Practicar putt en casa obliga a levantarse a buscar la bola después de cada tiro; esta rampa la frena
+  en un hoyo y te la devuelve sola.
+palabra: PUTT
+categoria: entrenamiento
+ficha:
+  que_es: Una rampa con hoyo para practicar putt en casa que devuelve la bola por un canal.
+  para_que_sirve: Practicar el putt en la alfombra o en la oficina sin levantarse a buscar la bola. Para el principiante
+    y el jugador habitual.
+  como_se_usa:
+  - Se apoya en el piso o la alfombra de putt.
+  - Se tira el putt hacia la rampa.
+  - Si entra, la bola cae en el hoyo y vuelve sola por el canal lateral.
+  donde_y_cuando: En el living, la oficina o la alfombra de putt, en los días que no se puede ir a la cancha.
+  escenas:
+  - Alfombra de putt con la rampa, un putter y una bola en camino hacia la rampa.
+  - 'De cerca: la bola en la rampa y el canal de retorno a la vista.'
+  - Plano más abierto en el living, con la alfombra y el putter apoyado.
+  errores_a_evitar:
+  - 'Mostrarla en una repisa o una mesa: va en el piso.'
+  - Mostrarla en un green de verdad (es para casa).
+  - La bola flotando o atravesando la rampa.
+  uso_dificil_en_foto: true
+  uso_dificil_en_foto_motivo: 'El retorno de la bola es un movimiento: en un reel se entiende mucho mejor.'
+  publico: Golfista que practica putt en casa; regalo para el que está empezando.
+  ocasion: Todo el año; regalo de Navidad y Día del Padre.
+uso_dificil_en_foto: true
+listo_para_planificar: true
+estreno_desde: '2026-12-24'
+orden_estreno: 3
+giro_dir: productos/rampa-de-putt-con-retorno/fotos/giro
