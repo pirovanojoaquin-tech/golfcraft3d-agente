@@ -1147,7 +1147,8 @@ def slide_colores_fotos(items, titulo="Elegí tu color", subtitulo="10 colores d
     texto_bloque(d, (60, 60), titulo, ajustar_titulo(d, titulo, 960, 110, 76), c["texto"], 960, 1.1, centrado=True)
     texto_bloque(d, (60, 170), subtitulo, fuente(34, 500), _suave(c["texto"], c["fondo"]), 960, 1.2, centrado=True)
     n_ = min(len(items), 6)
-    cols = 3 if n_ != 4 else 2
+    # hasta 3 colores: una fila apaisada por color (los productos largos entran enteros); más: grilla
+    cols = 1 if n_ <= 3 else (2 if n_ == 4 else 3)
     filas = (n_ + cols - 1) // cols
     gap = 24
     cw = (960 - gap * (cols - 1)) // cols
@@ -1155,10 +1156,11 @@ def slide_colores_fotos(items, titulo="Elegí tu color", subtitulo="10 colores d
     for n, (foto, nombre) in enumerate(items[:6]):
         cx, cy = 60 + (n % cols) * (cw + gap), 250 + (n // cols) * (ch + gap)
         _sombra(im, (cx, cy, cx + cw, cy + ch), 26, 18, 70, (0, 10))
-        tarjeta = llenar(foto, (cw, ch), (0.5, 0.45))
+        tarjeta = llenar(foto, (cw, ch), (0.5, 0.5))
         im.paste(tarjeta, (cx, cy), _mascara_redondeada((cw, ch), 26))
         d = ImageDraw.Draw(im)
-        pastilla(d, (cx + cw / 2, cy + ch - 56), nombre.capitalize(), fuente(32, 800), acento,
+        pastilla(d, (cx + 40 + d.textlength(nombre.capitalize(), font=fuente(32, 800)) / 2 + 28, cy + ch - 84)
+                 if cols == 1 else (cx + cw / 2, cy + ch - 84), nombre.capitalize(), fuente(32, 800), acento,
                  combo("verde")["texto"], pad=(26, 12), centro=True)
     d.text((540, 1350 - 70), USUARIO, font=fuente(34, 700), fill=c["texto"], anchor="mm")
     return im.convert("RGB")

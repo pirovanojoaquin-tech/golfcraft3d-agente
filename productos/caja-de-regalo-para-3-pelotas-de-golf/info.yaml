@@ -119,5 +119,25 @@ tomas:
   angulo: 40
   giro: -10
   margen: 1.05
-  tam: [600, 1000]
+  tam: [1200, 460]
   con_extras: true
+ficha:
+  que_es: Una caja con tapa, cinta y moño en relieve para regalar 3 pelotas de golf.
+  para_que_sirve: Regalar pelotas ya envueltas y, después, guardar pelotas, tees y marcador en la bolsa o el auto.
+  como_se_usa:
+  - Se ponen 3 pelotas (y unos tees) en la base.
+  - Se cierra con la tapa que trae la cinta y el moño.
+  - Después de las fiestas se usa como caja para pelotas y tees.
+  donde_y_cuando: Bajo el árbol o en la mesa navideña para regalar; después en la bolsa o la guantera.
+  escenas:
+  - Mesa de madera con regalos y esferas, la caja abierta con las 3 pelotas y la tapa al lado.
+  - Vista de arriba en una mesa navideña (papel kraft, bastones de caramelo).
+  - Detalle de la caja abierta con una pelota afuera.
+  errores_a_evitar:
+  - Mostrarla vacía (siempre con las 3 pelotas).
+  - Mostrarla en un green.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Se entiende en una foto con la caja abierta.
+  publico: Quien regala a un golfista; regalo de último momento.
+  ocasion: Navidad, amigo invisible, cumpleaños.
+uso_dificil_en_foto: false

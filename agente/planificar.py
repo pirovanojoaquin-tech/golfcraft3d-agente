@@ -225,6 +225,39 @@ def validar_post(fecha, p, items):
               file=sys.stderr)
 
 
+def revisar_ficha(fecha, slug, items):
+    """Ficha del producto (AGENTE.md > Entender el producto): avisa si falta y, si el uso cuesta mostrarlo en fotos,
+    se fija que haya un reel con IA agendado cerca; si no, lo anota como pendiente (contenido/reels_ia_pendientes.json)
+    para hacerlo cuando haya créditos, y mientras tanto va el reel "en uso" gratis."""
+    import json
+    info = producto(slug)
+    ficha = info.get("ficha") or {}
+    if not ficha:
+        print(f"Aviso {fecha}: {slug} no tiene `ficha` en info.yaml (qué es, cómo se usa, escenas, errores a evitar). "
+              "Escribila antes de generar las tomas en uso.", file=sys.stderr)
+    if not info.get("tomas"):
+        print(f"Aviso {fecha}: {slug} no tiene `tomas` (fotos en uso por escena 3D). Armalas desde las `escenas` de la "
+              "ficha: python -m agente.en_uso <slug> --tomas", file=sys.stderr)
+    dificil = info.get("uso_dificil_en_foto", ficha.get("uso_dificil_en_foto"))
+    if not dificil:
+        return
+    import datetime as _dt
+    f0 = _dt.date.fromisoformat(fecha)
+    cerca = [i for i in items if i["tipo"] == "REEL" and i.get("producto") == slug and i.get("ia")
+             and abs((_dt.date.fromisoformat(i["fecha"]) - f0).days) <= 7]
+    if cerca:
+        return
+    ruta = RAIZ / "contenido" / "reels_ia_pendientes.json"
+    pend = json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else []
+    if not any(x["producto"] == slug for x in pend):
+        pend.append({"producto": slug, "desde": fecha, "motivo": ficha.get("uso_dificil_en_foto_motivo", ""),
+                     "estado": "pendiente de reel con IA"})
+        ruta.write_text(json.dumps(pend, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(f"Aviso {fecha}: {slug} cuesta mostrarlo en fotos: lleva reel con IA (con prioridad sobre los reels en uso). "
+          "Quedó en contenido/reels_ia_pendientes.json hasta que haya créditos; mientras, va el reel en uso gratis.",
+          file=sys.stderr)
+
+
 def temas_previos(items, fecha):
     """Temas de los posts anteriores a `fecha` (del calendario), del más viejo al más nuevo."""
     previos = sorted((i for i in items if i["id"].endswith("-post") and i["fecha"] < fecha and i.get("estilo")),
@@ -258,7 +291,7 @@ def procesar(plan, reemplazar=False, desde=None, hasta=None):
         if "post" in dia:
             p = dia["post"]
             validar_post(fecha, p, items)
-            producto(p["producto"])
+            revisar_ficha(fecha, p["producto"], items)
             rutas = []
             for n, s in enumerate(p["slides"], 1):
                 rutas.append(rel(disenio.guardar(render_slide(s, p.get("producto")), carpeta / f"post-{n}.jpg")))

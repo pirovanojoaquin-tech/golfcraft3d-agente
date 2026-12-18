@@ -114,7 +114,7 @@ tomas:
   angulo: 14
   giro: 30
   margen: 1.05
-  tam: [600, 1000]
+  tam: [1200, 460]
 - nombre: uso-4
   escena: pared
   params: {color_pared: '#7A1F22'}
@@ -122,3 +122,24 @@ tomas:
   angulo: 10
   giro: 28
   margen: 1.2
+ficha:
+  que_es: Un soporte que se atornilla a la pared y cuelga tres palos de golf por la cabeza.
+  para_que_sirve: Ordenar y lucir los palos favoritos (putter, hierros, wedges) en casa, en vez de tenerlos tirados en el placard o el baúl. Para el golfista habitual y como regalo.
+  como_se_usa:
+  - Se atornilla a la pared con 2 tornillos de 4 mm (agujeros avellanados).
+  - Se pasa el cuello del palo por la horquilla, con la varilla hacia abajo.
+  - La cabeza queda apoyada arriba de la horquilla y el palo cuelga derecho.
+  donde_y_cuando: En la pared del living, el escritorio, el garage o el rincón de golf de la casa, todo el año.
+  escenas:
+  - Pared de madera con el soporte negro y tres palos colgados (putter, hierro, wedge); tiene que verse que la cabeza apoya y la varilla cuelga.
+  - Pared pintada (crema o roja de fiestas) con el soporte en otro color, de cerca, mostrando las caras de los palos.
+  - Pared verde con zócalo y piso de madera, los palos enteros con los grips abajo (escala real en la casa).
+  errores_a_evitar:
+  - Mostrarlo apoyado en una mesa o en el piso: va atornillado a la pared.
+  - Palos de juguete o cabezas inventadas; las cabezas se ven del lado de la cara, no de espaldas.
+  - Palos acostados o colgados al revés (la cabeza siempre arriba).
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Se entiende en una foto fija con los palos colgados.
+  publico: Golfista habitual que quiere ordenar y lucir sus palos; regalo para el golfista de la casa.
+  ocasion: Todo el año; regalo de Navidad y Día del Padre.
+uso_dificil_en_foto: false

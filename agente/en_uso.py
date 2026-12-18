@@ -116,7 +116,16 @@ def render_toma(info, toma, color, destino, muestras=24, tam=(1080, 1350)):
 def generar_tomas(slug, muestras=24, solo=None, prueba=None):
     carpeta = RAIZ / "productos" / slug
     info = yaml.safe_load((carpeta / "info.yaml").read_text(encoding="utf-8"))
-    tomas = info.get("tomas") or sys.exit(f"{slug} no tiene `tomas` en info.yaml")
+    ficha = info.get("ficha") or {}
+    if not ficha:
+        print(f"Aviso: {slug} no tiene `ficha` (AGENTE.md > Entender el producto). Las tomas salen de sus `escenas`.",
+              file=sys.stderr)
+    tomas = info.get("tomas") or sys.exit(
+        f"{slug} no tiene `tomas` en info.yaml. Armalas con las escenas de la ficha:\n  - "
+        + "\n  - ".join(ficha.get("escenas") or ["(sin ficha)"])
+        + "\nY evitá:\n  - " + "\n  - ".join(ficha.get("errores_a_evitar") or ["-"]))
+    if ficha.get("errores_a_evitar") and not prueba:
+        print(f"{slug}: revisá que ninguna toma caiga en: " + "; ".join(ficha["errores_a_evitar"]))
     hechas = []
     for k, toma in enumerate(tomas):
         if solo and toma["nombre"] != solo:

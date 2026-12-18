@@ -298,9 +298,21 @@ para conservar las que tiene: `db` con reglas de escritura solo para editores y 
    - historias: `{tipo: foto, producto, foto: uso-1.jpg, titulo, ..., carpi: "frase"}` (o `pose: presenta`).
 5. **ML y web:** la 1ª foto de ML sigue en fondo blanco (exigencia de ML); la 2ª es la foto en uso y la 3ª otra toma en
    uso con Carpi señalando el producto (`fotos_ml.py > con_carpi`). La web abre cada tarjeta con la foto en uso y Carpi
-   presenta la tienda en el encabezado (`img/carpi/presenta.webp`).
+   presenta la tienda en la sección "Carpi presenta" (`img/carpi/presenta.webp`).
 6. **Control como cliente** antes de cerrar: hoja de contactos de cada día y `python -m agente.grilla <último día>`.
    Si en 2 segundos no se entiende qué es y para qué sirve, o el producto no se ve claro, rehacé la toma.
+7. **Las tomas salen de la ficha** (ver "Entender el producto antes de hacer nada"): cada toma de `info.yaml > tomas`
+   es una de las `escenas` de la ficha y ninguna cae en sus `errores_a_evitar` (`en_uso.py` los muestra al renderizar
+   y `planificar.py` avisa si falta la ficha o las tomas).
+8. **Uso difícil de mostrar en fotos → reel con IA (18/12/2026, pedido del dueño).** Al planificar un producto,
+   evaluá si su uso se entiende en imágenes fijas. Si es un mecanismo (algo que se mueve, se encastra, se aprieta o
+   se dispara: el recogepelotas que se aprieta, el dispensador que hace rodar la bola, el elevador de tees), anotá
+   `uso_dificil_en_foto: true` en `info.yaml` (y el motivo en `ficha > uso_dificil_en_foto_motivo`; si no,
+   `false` con el motivo) y sumale un **reel con IA** que muestre el uso en movimiento: clips con control de forma
+   (`clip_ia.py`, el producto no se deforma) y montaje de `edicion.py` / `reel_ia.py`, con Carpi usándolo si se
+   puede. Ese reel tiene **prioridad en el calendario sobre los reels "en uso" comunes** (en la entrada del
+   calendario: `ia: true`). Si no hay créditos, `planificar.py` lo anota solo en `contenido/reels_ia_pendientes.json`
+   ("pendiente de reel con IA", ElevenLabs se renueva el 30/12) y mientras tanto va el reel "en uso" gratis.
 
 ## Precio mínimo (17/12/2026, pedido del dueño, OBLIGATORIO)
 

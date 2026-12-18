@@ -126,5 +126,25 @@ tomas:
   angulo: 4
   giro: -12
   margen: 1.0
-  tam: [600, 1000]
+  tam: [1200, 460]
   con_extras: true
+ficha:
+  que_es: Un gorrito de Papá Noel que se calza a presión en cualquier pelota de golf, con argolla para colgar.
+  para_que_sirve: Convertir la pelota especial (hoyo en uno, un torneo) en un adorno para el árbol de Navidad; regalo con la pelota adentro.
+  como_se_usa:
+  - Se elige la pelota especial.
+  - Se calza a presión en el gorro.
+  - Se cuelga del árbol con un hilo por la argolla.
+  donde_y_cuando: Colgado de una rama del árbol de Navidad, en diciembre.
+  escenas:
+  - Colgado de una rama de pino con lucecitas desenfocadas atrás y otras esferas.
+  - Apoyado en la mesa junto a una pelota y un regalo (para regalar).
+  - Detalle colgado de cerca, en otro color.
+  errores_a_evitar:
+  - Mostrarlo en un green o en la bolsa de golf.
+  - Sin la pelota adentro, o flotando sin hilo.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Colgado del árbol se entiende en una foto.
+  publico: Familias golfistas; regalo de Navidad.
+  ocasion: Navidad.
+uso_dificil_en_foto: false

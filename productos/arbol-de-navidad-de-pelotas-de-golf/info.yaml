@@ -130,5 +130,24 @@ tomas:
   angulo: 10
   giro: -15
   margen: 1.1
-  tam: [600, 1000]
+  tam: [1200, 460]
   con_extras: true
+ficha:
+  que_es: Un exhibidor con forma de pino de Navidad para 10 pelotas de golf (4-3-2-1), con estrella y bolitas de color.
+  para_que_sirve: Lucir las pelotas de colección (canchas, torneos, hoyo en uno) como adorno navideño y, el resto del año, como exhibidor.
+  como_se_usa:
+  - Se apoya parado sobre una mesa, repisa o escritorio.
+  - Se colocan las 10 pelotas en los huecos, de 4 abajo a 1 arriba.
+  donde_y_cuando: En la mesa navideña, la repisa o el escritorio, en diciembre y todo el año como exhibidor.
+  escenas:
+  - Mesa de madera con regalos, esferas y lucecitas desenfocadas atrás, el árbol con las 10 pelotas en el centro.
+  - Detalle de las pelotas y la estrella.
+  - Repisa clara con velas y adornos rojos y dorados (decoración de la casa).
+  errores_a_evitar:
+  - Mostrarlo en un green o en una cancha (es decoración de la casa).
+  - Mostrarlo vacío o con pelotas de otro tamaño.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Es decoración estática; se entiende en una foto.
+  publico: El golfista que colecciona pelotas; regalo de Navidad.
+  ocasion: Navidad y fiestas; el resto del año, exhibidor.
+uso_dificil_en_foto: false

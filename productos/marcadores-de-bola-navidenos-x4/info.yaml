@@ -70,7 +70,7 @@ palabra: "FIESTAS"
 tomas:
 - nombre: uso-1
   escena: alfombra
-  params: {putter: [60, 40], pelotas_sueltas: [], desplazar: [0.15, 0.2], fstop: 2.0, ancho_alfombra_mm: 3000}
+  params: {textura: fondos/green-cenital.jpg, ancho_textura_mm: 600, putter: [60, 40], pelotas_sueltas: [], desplazar: [0.15, 0.2], fstop: 2.0, ancho_alfombra_mm: 3000}
   color: rojo
   angulo: 22
   giro: -20
@@ -90,19 +90,39 @@ tomas:
   con_extras: true
 - nombre: uso-3
   escena: alfombra
-  params: {putter: false, pelotas_sueltas: [], desplazar: [-0.2, 0.1], fstop: 1.6, ancho_alfombra_mm: 3000,
-           encuadre_mm: [-45, 0, 8, 60, 40, 20]}
+  params: {textura: fondos/green-cenital.jpg, ancho_textura_mm: 600, putter: false, pelotas_sueltas: [], desplazar: [-0.2, 0.1], fstop: 1.6, ancho_alfombra_mm: 3000,
+           encuadre_mm: [-30, 0, 10, 90, 60, 30]}
   color: rojo
-  angulo: 18
+  angulo: 32
   giro: -10
   margen: 1.0
   con_extras: true
 - nombre: colores
   escena: alfombra
-  params: {putter: false, pelotas_sueltas: [], desplazar: [0.1, 0.0], fstop: 2.0, ancho_alfombra_mm: 3000}
+  params: {textura: fondos/green-cenital.jpg, ancho_textura_mm: 600, putter: false, pelotas_sueltas: [], desplazar: [0.1, 0.0], fstop: 2.0, ancho_alfombra_mm: 3000}
   colores: [rojo, verde, azul]
   angulo: 30
   giro: -20
   margen: 1.05
-  tam: [600, 1000]
+  tam: [1200, 460]
   con_extras: true
+ficha:
+  que_es: Un pack de 4 marcadores de bola de 25 mm con copo, estrella, pino y campana en relieve, en dos colores.
+  para_que_sirve: Marcar la posición de la bola en el green antes de levantarla, con un marcador lindo que no se pierde; regalo chico para el amigo invisible del club.
+  como_se_usa:
+  - En el green, se apoya el marcador justo detrás de la bola.
+  - Se levanta la bola para limpiarla o despejar la línea.
+  - Se vuelve a poner la bola delante del marcador y se levanta el marcador.
+  donde_y_cuando: En el green, en cada hoyo; para regalar en el club en las fiestas.
+  escenas:
+  - Green con la bola, los marcadores detrás y un putter cerca.
+  - Mesa navideña vista de arriba con la bola y los 4 marcadores (para regalar).
+  - Detalle bajo, a ras del pasto, del marcador detrás de la bola.
+  errores_a_evitar:
+  - Marcadores parados o colgados (van apoyados planos en el pasto).
+  - Que se vean chiquitos al lado de la bola sin que se lea el motivo.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Se entiende en una foto con la bola en el green.
+  publico: Cualquier golfista; regalo chico de amigo invisible.
+  ocasion: Navidad y fiestas; todo el año en otros motivos.
+uso_dificil_en_foto: false

@@ -70,7 +70,7 @@ palabra: "RITMO"
 tomas:
 - nombre: uso-1
   escena: alfombra
-  params: {piso: fondos/madera-oscura.jpg, putter: [-235, -70], pelotas_sueltas: [[-60, -190]], desplazar: [0.25, 0.1], fstop: 2.8}
+  params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_textura_mm: 700, piso: fondos/madera-oscura.jpg, putter: [-235, -70], pelotas_sueltas: [[-60, -190]], desplazar: [0.25, 0.1], fstop: 2.8}
   color: blanco
   angulo: 26
   giro: -30
@@ -78,7 +78,7 @@ tomas:
   con_extras: true
 - nombre: uso-2
   escena: alfombra
-  params: {piso: fondos/madera-oscura.jpg, putter: [-215, -62], pelotas_sueltas: [], desplazar: [0.3, -0.2], fstop: 2.4, encuadre_mm: [-110, -40, 30, 190, 120, 80]}
+  params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_textura_mm: 700, piso: fondos/madera-oscura.jpg, putter: [-215, -62], pelotas_sueltas: [], desplazar: [0.3, -0.2], fstop: 2.4, encuadre_mm: [-110, -40, 30, 190, 120, 80]}
   color: blanco
   angulo: 34
   giro: -40
@@ -86,7 +86,7 @@ tomas:
   con_extras: true
 - nombre: uso-3
   escena: alfombra
-  params: {piso: fondos/madera-oscura.jpg, putter: [-235, -70], pelotas_sueltas: [[-40, -170], [90, -230]], desplazar: [-0.2, 0.3], fstop: 5.6}
+  params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_textura_mm: 700, piso: fondos/madera-oscura.jpg, putter: [-235, -70], pelotas_sueltas: [[-40, -170], [90, -230]], desplazar: [-0.2, 0.3], fstop: 5.6}
   color: blanco
   angulo: 62
   giro: 8
@@ -94,10 +94,31 @@ tomas:
   con_extras: true
 - nombre: colores
   escena: alfombra
-  params: {piso: fondos/madera-oscura.jpg, putter: false, pelotas_sueltas: [], desplazar: [0.1, 0.0], fstop: 2.8}
+  params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_textura_mm: 700, piso: fondos/madera-oscura.jpg, putter: false, pelotas_sueltas: [], desplazar: [0.1, 0.0], fstop: 2.8}
   colores: [blanco, verde, negro]
   angulo: 30
   giro: -28
   margen: 1.05
-  tam: [600, 1000]
+  tam: [1200, 460]
   con_extras: true
+ficha:
+  que_es: Una rampa con canaleta para 5 pelotas que las hace rodar solas hasta un bolsillo abierto adelante.
+  para_que_sirve: Practicar putts seguidos sin agacharse a buscar y acomodar cada pelota. Para el que practica en la alfombra de casa o en el putting green.
+  como_se_usa:
+  - Se cargan 5 pelotas por atrás.
+  - Ruedan por la rampa y la primera queda frenada en el bolsillo de adelante.
+  - Con la punta del putter se saca la pelota del bolsillo y se patea; la siguiente baja sola.
+  donde_y_cuando: Sobre la alfombra de putt del living o en el putting green, durante la práctica.
+  escenas:
+  - Alfombra de putt en el living con el putter sacando la pelota del bolsillo y otra pelota rodando adelante.
+  - Detalle del bolsillo con la punta del putter tocando la pelota.
+  - Vista de arriba de la alfombra con el dispensador, el putter y pelotas camino al hoyo.
+  errores_a_evitar:
+  - Mostrarlo en el piso de un living sin alfombra ni putter (no se entiende qué es).
+  - Que flote o quede chiquito en la foto.
+  - Pelotas fuera de la rampa o la rampa vacía.
+  uso_dificil_en_foto: true
+  uso_dificil_en_foto_motivo: Es un mecanismo (las pelotas ruedan solas hasta el bolsillo); en una foto fija no se ve el movimiento. Lleva reel con IA (pendiente hasta que se renueven los créditos el 30/12).
+  publico: Golfista que practica putt en casa; regalo para el que entrena.
+  ocasion: Vacaciones y fiestas (edición bastón de caramelo), todo el año en otros colores.
+uso_dificil_en_foto: true
