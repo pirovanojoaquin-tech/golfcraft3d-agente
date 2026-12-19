@@ -489,6 +489,20 @@ Vale para los modelos de terceros y para los diseños propios. No cambies nada d
 - Descartá lo que sea solo lindo, lo que necesite piezas que no imprimimos (resortes, imanes, electrónica)
   salvo que sean muy comunes, y lo que ya tengamos parecido en `productos/`.
 
+## Marcadores de bola a medida, tipo plantilla para dibujar (19/12/2026, aprendido de un pedido)
+
+Cuando un cliente pide un marcador con base para dibujar un logo, letras o una copa en su pelota:
+- **La bola tiene que poder entrar.** Si la base la sostiene hundida y el arco la cubre, dejá un canal abierto
+  hacia atrás a la altura del asiento, así entra rodando. Que el canal suba 1-2 mm hacia afuera, para que la bola
+  no se salga sola. Holgura del arco: **1,5 mm** alrededor de la bola de 42,67 mm, porque el arco impreso queda
+  más cerrado. Comprobá en un corte de costado que la bola no choca en ningún punto del recorrido.
+- **El dibujo tiene que dejar pasar un fibrón:** ningún trazo de menos de **2,6 mm**. Alrededor del dibujo hacé un
+  rebaje para que el arco quede de **1,4 mm** de espesor y la punta llegue a la bola.
+- Plantilla sin islas: en las letras con huecos (D, O, B, P, A, R, Q) va un puente de 1,4 mm solo en la letra
+  que lo necesita. En dibujos como las asas de una copa, dejá un corte para que el centro quede unido.
+- Pedile al dueño que **imprima uno de prueba** con una pelota antes de hacer el resto. Los datos del cliente
+  nunca van al repo: los archivos del pedido quedan fuera de él.
+
 ## Elegir los colores de cada producto (18/12/2026, pedido del dueño, OBLIGATORIO)
 
 El verde es el color de la MARCA (logo, fondos, Carpi), no el color por defecto de los productos. Si todo sale
