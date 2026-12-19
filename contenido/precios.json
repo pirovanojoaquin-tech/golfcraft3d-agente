@@ -1,0 +1,238 @@
+{
+  "inflacion_aplicada_hasta": "2026-10",
+  "historial": [
+    {
+      "fecha": "2026-12-19",
+      "cambios": [],
+      "filamento_ml": {
+        "mediana": null,
+        "avisos": 0
+      },
+      "inflacion": [
+        [
+          "2026-08",
+          0.016592064235202875
+        ],
+        [
+          "2026-09",
+          0.01933610203208236
+        ],
+        [
+          "2026-10",
+          0.021717917926959984
+        ]
+      ],
+      "resultado": "actualizado",
+      "motivos": [
+        "suba pedida por el dueño: mínimo $7.000 y $1.500 fijos por producto (packaging, luz, tiempo)"
+      ],
+      "filamento_kg": [
+        40000,
+        40000
+      ],
+      "montos": [
+        {
+          "ganancia_minima": 5000,
+          "ganancia_minima_entrada": 2000,
+          "precio_minimo_unidad": 5000,
+          "envio_estimado": 9000
+        },
+        {
+          "ganancia_minima": 5000,
+          "ganancia_minima_entrada": 2000,
+          "precio_minimo_unidad": 5000,
+          "envio_estimado": 9000
+        }
+      ],
+      "ig": 46,
+      "ml": 42,
+      "errores_ml": 1,
+      "detalle_ig": {
+        "adaptador-de-varilla-para-el-grip": [
+          5000,
+          7000
+        ],
+        "anillo-de-precision-para-el-putt": [
+          5000,
+          7000
+        ],
+        "arbol-de-navidad-de-pelotas-de-golf": [
+          30200,
+          31700
+        ],
+        "arco-de-putting": [
+          5000,
+          7000
+        ],
+        "arreglapiques-con-marcador": [
+          5000,
+          7000
+        ],
+        "caja-de-regalo-para-3-pelotas-de-golf": [
+          13900,
+          15400
+        ],
+        "clip-de-gorra-para-tee": [
+          5000,
+          7000
+        ],
+        "conos-de-distancia-para-putt-x5": [
+          5000,
+          7000
+        ],
+        "cuenco-green": [
+          13800,
+          15300
+        ],
+        "devolucion-de-bola-para-el-putt": [
+          31000,
+          32500
+        ],
+        "dispensador-de-pelotas-para-practicar-putt": [
+          13500,
+          15000
+        ],
+        "entrenador-de-alineacion-zwing": [
+          40600,
+          42100
+        ],
+        "entrenador-de-presion-para-el-putt": [
+          8100,
+          9600
+        ],
+        "estuche-de-cartas-con-cierre": [
+          13300,
+          14800
+        ],
+        "etiqueta-de-bolsa-con-tu-nombre": [
+          5000,
+          7000
+        ],
+        "exhibidor-de-pared-para-12-pelotas": [
+          18300,
+          19800
+        ],
+        "exhibidor-hoyo-en-uno-con-tu-nombre": [
+          7200,
+          8700
+        ],
+        "exhibidor-modular-de-pelotas": [
+          18100,
+          19600
+        ],
+        "gorro-de-papa-noel-para-tu-pelota-de-golf": [
+          5000,
+          7000
+        ],
+        "guia-de-agarre-para-el-palo": [
+          5000,
+          7000
+        ],
+        "lapicero-bolsa-de-golf-clasica": [
+          15300,
+          16800
+        ],
+        "lapicero-bolsa-de-golf-compacta": [
+          5000,
+          7000
+        ],
+        "maceta-pelota-de-golf": [
+          14200,
+          15700
+        ],
+        "marcador-de-bola": [
+          5000,
+          7000
+        ],
+        "marcador-de-linea-para-pelota": [
+          5000,
+          7000
+        ],
+        "marcadores-de-bola-con-tu-inicial-x4": [
+          5000,
+          7000
+        ],
+        "marcadores-de-bola-navidenos-x4": [
+          5000,
+          7000
+        ],
+        "mini-hoyo-de-golf-de-escritorio": [
+          9300,
+          9600
+        ],
+        "pack-de-8-tees-de-golf": [
+          5000,
+          7000
+        ],
+        "pelota-de-golf-con-compartimento-secreto": [
+          5000,
+          7000
+        ],
+        "porta-guante-de-golf": [
+          5000,
+          7000
+        ],
+        "porta-pelota-y-tees-para-la-bolsa": [
+          5000,
+          7000
+        ],
+        "portabebidas-bolsa-de-golf": [
+          19900,
+          21400
+        ],
+        "portabebidas-pelota-con-asa": [
+          32600,
+          34100
+        ],
+        "posa-palos-para-el-green": [
+          5000,
+          7000
+        ],
+        "rampa-de-putt-con-retorno": [
+          39000,
+          40500
+        ],
+        "recogepelotas-para-el-putter": [
+          5000,
+          7000
+        ],
+        "regulador-de-altura-de-tee": [
+          5000,
+          7000
+        ],
+        "riel-de-golpe-para-el-putt": [
+          5000,
+          7000
+        ],
+        "soporte-de-alineacion-para-launch-monitor": [
+          6600,
+          8100
+        ],
+        "soporte-de-celular-caddie": [
+          9500,
+          11000
+        ],
+        "soporte-de-celular-para-varilla": [
+          5000,
+          7000
+        ],
+        "soporte-de-pared-para-3-palos": [
+          6200,
+          7700
+        ],
+        "soporte-de-plano-de-swing": [
+          5000,
+          7000
+        ],
+        "trofeo-de-golf": [
+          27600,
+          29100
+        ],
+        "union-en-t-para-varillas-de-alineacion": [
+          5000,
+          7000
+        ]
+      }
+    }
+  ]
+}
