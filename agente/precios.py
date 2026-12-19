@@ -178,6 +178,20 @@ def recalcular_filas(filas, precio_unidad_ig, gramos, kg, cfg):
     return nuevas
 
 
+def escalar_filas(filas, factor, gramos, kg):
+    """Mismas filas de ML con el precio multiplicado por `factor` (redondeado hacia arriba a la centena)."""
+    nuevas = []
+    for f in filas:
+        n = f["pack"]
+        precio = int(math.ceil(f["precio"] * factor / 100) * 100)
+        tasa = f["comision"] / f["precio"] if f.get("precio") else 0.15
+        fil = gramos * kg / 1000 * n
+        com = precio * tasa
+        nuevas.append({**f, "precio": precio, "comision": round(com), "filamento": round(fil),
+                       "ganancia": round(precio - com - f["envio"] - fil)})
+    return nuevas
+
+
 def editar_yaml(ruta, cambios):
     """Cambia `clave: valor` en el YAML sin perder los comentarios."""
     texto = ruta.read_text(encoding="utf-8")
@@ -311,7 +325,13 @@ def actualizar(simular=False, repreciar=False):
             continue
         info = yaml.safe_load(info_path.read_text(encoding="utf-8"))
         precio_unidad = cambios_ig.get(slug, (0, info.get("precio") or 0))[1]
-        filas = recalcular_filas(p["calculo"], precio_unidad, info["gramos"], kg_nuevo, cfg_nuevo)
+        if repreciar:
+            # Suba del dueño: los avisos de ML suben en la MISMA proporción que el precio de IG de ese producto
+            # (no con la fórmula IG x2 x pack, que dispararía los packs grandes: x10 de $12.800 a $119.000).
+            viejo_ig, nuevo_ig = cambios_ig.get(slug, (info.get("precio") or 1, info.get("precio") or 1))[:2]
+            filas = escalar_filas(p["calculo"], nuevo_ig / viejo_ig, info["gramos"], kg_nuevo)
+        else:
+            filas = recalcular_filas(p["calculo"], precio_unidad, info["gramos"], kg_nuevo, cfg_nuevo)
         avisos = [(p["pack"], p.get("item_id"), cfg_nuevo["ganancia_minima"], None)]
         if (p.get("entrada") or {}).get("item_id"):
             avisos.append((p["entrada"]["pack"], p["entrada"]["item_id"], cfg_nuevo.get("ganancia_minima_entrada", 2000), "entrada"))
