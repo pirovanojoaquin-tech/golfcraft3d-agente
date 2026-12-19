@@ -1792,10 +1792,10 @@
     },
     "dispensador-de-pelotas-para-practicar-putt": {
       "codigo": 31,
-      "estado": "propuesto",
+      "estado": "publicado",
       "pack": 1,
-      "categoria": "MLA1347",
-      "categoria_nombre": "Golf > Otros",
+      "categoria": "MLA2549",
+      "categoria_nombre": "Golf > Palos y Sets > Putters",
       "calculo": [
         {
           "pack": 1,
@@ -1840,7 +1840,11 @@
       ],
       "referencia": null,
       "envio_estimado": [],
-      "fecha": "2026-12-19"
+      "fecha": "2026-12-19",
+      "sha_fotos": "af1aa8acc557a9f3da40549385927b49d416612a",
+      "item_id": "MLA2413236157",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-2413236157-dispensador-pelotas-golf-practica-putt-alfombra-putting-blanco-_JM",
+      "status_ml": "paused"
     }
   }
 }
