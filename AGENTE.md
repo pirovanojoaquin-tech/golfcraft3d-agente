@@ -845,6 +845,16 @@ Al menos 1 de las 3 historias del día tiene que ser de producto.
 
 ## Reels en uso (desde 17/12/2026, pedido del dueño) — reemplaza el reel del producto girando
 
+> **Pedido del dueño (19/12/2026), MANDA SOBRE TODO LO DE ABAJO: desde ahora TODOS los reels son con Carpi,
+> hablando y con animación.** Carpi en cámara, la boca sincronizada con su voz (lip-sync con IA, ver "Mascota
+> Carpi") y en movimiento (gestos, caminando, usando el producto). Ya no se publican reels "en uso" sin Carpi:
+> la escena en uso y el render del producto quedan solo como tramo dentro del reel de Carpi (y en el cierre).
+> Los reels ya hechos y agendados (19/12 y 21/12) quedan como están.
+> **Si no hay créditos para la voz + el lip-sync, NO se publica un reel sin Carpi:** se saltea el turno del
+> reel (el feed sigue con carruseles e historias) y se avisa por Telegram cuántos créditos faltan. Planificá
+> los reels según los créditos del mes (`contenido/creditos.json`): mejor menos reels y todos con Carpi
+> hablando que muchos sin él. Cuando el dueño active la prueba de Higgsfield, priorizá ahí estos reels.
+
 El dueño quiere el producto **en situación de uso**, no girando sobre su eje, y **un reel cada día y medio**
 (4-5 por semana) para ponerle plata a la publicidad. Cada reel (15-25 s, vertical) cuenta problema → solución:
 
