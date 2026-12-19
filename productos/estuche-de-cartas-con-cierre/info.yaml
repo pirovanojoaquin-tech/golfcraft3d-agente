@@ -1,6 +1,7 @@
 nombre: Estuche para cartas con cierre
-descripcion: Estuche rígido con tapa, separador interno y dos trabas de cierre para guardar mazos de cartas (juegos
-  de cartas de golf, truco o póker) sin que se abran en el bolso. Diseño original de mteomarch, con permiso.
+descripcion: Estuche rígido con tapa, separador interno y dos trabas de cierre para
+  guardar mazos de cartas (juegos de cartas de golf, truco o póker) sin que se abran
+  en el bolso. Diseño original de mteomarch, con permiso.
 personalizable: Color a elección (10 colores de PLA)
 precio: 14800
 gramos: 110.2
@@ -17,7 +18,8 @@ diseno: estuche-de-cartas-con-cierre
 autor: mteomarch
 autor_original: mteomarch
 titulo_original: Card Box - SnapLock
-licencia: Permiso del autor para vender impresiones (informado por el dueño el 18/12/2026; comprobante pendiente)
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 18/12/2026;
+  comprobante pendiente)
 mencion: Diseño original de mteomarch, con permiso.
 sin_3d: true
 printables_id: null
@@ -38,23 +40,25 @@ piezas:
 - archivo: cierre-izquierdo.stl
   ruta: disenos/estuche-de-cartas-con-cierre/modelo-privado/cierre-izquierdo.stl
   gramos: 1.9
-  origen_boveda: Modelos con permiso/04 - Estuche de cartas con cierre/04 - Cierre izquierdo.stl
+  origen_boveda: Modelos con permiso/04 - Estuche de cartas con cierre/04 - Cierre
+    izquierdo.stl
 - archivo: cierre-derecho.stl
   ruta: disenos/estuche-de-cartas-con-cierre/modelo-privado/cierre-derecho.stl
   gramos: 1.9
-  origen_boveda: Modelos con permiso/04 - Estuche de cartas con cierre/05 - Cierre derecho.stl
+  origen_boveda: Modelos con permiso/04 - Estuche de cartas con cierre/05 - Cierre
+    derecho.stl
 armado: Base, tapa, separador y 2 trabas que se encastran a presión (sin tornillos).
 escala: null
 reel: false
 ml_titulo: Caja Estuche Para Cartas Con Traba Separador Juego Golf
-problema: Las cartas del juego de golf de mesa se pierden y la caja de cartón se rompe; este estuche las guarda
-  con separador y dos trabas.
+problema: Las cartas del juego de golf de mesa se pierden y la caja de cartón se rompe;
+  este estuche las guarda con separador y dos trabas.
 palabra: CARTAS
 categoria: accesorio
 ficha:
   que_es: Un estuche rígido para mazos de cartas, con tapa, separador y dos trabas.
-  para_que_sirve: Guardar los mazos del juego de cartas de golf (o cualquier mazo) sin que se doblen ni se pierdan,
-    y llevarlos en el bolso.
+  para_que_sirve: Guardar los mazos del juego de cartas de golf (o cualquier mazo)
+    sin que se doblen ni se pierdan, y llevarlos en el bolso.
   como_se_usa:
   - Se ponen los mazos en la base, uno a cada lado del separador.
   - Se pone la tapa.
@@ -166,3 +170,14 @@ tomas:
   - 1200
   - 460
 modelo_vista: disenos/estuche-de-cartas-con-cierre/modelo-privado/vista.stl
+medidas_mm:
+  largo: 102
+  ancho: 93
+  alto: 58
+colores_png:
+- negro
+- rojo
+- blanco
+- azul
+- verde
+- amarillo

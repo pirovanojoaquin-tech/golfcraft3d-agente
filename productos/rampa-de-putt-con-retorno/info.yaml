@@ -2,10 +2,10 @@ nombre: Rampa de putt con retorno de bola
 descripcion: 'Hoyo de práctica de putt para la alfombra o el piso de casa: la bola sube la rampa, cae en el hoyo
   y vuelve rodando por el canal hacia vos. Sin pilas ni piezas extra. Diseño original de Max Perlov, con permiso.'
 personalizable: Color a elección (10 colores de PLA)
-precio: 40500
+precio: 39000
 gramos: 324.2
 tiempo: 10 h 20 min
-colores: &id001
+colores:
 - blanco
 - negro
 - rojo
@@ -69,19 +69,19 @@ tomas:
   params:
     textura: fondos/pasto-sintetico-cenital.jpg
     piso: fondos/madera-clara.jpg
-    ancho_alfombra_mm: 700
+    ancho_alfombra_mm: 650
     putter: false
     pelotas_sueltas:
-    - - -12
-      - -260
-    - - 48
-      - -75
-      - 2.8
-    fstop: 5.0
+    - - -10
+      - -170
+    - - 45
+      - -40
+      - 6.6
+    fstop: 3.2
   color: blanco
-  angulo: 20
-  giro: -28
-  margen: 1.35
+  angulo: 28
+  giro: -42
+  margen: 1.2
 - nombre: uso-2
   escena: alfombra
   params:
@@ -103,23 +103,21 @@ tomas:
 - nombre: uso-3
   escena: alfombra
   params:
-    textura: fondos/pasto-sintetico-cenital.jpg
+    textura: fondos/hoyo-cenital.jpg
     piso: fondos/madera-oscura.jpg
-    ancho_alfombra_mm: 700
-    putter:
-    - -140
-    - -520
+    ancho_alfombra_mm: 650
+    putter: false
     pelotas_sueltas:
-    - - -20
-      - -330
+    - - -15
+      - -150
     - - 50
       - -120
       - 0.5
-    fstop: 6.0
+    fstop: 3.0
   color: negro
-  angulo: 12
-  giro: -12
-  margen: 2.6
+  angulo: 22
+  giro: 25
+  margen: 1.3
 - nombre: colores
   escena: alfombra
   params:
@@ -130,7 +128,10 @@ tomas:
     - - -12
       - -170
     fstop: 4.0
-  colores: *id001
+  colores:
+  - blanco
+  - negro
+  - rojo
   angulo: 26
   giro: -30
   margen: 1.25
@@ -138,3 +139,14 @@ tomas:
   - 1200
   - 460
 modelo_vista: disenos/rampa-de-putt-con-retorno/modelo-privado/vista.stl
+medidas_mm:
+  largo: 200
+  ancho: 164
+  alto: 90
+colores_png:
+- blanco
+- negro
+- rojo
+- azul
+- verde
+- amarillo
