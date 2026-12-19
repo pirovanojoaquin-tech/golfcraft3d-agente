@@ -2815,7 +2815,7 @@
       "contenido/media/2026-12-19/reel.mp4"
     ],
     "caption": "Les presentamos a Carpi, el carpincho golfista de GolfCraft3D 🏌️\n\nCarpi nunca se apura: para él, el swing se hace con calma. Lo que no le gusta nada es agacharse 50 veces por ronda a buscar la bola. Por eso le pusimos el recogepelotas en la punta del putter: apoyás, apretás y la bola sube sola.\n\nDiseño exclusivo GolfCraft3D, en tu color.\n#golf #carpincho #putter #golfargentina\n#impresion3d #golfcraft3d #mascota",
-    "estado": "pendiente",
+    "estado": "publicado",
     "mascota": "carpi",
     "ambiente": "green-atardecer",
     "musica": "carefree",
@@ -2825,7 +2825,9 @@
       "movimiento": "push_in",
       "textos": "caja",
       "ritmo": "medio"
-    }
+    },
+    "ig_media_id": "17981973675176962",
+    "publicado_en": "2026-12-19T19:13:46-03:00"
   },
   {
     "id": "2026-12-19-historia-3",
