@@ -1,0 +1,199 @@
+# Guiones de los reels de Carpi para la prueba de Higgsfield (19/12/2026). Cómo se arman: LEEME.md.
+# Cada reel: unos 18 a 22 s. Carpi habla tranquilo, voseo, nunca se apura. Remate: "El swing se hace con calma."
+# tipos de plano: carpi_habla (Intone, lip-sync) · carpi_accion (Seedance omni, sin audio) · producto_real (foto
+# real con zoom suave, ffmpeg). En carpi_accion el producto puede aparecer, pero el plano exacto es el producto_real.
+carpi: assets/mascota/referencias-3d/carpi-tres-cuartos.png
+carpi_frente: assets/mascota/referencias-3d/carpi-frente.png
+hoja: assets/mascota/carpi-hoja-de-diseno.jpg
+voz_muestras:
+  - assets/mascota/voz/carpi-muestra.mp3
+  - assets/mascota/reels/2026-12-21-soporte-navidad/voz.mp3
+
+reels:
+  # ---------- Colección Golf (salen desde el 24/12, uno por día) ----------
+  - prioridad: 1
+    producto: soporte-de-celular-caddie
+    fecha_sugerida: 2026-12-24
+    ambiente: escritorio-tarde
+    gancho: "¿Mirás tu swing con el celu en la mano?"
+    narracion: "Grabé mi swing... y para verlo tenía que sostener el celu con una mano y el mate con la otra. [pause] No da. Así que ahora lo apoyo en el Caddie: queda parado, inclinado, y lo miro tranqui. [pause] El swing se hace con calma."
+    planos:
+      - {tipo: carpi_habla, dur: 5, lugar: "escritorio de madera en un living cálido, luz de tarde", dice: "Grabé mi swing... y para verlo tenía que sostener el celu con una mano y el mate con la otra."}
+      - {tipo: carpi_habla, dur: 2, lugar: "mismo escritorio, plano más cerrado, Carpi niega con la cabeza", dice: "No da."}
+      - {tipo: producto_real, dur: 3.5, imagen: productos/soporte-de-celular-caddie/fotos/uso-1.jpg, texto: "Soporte de celular Caddie"}
+      - {tipo: carpi_accion, dur: 4, prompt: "Carpi, sentado al escritorio, mira tranquilo un celular parado en un soporte blanco con forma de bolsa de golf y asiente sonriendo, mate en la mano", imagenes: [productos/soporte-de-celular-caddie/fotos/uso-2.jpg], dice: "Así que ahora lo apoyo en el Caddie: queda parado, inclinado, y lo miro tranqui."}
+      - {tipo: producto_real, dur: 2.5, imagen: productos/soporte-de-celular-caddie/fotos/colores-negro.jpg, texto: "Blanco, negro o rojo"}
+      - {tipo: carpi_habla, dur: 3, lugar: "mismo escritorio, Carpi mira a cámara", dice: "El swing se hace con calma."}
+
+  - prioridad: 2
+    producto: portabebidas-bolsa-de-golf
+    fecha_sugerida: 2026-12-25
+    ambiente: patio-verano-navidad
+    gancho: "¿La lata se te calienta en la mano?"
+    narracion: "Navidad, cuarenta grados... y la lata se me calienta en la mano antes del brindis. [sighs] Por eso uso el portalatas con forma de bolsa de golf. La agarrás del asa, no moja la mesa, y queda divino en el quincho. [pause] El swing se hace con calma."
+    planos:
+      - {tipo: carpi_habla, dur: 5.5, lugar: "patio con quincho, guirnaldas de Navidad, mucho sol de verano", dice: "Navidad, cuarenta grados... y la lata se me calienta en la mano antes del brindis."}
+      - {tipo: producto_real, dur: 3.5, imagen: productos/portabebidas-bolsa-de-golf/fotos/uso-1.jpg, texto: "Portalatas bolsa de golf"}
+      - {tipo: carpi_accion, dur: 4.5, prompt: "Carpi levanta un portalatas blanco con forma de bolsa de golf agarrándolo del asa y brinda tranquilo, patio con guirnaldas navideñas", imagenes: [productos/portabebidas-bolsa-de-golf/fotos/uso-2.jpg], dice: "Por eso uso el portalatas con forma de bolsa de golf. La agarrás del asa, no moja la mesa..."}
+      - {tipo: producto_real, dur: 2.5, imagen: productos/portabebidas-bolsa-de-golf/fotos/colores-rojo.jpg, texto: "Regalo para el golfista"}
+      - {tipo: carpi_habla, dur: 3.5, lugar: "mismo patio, Carpi sonríe a cámara", dice: "...y queda divino en el quincho. El swing se hace con calma."}
+
+  - prioridad: 1
+    producto: rampa-de-putt-con-retorno
+    fecha_sugerida: 2026-12-26
+    ambiente: living-alfombra-putt
+    gancho: "¿Practicás putt y te pasás la tarde buscando la bola?"
+    narracion: "Practico putt en el living... y me paso más tiempo buscando la bola debajo del sillón que pateando. [pause] Con la rampa de retorno, embocás... y la bola vuelve sola. Vos solo te preocupás por el putt. [pause] El swing se hace con calma."
+    planos:
+      - {tipo: carpi_habla, dur: 5.5, lugar: "living con una alfombra de putt verde en el piso, Carpi con un putter", dice: "Practico putt en el living... y me paso más tiempo buscando la bola debajo del sillón que pateando."}
+      - {tipo: carpi_accion, dur: 4, prompt: "Carpi patea suave con el putter una bola blanca sobre una alfombra de putt verde hacia una rampa blanca en el piso del living; cámara baja", imagenes: [productos/rampa-de-putt-con-retorno/fotos/uso-1.jpg], dice: "Con la rampa de retorno, embocás..."}
+      - {tipo: producto_real, dur: 3.5, imagen: productos/rampa-de-putt-con-retorno/fotos/uso-2.jpg, texto: "La bola vuelve sola"}
+      - {tipo: carpi_habla, dur: 3, lugar: "mismo living, Carpi apoyado en el putter", dice: "...y la bola vuelve sola. Vos solo te preocupás por el putt."}
+      - {tipo: carpi_habla, dur: 2.5, lugar: "mismo living, Carpi mira a cámara", dice: "El swing se hace con calma."}
+
+  - prioridad: 1
+    producto: hoyo-flotante-con-bandera-para-pileta
+    fecha_sugerida: 2026-12-27
+    ambiente: pileta-verano
+    gancho: "¿Un hoyo de golf en tu pileta?"
+    narracion: "Este verano no me alcanza con la cancha... [pause] así que puse un hoyo en la pileta. Es un flotador de cloro: le ponés la pastilla, le enroscás la bandera, y va clorando de a poco mientras flota. [chuckles softly] El swing se hace con calma."
+    planos:
+      - {tipo: carpi_habla, dur: 4.5, lugar: "borde de una pileta celeste en verano, Carpi con anteojos de sol y una toalla", dice: "Este verano no me alcanza con la cancha... así que puse un hoyo en la pileta."}
+      - {tipo: producto_real, dur: 4, imagen: productos/hoyo-flotante-con-bandera-para-pileta/fotos/uso-1.jpg, texto: "Hoyo flotante con bandera"}
+      - {tipo: carpi_accion, dur: 4.5, prompt: "Carpi flota tranquilo en un inflable en una pileta celeste; al lado flota un green verde redondo con una bandera roja; agua con reflejos de sol", imagenes: [productos/hoyo-flotante-con-bandera-para-pileta/fotos/uso-2.jpg], dice: "Es un flotador de cloro: le ponés la pastilla, le enroscás la bandera, y va clorando de a poco mientras flota."}
+      - {tipo: producto_real, dur: 2.5, imagen: productos/hoyo-flotante-con-bandera-para-pileta/fotos/uso-3.jpg, texto: "Flotador de cloro"}
+      - {tipo: carpi_habla, dur: 3, lugar: "Carpi en el inflable mira a cámara", dice: "El swing se hace con calma."}
+
+  - prioridad: 2
+    producto: lapicero-bolsa-de-golf-clasica
+    fecha_sugerida: 2026-12-28
+    ambiente: oficina-mañana
+    gancho: "¿Tu escritorio es un caos de biromes?"
+    narracion: "En la oficina las biromes desaparecen. [pause] Por eso tengo el lapicero bolsa de golf: cuatro compartimentos, como los separadores de una bolsa de verdad. Cada lápiz en su lugar, como cada palo. [pause] El swing se hace con calma."
+    planos:
+      - {tipo: carpi_habla, dur: 3.5, lugar: "oficina luminosa a la mañana, escritorio desordenado con papeles", dice: "En la oficina las biromes desaparecen."}
+      - {tipo: producto_real, dur: 3.5, imagen: productos/lapicero-bolsa-de-golf-clasica/fotos/uso-1.jpg, texto: "Lapicero bolsa de golf"}
+      - {tipo: carpi_accion, dur: 4.5, prompt: "Carpi pone un lápiz en un lapicero negro con forma de bolsa de golf sobre su escritorio, como quien guarda un palo en la bolsa", imagenes: [productos/lapicero-bolsa-de-golf-clasica/fotos/uso-3.jpg], dice: "Por eso tengo el lapicero bolsa de golf: cuatro compartimentos, como los separadores de una bolsa de verdad."}
+      - {tipo: carpi_habla, dur: 3.5, lugar: "mismo escritorio, ahora ordenado", dice: "Cada lápiz en su lugar, como cada palo."}
+      - {tipo: carpi_habla, dur: 2.5, lugar: "mismo escritorio, Carpi a cámara", dice: "El swing se hace con calma."}
+
+  - prioridad: 2
+    producto: maceta-pelota-de-golf
+    fecha_sugerida: 2026-12-29
+    ambiente: ventana-plantas
+    gancho: "Una pelota que no se pierde nunca"
+    narracion: "Perdí tantas pelotas en el lago... que a esta la puse a trabajar de maceta. [chuckles softly] Tiene los hoyuelos de verdad, una suculenta adentro, y no se me va a ningún lado. [pause] El swing se hace con calma."
+    planos:
+      - {tipo: carpi_habla, dur: 4.5, lugar: "al lado de una ventana con plantas, luz suave de mañana, Carpi con una regadera chiquita", dice: "Perdí tantas pelotas en el lago... que a esta la puse a trabajar de maceta."}
+      - {tipo: producto_real, dur: 3.5, imagen: productos/maceta-pelota-de-golf/fotos/uso-1.jpg, texto: "Maceta pelota de golf"}
+      - {tipo: carpi_accion, dur: 4, prompt: "Carpi riega con mucho cuidado una suculenta en una maceta blanca con forma de pelota de golf sobre una repisa de madera", imagenes: [productos/maceta-pelota-de-golf/fotos/uso-2.jpg], dice: "Tiene los hoyuelos de verdad, una suculenta adentro..."}
+      - {tipo: producto_real, dur: 2.5, imagen: productos/maceta-pelota-de-golf/fotos/colores-amarillo.jpg, texto: "En tu color"}
+      - {tipo: carpi_habla, dur: 3.5, lugar: "misma ventana, Carpi a cámara", dice: "...y no se me va a ningún lado. El swing se hace con calma."}
+
+  - prioridad: 2
+    producto: cuenco-green
+    fecha_sugerida: 2026-12-30
+    ambiente: entrada-casa
+    gancho: "¿Saliste a la cancha sin tees otra vez?"
+    narracion: "Llegué al primer hoyo... y los tees en casa. [sighs] Desde que tengo el cuenco green en la entrada, dejo todo ahí: pelotas, tees, marcador y las llaves. Salís, agarrás, y listo. [pause] El swing se hace con calma."
+    planos:
+      - {tipo: carpi_habla, dur: 4, lugar: "Carpi en el tee del primer hoyo revisando los bolsillos vacíos, campo al amanecer", dice: "Llegué al primer hoyo... y los tees en casa."}
+      - {tipo: carpi_accion, dur: 4.5, prompt: "Carpi deja las llaves y una pelota en un cuenco blanco con hoyuelos sobre la mesa de la entrada de una casa", imagenes: [productos/cuenco-green/fotos/uso-1.jpg], dice: "Desde que tengo el cuenco green en la entrada, dejo todo ahí..."}
+      - {tipo: producto_real, dur: 3.5, imagen: productos/cuenco-green/fotos/uso-2.jpg, texto: "Pelotas, tees y llaves"}
+      - {tipo: carpi_habla, dur: 3.5, lugar: "entrada de la casa, Carpi con la bolsa al hombro", dice: "Salís, agarrás, y listo."}
+      - {tipo: carpi_habla, dur: 2.5, lugar: "misma entrada, Carpi a cámara", dice: "El swing se hace con calma."}
+
+  - prioridad: 2
+    producto: portabebidas-pelota-con-asa
+    fecha_sugerida: 2026-12-31
+    ambiente: terraza-fin-de-año
+    gancho: "El brindis de fin de año, con una pelota"
+    narracion: "Para el brindis de fin de año... la lata va en la pelota. [pause] El asa es un tee, la lata no se calienta y todos te preguntan de dónde lo sacaste. [chuckles softly] Feliz año, y ya sabés: el swing se hace con calma."
+    planos:
+      - {tipo: carpi_habla, dur: 4, lugar: "terraza de noche con luces cálidas de fin de año", dice: "Para el brindis de fin de año... la lata va en la pelota."}
+      - {tipo: producto_real, dur: 3.5, imagen: productos/portabebidas-pelota-con-asa/fotos/uso-1.jpg, texto: "Portalatas pelota con asa de tee"}
+      - {tipo: carpi_accion, dur: 4.5, prompt: "Carpi levanta un portalatas blanco con forma de pelota de golf, con un tee como asa, y brinda; luces de fin de año de fondo", imagenes: [productos/portabebidas-pelota-con-asa/fotos/uso-2.jpg], dice: "El asa es un tee, la lata no se calienta y todos te preguntan de dónde lo sacaste."}
+      - {tipo: carpi_habla, dur: 4, lugar: "misma terraza, Carpi a cámara, sonriendo", dice: "Feliz año, y ya sabés: el swing se hace con calma."}
+
+  - prioridad: 3
+    producto: estuche-de-cartas-con-cierre
+    fecha_sugerida: 2027-01-01
+    ambiente: mesa-de-juego
+    gancho: "¿Las cartas siempre terminan dobladas?"
+    narracion: "Después del golf, partida de cartas en el club... y siempre aparecen dobladas en el fondo del bolso. [pause] Con este estuche van separadas, con tapa y dos trabas. Lo abrís, repartís, y a jugar. [pause] El swing se hace con calma."
+    planos:
+      - {tipo: carpi_habla, dur: 5, lugar: "mesa de madera en un club house, luz cálida", dice: "Después del golf, partida de cartas en el club... y siempre aparecen dobladas en el fondo del bolso."}
+      - {tipo: producto_real, dur: 3.5, imagen: productos/estuche-de-cartas-con-cierre/fotos/uso-1.jpg, texto: "Estuche para cartas con cierre"}
+      - {tipo: carpi_accion, dur: 4, prompt: "Carpi abre las trabas de un estuche negro sobre la mesa y saca un mazo de cartas sin marcas", imagenes: [productos/estuche-de-cartas-con-cierre/fotos/uso-2.jpg], dice: "Con este estuche van separadas, con tapa y dos trabas."}
+      - {tipo: carpi_habla, dur: 3, lugar: "misma mesa, Carpi reparte cartas", dice: "Lo abrís, repartís, y a jugar."}
+      - {tipo: carpi_habla, dur: 2.5, lugar: "misma mesa, Carpi a cámara", dice: "El swing se hace con calma."}
+
+  - prioridad: 3
+    producto: exhibidor-modular-de-pelotas
+    fecha_sugerida: 2027-01-02
+    ambiente: estudio-recuerdos
+    gancho: "¿Tus pelotas de recuerdo viven en un cajón?"
+    narracion: "Tengo una pelota de cada cancha que jugué... y todas en un cajón. [pause] Ahora están en el exhibidor: estantes que se encastran, en la pared o en el mueble. Cada pelota, una historia a la vista. [pause] El swing se hace con calma."
+    planos:
+      - {tipo: carpi_habla, dur: 4.5, lugar: "estudio con biblioteca de madera, Carpi abre un cajón lleno de pelotas de golf blancas sin marcas", dice: "Tengo una pelota de cada cancha que jugué... y todas en un cajón."}
+      - {tipo: producto_real, dur: 3.5, imagen: productos/exhibidor-modular-de-pelotas/fotos/uso-1.jpg, texto: "Exhibidor modular de pelotas"}
+      - {tipo: carpi_accion, dur: 4.5, prompt: "Carpi pone una pelota de golf blanca sin marcas en el último hueco de un exhibidor negro de estantes en la pared y lo mira orgulloso", imagenes: [productos/exhibidor-modular-de-pelotas/fotos/uso-2.jpg], dice: "Ahora están en el exhibidor: estantes que se encastran, en la pared o en el mueble."}
+      - {tipo: carpi_habla, dur: 4, lugar: "mismo estudio, Carpi a cámara", dice: "Cada pelota, una historia a la vista. El swing se hace con calma."}
+
+  - prioridad: 3
+    producto: lapicero-bolsa-de-golf-compacta
+    fecha_sugerida: 2027-01-03
+    ambiente: escritorio-casa
+    gancho: "Un regalo chico para el golfista"
+    narracion: "¿Buscás un regalo chiquito para un golfista? [pause] Este lapicero es una bolsa de golf en miniatura: las biromes quedan paradas, como los palos. Entra en cualquier escritorio. [pause] El swing se hace con calma."
+    planos:
+      - {tipo: carpi_habla, dur: 3.5, lugar: "escritorio en casa con una caja de regalo envuelta", dice: "¿Buscás un regalo chiquito para un golfista?"}
+      - {tipo: producto_real, dur: 3.5, imagen: productos/lapicero-bolsa-de-golf-compacta/fotos/uso-1.jpg, texto: "Lapicero bolsa compacta"}
+      - {tipo: carpi_accion, dur: 4.5, prompt: "Carpi saca de una caja de regalo un lapicero chico negro con forma de bolsa de golf y lo pone sobre el escritorio con unas biromes", imagenes: [productos/lapicero-bolsa-de-golf-compacta/fotos/uso-2.jpg], dice: "Este lapicero es una bolsa de golf en miniatura: las biromes quedan paradas, como los palos."}
+      - {tipo: carpi_habla, dur: 4, lugar: "mismo escritorio, Carpi a cámara", dice: "Entra en cualquier escritorio. El swing se hace con calma."}
+
+  # ---------- Catálogo (reels extra, se agendan en huecos de la semana sin pisar lo que ya está) ----------
+  - prioridad: 1
+    producto: devolucion-de-bola-para-el-putt
+    ambiente: oficina-pausa
+    gancho: "Practicá putt en la oficina sin levantarte"
+    narracion: "En la pausa de la oficina practico putt... [pause] pero levantarme a buscar la bola cada vez me sacaba las ganas. Con la devolución de bola, la bola vuelve sola a tus pies. Diez minutos y volvés al trabajo con otra cabeza. [pause] El swing se hace con calma."
+    planos:
+      - {tipo: carpi_habla, dur: 5.5, lugar: "oficina moderna, Carpi con camisa y un putter apoyado en el escritorio", dice: "En la pausa de la oficina practico putt... pero levantarme a buscar la bola cada vez me sacaba las ganas."}
+      - {tipo: producto_real, dur: 3.5, imagen: productos/devolucion-de-bola-para-el-putt/fotos/en-uso.jpg, texto: "Devolución de bola para el putt"}
+      - {tipo: carpi_accion, dur: 4, prompt: "Carpi patea una bola con el putter sobre la alfombra de la oficina y la bola vuelve rodando sola hacia él; cámara baja y lenta", imagenes: [productos/devolucion-de-bola-para-el-putt/fotos/en-uso.jpg], dice: "Con la devolución de bola, la bola vuelve sola a tus pies."}
+      - {tipo: carpi_habla, dur: 4.5, lugar: "misma oficina, Carpi a cámara", dice: "Diez minutos y volvés al trabajo con otra cabeza. El swing se hace con calma."}
+
+  - prioridad: 2
+    producto: porta-guante-de-golf
+    ambiente: cancha-mañana
+    gancho: "¿El guante siempre arrugado en el bolsillo?"
+    narracion: "Mi guante vivía hecho un bollo en el bolsillo... y duraba dos rondas. [pause] Con el porta guante queda estirado, se seca, y va colgado de la bolsa. Te dura el doble. [pause] El swing se hace con calma."
+    planos:
+      - {tipo: carpi_habla, dur: 4.5, lugar: "cancha a la mañana, Carpi saca un guante arrugado del bolsillo", dice: "Mi guante vivía hecho un bollo en el bolsillo... y duraba dos rondas."}
+      - {tipo: producto_real, dur: 3.5, imagen: productos/porta-guante-de-golf/fotos/en-uso.jpg, texto: "Porta guante de golf"}
+      - {tipo: carpi_accion, dur: 4, prompt: "Carpi cuelga de su bolsa de golf un porta guante con el guante estirado, en la cancha a la mañana", imagenes: [productos/porta-guante-de-golf/fotos/en-uso.jpg], dice: "Con el porta guante queda estirado, se seca, y va colgado de la bolsa."}
+      - {tipo: carpi_habla, dur: 4, lugar: "misma cancha, Carpi a cámara", dice: "Te dura el doble. El swing se hace con calma."}
+
+  - prioridad: 2
+    producto: marcadores-de-bola-con-tu-inicial-x4
+    ambiente: green-mañana
+    gancho: "¿Cuál es tu marcador en el green?"
+    narracion: "En el green somos cuatro... y los cuatro marcamos con una moneda. [pause] ¿De quién es cuál? Ni idea. Por eso ahora cada uno tiene su marcador con su inicial. Y si querés, te lo hacemos con tu logo. [pause] El swing se hace con calma."
+    planos:
+      - {tipo: carpi_habla, dur: 5, lugar: "green de golf a la mañana, Carpi agachado mirando cuatro monedas iguales en el pasto", dice: "En el green somos cuatro... y los cuatro marcamos con una moneda. ¿De quién es cuál? Ni idea."}
+      - {tipo: producto_real, dur: 3.5, imagen: productos/marcadores-de-bola-con-tu-inicial-x4/fotos/en-uso.jpg, texto: "Marcadores con tu inicial"}
+      - {tipo: carpi_accion, dur: 4, prompt: "Carpi apoya un marcador redondo con una letra en relieve detrás de su pelota en el green y levanta la pelota con calma", imagenes: [productos/marcadores-de-bola-con-tu-inicial-x4/fotos/en-uso.jpg], dice: "Por eso ahora cada uno tiene su marcador con su inicial."}
+      - {tipo: carpi_habla, dur: 4.5, lugar: "mismo green, Carpi a cámara", dice: "Y si querés, te lo hacemos con tu logo. El swing se hace con calma."}
+
+  - prioridad: 3
+    producto: arco-de-putting
+    ambiente: alfombra-living-noche
+    nota: "No tiene foto en uso, solo renders de estudio. Antes de este reel, hacer su foto en uso (workflow en-uso) y usarla en el plano producto_real."
+    gancho: "El putt se entrena en casa"
+    narracion: "El putt no se entrena en la cancha: se entrena en casa, de noche, con calma. [pause] Pongo el arco en la alfombra y apunto a pasar la bola justo por el medio. Si pasa limpia, la línea está bien. [pause] El swing se hace con calma."
+    planos:
+      - {tipo: carpi_habla, dur: 4.5, lugar: "living de noche con lámpara cálida, alfombra de putt", dice: "El putt no se entrena en la cancha: se entrena en casa, de noche, con calma."}
+      - {tipo: producto_real, dur: 3.5, imagen: productos/arco-de-putting/fotos/2.jpg, texto: "Arco de putting"}
+      - {tipo: carpi_accion, dur: 4.5, prompt: "Carpi patea con el putter una bola que pasa justo por el medio de un pequeño arco sobre la alfombra de putt; cámara baja", imagenes: [productos/arco-de-putting/fotos/2.jpg], dice: "Pongo el arco en la alfombra y apunto a pasar la bola justo por el medio."}
+      - {tipo: carpi_habla, dur: 4, lugar: "mismo living, Carpi a cámara", dice: "Si pasa limpia, la línea está bien. El swing se hace con calma."}
