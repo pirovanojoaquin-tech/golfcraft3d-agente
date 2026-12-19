@@ -22,7 +22,7 @@ Topes de seguridad:
 Historial en `contenido/precios.json`. Resumen en las novedades (Telegram 20:30).
 
 Uso:
-    python -m agente.precios [--simular]
+    python -m agente.precios [--simular] [--repreciar]
 """
 import argparse
 import json
@@ -153,8 +153,9 @@ def topear(nuevo, viejo, paso=100):
     return int(r)
 
 
-def precio_ig(gramos, kg, mult, redondeo):
-    return int(math.ceil(gramos * kg / 1000 * mult / redondeo) * redondeo)
+def precio_ig(gramos, kg, mult, redondeo, fijo=0):
+    """Precio de IG/web: filamento x multiplicador + cargo fijo (packaging, luz, tiempo), redondeado hacia arriba."""
+    return int(math.ceil((gramos * kg / 1000 * mult + fijo) / redondeo) * redondeo)
 
 
 def piso_ml(fila, ganancia_min):
@@ -202,7 +203,8 @@ def subir_a_ml(item_id, precio):
 
 # ---------- actualización ----------
 
-def actualizar(simular=False):
+def actualizar(simular=False, repreciar=False):
+    """repreciar=True: el dueño cambió la fórmula (config.yaml > produccion); se recalcula todo ya, sin el tope de ±15 %."""
     config = yaml.safe_load(CONFIG_YAML.read_text(encoding="utf-8"))
     prod, cfg = config["produccion"], config["mercadolibre"]
     est = cargar()
@@ -260,7 +262,10 @@ def actualizar(simular=False):
 
     cambia_kg = kg_nuevo != kg_viejo
     cambian_montos = montos_nuevos != montos
-    if not (cambia_kg or cambian_montos):
+    if repreciar:
+        motivos.append(f"suba pedida por el dueño: mínimo {plata(prod.get('precio_minimo', 0))} y "
+                       f"{plata(prod.get('cargo_fijo', 0))} fijos por producto (packaging, luz, tiempo)")
+    if not (cambia_kg or cambian_montos or repreciar):
         registro["resultado"] = "sin cambios"
         est["historial"].append(registro)
         if not simular:
@@ -279,8 +284,10 @@ def actualizar(simular=False):
         info = yaml.safe_load(info_yaml.read_text(encoding="utf-8"))
         if not info.get("gramos") or not info.get("precio"):
             continue
-        nuevo = precio_ig(info["gramos"], kg_nuevo, prod["multiplicador"], prod["redondeo"])
-        nuevo = max(topear(nuevo, info["precio"], prod["redondeo"]),
+        if info.get("precio_fijo"):
+            continue  # el dueño fijó este precio a mano: no lo toca ni la inflación ni una suba general
+        nuevo = precio_ig(info["gramos"], kg_nuevo, prod["multiplicador"], prod["redondeo"], prod.get("cargo_fijo", 0))
+        nuevo = max(nuevo if repreciar else topear(nuevo, info["precio"], prod["redondeo"]),
                     math.ceil(info["gramos"] * kg_nuevo / 1000),  # nunca por debajo del costo
                     prod.get("precio_minimo", 0))                 # ni del mínimo del dueño (17/12/2026)
         if kg_nuevo >= kg_viejo:
@@ -314,7 +321,8 @@ def actualizar(simular=False):
             if not (vieja and nueva and item_id):
                 continue
             tasa = nueva["comision"] / nueva["precio"] if nueva["precio"] else 0.15
-            precio = topear(max(nueva["precio"], piso_ml(nueva, gmin)), vieja["precio"], 100)
+            precio = max(nueva["precio"], piso_ml(nueva, gmin))
+            precio = int(math.ceil(precio / 100) * 100) if repreciar else topear(precio, vieja["precio"], 100)
             if kg_nuevo >= kg_viejo:
                 precio = max(precio, vieja["precio"])  # si los costos suben, ningún precio baja
             if precio == vieja["precio"]:
@@ -389,8 +397,10 @@ def actualizar(simular=False):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--simular", action="store_true", help="muestra qué cambiaría, sin tocar nada")
+    ap.add_argument("--repreciar", action="store_true",
+                    help="el dueño cambió la fórmula de precios: recalcula todo ya (IG, web y ML), sin el tope de ±15 %%")
     a = ap.parse_args()
-    actualizar(a.simular)
+    actualizar(a.simular, a.repreciar)
 
 
 if __name__ == "__main__":

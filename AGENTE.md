@@ -415,6 +415,14 @@ producto aparece por debajo, corregilo. En ML el precio por unidad tampoco baja 
 (`precio_minimo_unidad`) y cada venta deja al menos la ganancia mínima. Con la inflación, subí también este
 mínimo en la misma proporción.
 
+**Suba del 19/12/2026 (pedido del dueño: "los precios son muy bajos, más que nada los que dejan poca plata"):**
+el mínimo pasó a **$7.000** y cada producto suma un **cargo fijo de $1.500** (packaging, luz, tiempo):
+`precio = gramos × precio_kg_filamento/1000 × 3 + cargo_fijo`, redondeado hacia arriba, nunca menos de
+`precio_minimo`. Así las piezas chicas suben ~40 % y las grandes ~2-5 %. Un producto con `precio_fijo: true`
+en su info.yaml no se toca nunca (lo fijó el dueño a mano, ej. el hoyo flotante). Para aplicar un cambio de
+fórmula a todo el catálogo (IG, web y ML) ya: `negocio.yml` con `accion=simular-repreciar` y después
+`accion=repreciar` (`python -m agente.precios --repreciar`, sin el tope de ±15 %).
+
 ## Regla de oro (17/12/2026, pedido del dueño): productos lindos que resuelven problemas
 
 El dueño ve los productos y las publicaciones "realmente muy feos". Desde ahora, antes que cualquier otra regla:

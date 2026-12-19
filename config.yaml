@@ -104,9 +104,10 @@ instagram:
 produccion:
   precio_kg_filamento: 40000   # ARS · referencia para calcular precios (gramos x esto x 3); la indexa precios.py
   costo_kg_filamento: 34000    # ARS · lo que realmente le sale el PLA al dueño (17/12/2026); se usa para la ganancia
-  multiplicador: 3             # precio final = costo de filamento x 3
+  multiplicador: 3             # precio final = costo de filamento x 3 + cargo_fijo (mínimo precio_minimo)
   redondeo: 100                # se redondea hacia arriba a la centena
-  precio_minimo: 5000          # 17/12/2026, pedido del dueño: ningún producto vale menos que esto en IG y la web
+  precio_minimo: 7000          # 19/12/2026, pedido del dueño (antes 5000): ningún producto vale menos que esto en IG y la web
+  cargo_fijo: 1500             # 19/12/2026, pedido del dueño: se suma a cada producto (packaging, luz, tiempo); sube más a los que dejaban poca plata
   impresoras: ["Bambu Lab P2S (con AMS)", "Bambu Lab A2L"]
   material: PLA
 

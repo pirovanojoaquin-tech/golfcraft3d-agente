@@ -217,7 +217,7 @@ def laminar(ruta):
 def precio(gramos):
     p = CONFIG["produccion"]
     costo = gramos * p["precio_kg_filamento"] / 1000
-    final = math.ceil(costo * p["multiplicador"] / p["redondeo"]) * p["redondeo"]
+    final = math.ceil((costo * p["multiplicador"] + p.get("cargo_fijo", 0)) / p["redondeo"]) * p["redondeo"]
     final = max(final, p.get("precio_minimo", 0))  # piezas chicas: nunca menos del mínimo (pedido del dueño)
     return round(costo), final
 

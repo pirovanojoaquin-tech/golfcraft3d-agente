@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
     inputs:
       accion:
-        description: "diario | precios (fuerza precios aunque no sea lunes) | aprender (métricas + aprendizaje ya) | simular"
+        description: "diario | precios (fuerza precios aunque no sea lunes) | repreciar (aplica ya la fórmula nueva del dueño, IG+web+ML) | simular-repreciar | aprender (métricas + aprendizaje ya) | simular"
         required: false
         default: diario
 
@@ -63,18 +63,20 @@ jobs:
         run: |
           case "$ACCION" in
             precios) python -m agente.negocio diario --precios ;;
+            repreciar) python -m agente.precios --repreciar ;;
+            simular-repreciar) python -m agente.precios --simular --repreciar ;;
             aprender) python -m agente.negocio aprender ;;
             simular) python -m agente.negocio diario --simular --precios --aprender ;;
             *) python -m agente.negocio diario ;;
           esac
 
       - name: Datos del panel del dueño (contenido/panel.json; la rutina de Claude los sube al Artifact)
-        if: always() && env.ACCION != 'simular'
+        if: always() && env.ACCION != 'simular' && env.ACCION != 'simular-repreciar'
         continue-on-error: true
         run: python -m agente.panel armar
 
       - name: Reels de Carpi pendientes (con voz si hay saldo; si no, sin voz)
-        if: env.ACCION != 'simular' && env.ACCION != 'aprender'
+        if: env.ACCION != 'simular' && env.ACCION != 'aprender' && env.ACCION != 'repreciar' && env.ACCION != 'simular-repreciar'
         env:
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}  # opcional: sin él, si falta la voz sale sin voz
         run: |
@@ -85,7 +87,7 @@ jobs:
           fi
 
       - name: Guardar
-        if: always() && env.ACCION != 'simular'
+        if: always() && env.ACCION != 'simular' && env.ACCION != 'simular-repreciar'
         run: |
           git config user.name "golfcraft3d-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
