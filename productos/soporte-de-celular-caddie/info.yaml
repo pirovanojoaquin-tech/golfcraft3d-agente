@@ -6,10 +6,10 @@ personalizable: Color a elección (10 colores de PLA)
 precio: 9500
 gramos: 78.9
 tiempo: 2 h 59 min
-colores:
-- verde
-- negro
+colores: &id001
 - blanco
+- negro
+- rojo
 destacado: false
 notas: 'El archivo de la bóveda ya viene sin los logos de Titleist, TaylorMade, Callaway, Cobra ni PING y con el
   logo de GolfCraft3D en relieve (costado). Quedan 3 marquitas de menos de 4 mm (restos del borrado, no se reconoce
@@ -69,8 +69,119 @@ ficha:
   uso_dificil_en_foto_motivo: Se entiende en una foto con el celular puesto.
   publico: Golfista que trabaja en la compu; regalo de amigo invisible, Navidad o Día del Padre.
   ocasion: Regalo de Navidad, amigo invisible, Día del Padre; uso diario en el escritorio.
+  colores_motivo: 'Blanco primero: contrasta con el celular negro y con el escritorio de madera; negro para la oficina
+    y rojo para regalo.'
 uso_dificil_en_foto: false
 listo_para_planificar: true
 estreno_desde: '2026-12-24'
 orden_estreno: 1
 giro_dir: productos/soporte-de-celular-caddie/fotos/giro
+tomas:
+- nombre: uso-1
+  escena: mesa
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#1E3A2C'
+    luces: false
+    fstop: 3.0
+    props:
+    - tipo: telefono
+      pos:
+      - 0
+      - -0.6
+      - 88.6
+      rot:
+      - 65
+      - 0
+      - 180
+      pantalla: fondos/green-bola-hoyo.jpg
+    - tipo: pelota
+      pos:
+      - 70
+      - -90
+    - tipo: tee
+      desde:
+      - 40
+      - -120
+      - 0.5
+      hacia:
+      - 80
+      - -135
+      - 3
+  color: blanco
+  angulo: 12
+  giro: 245
+  margen: 1.25
+- nombre: uso-2
+  escena: mesa
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#EFE6D8'
+    luces: false
+    fstop: 2.6
+    props:
+    - tipo: telefono
+      pos:
+      - 0
+      - -0.6
+      - 88.6
+      rot:
+      - 65
+      - 0
+      - 180
+      pantalla: fondos/palo-pasto-1.jpg
+  color: negro
+  angulo: 10
+  giro: 115
+  margen: 1.2
+- nombre: uso-3
+  escena: mesa
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#1E3A2C'
+    luces: false
+    fstop: 2.2
+    props:
+    - tipo: telefono
+      pos:
+      - 0
+      - -0.6
+      - 88.6
+      rot:
+      - 65
+      - 0
+      - 180
+      pantalla: fondos/green-bajo.jpg
+    - tipo: pelota
+      pos:
+      - 85
+      - 95
+  color: rojo
+  angulo: 18
+  giro: 295
+  margen: 1.2
+- nombre: colores
+  escena: mesa
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#1E3A2C'
+    luces: false
+    fstop: 2.4
+    props:
+    - tipo: telefono
+      pos:
+      - 0
+      - -0.6
+      - 88.6
+      rot:
+      - 65
+      - 0
+      - 180
+      pantalla: fondos/green-bola-hoyo.jpg
+  colores: *id001
+  angulo: 8
+  giro: 120
+  margen: 1.9
+  tam:
+  - 1200
+  - 460

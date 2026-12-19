@@ -8,8 +8,8 @@ gramos: 501.9
 tiempo: 15 h 17 min
 colores:
 - verde
-- blanco
 - azul
+- blanco
 destacado: false
 notas: null
 origen: tercero_con_permiso
@@ -33,17 +33,20 @@ piezas:
   gramos: 122.8
   origen_boveda: Modelos con permiso/02 - Hoyo flotante con bandera/04 - Tapa con anclaje.stl
 - archivo: copa.stl
-  ruta: disenos/hoyo-flotante-con-bandera-para-pileta/modelo-privado/copa.stl
+  ruta: disenos/hoyo-flotante-con-bandera-para-pileta/modelo-privado/copa-vista.stl
   gramos: 41.2
   origen_boveda: Modelos con permiso/02 - Hoyo flotante con bandera/02 - Copa del hoyo.stl
+  color: blanco
 - archivo: mastil.stl
-  ruta: disenos/hoyo-flotante-con-bandera-para-pileta/modelo-privado/mastil.stl
+  ruta: disenos/hoyo-flotante-con-bandera-para-pileta/modelo-privado/mastil-vista.stl
   gramos: 23.6
   origen_boveda: Modelos con permiso/02 - Hoyo flotante con bandera/03 - Mástil flexible.stl
+  color: blanco
 - archivo: bandera.stl
-  ruta: disenos/hoyo-flotante-con-bandera-para-pileta/modelo-privado/bandera.stl
+  ruta: disenos/hoyo-flotante-con-bandera-para-pileta/modelo-privado/bandera-vista.stl
   gramos: 19.2
   origen_boveda: Modelos con permiso/02 - Hoyo flotante con bandera/05 - Bandera articulada.stl
+  color: rojo
 armado: Se arma a rosca (sin tornillos). La pastilla de cloro no viene incluida.
 escala: null
 reel: true
@@ -73,8 +76,69 @@ ficha:
   uso_dificil_en_foto_motivo: Se entiende flotando en el agua.
   publico: Golfista con pileta; regalo de verano y de Navidad (en Argentina es verano).
   ocasion: Verano, Navidad y Reyes.
+  colores_motivo: 'Verde primero: el flotador es el green (función), y en el agua celeste contrasta; bandera roja
+    y copa y mástil blancos fijos (AMS no hace falta: son piezas separadas).'
 uso_dificil_en_foto: false
 listo_para_planificar: true
 estreno_desde: '2026-12-24'
 orden_estreno: 4
 giro_dir: productos/hoyo-flotante-con-bandera-para-pileta/fotos/giro
+piezas_nota: La ruta de copa, mástil y bandera apunta a su versión ubicada para las fotos (mismas piezas, armadas);
+  los gramos son de las piezas tal como se imprimen.
+modelo_vista: disenos/hoyo-flotante-con-bandera-para-pileta/modelo-privado/vista.stl
+tomas:
+- nombre: uso-1
+  escena: pileta
+  params:
+    nivel_mm: 118
+    fstop: 6
+  color: verde
+  angulo: 16
+  giro: 20
+  margen: 1.25
+- nombre: uso-2
+  escena: pileta
+  params:
+    nivel_mm: 118
+    fstop: 3.5
+    color_agua: '#2E9CC4'
+  color: azul
+  angulo: 28
+  giro: -35
+  margen: 1.1
+- nombre: uso-3
+  escena: pileta
+  params:
+    nivel_mm: 118
+    fstop: 4
+    borde: false
+  color: verde
+  angulo: 6
+  giro: 60
+  margen: 1.15
+- nombre: colores
+  escena: pileta
+  params:
+    nivel_mm: 118
+    fstop: 5
+  colores:
+  - verde
+  - azul
+  - blanco
+  angulo: 14
+  giro: 20
+  margen: 1.35
+  tam:
+  - 1200
+  - 460
+combinaciones:
+- nombre: Clásico
+  colores:
+    flotador: verde
+    copa y mástil: blanco
+    bandera: rojo
+- nombre: Pileta
+  colores:
+    flotador: azul
+    copa y mástil: blanco
+    bandera: rojo

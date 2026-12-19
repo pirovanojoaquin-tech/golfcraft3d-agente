@@ -1,14 +1,15 @@
 nombre: Exhibidor modular de pelotas de golf
-descripcion: 'Exhibidor apilable para pelotas de golf de colección: 4 estantes de 5 pelotas que se encastran uno
-  arriba del otro y dos anclajes para la pared. Se pueden sumar más módulos. Diseño original de dusti, con permiso.'
+descripcion: 'Exhibidor apilable para pelotas de golf de colección: 4 estantes de 4 pelotas (12 pelotas con 3 estantes
+  llenos y la tapa arriba) que se encastran uno arriba del otro y dos anclajes para la pared. Se pueden sumar más
+  módulos. Diseño original de dusti, con permiso.'
 personalizable: Color a elección (10 colores de PLA)
 precio: 18100
 gramos: 150.7
 tiempo: 5 h 34 min
-colores:
+colores: &id002
 - negro
 - blanco
-- verde
+- gris
 destacado: false
 notas: null
 origen: tercero_con_permiso
@@ -76,8 +77,133 @@ ficha:
   uso_dificil_en_foto_motivo: Se entiende armado con las pelotas.
   publico: Golfista que junta pelotas de recuerdo; regalo.
   ocasion: Navidad, Día del Padre, cumpleaños.
+  colores_motivo: 'Negro primero: las pelotas blancas resaltan como en una vitrina.'
 uso_dificil_en_foto: false
 listo_para_planificar: true
 estreno_desde: '2026-12-24'
 orden_estreno: 10
 giro_dir: productos/exhibidor-modular-de-pelotas/fotos/giro
+tomas:
+- nombre: uso-1
+  escena: mesa
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#1E3A2C'
+    luces: false
+    fstop: 3.5
+    fondo_mm: 120
+    props: &id001
+    - tipo: pelota
+      pos:
+      - 0
+      - -75
+      - 2.5
+    - tipo: pelota
+      pos:
+      - 0
+      - -25
+      - 2.5
+    - tipo: pelota
+      pos:
+      - 0
+      - 25
+      - 2.5
+    - tipo: pelota
+      pos:
+      - 0
+      - 75
+      - 2.5
+    - tipo: pelota
+      pos:
+      - 0
+      - -75
+      - 55.5
+    - tipo: pelota
+      pos:
+      - 0
+      - -25
+      - 55.5
+    - tipo: pelota
+      pos:
+      - 0
+      - 25
+      - 55.5
+    - tipo: pelota
+      pos:
+      - 0
+      - 75
+      - 55.5
+    - tipo: pelota
+      pos:
+      - 0
+      - -75
+      - 108.5
+    - tipo: pelota
+      pos:
+      - 0
+      - -25
+      - 108.5
+    - tipo: pelota
+      pos:
+      - 0
+      - 25
+      - 108.5
+    - tipo: pelota
+      pos:
+      - 0
+      - 75
+      - 108.5
+  color: negro
+  angulo: 12
+  giro: -80
+  margen: 1.15
+- nombre: uso-2
+  escena: mesa
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#EFE6D8'
+    luces: false
+    fstop: 2.8
+    fondo_mm: 120
+    props: *id001
+  color: blanco
+  angulo: 8
+  giro: -60
+  margen: 1.05
+- nombre: uso-3
+  escena: mesa
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#1E3A2C'
+    luces: false
+    fstop: 2.0
+    fondo_mm: 120
+    props: *id001
+    encuadre_mm:
+    - 0
+    - -50
+    - 60
+    - 40
+    - 120
+    - 80
+  color: gris
+  angulo: 15
+  giro: -70
+  margen: 1.0
+- nombre: colores
+  escena: mesa
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#1E3A2C'
+    luces: false
+    fstop: 2.4
+    fondo_mm: 120
+    props: *id001
+  colores: *id002
+  angulo: 8
+  giro: -90
+  margen: 1.6
+  tam:
+  - 1200
+  - 460
+modelo_vista: disenos/exhibidor-modular-de-pelotas/modelo-privado/vista.stl

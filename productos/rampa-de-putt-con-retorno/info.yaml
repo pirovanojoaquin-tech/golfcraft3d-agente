@@ -5,10 +5,10 @@ personalizable: Color a elección (10 colores de PLA)
 precio: 39000
 gramos: 324.2
 tiempo: 10 h 20 min
-colores:
-- verde
+colores: &id001
 - blanco
 - negro
+- rojo
 destacado: false
 notas: null
 origen: tercero_con_permiso
@@ -56,8 +56,85 @@ ficha:
   uso_dificil_en_foto_motivo: 'El retorno de la bola es un movimiento: en un reel se entiende mucho mejor.'
   publico: Golfista que practica putt en casa; regalo para el que está empezando.
   ocasion: Todo el año; regalo de Navidad y Día del Padre.
+  colores_motivo: 'Blanco primero: en verde desaparece sobre la alfombra de pasto; blanco y rojo se ven de lejos
+    en el green.'
 uso_dificil_en_foto: true
 listo_para_planificar: true
 estreno_desde: '2026-12-24'
 orden_estreno: 3
 giro_dir: productos/rampa-de-putt-con-retorno/fotos/giro
+tomas:
+- nombre: uso-1
+  escena: alfombra
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    piso: fondos/madera-clara.jpg
+    ancho_alfombra_mm: 700
+    putter: false
+    pelotas_sueltas:
+    - - -12
+      - -260
+    - - 48
+      - -75
+      - 2.8
+    fstop: 5.0
+  color: blanco
+  angulo: 20
+  giro: -28
+  margen: 1.35
+- nombre: uso-2
+  escena: alfombra
+  params:
+    textura: fondos/hoyo-cenital.jpg
+    piso: fondos/madera-oscura.jpg
+    ancho_alfombra_mm: 650
+    putter: false
+    pelotas_sueltas:
+    - - -10
+      - -160
+    - - 45
+      - -40
+      - 6.6
+    fstop: 3.2
+  color: rojo
+  angulo: 30
+  giro: -40
+  margen: 1.25
+- nombre: uso-3
+  escena: alfombra
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    piso: fondos/madera-oscura.jpg
+    ancho_alfombra_mm: 700
+    putter:
+    - -140
+    - -520
+    pelotas_sueltas:
+    - - -20
+      - -330
+    - - 50
+      - -120
+      - 0.5
+    fstop: 6.0
+  color: negro
+  angulo: 12
+  giro: -12
+  margen: 2.6
+- nombre: colores
+  escena: alfombra
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    piso: fondos/madera-clara.jpg
+    putter: false
+    pelotas_sueltas:
+    - - -12
+      - -170
+    fstop: 4.0
+  colores: *id001
+  angulo: 26
+  giro: -30
+  margen: 1.25
+  tam:
+  - 1200
+  - 460
+modelo_vista: disenos/rampa-de-putt-con-retorno/modelo-privado/vista.stl

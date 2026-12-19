@@ -1,6 +1,7 @@
-nombre: Portabebidas bolsa de golf
-descripcion: 'Portalatas con forma de bolsa de golf, con asa y bolsillos en relieve: entra una lata estándar de
-  354 ml. Para el 19° hoyo, el quincho o la pileta. Diseño original de CHurc, con permiso.'
+nombre: Portalatas bolsa de golf
+descripcion: 'Portalatas con forma de bolsa de golf, con asa y bolsillos en relieve:
+  entra una lata estándar de 354 ml. Para el 19° hoyo, el quincho o la pileta. Diseño
+  original de CHurc, con permiso.'
 personalizable: Color a elección (10 colores de PLA)
 precio: 19900
 gramos: 165.7
@@ -17,7 +18,8 @@ diseno: portabebidas-bolsa-de-golf
 autor: CHurc
 autor_original: CHurc
 titulo_original: Golf Bag Can Holder - Koozie
-licencia: Permiso del autor para vender impresiones (informado por el dueño el 18/12/2026; comprobante pendiente)
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 18/12/2026;
+  comprobante pendiente)
 mencion: Diseño original de CHurc, con permiso.
 sin_3d: true
 printables_id: null
@@ -31,21 +33,23 @@ armado: Una sola pieza.
 escala: null
 reel: false
 ml_titulo: Portalatas Bolsa De Golf Porta Lata Cerveza Regalo Golfista
-problema: La lata se calienta en la mano y moja la mesa; este portalatas con forma de bolsa de golf la sostiene
-  con asa y queda de adorno en el 19° hoyo.
+problema: La lata se calienta en la mano y moja la mesa; este portalatas con forma
+  de bolsa de golf la sostiene con asa y queda de adorno en el 19° hoyo.
 palabra: BIRDIE
 categoria: regalo
 ficha:
   que_es: Un portalatas con forma de bolsa de golf, con asa.
-  para_que_sirve: Sostener la lata de cerveza o gaseosa sin que se caliente en la mano ni moje la mesa. Regalo divertido
-    para el golfista.
+  para_que_sirve: Sostener la lata de cerveza o gaseosa sin que se caliente en la
+    mano ni moje la mesa. Regalo divertido para el golfista.
   como_se_usa:
   - Se mete una lata estándar de 354 ml desde arriba.
   - Se agarra del asa.
   - Después queda de adorno en el bar o el escritorio.
-  donde_y_cuando: En el 19° hoyo, el quincho, el asado o la pileta, en verano y en las fiestas.
+  donde_y_cuando: En el 19° hoyo, el quincho, el asado o la pileta, en verano y en
+    las fiestas.
   escenas:
-  - Mesa de madera con el portalatas y una lata adentro, de costado para que se vea la bolsa y el asa.
+  - Mesa de madera con el portalatas y una lata adentro, de costado para que se vea
+    la bolsa y el asa.
   - 'Mesa clara con pared verde: dos portalatas de distinto color con latas.'
   - Detalle de cerca del asa y la lata asomando arriba.
   errores_a_evitar:
@@ -56,6 +60,8 @@ ficha:
   uso_dificil_en_foto_motivo: Se entiende con la lata puesta.
   publico: Golfista que junta amigos en el quincho; regalo de amigo invisible.
   ocasion: Verano, fiestas, Navidad, Día del Padre.
+  colores_motivo: 'Blanco primero: como las bolsas de golf clásicas; negro y rojo
+    de bolsa de tour.'
 uso_dificil_en_foto: false
 listo_para_planificar: true
 estreno_desde: '2026-12-24'
@@ -148,3 +154,14 @@ tomas:
   tam:
   - 1200
   - 460
+medidas_mm:
+  largo: 120
+  ancho: 102
+  alto: 125
+colores_png:
+- blanco
+- negro
+- rojo
+- azul
+- verde
+- amarillo
