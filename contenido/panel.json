@@ -1,9 +1,9 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-19 08:14",
+   "actualizado": "2026-12-19 12:58",
    "hoy": "2026-12-19",
-   "commit": "91e7922",
+   "commit": "4dc50b2",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
@@ -147,9 +147,7 @@
      "nombre": "Soporte de pared para 3 palos",
      "estado": "publicado",
      "mascota": null
-    }
-   ],
-   "proximos": [
+    },
     {
      "id": "2026-12-19-historia-1",
      "fecha": "2026-12-19",
@@ -157,7 +155,7 @@
      "tipo": "STORY",
      "producto": "dispensador-de-pelotas-para-practicar-putt",
      "nombre": "Dispensador de pelotas para practicar putt",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
     },
     {
@@ -167,9 +165,11 @@
      "tipo": "CAROUSEL",
      "producto": "dispensador-de-pelotas-para-practicar-putt",
      "nombre": "Dispensador de pelotas para practicar putt",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
-    },
+    }
+   ],
+   "proximos": [
     {
      "id": "2026-12-19-historia-2",
      "fecha": "2026-12-19",
@@ -373,6 +373,16 @@
    ],
    "novedades": [
     {
+     "fecha": "2026-12-19 12:46",
+     "tipo": "producto",
+     "texto": "Publicado en Mercado Libre: Dispensador de pelotas para practicar putt x1 a $30.000 (te quedan ~$14.749) · ver aviso"
+    },
+    {
+     "fecha": "2026-12-19 12:44",
+     "tipo": "producto",
+     "texto": "Estreno en Instagram y en la web: Dispensador de pelotas para practicar putt (Mercado Libre se publica solo enseguida)"
+    },
+    {
      "fecha": "2026-12-19 01:03",
      "tipo": "precios",
      "texto": "Precios actualizados. Por qué: suba pedida por el dueño: mínimo $7.000 y $1.500 fijos por producto (packaging, luz, tiempo).\nInstagram y web: 46 productos; Mercado Libre: 41 avisos (1 no los aceptó ML).\n• Adaptador de varilla para el grip: $5.000 → $7.000\n• Anillo de precisión para el putt: $5.000 → $7.000\n• Árbol de Navidad de pelotas de golf: $30.200 → $31.700\n• Arco de putting: $5.000 → $7.000\n• Arreglapiques con marcador: $5.000 → $7.000\n• Caja de regalo para 3 pelotas de golf: $13.900 → $15.400\n• … y 40 más"
@@ -449,56 +459,6 @@
     "url": "/_blob/b480d9f11451310aaaa336d1216ade16"
    },
    "proximos": [
-    {
-     "id": "2026-12-19-historia-1",
-     "fecha": "2026-12-19",
-     "hora": "10:00",
-     "tipo": "STORY",
-     "producto": "dispensador-de-pelotas-para-practicar-putt",
-     "nombre": "Dispensador de pelotas para practicar putt",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-19/historia-1.jpg",
-       "url": "/_blob/e50b3142bf703ecbb561de39bf3edb12"
-      }
-     ],
-     "caption": ""
-    },
-    {
-     "id": "2026-12-19-post",
-     "fecha": "2026-12-19",
-     "hora": "12:30",
-     "tipo": "CAROUSEL",
-     "producto": "dispensador-de-pelotas-para-practicar-putt",
-     "nombre": "Dispensador de pelotas para practicar putt",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-19/post-1.jpg",
-       "url": "/_blob/421103122035f220e3ccad888ec2b475"
-      },
-      {
-       "ruta": "contenido/media/2026-12-19/post-2.jpg",
-       "url": "/_blob/198cfb2c45551094ca9fe87fb6e98e32"
-      },
-      {
-       "ruta": "contenido/media/2026-12-19/post-3.jpg",
-       "url": "/_blob/21f4581c040d5a51830765831c34107c"
-      },
-      {
-       "ruta": "contenido/media/2026-12-19/post-4.jpg",
-       "url": "/_blob/83e9c9d1c38ac1e86548b1cdd4bd2bba"
-      },
-      {
-       "ruta": "contenido/media/2026-12-19/post-5.jpg",
-       "url": "/_blob/fe72518bf99e68a95dc1b708bef972d4"
-      }
-     ],
-     "caption": "¿Cuántas veces te agachás en una práctica de putt? 😅\n\nCargás 5 pelotas, ruedan solas hasta el bolsillo de adelante y las sacás con la punta del putter: pateás, sacás la siguiente y seguís con el ritmo. Ideal para la alfombra de casa en las vacaciones.\n\nEdición bastón de caramelo 🍭 Diseño exclusivo GolfCraft3D.\n#putting #practicadegolf #entrenamientogolf #diseñopropio\n#golf #golfargentina #impresion3d #golfcraft3d"
-    },
     {
      "id": "2026-12-19-historia-2",
      "fecha": "2026-12-19",
@@ -1254,7 +1214,7 @@
      "productos": 24
     }
    ],
-   "ml_publicados": 27
+   "ml_publicados": 28
   },
   "precios": {
    "produccion": {
@@ -1396,7 +1356,12 @@
      "gramos": 112.1,
      "tiempo": "3 h 19 min",
      "origen": "propio",
-     "ml": null
+     "ml": {
+      "pack": 1,
+      "precio": 30000,
+      "entrada": null,
+      "pack_entrada": null
+     }
     },
     {
      "slug": "entrenador-de-alineacion-zwing",
@@ -1980,12 +1945,6 @@
  "medios_pedidos": [
   "contenido/grilla/2026-12-23.jpg",
   "contenido/media/destacadas/navidad.jpg",
-  "contenido/media/2026-12-19/historia-1.jpg",
-  "contenido/media/2026-12-19/post-1.jpg",
-  "contenido/media/2026-12-19/post-2.jpg",
-  "contenido/media/2026-12-19/post-3.jpg",
-  "contenido/media/2026-12-19/post-4.jpg",
-  "contenido/media/2026-12-19/post-5.jpg",
   "contenido/media/2026-12-19/historia-2.jpg",
   "contenido/media/2026-12-19/reel.mp4",
   "contenido/media/2026-12-19/historia-3.jpg",
