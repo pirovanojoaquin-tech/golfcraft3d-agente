@@ -4,7 +4,7 @@ descripcion: 'Dosificador flotante de pastillas de cloro con forma de green: el 
   con permiso.'
 personalizable: Color a elección (10 colores de PLA)
 precio: 60300
-precio_fijo: true   # 19/12/2026: el dueño dijo que este precio está bien así
+precio_fijo: true
 gramos: 501.9
 tiempo: 15 h 17 min
 colores:
@@ -97,6 +97,11 @@ tomas:
   angulo: 16
   giro: 20
   margen: 1.25
+  recorte:
+  - 0.12
+  - 0.25
+  - 0.88
+  - 1.0
 - nombre: uso-2
   escena: pileta
   params:
@@ -107,6 +112,11 @@ tomas:
   angulo: 28
   giro: -35
   margen: 1.1
+  recorte:
+  - 0.09
+  - 0.15
+  - 0.91
+  - 1.0
 - nombre: uso-3
   escena: pileta
   params:
@@ -143,3 +153,14 @@ combinaciones:
     flotador: azul
     copa y mástil: blanco
     bandera: rojo
+medidas_mm:
+  largo: 225
+  ancho: 212
+  alto: 378
+colores_png:
+- verde
+- azul
+- blanco
+- negro
+- rojo
+- amarillo
