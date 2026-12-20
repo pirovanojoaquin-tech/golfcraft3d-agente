@@ -1,9 +1,9 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-20 08:15",
+   "actualizado": "2026-12-20 13:13",
    "hoy": "2026-12-20",
-   "commit": "4e04659",
+   "commit": "c604441",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
@@ -157,9 +157,7 @@
      "nombre": "Dispensador de pelotas para practicar putt",
      "estado": "publicado",
      "mascota": null
-    }
-   ],
-   "proximos": [
+    },
     {
      "id": "2026-12-20-historia-1",
      "fecha": "2026-12-20",
@@ -167,7 +165,7 @@
      "tipo": "STORY",
      "producto": "arbol-de-navidad-de-pelotas-de-golf",
      "nombre": "Árbol de Navidad de pelotas de golf",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
     },
     {
@@ -177,9 +175,11 @@
      "tipo": "CAROUSEL",
      "producto": "arbol-de-navidad-de-pelotas-de-golf",
      "nombre": "Árbol de Navidad de pelotas de golf",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
-    },
+    }
+   ],
+   "proximos": [
     {
      "id": "2026-12-20-historia-2",
      "fecha": "2026-12-20",
@@ -333,6 +333,16 @@
    ],
    "novedades": [
     {
+     "fecha": "2026-12-20 12:46",
+     "tipo": "producto",
+     "texto": "Publicado en Mercado Libre: Árbol de Navidad de pelotas de golf x1 a $63.400 (te quedan ~$44.719) · ver aviso"
+    },
+    {
+     "fecha": "2026-12-20 12:44",
+     "tipo": "producto",
+     "texto": "Estreno en Instagram y en la web: Árbol de Navidad de pelotas de golf (Mercado Libre se publica solo enseguida)"
+    },
+    {
      "fecha": "2026-12-19 12:46",
      "tipo": "producto",
      "texto": "Publicado en Mercado Libre: Dispensador de pelotas para practicar putt x1 a $30.000 (te quedan ~$14.749) · ver aviso"
@@ -419,56 +429,6 @@
     "url": "/_blob/b480d9f11451310aaaa336d1216ade16"
    },
    "proximos": [
-    {
-     "id": "2026-12-20-historia-1",
-     "fecha": "2026-12-20",
-     "hora": "10:00",
-     "tipo": "STORY",
-     "producto": "arbol-de-navidad-de-pelotas-de-golf",
-     "nombre": "Árbol de Navidad de pelotas de golf",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-20/historia-1.jpg",
-       "url": "/_blob/41f9ba745e0f515c08cfe6bcc4860d6a"
-      }
-     ],
-     "caption": ""
-    },
-    {
-     "id": "2026-12-20-post",
-     "fecha": "2026-12-20",
-     "hora": "12:30",
-     "tipo": "CAROUSEL",
-     "producto": "arbol-de-navidad-de-pelotas-de-golf",
-     "nombre": "Árbol de Navidad de pelotas de golf",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-20/post-1.jpg",
-       "url": "/_blob/33665e2ca2b231048c93c55baf3b9bd6"
-      },
-      {
-       "ruta": "contenido/media/2026-12-20/post-2.jpg",
-       "url": "/_blob/f8c1233b21e76cb058d2db28923059e6"
-      },
-      {
-       "ruta": "contenido/media/2026-12-20/post-3.jpg",
-       "url": "/_blob/691ca692f80b07bf88becbd19df8f415"
-      },
-      {
-       "ruta": "contenido/media/2026-12-20/post-4.jpg",
-       "url": "/_blob/1ddf07d6423dec2cfa7b7cdcf9040251"
-      },
-      {
-       "ruta": "contenido/media/2026-12-20/post-5.jpg",
-       "url": "/_blob/4b13f1e208e5fd8fafcbad0a026a9be4"
-      }
-     ],
-     "caption": "Las pelotas de colección no van en un cajón: van en el árbol 🎄⛳\n\nExhibidor con forma de pino para 10 pelotas (4-3-2-1), con estrella y bolitas de color. Lucís las pelotas de las canchas y torneos que jugaste y es el adorno navideño perfecto para el golfista de la casa.\n\nDiseño exclusivo GolfCraft3D, en el color que quieras.\n#regalogolf #navidad #pelotasdegolf #diseñopropio\n#golf #golfargentina #impresion3d #golfcraft3d"
-    },
     {
      "id": "2026-12-20-historia-2",
      "fecha": "2026-12-20",
@@ -1123,7 +1083,7 @@
      "productos": 24
     }
    ],
-   "ml_publicados": 28
+   "ml_publicados": 29
   },
   "precios": {
    "produccion": {
@@ -1717,7 +1677,12 @@
      "gramos": 251.1,
      "tiempo": "7 h 22 min",
      "origen": "propio",
-     "ml": null
+     "ml": {
+      "pack": 1,
+      "precio": 63400,
+      "entrada": null,
+      "pack_entrada": null
+     }
     }
    ],
    "inflacion_aplicada_hasta": "2026-10",
@@ -1854,12 +1819,6 @@
  "medios_pedidos": [
   "contenido/grilla/2026-12-23.jpg",
   "contenido/media/destacadas/navidad.jpg",
-  "contenido/media/2026-12-20/historia-1.jpg",
-  "contenido/media/2026-12-20/post-1.jpg",
-  "contenido/media/2026-12-20/post-2.jpg",
-  "contenido/media/2026-12-20/post-3.jpg",
-  "contenido/media/2026-12-20/post-4.jpg",
-  "contenido/media/2026-12-20/post-5.jpg",
   "contenido/media/2026-12-20/historia-2.jpg",
   "contenido/media/2026-12-20/historia-3.jpg",
   "contenido/media/2026-12-21/reel.mp4",
