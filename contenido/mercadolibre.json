@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 32,
+  "siguiente": 33,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -1845,6 +1845,58 @@
       "item_id": "MLA2413236157",
       "link": "http://articulo.mercadolibre.com.ar/MLA-2413236157-dispensador-pelotas-golf-practica-putt-alfombra-putting-blanco-_JM",
       "status_ml": "active"
+    },
+    "arbol-de-navidad-de-pelotas-de-golf": {
+      "codigo": 32,
+      "estado": "propuesto",
+      "pack": 1,
+      "categoria": "MLA1345",
+      "categoria_nombre": "Golf > Pelotas",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 63400,
+          "comision": 10144,
+          "envio": 0,
+          "filamento": 8537,
+          "ganancia": 44719
+        },
+        {
+          "pack": 2,
+          "precio": 126800,
+          "comision": 20288,
+          "envio": 0,
+          "filamento": 17075,
+          "ganancia": 89437
+        },
+        {
+          "pack": 3,
+          "precio": 180700,
+          "comision": 28912,
+          "envio": 0,
+          "filamento": 25612,
+          "ganancia": 126176
+        },
+        {
+          "pack": 5,
+          "precio": 285300,
+          "comision": 45648,
+          "envio": 0,
+          "filamento": 42687,
+          "ganancia": 196965
+        },
+        {
+          "pack": 10,
+          "precio": 538900,
+          "comision": 86224,
+          "envio": 0,
+          "filamento": 85374,
+          "ganancia": 367302
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2026-12-20"
     }
   }
 }
