@@ -2935,7 +2935,7 @@
     "imagenes": [
       "contenido/media/2026-12-20/historia-3.jpg"
     ],
-    "estado": "pendiente",
+    "estado": "publicado",
     "estilo": {
       "nombre": "polaroid·vino-nieve-dorado·liso·serif",
       "temporada": "fiestas",
@@ -2945,7 +2945,9 @@
       "cierre": "cinta",
       "combo": 3,
       "claro": 5
-    }
+    },
+    "ig_media_id": "18138997663843788",
+    "publicado_en": "2026-12-20T20:43:49-03:00"
   },
   {
     "id": "2026-12-21-reel",
