@@ -1848,7 +1848,7 @@
     },
     "arbol-de-navidad-de-pelotas-de-golf": {
       "codigo": 32,
-      "estado": "propuesto",
+      "estado": "publicado",
       "pack": 1,
       "categoria": "MLA1345",
       "categoria_nombre": "Golf > Pelotas",
@@ -1896,7 +1896,11 @@
       ],
       "referencia": null,
       "envio_estimado": [],
-      "fecha": "2026-12-20"
+      "fecha": "2026-12-20",
+      "sha_fotos": "df3d7f0be6e2f1cfa0c1a2dad5830ab3fd11f4cf",
+      "item_id": "MLA4356998918",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-4356998918-exhibidor-pelotas-golf-arbol-navidad-10-pelotas-regalo-golfi-verde-_JM",
+      "status_ml": "paused"
     }
   }
 }
