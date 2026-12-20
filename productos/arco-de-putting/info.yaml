@@ -36,3 +36,48 @@ colores_png:
 - azul
 palabra: "PUTT"
 categoria: entrenamiento  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+tomas:  # 20/12/2026: el arco no tenía fotos en uso (solo renders de estudio)
+- nombre: uso-1
+  escena: alfombra
+  color: blanco
+  angulo: 26
+  giro: -35
+  margen: 1.9
+  params:
+    ancho_alfombra_mm: 650
+    fstop: 3.2
+    pelotas_sueltas:
+    - [0, 110]
+    piso: fondos/madera-clara.jpg
+    putter: false
+    textura: fondos/pasto-sintetico-cenital.jpg
+- nombre: uso-2
+  escena: alfombra
+  color: amarillo
+  angulo: 18
+  giro: 15
+  margen: 1.8
+  params:
+    ancho_alfombra_mm: 650
+    fstop: 3.0
+    pelotas_sueltas:
+    - [0, 120]
+    piso: fondos/madera-oscura.jpg
+    putter: false
+    textura: fondos/pasto-sintetico-cenital.jpg
+- nombre: uso-3
+  escena: alfombra
+  color: rojo
+  angulo: 32
+  giro: -60
+  margen: 2.0
+  params:
+    ancho_alfombra_mm: 650
+    fstop: 3.4
+    pelotas_sueltas:
+    - [-10, -150]
+    - [40, 160]
+    piso: fondos/madera-oscura.jpg
+    putter: false
+    textura: fondos/hoyo-cenital.jpg
+

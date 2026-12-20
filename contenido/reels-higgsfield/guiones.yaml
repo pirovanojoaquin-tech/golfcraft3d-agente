@@ -189,11 +189,10 @@ reels:
   - prioridad: 3
     producto: arco-de-putting
     ambiente: alfombra-living-noche
-    nota: "No tiene foto en uso, solo renders de estudio. Antes de este reel, hacer su foto en uso (workflow en-uso) y usarla en el plano producto_real."
     gancho: "El putt se entrena en casa"
     narracion: "El putt no se entrena en la cancha: se entrena en casa, de noche, con calma. [pause] Pongo el arco en la alfombra y apunto a pasar la bola justo por el medio. Si pasa limpia, la línea está bien. [pause] El swing se hace con calma."
     planos:
       - {tipo: carpi_habla, dur: 4.5, lugar: "living de noche con lámpara cálida, alfombra de putt", dice: "El putt no se entrena en la cancha: se entrena en casa, de noche, con calma."}
-      - {tipo: producto_real, dur: 3.5, imagen: productos/arco-de-putting/fotos/2.jpg, texto: "Arco de putting"}
-      - {tipo: carpi_accion, dur: 4.5, prompt: "Carpi patea con el putter una bola que pasa justo por el medio de un pequeño arco sobre la alfombra de putt; cámara baja", imagenes: [productos/arco-de-putting/fotos/2.jpg], dice: "Pongo el arco en la alfombra y apunto a pasar la bola justo por el medio."}
+      - {tipo: producto_real, dur: 3.5, imagen: productos/arco-de-putting/fotos/uso-1.jpg, texto: "Arco de putting"}
+      - {tipo: carpi_accion, dur: 4.5, prompt: "Carpi patea con el putter una bola que pasa justo por el medio de un pequeño arco sobre la alfombra de putt; cámara baja", imagenes: [productos/arco-de-putting/fotos/uso-1.jpg], dice: "Pongo el arco en la alfombra y apunto a pasar la bola justo por el medio."}
       - {tipo: carpi_habla, dur: 4, lugar: "mismo living, Carpi a cámara", dice: "Si pasa limpia, la línea está bien. El swing se hace con calma."}
