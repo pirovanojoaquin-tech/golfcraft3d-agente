@@ -1,53 +1,13 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-19 12:58",
-   "hoy": "2026-12-19",
-   "commit": "4dc50b2",
+   "actualizado": "2026-12-20 08:15",
+   "hoy": "2026-12-20",
+   "commit": "4e04659",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
    "publicados": [
-    {
-     "id": "2026-12-16-historia-1",
-     "fecha": "2026-12-16",
-     "hora": "10:00",
-     "tipo": "STORY",
-     "producto": null,
-     "nombre": null,
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-16-post",
-     "fecha": "2026-12-16",
-     "hora": "12:30",
-     "tipo": "CAROUSEL",
-     "producto": null,
-     "nombre": null,
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-16-historia-2",
-     "fecha": "2026-12-16",
-     "hora": "16:00",
-     "tipo": "STORY",
-     "producto": null,
-     "nombre": null,
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-16-historia-3",
-     "fecha": "2026-12-16",
-     "hora": "20:30",
-     "tipo": "STORY",
-     "producto": null,
-     "nombre": null,
-     "estado": "publicado",
-     "mascota": null
-    },
     {
      "id": "2026-12-17-historia-1",
      "fecha": "2026-12-17",
@@ -167,9 +127,7 @@
      "nombre": "Dispensador de pelotas para practicar putt",
      "estado": "publicado",
      "mascota": null
-    }
-   ],
-   "proximos": [
+    },
     {
      "id": "2026-12-19-historia-2",
      "fecha": "2026-12-19",
@@ -177,7 +135,7 @@
      "tipo": "STORY",
      "producto": null,
      "nombre": null,
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
     },
     {
@@ -187,7 +145,7 @@
      "tipo": "REEL",
      "producto": "recogepelotas-para-el-putter",
      "nombre": "Recogepelotas para el putter",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": "carpi"
     },
     {
@@ -197,9 +155,11 @@
      "tipo": "STORY",
      "producto": "dispensador-de-pelotas-para-practicar-putt",
      "nombre": "Dispensador de pelotas para practicar putt",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
-    },
+    }
+   ],
+   "proximos": [
     {
      "id": "2026-12-20-historia-1",
      "fecha": "2026-12-20",
@@ -459,57 +419,6 @@
     "url": "/_blob/b480d9f11451310aaaa336d1216ade16"
    },
    "proximos": [
-    {
-     "id": "2026-12-19-historia-2",
-     "fecha": "2026-12-19",
-     "hora": "16:00",
-     "tipo": "STORY",
-     "producto": null,
-     "nombre": null,
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-19/historia-2.jpg",
-       "url": "/_blob/1d2ed98462310086232b0f83dcb1dd44"
-      }
-     ],
-     "caption": ""
-    },
-    {
-     "id": "2026-12-19-reel",
-     "fecha": "2026-12-19",
-     "hora": "19:00",
-     "tipo": "REEL",
-     "producto": "recogepelotas-para-el-putter",
-     "nombre": "Recogepelotas para el putter",
-     "estado": "pendiente",
-     "mascota": "carpi",
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-19/reel.mp4",
-       "url": "/_blob/64944ae40fb08870dbd80d9773156ee8"
-      }
-     ],
-     "caption": "Les presentamos a Carpi, el carpincho golfista de GolfCraft3D 🏌️\n\nCarpi nunca se apura: para él, el swing se hace con calma. Lo que no le gusta nada es agacharse 50 veces por ronda a buscar la bola. Por eso le pusimos el recogepelotas en la punta del putter: apoyás, apretás y la bola sube sola.\n\nDiseño exclusivo GolfCraft3D, en tu color.\n#golf #carpincho #putter #golfargentina\n#impresion3d #golfcraft3d #mascota"
-    },
-    {
-     "id": "2026-12-19-historia-3",
-     "fecha": "2026-12-19",
-     "hora": "20:30",
-     "tipo": "STORY",
-     "producto": "dispensador-de-pelotas-para-practicar-putt",
-     "nombre": "Dispensador de pelotas para practicar putt",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-19/historia-3.jpg",
-       "url": "/_blob/da3302e658cc187b2014760f7a037583"
-      }
-     ],
-     "caption": ""
-    },
     {
      "id": "2026-12-20-historia-1",
      "fecha": "2026-12-20",
@@ -1849,7 +1758,7 @@
    "disponible_mes": 0,
    "gastado_semana": 1732,
    "disponible_semana": 0,
-   "proyeccion_mes": 48309,
+   "proyeccion_mes": 46009,
    "restante_pct": 0.0,
    "reels_con_voz": 1,
    "reels_registrados": 2,
@@ -1945,9 +1854,6 @@
  "medios_pedidos": [
   "contenido/grilla/2026-12-23.jpg",
   "contenido/media/destacadas/navidad.jpg",
-  "contenido/media/2026-12-19/historia-2.jpg",
-  "contenido/media/2026-12-19/reel.mp4",
-  "contenido/media/2026-12-19/historia-3.jpg",
   "contenido/media/2026-12-20/historia-1.jpg",
   "contenido/media/2026-12-20/post-1.jpg",
   "contenido/media/2026-12-20/post-2.jpg",
