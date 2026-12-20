@@ -4,6 +4,15 @@ Pedido del dueño (19/12): **todos los reels nuevos van con Carpi hablando y ani
 no alcanzan hasta el 30/12, así que se adelanta la prueba gratis de 3 días de Higgsfield. El dueño la activa el
 20 o 21/12. Todo lo de esta carpeta se preparó sin gastar nada; la generación arranca cuando él avise.
 
+## Importante (20/12/2026): las generaciones ilimitadas NO funcionan desde Claude Code
+Higgsfield solo las permite desde Claude chat, Claude Cowork o ChatGPT. Por eso:
+1. Claude Code sube las referencias a la cuenta de Higgsfield del dueño (ya están: Carpi 3/4, Carpi de frente,
+   muestras de voz y una foto en uso de cada producto) y arma `para-el-chat.md`.
+2. El dueño pega `para-el-chat.md` en Claude chat (claude.ai, con Higgsfield conectado) o en ChatGPT, y ahí se
+   generan la voz y el video de cada reel.
+3. Claude Code trae los resultados desde la cuenta de Higgsfield y edita los reels acá: cortes con las fotos reales
+   del producto, subtítulos, música, cierre de marca. Después los agenda.
+
 ## Antes de generar (obligatorio, en este orden)
 1. Que el dueño avise que activó la prueba.
 2. **Cancelar enseguida la renovación automática** con `cancel_trial_auto_renewal` (lo decidió el dueño el
