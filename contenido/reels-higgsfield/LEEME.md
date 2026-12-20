@@ -13,6 +13,16 @@ Higgsfield solo las permite desde Claude chat, Claude Cowork o ChatGPT. Por eso:
 3. Claude Code trae los resultados desde la cuenta de Higgsfield y edita los reels acá: cortes con las fotos reales
    del producto, subtítulos, música, cierre de marca. Después los agenda.
 
+## Del video crudo al reel (Claude Code)
+`python -m agente.reel_higgsfield armar <n.º o slug> --video crudo.mp4 [--voz voz.mp3] --agendar`
+- Corta el video de Carpi en sus tramos y mete en el medio las fotos reales del producto: el video retoma en el
+  segundo exacto, así la boca sigue sincronizada. Está probado el 20/12.
+- Subtítulos con el texto exacto del guion y tiempos sacados de la voz (faster-whisper). Música del ambiente con
+  ducking, cortes secos, cierre con el render real y el crédito al autor original.
+- `--agendar` crea la entrada REEL en el calendario a las 19:00 de `fecha_sugerida`, con su caption.
+- Voces ya generadas: `assets/mascota/reels/higgsfield/r01-voz.mp3` (reel 1, 20 s) y `r02-voz.mp3` (reel 2, 16 s).
+  Las dos dicen el texto exacto.
+
 ## Antes de generar (obligatorio, en este orden)
 1. Que el dueño avise que activó la prueba.
 2. **Cancelar enseguida la renovación automática** con `cancel_trial_auto_renewal` (lo decidió el dueño el

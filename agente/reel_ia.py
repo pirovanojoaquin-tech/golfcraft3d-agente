@@ -225,7 +225,10 @@ def capa_textos(texto, sub=None, paleta=None, plantilla="caja"):
         while d.textlength(limpio, font=f) > 860 and f.size > 34:
             f = D.fuente(f.size - 4, 800)
         if d.textlength(limpio, font=f) <= 860:
-            D.pastilla(d, (W // 2, 270), texto, f, D.BLANCO, tuple(pal["caja"]), pad=(46, 26), centro=True)
+            caja = tuple(pal["caja"])
+            clara = 0.299 * caja[0] + 0.587 * caja[1] + 0.114 * caja[2] > 160  # caja clara: texto de color, no blanco
+            D.pastilla(d, (W // 2, 270), texto, f, tuple(pal["texto"]) if clara else D.BLANCO, caja, pad=(46, 26),
+                       centro=True)
             if sub:
                 D.texto_bloque(d, (90, 350), sub, fs, D.BLANCO, 900, 1.2, centrado=True)
             return im
