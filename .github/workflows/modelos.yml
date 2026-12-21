@@ -1,0 +1,53 @@
+name: Bajar modelos
+
+# Baja (Printables o el bot de Telegram) y convierte a STL el modelo de cada producto, y lo deja como artefacto
+# "modelos" (carpeta descargas/). Sirve para renderizar las tomas en uso fuera de GitHub (Blender local).
+
+on:
+  workflow_dispatch:
+    inputs:
+      productos:
+        description: 'JSON con carpetas de productos/: ["marcador-de-bola"]'
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  bajar:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar laminador
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends prusa-slicer
+          pip install -r requirements.txt
+
+      - name: Bajar
+        env:
+          PRODUCTOS: ${{ inputs.productos }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          python - <<'EOF'
+          import json, os, yaml
+          from agente.renders import stl_del_producto
+          for slug in json.loads(os.environ["PRODUCTOS"]):
+              try:
+                  info = yaml.safe_load(open(f"productos/{slug}/info.yaml", encoding="utf-8"))
+                  print(slug, stl_del_producto(info))
+              except Exception as e:
+                  print("FALLO", slug, e)
+          EOF
+          mkdir -p descargas
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: modelos
+          path: descargas
