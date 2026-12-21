@@ -47,5 +47,93 @@ combinaciones:
   colores:
     cuerpo: blanco
     borde: rojo
+problema: 'Practicar el putt contra un hoyo de verdad que te perdona todo: la bola entra aunque le pegues fuerte y no aprendés la velocidad.'
+uso_dificil_en_foto: false
 ficha:
-  colores_motivo: "Amarillo primero: va sobre el green o la alfombra de putt y en verde desaparecía; el amarillo es el blanco que se mira."
+  colores_motivo: 'Amarillo primero: va sobre el green o la alfombra de putt y en verde desaparecía; el amarillo
+    es el blanco que se mira.'
+  que_es: Un anillo plano con rampa que rodea un hoyo de medida reglamentaria (108 mm).
+  para_que_sirve: 'Entrena dirección y velocidad del putt a la vez: si la bola llega corta no sube la rampa y si
+    va fuerte pasa de largo; solo queda adentro con el golpe justo. Para el que practica en casa o en el putting
+    green.'
+  como_se_usa:
+  - Apoyás el anillo sobre la alfombra de putt o el green.
+  - Te parás a 1-3 metros y le pegás a la bola apuntando al centro.
+  - Si la bola queda adentro del anillo, el golpe fue bueno; si se frena antes o lo cruza, corregís la velocidad.
+  donde_y_cuando: En la alfombra de putt del living o en el putting green, en la práctica antes de jugar.
+  escenas:
+  - 'Alfombra de putt en un living con piso de madera: el anillo amarillo con una bola adentro del hoyo y el putter
+    atrás.'
+  - 'Vista baja a ras del pasto: la bola llegando al anillo, que se vea la rampa.'
+  - 'Desde arriba: el anillo con una bola adentro y otras dos que quedaron afuera.'
+  errores_a_evitar:
+  - El anillo en una mesa o una repisa (no es decoración).
+  - La bola flotando o metida dentro del plástico.
+  - Anillo verde sobre pasto (desaparece).
+  publico: Golfista que practica putt en casa o en el club; regalo para el que tiene alfombra de putt.
+  ocasion: Uso diario; Navidad y Día del Padre.
+tomas:  # 21/12/2026: no tenía fotos en uso (solo renders de estudio)
+- nombre: uso-1
+  escena: alfombra
+  color: amarillo
+  angulo: 30
+  giro: -35
+  margen: 1.5
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_textura_mm: 1200
+    ancho_alfombra_mm: 700
+    piso: fondos/madera-clara.jpg
+    putter: [-330, 40]
+    pelotas_sueltas:
+    - [0, 0]
+    fstop: 3.2
+- nombre: uso-2
+  escena: alfombra
+  color: amarillo
+  angulo: 16
+  giro: 15
+  margen: 1.2
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_textura_mm: 800
+    ancho_alfombra_mm: 3000
+    putter: false
+    pelotas_sueltas:
+    - [20, -125]
+    fstop: 2.4
+    encuadre_mm: [0, -40, 15, 200, 200, 30]
+    horizonte: true
+    cielo: [0.74, 0.83, 0.95]
+- nombre: uso-3
+  escena: alfombra
+  color: amarillo
+  angulo: 62
+  giro: -10
+  margen: 1.6
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_textura_mm: 1200
+    ancho_alfombra_mm: 700
+    piso: fondos/madera-oscura.jpg
+    putter: false
+    pelotas_sueltas:
+    - [10, -5]
+    - [-140, 60]
+    - [130, 120]
+    fstop: 5
+- nombre: colores
+  escena: alfombra
+  colores: [amarillo, blanco, negro]
+  angulo: 35
+  giro: -20
+  margen: 1.6
+  tam: [1200, 460]
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_textura_mm: 1200
+    ancho_alfombra_mm: 3000
+    putter: false
+    pelotas_sueltas:
+    - [0, 0]
+    fstop: 5
