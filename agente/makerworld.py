@@ -66,7 +66,8 @@ def bajar(file_id, nombre, carpeta):
 
 def modelo_de_pieza(info, pieza):
     """Ruta local del modelo de una pieza recibida por Telegram (lo baja si hace falta)."""
-    carpeta = DESCARGAS / f"mw{info['makerworld_id']}"
+    # también sirve para un modelo de Printables que el dueño mandó al bot (21/12/2026: Printables pide captcha)
+    carpeta = DESCARGAS / (f"mw{info['makerworld_id']}" if info.get("makerworld_id") else str(info["printables_id"]))
     for m in bajar(pieza["telegram_file_id"], pieza.get("zip") or pieza["archivo"], carpeta):
         if m.name == pieza["archivo"]:
             return m
