@@ -1,0 +1,34 @@
+id: 2026-12-26-reel
+salida: contenido/media/2026-12-26/reel.mp4
+ambiente: living
+voz: assets/mascota/reels/higgsfield/rampa-de-putt-con-retorno/voz.mp3
+subtitulos: assets/mascota/reels/higgsfield/rampa-de-putt-con-retorno/palabras.json
+voz_desde: 0
+edicion:
+  transiciones:
+  - corte
+escenas:
+- video: assets/mascota/reels/higgsfield/rampa-de-putt-con-retorno/carpi-habla.mp4
+  desde: 0.0
+  dur: 7.0
+  texto: ¿Practicás putt y te pasás la tarde buscando la bola?
+- imagen: productos/rampa-de-putt-con-retorno/fotos/uso-1.jpg
+  dur: 2.2
+  mov: push_in
+  texto: Rampa de putt con retorno
+- imagen: productos/rampa-de-putt-con-retorno/fotos/uso-2.jpg
+  dur: 2.0
+  mov: push_in
+  texto: La bola vuelve sola
+- video: assets/mascota/reels/higgsfield/rampa-de-putt-con-retorno/carpi-habla.mp4
+  desde: 11.2
+  dur: 7.9
+cierre:
+  producto: rampa-de-putt-con-retorno
+  png: amarillo.png
+  titulo: Rampa de putt con retorno de bola
+  sub: Diseño original de Max Perlov, con permiso
+  cta: Link en la bio
+  dur: 3.6
+fuente: Higgsfield, prueba de 3 días (Seedance 2.5, voz de Carpi como referencia),
+  reel 3 de contenido/reels-higgsfield/guiones.yaml.
