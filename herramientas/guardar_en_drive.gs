@@ -10,6 +10,13 @@
  *  - recibe las notificaciones de Mercado Libre (ventas, preguntas) y despierta a GitHub al instante;
  *  - es la página a la que vuelve Mercado Libre cuando autorizás la app (doGet).
  * Usa GITHUB_TOKEN y WORKFLOW de disparador.gs (mismo proyecto).
+ *
+ * SEGURIDAD (21/12/2026): la URL de esta app responde a cualquiera, así que:
+ *  - guardar en Drive y escribir la planilla exigen la clave SECRETO (Propiedades del script = secreto
+ *    DRIVE_SECRETO de GitHub);
+ *  - solo se aceptan notificaciones de Mercado Libre de TU app (ML_APP_ID) y TU cuenta (ML_USER_ID);
+ *  - el link de autorización lo filtra además el agente: solo acepta la cuenta del dueño.
+ * Configuralo en script.google.com > Configuración del proyecto > Propiedades del script.
  */
 
 const CARPETA_ID = '1d7j56w2Qh00IbWcfqnolZ9tt-Goz-UY5';  // PRODUCTOS 3D GOLF
@@ -17,10 +24,16 @@ const SITIOS_PERMITIDOS = ['files.printables.com', 'media.printables.com', 'raw.
                            'cdn.thingiverse.com', 'cdn.thingiverse.net'];
 const MAX_MB = 50;
 
+function prop_(nombre) {
+  return PropertiesService.getScriptProperties().getProperty(nombre) || '';
+}
+
 function doPost(e) {
   try {
     const pedido = JSON.parse(e.postData.contents);
     if (pedido.topic && pedido.resource) return notificacionML_(pedido);
+    const secreto = prop_('SECRETO');
+    if (secreto && pedido.secreto !== secreto) return json_({ ok: false, error: 'No autorizado' });
     if (pedido.accion === 'planilla') return json_(planilla_(pedido));
     const raiz = DriveApp.getFolderById(CARPETA_ID);
     const carpeta = subcarpeta_(raiz, pedido.carpeta);
@@ -28,7 +41,9 @@ function doPost(e) {
 
     (pedido.archivos || []).forEach(function (a) {
       const host = a.url.split('/')[2];
-      if (SITIOS_PERMITIDOS.indexOf(host) === -1) throw new Error('Sitio no permitido: ' + host);
+      if (a.url.indexOf('https://') !== 0 || SITIOS_PERMITIDOS.indexOf(host) === -1) {
+        throw new Error('Sitio no permitido: ' + host);
+      }
       const blob = UrlFetchApp.fetch(a.url).getBlob();
       if (blob.getBytes().length > MAX_MB * 1024 * 1024) throw new Error('Archivo muy grande: ' + a.nombre);
       blob.setName(a.nombre);
@@ -64,6 +79,12 @@ function json_(obj) {
 // ---------- Mercado Libre ----------
 
 function notificacionML_(n) {
+  // solo notificaciones de nuestra app y de la cuenta del dueño (si están configuradas)
+  const app = prop_('ML_APP_ID'), usuario = prop_('ML_USER_ID');
+  if ((app && String(n.application_id) !== app) || (usuario && String(n.user_id) !== usuario)) {
+    return json_({ ok: true });  // se ignora sin dar pistas
+  }
+  if (!/^[a-z_0-9]{2,30}$/.test(String(n.topic)) || String(n.resource).length > 200) return json_({ ok: true });
   // ML puede mandar la misma notificación varias veces: se procesa una sola vez por hora
   const cache = CacheService.getScriptCache();
   const clave = 'ml:' + n.topic + ':' + n.resource;

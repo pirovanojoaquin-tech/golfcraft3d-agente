@@ -81,12 +81,14 @@ jobs:
           merge-multiple: true
 
       - name: Subir fichas al repo
+        env:
+          FECHA_IN: ${{ inputs.fecha }}
         run: |
           git config user.name "golfcraft3d-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add propuestas/ disenos/
           if ! git diff --cached --quiet; then
-            git commit -m "Propuesta de productos ${{ inputs.fecha }}"
+            git commit -m "Propuesta de productos $FECHA_IN"
             git pull --rebase origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi

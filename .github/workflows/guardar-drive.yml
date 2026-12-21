@@ -7,6 +7,9 @@ on:
         description: "Carpetas de productos/ separadas por espacio (ej: tee-de-altura-fija clip-de-gorra)"
         required: true
 
+permissions:
+  contents: read
+
 jobs:
   guardar:
     runs-on: ubuntu-latest
@@ -23,5 +26,6 @@ jobs:
       - name: Guardar en Drive
         env:
           DRIVE_WEBAPP_URL: ${{ secrets.DRIVE_WEBAPP_URL }}
+          DRIVE_SECRETO: ${{ secrets.DRIVE_SECRETO }}
           PRODUCTOS: ${{ inputs.productos }}
         run: python -m agente.drive $PRODUCTOS

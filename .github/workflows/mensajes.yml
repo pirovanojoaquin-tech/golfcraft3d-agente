@@ -35,10 +35,11 @@ jobs:
 
       - name: Revisar y avisar
         env:
+          ACCION_IN: ${{ inputs.accion }}
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
           git config user.name "golfcraft3d-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ "${{ inputs.accion }}" = "diagnostico" ]; then python -m agente.mensajes diagnostico; exit 0; fi
+          if [ "$ACCION_IN" = "diagnostico" ]; then python -m agente.mensajes diagnostico; exit 0; fi
           python -m agente.mensajes revisar --subir

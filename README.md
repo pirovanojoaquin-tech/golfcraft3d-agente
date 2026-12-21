@@ -59,8 +59,8 @@ python -m agente.publicar --simular                   # qué se publicaría ahor
 
 ## Google Drive
 
-- Carpeta: **PRODUCTOS 3D GOLF** (Drive de pirovanojoaquin@gmail.com).
-- El programa de Apps Script (`herramientas/guardar_en_drive.gs`) está instalado en la cuenta
-  **franciscopirovano@gmail.com**, que tiene permiso de edición sobre la carpeta. Si se deja de
+- Carpeta: **PRODUCTOS 3D GOLF** (Drive del dueño).
+- El programa de Apps Script (`herramientas/guardar_en_drive.gs`) está instalado en
+  **la cuenta de Google de respaldo** (anotada en la bóveda privada), que tiene permiso de edición sobre la carpeta. Si se deja de
   compartir la carpeta con esa cuenta, el guardado en Drive falla con "No item with the given ID".
 - La URL de la aplicación web (termina en `/exec`) está en el secreto `DRIVE_WEBAPP_URL`.

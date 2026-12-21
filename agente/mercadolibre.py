@@ -144,7 +144,7 @@ def app_id():
     return os.environ.get("ML_APP_ID") or str(CFG.get("app_id") or "")
 
 
-def _oauth(**datos):
+def _oauth(guardar_tokens=True, **datos):
     r = requests.post(f"{API}/oauth/token", data={"client_id": app_id(),
                                                  "client_secret": os.environ["ML_CLIENT_SECRET"], **datos}, timeout=60)
     if r.status_code != 200:
@@ -176,17 +176,31 @@ def _oauth(**datos):
     if os.environ.get("GITHUB_ACTIONS"):  # que nunca aparezcan en los logs públicos
         print(f"::add-mask::{t['access_token']}")
         print(f"::add-mask::{t['refresh_token']}")
+    if guardar_tokens:
+        _guardar_tokens(t)
+    return t
+
+
+def _guardar_tokens(t):
     # el refresh token es de un solo uso: se guarda el nuevo enseguida
     _guardar_secreto("ML_REFRESH_TOKEN", t["refresh_token"])
     _guardar_secreto("ML_ACCESS_TOKEN", f"{t['access_token']}|{int(time.time()) + t['expires_in']}")
     os.environ["ML_REFRESH_TOKEN"] = t["refresh_token"]
     os.environ["ML_ACCESS_TOKEN"] = f"{t['access_token']}|{int(time.time()) + t['expires_in']}"
-    return t
 
 
 def autorizar(codigo):
-    t = _oauth(grant_type="authorization_code", code=codigo, redirect_uri=os.environ["DRIVE_WEBAPP_URL"])
+    """Conecta la cuenta de ML del dueño. Seguridad (21/12/2026): si ya hay una cuenta conectada, solo se acepta
+    esa misma (o la de ML_USER_ID): así nadie puede "colgar" su propia cuenta mandando un código al Apps Script."""
     estado = cargar()
+    esperado = os.environ.get("ML_USER_ID") or estado.get("user_id")
+    t = _oauth(guardar_tokens=False, grant_type="authorization_code", code=codigo,
+               redirect_uri=os.environ["DRIVE_WEBAPP_URL"])
+    if esperado and str(t.get("user_id")) != str(esperado):
+        telegram.enviar("🚨 <b>Alguien intentó conectar OTRA cuenta de Mercado Libre</b> al agente. Lo bloqueé y "
+                        "sigue conectada la tuya. Si no fuiste vos, avisale a Claude para revisar el Apps Script.")
+        raise ErrorML("autorización rechazada: la cuenta no es la del dueño")
+    _guardar_tokens(t)
     estado["user_id"] = t["user_id"]
     guardar(estado)
     yo = api("GET", "/users/me")
@@ -254,7 +268,8 @@ def planilla(pestania, clave, fila):
         return None
     try:
         r = requests.post(url, json={"accion": "planilla", "pestania": pestania, "columnas": COLUMNAS[pestania],
-                                     "clave": str(clave), "fila": fila}, timeout=90)
+                                     "clave": str(clave), "fila": fila,
+                                     "secreto": os.environ.get("DRIVE_SECRETO", "")}, timeout=90)
         d = r.json()
         if not d.get("ok"):
             print(f"Planilla: {d.get('error')}")

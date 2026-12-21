@@ -40,10 +40,12 @@ jobs:
 
       - name: Renderizar
         env:
+          SLUG_IN: ${{ matrix.slug }}
+          MUESTRAS_IN: ${{ inputs.muestras }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}  # modelos de MakerWorld (los manda el dueño al bot)
         run: |
-          python -m agente.renders "${{ matrix.slug }}" --muestras "${{ inputs.muestras }}"
-          tar czf renders.tgz "productos/${{ matrix.slug }}/info.yaml" "productos/${{ matrix.slug }}/fotos/png"
+          python -m agente.renders "$SLUG_IN" --muestras "$MUESTRAS_IN"
+          tar czf renders.tgz "productos/$SLUG_IN/info.yaml" "productos/$SLUG_IN/fotos/png"
 
       - uses: actions/upload-artifact@v4
         with:

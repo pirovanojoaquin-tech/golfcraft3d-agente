@@ -67,7 +67,8 @@ def url_archivo(info, pieza):
 
 
 def _enviar(url_app, carpeta, archivos, ficha):
-    r = requests.post(url_app, json={"carpeta": carpeta, "archivos": archivos, "ficha": ficha}, timeout=300)
+    r = requests.post(url_app, json={"carpeta": carpeta, "archivos": archivos, "ficha": ficha,
+                                         "secreto": os.environ.get("DRIVE_SECRETO", "")}, timeout=300)
     r.raise_for_status()
     try:
         datos = r.json()

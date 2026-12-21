@@ -22,7 +22,7 @@ Hay **solo 2 rutinas por semana** para ahorrar créditos de la nube de Claude (p
 renderizar corren gratis en GitHub Actions). Sé eficiente: no leas archivos que no necesitás, no
 generes imágenes de prueba y terminá apenas completes la tarea.
 
-Todo lo que se le manda al dueño va por **Gmail** a `pirovanojoaquin@gmail.com` (HTML con la
+Todo lo que se le manda al dueño va por **Gmail** al mail del dueño (está en la bóveda privada y en los secretos; nunca en este repo público) (HTML con la
 estética de la marca: verde #016040 y crema #F4F1EA) **y también por Telegram**: lanzá el workflow
 `telegram.yml` con `texto` (HTML simple de Telegram: `<b>`, `<i>`, `<a href>`; sin `<div>` ni estilos)
 y opcionalmente `fotos` (URLs raw de GitHub separadas por coma, máximo 10). Antes de cada rutina: `git pull`.

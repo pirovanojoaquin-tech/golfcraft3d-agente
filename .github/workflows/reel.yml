@@ -52,13 +52,15 @@ jobs:
           python -m agente.reel "${ARGS[@]}"
 
       - name: Subir al repo
+        env:
+          PLAN_IN: ${{ inputs.plan }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add contenido/media/*/reel.mp4 contenido/media/*/reel.musica.txt
           git add contenido/media/*/clips/[0-9].mp4 contenido/media/*/clips/[0-9].jpg contenido/clips-ia.json 2>/dev/null || true
           if ! git diff --cached --quiet; then
-            git commit -m "Reels de ${{ inputs.plan }}"
+            git commit -m "Reels de $PLAN_IN"
             git pull --rebase origin "${GITHUB_REF_NAME}"
             git push origin "HEAD:${GITHUB_REF_NAME}"
           fi

@@ -8,6 +8,9 @@ on:
     - cron: "23 12 * * 1"   # lunes 09:23 Argentina
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   renovar:
     runs-on: ubuntu-latest
