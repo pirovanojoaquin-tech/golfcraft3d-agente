@@ -515,6 +515,27 @@ Cuando un cliente pide un marcador con base para dibujar un logo, letras o una c
 - Pedile al dueño que **imprima uno de prueba** con una pelota antes de hacer el resto. Los datos del cliente
   nunca van al repo: los archivos del pedido quedan fuera de él.
 
+## Más de un color en el mismo producto (21/12/2026, pedido del dueño)
+
+El dueño ve que en Instagram y en la web casi todo sale **de un solo color liso**. Quiere **variedad de colores en el
+mismo producto**, para que el cliente elija y personalice su pedido. La P2S con AMS imprime hasta 4 colores. Regla
+para lo que se haga desde ahora (lo ya publicado no se rehace por esto):
+- **Al diseñar o preparar un producto**, pensá en qué partes puede ir otro color: base y cuerpo, letras o logo en
+  relieve, detalles, banderín, borde, tapa. Si el modelo es de una sola pieza, mirá si se puede separar en cuerpo
+  y acento sin debilitarlo (cambio de color por altura de capa o por pieza). Anotalo en `piezas` con `rol` y
+  `color`, y en `combinaciones` con nombre: "Clásico", "Bandera argentina", "Club", "Navidad", etc.
+- **Fotos:** además de la foto en el color principal, cada producto con combinaciones lleva al menos **una foto en
+  uso en combinación de 2 o 3 colores** y una lámina de "elegí tus colores" con 3 o 4 combinaciones lado a lado.
+- **Instagram:** en los carruseles, una slide con las combinaciones ("Armalo a tu gusto") y en el caption "Elegí
+  el color de cada parte". En historias, encuestas de "¿cuál combinación te gusta más?" para aprender qué piden.
+- **Web (próximo cambio, todavía no hecho):** en el panel del producto, un selector **por parte** (cuerpo, detalle,
+  letras) que pinta el 3D o la foto en vivo, más las combinaciones armadas como atajos. El pedido por WhatsApp
+  lleva el color de cada parte.
+- **Mercado Libre:** las combinaciones más pedidas como variantes del aviso, cuando la categoría lo permita.
+- **Precio:** un producto de 2 o más colores gasta algo más de filamento en las purgas del AMS. Sumá los gramos de
+  purga que da el laminador al calcular el precio.
+- Medí qué combinaciones piden y cuáles rinden (aprendizaje automático) y destacá esas.
+
 ## Qué producto va primero en la web (21/12/2026, pedido del dueño, OBLIGATORIO)
 
 El dueño quiere que el agente **sepa distinguir qué producto está realmente bueno y tiene más chance de venta**, y
