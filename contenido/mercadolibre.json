@@ -781,40 +781,40 @@
       "codigo": 14,
       "estado": "publicado",
       "pack": 2,
-      "categoria": "MLA2549",
-      "categoria_nombre": "Golf > Palos y Sets > Putters",
+      "categoria": "MLA1358",
+      "categoria_nombre": "Otros",
       "calculo": [
         {
           "pack": 1,
           "precio": 10100,
-          "comision": 5347,
+          "comision": 4276,
           "envio": 0,
           "filamento": 1220,
-          "ganancia": 3533
+          "ganancia": 4604
         },
         {
           "pack": 2,
           "precio": 20200,
-          "comision": 6963,
+          "comision": 8712,
           "envio": 0,
           "filamento": 2440,
-          "ganancia": 10797
+          "ganancia": 9048
         },
         {
           "pack": 3,
           "precio": 28900,
-          "comision": 12312,
+          "comision": 11264,
           "envio": 0,
           "filamento": 3660,
-          "ganancia": 12928
+          "ganancia": 13976
         },
         {
           "pack": 5,
           "precio": 45400,
-          "comision": 16568,
+          "comision": 7264,
           "envio": 0,
           "filamento": 6100,
-          "ganancia": 22732
+          "ganancia": 32036
         },
         {
           "pack": 10,
@@ -828,17 +828,14 @@
       "referencia": null,
       "envio_estimado": [],
       "fecha": "2026-11-06",
-      "sha_fotos": "fd7c8f4763b9f7eab6a0a75a33190e332431330c",
-      "item_id": "MLA2268444869",
-      "link": "http://articulo.mercadolibre.com.ar/MLA-2268444869-anillo-de-precision-para-el-putt-golf-pack-x2-impreso-3d-verde-_JM",
-      "status_ml": "under_review",
-      "entrada": {
-        "pack": 1,
-        "item_id": "MLA2268431899",
-        "link": "http://articulo.mercadolibre.com.ar/MLA-2268431899-anillo-de-precision-para-el-putt-golf-impreso-3d-verde-_JM",
-        "precio": 10100,
-        "ganancia": 3533
-      }
+      "sha_fotos": "03bcd049be2e4d14e2fff220cfd026dad1f39222",
+      "anteriores": [
+        "MLA2268444869",
+        "MLA2268431899"
+      ],
+      "item_id": "MLA2423242779",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-2423242779-anillo-de-precision-para-el-putt-golf-pack-x2-impreso-3d-_JM",
+      "status_ml": "paused"
     },
     "union-en-t-para-varillas-de-alineacion": {
       "codigo": 15,
