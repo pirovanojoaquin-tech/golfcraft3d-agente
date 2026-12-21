@@ -67,7 +67,7 @@ tomas:
   escena: alfombra
   params:
     textura: fondos/pasto-sintetico-cenital.jpg
-    piso: fondos/hormigon-claro.jpg
+    piso: fondos/deck-madera.jpg
     ancho_alfombra_mm: 650
     putter: false
     pelotas_sueltas:
@@ -97,7 +97,7 @@ tomas:
   escena: alfombra
   params:
     textura: fondos/hoyo-cenital.jpg
-    piso: fondos/deck-madera.jpg
+    piso: fondos/madera-clara.jpg
     ancho_alfombra_mm: 650
     putter: false
     pelotas_sueltas:
@@ -112,7 +112,7 @@ tomas:
   escena: alfombra
   params:
     textura: fondos/pasto-sintetico-cenital.jpg
-    piso: fondos/hormigon-claro.jpg
+    piso: fondos/deck-madera.jpg
     putter: false
     pelotas_sueltas:
     - [-12, -170]
@@ -144,3 +144,8 @@ combinaciones:
 - nombre: Negra
   colores:
     rampa: negro
+portada_carpi:
+  titulo: Emboca y la bola vuelve
+  subtitulo: Practicá putt sin agacharte
+  etiqueta: Entrená
+  temporada: verano

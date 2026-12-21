@@ -4,4 +4,5 @@ requests>=2.31
 numpy
 opencv-python-headless  # control cuadro por cuadro de los clips de IA (agente/clip_ia.py)
 trimesh  # control de choques de las piezas extra en las tomas en uso (agente/en_uso.py)
+scipy  # la usa trimesh para muestrear las piezas extra (sample_surface_even)
 rtree

@@ -27,12 +27,12 @@ portabebidas-bolsa-de-golf:
   uso-2: {color: blanco, textura: fondos/madera-oscura.jpg, pared: '#7A1F22'}
   uso-3: {color: negro, textura: fondos/hormigon-claro.jpg, pared: '#EFE6D8'}
   colores: {colores: [azul, blanco, negro], textura: fondos/madera-clara.jpg, pared: '#E9DCC7'}
-# 26/12 verano: alfombra de putt sobre hormigón claro (terraza)
+# 26/12 verano: alfombra de putt sobre el deck de la terraza
 rampa-de-putt-con-retorno:
-  uso-1: {color: amarillo, piso: fondos/hormigon-claro.jpg}
+  uso-1: {color: amarillo, piso: fondos/deck-madera.jpg}
   uso-2: {color: blanco}
-  uso-3: {color: negro, piso: fondos/deck-madera.jpg}
-  colores: {colores: [amarillo, blanco, negro], piso: fondos/hormigon-claro.jpg}
+  uso-3: {color: negro, piso: fondos/madera-clara.jpg}
+  colores: {colores: [amarillo, blanco, negro], piso: fondos/deck-madera.jpg}
 # 27/12 verano: la pileta
 hoyo-flotante-con-bandera-para-pileta:
   uso-1: {color: verde}

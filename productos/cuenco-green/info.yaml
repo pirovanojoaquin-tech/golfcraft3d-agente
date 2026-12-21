@@ -168,3 +168,8 @@ combinaciones:
 - nombre: Fiestas
   colores:
     cuenco: rojo
+portada_carpi:
+  titulo: Todo junto antes de salir
+  subtitulo: Pelotas, tees y llaves en un lugar
+  etiqueta: Orden
+  temporada: fiestas

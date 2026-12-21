@@ -199,3 +199,8 @@ combinaciones:
 - nombre: Blanco
   colores:
     estantes: blanco
+portada_carpi:
+  titulo: Tus pelotas de recuerdo, a la vista
+  subtitulo: Estantes apilables
+  etiqueta: Colección
+  temporada: verano
