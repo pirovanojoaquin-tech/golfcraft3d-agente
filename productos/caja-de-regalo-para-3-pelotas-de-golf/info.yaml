@@ -98,7 +98,7 @@ tomas:
   color: negro
   angulo: 22
   giro: -15
-  margen: 1.9
+  margen: 1.45
   con_extras: true
 - nombre: uso-2
   escena: mesa
