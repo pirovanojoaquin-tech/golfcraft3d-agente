@@ -1,0 +1,42 @@
+id: 2026-12-24-reel
+salida: contenido/media/2026-12-24/reel.mp4
+ambiente: living
+voz: assets/mascota/reels/higgsfield/soporte-de-celular-caddie/voz.mp3
+subtitulos: assets/mascota/reels/higgsfield/soporte-de-celular-caddie/palabras.json
+voz_desde: 0
+edicion:
+  transiciones:
+  - corte
+escenas:
+- video: assets/mascota/reels/higgsfield/soporte-de-celular-caddie/carpi-habla.mp4
+  desde: 0.0
+  hasta: 6.4
+  velocidad: 0.7
+  dur: 9.2
+  texto: ¿Mirás tu swing con el celu en la mano?
+- video: assets/mascota/reels/higgsfield/soporte-de-celular-caddie/carpi-habla.mp4
+  desde: 6.6
+  dur: 2.2
+- imagen: productos/soporte-de-celular-caddie/fotos/uso-1.jpg
+  dur: 3.0
+  mov: push_in
+  texto: Soporte de celular Caddie
+- imagen: productos/soporte-de-celular-caddie/fotos/uso-2.jpg
+  dur: 1.9
+  mov: push_in
+- imagen: productos/soporte-de-celular-caddie/fotos/uso-3.jpg
+  dur: 1.7
+  mov: push_in
+  texto: Blanco, negro o rojo
+- video: assets/mascota/reels/higgsfield/soporte-de-celular-caddie/carpi-habla.mp4
+  desde: 12.0
+  dur: 2.6
+cierre:
+  producto: soporte-de-celular-caddie
+  png: blanco.png
+  titulo: Soporte de celular Caddie
+  sub: Diseño original de Jabz94, con permiso
+  cta: Link en la bio
+  dur: 3.6
+fuente: 'Higgsfield, prueba de 3 días (Seedance 2.0, 720p), reel 1 de contenido/reels-higgsfield/guiones.yaml.
+  Voz: Seed Audio clonando la muestra de Carpi.'
