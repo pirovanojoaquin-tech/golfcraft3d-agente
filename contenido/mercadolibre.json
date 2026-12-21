@@ -1133,64 +1133,61 @@
       "codigo": 20,
       "estado": "publicado",
       "pack": 10,
-      "categoria": "MLA1344",
-      "categoria_nombre": "Golf > Palos y Sets > Sets Completos",
+      "categoria": "MLA1358",
+      "categoria_nombre": "Otros",
       "calculo": [
         {
           "pack": 1,
           "precio": 2600,
-          "comision": 4258,
+          "comision": 3076,
           "envio": 0,
           "filamento": 192,
-          "ganancia": -1850
+          "ganancia": -668
         },
         {
           "pack": 2,
           "precio": 5100,
-          "comision": 4584,
+          "comision": 3476,
           "envio": 0,
           "filamento": 384,
-          "ganancia": 132
+          "ganancia": 1240
         },
         {
           "pack": 3,
           "precio": 7300,
-          "comision": 4902,
+          "comision": 3828,
           "envio": 0,
           "filamento": 576,
-          "ganancia": 1822
+          "ganancia": 2896
         },
         {
           "pack": 5,
           "precio": 11400,
-          "comision": 5568,
+          "comision": 4484,
           "envio": 0,
           "filamento": 960,
-          "ganancia": 4872
+          "ganancia": 5956
         },
         {
           "pack": 10,
           "precio": 21500,
-          "comision": 11141,
+          "comision": 8920,
           "envio": 0,
           "filamento": 1920,
-          "ganancia": 8439
+          "ganancia": 10660
         }
       ],
       "referencia": null,
       "envio_estimado": [],
       "fecha": "2026-11-12",
-      "sha_fotos": "e4c30aceded2dfef4e0e6a7c11fce2910314bfe6",
-      "item_id": "MLA4206051028",
-      "link": "http://articulo.mercadolibre.com.ar/MLA-4206051028-arreglapiques-golf-con-marcador-de-bola-pack-x10-impreso-3d-negro-_JM",
-      "status_ml": "under_review",
-      "entrada": {
-        "pack": 5,
-        "item_id": "MLA2295703885",
-        "link": "http://articulo.mercadolibre.com.ar/MLA-2295703885-arreglapiques-golf-con-marcador-de-bola-pack-x5-impreso-3d-negro-_JM",
-        "precio": 11400,
-        "ganancia": 4872
-      }
+      "sha_fotos": "9abcbdfebaf09f4b6ee76694444105371e9e3c11",
+      "anteriores": [
+        "MLA4206051028",
+        "MLA2295703885"
+      ],
+      "item_id": "MLA2423242735",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-2423242735-arreglapiques-golf-con-marcador-de-bola-pack-x10-impreso-3d-_JM",
+      "status_ml": "paused"
     },
     "porta-guante-de-golf": {
       "codigo": 21,
