@@ -155,6 +155,7 @@ tomas:
     fondo_mm: 120
     props: *id001
     encuadre_mm: [0, -50, 60, 40, 120, 80]
+    luz: 0.6
   color: blanco
   angulo: 15
   giro: -70

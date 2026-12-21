@@ -99,6 +99,7 @@ tomas:
       color: '#B3121F'
     - tipo: pelota
       pos: [140, 110]
+    luz: 0.6
   color: azul
   angulo: 42
   giro: -10
