@@ -1,0 +1,40 @@
+id: 2026-12-27-reel
+salida: contenido/media/2026-12-27/reel.mp4
+ambiente: verano-pileta
+voz: assets/mascota/reels/higgsfield/hoyo-flotante-con-bandera-para-pileta/voz.mp3
+subtitulos: assets/mascota/reels/higgsfield/hoyo-flotante-con-bandera-para-pileta/palabras.json
+voz_desde: 0
+edicion:
+  transiciones:
+  - corte
+escenas:
+- video: assets/mascota/reels/higgsfield/hoyo-flotante-con-bandera-para-pileta/carpi-habla.mp4
+  desde: 0.0
+  dur: 6.14
+  texto: ¿Un hoyo de golf en tu pileta?
+- video: assets/mascota/reels/higgsfield/hoyo-flotante-con-bandera-para-pileta/carpi-habla.mp4
+  desde: 8.05
+  dur: 2.04
+- imagen: productos/hoyo-flotante-con-bandera-para-pileta/fotos/uso-2.jpg
+  dur: 3.04
+  mov: push_in
+  texto: Hoyo flotante con bandera
+- video: assets/mascota/reels/higgsfield/hoyo-flotante-con-bandera-para-pileta/carpi-habla.mp4
+  desde: 13.05
+  dur: 2.54
+- imagen: productos/hoyo-flotante-con-bandera-para-pileta/fotos/uso-1.jpg
+  dur: 1.34
+  mov: push_in
+  texto: Dosificador de cloro
+- video: assets/mascota/reels/higgsfield/hoyo-flotante-con-bandera-para-pileta/carpi-habla.mp4
+  desde: 20.3
+  dur: 2.7
+cierre:
+  producto: hoyo-flotante-con-bandera-para-pileta
+  png: azul.png
+  titulo: Hoyo flotante con bandera
+  sub: Diseño original de thelightspd, con permiso
+  cta: Link en la bio
+  dur: 3.6
+fuente: Higgsfield, prueba de 3 días (Seedance 2.5, voz de Carpi como referencia),
+  reel 4 de contenido/reels-higgsfield/guiones.yaml. Pausas largas recortadas.
