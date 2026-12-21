@@ -40,5 +40,94 @@ combinaciones:
   colores:
     marcador: azul
     logo: blanco
+problema: Marcar la bola en el green con una moneda que se pierde, se confunde o no sirve para apuntar.
+uso_dificil_en_foto: false
 ficha:
-  colores_motivo: "Rojo primero: en el green se ve de lejos y no se pierde; azul y negro como opciones sobrias."
+  colores_motivo: 'Rojo primero: en el green se ve de lejos y no se pierde; azul y negro como opciones sobrias.'
+  que_es: Una ficha redonda y plana de 18 mm con una flecha calada.
+  para_que_sirve: Marca dónde estaba tu bola en el green cuando la levantás para limpiarla o para que pase otro
+    jugador, y la flecha te ayuda a volver a apoyarla apuntando a la línea. Para cualquier golfista.
+  como_se_usa:
+  - Apoyás el marcador en el green justo detrás de la bola (del lado opuesto al hoyo).
+  - Levantás la bola, la limpiás y esperás tu turno.
+  - Volvés a poner la bola delante del marcador, con la flecha apuntando al hoyo, y lo levantás.
+  donde_y_cuando: En el green, cada vez que marcás la bola; se lleva en el bolsillo o la bolsa.
+  escenas:
+  - Green con la bola y el marcador rojo justo detrás, y el putter cerca.
+  - 'Detalle a ras del pasto: el marcador detrás de la bola, la flecha apuntando adelante.'
+  - 'Green con el hoyo cerca: el marcador solo en el pasto, la bola ya levantada.'
+  errores_a_evitar:
+  - Marcador parado o flotando sobre el pasto.
+  - Marcador en una mesa o repisa (es para el green).
+  - Marcador verde sobre el green.
+  publico: Todo golfista; regalo chico o para eventos y torneos.
+  ocasion: Uso en cada vuelta; souvenir de torneos y regalo de Navidad.
+tomas:  # 21/12/2026: no tenía fotos en uso (solo renders de estudio)
+- nombre: uso-1
+  escena: alfombra
+  color: rojo
+  angulo: 24
+  giro: -20
+  margen: 1.3
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_textura_mm: 600
+    ancho_alfombra_mm: 3000
+    putter: [70, 45]
+    pelotas_sueltas:
+    - [0, 34]
+    rotar_producto: [90, 0, 0]
+    desplazar: [0.15, 0.2]
+    fstop: 9
+    encuadre_mm: [0, 25, 10, 110, 90, 40]
+- nombre: uso-2
+  escena: alfombra
+  color: rojo
+  angulo: 8
+  giro: -20
+  margen: 1.0
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_textura_mm: 600
+    ancho_alfombra_mm: 3000
+    putter: false
+    pelotas_sueltas:
+    - [0, 34]
+    rotar_producto: [90, 0, 0]
+    desplazar: [-0.2, 0.1]
+    fstop: 7
+    encuadre_mm: [0, 10, 12, 70, 70, 40]
+    horizonte: true
+    cielo: [0.74, 0.83, 0.95]
+- nombre: uso-3
+  escena: alfombra
+  color: rojo
+  angulo: 72
+  giro: 10
+  margen: 1.2
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_textura_mm: 600
+    ancho_alfombra_mm: 3000
+    putter: false
+    pelotas_sueltas:
+    - [0, 34]
+    rotar_producto: [90, 0, 0]
+    fstop: 14
+    desplazar: [0.0, 0.0]
+    encuadre_mm: [0, 15, 5, 75, 75, 20]
+- nombre: colores
+  escena: alfombra
+  colores: [rojo, azul, negro]
+  angulo: 45
+  giro: -20
+  margen: 2.2
+  tam: [1200, 460]
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_textura_mm: 600
+    ancho_alfombra_mm: 3000
+    putter: false
+    pelotas_sueltas: []
+    rotar_producto: [90, 0, 0]
+    fstop: 12
