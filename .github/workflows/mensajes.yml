@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       accion:
-        description: "revisar | diagnostico"
+        description: "revisar | diagnostico | listar (todas las publicaciones de IG)"
         default: revisar
 
 permissions:
@@ -42,4 +42,10 @@ jobs:
           git config user.name "golfcraft3d-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           if [ "$ACCION_IN" = "diagnostico" ]; then python -m agente.mensajes diagnostico; exit 0; fi
+          if [ "$ACCION_IN" = "listar" ]; then
+            python -m agente.instagram listar
+            git add contenido/ig-publicaciones.json && git commit -m "Publicaciones de Instagram (lista)" || true
+            for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
+            exit 0
+          fi
           python -m agente.mensajes revisar --subir

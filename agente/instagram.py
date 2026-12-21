@@ -103,3 +103,42 @@ class Instagram:
 
     def limite_publicacion(self):
         return self._req("GET", f"{self.user_id}/content_publishing_limit", fields="quota_usage,config")
+
+
+def listar_publicaciones(token, salida=None):
+    """Todas las publicaciones de la cuenta (21/12/2026): sirve para encontrar productos que están en Instagram
+    pero no en el catálogo del agente (publicaciones hechas a mano o antes del agente). Guarda solo datos
+    públicos: id, fecha, tipo, link y texto."""
+    import json
+    from pathlib import Path
+    ig = Instagram(token)
+    ruta = f"{ig.user_id}/media"
+    params = {"fields": "id,caption,timestamp,media_type,permalink,thumbnail_url,media_url", "limit": 50}
+    todas, despues = [], None
+    for _ in range(40):
+        if despues:
+            params["after"] = despues
+        r = ig._req("GET", ruta, **params)
+        todas += r.get("data", [])
+        despues = (r.get("paging") or {}).get("cursors", {}).get("after")
+        if not (r.get("paging") or {}).get("next"):
+            break
+    raiz = Path(__file__).resolve().parent.parent
+    cal = json.loads((raiz / "contenido" / "calendario.json").read_text(encoding="utf-8"))
+    del_agente = {str(i.get("ig_media_id")) for i in cal if i.get("ig_media_id")}
+    for p in todas:
+        p["del_agente"] = p["id"] in del_agente
+    destino = Path(salida) if salida else raiz / "contenido" / "ig-publicaciones.json"
+    destino.write_text(json.dumps(todas, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    ajenas = [p for p in todas if not p["del_agente"]]
+    print(f"{len(todas)} publicaciones, {len(ajenas)} no las publicó el agente:")
+    for p in ajenas:
+        print(f"- {p['timestamp'][:10]} {p['media_type']} {p['permalink']} :: {(p.get('caption') or '').splitlines()[0][:90] if p.get('caption') else ''}")
+    return todas
+
+
+if __name__ == "__main__":
+    import os
+    import sys
+    if sys.argv[1:2] == ["listar"]:
+        listar_publicaciones(os.environ["IG_ACCESS_TOKEN"])
