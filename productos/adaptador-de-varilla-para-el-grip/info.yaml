@@ -43,5 +43,120 @@ combinaciones:
   colores:
     cuerpo: negro
     logo: amarillo
+problema: En el chip y el putt quebrás las muñecas sin darte cuenta y la bola sale sin control.
+uso_dificil_en_foto: false
 ficha:
-  colores_motivo: "Rojo primero: la varilla se usa en el pasto del range y el rojo se ve de lejos; negro para el que lo quiere discreto."
+  colores_motivo: 'Rojo primero: la varilla se usa en el pasto del range y el rojo se ve de lejos; negro para el
+    que lo quiere discreto.'
+  que_es: Un capuchón que se calza en la punta del grip y sostiene una varilla de alineación en línea con el palo.
+  para_que_sirve: 'Alarga el palo con una varilla que queda pegada al antebrazo: si en el chip o el putt quebrás
+    las muñecas, la varilla te toca el costado del cuerpo y te das cuenta al instante. Para el que quiere un golpe
+    corto más firme.'
+  como_se_usa:
+  - Calzás el capuchón en la punta del grip del putter o del wedge.
+  - 'Metés la varilla de alineación en el agujero del otro lado: queda como una prolongación del palo.'
+  - Agarrás el palo normal (la varilla pasa por al lado del antebrazo) y hacés el golpe sin que la varilla toque
+    el cuerpo.
+  donde_y_cuando: En la alfombra de putt, el putting green o la zona de chip del range, en la práctica.
+  escenas:
+  - 'Alfombra de práctica: el putter acostado con el adaptador rojo en la punta del grip, la varilla saliendo derecha
+    y una pelota.'
+  - 'Detalle de cerca: el grip entrando en el capuchón y la varilla del otro lado.'
+  - Green con el palo, el adaptador y la varilla, desde otro ángulo.
+  errores_a_evitar:
+  - El adaptador solo (parece un cilindro sin sentido).
+  - Grip o varilla atravesando el capuchón.
+  - Adaptador verde sobre el pasto.
+  publico: Golfista que practica chip y putt; regalo para el que pierde golpes alrededor del green.
+  ocasion: Uso en la práctica; Navidad y Día del Padre.
+tomas:  # 21/12/2026: no tenía fotos en uso (solo renders de estudio)
+- nombre: uso-1
+  escena: alfombra
+  color: rojo
+  angulo: 26
+  giro: -40
+  margen: 1.1
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_textura_mm: 1100
+    ancho_alfombra_mm: 3000
+    putter: false
+    piso: fondos/madera-clara.jpg
+    pelotas_sueltas:
+    - [180, 120]
+    fstop: 3.2
+    props:
+    - tipo: palo
+      desde: [0, 3, 15.5]
+      hacia: [0, 900, 15.5]
+    - tipo: varilla
+      desde: [0, -12, 15.5]
+      hacia: [0, -900, 15.5]
+    encuadre_mm: [0, 0, 15, 200, 420, 30]
+- nombre: uso-2
+  escena: alfombra
+  color: rojo
+  angulo: 18
+  giro: 55
+  margen: 1.1
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_textura_mm: 800
+    ancho_alfombra_mm: 3000
+    putter: false
+    pelotas_sueltas: []
+    fstop: 2.2
+    props:
+    - tipo: palo
+      desde: [0, 3, 15.5]
+      hacia: [0, 900, 15.5]
+    - tipo: varilla
+      desde: [0, -12, 15.5]
+      hacia: [0, -900, 15.5]
+    encuadre_mm: [0, 0, 15, 80, 140, 30]
+- nombre: uso-3
+  escena: alfombra
+  color: rojo
+  angulo: 35
+  giro: 140
+  margen: 1.1
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_textura_mm: 800
+    ancho_alfombra_mm: 3000
+    putter: false
+    pelotas_sueltas:
+    - [-120, 300]
+    fstop: 3.5
+    desplazar: [0.2, 0.3]
+    props:
+    - tipo: palo
+      desde: [0, 3, 15.5]
+      hacia: [0, 900, 15.5]
+    - tipo: varilla
+      desde: [0, -12, 15.5]
+      hacia: [0, -900, 15.5]
+      color: '#E8742A'
+    encuadre_mm: [0, 100, 15, 300, 700, 30]
+- nombre: colores
+  escena: alfombra
+  colores: [rojo, negro, amarillo]
+  angulo: 22
+  giro: -70
+  margen: 1.15
+  tam: [1200, 460]
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_textura_mm: 1100
+    ancho_alfombra_mm: 3000
+    putter: false
+    pelotas_sueltas: []
+    fstop: 4
+    props:
+    - tipo: palo
+      desde: [0, 3, 15.5]
+      hacia: [0, 900, 15.5]
+    - tipo: varilla
+      desde: [0, -12, 15.5]
+      hacia: [0, -900, 15.5]
+    encuadre_mm: [0, 0, 15, 60, 200, 30]
