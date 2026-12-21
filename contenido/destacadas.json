@@ -1,0 +1,25 @@
+{
+  "destacadas": [
+    {
+      "clave": "navidad",
+      "nombre": "Navidad",
+      "tipo": "epoca",
+      "desde": "2026-12-21",
+      "portada": "contenido/media/destacadas/navidad.jpg",
+      "historias": [
+        "2026-12-10-historia-1",
+        "2026-12-14-historia-1",
+        "2026-12-17-historia-1",
+        "2026-12-18-historia-1",
+        "2026-12-18-historia-3",
+        "2026-12-19-historia-1",
+        "2026-12-19-historia-3",
+        "2026-12-20-historia-1",
+        "2026-12-20-historia-3"
+      ],
+      "creada_por_el_duenio": false
+    }
+  ],
+  "ultima_semana": "2026-12-21",
+  "repartidas_hasta": "2026-12-21"
+}

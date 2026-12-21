@@ -1,63 +1,13 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-20 13:13",
-   "hoy": "2026-12-20",
-   "commit": "c604441",
+   "actualizado": "2026-12-21 08:15",
+   "hoy": "2026-12-21",
+   "commit": "3ea5588",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
    "publicados": [
-    {
-     "id": "2026-12-17-historia-1",
-     "fecha": "2026-12-17",
-     "hora": "10:00",
-     "tipo": "STORY",
-     "producto": "recogepelotas-para-el-putter",
-     "nombre": "Recogepelotas para el putter",
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-17-post",
-     "fecha": "2026-12-17",
-     "hora": "12:30",
-     "tipo": "CAROUSEL",
-     "producto": "recogepelotas-para-el-putter",
-     "nombre": "Recogepelotas para el putter",
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-17-historia-2",
-     "fecha": "2026-12-17",
-     "hora": "16:00",
-     "tipo": "STORY",
-     "producto": null,
-     "nombre": null,
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-17-reel",
-     "fecha": "2026-12-17",
-     "hora": "19:00",
-     "tipo": "REEL",
-     "producto": "recogepelotas-para-el-putter",
-     "nombre": "Recogepelotas para el putter",
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-17-historia-3",
-     "fecha": "2026-12-17",
-     "hora": "20:30",
-     "tipo": "STORY",
-     "producto": null,
-     "nombre": null,
-     "estado": "publicado",
-     "mascota": null
-    },
     {
      "id": "2026-12-18-historia-1",
      "fecha": "2026-12-18",
@@ -177,9 +127,7 @@
      "nombre": "Árbol de Navidad de pelotas de golf",
      "estado": "publicado",
      "mascota": null
-    }
-   ],
-   "proximos": [
+    },
     {
      "id": "2026-12-20-historia-2",
      "fecha": "2026-12-20",
@@ -187,7 +135,7 @@
      "tipo": "STORY",
      "producto": null,
      "nombre": null,
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
     },
     {
@@ -197,9 +145,11 @@
      "tipo": "STORY",
      "producto": "arbol-de-navidad-de-pelotas-de-golf",
      "nombre": "Árbol de Navidad de pelotas de golf",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
-    },
+    }
+   ],
+   "proximos": [
     {
      "id": "2026-12-21-reel",
      "fecha": "2026-12-21",
@@ -329,9 +279,129 @@
      "nombre": "Caja de regalo para 3 pelotas de golf",
      "estado": "pendiente",
      "mascota": null
+    },
+    {
+     "id": "2026-12-24-reel",
+     "fecha": "2026-12-24",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": "soporte-de-celular-caddie",
+     "nombre": "Soporte de celular Caddie",
+     "estado": "pendiente",
+     "mascota": "carpi"
     }
    ],
    "novedades": [
+    {
+     "fecha": "2026-12-21 08:15",
+     "tipo": "aprendizaje",
+     "texto": "🧠 Aprendí: En los posts, sin Carpi rinde -79% (41 piezas, provisoria). Todavía no alcanza para cambiar nada.\n• Prueba nueva de la semana: portada collage (foto en uso + 2 tomas) contra foto a sangre (alterno collage y sangre hasta el 30/12)."
+    },
+    {
+     "fecha": "2026-12-21 08:15",
+     "tipo": "reporte",
+     "texto": "Créditos de ElevenLabs (ciclo 30/11 al 29/12): gastados 32.206 de 25.000 · disponibles 0 (esta semana 0 de 6.000) · proyección del mes 43.917 · reels de Carpi con voz 1 de 2. Reserva intocable: 5.000. ⚠️ A este ritmo se pasa del tope: los próximos reels opcionales salen sin voz."
+    },
+    {
+     "fecha": "2026-12-21 08:15",
+     "tipo": "instagram",
+     "texto": "Destacada nueva: Navidad (te mandé la portada y los pasos)"
+    },
+    {
+     "fecha": "2026-12-21 05:57",
+     "tipo": "falla",
+     "texto": "Tu publicación cambió a «under_review»: Anillo De Precisión Para El Putt Golf Pack X2 Impreso 3d Verde\nMotivo: forbidden\nVer publicación"
+    },
+    {
+     "fecha": "2026-12-20 23:30",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Anillo de precisión para el putt (tomas en uso corregidas)"
+    },
+    {
+     "fecha": "2026-12-20 23:08",
+     "tipo": "falla",
+     "texto": "Tu publicación cambió a «under_review»: Arreglapiques Golf Con Marcador De Bola Pack X10 Impreso 3d Negro\nMotivo: forbidden\nVer publicación"
+    },
+    {
+     "fecha": "2026-12-20 23:08",
+     "tipo": "falla",
+     "texto": "Tu publicación cambió a «under_review»: Soporte De Plano De Swing Golf Pack X2 Impreso 3d Verde\nMotivo: forbidden\nVer publicación"
+    },
+    {
+     "fecha": "2026-12-20 23:08",
+     "tipo": "falla",
+     "texto": "Tu publicación cambió a «under_review»: Entrenador De Alineación Zwing Golf Impreso 3d Verde\nMotivo: forbidden\nVer publicación"
+    },
+    {
+     "fecha": "2026-12-20 22:48",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Recogepelotas para el putter (tomas en uso corregidas)"
+    },
+    {
+     "fecha": "2026-12-20 22:48",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Soporte de plano de swing (tomas en uso corregidas)"
+    },
+    {
+     "fecha": "2026-12-20 22:47",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Riel de golpe para el putt (tomas en uso corregidas)"
+    },
+    {
+     "fecha": "2026-12-20 22:47",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Regulador de altura de tee (tomas en uso corregidas)"
+    },
+    {
+     "fecha": "2026-12-20 22:47",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Pack de 8 tees de golf (tomas en uso corregidas)"
+    },
+    {
+     "fecha": "2026-12-20 22:47",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Marcador de línea para pelota (tomas en uso corregidas)"
+    },
+    {
+     "fecha": "2026-12-20 22:46",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Exhibidor \"Hoyo en uno\" con tu nombre (tomas en uso corregidas)"
+    },
+    {
+     "fecha": "2026-12-20 22:46",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Exhibidor de pared para 12 pelotas (tomas en uso corregidas)"
+    },
+    {
+     "fecha": "2026-12-20 22:45",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Etiqueta de bolsa con tu nombre (tomas en uso corregidas)"
+    },
+    {
+     "fecha": "2026-12-20 22:45",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Entrenador de alineación Zwing (tomas en uso corregidas)"
+    },
+    {
+     "fecha": "2026-12-20 22:45",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Devolución de bola para el putt (tomas en uso corregidas)"
+    },
+    {
+     "fecha": "2026-12-20 22:44",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Clip de gorra para tee (tomas en uso corregidas)"
+    },
+    {
+     "fecha": "2026-12-20 22:44",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Arreglapiques con marcador (tomas en uso corregidas)"
+    },
+    {
+     "fecha": "2026-12-20 22:44",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Arco de putting (tomas en uso corregidas)"
+    },
     {
      "fecha": "2026-12-20 12:46",
      "tipo": "producto",
@@ -371,56 +441,32 @@
      "fecha": "2026-12-18 12:46",
      "tipo": "producto",
      "texto": "Publicado en Mercado Libre: Soporte de pared para 3 palos x1 a $12.400 (te quedan ~$6.025) · ver aviso"
-    },
-    {
-     "fecha": "2026-12-18 12:44",
-     "tipo": "producto",
-     "texto": "Estreno en Instagram y en la web: Soporte de pared para 3 palos (Mercado Libre se publica solo enseguida)"
-    },
-    {
-     "fecha": "2026-12-18 04:14",
-     "tipo": "aprendizaje",
-     "texto": "🧠 Aprendí: En los posts, el horario «12:30» rinde +63% que el resto (43 piezas, provisoria). Todavía no alcanza para cambiar nada.\n• Prueba nueva de la semana: portada collage (foto en uso + 2 tomas) contra foto a sangre (alterno collage y sangre hasta el 30/12)."
-    },
-    {
-     "fecha": "2026-12-18 00:59",
-     "tipo": "producto",
-     "texto": "Mis diseños: los 14 archivos cargados el 17/12 quedaron en pausa por licencia. Según sus propios datos son modelos de MakerWorld de otros diseñadores, con licencias que no permiten vender (uso personal o no comercial). Si alguno es tuyo o tenés la licencia comercial, avisá en el panel y tocá «Volver a pendiente»: lo preparo entero. Detalle en el panel."
-    },
-    {
-     "fecha": "2026-12-17 12:46",
-     "tipo": "ml",
-     "texto": "Pack de entrada en ML: Recogepelotas para el putter x1 a $10.000 · ver aviso"
-    },
-    {
-     "fecha": "2026-12-17 12:46",
-     "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Recogepelotas para el putter x2 a $20.000 (te quedan ~$9.715) · ver aviso"
-    },
-    {
-     "fecha": "2026-12-17 12:44",
-     "tipo": "producto",
-     "texto": "Estreno en Instagram y en la web: Recogepelotas para el putter (Mercado Libre se publica solo enseguida)"
-    },
-    {
-     "fecha": "2026-12-17 00:12",
-     "tipo": "web",
-     "texto": "Web nueva: Carpi presenta la marca en la portada (con globo de diálogo), aparece en Productos, Personalizados, el pie y en el botón flotante para escribir; estética navideña (guirnalda, nieve, rojo y dorado de acento); promo de Navidad con precio tachado y aviso arriba; combo regalo. Se ve bien en celular y escritorio."
-    },
-    {
-     "fecha": "2026-12-17 00:10",
-     "tipo": "reporte",
-     "texto": "Quedan pocos créditos de ElevenLabs: 0 del tope de 25.000 (0%); en la cuenta quedan 81. Hasta que renueve, los reels de Carpi salen sin clip de IA (imágenes fijas con zoom) y con voz solo si alcanza."
-    },
-    {
-     "fecha": "2026-12-16 23:58",
-     "tipo": "promo",
-     "texto": "Arranca Navidad: 10% off en 36 avisos (ej: Guía de agarre para el palo x5 $18.000 → $16.200). Por qué: fecha fuerte (Navidad): la gente busca regalos y compara precios. Termina el 24/12. En ML y en la web (precio tachado y cinta promo). ⚠️ 2 avisos no la aceptaron."
     }
    ],
-   "fallas": [],
+   "fallas": [
+    {
+     "fecha": "2026-12-21 05:57",
+     "tipo": "falla",
+     "texto": "Tu publicación cambió a «under_review»: Anillo De Precisión Para El Putt Golf Pack X2 Impreso 3d Verde\nMotivo: forbidden\nVer publicación"
+    },
+    {
+     "fecha": "2026-12-20 23:08",
+     "tipo": "falla",
+     "texto": "Tu publicación cambió a «under_review»: Arreglapiques Golf Con Marcador De Bola Pack X10 Impreso 3d Negro\nMotivo: forbidden\nVer publicación"
+    },
+    {
+     "fecha": "2026-12-20 23:08",
+     "tipo": "falla",
+     "texto": "Tu publicación cambió a «under_review»: Soporte De Plano De Swing Golf Pack X2 Impreso 3d Verde\nMotivo: forbidden\nVer publicación"
+    },
+    {
+     "fecha": "2026-12-20 23:08",
+     "tipo": "falla",
+     "texto": "Tu publicación cambió a «under_review»: Entrenador De Alineación Zwing Golf Impreso 3d Verde\nMotivo: forbidden\nVer publicación"
+    }
+   ],
    "errores": [],
-   "programado_hasta": "2026-12-23"
+   "programado_hasta": "2026-12-24"
   },
   "contenido": {
    "grilla": {
@@ -429,40 +475,6 @@
     "url": "/_blob/b480d9f11451310aaaa336d1216ade16"
    },
    "proximos": [
-    {
-     "id": "2026-12-20-historia-2",
-     "fecha": "2026-12-20",
-     "hora": "16:00",
-     "tipo": "STORY",
-     "producto": null,
-     "nombre": null,
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-20/historia-2.jpg",
-       "url": "/_blob/321db2debac922af5c6390096a974f25"
-      }
-     ],
-     "caption": ""
-    },
-    {
-     "id": "2026-12-20-historia-3",
-     "fecha": "2026-12-20",
-     "hora": "20:30",
-     "tipo": "STORY",
-     "producto": "arbol-de-navidad-de-pelotas-de-golf",
-     "nombre": "Árbol de Navidad de pelotas de golf",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-20/historia-3.jpg",
-       "url": "/_blob/38290057a21dac934f0e281da6ac1a68"
-      }
-     ],
-     "caption": ""
-    },
     {
      "id": "2026-12-21-reel",
      "fecha": "2026-12-21",
@@ -731,12 +743,31 @@
       }
      ],
      "caption": ""
+    },
+    {
+     "id": "2026-12-24-reel",
+     "fecha": "2026-12-24",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": "soporte-de-celular-caddie",
+     "nombre": "Soporte de celular Caddie",
+     "estado": "pendiente",
+     "mascota": "carpi",
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-24/reel.mp4",
+       "url": null
+      }
+     ],
+     "caption": "¿Mirás tu swing con el celu en la mano? 🏌️\n\nGrabé mi swing... y para verlo tenía que sostener el celu con una mano y el mate con la otra. No da. Así que ahora lo apoyo en el Caddie: queda parado, inclinado, y lo miro tranqui. El swing se hace con calma.\n\nSoporte de celular Caddie · Diseño original de Jabz94, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
     }
    ],
    "destacadas": [
     {
      "clave": "navidad",
      "nombre": "Navidad",
+     "desde": "2026-12-21",
+     "historias": 9,
      "portada": "/_blob/2eb4aa454ea9af4942723c3a39c19632"
     }
    ]
@@ -1688,6 +1719,28 @@
    "inflacion_aplicada_hasta": "2026-10",
    "historial": [
     {
+     "fecha": "2026-12-21",
+     "resultado": "sin cambios",
+     "motivos": null,
+     "filamento_kg": null,
+     "inflacion": [
+      [
+       "2026-08",
+       0.016592064235202875
+      ],
+      [
+       "2026-09",
+       0.01933610203208236
+      ],
+      [
+       "2026-10",
+       0.021717917926959984
+      ]
+     ],
+     "ig": null,
+     "ml": null
+    },
+    {
      "fecha": "2026-12-19",
      "resultado": "actualizado",
      "motivos": [
@@ -1721,9 +1774,9 @@
    "renueva": "30/12",
    "gastado_mes": 32206,
    "disponible_mes": 0,
-   "gastado_semana": 1732,
+   "gastado_semana": 0,
    "disponible_semana": 0,
-   "proyeccion_mes": 46009,
+   "proyeccion_mes": 43917,
    "restante_pct": 0.0,
    "reels_con_voz": 1,
    "reels_registrados": 2,
@@ -1761,47 +1814,47 @@
    ]
   },
   "aprendizajes": {
-   "fecha": "2026-12-18",
-   "piezas_medidas": 54,
+   "fecha": "2026-12-21",
+   "piezas_medidas": 65,
    "permiso_insights": "sí",
    "conclusiones": [
     {
-     "texto": "En los posts, el horario «12:30» rinde +63% que el resto (43 piezas, provisoria)",
+     "texto": "En los posts, sin Carpi rinde -79% (41 piezas, provisoria)",
      "estado": "provisoria",
      "aplica": "informa"
     },
     {
-     "texto": "En los posts, el día «lunes» rinde +358% que el resto (6 piezas, provisoria)",
+     "texto": "En los posts, el horario «12:30» rinde +73% que el resto (43 piezas, provisoria)",
      "estado": "provisoria",
      "aplica": "informa"
     },
     {
-     "texto": "En los posts, la categoría «general» rinde -62% que el resto (13 piezas, provisoria)",
+     "texto": "En los posts, la categoría «decoracion» rinde +817% que el resto (3 piezas, provisoria)",
      "estado": "provisoria",
      "aplica": "informa"
     },
     {
-     "texto": "En los reels, el gancho «pregunta» rinde +263% que el resto (3 piezas, provisoria)",
+     "texto": "En los reels, la categoría «accesorio» rinde +500% que el resto (4 piezas, provisoria)",
      "estado": "provisoria",
      "aplica": "informa"
     },
     {
-     "texto": "En los posts, la categoría «accesorio» rinde +59% que el resto (12 piezas, provisoria)",
+     "texto": "En los posts, el día «lunes» rinde +386% que el resto (5 piezas, provisoria)",
      "estado": "provisoria",
      "aplica": "informa"
     },
     {
-     "texto": "En los posts, el gancho «pregunta» rinde -22% que el resto (21 piezas, provisoria)",
+     "texto": "En los posts, con Carpi rinde +366% (3 piezas, provisoria)",
      "estado": "provisoria",
      "aplica": "informa"
     },
     {
-     "texto": "En los reels, la categoría «accesorio» rinde +151% que el resto (3 piezas, provisoria)",
+     "texto": "En los posts, el gancho «pregunta» rinde -46% que el resto (22 piezas, provisoria)",
      "estado": "provisoria",
      "aplica": "informa"
     },
     {
-     "texto": "En los posts, el día «domingo» rinde -74% que el resto (6 piezas, provisoria)",
+     "texto": "En los posts, el gancho «situacion» rinde +56% que el resto (18 piezas, provisoria)",
      "estado": "provisoria",
      "aplica": "informa"
     }
@@ -1819,8 +1872,6 @@
  "medios_pedidos": [
   "contenido/grilla/2026-12-23.jpg",
   "contenido/media/destacadas/navidad.jpg",
-  "contenido/media/2026-12-20/historia-2.jpg",
-  "contenido/media/2026-12-20/historia-3.jpg",
   "contenido/media/2026-12-21/reel.mp4",
   "contenido/media/2026-12-21/historia-1.jpg",
   "contenido/media/2026-12-21/post-1.jpg",
@@ -1845,6 +1896,7 @@
   "contenido/media/2026-12-23/post-4.jpg",
   "contenido/media/2026-12-23/post-5.jpg",
   "contenido/media/2026-12-23/historia-2.jpg",
-  "contenido/media/2026-12-23/historia-3.jpg"
+  "contenido/media/2026-12-23/historia-3.jpg",
+  "contenido/media/2026-12-24/reel.mp4"
  ]
 }

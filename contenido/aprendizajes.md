@@ -1,6 +1,6 @@
 # Aprendizajes del agente (GolfCraft3D)
 
-Actualizado: **2026-12-18** · ciclo semanal medir → etiquetar → analizar (lunes) → aplicar → avisar.
+Actualizado: **2026-12-21** · ciclo semanal medir → etiquetar → analizar (lunes) → aplicar → avisar.
 Cada conclusión trae la evidencia (piezas medidas) y su estado: **firme** (≥6 piezas por lado y diferencia mayor a 2 errores estándar), **provisoria** (≥3 piezas) o sin datos. Pocas muestras = conclusión provisoria.
 
 Cómo se mide: los posts: alcance + interacción (insights), los reels: alcance + interacción + retención (insights), las historias: alcance + interacción (insights).
@@ -8,21 +8,29 @@ Permiso de insights de Instagram: **sí**.
 
 ## Conclusiones
 
-- En los posts, el horario «12:30» rinde +63% que el resto (43 piezas, provisoria)
-- En los posts, el día «lunes» rinde +358% que el resto (6 piezas, provisoria)
-- En los posts, la categoría «general» rinde -62% que el resto (13 piezas, provisoria)
-- En los reels, el gancho «pregunta» rinde +263% que el resto (3 piezas, provisoria)
-- En los posts, la categoría «accesorio» rinde +59% que el resto (12 piezas, provisoria)
-- En los posts, el gancho «pregunta» rinde -22% que el resto (21 piezas, provisoria)
-- En los reels, la categoría «accesorio» rinde +151% que el resto (3 piezas, provisoria)
-- En los posts, el día «domingo» rinde -74% que el resto (6 piezas, provisoria)
-- En los posts, la categoría «regalo» rinde +63% que el resto (5 piezas, provisoria)
-- En los posts, el día «martes» rinde +51% que el resto (6 piezas, provisoria)
-- En los reels, el gancho «situacion» rinde -72% que el resto (4 piezas, provisoria)
-- En los posts, el día «viernes» rinde -48% que el resto (6 piezas, provisoria)
-- En los posts, la categoría «entrenamiento» rinde +20% que el resto (13 piezas, provisoria)
-- En los posts, el día «miercoles» rinde +40% que el resto (6 piezas, provisoria)
-- En los posts, el día «sabado» rinde -17% que el resto (7 piezas, provisoria)
+- En los posts, sin Carpi rinde -79% (41 piezas, provisoria)
+- En los posts, el horario «12:30» rinde +73% que el resto (43 piezas, provisoria)
+- En los posts, la categoría «decoracion» rinde +817% que el resto (3 piezas, provisoria)
+- En los reels, la categoría «accesorio» rinde +500% que el resto (4 piezas, provisoria)
+- En los posts, el día «lunes» rinde +386% que el resto (5 piezas, provisoria)
+- En los posts, con Carpi rinde +366% (3 piezas, provisoria)
+- En los posts, el gancho «pregunta» rinde -46% que el resto (22 piezas, provisoria)
+- En los posts, el gancho «situacion» rinde +56% que el resto (18 piezas, provisoria)
+- En los posts, la categoría «general» rinde -66% que el resto (13 piezas, provisoria)
+- En los reels, la plantilla «en-uso» rinde -98% que el resto (8 piezas, provisoria)
+- En los reels, sin Carpi rinde -98% (8 piezas, provisoria)
+- En los reels, el gancho «situacion» rinde -86% que el resto (5 piezas, provisoria)
+- En los posts, el día «viernes» rinde -55% que el resto (7 piezas, provisoria)
+- En los posts, la categoría «regalo» rinde +91% que el resto (4 piezas, provisoria)
+- En los posts, el día «martes» rinde +72% que el resto (5 piezas, provisoria)
+- En los posts, la categoría «accesorio» rinde +26% que el resto (11 piezas, provisoria)
+- En los posts, el día «sabado» rinde -33% que el resto (8 piezas, provisoria)
+- En los reels, el gancho «pregunta» rinde +67% que el resto (3 piezas, provisoria)
+- En los posts, el día «miercoles» rinde +38% que el resto (5 piezas, provisoria)
+- En los posts, el día «jueves» rinde -27% que el resto (7 piezas, provisoria)
+- En los posts, el día «domingo» rinde -25% que el resto (7 piezas, provisoria)
+- En las historias, el horario «20:30» rinde -18% que el resto (4 piezas, provisoria)
+- En las historias, el horario «10:00» rinde +15% que el resto (4 piezas, provisoria)
 
 ## Qué cambia esta semana
 
@@ -45,4 +53,5 @@ Las conclusiones marcadas «informa» (categoría, gancho, Carpi, voz, día) las
 
 ## Historial
 
+- 2026-12-21: 65 piezas medidas; 23 conclusiones (0 firmes); 0 cambios; prueba: portada-collage-vs-sangre
 - 2026-12-18: 54 piezas medidas; 15 conclusiones (0 firmes); 0 cambios; prueba: portada-collage-vs-sangre
