@@ -2991,6 +2991,18 @@
       "cierre": "centro",
       "combo": 1,
       "claro": 6
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "marcadores-de-bola-navidenos-x4",
+      "categoria": "regalo",
+      "hora": "10:00",
+      "franja": "manana",
+      "dia": "lunes",
+      "temporada": "navidad",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "navideno"
     }
   },
   {
@@ -3017,6 +3029,22 @@
       "cierre": "centro",
       "combo": 1,
       "claro": 6
+    },
+    "etiquetas": {
+      "formato": "post",
+      "producto": "marcadores-de-bola-navidenos-x4",
+      "categoria": "regalo",
+      "hora": "12:30",
+      "franja": "mediodia",
+      "dia": "lunes",
+      "temporada": "navidad",
+      "gancho": "pregunta",
+      "plantilla": "collage",
+      "fondo": "rayas",
+      "titulo": "sans",
+      "colores": "verde-nieve-dorado",
+      "carpi": true,
+      "atmosfera": "navideno"
     }
   },
   {
@@ -3038,6 +3066,18 @@
       "cierre": "centro",
       "combo": 1,
       "claro": 6
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "general",
+      "categoria": "general",
+      "hora": "16:00",
+      "franja": "tarde",
+      "dia": "lunes",
+      "temporada": "navidad",
+      "plantilla": "texto",
+      "carpi": true,
+      "atmosfera": "navideno"
     }
   },
   {
@@ -3059,6 +3099,18 @@
       "cierre": "centro",
       "combo": 1,
       "claro": 6
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "marcadores-de-bola-navidenos-x4",
+      "categoria": "regalo",
+      "hora": "20:30",
+      "franja": "noche",
+      "dia": "lunes",
+      "temporada": "navidad",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "navideno"
     }
   },
   {
@@ -3080,6 +3132,18 @@
       "cierre": "cinta",
       "combo": 0,
       "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "gorro-de-papa-noel-para-tu-pelota-de-golf",
+      "categoria": "regalo",
+      "hora": "10:00",
+      "franja": "manana",
+      "dia": "martes",
+      "temporada": "navidad",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "navideno"
     }
   },
   {
@@ -3106,6 +3170,22 @@
       "cierre": "cinta",
       "combo": 0,
       "claro": 5
+    },
+    "etiquetas": {
+      "formato": "post",
+      "producto": "gorro-de-papa-noel-para-tu-pelota-de-golf",
+      "categoria": "regalo",
+      "hora": "12:30",
+      "franja": "mediodia",
+      "dia": "martes",
+      "temporada": "navidad",
+      "gancho": "situacion",
+      "plantilla": "sangre",
+      "fondo": "radial",
+      "titulo": "serif",
+      "colores": "rojo-nieve-dorado",
+      "carpi": true,
+      "atmosfera": "navideno"
     }
   },
   {
@@ -3127,6 +3207,18 @@
       "cierre": "cinta",
       "combo": 0,
       "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "general",
+      "categoria": "general",
+      "hora": "16:00",
+      "franja": "tarde",
+      "dia": "martes",
+      "temporada": "navidad",
+      "plantilla": "texto",
+      "carpi": true,
+      "atmosfera": "navideno"
     }
   },
   {
@@ -3148,6 +3240,18 @@
       "cierre": "cinta",
       "combo": 0,
       "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "gorro-de-papa-noel-para-tu-pelota-de-golf",
+      "categoria": "regalo",
+      "hora": "20:30",
+      "franja": "noche",
+      "dia": "martes",
+      "temporada": "navidad",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "navideno"
     }
   },
   {
