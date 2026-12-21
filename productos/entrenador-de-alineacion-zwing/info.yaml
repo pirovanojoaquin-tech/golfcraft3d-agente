@@ -19,7 +19,8 @@ url: https://www.printables.com/model/1163073-golf-zwing-trainer-v4
 autor: WeighingMyOptions
 licencia: CC0
 piezas:
-- archivo: Zwing Trainer v4 Main Body.stl
+- archivo: cuerpo-sin-marca.stl  # el cuerpo original sin el grabado de la marca (CC0, se puede modificar)
+  ruta: productos/entrenador-de-alineacion-zwing/modelo/cuerpo-sin-marca.stl
   telegram_file_id: BQACAgEAAxkBAAIBWWspqkd3W_pxKO_D9xiDJicdiQABVgACCQsAAplWSUXEuhvk1BZwvz0E
   printables_file_id: '5801582'
   gramos: 167.7
@@ -60,6 +61,85 @@ combinaciones:
 ficha:
   colores_motivo: 'Amarillo primero: se usa en el pasto o la alfombra de práctica y en verde no se veía; el amarillo
     marca la línea de lejos.'
-  pausa_en_uso: '21/12/2026: el dueño decidió seguir vendiéndolo, sin la marca "Zwing" (posible marca de terceros). Falta
-    sacar el grabado "Zwing Trainer" del cuerpo antes de imprimirlo y de hacer las fotos en uso. El STL del cuerpo
-    pesa 16 MB y no baja desde Drive con el conector: se necesita que el dueño lo mande al bot de Telegram.'
+  que_es: Un bloque con peso y agujeros en ángulo donde se calzan varillas de alineación.
+  para_que_sirve: Marca con una varilla el plano del swing de cada palo (driver, hierro 6 y sand wedge), para
+    diestros y zurdos. Si en el swing tocás la varilla, te saliste del plano.
+  como_se_usa:
+  - Apoyás el bloque en el piso, detrás de la bola, con la ranura del centro apuntando a tus pies.
+  - Calzás la varilla en el agujero de tu palo; 48° driver, 60° hierro 6 o 72° sand wedge, del lado RH (diestro) o LH (zurdo).
+  - Hacés el swing por debajo de la varilla sin tocarla.
+  donde_y_cuando: En el driving range, en la alfombra de práctica o en el pasto.
+  escenas:
+  - 'Alfombra de práctica: el bloque amarillo con la varilla en el agujero de 48° y la bola adelante.'
+  - 'Detalle de cerca: la varilla entrando en su agujero y los ángulos grabados.'
+  - 'En el pasto, con la varilla a 60°.'
+  errores_a_evitar:
+  - Mostrarlo sin varilla (no se entiende).
+  - La varilla atravesando el bloque o fuera del agujero.
+  - Mostrar o nombrar la marca "Zwing" (el grabado se sacó el 21/12/2026).
+  publico: Golfista que trabaja el swing, diestro o zurdo.
+
+tomas:  # 21/12/2026: primeras fotos en uso, con el cuerpo sin la marca
+- nombre: uso-1
+  escena: alfombra
+  color: amarillo
+  angulo: 22
+  giro: -35
+  margen: 1.15
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_textura_mm: 1100
+    ancho_alfombra_mm: 3000
+    putter: false
+    pelotas_sueltas:
+    - [-230, -60]
+    fstop: 3.5
+    props:
+    - tipo: varilla
+      desde: [45.7, 45.3, 14]
+      hacia: [45.7, -585, 714]
+    encuadre_mm: [-40, -50, 70, 330, 220, 170]
+    horizonte: true
+    cielo: [0.74, 0.83, 0.95]
+- nombre: uso-2
+  escena: alfombra
+  color: amarillo
+  angulo: 42
+  giro: 12
+  margen: 1.1
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_textura_mm: 800
+    ancho_alfombra_mm: 3000
+    putter: false
+    pelotas_sueltas: []
+    fstop: 4
+    props:
+    - tipo: varilla
+      desde: [61.2, 39.2, 14]
+      hacia: [61.2, -424.8, 814]
+    encuadre_mm: [0, 0, 30, 200, 120, 60]
+    horizonte: true
+    cielo: [0.74, 0.83, 0.95]
+- nombre: uso-3
+  escena: alfombra
+  color: amarillo
+  angulo: 14
+  giro: 40
+  margen: 1.15
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_textura_mm: 800
+    ancho_alfombra_mm: 3000
+    putter: false
+    pelotas_sueltas:
+    - [-240, -40]
+    fstop: 3.5
+    props:
+    - tipo: varilla
+      desde: [61.2, 39.2, 14]
+      hacia: [61.2, -424.8, 814]
+      color: '#E8742A'
+    encuadre_mm: [-50, -40, 80, 340, 220, 200]
+    horizonte: true
+    cielo: [0.74, 0.83, 0.95]
