@@ -47,5 +47,118 @@ combinaciones:
   colores:
     guía: azul
     marcas: blanco
+problema: Agarrar mal el palo (manos giradas o separadas) y no darte cuenta, porque nadie te corrige en la práctica.
+uso_dificil_en_foto: false
 ficha:
-  colores_motivo: "Negro primero: va sobre el grip y combina con casi todos; rojo y azul para que se note en la bolsa."
+  colores_motivo: 'Negro primero: va sobre el grip y combina con casi todos; rojo y azul para que se note en la
+    bolsa.'
+  que_es: Una guía de plástico que se calza a presión sobre el grip del palo y marca dónde va cada mano.
+  para_que_sirve: Te pone las manos en la posición correcta del agarre cada vez que tomás el palo, con la flecha
+    arriba como referencia, para que el agarre bueno se te haga costumbre. Para principiantes y para el que está
+    corrigiendo el agarre; hay versión para diestros y zurdos.
+  como_se_usa:
+  - Calzás la guía a presión sobre el grip, con la flecha hacia arriba.
+  - Apoyás las manos en los huecos que marca (dedos y pulgares en su lugar).
+  - Practicás el swing o lo dejás puesto en casa para repetir el agarre; se saca tirando.
+  donde_y_cuando: En casa frente al espejo o en el driving range, en la práctica (no en el torneo).
+  escenas:
+  - 'Alfombra de práctica: el palo acostado con la guía negra calzada en el grip claro y una pelota.'
+  - 'Detalle de cerca: la guía abrazando el grip, que se vean los huecos para los dedos.'
+  - 'Green: el palo con la guía desde otro ángulo.'
+  errores_a_evitar:
+  - La guía sola sin palo (no se entiende).
+  - El grip atravesando la guía.
+  - 'Guía negra sobre grip negro (no se ve): grip claro.'
+  - Guía verde sobre pasto.
+  publico: Principiantes y golfistas que están mejorando el agarre; regalo para el que recién empieza.
+  ocasion: Uso en la práctica; Navidad, cumpleaños y Día del Padre.
+tomas:  # 21/12/2026: no tenía fotos en uso (solo renders de estudio)
+- nombre: uso-1
+  escena: alfombra
+  color: negro
+  angulo: 26
+  giro: -40
+  margen: 1.15
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_textura_mm: 1100
+    ancho_alfombra_mm: 3000
+    putter: false
+    piso: fondos/madera-clara.jpg
+    pelotas_sueltas:
+    - [90, 230]
+    levantar_mm: 3.8
+    fstop: 3.2
+    props:
+    - tipo: palo
+      desde: [4.2, -100, 10.1]
+      hacia: [4.2, 900, 10.1]
+      r_grip: [10.15, 8.05]
+      color: '#D4D1CA'
+    encuadre_mm: [4, 20, 15, 160, 300, 30]
+- nombre: uso-2
+  escena: alfombra
+  color: negro
+  angulo: 30
+  giro: 60
+  margen: 1.1
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_textura_mm: 800
+    ancho_alfombra_mm: 3000
+    putter: false
+    pelotas_sueltas: []
+    levantar_mm: 3.8
+    fstop: 2.4
+    props:
+    - tipo: palo
+      desde: [4.2, -100, 10.1]
+      hacia: [4.2, 900, 10.1]
+      r_grip: [10.15, 8.05]
+      color: '#D4D1CA'
+    encuadre_mm: [4, 0, 15, 70, 170, 30]
+- nombre: uso-3
+  escena: alfombra
+  color: negro
+  angulo: 40
+  giro: 150
+  margen: 1.15
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_textura_mm: 800
+    ancho_alfombra_mm: 3000
+    putter: false
+    pelotas_sueltas:
+    - [-90, 260]
+    levantar_mm: 3.8
+    fstop: 3.2
+    desplazar: [0.2, 0.3]
+    props:
+    - tipo: palo
+      desde: [4.2, -100, 10.1]
+      hacia: [4.2, 900, 10.1]
+      r_grip: [10.15, 8.05]
+      color: '#E9E6DF'
+    encuadre_mm: [4, 60, 15, 200, 380, 30]
+- nombre: colores
+  escena: alfombra
+  colores: [negro, rojo, azul]
+  angulo: 26
+  giro: -70
+  margen: 1.15
+  tam: [1200, 460]
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_textura_mm: 1100
+    ancho_alfombra_mm: 3000
+    putter: false
+    pelotas_sueltas: []
+    levantar_mm: 3.8
+    fstop: 4
+    props:
+    - tipo: palo
+      desde: [4.2, -100, 10.1]
+      hacia: [4.2, 900, 10.1]
+      r_grip: [10.15, 8.05]
+      color: '#D4D1CA'
+    encuadre_mm: [4, 0, 12, 50, 180, 30]
