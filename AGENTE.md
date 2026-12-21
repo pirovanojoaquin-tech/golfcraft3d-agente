@@ -515,6 +515,12 @@ Cuando un cliente pide un marcador con base para dibujar un logo, letras o una c
 - Pedile al dueño que **imprima uno de prueba** con una pelota antes de hacer el resto. Los datos del cliente
   nunca van al repo: los archivos del pedido quedan fuera de él.
 
+## Productos descartados por el dueño (21/12/2026)
+
+`descartado: {fecha, motivo}` en el info.yaml lo saca de la web y de las propuestas de ML. **No lo planifiques** en
+posts, historias, reels ni destacadas, y no lo cuentes en la `evaluacion`. Si tiene aviso en ML, pausalo con
+`mercadolibre.yml` (`accion=pausar`, `producto=<slug>`). Los posts viejos de Instagram quedan como están.
+
 ## Más de un color en el mismo producto (21/12/2026, pedido del dueño)
 
 El dueño ve que en Instagram y en la web casi todo sale **de un solo color liso**. Quiere **variedad de colores en el

@@ -399,7 +399,8 @@ def pendientes():
                   if p.get("estado") in ("error", "preparando") and p.get("intentos", 0) < 3
                   and ahora - p.get("desde", 0) > 6 * 3600}
     candidatos = sorted((publicados - set(estado["productos"])) | reintentar)
-    candidatos = [s for s in candidatos if (RAIZ / "productos" / s / "info.yaml").exists()]
+    candidatos = [s for s in candidatos if (RAIZ / "productos" / s / "info.yaml").exists()
+                  and not info_producto(s).get("descartado")]
     if not candidatos:
         print("Nada nuevo para proponer")
         return
@@ -795,6 +796,33 @@ def fotos(slug):
     novedades.anotar("ml", f"Fotos nuevas en Mercado Libre: {info_producto(slug)['nombre']} (tomas en uso corregidas)")
 
 
+def pausar(slug):
+    """Pausa en ML los avisos (principal y pack de entrada) de un producto que el dueño descartó. Pausar se puede
+    deshacer desde ML ("Reactivar"); no se cierra, para no perder el historial. Si ML rechaza alguno, el producto
+    NO se marca como pausado y la corrida falla, así se ve que sigue a la venta."""
+    p = cargar()["productos"].get(slug) or {}
+    ids = [i for i in (p.get("item_id"), (p.get("entrada") or {}).get("item_id")) if i]
+    if not ids:
+        print(f"{slug}: no tiene avisos en ML")
+        return
+    fallas = []
+    for item_id in ids:
+        try:
+            estado_ml = api("PUT", f"/items/{item_id}", json={"status": "paused"}).get("status")
+            print(f"{slug}: {item_id} -> {estado_ml}")
+            if estado_ml != "paused":
+                fallas.append(item_id)
+        except ErrorML as e:
+            print(f"{slug}: no se pudo pausar {item_id}: {e}")
+            fallas.append(item_id)
+    if fallas:
+        raise SystemExit(f"{slug}: siguen activos {', '.join(fallas)}")
+    estado = cargar()
+    estado["productos"][slug].update({"estado": "pausado", "status_ml": "paused"})
+    guardar(estado)
+    novedades.anotar("ml", f"Aviso pausado en Mercado Libre: {info_producto(slug)['nombre']} (lo descartó el dueño)")
+
+
 def avisos_publicados(estado):
     """(slug, etiqueta, item_id) de todos los avisos: el principal y el pack de entrada."""
     for slug, p in estado["productos"].items():
@@ -1145,7 +1173,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     for c in ("pendientes", "aprobaciones", "revisar", "link", "diagnostico", "titulos", "reporte", "calidad", "mejorar_calidad", "mayoristas_todos"):
         sub.add_parser(c)
-    for c in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada", "fotos"):
+    for c in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada", "fotos", "pausar"):
         sub.add_parser(c).add_argument("slug")
     sb = sub.add_parser("subir")
     sb.add_argument("mensaje")
@@ -1171,7 +1199,7 @@ def main():
                 entrada(slug)
             except ErrorML as e:
                 print(f"{slug}: {e}")
-    elif a.cmd in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada", "fotos"):
+    elif a.cmd in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada", "fotos", "pausar"):
         globals()[a.cmd](a.slug)
     elif a.cmd == "subir":
         print(subir(a.mensaje, a.rutas))

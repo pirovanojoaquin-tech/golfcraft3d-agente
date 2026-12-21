@@ -142,6 +142,8 @@ def productos(salida, previa=False):
         if slug not in ya_salieron and p.get("estado") != "publicado" and not previa:
             continue  # todavía no se estrenó en Instagram
         info = yaml.safe_load(info_yaml.read_text(encoding="utf-8"))
+        if info.get("descartado"):
+            continue  # el dueño lo dio de baja (info.yaml > descartado: {fecha, motivo})
         colores = [c for c in (info.get("colores_png") or []) if (png / f"{c}.png").exists()]
         for c in colores:
             webp(png / f"{c}.png", salida / "img" / slug / f"{c}.webp", 720)

@@ -47,3 +47,6 @@ ficha:
   pausa_en_uso: '21/12/2026: sin fotos en uso. Las 6 cavidades tienen la misma profundidad (3 mm) y solo cambia
     el número grabado; el autor no explica cómo se usa. Pregunta al dueño: ¿cómo se usa para dejar el tee a la altura
     elegida (se mete el tee en la cavidad y se clava hasta que la guía toca el pasto, o de otra forma)?'
+descartado:  # lo descartó el dueño: no va en la web, Instagram ni Mercado Libre
+  fecha: 2026-12-21
+  motivo: "Las 6 cavidades tienen la misma profundidad: no queda claro que regule la altura."

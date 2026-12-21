@@ -1,4 +1,4 @@
-nombre: Entrenador de alineación Zwing
+nombre: Entrenador de alineación para el swing
 descripcion: Ayuda de alineación para el swing, para diestros y zurdos. Tiene lastre
   interno para darle más peso y agujeros de 9 mm para las varillas.
 personalizable: Color a elección (10 colores de PLA)
@@ -59,8 +59,6 @@ combinaciones:
 ficha:
   colores_motivo: 'Amarillo primero: se usa en el pasto o la alfombra de práctica y en verde no se veía; el amarillo
     marca la línea de lejos.'
-  pausa_en_uso: '21/12/2026: sin fotos en uso. El modelo trae grabado "Zwing Trainer" y el autor lo describe como
-    un dispositivo con serie de videos propia: parece una marca de terceros (además existe Zwingit Golf, marca de
-    entrenadores de swing). Pregunta al dueño: ¿lo seguimos vendiendo? Si sigue, conviene sacar el grabado del modelo
-    antes de mostrarlo de cerca. Además el cuerpo pesa 16 MB y no se puede bajar desde Drive con el conector (límite
-    10 MB).'
+  pausa_en_uso: '21/12/2026: el dueño decidió seguir vendiéndolo, sin la marca "Zwing" (posible marca de terceros). Falta
+    sacar el grabado "Zwing Trainer" del cuerpo antes de imprimirlo y de hacer las fotos en uso. El STL del cuerpo
+    pesa 16 MB y no baja desde Drive con el conector: se necesita que el dueño lo mande al bot de Telegram.'

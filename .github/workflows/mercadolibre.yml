@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
     inputs:
       accion:
-        description: "proponer | publicar | rechazar | evento | revisar | autorizar | link | diagnostico | calidad | titulos | entrada | reporte | fotos"
+        description: "proponer | publicar | rechazar | evento | revisar | autorizar | link | diagnostico | calidad | titulos | entrada | reporte | fotos | pausar"
         required: true
         default: revisar
       producto:
@@ -86,6 +86,10 @@ jobs:
       - name: Fotos nuevas en un aviso publicado (tomas en uso corregidas)
         if: env.ACCION == 'fotos'
         run: python -m agente.mercadolibre fotos "$PRODUCTO"
+
+      - name: Pausar el aviso de un producto descartado
+        if: env.ACCION == 'pausar'
+        run: python -m agente.mercadolibre pausar "$PRODUCTO"
 
       - name: Rechazar
         if: env.ACCION == 'rechazar'
