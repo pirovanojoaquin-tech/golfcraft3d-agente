@@ -42,5 +42,93 @@ combinaciones:
 - nombre: Amarilla
   colores:
     pelota: amarillo
+problema: Querer regalar algo chico (un anillo, plata, una nota) a un golfista con una sorpresa que tenga que ver con el golf.
+uso_dificil_en_foto: false
 ficha:
-  colores_motivo: "Blanco primero: tiene que parecer una pelota de golf de verdad para que el secreto funcione."
+  colores_motivo: 'Blanco primero: tiene que parecer una pelota de golf de verdad para que el secreto funcione.'
+  que_es: Una pelota de golf del tamaño real que se abre en dos mitades y tiene un hueco adentro.
+  para_que_sirve: Esconder algo chico (un anillo, un billete enrollado, una llave, una nota) para dar una sorpresa
+    o guardarlo a la vista sin que nadie se dé cuenta. Para el golfista o para quien le quiere regalar algo a un
+    golfista.
+  como_se_usa:
+  - Separás las dos mitades girando y tirando.
+  - Ponés adentro lo que quieras esconder (un anillo, un billete enrollado, una nota).
+  - 'Cerrás encastrando las dos mitades: queda como una pelota común.'
+  donde_y_cuando: Para regalar (pedida de mano, cumpleaños, Navidad) o para guardar algo a la vista en la repisa
+    o el escritorio.
+  escenas:
+  - 'Mesa navideña: la pelota abierta en dos con un anillo adentro.'
+  - 'En el green, cerrada, al lado de un putter: parece una pelota de verdad.'
+  - Mesa de madera clara con la pelota abierta y el anillo, de cerca.
+  errores_a_evitar:
+  - Mostrarla como si fuera para jugar (no se puede pegarle).
+  - Objetos atravesando las mitades.
+  - 'Colores raros en la foto principal: tiene que parecer una pelota real (blanca).'
+  publico: 'Quien quiere sorprender a un golfista: parejas, amigos, familia.'
+  ocasion: Pedida de mano, aniversarios, Navidad, Día del Padre.
+tomas:  # 21/12/2026: no tenía fotos en uso (solo renders de estudio)
+- nombre: uso-1
+  escena: mesa
+  color: blanco
+  modelo: descargas/472593/abierta.stl
+  angulo: 28
+  giro: -15
+  margen: 1.15
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#7A1E1E'
+    luces: true
+    fstop: 2.4
+    props:
+    - tipo: anillo
+      pos: [24, 0, 17]
+      rot: [90, 0, 0]
+    - tipo: esfera
+      pos: [-110, 70]
+      r: 22
+      color: '#C9A23A'
+    - tipo: rama
+      desde: [130, 120, 2]
+      hacia: [40, 160, 4]
+- nombre: uso-2
+  escena: alfombra
+  color: blanco
+  modelo: descargas/472593/cerrada.stl
+  angulo: 14
+  giro: -25
+  margen: 1.25
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_textura_mm: 700
+    ancho_alfombra_mm: 3000
+    putter: [-130, -40]
+    pelotas_sueltas: []
+    fstop: 2.4
+    encuadre_mm: [-40, 0, 25, 200, 120, 50]
+    horizonte: true
+    cielo: [0.74, 0.83, 0.95]
+- nombre: uso-3
+  escena: mesa
+  color: blanco
+  modelo: descargas/472593/abierta.stl
+  angulo: 30
+  giro: 20
+  margen: 1.25
+  params:
+    textura: fondos/mantel-lino.jpg
+    pared: '#EFE6D8'
+    luces: false
+    fstop: 2.2
+    props:
+    - tipo: anillo
+      pos: [24, 0, 17]
+      rot: [90, 0, 0]
+- nombre: colores
+  escena: mesa
+  colores: [blanco, amarillo, cian]
+  modelo: descargas/472593/abierta.stl
+  angulo: 24
+  giro: -10
+  margen: 1.5
+  tam: [1200, 460]
+  params: {textura: fondos/madera-clara.jpg, pared: '#E9DCC7', luces: false, fstop: 3}
