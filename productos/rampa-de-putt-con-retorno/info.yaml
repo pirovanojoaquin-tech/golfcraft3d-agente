@@ -67,17 +67,14 @@ tomas:
   escena: alfombra
   params:
     textura: fondos/pasto-sintetico-cenital.jpg
-    piso: fondos/madera-clara.jpg
+    piso: fondos/hormigon-claro.jpg
     ancho_alfombra_mm: 650
     putter: false
     pelotas_sueltas:
-    - - -10
-      - -170
-    - - 45
-      - -40
-      - 6.6
+    - [-10, -170]
+    - [45, -40, 6.6]
     fstop: 3.2
-  color: blanco
+  color: amarillo
   angulo: 28
   giro: -42
   margen: 1.2
@@ -89,13 +86,10 @@ tomas:
     ancho_alfombra_mm: 650
     putter: false
     pelotas_sueltas:
-    - - -10
-      - -160
-    - - 45
-      - -40
-      - 6.6
+    - [-10, -160]
+    - [45, -40, 6.6]
     fstop: 3.2
-  color: rojo
+  color: blanco
   angulo: 30
   giro: -40
   margen: 1.25
@@ -103,15 +97,12 @@ tomas:
   escena: alfombra
   params:
     textura: fondos/hoyo-cenital.jpg
-    piso: fondos/madera-oscura.jpg
+    piso: fondos/deck-madera.jpg
     ancho_alfombra_mm: 650
     putter: false
     pelotas_sueltas:
-    - - -15
-      - -150
-    - - 50
-      - -120
-      - 0.5
+    - [-15, -150]
+    - [50, -120, 0.5]
     fstop: 3.0
   color: negro
   angulo: 22
@@ -121,22 +112,16 @@ tomas:
   escena: alfombra
   params:
     textura: fondos/pasto-sintetico-cenital.jpg
-    piso: fondos/madera-clara.jpg
+    piso: fondos/hormigon-claro.jpg
     putter: false
     pelotas_sueltas:
-    - - -12
-      - -170
+    - [-12, -170]
     fstop: 4.0
-  colores:
-  - blanco
-  - negro
-  - rojo
+  colores: [amarillo, blanco, negro]
   angulo: 26
   giro: -30
   margen: 1.25
-  tam:
-  - 1200
-  - 460
+  tam: [1200, 460]
 modelo_vista: disenos/rampa-de-putt-con-retorno/modelo-privado/vista.stl
 medidas_mm:
   largo: 200

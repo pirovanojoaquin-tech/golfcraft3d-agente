@@ -87,57 +87,38 @@ tomas:
   modelo: disenos/estuche-de-cartas-con-cierre/modelo-privado/vista-abierta.stl
   escena: mesa
   params:
-    textura: fondos/madera-oscura.jpg
-    pared: '#1E3A2C'
+    textura: fondos/hormigon-claro.jpg
+    pared: '#F2C9A0'
     luces: false
     fstop: 3.2
     props:
     - &id001
       tipo: cartas
-      pos:
-      - -61.6
-      - -15.7
-      - 4.4
-      tam:
-      - 83
-      - 58
-      - 28
+      pos: [-61.6, -15.7, 4.4]
+      tam: [83, 58, 28]
       color: '#B3121F'
     - tipo: pelota
-      pos:
-      - 140
-      - 110
-  color: negro
+      pos: [140, 110]
+  color: azul
   angulo: 42
   giro: -10
   margen: 1.0
 - nombre: uso-2
   escena: mesa
   params:
-    textura: fondos/madera-clara.jpg
+    textura: fondos/mantel-lino.jpg
     pared: '#EFE6D8'
     luces: false
     fstop: 2.8
     props:
     - tipo: cartas
-      pos:
-      - -115
-      - -40
-      - 0
-      tam:
-      - 63
-      - 88
-      - 18
-      rot:
-      - 0
-      - 0
-      - 18
+      pos: [-115, -40, 0]
+      tam: [63, 88, 18]
+      rot: [0, 0, 18]
       color: '#1E4FBF'
     - tipo: pelota
-      pos:
-      - 95
-      - -60
-  color: rojo
+      pos: [95, -60]
+  color: negro
   angulo: 26
   giro: 20
   margen: 1.3
@@ -145,30 +126,24 @@ tomas:
   modelo: disenos/estuche-de-cartas-con-cierre/modelo-privado/vista-abierta.stl
   escena: mesa
   params:
-    textura: fondos/madera-clara.jpg
+    textura: fondos/madera-oscura.jpg
     pared: '#1E3A2C'
     luces: false
     fstop: 6
     props:
     - *id001
-  color: blanco
+  color: rojo
   angulo: 75
   giro: 0
   margen: 1.05
 - nombre: colores
   escena: mesa
-  params:
-    textura: fondos/madera-oscura.jpg
-    pared: '#1E3A2C'
-    luces: false
-    fstop: 2.4
-  colores: *id002
+  params: {textura: fondos/madera-clara.jpg, pared: '#E9DCC7', luces: false, fstop: 2.4}
+  colores: [azul, negro, rojo]
   angulo: 22
   giro: 20
   margen: 1.3
-  tam:
-  - 1200
-  - 460
+  tam: [1200, 460]
 modelo_vista: disenos/estuche-de-cartas-con-cierre/modelo-privado/vista.stl
 medidas_mm:
   largo: 102

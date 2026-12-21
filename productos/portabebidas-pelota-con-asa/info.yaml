@@ -69,42 +69,34 @@ tomas:
 - nombre: uso-1
   escena: mesa
   params:
-    textura: fondos/madera-oscura.jpg
-    pared: '#1E3A2C'
-    luces: false
+    textura: fondos/deck-madera.jpg
+    pared: '#14213D'
+    luces: true
     fstop: 3.0
     props:
     - tipo: lata
-      pos:
-      - 24.4
-      - -0.2
-      - 16.6
+      pos: [24.4, -0.2, 16.6]
       radio: 32.5
       color: '#C62828'
     - tipo: pelota
-      pos:
-      - 170
-      - -90
-  color: blanco
+      pos: [170, -90]
+  color: amarillo
   angulo: 16
   giro: -25
   margen: 1.2
 - nombre: uso-2
   escena: mesa
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#1E3A2C'
+    textura: fondos/azulejos-azules.jpg
+    pared: '#F4F1EA'
     luces: false
     fstop: 2.6
     props:
     - tipo: lata
-      pos:
-      - 24.4
-      - -0.2
-      - 16.6
+      pos: [24.4, -0.2, 16.6]
       radio: 32.5
       color: '#C9CDD2'
-  color: amarillo
+  color: blanco
   angulo: 20
   giro: 200
   margen: 1.15
@@ -117,10 +109,7 @@ tomas:
     fstop: 2.0
     props:
     - tipo: lata
-      pos:
-      - 24.4
-      - -0.2
-      - 16.6
+      pos: [24.4, -0.2, 16.6]
       radio: 32.5
       color: '#2E7D32'
   color: rojo
@@ -130,25 +119,20 @@ tomas:
 - nombre: colores
   escena: mesa
   params:
-    textura: fondos/madera-oscura.jpg
-    pared: '#1E3A2C'
+    textura: fondos/hormigon-claro.jpg
+    pared: '#C9DCE5'
     luces: false
     fstop: 2.4
     props:
     - tipo: lata
-      pos:
-      - 24.4
-      - -0.2
-      - 16.6
+      pos: [24.4, -0.2, 16.6]
       radio: 32.5
       color: '#C62828'
-  colores: *id001
+  colores: [amarillo, blanco, rojo]
   angulo: 14
   giro: -25
   margen: 1.5
-  tam:
-  - 1200
-  - 460
+  tam: [1200, 460]
 medidas_mm:
   largo: 182
   ancho: 136

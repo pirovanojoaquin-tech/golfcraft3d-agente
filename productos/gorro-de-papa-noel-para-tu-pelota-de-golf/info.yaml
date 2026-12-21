@@ -70,14 +70,35 @@ tomas:
 - nombre: uso-1
   escena: mesa
   params:
-    pared: "#173226"
+    pared: '#173226'
     fstop: 1.6
     levantar_mm: 230
-    rama: {desde: [-260, 30, 370], hacia: [200, 10, 345], aguja: 30, hilo: 60,
-           otras: [{desde: [-300, 140, 470], hacia: [250, 120, 500], aguja: 34}, {desde: [300, 90, 260], hacia: [-120, 120, 230], aguja: 32}, {desde: [-320, 160, 160], hacia: [60, 180, 200], aguja: 30}]}
+    rama:
+      desde: [-260, 30, 370]
+      hacia: [200, 10, 345]
+      aguja: 30
+      hilo: 60
+      otras:
+      - desde: [-300, 140, 470]
+        hacia: [250, 120, 500]
+        aguja: 34
+      - desde: [300, 90, 260]
+        hacia: [-120, 120, 230]
+        aguja: 32
+      - desde: [-320, 160, 160]
+        hacia: [60, 180, 200]
+        aguja: 30
     props:
-    - {tipo: esfera, pos: [-150, 40, 250], r: 28, color: '#D9A93A', hilo: 80}
-    - {tipo: esfera, pos: [140, 70, 210], r: 24, color: '#B3121F', hilo: 110}
+    - tipo: esfera
+      pos: [-150, 40, 250]
+      r: 28
+      color: '#D9A93A'
+      hilo: 80
+    - tipo: esfera
+      pos: [140, 70, 210]
+      r: 24
+      color: '#B3121F'
+      hilo: 110
     encuadre_mm: [0, 0, 300, 200, 80, 200]
   color: rojo
   angulo: 4
@@ -88,13 +109,24 @@ tomas:
   escena: mesa
   params:
     textura: fondos/madera-oscura.jpg
-    pared: "#EFE6D8"
+    pared: '#EFE6D8'
     fstop: 1.8
     props:
-    - {tipo: pelota, pos: [95, -30]}
-    - {tipo: regalo, pos: [-150, 80, 0], tam: [90, 90, 70], color: '#1E4A30', cinta: '#D9A93A', giro: 25}
-    - {tipo: rama, desde: [-260, -60, 10], hacia: [-60, -110, 14]}
-    - {tipo: esfera, pos: [190, 90], r: 26, color: '#B3121F'}
+    - tipo: pelota
+      pos: [95, -30]
+    - tipo: regalo
+      pos: [-150, 80, 0]
+      tam: [90, 90, 70]
+      color: '#1E4A30'
+      cinta: '#D9A93A'
+      giro: 25
+    - tipo: rama
+      desde: [-260, -60, 10]
+      hacia: [-60, -110, 14]
+    - tipo: esfera
+      pos: [190, 90]
+      r: 26
+      color: '#B3121F'
   color: rojo
   angulo: 12
   giro: -20
@@ -103,13 +135,20 @@ tomas:
 - nombre: uso-3
   escena: mesa
   params:
-    pared: "#2A1416"
+    pared: '#2A1416'
     fstop: 1.4
     levantar_mm: 230
-    rama: {desde: [-200, 20, 370], hacia: [160, 0, 345], aguja: 30, hilo: 60,
-           otras: [{desde: [-260, 160, 430], hacia: [240, 150, 470], aguja: 34}]}
+    rama:
+      desde: [-200, 20, 370]
+      hacia: [160, 0, 345]
+      aguja: 30
+      hilo: 60
+      otras:
+      - desde: [-260, 160, 430]
+        hacia: [240, 150, 470]
+        aguja: 34
     encuadre_mm: [0, 0, 270, 80, 60, 100]
-  color: verde
+  color: azul
   angulo: 10
   giro: 25
   margen: 1.0
@@ -117,12 +156,16 @@ tomas:
 - nombre: colores
   escena: mesa
   params:
-    pared: "#173226"
+    pared: '#173226'
     fstop: 1.6
     levantar_mm: 230
-    rama: {desde: [-260, 30, 370], hacia: [200, 10, 345], aguja: 30, hilo: 60}
+    rama:
+      desde: [-260, 30, 370]
+      hacia: [200, 10, 345]
+      aguja: 30
+      hilo: 60
     encuadre_mm: [0, 0, 300, 160, 80, 230]
-  colores: [rojo, verde, azul]
+  colores: [rojo, azul, negro]
   angulo: 4
   giro: -12
   margen: 1.0

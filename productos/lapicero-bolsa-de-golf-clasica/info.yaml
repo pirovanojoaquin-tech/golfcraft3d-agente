@@ -65,62 +65,34 @@ tomas:
 - nombre: uso-1
   escena: mesa
   params:
-    textura: fondos/madera-oscura.jpg
-    pared: '#1E3A2C'
+    textura: fondos/hormigon-claro.jpg
+    pared: '#C9DCE5'
     luces: false
     fstop: 3.0
     props:
     - &id001
       tipo: lapiz
-      desde:
-      - -7.3
-      - -9.2
-      - 19.5
-      hacia:
-      - -11
-      - -14
-      - 185
+      desde: [-7.3, -9.2, 19.5]
+      hacia: [-11, -14, 185]
       color: '#E8B417'
     - &id002
       tipo: lapiz
-      desde:
-      - 11.4
-      - 9.5
-      - 19.5
-      hacia:
-      - 15
-      - 13
-      - 192
+      desde: [11.4, 9.5, 19.5]
+      hacia: [15, 13, 192]
       color: '#C62828'
     - &id003
       tipo: birome
-      desde:
-      - -7.3
-      - 9.5
-      - 16
-      hacia:
-      - -11
-      - 13
-      - 168
+      desde: [-7.3, 9.5, 16]
+      hacia: [-11, 13, 168]
       color: '#1E4FBF'
     - &id004
       tipo: birome
-      desde:
-      - 11.4
-      - -9.2
-      - 16
-      hacia:
-      - 15
-      - -12
-      - 162
+      desde: [11.4, -9.2, 16]
+      hacia: [15, -12, 162]
       color: '#1E1E1E'
     - tipo: pelota
-      pos:
-      - 130
-      - -70
-    encuadrar:
-    - Lapiz
-    - Birome
+      pos: [130, -70]
+    encuadrar: [Lapiz, Birome]
   color: negro
   angulo: 14
   giro: -30
@@ -128,8 +100,8 @@ tomas:
 - nombre: uso-2
   escena: mesa
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#EFE6D8'
+    textura: fondos/madera-oscura.jpg
+    pared: '#2E4A62'
     luces: false
     fstop: 2.6
     props:
@@ -137,9 +109,7 @@ tomas:
     - *id002
     - *id003
     - *id004
-    encuadrar:
-    - Lapiz
-    - Birome
+    encuadrar: [Lapiz, Birome]
   color: blanco
   angulo: 20
   giro: 35
@@ -147,8 +117,8 @@ tomas:
 - nombre: uso-3
   escena: mesa
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#1E3A2C'
+    textura: fondos/mantel-lino.jpg
+    pared: '#EFE6D8'
     luces: false
     fstop: 4
     props:
@@ -156,15 +126,15 @@ tomas:
     - *id002
     - *id003
     - *id004
-  color: verde
+  color: rojo
   angulo: 70
   giro: 0
   margen: 1.1
 - nombre: colores
   escena: mesa
   params:
-    textura: fondos/madera-oscura.jpg
-    pared: '#1E3A2C'
+    textura: fondos/madera-clara.jpg
+    pared: '#E9DCC7'
     luces: false
     fstop: 2.4
     props:
@@ -172,19 +142,12 @@ tomas:
     - *id002
     - *id003
     - *id004
-    encuadrar:
-    - Lapiz
-    - Birome
-  colores:
-  - negro
-  - blanco
-  - verde
+    encuadrar: [Lapiz, Birome]
+  colores: [negro, blanco, rojo]
   angulo: 15
   giro: -25
   margen: 2.2
-  tam:
-  - 1200
-  - 460
+  tam: [1200, 460]
 medidas_mm:
   largo: 94
   ancho: 57

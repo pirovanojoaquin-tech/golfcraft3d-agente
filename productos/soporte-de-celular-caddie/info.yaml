@@ -86,57 +86,37 @@ tomas:
 - nombre: uso-1
   escena: mesa
   params:
-    textura: fondos/madera-oscura.jpg
-    pared: '#1E3A2C'
-    luces: false
+    textura: fondos/mantel-lino.jpg
+    pared: '#EFE6D8'
+    luces: true
     fstop: 3.0
     props:
     - tipo: telefono
-      pos:
-      - 0
-      - -0.6
-      - 88.6
-      rot:
-      - 65
-      - 0
-      - 180
+      pos: [0, -0.6, 88.6]
+      rot: [65, 0, 180]
       pantalla: fondos/green-bola-hoyo.jpg
     - tipo: pelota
-      pos:
-      - 70
-      - -90
+      pos: [70, -90]
     - tipo: tee
-      desde:
-      - 40
-      - -120
-      - 0.5
-      hacia:
-      - 80
-      - -135
-      - 3
-  color: blanco
+      desde: [40, -120, 0.5]
+      hacia: [80, -135, 3]
+  color: rojo
   angulo: 12
   giro: 245
   margen: 1.25
 - nombre: uso-2
   escena: mesa
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#EFE6D8'
+    textura: fondos/madera-oscura.jpg
+    pared: '#2E4A62'
     luces: false
     fstop: 2.6
     props:
     - tipo: telefono
-      pos:
-      - 0
-      - -0.6
-      - 88.6
-      rot:
-      - 65
-      - 0
-      - 180
+      pos: [0, -0.6, 88.6]
+      rot: [65, 0, 180]
       pantalla: fondos/palo-pasto-1.jpg
-  color: negro
+  color: blanco
   angulo: 10
   giro: 115
   margen: 1.2
@@ -144,25 +124,17 @@ tomas:
   escena: mesa
   params:
     textura: fondos/madera-clara.jpg
-    pared: '#1E3A2C'
+    pared: '#EFE6D8'
     luces: false
     fstop: 2.2
     props:
     - tipo: telefono
-      pos:
-      - 0
-      - -0.6
-      - 88.6
-      rot:
-      - 65
-      - 0
-      - 180
+      pos: [0, -0.6, 88.6]
+      rot: [65, 0, 180]
       pantalla: fondos/green-bajo.jpg
     - tipo: pelota
-      pos:
-      - 85
-      - 95
-  color: rojo
+      pos: [85, 95]
+  color: negro
   angulo: 18
   giro: 295
   margen: 1.2
@@ -175,22 +147,14 @@ tomas:
     fstop: 2.4
     props:
     - tipo: telefono
-      pos:
-      - 0
-      - -0.6
-      - 88.6
-      rot:
-      - 65
-      - 0
-      - 180
+      pos: [0, -0.6, 88.6]
+      rot: [65, 0, 180]
       pantalla: fondos/green-bola-hoyo.jpg
-  colores: *id001
+  colores: [rojo, blanco, negro]
   angulo: 8
   giro: 120
   margen: 1.9
-  tam:
-  - 1200
-  - 460
+  tam: [1200, 460]
 medidas_mm:
   largo: 104
   ancho: 70

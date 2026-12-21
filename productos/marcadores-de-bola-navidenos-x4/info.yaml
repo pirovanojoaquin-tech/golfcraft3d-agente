@@ -70,37 +70,55 @@ palabra: "FIESTAS"
 tomas:
 - nombre: uso-1
   escena: alfombra
-  params: {textura: fondos/green-cenital.jpg, ancho_textura_mm: 600, putter: [60, 40], pelotas_sueltas: [], desplazar: [0.15, 0.2], fstop: 2.0, ancho_alfombra_mm: 3000}
-  color: rojo
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_textura_mm: 600
+    putter: [60, 40]
+    pelotas_sueltas: []
+    desplazar: [0.15, 0.2]
+    fstop: 2.0
+    ancho_alfombra_mm: 3000
+  color: azul
   angulo: 22
   giro: -20
   margen: 1.25
   con_extras: true
 - nombre: uso-2
   escena: mesa
-  params:
-    textura: fondos/mesa-madera-navidad-arriba.jpg
-    ancho_textura_mm: 700
-    luces: false
-    fstop: 8
-  color: verde
+  params: {textura: fondos/mesa-madera-navidad-arriba.jpg, ancho_textura_mm: 700, luces: false, fstop: 8}
+  color: rojo
   angulo: 80
   giro: 0
   margen: 1.5
   con_extras: true
 - nombre: uso-3
   escena: alfombra
-  params: {textura: fondos/green-cenital.jpg, ancho_textura_mm: 600, putter: false, pelotas_sueltas: [], desplazar: [-0.2, 0.1], fstop: 1.6, ancho_alfombra_mm: 3000,
-           encuadre_mm: [-30, 0, 10, 90, 60, 30]}
-  color: rojo
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_textura_mm: 600
+    putter: false
+    pelotas_sueltas: []
+    desplazar: [-0.2, 0.1]
+    fstop: 1.6
+    ancho_alfombra_mm: 3000
+    encuadre_mm: [-30, 0, 10, 90, 60, 30]
+  color: negro
   angulo: 32
   giro: -10
   margen: 1.0
   con_extras: true
 - nombre: colores
   escena: alfombra
-  params: {textura: fondos/green-cenital.jpg, ancho_textura_mm: 600, putter: false, pelotas_sueltas: [], desplazar: [0.1, 0.0], fstop: 2.8, ancho_alfombra_mm: 3000, encuadre_mm: [0, 0, 15, 175, 80, 40]}
-  colores: [rojo, verde, azul]
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_textura_mm: 600
+    putter: false
+    pelotas_sueltas: []
+    desplazar: [0.1, 0.0]
+    fstop: 2.8
+    ancho_alfombra_mm: 3000
+    encuadre_mm: [0, 0, 15, 175, 80, 40]
+  colores: [azul, rojo, negro]
   angulo: 50
   giro: -20
   margen: 1.05

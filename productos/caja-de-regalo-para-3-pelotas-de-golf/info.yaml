@@ -71,15 +71,31 @@ tomas:
 - nombre: uso-1
   escena: mesa
   params:
-    textura: fondos/madera-oscura.jpg
-    pared: "#1E3A2C"
+    textura: fondos/madera-clara.jpg
+    pared: '#EFE6D8'
     fstop: 3.5
     props:
-    - {tipo: regalo, pos: [-260, 140, 0], tam: [120, 110, 110], color: '#F1ECE3', cinta: '#B3121F', giro: -12}
-    - {tipo: regalo, pos: [270, 150, 0], tam: [100, 100, 80], color: '#D9A93A', cinta: '#B3121F', giro: 18}
-    - {tipo: esfera, pos: [190, -120], r: 26, color: '#D9A93A'}
-    - {tipo: rama, desde: [-380, -40, 10], hacia: [-150, -150, 14]}
-  color: rojo
+    - tipo: regalo
+      pos: [-260, 140, 0]
+      tam: [120, 110, 110]
+      color: '#F1ECE3'
+      cinta: '#B3121F'
+      giro: -12
+    - tipo: regalo
+      pos: [270, 150, 0]
+      tam: [100, 100, 80]
+      color: '#D9A93A'
+      cinta: '#B3121F'
+      giro: 18
+    - tipo: esfera
+      pos: [190, -120]
+      r: 26
+      color: '#D9A93A'
+    - tipo: rama
+      desde: [-380, -40, 10]
+      hacia: [-150, -150, 14]
+    luces: true
+  color: negro
   angulo: 22
   giro: -15
   margen: 1.9
@@ -101,21 +117,25 @@ tomas:
   escena: mesa
   params:
     textura: fondos/madera-clara.jpg
-    pared: "#EFE6D8"
+    pared: '#7A1F22'
     fstop: 1.6
     props:
-    - {tipo: pelota, pos: [160, -110]}
-    - {tipo: esfera, pos: [-200, 60], r: 30, color: '#B3121F'}
+    - tipo: pelota
+      pos: [160, -110]
+    - tipo: esfera
+      pos: [-200, 60]
+      r: 30
+      color: '#B3121F'
     encuadre_mm: [0, 0, 40, 180, 160, 60]
-  color: verde
+  color: azul
   angulo: 35
   giro: 30
   margen: 0.95
   con_extras: true
 - nombre: colores
   escena: mesa
-  params: {textura: fondos/madera-oscura.jpg, pared: "#1E3A2C", fstop: 2.0}
-  colores: [rojo, verde, negro]
+  params: {textura: fondos/madera-clara.jpg, pared: '#EFE6D8', fstop: 2.0}
+  colores: [negro, rojo, azul]
   angulo: 40
   giro: -10
   margen: 1.05

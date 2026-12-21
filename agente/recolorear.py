@@ -151,13 +151,45 @@ def revisar(hoy):
     return errores
 
 
+PARAMS_FONDO = ("textura", "pared", "luces", "piso")
+
+
+def tomas(plan):
+    """Cambia color y fondo de las tomas (`{slug: {toma: {color|colores, textura, pared, luces, piso}}}`). Reescribe
+    solo el bloque `tomas:` del info.yaml."""
+    for slug, cambios in plan.items():
+        info = cargar(slug)
+        por_nombre = {t["nombre"]: t for t in info.get("tomas") or []}
+        for nombre, c in cambios.items():
+            t = por_nombre.get(nombre) or sys.exit(f"{slug}: no hay toma {nombre}")
+            for k in ("color", "colores"):
+                if k in c:
+                    t[k] = c[k]
+            for k in PARAMS_FONDO:
+                if k in c:
+                    t.setdefault("params", {})[k] = c[k]
+        ruta = PRODUCTOS / slug / "info.yaml"
+        lineas = ruta.read_text(encoding="utf-8").splitlines(keepends=True)
+        b = _bloque(lineas, "tomas")
+        lineas[b[0]:b[1]] = [yaml.safe_dump({"tomas": info["tomas"]}, allow_unicode=True, sort_keys=False,
+                                            default_flow_style=None, width=120)]
+        texto = "".join(lineas)
+        assert yaml.safe_load(texto)["tomas"] == info["tomas"], slug
+        ruta.write_text(texto, encoding="utf-8")
+        print(f"{slug}: " + ", ".join(f"{t['nombre']}={t.get('color') or '/'.join(t.get('colores', []))}"
+                                      for t in info["tomas"]))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("decisiones")
     ap.add_argument("--revisar", action="store_true")
+    ap.add_argument("--tomas", action="store_true", help="el archivo es un plan de tomas (color y fondo)")
     ap.add_argument("--hoy", default=dt.date.today().isoformat())
     a = ap.parse_args()
     decisiones = yaml.safe_load(open(a.decisiones, encoding="utf-8"))
+    if a.tomas:
+        return tomas(decisiones)
     if not a.revisar:
         cambiaron = []
         for slug, dec in decisiones.items():
