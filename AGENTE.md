@@ -16,6 +16,13 @@ leé solo `00 Inicio.md` y `Pendientes.md` (abrí otras notas si la tarea las ne
 nuevos (`Plantillas/Producto.md`); commit + push. **Ventas, precios de ML y datos de clientes nunca en este repo
 (es público).**
 
+## Repartir el trabajo entre modelos (21/12/2026, pedido del dueño)
+
+Para que el límite de uso rinda más sin bajar la calidad: **Opus** piensa, decide y revisa; **Sonnet**
+(`implementador`) escribe; **Haiku** (`Explore`) lee y busca; **Haiku** (`vigilador`) controla que todo lo automático
+ande. Cada rutina empieza con el `vigilador`. Cuándo conviene delegar y cómo: `.claude/skills/orquestar/SKILL.md`.
+Lo que ve el cliente (textos, fotos, precios) lo decide y lo revisa siempre el agente principal.
+
 ## Rutinas programadas
 
 Hay **solo 2 rutinas por semana** para ahorrar créditos de la nube de Claude (publicar, laminar y
