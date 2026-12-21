@@ -768,7 +768,14 @@
       ],
       "item_id": "MLA2423292907",
       "link": "http://articulo.mercadolibre.com.ar/MLA-2423292907-soporte-de-plano-de-swing-golf-pack-x2-impreso-3d-_JM",
-      "status_ml": "paused"
+      "status_ml": "paused",
+      "entrada": {
+        "pack": 1,
+        "item_id": "MLA2423191309",
+        "link": "http://articulo.mercadolibre.com.ar/MLA-2423191309-soporte-de-plano-de-swing-golf-impreso-3d-_JM",
+        "precio": 12600,
+        "ganancia": 6436
+      }
     },
     "anillo-de-precision-para-el-putt": {
       "codigo": 14,
