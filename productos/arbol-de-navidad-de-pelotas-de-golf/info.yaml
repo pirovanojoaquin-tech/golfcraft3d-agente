@@ -9,7 +9,7 @@ tiempo: 7 h 22 min
 colores:
 - verde
 - blanco
-- negro
+- rojo
 destacado: false
 notas: null
 origen: propio
@@ -52,8 +52,8 @@ medidas_mm:
 colores_png:
 - verde
 - blanco
-- negro
 - rojo
+- negro
 - azul
 - amarillo
 en_uso:
@@ -150,5 +150,25 @@ ficha:
   uso_dificil_en_foto_motivo: Es decoración estática; se entiende en una foto.
   publico: El golfista que colecciona pelotas; regalo de Navidad.
   ocasion: Navidad y fiestas; el resto del año, exhibidor.
+  colores_motivo: "Verde primero solo por función y ocasión: es un árbol de Navidad sobre la mesa (no sobre pasto), con estrella dorada y adornos rojos que contrastan."
 uso_dificil_en_foto: false
 categoria: decoracion  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+combinaciones:
+- nombre: Navidad
+  colores:
+    árbol: verde
+    estrella: amarillo
+    adornos: rojo
+    letras: blanco
+- nombre: Nieve
+  colores:
+    árbol: blanco
+    estrella: amarillo
+    adornos: rojo
+    letras: negro
+- nombre: Rojo fiesta
+  colores:
+    árbol: rojo
+    estrella: amarillo
+    adornos: blanco
+    letras: blanco

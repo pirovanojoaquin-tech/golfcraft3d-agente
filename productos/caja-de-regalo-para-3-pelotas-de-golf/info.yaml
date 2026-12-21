@@ -7,9 +7,9 @@ precio: 15400
 gramos: 115.1
 tiempo: 2 h 55 min
 colores:
-- rojo
-- verde
 - negro
+- rojo
+- azul
 destacado: false
 notas: null
 origen: propio
@@ -42,11 +42,11 @@ medidas_mm:
   ancho: 148
   alto: 46
 colores_png:
-- rojo
-- verde
 - negro
-- blanco
+- rojo
 - azul
+- verde
+- blanco
 - amarillo
 en_uso:
   foto:
@@ -140,5 +140,19 @@ ficha:
   uso_dificil_en_foto_motivo: Se entiende en una foto con la caja abierta.
   publico: Quien regala a un golfista; regalo de último momento.
   ocasion: Navidad, amigo invisible, cumpleaños.
+  colores_motivo: "Negro primero: caja de regalo elegante con la cinta blanca que resalta; además el feed viene de dos productos rojos seguidos (gorro y marcadores)."
 uso_dificil_en_foto: false
 categoria: regalo  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+combinaciones:
+- nombre: Elegante
+  colores:
+    caja: negro
+    cinta: blanco
+- nombre: Navidad
+  colores:
+    caja: rojo
+    cinta: blanco
+- nombre: Club
+  colores:
+    caja: azul
+    cinta: blanco

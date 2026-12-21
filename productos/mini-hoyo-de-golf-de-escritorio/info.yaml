@@ -6,9 +6,9 @@ precio: 9600
 gramos: 67.3
 tiempo: 1 h 56 min
 colores:
-- verde
+- rojo
 - blanco
-- amarillo
+- negro
 destacado: false
 notas: null
 origen: makerworld
@@ -31,10 +31,25 @@ medidas_mm:
   ancho: 183
   alto: 8
 colores_png:
-- verde
-- blanco
-- amarillo
-- negro
 - rojo
+- blanco
+- negro
+- verde
+- amarillo
 - azul
 categoria: regalo  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+combinaciones:
+- nombre: Regalo
+  colores:
+    base: rojo
+    hoyo: blanco
+- nombre: Oficina
+  colores:
+    base: negro
+    hoyo: blanco
+- nombre: Blanco
+  colores:
+    base: blanco
+    hoyo: rojo
+ficha:
+  colores_motivo: "Rojo primero: en el escritorio llama la atención y es regalo; el verde era el de siempre y se confundía con la marca."

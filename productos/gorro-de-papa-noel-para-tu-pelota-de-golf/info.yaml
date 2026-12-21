@@ -7,8 +7,8 @@ gramos: 19.0
 tiempo: 53 min
 colores:
 - rojo
-- verde
 - azul
+- negro
 destacado: false
 notas: null
 origen: propio
@@ -42,9 +42,9 @@ medidas_mm:
   alto: 90
 colores_png:
 - rojo
-- verde
 - azul
 - negro
+- verde
 - blanco
 - amarillo
 en_uso:
@@ -147,5 +147,19 @@ ficha:
   uso_dificil_en_foto_motivo: Colgado del árbol se entiende en una foto.
   publico: Familias golfistas; regalo de Navidad.
   ocasion: Navidad.
+  colores_motivo: "Rojo primero: es un gorro de Papá Noel; la banda y el pompón blancos completan el clásico. Azul \"nieve\" y negro para el que quiere otro."
 uso_dificil_en_foto: false
 categoria: regalo  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+combinaciones:
+- nombre: Papá Noel
+  colores:
+    gorro: rojo
+    banda y pompón: blanco
+- nombre: Nieve
+  colores:
+    gorro: azul
+    banda y pompón: blanco
+- nombre: Noche
+  colores:
+    gorro: negro
+    banda y pompón: blanco

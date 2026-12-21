@@ -8,7 +8,7 @@ tiempo: 43 min
 colores:
 - amarillo
 - negro
-- verde
+- rojo
 destacado: false
 notas: null
 origen: propio
@@ -30,10 +30,19 @@ medidas_mm:
 colores_png:
 - amarillo
 - negro
+- rojo
 - verde
 - blanco
-- rojo
 - azul
 ml_categoria: MLA2550
 palabra: "VARILLAS"
 categoria: entrenamiento  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+combinaciones:
+- nombre: Alta visibilidad
+  colores:
+    unión: amarillo
+- nombre: Clásico
+  colores:
+    unión: negro
+ficha:
+  colores_motivo: "Amarillo primero: las varillas están en el pasto y la unión se tiene que ver; en verde se perdía."

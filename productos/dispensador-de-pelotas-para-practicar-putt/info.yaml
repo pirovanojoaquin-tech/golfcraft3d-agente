@@ -8,8 +8,8 @@ gramos: 112.1
 tiempo: 3 h 19 min
 colores:
 - blanco
-- verde
 - negro
+- azul
 destacado: false
 notas: null
 origen: propio
@@ -43,10 +43,10 @@ medidas_mm:
   alto: 68
 colores_png:
 - blanco
-- verde
 - negro
-- rojo
 - azul
+- verde
+- rojo
 - amarillo
 en_uso:
   foto:
@@ -121,5 +121,19 @@ ficha:
   uso_dificil_en_foto_motivo: Es un mecanismo (las pelotas ruedan solas hasta el bolsillo); en una foto fija no se ve el movimiento. Lleva reel con IA (pendiente hasta que se renueven los créditos el 30/12).
   publico: Golfista que practica putt en casa; regalo para el que entrena.
   ocasion: Vacaciones y fiestas (edición bastón de caramelo), todo el año en otros colores.
+  colores_motivo: "Blanco primero: con las rayas rojas se lee como un objeto de golf sobre la alfombra verde, y es el de las fotos en uso."
 uso_dificil_en_foto: true
 categoria: entrenamiento  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+combinaciones:
+- nombre: Clásico
+  colores:
+    cuerpo: blanco
+    rayas: rojo
+- nombre: Negro
+  colores:
+    cuerpo: negro
+    rayas: amarillo
+- nombre: Club
+  colores:
+    cuerpo: azul
+    rayas: blanco

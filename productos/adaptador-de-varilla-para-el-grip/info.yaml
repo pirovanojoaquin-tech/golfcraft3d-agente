@@ -34,3 +34,14 @@ colores_png:
 - azul
 - verde
 categoria: entrenamiento  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+combinaciones:
+- nombre: Alta visibilidad
+  colores:
+    cuerpo: rojo
+    logo: blanco
+- nombre: Clásico
+  colores:
+    cuerpo: negro
+    logo: amarillo
+ficha:
+  colores_motivo: "Rojo primero: la varilla se usa en el pasto del range y el rojo se ve de lejos; negro para el que lo quiere discreto."

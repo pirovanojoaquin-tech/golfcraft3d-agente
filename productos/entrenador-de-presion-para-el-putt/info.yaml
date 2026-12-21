@@ -9,7 +9,7 @@ tiempo: 2 h 10 min
 colores:
 - blanco
 - negro
-- verde
+- amarillo
 destacado: false
 notas: null
 origen: propio
@@ -35,10 +35,10 @@ medidas_mm:
 colores_png:
 - blanco
 - negro
+- amarillo
 - verde
 - rojo
 - azul
-- amarillo
 en_uso:
   foto:
     id: h58RSCTn2vI
@@ -60,3 +60,18 @@ en_uso:
 problema: "Los putts cortos se quedan cortos: en el living no tenés presión y en la cancha no entran."
 palabra: "PUTT"
 categoria: entrenamiento  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+combinaciones:
+- nombre: Clásico
+  colores:
+    cuerpo: blanco
+    acento: rojo
+- nombre: Negro
+  colores:
+    cuerpo: negro
+    acento: amarillo
+- nombre: Alta visibilidad
+  colores:
+    cuerpo: amarillo
+    acento: negro
+ficha:
+  colores_motivo: "Blanco primero: sobre la alfombra con el acento rojo se ve como un objeto de golf y es el de la foto en uso."

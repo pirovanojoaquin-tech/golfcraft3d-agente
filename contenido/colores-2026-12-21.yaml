@@ -1,0 +1,319 @@
+# Recoloreo del catálogo (21/12/2026). Regla: AGENTE.md > "Elegir los colores de cada producto".
+# colores: el primero es el principal (IG, ML, web e imagen en uso). combinaciones: AMS (Bambu P2S, hasta 4 colores).
+# Lo aplica: python -m agente.recolorear contenido/colores-2026-12-21.yaml
+adaptador-de-varilla-para-el-grip:
+  colores: [rojo, negro, amarillo]
+  motivo: 'Rojo primero: la varilla se usa en el pasto del range y el rojo se ve de lejos; negro para el que lo quiere discreto.'
+  combinaciones:
+    - {nombre: Alta visibilidad, colores: {cuerpo: rojo, logo: blanco}}
+    - {nombre: Clásico, colores: {cuerpo: negro, logo: amarillo}}
+anillo-de-precision-para-el-putt:
+  colores: [amarillo, blanco, negro]
+  motivo: 'Amarillo primero: va sobre el green o la alfombra de putt y en verde desaparecía; el amarillo es el blanco que se mira.'
+  combinaciones:
+    - {nombre: Alta visibilidad, colores: {cuerpo: amarillo, borde: negro}}
+    - {nombre: Clásico, colores: {cuerpo: blanco, borde: rojo}}
+arbol-de-navidad-de-pelotas-de-golf:
+  colores: [verde, blanco, rojo]
+  motivo: 'Verde primero solo por función y ocasión: es un árbol de Navidad sobre la mesa (no sobre pasto), con estrella dorada y adornos rojos que contrastan.'
+  combinaciones:
+    - {nombre: Navidad, colores: {árbol: verde, estrella: amarillo, adornos: rojo, letras: blanco}}
+    - {nombre: Nieve, colores: {árbol: blanco, estrella: amarillo, adornos: rojo, letras: negro}}
+    - {nombre: Rojo fiesta, colores: {árbol: rojo, estrella: amarillo, adornos: blanco, letras: blanco}}
+arco-de-putting:
+  colores: [blanco, amarillo, rojo]
+  motivo: 'Blanco primero: sobre la alfombra de putt se recorta clarito y es el de las fotos en uso; amarillo y rojo para alta visibilidad.'
+  combinaciones:
+    - {nombre: Clásico, colores: {arco: blanco, logo: negro}}
+    - {nombre: Alta visibilidad, colores: {arco: amarillo, logo: negro}}
+    - {nombre: Rojo, colores: {arco: rojo, logo: blanco}}
+arreglapiques-con-marcador:
+  colores: [rojo, negro, azul]
+  motivo: 'Rojo primero: se usa en el green y en el bolsillo; el rojo se encuentra rápido en el pasto y en la bolsa.'
+  combinaciones:
+    - {nombre: Alta visibilidad, colores: {cuerpo: rojo, marcador: blanco}}
+    - {nombre: Clásico, colores: {cuerpo: negro, marcador: blanco}}
+    - {nombre: Club, colores: {cuerpo: azul, marcador: amarillo}}
+caja-de-regalo-para-3-pelotas-de-golf:
+  colores: [negro, rojo, azul]
+  motivo: 'Negro primero: caja de regalo elegante con la cinta blanca que resalta; además el feed viene de dos productos rojos seguidos (gorro y marcadores).'
+  combinaciones:
+    - {nombre: Elegante, colores: {caja: negro, cinta: blanco}}
+    - {nombre: Navidad, colores: {caja: rojo, cinta: blanco}}
+    - {nombre: Club, colores: {caja: azul, cinta: blanco}}
+clip-de-gorra-para-tee:
+  colores: [azul, negro, rojo]
+  motivo: 'Azul primero: contrasta con las gorras claras (beige, amarilla, gris) y no desaparece en el pasto como el verde.'
+  combinaciones:
+    - {nombre: Club, colores: {clip: azul, logo: blanco}}
+    - {nombre: Clásico, colores: {clip: negro, logo: blanco}}
+    - {nombre: Alta visibilidad, colores: {clip: rojo, logo: blanco}}
+conos-de-distancia-para-putt-x5:
+  colores: [rojo, amarillo, azul]
+  motivo: 'Rojo primero: van en el green a distintas distancias y tienen que verse desde lejos; amarillo y azul para diferenciar cada cono.'
+  combinaciones:
+    - {nombre: Alta visibilidad, colores: {cono: rojo, aro: blanco}}
+    - {nombre: Amarillo, colores: {cono: amarillo, aro: negro}}
+    - {nombre: Cinco distancias, colores: {conos: rojo, conos 2: amarillo, conos 3: azul, aro: blanco}}
+cuenco-green:
+  colores: [negro, blanco, rojo]
+  motivo: 'Negro primero: en la entrada o la oficina queda elegante y las pelotas blancas adentro resaltan; blanco para el look de pelota gigante.'
+  combinaciones:
+    - {nombre: Elegante, colores: {cuenco: negro}}
+    - {nombre: Pelota gigante, colores: {cuenco: blanco}}
+    - {nombre: Fiestas, colores: {cuenco: rojo}}
+devolucion-de-bola-para-el-putt:
+  colores: [blanco, negro, rojo]
+  motivo: 'Blanco primero: sobre la alfombra de putt se ve limpio y es el de la foto en uso; en verde se perdía en el pasto.'
+  combinaciones:
+    - {nombre: Clásico, colores: {cuerpo: blanco, logo: negro}}
+    - {nombre: Negro, colores: {cuerpo: negro, logo: blanco}}
+    - {nombre: Rojo, colores: {cuerpo: rojo, logo: blanco}}
+dispensador-de-pelotas-para-practicar-putt:
+  colores: [blanco, negro, azul]
+  motivo: 'Blanco primero: con las rayas rojas se lee como un objeto de golf sobre la alfombra verde, y es el de las fotos en uso.'
+  combinaciones:
+    - {nombre: Clásico, colores: {cuerpo: blanco, rayas: rojo}}
+    - {nombre: Negro, colores: {cuerpo: negro, rayas: amarillo}}
+    - {nombre: Club, colores: {cuerpo: azul, rayas: blanco}}
+entrenador-de-alineacion-zwing:
+  colores: [amarillo, negro, rojo]
+  motivo: 'Amarillo primero: se usa en el pasto o la alfombra de práctica y en verde no se veía; el amarillo marca la línea de lejos.'
+  combinaciones:
+    - {nombre: Alta visibilidad, colores: {cuerpo: amarillo, línea: negro}}
+    - {nombre: Clásico, colores: {cuerpo: negro, línea: blanco}}
+    - {nombre: Rojo, colores: {cuerpo: rojo, línea: blanco}}
+entrenador-de-presion-para-el-putt:
+  colores: [blanco, negro, amarillo]
+  motivo: 'Blanco primero: sobre la alfombra con el acento rojo se ve como un objeto de golf y es el de la foto en uso.'
+  combinaciones:
+    - {nombre: Clásico, colores: {cuerpo: blanco, acento: rojo}}
+    - {nombre: Negro, colores: {cuerpo: negro, acento: amarillo}}
+    - {nombre: Alta visibilidad, colores: {cuerpo: amarillo, acento: negro}}
+estuche-de-cartas-con-cierre:
+  colores: [azul, negro, rojo]
+  motivo: 'Azul primero: las cartas blancas resaltan adentro, en la mesa de verano queda fresco y rompe la seguidilla de negros de la colección.'
+  combinaciones:
+    - {nombre: Club, colores: {estuche: azul, separador: blanco}}
+    - {nombre: Clásico, colores: {estuche: negro, separador: blanco}}
+    - {nombre: Fiestas, colores: {estuche: rojo, separador: blanco}}
+etiqueta-de-bolsa-con-tu-nombre:
+  colores: [azul, rojo, negro]
+  motivo: 'Azul primero: con las letras blancas se lee de lejos y se distingue en la bolsa negra (en verde o negro se perdía).'
+  combinaciones:
+    - {nombre: Club, colores: {etiqueta: azul, nombre: blanco}}
+    - {nombre: Rojo, colores: {etiqueta: rojo, nombre: blanco}}
+    - {nombre: Clásico, colores: {etiqueta: negro, nombre: amarillo}}
+exhibidor-de-pared-para-12-pelotas:
+  colores: [azul, negro, blanco]
+  motivo: 'Azul primero: las 12 pelotas blancas resaltan sobre el azul y en la pared clara del escritorio se ve como un cuadro.'
+  combinaciones:
+    - {nombre: Club, colores: {marco: azul, placa: blanco}}
+    - {nombre: Elegante, colores: {marco: negro, placa: blanco}}
+    - {nombre: Blanco, colores: {marco: blanco, placa: negro}}
+exhibidor-hoyo-en-uno-con-tu-nombre:
+  colores: [azul, negro, rojo]
+  motivo: 'Azul primero: trofeo de repisa con el nombre en blanco que se lee bien; azul marino de club, más elegante que el verde.'
+  combinaciones:
+    - {nombre: Club, colores: {base: azul, letras: blanco}}
+    - {nombre: Elegante, colores: {base: negro, letras: amarillo}}
+    - {nombre: Rojo, colores: {base: rojo, letras: blanco}}
+exhibidor-modular-de-pelotas:
+  colores: [gris, negro, blanco]
+  motivo: 'Gris grafito primero: las pelotas blancas resaltan, se ve sobrio en la repisa y suma un color nuevo al catálogo (el anterior de la colección es azul y el siguiente negro).'
+  combinaciones:
+    - {nombre: Grafito, colores: {estantes: gris}}
+    - {nombre: Elegante, colores: {estantes: negro}}
+    - {nombre: Blanco, colores: {estantes: blanco}}
+gorro-de-papa-noel-para-tu-pelota-de-golf:
+  colores: [rojo, azul, negro]
+  motivo: 'Rojo primero: es un gorro de Papá Noel; la banda y el pompón blancos completan el clásico. Azul "nieve" y negro para el que quiere otro.'
+  combinaciones:
+    - {nombre: Papá Noel, colores: {gorro: rojo, banda y pompón: blanco}}
+    - {nombre: Nieve, colores: {gorro: azul, banda y pompón: blanco}}
+    - {nombre: Noche, colores: {gorro: negro, banda y pompón: blanco}}
+guia-de-agarre-para-el-palo:
+  colores: [negro, rojo, azul]
+  motivo: 'Negro primero: va sobre el grip y combina con casi todos; rojo y azul para que se note en la bolsa.'
+  combinaciones:
+    - {nombre: Clásico, colores: {guía: negro, marcas: blanco}}
+    - {nombre: Rojo, colores: {guía: rojo, marcas: blanco}}
+    - {nombre: Club, colores: {guía: azul, marcas: blanco}}
+hoyo-flotante-con-bandera-para-pileta:
+  colores: [verde, azul, blanco]
+  motivo: 'Verde primero solo por función: el flotador ES el green, y sobre el agua celeste (no sobre pasto) contrasta; bandera roja y copa y mástil blancos fijos.'
+  combinaciones:
+    - {nombre: Clásico, colores: {flotador: verde, copa y mástil: blanco, bandera: rojo}}
+    - {nombre: Pileta, colores: {flotador: azul, copa y mástil: blanco, bandera: rojo}}
+    - {nombre: Playa, colores: {flotador: blanco, copa y mástil: blanco, bandera: amarillo}}
+lapicero-bolsa-de-golf-clasica:
+  colores: [negro, blanco, rojo]
+  motivo: 'Negro primero: la bolsa de golf clásica es negra y en el escritorio se ve elegante con lápices de colores.'
+  combinaciones:
+    - {nombre: Clásica, colores: {bolsa: negro, detalles: blanco}}
+    - {nombre: Tour, colores: {bolsa: blanco, detalles: rojo}}
+    - {nombre: Fiestas, colores: {bolsa: rojo, detalles: blanco}}
+lapicero-bolsa-de-golf-compacta:
+  colores: [azul, blanco, rojo]
+  motivo: 'Azul primero: bolsa de tour azul marino, se distingue de la clásica negra y del exhibidor gris del día anterior.'
+  combinaciones:
+    - {nombre: Tour, colores: {bolsa: azul, detalles: blanco}}
+    - {nombre: Blanca, colores: {bolsa: blanco, detalles: negro}}
+    - {nombre: Roja, colores: {bolsa: rojo, detalles: blanco}}
+maceta-pelota-de-golf:
+  colores: [blanco, amarillo, negro]
+  motivo: 'Blanco primero: es una pelota de golf gigante y blanca se entiende al instante; amarilla como las pelotas de color.'
+  combinaciones:
+    - {nombre: Pelota clásica, colores: {maceta: blanco}}
+    - {nombre: Pelota amarilla, colores: {maceta: amarillo}}
+    - {nombre: Moderna, colores: {maceta: negro}}
+marcador-de-bola:
+  colores: [rojo, azul, negro]
+  motivo: 'Rojo primero: en el green se ve de lejos y no se pierde; azul y negro como opciones sobrias.'
+  combinaciones:
+    - {nombre: Alta visibilidad, colores: {marcador: rojo, logo: blanco}}
+    - {nombre: Club, colores: {marcador: azul, logo: blanco}}
+marcador-de-linea-para-pelota:
+  colores: [amarillo, negro, azul]
+  motivo: 'Amarillo primero: se usa en la mano con la pelota blanca y el amarillo se ve bien; en verde se confundía con el pasto.'
+  combinaciones:
+    - {nombre: Alta visibilidad, colores: {cuerpo: amarillo, logo: negro}}
+    - {nombre: Clásico, colores: {cuerpo: negro, logo: blanco}}
+    - {nombre: Club, colores: {cuerpo: azul, logo: blanco}}
+marcadores-de-bola-con-tu-inicial-x4:
+  colores: [negro, rojo, azul]
+  motivo: 'Negro primero: con la inicial amarilla se lee perfecto y en el green contrasta con el pasto.'
+  combinaciones:
+    - {nombre: Clásico, colores: {marcador: negro, inicial: amarillo}}
+    - {nombre: Rojo, colores: {marcador: rojo, inicial: blanco}}
+    - {nombre: Club, colores: {marcador: azul, inicial: blanco}}
+marcadores-de-bola-navidenos-x4:
+  colores: [azul, rojo, negro]
+  motivo: 'Azul "nieve" primero: los copos y estrellas blancos resaltan, en el green contrasta y el feed no repite el rojo del gorro del día siguiente.'
+  combinaciones:
+    - {nombre: Nieve, colores: {marcador: azul, motivos: blanco}}
+    - {nombre: Navidad, colores: {marcador: rojo, motivos: blanco}}
+    - {nombre: Noche, colores: {marcador: negro, motivos: amarillo}}
+mini-hoyo-de-golf-de-escritorio:
+  colores: [rojo, blanco, negro]
+  motivo: 'Rojo primero: en el escritorio llama la atención y es regalo; el verde era el de siempre y se confundía con la marca.'
+  combinaciones:
+    - {nombre: Regalo, colores: {base: rojo, hoyo: blanco}}
+    - {nombre: Oficina, colores: {base: negro, hoyo: blanco}}
+    - {nombre: Blanco, colores: {base: blanco, hoyo: rojo}}
+pack-de-8-tees-de-golf:
+  colores: [amarillo, blanco, rojo]
+  motivo: 'Amarillo primero: en el pasto del tee se encuentran enseguida (los blancos se pierden entre las pelotas y los de los demás).'
+  combinaciones:
+    - {nombre: Alta visibilidad, colores: {tees: amarillo}}
+    - {nombre: Mezcla, colores: {tees 1: amarillo, tees 2: blanco, tees 3: rojo, tees 4: azul}}
+pelota-de-golf-con-compartimento-secreto:
+  colores: [blanco, amarillo, cian]
+  motivo: 'Blanco primero: tiene que parecer una pelota de golf de verdad para que el secreto funcione.'
+  combinaciones:
+    - {nombre: Pelota real, colores: {pelota: blanco}}
+    - {nombre: Amarilla, colores: {pelota: amarillo}}
+porta-guante-de-golf:
+  colores: [negro, rojo, azul]
+  motivo: 'Negro primero: cuelga de la bolsa y combina con todo; el acento verde de la marca se ve sobre el negro.'
+  combinaciones:
+    - {nombre: Clásico, colores: {cuerpo: negro, acento: verde}}
+    - {nombre: Rojo, colores: {cuerpo: rojo, acento: blanco}}
+    - {nombre: Club, colores: {cuerpo: azul, acento: blanco}}
+porta-pelota-y-tees-para-la-bolsa:
+  colores: [negro, azul, rojo]
+  motivo: 'Negro primero: va colgado de la bolsa y queda prolijo; con la pelota y los tees blancos se lee bien.'
+  combinaciones:
+    - {nombre: Clásico, colores: {cuerpo: negro, acento: blanco}}
+    - {nombre: Club, colores: {cuerpo: azul, acento: blanco}}
+    - {nombre: Rojo, colores: {cuerpo: rojo, acento: blanco}}
+portabebidas-bolsa-de-golf:
+  colores: [azul, blanco, negro]
+  motivo: 'Azul primero: bolsa de tour azul y blanca, fresca para el verano y Navidad al aire libre; la lata y la mesa no la tapan.'
+  combinaciones:
+    - {nombre: Tour, colores: {bolsa: azul, detalles: blanco}}
+    - {nombre: Blanca, colores: {bolsa: blanco, detalles: rojo}}
+    - {nombre: Clásica, colores: {bolsa: negro, detalles: blanco}}
+portabebidas-pelota-con-asa:
+  colores: [amarillo, blanco, rojo]
+  motivo: 'Amarillo primero: pelota de golf amarilla para el brindis de fin de año en verano; blanca como la clásica.'
+  combinaciones:
+    - {nombre: Verano, colores: {pelota: amarillo, tee: blanco}}
+    - {nombre: Clásica, colores: {pelota: blanco, tee: rojo}}
+    - {nombre: Fiestas, colores: {pelota: rojo, tee: blanco}}
+posa-palos-para-el-green:
+  colores: [negro, rojo, amarillo]
+  motivo: 'Negro primero: sobre el pasto contrasta y combina con los palos; rojo y amarillo para no olvidarlo en el green.'
+  combinaciones:
+    - {nombre: Clásico, colores: {cuerpo: negro, acento: blanco}}
+    - {nombre: Alta visibilidad, colores: {cuerpo: rojo, acento: blanco}}
+rampa-de-putt-con-retorno:
+  colores: [amarillo, blanco, negro]
+  motivo: 'Amarillo primero: sobre la alfombra de putt se ve de lejos y marca el objetivo; en verde desaparecía.'
+  combinaciones:
+    - {nombre: Alta visibilidad, colores: {rampa: amarillo}}
+    - {nombre: Clásica, colores: {rampa: blanco}}
+    - {nombre: Negra, colores: {rampa: negro}}
+recogepelotas-para-el-putter:
+  colores: [blanco, negro, rojo]
+  motivo: 'Blanco primero: en la punta del grip sobre el green se ve clarito y es el de la foto en uso.'
+  combinaciones:
+    - {nombre: Clásico, colores: {cuerpo: blanco, logo: negro}}
+    - {nombre: Negro, colores: {cuerpo: negro, logo: blanco}}
+    - {nombre: Rojo, colores: {cuerpo: rojo, logo: blanco}}
+regulador-de-altura-de-tee:
+  colores: [amarillo, rojo, negro]
+  motivo: 'Amarillo primero: se usa en el pasto del tee de salida y el verde no se veía; el amarillo se encuentra en la bolsa.'
+  combinaciones:
+    - {nombre: Alta visibilidad, colores: {cuerpo: amarillo, marcas: negro}}
+    - {nombre: Rojo, colores: {cuerpo: rojo, marcas: blanco}}
+riel-de-golpe-para-el-putt:
+  colores: [rojo, blanco, negro]
+  motivo: 'Rojo primero: marca el camino del putter sobre la alfombra verde y se ve de lejos.'
+  combinaciones:
+    - {nombre: Alta visibilidad, colores: {riel: rojo, marcas: blanco}}
+    - {nombre: Clásico, colores: {riel: blanco, marcas: rojo}}
+    - {nombre: Negro, colores: {riel: negro, marcas: amarillo}}
+soporte-de-alineacion-para-launch-monitor:
+  colores: [negro, rojo, gris]
+  motivo: 'Negro primero: combina con el launch monitor y la alfombra; rojo para verlo de lejos.'
+  combinaciones:
+    - {nombre: Clásico, colores: {cuerpo: negro, marcas: blanco}}
+    - {nombre: Rojo, colores: {cuerpo: rojo, marcas: blanco}}
+soporte-de-celular-caddie:
+  colores: [rojo, blanco, negro]
+  motivo: 'Rojo primero: sale el 24/12, es regalo de Nochebuena y en el escritorio contrasta con el celular negro.'
+  combinaciones:
+    - {nombre: Regalo, colores: {soporte: rojo, patas: blanco}}
+    - {nombre: Blanco, colores: {soporte: blanco, patas: negro}}
+    - {nombre: Oficina, colores: {soporte: negro, patas: negro}}
+soporte-de-celular-para-varilla:
+  colores: [azul, negro, rojo]
+  motivo: 'Azul primero: va clavado en el pasto con el celular y en verde se perdía; azul se ve sin competir con la pantalla.'
+  combinaciones:
+    - {nombre: Club, colores: {soporte: azul, logo: blanco}}
+    - {nombre: Clásico, colores: {soporte: negro, logo: blanco}}
+soporte-de-pared-para-3-palos:
+  colores: [negro, blanco, gris]
+  motivo: 'Negro primero: en la pared del garage o el living combina con los palos y se ve prolijo.'
+  combinaciones:
+    - {nombre: Clásico, colores: {soporte: negro, logo: blanco}}
+    - {nombre: Blanco, colores: {soporte: blanco, logo: negro}}
+soporte-de-plano-de-swing:
+  colores: [rojo, negro, amarillo]
+  motivo: 'Rojo primero: se clava en el pasto del range y tiene que verse en el swing; el verde no se veía.'
+  combinaciones:
+    - {nombre: Alta visibilidad, colores: {cuerpo: rojo, logo: blanco}}
+    - {nombre: Clásico, colores: {cuerpo: negro, logo: amarillo}}
+trofeo-de-golf:
+  colores: [amarillo, gris, blanco]
+  motivo: 'Amarillo (dorado) primero: es un trofeo; gris plata y blanco para el segundo y tercer puesto.'
+  combinaciones:
+    - {nombre: Oro, colores: {copa: amarillo, base: negro}}
+    - {nombre: Plata, colores: {copa: gris, base: negro}}
+union-en-t-para-varillas-de-alineacion:
+  colores: [amarillo, negro, rojo]
+  motivo: 'Amarillo primero: las varillas están en el pasto y la unión se tiene que ver; en verde se perdía.'
+  combinaciones:
+    - {nombre: Alta visibilidad, colores: {unión: amarillo}}
+    - {nombre: Clásico, colores: {unión: negro}}

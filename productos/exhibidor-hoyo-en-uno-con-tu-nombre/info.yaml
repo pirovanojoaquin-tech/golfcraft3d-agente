@@ -7,9 +7,9 @@ precio: 8700
 gramos: 59.4
 tiempo: 2 h 14 min
 colores:
-- verde
-- negro
 - azul
+- negro
+- rojo
 destacado: false
 notas: null
 origen: propio
@@ -35,11 +35,26 @@ medidas_mm:
   ancho: 78
   alto: 32
 colores_png:
-- verde
-- negro
 - azul
-- blanco
+- negro
 - rojo
+- verde
+- blanco
 - amarillo
 palabra: "HOYO EN UNO"
 categoria: regalo  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+combinaciones:
+- nombre: Club
+  colores:
+    base: azul
+    letras: blanco
+- nombre: Elegante
+  colores:
+    base: negro
+    letras: amarillo
+- nombre: Rojo
+  colores:
+    base: rojo
+    letras: blanco
+ficha:
+  colores_motivo: "Azul primero: trofeo de repisa con el nombre en blanco que se lee bien; azul marino de club, más elegante que el verde."

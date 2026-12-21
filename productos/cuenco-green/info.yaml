@@ -6,9 +6,9 @@ precio: 15300
 gramos: 114.7
 tiempo: 3 h 43 min
 colores:
-- blanco
-- verde
 - negro
+- blanco
+- rojo
 destacado: false
 notas: null
 origen: tercero_con_permiso
@@ -55,7 +55,7 @@ ficha:
   uso_dificil_en_foto_motivo: Se entiende con las pelotas adentro.
   publico: Golfista habitual; regalo práctico.
   ocasion: Todo el año; Navidad y Día del Padre.
-  colores_motivo: 'Blanco primero: pelota de golf gigante; negro para la entrada o la oficina.'
+  colores_motivo: "Negro primero: en la entrada o la oficina queda elegante y las pelotas blancas adentro resaltan; blanco para el look de pelota gigante."
 uso_dificil_en_foto: false
 listo_para_planificar: true
 estreno_desde: '2026-12-24'
@@ -216,9 +216,19 @@ medidas_mm:
   ancho: 173
   alto: 51
 colores_png:
-- blanco
-- verde
 - negro
+- blanco
 - rojo
+- verde
 - azul
 - amarillo
+combinaciones:
+- nombre: Elegante
+  colores:
+    cuenco: negro
+- nombre: Pelota gigante
+  colores:
+    cuenco: blanco
+- nombre: Fiestas
+  colores:
+    cuenco: rojo

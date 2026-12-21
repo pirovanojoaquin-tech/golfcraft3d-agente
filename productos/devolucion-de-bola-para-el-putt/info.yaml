@@ -6,9 +6,9 @@ precio: 32500
 gramos: 258.2
 tiempo: 8 h 07 min
 colores:
-- verde
 - blanco
 - negro
+- rojo
 destacado: false
 notas: null
 origen: printables
@@ -27,10 +27,10 @@ medidas_mm:
   ancho: 222
   alto: 51
 colores_png:
-- verde
 - blanco
 - negro
 - rojo
+- verde
 - azul
 - amarillo
 en_uso:
@@ -52,3 +52,18 @@ en_uso:
   - 2400
   - 3200
 categoria: entrenamiento  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+combinaciones:
+- nombre: Clásico
+  colores:
+    cuerpo: blanco
+    logo: negro
+- nombre: Negro
+  colores:
+    cuerpo: negro
+    logo: blanco
+- nombre: Rojo
+  colores:
+    cuerpo: rojo
+    logo: blanco
+ficha:
+  colores_motivo: "Blanco primero: sobre la alfombra de putt se ve limpio y es el de la foto en uso; en verde se perdía en el pasto."

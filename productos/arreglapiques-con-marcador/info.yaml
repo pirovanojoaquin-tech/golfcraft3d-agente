@@ -7,9 +7,9 @@ precio: 7000
 gramos: 4.8
 tiempo: 10 min
 colores:
-- negro
-- verde
 - rojo
+- negro
+- azul
 destacado: false
 notas: null
 origen: makerworld
@@ -31,11 +31,11 @@ medidas_mm:
   ancho: 51
   alto: 6
 colores_png:
-- negro
-- verde
 - rojo
-- blanco
+- negro
 - azul
+- verde
+- blanco
 - amarillo
 ml_titulo: Arreglapiques Golf Con Marcador De Bola
 en_uso:
@@ -57,3 +57,18 @@ en_uso:
   - 1680
   - 1600
 categoria: accesorio  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+combinaciones:
+- nombre: Alta visibilidad
+  colores:
+    cuerpo: rojo
+    marcador: blanco
+- nombre: Clásico
+  colores:
+    cuerpo: negro
+    marcador: blanco
+- nombre: Club
+  colores:
+    cuerpo: azul
+    marcador: amarillo
+ficha:
+  colores_motivo: "Rojo primero: se usa en el green y en el bolsillo; el rojo se encuentra rápido en el pasto y en la bolsa."

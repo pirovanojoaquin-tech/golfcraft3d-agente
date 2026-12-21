@@ -7,7 +7,7 @@ gramos: 6.0
 tiempo: 19 min
 colores:
 - negro
-- verde
+- rojo
 - azul
 destacado: false
 notas: null
@@ -32,10 +32,10 @@ medidas_mm:
   alto: 3
 colores_png:
 - negro
-- verde
-- azul
-- blanco
 - rojo
+- azul
+- verde
+- blanco
 - amarillo
 en_uso:
   foto:
@@ -58,3 +58,18 @@ en_uso:
 ml_categoria: MLA1345
 palabra: "INICIAL"
 categoria: regalo  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+combinaciones:
+- nombre: Clásico
+  colores:
+    marcador: negro
+    inicial: amarillo
+- nombre: Rojo
+  colores:
+    marcador: rojo
+    inicial: blanco
+- nombre: Club
+  colores:
+    marcador: azul
+    inicial: blanco
+ficha:
+  colores_motivo: "Negro primero: con la inicial amarilla se lee perfecto y en el green contrasta con el pasto."

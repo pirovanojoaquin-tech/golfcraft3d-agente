@@ -31,3 +31,14 @@ colores_png:
 - amarillo
 ml_titulo: Marcador Pelota Golf Ball Marker Green  # título de Mercado Libre con las palabras que más se buscan
 categoria: accesorio  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+combinaciones:
+- nombre: Alta visibilidad
+  colores:
+    marcador: rojo
+    logo: blanco
+- nombre: Club
+  colores:
+    marcador: azul
+    logo: blanco
+ficha:
+  colores_motivo: "Rojo primero: en el green se ve de lejos y no se pierde; azul y negro como opciones sobrias."

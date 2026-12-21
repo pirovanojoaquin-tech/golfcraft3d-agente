@@ -7,8 +7,8 @@ gramos: 25.9
 tiempo: 1 h 06 min
 colores:
 - negro
-- verde
 - azul
+- rojo
 destacado: false
 notas: null
 origen: propio
@@ -34,10 +34,10 @@ medidas_mm:
   alto: 34
 colores_png:
 - negro
-- verde
 - azul
-- blanco
 - rojo
+- verde
+- blanco
 - amarillo
 reel: true
 en_uso:
@@ -61,3 +61,18 @@ en_uso:
 problema: "Revolver el fondo de la bolsa buscando un tee y una pelota en cada salida."
 palabra: "TEES"
 categoria: accesorio  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+combinaciones:
+- nombre: Clásico
+  colores:
+    cuerpo: negro
+    acento: blanco
+- nombre: Club
+  colores:
+    cuerpo: azul
+    acento: blanco
+- nombre: Rojo
+  colores:
+    cuerpo: rojo
+    acento: blanco
+ficha:
+  colores_motivo: "Negro primero: va colgado de la bolsa y queda prolijo; con la pelota y los tees blancos se lee bien."

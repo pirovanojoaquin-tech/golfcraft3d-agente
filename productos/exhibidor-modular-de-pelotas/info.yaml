@@ -88,7 +88,7 @@ ficha:
   uso_dificil_en_foto_motivo: Se entiende armado con las pelotas.
   publico: Golfista que junta pelotas de recuerdo; regalo.
   ocasion: Navidad, Día del Padre, cumpleaños.
-  colores_motivo: 'Negro primero: las pelotas blancas resaltan como en una vitrina.'
+  colores_motivo: "Gris grafito primero: las pelotas blancas resaltan, se ve sobrio en la repisa y suma un color nuevo al catálogo (el anterior de la colección es azul y el siguiente negro)."
 uso_dificil_en_foto: false
 listo_para_planificar: true
 estreno_desde: '2026-12-24'
@@ -223,9 +223,23 @@ medidas_mm:
   ancho: 40
   alto: 165
 colores_png:
+- gris
 - negro
 - blanco
-- gris
 - rojo
 - azul
 - verde
+colores:
+- gris
+- negro
+- blanco
+combinaciones:
+- nombre: Grafito
+  colores:
+    estantes: gris
+- nombre: Elegante
+  colores:
+    estantes: negro
+- nombre: Blanco
+  colores:
+    estantes: blanco

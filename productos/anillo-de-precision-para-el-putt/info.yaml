@@ -7,9 +7,9 @@ precio: 7000
 gramos: 30.5
 tiempo: 53 min
 colores:
-- verde
-- blanco
 - amarillo
+- blanco
+- negro
 destacado: false
 notas: null
 origen: makerworld
@@ -31,10 +31,21 @@ medidas_mm:
   ancho: 156
   alto: 8
 colores_png:
-- verde
-- blanco
 - amarillo
+- blanco
 - negro
+- verde
 - rojo
 - azul
 categoria: entrenamiento  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+combinaciones:
+- nombre: Alta visibilidad
+  colores:
+    cuerpo: amarillo
+    borde: negro
+- nombre: Clásico
+  colores:
+    cuerpo: blanco
+    borde: rojo
+ficha:
+  colores_motivo: "Amarillo primero: va sobre el green o la alfombra de putt y en verde desaparecía; el amarillo es el blanco que se mira."

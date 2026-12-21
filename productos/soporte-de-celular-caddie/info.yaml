@@ -76,8 +76,7 @@ ficha:
   publico: Golfista que trabaja en la compu; regalo de amigo invisible, Navidad o
     Día del Padre.
   ocasion: Regalo de Navidad, amigo invisible, Día del Padre; uso diario en el escritorio.
-  colores_motivo: 'Blanco primero: contrasta con el celular negro y con el escritorio
-    de madera; negro para la oficina y rojo para regalo.'
+  colores_motivo: "Rojo primero: sale el 24/12, es regalo de Nochebuena y en el escritorio contrasta con el celular negro."
 uso_dificil_en_foto: false
 listo_para_planificar: true
 estreno_desde: '2026-12-24'
@@ -197,9 +196,26 @@ medidas_mm:
   ancho: 70
   alto: 124
 colores_png:
+- rojo
 - blanco
 - negro
-- rojo
 - azul
 - verde
 - amarillo
+colores:
+- rojo
+- blanco
+- negro
+combinaciones:
+- nombre: Regalo
+  colores:
+    soporte: rojo
+    patas: blanco
+- nombre: Blanco
+  colores:
+    soporte: blanco
+    patas: negro
+- nombre: Oficina
+  colores:
+    soporte: negro
+    patas: negro

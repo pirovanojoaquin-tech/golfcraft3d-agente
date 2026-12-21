@@ -7,8 +7,8 @@ gramos: 117.9
 tiempo: 4 h 00 min
 colores:
 - blanco
-- verde
 - amarillo
+- negro
 destacado: false
 notas: null
 origen: tercero_con_permiso
@@ -56,7 +56,7 @@ ficha:
   uso_dificil_en_foto_motivo: Se entiende con la planta puesta.
   publico: Golfista o regalo para alguien que juega; decoración de oficina.
   ocasion: Regalo de cumpleaños, Navidad, Día del Padre.
-  colores_motivo: 'Blanco primero: es una pelota de golf; verde y amarillo combinan con la planta.'
+  colores_motivo: "Blanco primero: es una pelota de golf gigante y blanca se entiende al instante; amarilla como las pelotas de color."
 uso_dificil_en_foto: false
 listo_para_planificar: true
 estreno_desde: '2026-12-24'
@@ -172,8 +172,18 @@ medidas_mm:
   alto: 97
 colores_png:
 - blanco
-- verde
 - amarillo
 - negro
+- verde
 - rojo
 - azul
+combinaciones:
+- nombre: Pelota clásica
+  colores:
+    maceta: blanco
+- nombre: Pelota amarilla
+  colores:
+    maceta: amarillo
+- nombre: Moderna
+  colores:
+    maceta: negro

@@ -35,3 +35,12 @@ colores_png:
 - azul
 ml_categoria: MLA1347
 categoria: regalo  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+combinaciones:
+- nombre: Pelota real
+  colores:
+    pelota: blanco
+- nombre: Amarilla
+  colores:
+    pelota: amarillo
+ficha:
+  colores_motivo: "Blanco primero: tiene que parecer una pelota de golf de verdad para que el secreto funcione."

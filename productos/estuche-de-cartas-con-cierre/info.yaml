@@ -76,7 +76,7 @@ ficha:
   uso_dificil_en_foto_motivo: Se entiende abierto con las cartas.
   publico: Golfista que juega a las cartas con amigos; regalo.
   ocasion: Todo el año; vacaciones y fiestas.
-  colores_motivo: 'Negro primero: elegante y hace resaltar las cartas; rojo para regalo.'
+  colores_motivo: "Azul primero: las cartas blancas resaltan adentro, en la mesa de verano queda fresco y rompe la seguidilla de negros de la colección."
 uso_dificil_en_foto: false
 listo_para_planificar: true
 estreno_desde: '2026-12-24'
@@ -175,9 +175,26 @@ medidas_mm:
   ancho: 93
   alto: 58
 colores_png:
+- azul
 - negro
 - rojo
 - blanco
-- azul
 - verde
 - amarillo
+colores:
+- azul
+- negro
+- rojo
+combinaciones:
+- nombre: Club
+  colores:
+    estuche: azul
+    separador: blanco
+- nombre: Clásico
+  colores:
+    estuche: negro
+    separador: blanco
+- nombre: Fiestas
+  colores:
+    estuche: rojo
+    separador: blanco

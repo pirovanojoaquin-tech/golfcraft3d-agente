@@ -6,9 +6,9 @@ precio: 7000
 gramos: 12.3
 tiempo: 54 min
 colores:
+- amarillo
 - blanco
 - rojo
-- amarillo
 destacado: false
 notas: null
 origen: null
@@ -27,10 +27,22 @@ medidas_mm:
   ancho: 70
   alto: 12
 colores_png:
+- amarillo
 - blanco
 - rojo
-- amarillo
 - negro
 - azul
 - verde
 categoria: accesorio  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+combinaciones:
+- nombre: Alta visibilidad
+  colores:
+    tees: amarillo
+- nombre: Mezcla
+  colores:
+    tees 1: amarillo
+    tees 2: blanco
+    tees 3: rojo
+    tees 4: azul
+ficha:
+  colores_motivo: "Amarillo primero: en el pasto del tee se encuentran enseguida (los blancos se pierden entre las pelotas y los de los demás)."

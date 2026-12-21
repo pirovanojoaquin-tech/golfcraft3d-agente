@@ -6,9 +6,9 @@ precio: 21400
 gramos: 165.7
 tiempo: 6 h 10 min
 colores:
+- azul
 - blanco
 - negro
-- rojo
 destacado: false
 notas: null
 origen: tercero_con_permiso
@@ -56,7 +56,7 @@ ficha:
   uso_dificil_en_foto_motivo: Se entiende con la lata puesta.
   publico: Golfista que junta amigos en el quincho; regalo de amigo invisible.
   ocasion: Verano, fiestas, Navidad, Día del Padre.
-  colores_motivo: 'Blanco primero: como las bolsas de golf clásicas; negro y rojo de bolsa de tour.'
+  colores_motivo: "Azul primero: bolsa de tour azul y blanca, fresca para el verano y Navidad al aire libre; la lata y la mesa no la tapan."
 uso_dificil_en_foto: false
 listo_para_planificar: true
 estreno_desde: '2026-12-24'
@@ -154,9 +154,22 @@ medidas_mm:
   ancho: 102
   alto: 125
 colores_png:
+- azul
 - blanco
 - negro
 - rojo
-- azul
 - verde
 - amarillo
+combinaciones:
+- nombre: Tour
+  colores:
+    bolsa: azul
+    detalles: blanco
+- nombre: Blanca
+  colores:
+    bolsa: blanco
+    detalles: rojo
+- nombre: Clásica
+  colores:
+    bolsa: negro
+    detalles: blanco

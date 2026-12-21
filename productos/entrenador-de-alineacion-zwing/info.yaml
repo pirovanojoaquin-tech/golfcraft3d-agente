@@ -6,9 +6,9 @@ precio: 42100
 gramos: 338.2
 tiempo: 10 h 24 min
 colores:
-- verde
-- negro
 - amarillo
+- negro
+- rojo
 destacado: false
 notas: null
 origen: null
@@ -36,10 +36,25 @@ medidas_mm:
   ancho: 115
   alto: 30
 colores_png:
-- verde
-- negro
 - amarillo
-- blanco
+- negro
 - rojo
+- verde
+- blanco
 - azul
 categoria: entrenamiento  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+combinaciones:
+- nombre: Alta visibilidad
+  colores:
+    cuerpo: amarillo
+    línea: negro
+- nombre: Clásico
+  colores:
+    cuerpo: negro
+    línea: blanco
+- nombre: Rojo
+  colores:
+    cuerpo: rojo
+    línea: blanco
+ficha:
+  colores_motivo: "Amarillo primero: se usa en el pasto o la alfombra de práctica y en verde no se veía; el amarillo marca la línea de lejos."

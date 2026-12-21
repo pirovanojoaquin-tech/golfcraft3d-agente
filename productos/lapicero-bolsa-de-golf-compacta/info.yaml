@@ -6,7 +6,7 @@ precio: 7000
 gramos: 41.3
 tiempo: 1 h 38 min
 colores:
-- negro
+- azul
 - blanco
 - rojo
 destacado: false
@@ -58,8 +58,7 @@ ficha:
   uso_dificil_en_foto_motivo: Se entiende con las biromes puestas.
   publico: Golfista de oficina; regalo chico de amigo invisible.
   ocasion: Amigo invisible, fin de año.
-  colores_motivo: 'Negro primero: bolsa de tour elegante en el escritorio; blanco
-    y rojo como alternativas.'
+  colores_motivo: "Azul primero: bolsa de tour azul marino, se distingue de la clásica negra y del exhibidor gris del día anterior."
 uso_dificil_en_foto: false
 listo_para_planificar: true
 estreno_desde: '2026-12-24'
@@ -186,9 +185,22 @@ medidas_mm:
   ancho: 46
   alto: 97
 colores_png:
-- negro
+- azul
 - blanco
 - rojo
-- azul
+- negro
 - verde
 - amarillo
+combinaciones:
+- nombre: Tour
+  colores:
+    bolsa: azul
+    detalles: blanco
+- nombre: Blanca
+  colores:
+    bolsa: blanco
+    detalles: negro
+- nombre: Roja
+  colores:
+    bolsa: rojo
+    detalles: blanco

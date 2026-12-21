@@ -6,7 +6,7 @@ precio: 7000
 gramos: 2.8
 tiempo: 8 min
 colores:
-- verde
+- azul
 - negro
 - rojo
 destacado: false
@@ -24,11 +24,11 @@ medidas_mm:
   ancho: 15
   alto: 11
 colores_png:
-- verde
+- azul
 - negro
 - rojo
+- verde
 - blanco
-- azul
 - amarillo
 en_uso:
   foto: {id: gcZcCqpGEw0, nombre: gorra-beige}
@@ -42,3 +42,18 @@ en_uso:
   recorte: [300, 500, 2400, 3125]
 ml_titulo: Porta Tee Clip Gorra Golf  # título de Mercado Libre con las palabras que más se buscan
 categoria: accesorio  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+combinaciones:
+- nombre: Club
+  colores:
+    clip: azul
+    logo: blanco
+- nombre: Clásico
+  colores:
+    clip: negro
+    logo: blanco
+- nombre: Alta visibilidad
+  colores:
+    clip: rojo
+    logo: blanco
+ficha:
+  colores_motivo: "Azul primero: contrasta con las gorras claras (beige, amarilla, gris) y no desaparece en el pasto como el verde."

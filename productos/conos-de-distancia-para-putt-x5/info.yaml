@@ -62,3 +62,20 @@ en_uso:
 problema: "No tener control de la distancia en los putts largos: te pasás o te quedás corto."
 palabra: "METROS"
 categoria: entrenamiento  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+combinaciones:
+- nombre: Alta visibilidad
+  colores:
+    cono: rojo
+    aro: blanco
+- nombre: Amarillo
+  colores:
+    cono: amarillo
+    aro: negro
+- nombre: Cinco distancias
+  colores:
+    conos: rojo
+    conos 2: amarillo
+    conos 3: azul
+    aro: blanco
+ficha:
+  colores_motivo: "Rojo primero: van en el green a distintas distancias y tienen que verse desde lejos; amarillo y azul para diferenciar cada cono."

@@ -6,9 +6,9 @@ precio: 7000
 gramos: 15.7
 tiempo: 26 min
 colores:
+- azul
 - negro
-- verde
-- blanco
+- rojo
 destacado: false
 notas: null
 origen: printables
@@ -27,10 +27,21 @@ medidas_mm:
   ancho: 50
   alto: 24
 colores_png:
+- azul
 - negro
+- rojo
 - verde
 - blanco
-- rojo
-- azul
 - amarillo
 categoria: entrenamiento  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+combinaciones:
+- nombre: Club
+  colores:
+    soporte: azul
+    logo: blanco
+- nombre: Clásico
+  colores:
+    soporte: negro
+    logo: blanco
+ficha:
+  colores_motivo: "Azul primero: va clavado en el pasto con el celular y en verde se perdía; azul se ve sin competir con la pantalla."

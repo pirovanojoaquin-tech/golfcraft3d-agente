@@ -7,9 +7,9 @@ precio: 7000
 gramos: 23.6
 tiempo: 51 min
 colores:
-- negro
 - blanco
-- verde
+- negro
+- rojo
 destacado: false
 notas: null
 origen: propio
@@ -32,10 +32,10 @@ medidas_mm:
   ancho: 48
   alto: 64
 colores_png:
-- negro
 - blanco
-- verde
+- negro
 - rojo
+- verde
 - azul
 - amarillo
 en_uso:
@@ -55,3 +55,18 @@ palabra: "HOYO"
 uso_dificil_en_foto: true
 uso_dificil_en_foto_motivo: Se aprieta para levantar la bola; en una foto fija no se ve el mecanismo. Lleva reel con IA.
 categoria: accesorio  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+combinaciones:
+- nombre: Clásico
+  colores:
+    cuerpo: blanco
+    logo: negro
+- nombre: Negro
+  colores:
+    cuerpo: negro
+    logo: blanco
+- nombre: Rojo
+  colores:
+    cuerpo: rojo
+    logo: blanco
+ficha:
+  colores_motivo: "Blanco primero: en la punta del grip sobre el green se ve clarito y es el de la foto en uso."

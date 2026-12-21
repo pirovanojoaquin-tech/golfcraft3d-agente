@@ -144,5 +144,15 @@ ficha:
   uso_dificil_en_foto_motivo: Se entiende en una foto fija con los palos colgados.
   publico: Golfista habitual que quiere ordenar y lucir sus palos; regalo para el golfista de la casa.
   ocasion: Todo el año; regalo de Navidad y Día del Padre.
+  colores_motivo: "Negro primero: en la pared del garage o el living combina con los palos y se ve prolijo."
 uso_dificil_en_foto: false
 categoria: decoracion  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+combinaciones:
+- nombre: Clásico
+  colores:
+    soporte: negro
+    logo: blanco
+- nombre: Blanco
+  colores:
+    soporte: blanco
+    logo: negro

@@ -7,7 +7,7 @@ gramos: 16.2
 tiempo: 33 min
 colores:
 - negro
-- verde
+- rojo
 - azul
 destacado: false
 notas: ''
@@ -25,12 +25,27 @@ medidas_mm:
   alto: 27
 colores_png:
 - negro
-- verde
-- azul
-- blanco
 - rojo
+- azul
+- verde
+- blanco
 - amarillo
 ml_categoria: MLA1347
 ml_envio: a_convenir  # Golf > Otros no tiene Mercado Envíos
 ml_titulo: Guía Agarre Grip Palo Golf Entrenamiento  # título de Mercado Libre con las palabras que más se buscan
 categoria: entrenamiento  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+combinaciones:
+- nombre: Clásico
+  colores:
+    guía: negro
+    marcas: blanco
+- nombre: Rojo
+  colores:
+    guía: rojo
+    marcas: blanco
+- nombre: Club
+  colores:
+    guía: azul
+    marcas: blanco
+ficha:
+  colores_motivo: "Negro primero: va sobre el grip y combina con casi todos; rojo y azul para que se note en la bolsa."

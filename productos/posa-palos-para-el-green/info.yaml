@@ -8,8 +8,8 @@ gramos: 21.7
 tiempo: 43 min
 colores:
 - negro
-- verde
 - rojo
+- amarillo
 destacado: false
 notas: null
 origen: propio
@@ -35,11 +35,11 @@ medidas_mm:
   alto: 7
 colores_png:
 - negro
-- verde
 - rojo
+- amarillo
+- verde
 - blanco
 - azul
-- amarillo
 en_uso:
   foto:
     id: r4oXCEG9s1k
@@ -61,3 +61,14 @@ en_uso:
 problema: "Dejar los palos tirados en el pasto mojado del green, y olvidarlos ahí."
 palabra: "GREEN"
 categoria: accesorio  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+combinaciones:
+- nombre: Clásico
+  colores:
+    cuerpo: negro
+    acento: blanco
+- nombre: Alta visibilidad
+  colores:
+    cuerpo: rojo
+    acento: blanco
+ficha:
+  colores_motivo: "Negro primero: sobre el pasto contrasta y combina con los palos; rojo y amarillo para no olvidarlo en el green."

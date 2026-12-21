@@ -59,8 +59,7 @@ ficha:
   uso_dificil_en_foto_motivo: Se entiende con la lata puesta.
   publico: Golfista que junta amigos; regalo de amigo invisible.
   ocasion: Verano, fiestas, Día del Padre.
-  colores_motivo: 'Blanco primero: es una pelota de golf, se reconoce enseguida; amarillo
-    y rojo para que se vea en la mesa.'
+  colores_motivo: "Amarillo primero: pelota de golf amarilla para el brindis de fin de año en verano; blanca como la clásica."
 uso_dificil_en_foto: false
 listo_para_planificar: true
 estreno_desde: '2026-12-24'
@@ -155,9 +154,26 @@ medidas_mm:
   ancho: 136
   alto: 115
 colores_png:
-- blanco
 - amarillo
+- blanco
 - rojo
 - negro
 - azul
 - verde
+colores:
+- amarillo
+- blanco
+- rojo
+combinaciones:
+- nombre: Verano
+  colores:
+    pelota: amarillo
+    tee: blanco
+- nombre: Clásica
+  colores:
+    pelota: blanco
+    tee: rojo
+- nombre: Fiestas
+  colores:
+    pelota: rojo
+    tee: blanco

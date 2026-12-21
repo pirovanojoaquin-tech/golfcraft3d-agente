@@ -7,9 +7,9 @@ precio: 7000
 gramos: 15.1
 tiempo: 30 min
 colores:
-- verde
-- negro
 - azul
+- rojo
+- negro
 destacado: false
 notas: null
 origen: propio
@@ -34,11 +34,11 @@ medidas_mm:
   ancho: 52
   alto: 9
 colores_png:
-- verde
-- negro
 - azul
-- blanco
 - rojo
+- negro
+- verde
+- blanco
 - amarillo
 en_uso:
   foto:
@@ -60,3 +60,18 @@ en_uso:
   - 1600
 palabra: "BOLSA"
 categoria: accesorio  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+combinaciones:
+- nombre: Club
+  colores:
+    etiqueta: azul
+    nombre: blanco
+- nombre: Rojo
+  colores:
+    etiqueta: rojo
+    nombre: blanco
+- nombre: Clásico
+  colores:
+    etiqueta: negro
+    nombre: amarillo
+ficha:
+  colores_motivo: "Azul primero: con las letras blancas se lee de lejos y se distingue en la bolsa negra (en verde o negro se perdía)."

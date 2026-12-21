@@ -6,8 +6,8 @@ precio: 7000
 gramos: 18.8
 tiempo: 52 min
 colores:
-- verde
-- blanco
+- amarillo
+- negro
 - azul
 destacado: false
 notas: null
@@ -29,12 +29,27 @@ medidas_mm:
   ancho: 46
   alto: 52
 colores_png:
+- amarillo
+- negro
+- azul
 - verde
 - blanco
-- azul
-- negro
 - rojo
-- amarillo
 problema: "Dibujar la línea de la pelota a mano alzada y que salga torcida."
 palabra: "MARCA"
 categoria: accesorio  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+combinaciones:
+- nombre: Alta visibilidad
+  colores:
+    cuerpo: amarillo
+    logo: negro
+- nombre: Clásico
+  colores:
+    cuerpo: negro
+    logo: blanco
+- nombre: Club
+  colores:
+    cuerpo: azul
+    logo: blanco
+ficha:
+  colores_motivo: "Amarillo primero: se usa en la mano con la pelota blanca y el amarillo se ve bien; en verde se confundía con el pasto."

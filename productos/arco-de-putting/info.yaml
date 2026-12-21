@@ -6,9 +6,9 @@ precio: 7000
 gramos: 16.1
 tiempo: 42 min
 colores:
-- verde
 - blanco
 - amarillo
+- rojo
 destacado: false
 notas: null
 origen: propio
@@ -28,11 +28,11 @@ medidas_mm:
   ancho: 59
   alto: 36
 colores_png:
-- verde
 - blanco
 - amarillo
-- negro
 - rojo
+- verde
+- negro
 - azul
 palabra: "PUTT"
 categoria: entrenamiento  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
@@ -81,3 +81,18 @@ tomas:  # 20/12/2026: el arco no tenía fotos en uso (solo renders de estudio)
     putter: false
     textura: fondos/hoyo-cenital.jpg
 
+combinaciones:
+- nombre: Clásico
+  colores:
+    arco: blanco
+    logo: negro
+- nombre: Alta visibilidad
+  colores:
+    arco: amarillo
+    logo: negro
+- nombre: Rojo
+  colores:
+    arco: rojo
+    logo: blanco
+ficha:
+  colores_motivo: "Blanco primero: sobre la alfombra de putt se recorta clarito y es el de las fotos en uso; amarillo y rojo para alta visibilidad."

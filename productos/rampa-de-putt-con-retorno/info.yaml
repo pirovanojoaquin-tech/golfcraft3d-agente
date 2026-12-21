@@ -6,9 +6,9 @@ precio: 40500
 gramos: 324.2
 tiempo: 10 h 20 min
 colores:
+- amarillo
 - blanco
 - negro
-- rojo
 destacado: false
 notas: null
 origen: tercero_con_permiso
@@ -56,8 +56,7 @@ ficha:
   uso_dificil_en_foto_motivo: 'El retorno de la bola es un movimiento: en un reel se entiende mucho mejor.'
   publico: Golfista que practica putt en casa; regalo para el que está empezando.
   ocasion: Todo el año; regalo de Navidad y Día del Padre.
-  colores_motivo: 'Blanco primero: en verde desaparece sobre la alfombra de pasto; blanco y rojo se ven de lejos
-    en el green.'
+  colores_motivo: "Amarillo primero: sobre la alfombra de putt se ve de lejos y marca el objetivo; en verde desaparecía."
 uso_dificil_en_foto: true
 listo_para_planificar: true
 estreno_desde: '2026-12-24'
@@ -144,9 +143,19 @@ medidas_mm:
   ancho: 164
   alto: 90
 colores_png:
+- amarillo
 - blanco
 - negro
 - rojo
 - azul
 - verde
-- amarillo
+combinaciones:
+- nombre: Alta visibilidad
+  colores:
+    rampa: amarillo
+- nombre: Clásica
+  colores:
+    rampa: blanco
+- nombre: Negra
+  colores:
+    rampa: negro

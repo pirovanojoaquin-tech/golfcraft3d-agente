@@ -6,9 +6,9 @@ precio: 7000
 gramos: 27.1
 tiempo: 46 min
 colores:
-- blanco
-- verde
 - rojo
+- blanco
+- negro
 destacado: false
 notas: null
 origen: propio
@@ -28,12 +28,27 @@ medidas_mm:
   ancho: 139
   alto: 12
 colores_png:
-- blanco
-- verde
 - rojo
+- blanco
 - negro
+- verde
 - azul
 - amarillo
 problema: "El putter se abre o se cierra en el golpe y la bola sale torcida."
 palabra: "LÍNEA"
 categoria: entrenamiento  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+combinaciones:
+- nombre: Alta visibilidad
+  colores:
+    riel: rojo
+    marcas: blanco
+- nombre: Clásico
+  colores:
+    riel: blanco
+    marcas: rojo
+- nombre: Negro
+  colores:
+    riel: negro
+    marcas: amarillo
+ficha:
+  colores_motivo: "Rojo primero: marca el camino del putter sobre la alfombra verde y se ve de lejos."

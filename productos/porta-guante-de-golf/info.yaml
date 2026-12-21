@@ -8,7 +8,7 @@ gramos: 23.2
 tiempo: 40 min
 colores:
 - negro
-- blanco
+- rojo
 - azul
 destacado: false
 notas: null
@@ -33,9 +33,9 @@ medidas_mm:
   alto: 3
 colores_png:
 - negro
-- blanco
-- azul
 - rojo
+- azul
+- blanco
 - verde
 - amarillo
 en_uso:
@@ -59,3 +59,18 @@ en_uso:
 problema: "El guante queda hecho un bollo y húmedo en la bolsa, y se arruina."
 palabra: "GUANTE"
 categoria: accesorio  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+combinaciones:
+- nombre: Clásico
+  colores:
+    cuerpo: negro
+    acento: verde
+- nombre: Rojo
+  colores:
+    cuerpo: rojo
+    acento: blanco
+- nombre: Club
+  colores:
+    cuerpo: azul
+    acento: blanco
+ficha:
+  colores_motivo: "Negro primero: cuelga de la bolsa y combina con todo; el acento verde de la marca se ve sobre el negro."

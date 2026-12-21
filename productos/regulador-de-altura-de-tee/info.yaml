@@ -6,8 +6,8 @@ precio: 7000
 gramos: 8.9
 tiempo: 19 min
 colores:
-- verde
 - amarillo
+- rojo
 - negro
 destacado: false
 notas: ''
@@ -24,11 +24,22 @@ medidas_mm:
   ancho: 20
   alto: 10
 colores_png:
-- verde
 - amarillo
-- negro
-- blanco
 - rojo
+- negro
+- verde
+- blanco
 - azul
 ml_titulo: Guía Altura Tee Golf Regulador Drive  # título de Mercado Libre con las palabras que más se buscan
 categoria: accesorio  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+combinaciones:
+- nombre: Alta visibilidad
+  colores:
+    cuerpo: amarillo
+    marcas: negro
+- nombre: Rojo
+  colores:
+    cuerpo: rojo
+    marcas: blanco
+ficha:
+  colores_motivo: "Amarillo primero: se usa en el pasto del tee de salida y el verde no se veía; el amarillo se encuentra en la bolsa."

@@ -77,8 +77,7 @@ ficha:
   uso_dificil_en_foto_motivo: Se entiende flotando en el agua.
   publico: Golfista con pileta; regalo de verano y de Navidad (en Argentina es verano).
   ocasion: Verano, Navidad y Reyes.
-  colores_motivo: 'Verde primero: el flotador es el green (función), y en el agua celeste contrasta; bandera roja
-    y copa y mástil blancos fijos (AMS no hace falta: son piezas separadas).'
+  colores_motivo: "Verde primero solo por función: el flotador ES el green, y sobre el agua celeste (no sobre pasto) contrasta; bandera roja y copa y mástil blancos fijos."
 uso_dificil_en_foto: false
 listo_para_planificar: true
 estreno_desde: '2026-12-24'
@@ -153,6 +152,11 @@ combinaciones:
     flotador: azul
     copa y mástil: blanco
     bandera: rojo
+- nombre: Playa
+  colores:
+    flotador: blanco
+    copa y mástil: blanco
+    bandera: amarillo
 medidas_mm:
   largo: 225
   ancho: 212

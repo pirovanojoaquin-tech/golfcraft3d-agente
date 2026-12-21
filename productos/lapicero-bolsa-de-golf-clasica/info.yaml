@@ -9,7 +9,7 @@ tiempo: 4 h 40 min
 colores:
 - negro
 - blanco
-- verde
+- rojo
 destacado: false
 notas: null
 origen: tercero_con_permiso
@@ -55,7 +55,7 @@ ficha:
   uso_dificil_en_foto_motivo: Se entiende con los lápices puestos.
   publico: Golfista que trabaja en oficina; regalo de amigo invisible o de fin de año.
   ocasion: Regalo de fin de año, Navidad, Día del Padre.
-  colores_motivo: 'Negro primero: bolsa clásica elegante en el escritorio.'
+  colores_motivo: "Negro primero: la bolsa de golf clásica es negra y en el escritorio se ve elegante con lápices de colores."
 uso_dificil_en_foto: false
 listo_para_planificar: true
 estreno_desde: '2026-12-24'
@@ -192,7 +192,20 @@ medidas_mm:
 colores_png:
 - negro
 - blanco
-- verde
 - rojo
+- verde
 - azul
 - amarillo
+combinaciones:
+- nombre: Clásica
+  colores:
+    bolsa: negro
+    detalles: blanco
+- nombre: Tour
+  colores:
+    bolsa: blanco
+    detalles: rojo
+- nombre: Fiestas
+  colores:
+    bolsa: rojo
+    detalles: blanco

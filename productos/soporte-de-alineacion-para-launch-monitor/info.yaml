@@ -57,3 +57,14 @@ en_uso:
   - 2140
   - 1600
 categoria: entrenamiento  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+combinaciones:
+- nombre: Clásico
+  colores:
+    cuerpo: negro
+    marcas: blanco
+- nombre: Rojo
+  colores:
+    cuerpo: rojo
+    marcas: blanco
+ficha:
+  colores_motivo: "Negro primero: combina con el launch monitor y la alfombra; rojo para verlo de lejos."

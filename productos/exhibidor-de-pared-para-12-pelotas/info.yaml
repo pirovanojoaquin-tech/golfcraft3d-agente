@@ -7,9 +7,9 @@ precio: 19800
 gramos: 152.1
 tiempo: 4 h 31 min
 colores:
-- verde
-- negro
 - azul
+- negro
+- blanco
 destacado: false
 notas: null
 origen: propio
@@ -32,10 +32,10 @@ medidas_mm:
   ancho: 206
   alto: 26
 colores_png:
-- verde
-- negro
 - azul
+- negro
 - blanco
+- verde
 - rojo
 - amarillo
 en_uso:
@@ -58,3 +58,18 @@ en_uso:
   - 3200
 palabra: "COLECCIÓN"
 categoria: decoracion  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+combinaciones:
+- nombre: Club
+  colores:
+    marco: azul
+    placa: blanco
+- nombre: Elegante
+  colores:
+    marco: negro
+    placa: blanco
+- nombre: Blanco
+  colores:
+    marco: blanco
+    placa: negro
+ficha:
+  colores_motivo: "Azul primero: las 12 pelotas blancas resaltan sobre el azul y en la pared clara del escritorio se ve como un cuadro."

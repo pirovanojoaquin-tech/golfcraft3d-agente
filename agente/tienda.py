@@ -198,7 +198,20 @@ def productos(salida, previa=False):
     # primero lo que se puede comprar en Mercado Libre, después lo nuevo
     # (y las que están en promo o destacadas, arriba de todo)
     lista.sort(key=lambda x: (x["ml"] is None, not x.get("promo"), not x["destacado"], not x["nuevo"], x["nombre"]))
-    return lista
+    return sin_seguidos(lista)
+
+
+def sin_seguidos(lista):
+    """Dos productos seguidos del catálogo nunca con el mismo color principal (AGENTE.md, "Elegir los colores").
+    Mantiene el orden lo más posible: si el que sigue repite color, adelanta el próximo que no repite."""
+    def color(p):
+        return p["colores"][0]["nombre"] if p.get("colores") else None
+    resto, orden = list(lista), []
+    while resto:
+        prev = color(orden[-1]) if orden else None
+        k = next((i for i, p in enumerate(resto) if color(p) is None or color(p) != prev), 0)
+        orden.append(resto.pop(k))
+    return orden
 
 
 def con_promo(producto, p, fila):

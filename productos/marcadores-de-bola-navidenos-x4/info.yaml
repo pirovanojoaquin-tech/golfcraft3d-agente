@@ -7,9 +7,9 @@ precio: 7000
 gramos: 5.5
 tiempo: 12 min
 colores:
-- rojo
-- verde
 - azul
+- rojo
+- negro
 destacado: false
 notas: null
 origen: propio
@@ -42,10 +42,10 @@ medidas_mm:
   ancho: 25
   alto: 3
 colores_png:
-- rojo
-- verde
 - azul
+- rojo
 - negro
+- verde
 - blanco
 - amarillo
 en_uso:
@@ -125,5 +125,19 @@ ficha:
   uso_dificil_en_foto_motivo: Se entiende en una foto con la bola en el green.
   publico: Cualquier golfista; regalo chico de amigo invisible.
   ocasion: Navidad y fiestas; todo el año en otros motivos.
+  colores_motivo: "Azul \"nieve\" primero: los copos y estrellas blancos resaltan, en el green contrasta y el feed no repite el rojo del gorro del día siguiente."
 uso_dificil_en_foto: false
 categoria: regalo  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+combinaciones:
+- nombre: Nieve
+  colores:
+    marcador: azul
+    motivos: blanco
+- nombre: Navidad
+  colores:
+    marcador: rojo
+    motivos: blanco
+- nombre: Noche
+  colores:
+    marcador: negro
+    motivos: amarillo
