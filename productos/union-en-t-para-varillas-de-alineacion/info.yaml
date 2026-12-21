@@ -44,5 +44,132 @@ combinaciones:
 - nombre: Clásico
   colores:
     unión: negro
+problema: Armar la T de varillas en el pasto y que a los dos golpes se desarme o quede torcida.
+uso_dificil_en_foto: false
 ficha:
-  colores_motivo: "Amarillo primero: las varillas están en el pasto y la unión se tiene que ver; en verde se perdía."
+  colores_motivo: 'Amarillo primero: las varillas están en el pasto y la unión se tiene que ver; en verde se perdía.'
+  que_es: Un bloque que une dos varillas de alineación en T, a 90° exactos.
+  para_que_sirve: Arma en segundos la T clásica de práctica (una varilla en la línea de los pies y otra para la
+    posición de la bola) y la mantiene firme y a escuadra toda la sesión. Para el jugador habitual que practica
+    en el driving o en el patio.
+  como_se_usa:
+  - Pasás la varilla larga de lado a lado por el agujero del costado (línea de los pies o del objetivo).
+  - 'Metés la segunda varilla de frente en el agujero de arriba: queda a 90°, apuntando a la bola.'
+  - Apoyás la T en el pasto, te parás de frente a las varillas y pegás; al terminar se desarma en un segundo.
+  donde_y_cuando: En el pasto del driving range o en el jardín, antes de empezar a pegar; también en la alfombra
+    de práctica de casa.
+  escenas:
+  - 'Pasto del range visto de arriba en diagonal: la unión con las dos varillas blancas puestas en T y una pelota
+    en la punta de la varilla corta.'
+  - 'Detalle bajo y de cerca: la unión en el pasto con las dos varillas entrando en sus agujeros (que se vea que
+    pasan de verdad).'
+  - Alfombra de práctica oscura con la T armada, la pelota y un putter cerca, desde atrás del jugador.
+  errores_a_evitar:
+  - La unión sola sin varillas (no se entiende qué es).
+  - Varillas flotando o atravesando el bloque fuera de los agujeros.
+  - 'En una mesa o repisa de casa: es un accesorio para el pasto.'
+  - Unión verde sobre pasto (desaparece).
+  publico: Golfista habitual que practica con varillas de alineación; regalo para el que ya tiene varillas.
+  ocasion: Uso diario en la práctica; Navidad y Día del Padre como regalo chico.
+tomas:  # 21/12/2026: no tenía fotos en uso (solo renders de estudio)
+- nombre: uso-1
+  escena: alfombra
+  color: amarillo
+  angulo: 40
+  giro: -30
+  margen: 1.15
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_textura_mm: 900
+    ancho_alfombra_mm: 3000
+    putter: false
+    pelotas_sueltas:
+    - [0, -330]
+    levantar_mm: -3
+    fstop: 3.2
+    encuadre_mm: [0, -120, 10, 300, 300, 30]
+    props:
+    - tipo: varilla
+      desde: [-900, 0, 5]
+      hacia: [900, 0, 5]
+    - tipo: varilla
+      desde: [0, -12, 15.4]
+      hacia: [0, -290, 4.8]
+      diam: 9.4
+- nombre: uso-2
+  escena: alfombra
+  color: amarillo
+  angulo: 20
+  giro: -60
+  margen: 1.1
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_textura_mm: 700
+    ancho_alfombra_mm: 3000
+    putter: false
+    pelotas_sueltas: []
+    levantar_mm: -3
+    fstop: 2.2
+    desplazar: [0.3, 0.1]
+    encuadre_mm: [-10, -20, 12, 130, 110, 30]
+    props:
+    - tipo: varilla
+      desde: [-900, 0, 5]
+      hacia: [900, 0, 5]
+    - tipo: varilla
+      desde: [0, -12, 15.4]
+      hacia: [0, -700, 4.8]
+      diam: 9.4
+    horizonte: true
+    cielo: [0.74, 0.83, 0.95]
+- nombre: uso-3
+  escena: alfombra
+  color: amarillo
+  angulo: 28
+  giro: 200
+  margen: 1.15
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_textura_mm: 1200
+    ancho_alfombra_mm: 3000
+    piso: fondos/madera-clara.jpg
+    putter: [120, -300]
+    pelotas_sueltas:
+    - [0, -330]
+    levantar_mm: -2
+    fstop: 3.5
+    encuadre_mm: [0, -150, 10, 460, 460, 30]
+    props:
+    - tipo: varilla
+      desde: [-900, 0, 6]
+      hacia: [900, 0, 6]
+      color: '#E8742A'
+    - tipo: varilla
+      desde: [0, -12, 16.4]
+      hacia: [0, -290, 4.8]
+      diam: 9.4
+      color: '#E8742A'
+- nombre: colores
+  escena: alfombra
+  colores: [amarillo, negro, rojo]
+  angulo: 30
+  giro: -25
+  margen: 1.8
+  tam: [1200, 460]
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_textura_mm: 800
+    ancho_alfombra_mm: 3000
+    putter: false
+    pelotas_sueltas: []
+    levantar_mm: -3
+    fstop: 4
+    encuadre_mm: [0, 0, 13, 160, 60, 26]
+    props:
+    - tipo: varilla
+      desde: [-900, 0, 5]
+      hacia: [900, 0, 5]
+    - tipo: varilla
+      desde: [0, -12, 15.4]
+      hacia: [0, -700, 4.8]
+      diam: 9.4
