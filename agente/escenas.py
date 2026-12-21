@@ -1188,12 +1188,14 @@ def utileria(p, mm, k=0):
 def alfombra(obj, textura="fondos/hoyo-cenital.jpg", ancho_textura_mm=1500, desplazar=(0.0, 0.0), piso=None,
              ancho_alfombra_mm=600, putter=True, pelotas_sueltas=((-260, -160),), giro_producto=0, hoyo=None,
              fstop=4.0, encuadre_mm=None, props=(), levantar_mm=0, rotar_producto=None, pieza_producto=None,
-             encuadrar=(), horizonte=False, cielo=None):
+             encuadrar=(), horizonte=False, cielo=None, agujero=None):
     """Producto apoyado sobre una alfombra de putt (pasto sintético de una foto cenital real, a escala) en el piso
     de madera de un living, con un putter y pelotas. `putter`: el putter sacando la pelota del frente del producto.
     Desde el 21/12/2026: `props` (utilería de `utileria()`: varilla, palo, putter, pelota, tee, telefono...),
     `levantar_mm` (el producto sube o, en negativo, se clava en el pasto) y `rotar_producto` / `pieza_producto`
-    (ver orientar_producto)."""
+    (ver orientar_producto). `agujero: [x, y, r]` (mm, 21/12/2026): hoyo en el pasto (y en el piso) para un producto
+    enterrado (copa de un hoyo de práctica con `levantar_mm` negativo): el pasto se recorta en ese círculo y queda
+    una pared de tierra oscura alrededor."""
     import os
     mm = obj["escala"]
     orientar_producto(obj, rotar_producto, pieza_producto)
@@ -1241,6 +1243,8 @@ def alfombra(obj, textura="fondos/hoyo-cenital.jpg", ancho_textura_mm=1500, desp
         encuadre += [o for o in visibles if o.name.startswith(nombre)]
     if encuadre_mm:
         encuadre = [caja_encuadre(encuadre_mm, mm)]
+    if agujero:
+        visibles += perforar(visibles, agujero, mm)
     f = (mm * 234) ** 2
     luz_area("Ventana", (-900 * mm, -500 * mm, 900 * mm), 1600 * f, 500 * mm, (0, 0, 0))
     luz_area("Relleno", (700 * mm, -900 * mm, 400 * mm), 300 * f, 1200 * mm, (0, 0, 0))
@@ -1251,6 +1255,46 @@ def alfombra(obj, textura="fondos/hoyo-cenital.jpg", ancho_textura_mm=1500, desp
     obj["dof"] = fstop
     obj["ancla"] = (0, 0, 0)
     return encuadre, visibles
+
+
+def perforar(objetos, agujero, mm, profundidad=160):
+    """Recorta un círculo (x, y, r en mm) en los planos de pasto y piso (máscara transparente en el material, así
+    se ve lo que está enterrado) y pone una pared de tierra oscura alrededor, hasta `profundidad` mm."""
+    x, y, r = agujero
+    for o in objetos:
+        if not o.name.startswith(("Alfombra", "Piso", "PisoLejos")):
+            continue
+        for mat in o.data.materials:
+            n, l = mat.node_tree.nodes, mat.node_tree.links
+            salida = n["Material Output"]
+            bsdf = salida.inputs["Surface"].links[0].from_socket
+            geo = n.new("ShaderNodeNewGeometry")
+            plano_xy = n.new("ShaderNodeVectorMath")
+            plano_xy.operation = "MULTIPLY"
+            plano_xy.inputs[1].default_value = (1, 1, 0)
+            dist = n.new("ShaderNodeVectorMath")
+            dist.operation = "DISTANCE"
+            dist.inputs[1].default_value = (x * mm, y * mm, 0)
+            menor = n.new("ShaderNodeMath")
+            menor.operation = "LESS_THAN"
+            menor.inputs[1].default_value = r * mm
+            transp = n.new("ShaderNodeBsdfTransparent")
+            mezcla = n.new("ShaderNodeMixShader")
+            l.new(geo.outputs["Position"], plano_xy.inputs[0])
+            l.new(plano_xy.outputs["Vector"], dist.inputs[0])
+            l.new(dist.outputs["Value"], menor.inputs[0])
+            l.new(menor.outputs["Value"], mezcla.inputs["Fac"])
+            l.new(bsdf, mezcla.inputs[1])
+            l.new(transp.outputs["BSDF"], mezcla.inputs[2])
+            l.new(mezcla.outputs["Shader"], salida.inputs["Surface"])
+    # pared de tierra: tubo abierto arriba (sin tapa, si no taparía el hoyo) con fondo
+    lados, rr = 72, (r + 0.8) * mm
+    verts = [Vector(((x * mm) + rr * math.cos(2 * math.pi * k / lados), (y * mm) + rr * math.sin(2 * math.pi * k / lados),
+                     z * mm)) for z in (-profundidad, 0) for k in range(lados)]
+    caras = [(k, (k + 1) % lados, (k + 1) % lados + lados, k + lados) for k in range(lados)]
+    caras.append(tuple(range(lados - 1, -1, -1)))
+    tierra = malla("Tierra", verts, caras, liso("#2B2118", 0.95))
+    return [tierra]
 
 
 def mesa(obj, textura="fondos/madera-oscura.jpg", ancho_textura_mm=900, desplazar=(0.0, 0.0), pared="#1E3A2C",
