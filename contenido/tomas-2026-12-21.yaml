@@ -25,7 +25,7 @@ soporte-de-celular-caddie:
 portabebidas-bolsa-de-golf:
   uso-1: {color: azul, textura: fondos/deck-madera.jpg, pared: '#F2E3C6', luces: true}
   uso-2: {color: blanco, textura: fondos/madera-oscura.jpg, pared: '#7A1F22'}
-  uso-3: {color: negro, textura: fondos/hormigon-claro.jpg, pared: '#EFE6D8'}
+  uso-3: {color: negro, textura: fondos/hormigon-claro.jpg, pared: '#EFE6D8', luz: 0.6}
   colores: {colores: [azul, blanco, negro], textura: fondos/madera-clara.jpg, pared: '#E9DCC7'}
 # 26/12 verano: alfombra de putt sobre el deck de la terraza
 rampa-de-putt-con-retorno:
@@ -41,7 +41,7 @@ hoyo-flotante-con-bandera-para-pileta:
   colores: {colores: [verde, azul, blanco]}
 # 28/12 escritorio de verano: hormigón claro y pared celeste
 lapicero-bolsa-de-golf-clasica:
-  uso-1: {color: negro, textura: fondos/hormigon-claro.jpg, pared: '#C9DCE5'}
+  uso-1: {color: negro, textura: fondos/hormigon-claro.jpg, pared: '#C9DCE5', luz: 0.6}
   uso-2: {color: blanco, textura: fondos/madera-oscura.jpg, pared: '#2E4A62'}
   uso-3: {color: rojo, textura: fondos/mantel-lino.jpg, pared: '#EFE6D8'}
   colores: {colores: [negro, blanco, rojo], textura: fondos/madera-clara.jpg, pared: '#E9DCC7'}
@@ -49,7 +49,7 @@ lapicero-bolsa-de-golf-clasica:
 maceta-pelota-de-golf:
   uso-1: {color: blanco, textura: fondos/azulejos-azules.jpg, pared: '#F4F1EA'}
   uso-2: {color: amarillo, textura: fondos/madera-oscura.jpg, pared: '#1E3A2C'}
-  uso-3: {color: negro, textura: fondos/hormigon-claro.jpg, pared: '#F2C9A0'}
+  uso-3: {color: negro, textura: fondos/hormigon-claro.jpg, pared: '#F2C9A0', luz: 0.6}
   colores: {colores: [blanco, amarillo, negro], textura: fondos/madera-clara.jpg, pared: '#C9DCE5'}
 # 30/12 verano: terrazo claro y pared terracota
 cuenco-green:
@@ -62,10 +62,10 @@ portabebidas-pelota-con-asa:
   uso-1: {color: amarillo, textura: fondos/deck-madera.jpg, pared: '#14213D', luces: true}
   uso-2: {color: blanco, textura: fondos/azulejos-azules.jpg, pared: '#F4F1EA'}
   uso-3: {color: rojo, textura: fondos/madera-clara.jpg, pared: '#EFE6D8'}
-  colores: {colores: [amarillo, blanco, rojo], textura: fondos/hormigon-claro.jpg, pared: '#C9DCE5'}
+  colores: {colores: [amarillo, blanco, rojo], textura: fondos/hormigon-claro.jpg, pared: '#C9DCE5', luz: 0.6}
 # 1/1 Año nuevo: hormigón claro y pared durazno
 estuche-de-cartas-con-cierre:
-  uso-1: {color: azul, textura: fondos/hormigon-claro.jpg, pared: '#F2C9A0'}
+  uso-1: {color: azul, textura: fondos/hormigon-claro.jpg, pared: '#F2C9A0', luz: 0.6}
   uso-2: {color: negro, textura: fondos/mantel-lino.jpg, pared: '#EFE6D8'}
   uso-3: {color: rojo, textura: fondos/madera-oscura.jpg, pared: '#1E3A2C'}
   colores: {colores: [azul, negro, rojo], textura: fondos/madera-clara.jpg, pared: '#E9DCC7'}
@@ -73,11 +73,11 @@ estuche-de-cartas-con-cierre:
 exhibidor-modular-de-pelotas:
   uso-1: {color: gris, textura: fondos/madera-oscura.jpg, pared: '#7FA7B8'}
   uso-2: {color: negro, textura: fondos/madera-clara.jpg, pared: '#F4F1EA'}
-  uso-3: {color: blanco, textura: fondos/hormigon-claro.jpg, pared: '#2E4A62'}
+  uso-3: {color: blanco, textura: fondos/hormigon-claro.jpg, pared: '#2E4A62', luz: 0.6}
   colores: {colores: [gris, negro, blanco], textura: fondos/madera-clara.jpg, pared: '#C9DCE5'}
 # 3/1 verano: terrazo y pared arena
 lapicero-bolsa-de-golf-compacta:
   uso-1: {color: azul, textura: fondos/terrazo-claro.jpg, pared: '#F2E3C6'}
   uso-2: {color: blanco, textura: fondos/madera-oscura.jpg, pared: '#1E3A2C'}
-  uso-3: {color: rojo, textura: fondos/hormigon-claro.jpg, pared: '#EFE6D8'}
+  uso-3: {color: rojo, textura: fondos/hormigon-claro.jpg, pared: '#EFE6D8', luz: 0.6}
   colores: {colores: [azul, blanco, rojo], textura: fondos/madera-clara.jpg, pared: '#E9DCC7'}

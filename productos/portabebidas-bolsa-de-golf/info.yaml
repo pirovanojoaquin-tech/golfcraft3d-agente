@@ -109,6 +109,7 @@ tomas:
       pos: [-12.9, 0, 12.9]
       radio: 32.6
       color: '#1E4FBF'
+    luz: 0.6
   color: negro
   angulo: 10
   giro: 20

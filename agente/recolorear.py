@@ -151,7 +151,7 @@ def revisar(hoy):
     return errores
 
 
-PARAMS_FONDO = ("textura", "pared", "luces", "piso")
+PARAMS_FONDO = ("textura", "pared", "luces", "piso", "luz")
 
 
 def tomas(plan):

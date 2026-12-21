@@ -93,6 +93,7 @@ tomas:
     - tipo: pelota
       pos: [130, -70]
     encuadrar: [Lapiz, Birome]
+    luz: 0.6
   color: negro
   angulo: 14
   giro: -30
