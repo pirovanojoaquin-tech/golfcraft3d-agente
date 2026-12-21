@@ -6,10 +6,6 @@ personalizable: Color a elección (10 colores de PLA)
 precio: 11000
 gramos: 78.9
 tiempo: 2 h 59 min
-colores: &id001
-- blanco
-- negro
-- rojo
 destacado: false
 notas: 'El archivo de la bóveda ya viene sin los logos de Titleist, TaylorMade, Callaway,
   Cobra ni PING y con el logo de GolfCraft3D en relieve (costado). Quedan 3 marquitas

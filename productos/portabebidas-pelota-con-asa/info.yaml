@@ -6,10 +6,6 @@ personalizable: Color a elección (10 colores de PLA)
 precio: 34100
 gramos: 270.9
 tiempo: 10 h 26 min
-colores: &id001
-- blanco
-- amarillo
-- rojo
 destacado: false
 notas: null
 origen: tercero_con_permiso
