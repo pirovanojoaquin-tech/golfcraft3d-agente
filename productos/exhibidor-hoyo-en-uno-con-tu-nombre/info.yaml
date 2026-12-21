@@ -56,5 +56,98 @@ combinaciones:
   colores:
     base: rojo
     letras: blanco
+uso_dificil_en_foto: false
 ficha:
-  colores_motivo: "Azul primero: trofeo de repisa con el nombre en blanco que se lee bien; azul marino de club, más elegante que el verde."
+  colores_motivo: 'Azul primero: trofeo de repisa con el nombre en blanco que se lee bien; azul marino de club,
+    más elegante que el verde.'
+  que_es: Una base para exhibir una pelota de golf, con "HOYO EN UNO", tu nombre y la fecha en otro color.
+  para_que_sirve: Guarda y muestra la pelota del hoyo en uno (o de una vuelta especial) con el nombre y la fecha
+    grabados, en vez de que quede perdida en un cajón. Es el regalo para el que lo logró.
+  como_se_usa:
+  - Nos pasás el nombre y la fecha y lo imprimimos personalizado.
+  - Apoyás la pelota en el asiento de arriba.
+  - Lo ponés en el escritorio, la repisa o la vitrina de trofeos.
+  donde_y_cuando: En la repisa del living, el escritorio o la vitrina del club, todo el año; se regala apenas alguien
+    hace hoyo en uno.
+  escenas:
+  - 'Repisa de madera oscura con pared clara: el exhibidor azul con la pelota puesta y el texto bien legible.'
+  - Escritorio claro con una planta y un lápiz, el exhibidor con la pelota de frente.
+  - Mesa con un regalo envuelto y lucecitas detrás (para regalar en Navidad).
+  errores_a_evitar:
+  - Sin pelota (pierde el sentido).
+  - En el pasto o el green (es decoración).
+  - 'Texto ilegible por el ángulo: siempre de frente o casi de frente.'
+  publico: El que hizo hoyo en uno o su familia y amigos que se lo regalan.
+  ocasion: Regalo para el hoyo en uno; Navidad, cumpleaños y Día del Padre.
+tomas:  # 21/12/2026: no tenía fotos en uso (solo renders de estudio)
+- nombre: uso-1
+  escena: mesa
+  color: azul
+  angulo: 14
+  giro: -18
+  margen: 1.35
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#EFE6D8'
+    luces: false
+    fstop: 2.8
+    props:
+    - tipo: pelota
+      pos: [0, 6, 23.45]
+- nombre: uso-2
+  escena: mesa
+  color: azul
+  angulo: 18
+  giro: 20
+  margen: 1.5
+  params:
+    textura: fondos/terrazo-claro.jpg
+    pared: '#E9DCC7'
+    luces: false
+    fstop: 2.6
+    props:
+    - tipo: pelota
+      pos: [0, 6, 23.45]
+    - tipo: planta
+      pos: [-130, 90, 0]
+      radio: 45
+    - tipo: lapiz
+      desde: [90, -70, 3.6]
+      hacia: [150, 30, 3.6]
+- nombre: uso-3
+  escena: mesa
+  color: azul
+  angulo: 12
+  giro: -5
+  margen: 1.6
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#1E3A2C'
+    luces: true
+    fstop: 2.4
+    props:
+    - tipo: pelota
+      pos: [0, 6, 23.45]
+    - tipo: regalo
+      pos: [130, 70, 0]
+      tam: [90, 80, 70]
+      color: '#B3121F'
+    - tipo: esfera
+      pos: [-110, -20]
+      r: 22
+      color: '#C9A23A'
+- nombre: colores
+  escena: mesa
+  colores: [azul, negro, rojo]
+  angulo: 12
+  giro: -10
+  margen: 2.2
+  tam: [1200, 460]
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#EFE6D8'
+    luces: false
+    fstop: 3
+    props:
+    - tipo: pelota
+      pos: [0, 6, 23.45]
