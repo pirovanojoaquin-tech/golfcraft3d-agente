@@ -53,7 +53,7 @@ maceta-pelota-de-golf:
   colores: {colores: [blanco, amarillo, negro], textura: fondos/madera-clara.jpg, pared: '#C9DCE5'}
 # 30/12 verano: terrazo claro y pared terracota
 cuenco-green:
-  uso-1: {color: negro, textura: fondos/terrazo-claro.jpg, pared: '#E6B8A2'}
+  uso-1: {color: negro, textura: fondos/terrazo-claro.jpg, pared: '#E6B8A2', luz: 0.65}
   uso-2: {color: blanco, textura: fondos/madera-oscura.jpg, pared: '#7A1F22'}
   uso-3: {color: rojo, textura: fondos/mantel-lino.jpg, pared: '#EFE6D8'}
   colores: {colores: [negro, blanco, rojo], textura: fondos/madera-clara.jpg, pared: '#E9DCC7'}
@@ -77,7 +77,7 @@ exhibidor-modular-de-pelotas:
   colores: {colores: [gris, negro, blanco], textura: fondos/madera-clara.jpg, pared: '#C9DCE5'}
 # 3/1 verano: terrazo y pared arena
 lapicero-bolsa-de-golf-compacta:
-  uso-1: {color: azul, textura: fondos/terrazo-claro.jpg, pared: '#F2E3C6'}
+  uso-1: {color: azul, textura: fondos/terrazo-claro.jpg, pared: '#F2E3C6', luz: 0.65}
   uso-2: {color: blanco, textura: fondos/madera-oscura.jpg, pared: '#1E3A2C'}
   uso-3: {color: rojo, textura: fondos/hormigon-claro.jpg, pared: '#EFE6D8', luz: 0.6}
   colores: {colores: [azul, blanco, rojo], textura: fondos/madera-clara.jpg, pared: '#E9DCC7'}

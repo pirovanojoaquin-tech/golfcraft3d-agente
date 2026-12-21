@@ -96,6 +96,7 @@ tomas:
     - tipo: pelota
       pos: [90, -40]
     encuadrar: [Lapiz, Birome]
+    luz: 0.65
   color: azul
   angulo: 14
   giro: -10
@@ -125,6 +126,7 @@ tomas:
     luces: false
     fstop: 2.0
     props: *id005
+    luz: 0.6
   color: rojo
   angulo: 10
   giro: -40

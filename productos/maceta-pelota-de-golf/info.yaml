@@ -113,6 +113,7 @@ tomas:
       pos: [0, 0, 82]
       radio: 48
     encuadre_mm: [0, -30, 60, 130, 80, 90]
+    luz: 0.6
   color: negro
   angulo: 24
   giro: 10

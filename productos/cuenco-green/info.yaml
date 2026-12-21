@@ -85,6 +85,7 @@ tomas:
       desde: [-50, 25, 9]
       hacia: [-30, 52, 22]
       color: '#C62828'
+    luz: 0.65
   color: negro
   angulo: 34
   giro: -15
