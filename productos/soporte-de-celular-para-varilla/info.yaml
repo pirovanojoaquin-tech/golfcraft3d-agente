@@ -43,5 +43,138 @@ combinaciones:
   colores:
     soporte: negro
     logo: blanco
+problema: Querer filmarte el swing en el driving y no tener a nadie que te sostenga el celular ni dónde apoyarlo a buena altura.
+uso_dificil_en_foto: false
 ficha:
-  colores_motivo: "Azul primero: va clavado en el pasto con el celular y en verde se perdía; azul se ve sin competir con la pantalla."
+  colores_motivo: 'Azul primero: va clavado en el pasto con el celular y en verde se perdía; azul se ve sin competir
+    con la pantalla.'
+  que_es: Un clip que se engancha en una varilla de alineación y sostiene el celular parado.
+  para_que_sirve: Convierte una varilla de alineación clavada en el pasto en un trípode firme y regulable para filmarte
+    el swing en cámara lenta, sin depender de nadie. Para el que practica solo y quiere corregirse mirando el video.
+  como_se_usa:
+  - Clavás la varilla de alineación en el pasto, al costado o detrás de donde vas a pegar.
+  - Enganchás el clip a la varilla a la altura que quieras (a la altura de la cadera queda bien).
+  - Calzás el celular entre las dos alas, ponés a grabar y pegás.
+  donde_y_cuando: En el driving range o el jardín, durante la práctica.
+  escenas:
+  - 'Pasto del range: la varilla clavada con el clip azul y el celular puesto, mostrando un video de golf.'
+  - 'Más de cerca, de costado: cómo el clip abraza la varilla y sostiene el celular.'
+  - Con una pelota en el pasto delante, desde atrás del jugador.
+  errores_a_evitar:
+  - El clip sin celular o sin varilla (no se entiende).
+  - La varilla atravesando el clip o el celular.
+  - 'En una mesa: se usa en una varilla clavada en el pasto.'
+  publico: Golfista que practica solo en el range y se filma.
+  ocasion: Uso en cada práctica; regalo de Navidad y Día del Padre.
+tomas:  # 21/12/2026: no tenía fotos en uso (solo renders de estudio)
+- nombre: uso-1
+  escena: alfombra
+  color: azul
+  angulo: 14
+  giro: -30
+  margen: 1.25
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_textura_mm: 900
+    ancho_alfombra_mm: 3000
+    putter: false
+    pelotas_sueltas:
+    - [150, -350]
+    rotar_producto: [90, 0, 0]
+    levantar_mm: 420
+    fstop: 3.2
+    props:
+    - tipo: varilla
+      desde: [0, 8, -50]
+      hacia: [0, 8, 1150]
+      diam: 7.6
+    - tipo: telefono
+      pos: [0, -3.2, 480]
+      rot: [90, 0, 0]
+      pantalla: fondos/green-bajo.jpg
+    encuadre_mm: [0, 0, 460, 200, 100, 300]
+    horizonte: true
+    cielo: [0.74, 0.83, 0.95]
+- nombre: uso-2
+  escena: alfombra
+  color: azul
+  angulo: 12
+  giro: 50
+  margen: 1.15
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_textura_mm: 900
+    ancho_alfombra_mm: 3000
+    putter: false
+    pelotas_sueltas: []
+    rotar_producto: [90, 0, 0]
+    levantar_mm: 420
+    fstop: 2.2
+    props:
+    - tipo: varilla
+      desde: [0, 8, -50]
+      hacia: [0, 8, 1150]
+      diam: 7.6
+    - tipo: telefono
+      pos: [0, -3.2, 480]
+      rot: [90, 0, 0]
+      pantalla: fondos/palo-pasto-1.jpg
+    encuadre_mm: [0, 0, 445, 120, 80, 90]
+    horizonte: true
+    cielo: [0.74, 0.83, 0.95]
+- nombre: uso-3
+  escena: alfombra
+  color: azul
+  angulo: 8
+  giro: -55
+  margen: 1.1
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_textura_mm: 1100
+    ancho_alfombra_mm: 3000
+    putter: false
+    pelotas_sueltas:
+    - [-120, -300]
+    rotar_producto: [90, 0, 0]
+    levantar_mm: 420
+    fstop: 3.5
+    props:
+    - tipo: varilla
+      desde: [0, 8, -50]
+      hacia: [0, 8, 1150]
+      diam: 7.6
+    - tipo: telefono
+      pos: [0, -3.2, 480]
+      rot: [90, 0, 0]
+      pantalla: fondos/green-bola-hoyo.jpg
+    encuadre_mm: [-60, -150, 250, 300, 400, 520]
+    horizonte: true
+    cielo: [0.74, 0.83, 0.95]
+- nombre: colores
+  escena: alfombra
+  colores: [azul, negro, rojo]
+  angulo: 14
+  giro: 55
+  margen: 2.4
+  tam: [1200, 460]
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_textura_mm: 900
+    ancho_alfombra_mm: 3000
+    putter: false
+    pelotas_sueltas: []
+    rotar_producto: [90, 0, 0]
+    levantar_mm: 420
+    fstop: 3
+    props:
+    - tipo: varilla
+      desde: [0, 8, -50]
+      hacia: [0, 8, 1150]
+      diam: 7.6
+    - tipo: telefono
+      pos: [0, -3.2, 480]
+      rot: [90, 0, 0]
+      pantalla: fondos/green-bajo.jpg
+    encuadre_mm: [0, 0, 470, 110, 40, 200]
+    horizonte: true
+    cielo: [0.74, 0.83, 0.95]
