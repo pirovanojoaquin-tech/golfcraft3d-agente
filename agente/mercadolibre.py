@@ -796,6 +796,56 @@ def fotos(slug):
     novedades.anotar("ml", f"Fotos nuevas en Mercado Libre: {info_producto(slug)['nombre']} (tomas en uso corregidas)")
 
 
+def eliminar_dado_de_baja(item_id):
+    """Elimina un aviso que ML dio de baja (under_review/forbidden): es lo único que ML permite hacer con esos.
+    Se niega con cualquier otro estado, para no borrar nunca un aviso que está a la venta."""
+    it = api("GET", f"/items/{item_id}")
+    if "deleted" in (it.get("sub_status") or []):
+        print(f"{item_id}: ya estaba eliminado")
+        return
+    if it.get("status") != "under_review" or "forbidden" not in (it.get("sub_status") or []):
+        raise SystemExit(f"{item_id} está {it.get('status')} {it.get('sub_status')}, no dado de baja: no se elimina")
+    for intento in range(4):
+        try:
+            r = api("PUT", f"/items/{item_id}", json={"deleted": "true"})
+            print(f"{item_id}: eliminado ({r.get('status')} {r.get('sub_status')})")
+            return
+        except ErrorML as e:
+            if "optimistic" not in str(e) or intento == 3:  # ML pide esperar cuando el aviso se está actualizando
+                raise
+            time.sleep(3)
+
+
+def republicar(slug):
+    """Publica de nuevo un producto cuyos avisos ML dio de baja por la categoría (21/12/2026). Usa la categoría de
+    info.yaml > ml_categoria y los mismos precios. Valida el aviso nuevo ANTES de eliminar los viejos."""
+    from . import fotos_ml
+    info = info_producto(slug)
+    if not info.get("ml_categoria"):
+        raise SystemExit(f"{slug}: falta ml_categoria en info.yaml")
+    fotos_ml.generar(slug, cargar()["productos"][slug]["pack"], "ml")
+    sha = subir(f"Mercado Libre: fotos de {slug}", [f"productos/{slug}/fotos/ml"])
+    estado = cargar()  # después de subir: ahí se traen los cambios de otras corridas
+    p = estado["productos"][slug]
+    p["sha_fotos"] = sha
+    viejos = [i for i in (p.get("item_id"), (p.get("entrada") or {}).get("item_id")) if i]
+    p["categoria"], p["categoria_nombre"] = categoria(info)
+    for f in p["calculo"]:  # el precio no cambia; la comisión depende de la categoría
+        nueva = comision(f["precio"], p["categoria"])
+        f["ganancia"] += f["comision"] - nueva
+        f["comision"] = nueva
+    armar_validado(slug, p, info)
+    print(f"{slug}: aviso nuevo válido en {p['categoria_nombre']}")
+    for item_id in viejos:
+        eliminar_dado_de_baja(item_id)
+    p.setdefault("anteriores", []).extend(viejos)
+    for k in ("item_id", "link", "status_ml", "entrada", "envio"):
+        p.pop(k, None)
+    p["estado"] = "aprobado"
+    guardar(estado)
+    publicar(slug)
+
+
 def pausar(slug):
     """Pausa en ML los avisos (principal y pack de entrada) de un producto que el dueño descartó. Pausar se puede
     deshacer desde ML ("Reactivar"); no se cierra, para no perder el historial. Si ML rechaza alguno, el producto
@@ -1238,6 +1288,7 @@ def main():
         sub.add_parser(c)
     for c in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada", "fotos", "pausar"):
         sub.add_parser(c).add_argument("slug")
+    sub.add_parser("republicar").add_argument("slugs", nargs="+")
     sb = sub.add_parser("subir")
     sb.add_argument("mensaje")
     sb.add_argument("rutas", nargs="*")
@@ -1264,6 +1315,9 @@ def main():
                 print(f"{slug}: {e}")
     elif a.cmd in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada", "fotos", "pausar"):
         globals()[a.cmd](a.slug)
+    elif a.cmd == "republicar":
+        for slug in a.slugs:  # de a uno: si el primero falla, no se toca ninguno de los siguientes
+            republicar(slug)
     elif a.cmd == "subir":
         print(subir(a.mensaje, a.rutas))
     elif a.cmd == "avisar":

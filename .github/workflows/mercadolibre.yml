@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
     inputs:
       accion:
-        description: "proponer | publicar | rechazar | evento | revisar | autorizar | link | diagnostico | calidad | titulos | entrada | reporte | fotos | pausar | moderaciones | probar_categorias"
+        description: "proponer | publicar | rechazar | evento | revisar | autorizar | link | diagnostico | calidad | titulos | entrada | reporte | fotos | pausar | republicar | moderaciones | probar_categorias"
         required: true
         default: revisar
       producto:
@@ -91,6 +91,12 @@ jobs:
         if: env.ACCION == 'pausar'
         run: python -m agente.mercadolibre pausar "$PRODUCTO"
 
+      - name: Republicar avisos dados de baja por la categoría (uno o varios productos, separados por espacio)
+        if: env.ACCION == 'republicar'
+        run: |
+          read -ra SLUGS <<< "$PRODUCTO"
+          python -m agente.mercadolibre republicar "${SLUGS[@]}"
+
       - name: Rechazar
         if: env.ACCION == 'rechazar'
         run: python -m agente.mercadolibre rechazar "$PRODUCTO"
@@ -144,7 +150,7 @@ jobs:
           python -m agente.mercadolibre subir "Mercado Libre - estado ($ACCION)" contenido/ml-reporte.json contenido/ml-calidad.json
 
       - name: Actualizar la tienda web
-        if: success() && (env.ACCION == 'publicar' || env.ACCION == 'evento')
+        if: success() && (env.ACCION == 'publicar' || env.ACCION == 'evento' || env.ACCION == 'republicar')
         continue-on-error: true
         env:
           GH_TOKEN: ${{ github.token }}  # el GH_PAT no tiene permiso para lanzar workflows

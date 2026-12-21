@@ -343,8 +343,12 @@ para conservar las que tiene: `db` con reglas de escritura solo para editores y 
    agregalo antes de proponerlo (palabras que más se buscan, ej: "Guía Altura Tee Golf Regulador Drive"); ML no deja
    cambiar el título después. Lunes 8:07 sale solo el reporte (`contenido/ml-reporte.json`): sumalo al resumen.
    Para revisar el puntaje: workflow `mercadolibre.yml` con `accion=calidad` (y `mejorar_calidad` para corregir).
-4b. **Categoría sin Mercado Envíos** (ML avisa "no tiene Mercado Envíos"; pasa en Golf > Otros): poné
-   `ml_envio: a_convenir` en su info.yaml y se publica con envío a convenir.
+4b. **Categoría de ML: siempre una que corresponda al producto.** Nunca Putters, Bolsas, Carros ni Sets de palos
+   para algo que no lo es: ML da de baja el aviso (`DOMAIN_WRONG_CATEG`) y ya no se puede corregir. Golf > Otros no
+   tiene Mercado Envíos; en su lugar se usa **Deportes y Fitness > Otros** (`ml_categoria: MLA1358`), que el agente
+   elige solo. Para ver qué acepta cada producto: `mercadolibre.yml` con `accion=probar_categorias`; por qué está
+   frenado un aviso: `accion=moderaciones`; para publicar de nuevo uno dado de baja: `accion=republicar`. Cambiar las
+   fotos hace que ML vuelva a revisar el aviso: no uses `fotos` en uno que siga en una categoría equivocada.
 5. **Mercado Libre en los slides:** si se publicó algún producto en ML desde la última rutina, regenerá los días
    pendientes con `python -m agente.planificar <plan> --reemplazar` para que su cierre diga "Comprá en Mercado Libre".
 6. **Calendario:** si quedan **menos de 7 días** con contenido pendiente en `contenido/calendario.json`

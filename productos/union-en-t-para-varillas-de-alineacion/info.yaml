@@ -34,7 +34,7 @@ colores_png:
 - verde
 - blanco
 - azul
-ml_categoria: MLA2550
+ml_categoria: MLA1358  # Deportes y Fitness > Otros (tiene Mercado Envíos)
 palabra: "VARILLAS"
 categoria: entrenamiento  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
 combinaciones:

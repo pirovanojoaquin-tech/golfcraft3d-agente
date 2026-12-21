@@ -148,14 +148,11 @@ mercadolibre:
   impuesto_interno: "0 %"        # impuestos internos: no aplican a estos productos
   categoria_defecto: MLA1347     # Deportes y Fitness > Golf > Otros
   categoria_golf: MLA1342        # solo se usan categorías dentro de Golf
-  # Golf > Otros (MLA1347) no tiene Mercado Envíos: si toca esa, se prueba en orden con estas (primero las que
-  # coinciden con el nombre del producto) y, si ninguna sirve, se publica con envío a convenir.
+  # Golf > Otros (MLA1347) no tiene Mercado Envíos: si toca esa, se publica en Deportes y Fitness > Otros, que sí
+  # tiene y es del mismo dominio de ML. Nunca en una categoría de otra cosa (Putters, Bolsas, Carros) solo para
+  # tener envío: ML dio de baja 9 avisos por eso (21/12/2026).
   categorias_respaldo:
-    - {id: MLA2549, palabras: [putt, green, hoyo, palo]}         # Palos y Sets > Putters
-    - {id: MLA2548, palabras: [bolsa, etiqueta, guante, tees]}    # Bolsas
-    - {id: MLA1345, palabras: [pelota, bola]}                     # Pelotas
-    - {id: MLA412580, palabras: [tee]}                            # Tees
-    - {id: MLA458269, palabras: [launch, medidor, laser]}         # Medidores Láser
+    - {id: MLA1358}   # Deportes y Fitness > Otros
 
 # Web (21/12/2026, pedido del dueño): orden de mejor a peor. `primero` = los que elige el dueño para mostrar
 # arriba de todo, en ese orden (slugs de productos/). El resto lo ordena agente/tienda.py según rendimiento real

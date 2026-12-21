@@ -143,3 +143,4 @@ tomas:  # 21/12/2026: primeras fotos en uso, con el cuerpo sin la marca
     encuadre_mm: [-50, -40, 80, 340, 220, 200]
     horizonte: true
     cielo: [0.74, 0.83, 0.95]
+ml_categoria: MLA1358  # Deportes y Fitness > Otros (tiene Mercado Envíos)
