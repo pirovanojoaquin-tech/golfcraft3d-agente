@@ -1,6 +1,6 @@
 {
   "chat_id": 7710125800,
-  "offset": 242649449,
+  "offset": 242649450,
   "mensajes": [
     {
       "fecha": "2026-10-19T19:32:02+00:00",
@@ -181,6 +181,16 @@
       "fecha": "2026-11-17T00:35:40+00:00",
       "texto": "Ml SI 22",
       "procesado": true
+    },
+    {
+      "fecha": "2026-12-21T22:37:59+00:00",
+      "texto": "",
+      "procesado": true,
+      "archivo": {
+        "file_id": "BQACAgEAAxkBAAIBWWspqkd3W_pxKO_D9xiDJicdiQABVgACCQsAAplWSUXEuhvk1BZwvz0E",
+        "nombre": "Zwing Trainer v4 Main Body.stl",
+        "tamanio": 16177884
+      }
     }
   ]
 }
