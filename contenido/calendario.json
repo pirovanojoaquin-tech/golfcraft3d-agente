@@ -3408,6 +3408,15 @@
     "estado": "pendiente",
     "mascota": "carpi",
     "fuente": "higgsfield",
-    "ambiente": "living"
+    "ambiente": "living",
+    "edicion": {
+      "atmosfera": "tranquilo",
+      "transicion": "deslizar",
+      "movimiento": "paneo",
+      "textos": "etiqueta",
+      "ritmo": "medio"
+    },
+    "musica": "local-forecast",
+    "voz": true
   }
 ]
