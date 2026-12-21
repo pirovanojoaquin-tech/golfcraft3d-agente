@@ -120,7 +120,7 @@
     },
     "regulador-de-altura-de-tee": {
       "codigo": 3,
-      "estado": "publicado",
+      "estado": "pausado",
       "pack": 10,
       "categoria": "MLA412580",
       "categoria_nombre": "Golf > Tees",
@@ -172,7 +172,7 @@
       "sha_fotos": "11774671e328d35156058dc903189c808ff3f843",
       "item_id": "MLA4123281394",
       "link": "http://articulo.mercadolibre.com.ar/MLA-4123281394-regulador-de-altura-de-tee-golf-pack-x10-impreso-3d-_JM",
-      "status_ml": "active",
+      "status_ml": "paused",
       "entrada": {
         "pack": 5,
         "item_id": "MLA4128844830",
