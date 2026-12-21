@@ -301,7 +301,12 @@ def main():
     esc.render.engine = "CYCLES"
     esc.cycles.device = "CPU"
     # El Blender de Ubuntu viene sin el quitarruido: en ese caso compensamos con más muestras
-    con_oidn = getattr(bpy.app.build_options, "openimagedenoise", False)
+    # (Blender 4.x ya no expone build_options.openimagedenoise: con el Blender oficial, que sí lo trae, se avisa con
+    # BLENDER_OIDN=1 y renderiza 4 veces más rápido)
+    import os
+    con_oidn = getattr(bpy.app.build_options, "openimagedenoise", False) or os.environ.get("BLENDER_OIDN") == "1"
+    if con_oidn:
+        esc.cycles.denoiser = "OPENIMAGEDENOISE"
     esc.cycles.use_denoising = con_oidn
     esc.cycles.samples = a.muestras if con_oidn else a.muestras * 4
     esc.render.resolution_x = a.tam
