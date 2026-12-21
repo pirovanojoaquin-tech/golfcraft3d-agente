@@ -51,5 +51,111 @@ combinaciones:
   colores:
     cuerpo: azul
     logo: blanco
+uso_dificil_en_foto: false
 ficha:
-  colores_motivo: "Amarillo primero: se usa en la mano con la pelota blanca y el amarillo se ve bien; en verde se confundía con el pasto."
+  colores_motivo: 'Amarillo primero: se usa en la mano con la pelota blanca y el amarillo se ve bien; en verde se
+    confundía con el pasto.'
+  que_es: Una base con cuna para la pelota y un arco con una ranura por donde pasa la punta del fibrón.
+  para_que_sirve: Dibuja en la pelota una línea recta y centrada para apuntar el putt y la salida, en vez de hacerla
+    a mano alzada y que salga torcida. Para el jugador que usa la línea para alinearse.
+  como_se_usa:
+  - Apoyás la pelota en la cuna, debajo del arco.
+  - Pasás la punta del fibrón por la ranura del arco, de punta a punta.
+  - Girás la pelota media vuelta y repetís para cerrar la línea alrededor.
+  donde_y_cuando: En casa o en el auto antes de jugar, cuando preparás las pelotas de la vuelta.
+  escenas:
+  - 'Escritorio de madera: el marcador amarillo con una pelota en la cuna, el fibrón en la ranura y la línea ya
+    dibujada.'
+  - Mesa clara con dos pelotas marcadas al lado y el fibrón apoyado.
+  - 'De cerca y de costado: la punta del fibrón entrando en la ranura sobre la pelota.'
+  errores_a_evitar:
+  - Sin pelota (no se entiende para qué es).
+  - Fibrón atravesando el arco o la pelota hundida en la base.
+  - 'En el pasto: se usa en la mesa antes de salir a jugar.'
+  publico: Golfista que juega seguido y usa la línea para apuntar.
+  ocasion: Uso antes de cada vuelta; regalo de Navidad y Día del Padre.
+tomas:  # 21/12/2026: no tenía fotos en uso (solo renders de estudio)
+- nombre: uso-1
+  escena: mesa
+  color: amarillo
+  angulo: 16
+  giro: -30
+  margen: 1.2
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#EFE6D8'
+    luces: false
+    fstop: 2.8
+    props:
+    - tipo: pelota
+      pos: [0, 0, 4.9]
+      linea: true
+    - tipo: fibron
+      desde: [-70, 0, 140]
+      hacia: [0, 0, 53.2]
+    - tipo: pelota
+      pos: [95, 50]
+      linea: true
+      giro_linea: 70
+    encuadrar: [Fibron]
+- nombre: uso-2
+  escena: mesa
+  color: amarillo
+  angulo: 28
+  giro: 15
+  margen: 1.2
+  params:
+    textura: fondos/terrazo-claro.jpg
+    pared: '#EFE6D8'
+    luces: false
+    fstop: 4
+    props:
+    - tipo: pelota
+      pos: [0, 0, 4.9]
+      linea: true
+    - tipo: pelota
+      pos: [-85, -30]
+      linea: true
+      giro_linea: 75
+    - tipo: pelota
+      pos: [-60, 45]
+      linea: true
+      giro_linea: 75
+    - tipo: fibron
+      desde: [70, -60, 6.2]
+      hacia: [95, 70, 6.2]
+- nombre: uso-3
+  escena: mesa
+  color: amarillo
+  angulo: 8
+  giro: 85
+  margen: 1.1
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#EFE6D8'
+    luces: false
+    fstop: 2.0
+    props:
+    - tipo: pelota
+      pos: [0, 0, 4.9]
+      linea: true
+    - tipo: fibron
+      desde: [-70, 0, 140]
+      hacia: [0, 0, 53.2]
+    encuadre_mm: [0, 0, 45, 90, 60, 90]
+- nombre: colores
+  escena: mesa
+  colores: [amarillo, negro, azul]
+  angulo: 14
+  giro: -25
+  margen: 2.0
+  tam: [1200, 460]
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#E9DCC7'
+    luces: false
+    fstop: 3
+    props:
+    - tipo: pelota
+      pos: [0, 0, 4.9]
+      linea: true
