@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
     inputs:
       accion:
-        description: "proponer | publicar | rechazar | evento | revisar | autorizar | link | diagnostico | calidad | titulos | entrada | reporte | fotos | pausar | moderaciones"
+        description: "proponer | publicar | rechazar | evento | revisar | autorizar | link | diagnostico | calidad | titulos | entrada | reporte | fotos | pausar | moderaciones | probar_categorias"
         required: true
         default: revisar
       producto:
@@ -107,7 +107,7 @@ jobs:
         run: python -m agente.mercadolibre revisar
 
       - name: Diagnóstico
-        if: env.ACCION == 'diagnostico' || env.ACCION == 'moderaciones'
+        if: env.ACCION == 'diagnostico' || env.ACCION == 'moderaciones' || env.ACCION == 'probar_categorias'
         run: python -m agente.mercadolibre "$ACCION"
 
       - name: Calidad, títulos, pack de entrada, mayoristas y reporte

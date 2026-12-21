@@ -1202,10 +1202,39 @@ def moderaciones():
             print("   sugerencias:", e)
 
 
+def probar_categorias():
+    """Para cada producto publicado, valida (sin publicar nada) las categorías que sugiere ML según el nombre, con
+    Mercado Envíos y con envío a convenir. Sirve para elegir una categoría correcta: ML da de baja los avisos que
+    están en otra (DOMAIN_WRONG_CATEG)."""
+    import copy
+    estado = cargar()
+    for slug, p in estado["productos"].items():
+        if p.get("estado") != "publicado":
+            continue
+        info = info_producto(slug)
+        try:
+            sug = api("GET", f"/sites/{CFG['sitio']}/domain_discovery/search", auth=False,
+                      params={"q": f"{info['nombre']} golf", "limit": 4})
+            print(f"{slug} [{p.get('status_ml')}] hoy en {p['categoria']} {p.get('categoria_nombre')}")
+            for c in sug:
+                res = []
+                for modo in ("me2", "a_convenir"):
+                    q = {**copy.deepcopy(p), "categoria": c["category_id"]}
+                    try:
+                        item, _ = armar_item(slug, q, {**info, "ml_envio": modo}, up=True)
+                        validar(item)
+                        res.append(f"{modo}: OK")
+                    except ErrorML as e:
+                        res.append(f"{modo}: {str(e)[-150:]}")
+                print(f"   {c['category_id']} {c.get('category_name')} ({c.get('domain_name')}) -> " + " | ".join(res))
+        except (ErrorML, KeyError, StopIteration, FileNotFoundError) as e:
+            print(f"{slug}: no se pudo probar ({e!r})"[:300])
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for c in ("pendientes", "aprobaciones", "revisar", "link", "diagnostico", "titulos", "reporte", "calidad", "mejorar_calidad", "mayoristas_todos", "moderaciones"):
+    for c in ("pendientes", "aprobaciones", "revisar", "link", "diagnostico", "titulos", "reporte", "calidad", "mejorar_calidad", "mayoristas_todos", "moderaciones", "probar_categorias"):
         sub.add_parser(c)
     for c in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada", "fotos", "pausar"):
         sub.add_parser(c).add_argument("slug")
@@ -1225,7 +1254,7 @@ def main():
     elif a.cmd == "diagnostico":
         diagnostico()
     elif a.cmd in ("pendientes", "aprobaciones", "revisar", "titulos", "reporte", "calidad", "mejorar_calidad",
-                   "mayoristas_todos", "moderaciones"):
+                   "mayoristas_todos", "moderaciones", "probar_categorias"):
         globals()[a.cmd]()
     elif a.cmd == "entrada" and a.slug == "todos":
         for slug in [s for s, p in cargar()["productos"].items() if p.get("estado") == "publicado"]:
