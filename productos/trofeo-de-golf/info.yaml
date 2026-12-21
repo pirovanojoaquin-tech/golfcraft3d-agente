@@ -43,5 +43,89 @@ combinaciones:
   colores:
     copa: gris
     base: negro
+problema: Organizar el torneo con amigos y no tener nada lindo para darle al ganador.
+uso_dificil_en_foto: false
 ficha:
-  colores_motivo: "Amarillo (dorado) primero: es un trofeo; gris plata y blanco para el segundo y tercer puesto."
+  colores_motivo: 'Amarillo (dorado) primero: es un trofeo; gris plata y blanco para el segundo y tercer puesto.'
+  que_es: 'Un trofeo de golf de 25 cm: la cabeza de un hierro y una pelota sobre una base.'
+  para_que_sirve: Premiar al ganador del torneo entre amigos, la empresa o la familia con un trofeo con forma de
+    golf, en dorado, plata o blanco para 1º, 2º y 3º puesto.
+  como_se_usa:
+  - Elegís el color de cada puesto (dorado, plata, blanco).
+  - Se entrega al final del torneo.
+  - El ganador lo pone en la repisa o la vitrina.
+  donde_y_cuando: En la entrega de premios del torneo y después en la repisa, la vitrina o el escritorio del ganador.
+  escenas:
+  - 'Repisa de madera oscura con pared verde oscura y lucecitas: el trofeo dorado de frente, con una pelota al lado.'
+  - 'Mesa clara con pared crema: el trofeo con dos pelotas, como en la entrega de premios.'
+  - 'Mesa navideña con regalos: el trofeo del torneo de fin de año.'
+  errores_a_evitar:
+  - El trofeo en el pasto o en el green (es para exhibir).
+  - Pelotas o adornos metidos dentro del trofeo.
+  - 'Trofeo verde: el dorado es el color de ganador.'
+  publico: Grupos de amigos, empresas y clubes que organizan torneos.
+  ocasion: Torneos de fin de año, Día del Padre, cumpleaños golfistas.
+tomas:  # 21/12/2026: no tenía fotos en uso (solo renders de estudio)
+- nombre: uso-1
+  escena: mesa
+  color: amarillo
+  angulo: 10
+  giro: -30
+  margen: 1.3
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#1E3A2C'
+    luces: true
+    fstop: 3.2
+    props:
+    - tipo: pelota
+      pos: [95, -80]
+- nombre: uso-2
+  escena: mesa
+  color: amarillo
+  angulo: 14
+  giro: 25
+  margen: 1.35
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#EFE6D8'
+    luces: false
+    fstop: 3.2
+    props:
+    - tipo: pelota
+      pos: [-95, -60]
+    - tipo: pelota
+      pos: [-60, -120]
+- nombre: uso-3
+  escena: mesa
+  color: amarillo
+  angulo: 12
+  giro: -10
+  margen: 1.6
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#7A1E1E'
+    luces: true
+    fstop: 2.8
+    props:
+    - tipo: regalo
+      pos: [-150, 80, 0]
+      tam: [100, 90, 80]
+      color: '#1E3A2C'
+    - tipo: regalo
+      pos: [150, 60, 0]
+      tam: [80, 80, 60]
+      color: '#EFE6D8'
+      cinta: '#B3121F'
+    - tipo: esfera
+      pos: [110, -90]
+      r: 25
+      color: '#B3121F'
+- nombre: colores
+  escena: mesa
+  colores: [amarillo, gris, blanco]
+  angulo: 10
+  giro: -25
+  margen: 2.6
+  tam: [1200, 460]
+  params: {textura: fondos/madera-oscura.jpg, pared: '#1E3A2C', luces: false, fstop: 4}
