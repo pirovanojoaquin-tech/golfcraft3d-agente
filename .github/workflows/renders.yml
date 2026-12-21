@@ -68,7 +68,17 @@ jobs:
 
       - name: Subir renders al repo
         run: |
-          for t in artefactos/*/renders.tgz; do tar xzf "$t"; done
+          # las fotos se copian; del info.yaml solo se pasan los datos calculados (la ficha pudo cambiar mientras tanto)
+          python3 -c "import yaml" 2>/dev/null || pip install -q pyyaml
+          for t in artefactos/*/renders.tgz; do
+            d=$(mktemp -d); tar xzf "$t" -C "$d"
+            for i in "$d"/productos/*/info.yaml; do
+              destino="${i#"$d"/}"
+              python3 herramientas/unir_info_renders.py "$i" "$destino"
+              rm "$i"
+            done
+            cp -r "$d"/productos/. productos/
+          done
           git config user.name "golfcraft3d-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add productos/
