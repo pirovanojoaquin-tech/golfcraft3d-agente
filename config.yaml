@@ -156,3 +156,9 @@ mercadolibre:
     - {id: MLA1345, palabras: [pelota, bola]}                     # Pelotas
     - {id: MLA412580, palabras: [tee]}                            # Tees
     - {id: MLA458269, palabras: [launch, medidor, laser]}         # Medidores Láser
+
+# Web (21/12/2026, pedido del dueño): orden de mejor a peor. `primero` = los que elige el dueño para mostrar
+# arriba de todo, en ese orden (slugs de productos/). El resto lo ordena agente/tienda.py según rendimiento real
+# (Instagram, ventas y visitas de ML, toques de WhatsApp en la web).
+tienda:
+  primero: []

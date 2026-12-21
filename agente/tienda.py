@@ -195,20 +195,75 @@ def productos(salida, previa=False):
             "personalizable": "nombre" in slug or "inicial" in slug,
         })
         con_promo(lista[-1], p if en_ml else {}, fila)
-    # primero lo que se puede comprar en Mercado Libre, después lo nuevo
-    # (y las que están en promo o destacadas, arriba de todo)
-    lista.sort(key=lambda x: (x["ml"] is None, not x.get("promo"), not x["destacado"], not x["nuevo"], x["nombre"]))
-    return sin_seguidos(lista)
+    return ordenar(lista)
 
 
-def sin_seguidos(lista):
+def rendimiento():
+    """Puntaje de cada producto con datos reales (21/12/2026, pedido del dueño: la web de mejor a peor).
+    Instagram: por cada pieza medida, alcance e interacción (me gusta, comentarios, guardados x3, compartidas x3)
+    relativos a la mediana de su formato; se promedia por producto. Mercado Libre: ventas (pesan mucho) y visitas
+    de los últimos 7 días. Web: toques del botón de WhatsApp de cada producto."""
+    import statistics as st
+    ruta = RAIZ / "contenido" / "metricas.json"
+    if not ruta.exists():
+        return {}
+    m = json.loads(ruta.read_text(encoding="utf-8"))
+    piezas = [p for p in m.get("piezas", {}).values() if p.get("ig") and (p.get("etiquetas") or {}).get("producto")]
+
+    def inter(ig):
+        return (ig.get("me_gusta", 0) + ig.get("comentarios", 0) * 2 + ig.get("guardados", 0) * 3
+                + ig.get("compartidas", 0) * 3)
+    por_formato = {}
+    for p in piezas:
+        por_formato.setdefault(p["etiquetas"].get("formato", p.get("tipo")), []).append(p)
+    valores = {}
+    for ps in por_formato.values():
+        med_a = st.median([p["ig"].get("alcance", 0) for p in ps]) or 1
+        med_i = st.median([inter(p["ig"]) for p in ps]) or 1
+        for p in ps:
+            v = p["ig"].get("alcance", 0) / med_a + inter(p["ig"]) / med_i
+            valores.setdefault(p["etiquetas"]["producto"], []).append(v)
+    puntaje = {k: sum(v) / len(v) for k, v in valores.items()}
+    ml = m.get("ml") or {}
+    if ml:
+        ultimo = ml[max(ml)]
+        for slug, d in ultimo.items():
+            puntaje[slug] = puntaje.get(slug, 0) + 4 * d.get("ventas", 0) + 0.3 * d.get("visitas_7d", 0) + d.get("preguntas", 0)
+    for dia in ((m.get("web") or {}).get("dias") or {}).values():
+        for clave, n in (dia.get("totales") or {}).items():
+            slug = clave[3:] if clave.startswith("wa-") else None
+            if slug:
+                puntaje[slug] = puntaje.get(slug, 0) + 0.5 * n
+    return puntaje
+
+
+def ordenar(lista):
+    """Orden de la web: primero los que eligió el dueño (config.yaml > tienda > primero, en ese orden); después el
+    resto de mejor a peor según `rendimiento()`. Los productos nuevos sin datos van al medio (puntaje de la mediana)
+    para que se vean. Nunca dos seguidos del mismo color principal (solo se reacomoda la parte automática)."""
+    import statistics as st
+    primero = [s for s in ((CONFIG.get("tienda") or {}).get("primero") or [])]
+    pts = rendimiento()
+    medio = st.median(pts.values()) if pts else 0
+    for p in lista:
+        p["puntaje"] = round(pts.get(p["slug"], medio), 3)
+    elegidos = sorted((p for p in lista if p["slug"] in primero), key=lambda p: primero.index(p["slug"]))
+    resto = [p for p in lista if p["slug"] not in primero]
+    resto.sort(key=lambda x: (-x["puntaje"], x["ml"] is None, not x.get("promo"), x["nombre"]))
+    orden = list(elegidos)
+    for p in sin_seguidos(resto, previo=(elegidos[-1] if elegidos else None)):
+        orden.append(p)
+    return orden
+
+
+def sin_seguidos(lista, previo=None):
     """Dos productos seguidos del catálogo nunca con el mismo color principal (AGENTE.md, "Elegir los colores").
     Mantiene el orden lo más posible: si el que sigue repite color, adelanta el próximo que no repite."""
     def color(p):
         return p["colores"][0]["nombre"] if p.get("colores") else None
     resto, orden = list(lista), []
     while resto:
-        prev = color(orden[-1]) if orden else None
+        prev = color(orden[-1]) if orden else (color(previo) if previo else None)
         k = next((i for i, p in enumerate(resto) if color(p) is None or color(p) != prev), 0)
         orden.append(resto.pop(k))
     return orden
