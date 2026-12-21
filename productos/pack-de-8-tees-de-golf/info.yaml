@@ -44,5 +44,99 @@ combinaciones:
     tees 2: blanco
     tees 3: rojo
     tees 4: azul
+problema: Quedarte sin tee en la salida porque se rompió o se perdió, y que los que comprás sean todos de la misma altura.
+uso_dificil_en_foto: false
 ficha:
-  colores_motivo: "Amarillo primero: en el pasto del tee se encuentran enseguida (los blancos se pierden entre las pelotas y los de los demás)."
+  colores_motivo: 'Amarillo primero: en el pasto del tee se encuentran enseguida (los blancos se pierden entre las
+    pelotas y los de los demás).'
+  que_es: Un juego de 8 tees de golf de distintas alturas (de muy cortos a largos para driver).
+  para_que_sirve: 'Tener siempre el tee justo para cada palo: los cortos para hierros e híbridos y los largos para
+    el driver, y repuesto cuando uno se rompe. Para cualquier golfista.'
+  como_se_usa:
+  - Elegís el tee según el palo (más largo para el driver, más corto para hierros).
+  - Lo clavás en el pasto de la salida y apoyás la pelota en la copa.
+  - Después del golpe lo buscás (el color se ve en el pasto) y lo guardás para el próximo hoyo.
+  donde_y_cuando: En el tee de salida de cada hoyo y en el driving range; se llevan en el bolsillo o la bolsa.
+  escenas:
+  - 'Pasto de la salida: los 8 tees amarillos acostados en fila, de mayor a menor, con una pelota al lado.'
+  - El tee más largo clavado en el pasto con la pelota arriba, a ras del pasto.
+  - Un tee mediano clavado con la pelota, más de cerca, desde otro ángulo.
+  errores_a_evitar:
+  - Tees parados al revés (con la punta para arriba).
+  - Pelota flotando o metida dentro de la copa.
+  - Tees verdes sobre pasto (no se ven).
+  - En una repisa o mesa de casa.
+  publico: Todo golfista; regalo chico o souvenir de torneos.
+  ocasion: Uso en cada vuelta; Navidad y torneos.
+tomas:  # 21/12/2026: no tenía fotos en uso (solo renders de estudio)
+- nombre: uso-1
+  escena: alfombra
+  color: amarillo
+  angulo: 34
+  giro: -15
+  margen: 1.25
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_textura_mm: 800
+    ancho_alfombra_mm: 3000
+    putter: false
+    pelotas_sueltas:
+    - [100, 50]
+    rotar_producto: [90, 0, 0]
+    fstop: 3.2
+    encuadre_mm: [0, 0, 8, 170, 80, 15]
+- nombre: uso-2
+  escena: alfombra
+  color: amarillo
+  angulo: 6
+  giro: -20
+  margen: 1.25
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_textura_mm: 700
+    ancho_alfombra_mm: 3000
+    putter: false
+    pelotas_sueltas:
+    - [0, 0, 44]
+    pieza_producto: 0
+    rotar_producto: [180, 0, 0]
+    levantar_mm: -25
+    fstop: 2.4
+    encuadre_mm: [0, 0, 45, 70, 70, 90]
+    horizonte: true
+    cielo: [0.74, 0.83, 0.95]
+- nombre: uso-3
+  escena: alfombra
+  color: amarillo
+  angulo: 18
+  giro: 40
+  margen: 1.3
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_textura_mm: 1000
+    ancho_alfombra_mm: 3000
+    putter: false
+    pelotas_sueltas:
+    - [0, 0, 24]
+    pieza_producto: 4
+    rotar_producto: [180, 0, 0]
+    levantar_mm: -18
+    fstop: 2.6
+    encuadre_mm: [0, 0, 30, 70, 70, 60]
+    horizonte: true
+    cielo: [0.74, 0.83, 0.95]
+- nombre: colores
+  escena: alfombra
+  colores: [amarillo, blanco, rojo]
+  angulo: 40
+  giro: -10
+  margen: 1.15
+  tam: [1200, 460]
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_textura_mm: 800
+    ancho_alfombra_mm: 3000
+    putter: false
+    pelotas_sueltas: []
+    rotar_producto: [90, 0, 0]
+    fstop: 4
