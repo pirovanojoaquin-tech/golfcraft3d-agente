@@ -52,4 +52,8 @@ combinaciones:
     base: blanco
     hoyo: rojo
 ficha:
-  colores_motivo: "Rojo primero: en el escritorio llama la atención y es regalo; el verde era el de siempre y se confundía con la marca."
+  colores_motivo: 'Rojo primero: en el escritorio llama la atención y es regalo; el verde era el de siempre y se
+    confundía con la marca.'
+  pausa_en_uso: '21/12/2026: sin fotos en uso. El archivo trae solo la base (hoyo de 12 mm, para una pelotita de
+    ~10 mm, no una de golf) y la descripción dice que incluye putter, pero el putter no está en el modelo. Pregunta
+    al dueño: ¿con qué pelota y qué palo se juega? ¿Se incluyen en la venta?'

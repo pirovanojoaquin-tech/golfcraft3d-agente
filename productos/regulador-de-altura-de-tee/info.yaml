@@ -42,4 +42,8 @@ combinaciones:
     cuerpo: rojo
     marcas: blanco
 ficha:
-  colores_motivo: "Amarillo primero: se usa en el pasto del tee de salida y el verde no se veía; el amarillo se encuentra en la bolsa."
+  colores_motivo: 'Amarillo primero: se usa en el pasto del tee de salida y el verde no se veía; el amarillo se
+    encuentra en la bolsa.'
+  pausa_en_uso: '21/12/2026: sin fotos en uso. Las 6 cavidades tienen la misma profundidad (3 mm) y solo cambia
+    el número grabado; el autor no explica cómo se usa. Pregunta al dueño: ¿cómo se usa para dejar el tee a la altura
+    elegida (se mete el tee en la cavidad y se clava hasta que la guía toca el pasto, o de otra forma)?'

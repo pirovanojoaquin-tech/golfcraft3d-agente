@@ -57,4 +57,10 @@ combinaciones:
     cuerpo: rojo
     línea: blanco
 ficha:
-  colores_motivo: "Amarillo primero: se usa en el pasto o la alfombra de práctica y en verde no se veía; el amarillo marca la línea de lejos."
+  colores_motivo: 'Amarillo primero: se usa en el pasto o la alfombra de práctica y en verde no se veía; el amarillo
+    marca la línea de lejos.'
+  pausa_en_uso: '21/12/2026: sin fotos en uso. El modelo trae grabado "Zwing Trainer" y el autor lo describe como
+    un dispositivo con serie de videos propia: parece una marca de terceros (además existe Zwingit Golf, marca de
+    entrenadores de swing). Pregunta al dueño: ¿lo seguimos vendiendo? Si sigue, conviene sacar el grabado del modelo
+    antes de mostrarlo de cerca. Además el cuerpo pesa 16 MB y no se puede bajar desde Drive con el conector (límite
+    10 MB).'

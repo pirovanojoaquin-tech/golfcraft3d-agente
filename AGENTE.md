@@ -369,6 +369,18 @@ para conservar las que tiene: `db` con reglas de escritura solo para editores y 
    pino y lucecitas desenfocadas; con `levantar_mm` + `rama` el producto cuelga del árbol). Para un producto nuevo,
    copiá la receta de uno parecido (ej: `productos/arbol-de-navidad-de-pelotas-de-golf/info.yaml > tomas`), probá con
    `--prueba <carpeta>` (rápido, mitad de tamaño) hasta que se entienda en 2 segundos y después renderizá en serio.
+   - **Utilería y opciones nuevas (21/12/2026)** para productos que van montados en algo: en `alfombra` y `mesa`,
+     `props` con `varilla` (de alineación, `desde`/`hacia` en mm, `diam`), `palo` (putter acostado con grip,
+     `r_grip`, `color` del grip), `putter` (`talon`, `direccion`), `fibron`, `anillo` (joya) y `pelota` con
+     `linea: true`; `rotar_producto` (grados XYZ, para modelos que vienen parados), `pieza_producto` (una sola pieza
+     del STL, ej. un tee del pack), `levantar_mm` (negativo = clavado en el pasto), `horizonte: true` (pasto hasta
+     lejos en tomas bajas) y `cielo: [r, g, b]` (fondo que ve solo la cámara). Ejemplos:
+     `union-en-t-para-varillas-de-alineacion`, `soporte-de-celular-para-varilla`, `pack-de-8-tees-de-golf`.
+     Las varillas tienen que pasar por el centro del agujero: leé el `.scad` o medí el STL y revisá con `--revisar`.
+   - **Modelos de Printables (21/12/2026):** la descarga por la API pide verificación (turnstile) también desde
+     GitHub. No la esquives: bajá el archivo de la carpeta de Drive del dueño ("PRODUCTOS 3D GOLF", conector de
+     Drive, hasta 10 MB) a `descargas/<printables_id>/<archivo>`. Los modelos de Telegram se bajan con el workflow
+     `modelos.yml` (artefacto "modelos").
    - **Varias tomas por producto** (uso / detalle en uso / contexto, con otra pared, otra madera, otro ángulo) para
      que el carrusel no repita fondo, y la toma `colores` (una foto en uso por color: `colores-<color>.jpg`).
    - La 1ª toma queda también como `en-uso.jpg` (portada de siempre, ML y web).
