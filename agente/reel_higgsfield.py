@@ -70,6 +70,31 @@ def _norm(p):
     return re.sub(r"[^a-z0-9ñ]", "", "".join(c for c in p if unicodedata.category(c) != "Mn"))
 
 
+def recortar_silencios(voz, maximo=0.6, ruido="-35dB"):
+    """Acorta las pausas largas de la voz (>0,7 s) a `maximo` segundos: si no, Carpi queda moviendo la boca en
+    silencio (lo notó el dueño en el reel del 24/12). Reescribe el mp3."""
+    salida = subprocess.run(["ffmpeg", "-v", "info", "-i", str(voz), "-af", f"silencedetect=noise={ruido}:d=0.7",
+                             "-f", "null", "-"], capture_output=True, text=True).stderr
+    ini = [float(x) for x in re.findall(r"silence_start: ([0-9.]+)", salida)]
+    fin = [float(x) for x in re.findall(r"silence_end: ([0-9.]+)", salida)]
+    total = duracion(voz)
+    cortes = [(a + maximo / 2, b - maximo / 2) for a, b in zip(ini, fin) if a > 0.05 and b < total - 0.05]
+    if not cortes:
+        return 0.0
+    tramos, t = [], 0.0
+    for a, b in cortes:
+        tramos.append((t, a))
+        t = b
+    tramos.append((t, total))
+    filtros = "".join(f"[0:a]atrim={a:.3f}:{b:.3f},asetpts=PTS-STARTPTS[a{i}];" for i, (a, b) in enumerate(tramos))
+    filtros += "".join(f"[a{i}]" for i in range(len(tramos))) + f"concat=n={len(tramos)}:v=0:a=1"
+    tmp = Path(voz).with_suffix(".tmp.mp3")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(voz), "-filter_complex", filtros, "-ar", "44100",
+                    "-b:a", "160k", str(tmp)], check=True)
+    tmp.replace(voz)
+    return round(sum(b - a for a, b in cortes), 2)
+
+
 def palabras(voz, narracion):
     """Tiempos de cada palabra (faster-whisper) con el texto EXACTO del guion (whisper se equivoca en "Caddie")."""
     import numpy as np
@@ -165,6 +190,9 @@ def armar(clave, video, voz=None, fecha=None, agendar=False, salida=None):
     else:  # la voz sale del propio video (Seedance la genera sincronizada con la boca)
         subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", crudo, "-vn", "-ac", "1", "-ar", "44100", "-b:a", "160k",
                         voz_final], check=True)
+    quitado = recortar_silencios(voz_final)
+    if quitado:
+        print(f"Silencios largos recortados: {quitado} s")
     total = min(duracion(voz_final), duracion(crudo))
     pal = palabras(voz_final, r["narracion"])
     (carpeta / "palabras.json").write_text(json.dumps(pal, ensure_ascii=False, indent=1), encoding="utf-8")
