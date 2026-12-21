@@ -61,3 +61,7 @@ Mismo armado que `agente/reel_ia.py`: escenas, textos de marca, subtítulos, mú
 - Clips crudos y voz en `assets/mascota/reels/<fecha>-<slug>/` (como los anteriores), con `guion.yaml`.
 - Anotar lo que se gastó en `contenido/creditos.json` (plan Higgsfield: prueba).
 - Al final de los 3 días: resumen al dueño por Telegram, cuántos reels salieron y cuáles son para publicidad paga.
+
+**Título sin tapar nada (21/12/2026):** el gancho va solo los primeros ~2,5 s (se parte la primera escena de Carpi en
+dos tramos seguidos) para que no le quede sobre los ojos. En las fotos del producto, si el título tapa el producto,
+usar `texto_y: 1400` en la escena (altura del título; por defecto 230).

@@ -305,7 +305,12 @@ def segmento(esc, tmp, i, paleta=None, ed=None):
     n = round(dur * FPS)
     capa = tmp / f"txt{i}.png"
     plantilla = ed.get("textos", "caja")
-    capa_textos(esc.get("texto"), esc.get("sub"), paleta, plantilla).save(capa)
+    textos = capa_textos(esc.get("texto"), esc.get("sub"), paleta, plantilla)
+    if esc.get("texto_y"):  # altura del título (por defecto 230): para no tapar la cara de Carpi ni el producto
+        movida = Image.new("RGBA", textos.size, (0, 0, 0, 0))
+        movida.paste(textos, (0, int(esc["texto_y"]) - 230))
+        textos = movida
+    textos.save(capa)
     llenar = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1"
     if "video" in esc:
         # desde/hasta: tramo del clip (para saltear cuadros deformados); velocidad < 1 = cámara lenta

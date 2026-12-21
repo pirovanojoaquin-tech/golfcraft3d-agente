@@ -10,8 +10,11 @@ edicion:
 escenas:
 - video: assets/mascota/reels/higgsfield/hoyo-flotante-con-bandera-para-pileta/carpi-habla.mp4
   desde: 0.0
-  dur: 6.14
+  dur: 2.54
   texto: ¿Un hoyo de golf en tu pileta?
+- video: assets/mascota/reels/higgsfield/hoyo-flotante-con-bandera-para-pileta/carpi-habla.mp4
+  desde: 2.5
+  dur: 3.64
 - video: assets/mascota/reels/higgsfield/hoyo-flotante-con-bandera-para-pileta/carpi-habla.mp4
   desde: 8.05
   dur: 2.04
@@ -19,13 +22,15 @@ escenas:
   dur: 3.04
   mov: push_in
   texto: Hoyo flotante con bandera
+  texto_y: 1400
 - video: assets/mascota/reels/higgsfield/hoyo-flotante-con-bandera-para-pileta/carpi-habla.mp4
   desde: 13.05
   dur: 2.54
-- imagen: productos/hoyo-flotante-con-bandera-para-pileta/fotos/uso-1.jpg
+- imagen: productos/hoyo-flotante-con-bandera-para-pileta/fotos/uso-3.jpg
   dur: 1.34
   mov: push_in
   texto: Dosificador de cloro
+  texto_y: 1400
 - video: assets/mascota/reels/higgsfield/hoyo-flotante-con-bandera-para-pileta/carpi-habla.mp4
   desde: 20.3
   dur: 2.7
