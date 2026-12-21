@@ -38,4 +38,22 @@ Aprobado el 21/12. Va en la fila de videos justo después del Reel 8. La prueba 
 
 ## Mensaje 2 para el chat (videos A, B y C)
 
-Se escribe cuando el dueño apruebe a Tito y estén las voces (cortadas por frase y subidas a Higgsfield).
+Falta reemplazar `<TITO>` por el job_id de la versión que elija el dueño.
+
+> Elegí la versión de Tito `<TITO>`. Mandá ahora los 3 videos del ESPECIAL, de a uno, en este orden y antes que cualquier otro reel. Los tres con `generate_video`: modelo `seedance_2_6`, `mode: omni_reference`, `use_unlim: true`, `aspect_ratio: 9:16`, `resolution: 1080p`, `generate_audio: true`. Medias: `image_references` = [ae3cc8c2-466b-47a4-a693-346c60d23968, bc2809ac-2723-4031-8669-d62a35a25172, <TITO>] y `audio_references` = [el audio de cada video]. No gastes créditos.
+>
+> Para los tres: Carpi es el carpincho de las imágenes 1 y 2, IGUAL en todos los cuadros (gorra verde oscura, chomba blanca). Tito es el peludo de la imagen 3, IGUAL en todos los cuadros (visera amarilla, chomba celeste). Estilo animación 3D tipo película, luz cálida, cámara suave. Diálogo en español argentino con @Audio 1: la voz aguda y ansiosa es la de Tito, la voz grave y tranquila es la de Carpi; cada boca se mueve solo cuando habla ese personaje. Sin textos, sin logos, sin personas, sin otros personajes.
+>
+> **VIDEO A** (audio `446a9826-18e1-41fa-a563-bf31efd5b38e`, `duration: 13`): "Cancha de golf argentina al atardecer. 0 a 2,5 s: Tito, concentradísimo, hace un swing exagerado, le pega al piso, salta un pedazo grande de pasto y la pelota ni se mueve; cara de desastre. 2,5 a 5 s: Carpi hace un swing perfecto, lento y elegante; la pelota vuela y cae al lado de la bandera. 5 a 7,7 s: Tito, con pasto en la visera, le habla a Carpi agitando los brazos. 8 a 12,5 s: Carpi apoya el palo, le responde tranquilo con media sonrisa y le hace seña para que lo siga."
+>
+> **VIDEO B** (audio `5138cef0-7d76-4e37-a843-9770fc3255ac`, `duration: 21`): "Living cálido de una casa, sillón, madera y plantas, luz de tarde. 0 a 14,5 s: Carpi, de pie, le habla a cámara y señala con calma hacia los costados como mostrando su casa; Tito, sentado en el sillón, lo mira con la boca abierta y asiente. 15 a 16 s: primer plano de Tito, pregunta ansioso. 16 a 20 s: primer plano de Carpi, responde tranquilo y sonríe. Sin aparatos ni productos de golf raros en la escena."
+>
+> **VIDEO C** (audio `a23d267c-2b9f-4087-8cef-cff846c78552`, `duration: 9`): "Green de golf al atardecer. 0 a 3 s: Tito patea un putt corto, contiene la respiración y la pelota entra en el hoyo. 3 a 6 s: Tito salta y festeja con los brazos en alto. 6 a 9 s: Carpi, apoyado en su putter, mira a cámara y habla tranquilo con media sonrisa; Tito sigue festejando atrás, desenfocado."
+>
+> Si alguno sale con un personaje cambiado o la voz en la boca equivocada, rehacelo una vez. Después seguí con los reels 5, 6, 7, 9, 10, 11, 12 y 13.
+
+## Tiempos de las voces (para el armado)
+
+- **A:** Tito 5,2-7,6; Carpi 8,3-12,1.
+- **B:** entrenamiento 0,6-6,7; accesorios 7,5-10,9; decoración 11,7-14,2; Tito 15,0-15,7; Carpi 16,4-19,8.
+- **C:** Tito 3,1-4,0; Carpi 6,1-8,3.
