@@ -1,0 +1,41 @@
+# Reel especial para promocionar: "Carpi y Tito"
+
+Pedido del dueño (21/12/2026): un reel con historia, varias escenas y dos personajes, para ponerle plata en Instagram.
+Aprobado el 21/12. Va en la fila de videos justo después del Reel 8. La prueba de Higgsfield termina el 22/12 23:57 (AR).
+
+- **Carpi**: el golfista ideal, tranquilo. **Tito**: un peludo (armadillo) principiante y ansioso, que rompe el pasto.
+- **Largo**: unos 45 s; del mismo material sale otra versión de 15 a 20 s para comparar en el anuncio.
+- **Regla**: el hándicap baja por practicar, nunca por comprar un producto (no se prometen resultados en un anuncio).
+- **Productos**: se muestran con nuestras imágenes reales (la IA los deforma). No van en el prompt del video.
+
+## Escenas
+
+| # | Video | Lugar | Qué pasa | Voz |
+|---|---|---|---|---|
+| 1 | A | Cancha | Tito le pega al piso y vuela el pasto; Carpi pega un tiro perfecto | Tito: "¡Otra vez! Carpi, ¿cómo hacés para jugar así?" |
+| 2 | A | Cancha | Carpi apoya el palo y le habla a Tito | Carpi: "Con calma... y con GolfCraft3D. Vení, te muestro." |
+| 3 | B | Living | Imágenes: `entrenador-de-alineacion-zwing` uso-2, `rampa-de-putt-con-retorno` uso-1 | Carpi: "Con esto practico el plano del swing. Y con la rampa, el putt en el living: la bola vuelve sola." |
+| 4 | B | Living | Imágenes: `marcador-de-bola` uso-1, `pack-de-8-tees-de-golf` uso-2 | Carpi: "Para la cancha, mi marcador y los tees, siempre a mano." |
+| 5 | B | Living | Imágenes: `maceta-pelota-de-golf` uso-1, `exhibidor-modular-de-pelotas` uso-2 | Carpi: "Y en casa... se respira golf." |
+| 6 | B | Living | Los dos en el sillón | Tito: "¿Y el hándicap?" / Carpi: "Practico un rato todos los días... y va bajando." |
+| 7 | C | Green | Tito emboca un putt y festeja | Tito: "¡Entró! ¡Entró!" / Carpi: "¿Viste? El swing se hace con calma." |
+| 8 | - | Cierre | Logo + "Elegí el tuyo en la web" | - |
+
+## Mensaje 1 para el chat (imagen de Tito y las dos voces)
+
+> Quiero un reel ESPECIAL y tiene prioridad sobre los demás. Seguí usando siempre `use_unlim: true` y nunca gastes créditos; si algo los pide, frená y avisame.
+>
+> **1) Imagen del personaje nuevo.** Con `generate_image`, modelo `nano_banana_pro`, `aspect_ratio: 9:16`, `resolution: 2k`, `use_unlim: true`, medias `[{"role":"image_references","value":"ae3cc8c2-466b-47a4-a693-346c60d23968"}]`. Hacé 2 versiones con este prompt:
+> "Personaje nuevo de animación 3D tipo película, en el MISMO estilo, material y luz que el carpincho de la imagen 1, pero es otro animal: Tito, un peludo (armadillo sudamericano) simpático y torpe, parado en dos patas, más bajo y redondito que el carpincho. Caparazón de placas marrón claro con pelitos, hocico largo, orejas chicas paradas, ojos grandes y expresivos, cara ansiosa y divertida. Lleva una visera amarilla lisa un poco torcida y una chomba celeste lisa, con un poco de pasto pegado. Sostiene un palo de golf con las dos manos. Cuerpo entero, de tres cuartos, fondo gris claro liso. Un solo personaje, el carpincho no aparece. Sin textos, sin logos, sin marcas."
+>
+> **2) Dos voces**, antes que las de los reels 14 y 15, con `generate_audio`, modelo `seed_audio`, `use_unlim: true`, `format: mp3`, `sample_rate: 44100`:
+> - **Voz de Carpi**: `speech_rate: -5`, medias `[{"role":"audio_references","value":"1cf8724b-88c8-4b5a-836c-2eb01dc473d1"}]`. Prompt: "Usá la voz de @Audio 1: voz masculina grave, tranquila y simpática, acento argentino rioplatense. Son 6 frases sueltas; hacé una pausa de un segundo y medio entre cada una. Texto: Con calma... y con Golf Craft Tres D. Vení, te muestro. // Con esto practico el plano del swing. Y con la rampa, el putt en el living: la bola vuelve sola. // Para la cancha, mi marcador y los tees, siempre a mano. // Y en casa... se respira golf. // Practico un rato todos los días... y va bajando. // ¿Viste? El swing se hace con calma."
+> - **Voz de Tito**: `speech_rate: 5`, sin medias. Prompt: "Voz masculina joven, aguda, ansiosa y graciosa de personaje de película animada, acento argentino rioplatense. Son 3 frases sueltas; hacé una pausa de un segundo y medio entre cada una. Texto: ¡Otra vez! Carpi, ¿cómo hacés para jugar así? // ¿Y el hándicap? // ¡Entró! ¡Entró!"
+>
+> **3) Videos:** cuando termine el del Reel 8, los que siguen son los 3 del especial; te paso los pedidos en un rato. Si el Reel 8 termina y todavía no te los pasé, seguí con el Reel 5 para no frenar la fila.
+>
+> Mostrame las 2 imágenes de Tito y pasame los job_id de todo.
+
+## Mensaje 2 para el chat (videos A, B y C)
+
+Se escribe cuando el dueño apruebe a Tito y estén las voces (cortadas por frase y subidas a Higgsfield).
