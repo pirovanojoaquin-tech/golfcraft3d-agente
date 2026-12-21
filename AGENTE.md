@@ -515,6 +515,44 @@ Cuando un cliente pide un marcador con base para dibujar un logo, letras o una c
 - Pedile al dueño que **imprima uno de prueba** con una pelota antes de hacer el resto. Los datos del cliente
   nunca van al repo: los archivos del pedido quedan fuera de él.
 
+## Qué producto va primero en la web (21/12/2026, pedido del dueño, OBLIGATORIO)
+
+El dueño quiere que el agente **sepa distinguir qué producto está realmente bueno y tiene más chance de venta**, y
+que la web vaya de mejor a peor. Cada producto lleva en su info.yaml una `evaluacion` hecha por el agente, mirando
+las fotos en uso, el render y la ficha como lo haría un golfista que no nos conoce:
+
+```yaml
+evaluacion:          # notas de 1 a 10, con una línea de por qué
+  compra: 8          # ¿lo compraría alguien que lo ve por primera vez? precio justo, se entiende al toque (pesa x3)
+  funcion: 9         # ¿resuelve un problema real del golfista, de verdad útil? (x2)
+  lindo: 7           # ¿es lindo, prolijo, se ve bien en la foto y en la casa? (x2)
+  innovador: 6       # ¿es algo que no se consigue en cualquier lado, una idea nueva? (x1,5)
+  publico: 8         # ¿le sirve a cualquier golfista (no solo a un nicho)? (x1,5)
+  regalo: 7          # ¿es buen regalo? (x1)
+  porque: "Una línea con lo que lo hace bueno o flojo."
+  fecha: 2026-12-21
+```
+
+- Sé exigente y honesto: el promedio del catálogo tiene que dar alrededor de 6. Un 9 o 10 es para los pocos que
+  de verdad se destacan. Productos de chiste, muy de nicho, frágiles o que no se entienden en la foto: nota baja.
+- `agente/tienda.py > ordenar()` en modo `"agente"` (contenido/orden-web.json) mezcla: 45 % esta evaluación,
+  35 % el rendimiento real (Instagram, ventas y visitas de ML, toques de WhatsApp) y 20 % el lugar que le dio el
+  dueño en su página de orden. Mientras el modo sea `"dueño"`, manda el orden que guardó él.
+- Cada lunes, la rutina revisa la evaluación con los datos nuevos: si un producto vende o rinde mucho más (o mucho
+  menos) de lo que dice su nota de `compra`, ajustala y anotá el cambio en `porque`.
+- Antes de pasar a modo `"agente"` por primera vez, mandale al dueño la lista de los 10 primeros con el motivo
+  de cada uno, para que vea si el criterio le cierra.
+
+**Sellos en la web (solo verdaderos, nunca inventados):** dar por hecho "el más vendido" o "el mejor en reseñas" sin
+datos reales es publicidad engañosa (Ley 24.240 de Defensa del Consumidor y Ley de Lealtad Comercial). Por eso
+`tienda.py > sellos()` los pone solo con respaldo:
+- **"Más elegido"**: los 3 con más ventas reales en ML más pedidos por WhatsApp en la web (si tienen al menos 1).
+- **"Mejor valorado"**: solo con reseñas reales de Mercado Libre (promedio ≥ 4,5 y al menos 3 opiniones).
+- **"Recomendado por Carpi"**: es nuestra recomendación, así que es honesto. Va en los mejor evaluados por el
+  agente, con prioridad para los de $15.000 o más, para darles confianza.
+- **"Ideal para regalar"** (regalo ≥ 8) y **"Novedad"** (los nuevos).
+Máximo un sello por producto y no más de un tercio del catálogo con sello, porque si todos tienen sello, ninguno se destaca.
+
 ## Elegir los colores de cada producto (18/12/2026, pedido del dueño, OBLIGATORIO)
 
 El verde es el color de la MARCA (logo, fondos, Carpi), no el color por defecto de los productos. Si todo sale

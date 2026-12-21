@@ -198,7 +198,7 @@ def productos(salida, previa=False):
             "grupo": info.get("variante_de") or slug, "variante": info.get("variante"),
         })
         con_promo(lista[-1], p if en_ml else {}, fila)
-    return ordenar(agrupar_variantes(lista))
+    return sellos(ordenar(agrupar_variantes(lista)))
 
 
 def rendimiento():
@@ -238,6 +238,52 @@ def rendimiento():
             if slug:
                 puntaje[slug] = puntaje.get(slug, 0) + 0.5 * n
     return puntaje
+
+
+def sellos(lista):
+    """Sellos de la web, solo verdaderos (AGENTE.md > "Qué producto va primero en la web"): un sello por producto
+    como máximo y no más de un tercio del catálogo visible. "Más elegido" y "Mejor valorado" necesitan datos reales."""
+    ruta = RAIZ / "contenido" / "metricas.json"
+    m = json.loads(ruta.read_text(encoding="utf-8")) if ruta.exists() else {}
+    ventas, resenas = {}, {}
+    for dia in (m.get("ml") or {}).values():          # foto semanal: se toma el máximo, nunca se suma de más
+        for slug, d in dia.items():
+            ventas[slug] = max(ventas.get(slug, 0), d.get("ventas", 0))
+            if d.get("resenas_n"):
+                resenas[slug] = (d.get("resenas_promedio", 0), d["resenas_n"])
+    toques = {}
+    for dia in ((m.get("web") or {}).get("dias") or {}).values():
+        for clave, n in (dia.get("totales") or {}).items():
+            if clave.startswith("wa-"):
+                toques[clave[3:]] = max(toques.get(clave[3:], 0), n)
+    visibles = [p for p in lista if not p.get("oculto")]
+    tope = max(1, len(visibles) // 3)
+    usados = 0
+
+    def poner(p, texto):
+        nonlocal usados
+        if usados < tope and not p.get("sello"):
+            p["sello"] = texto
+            usados += 1
+    elegidos = sorted((p for p in visibles if ventas.get(p["slug"], 0) + toques.get(p["slug"], 0) >= 1),
+                      key=lambda p: -(3 * ventas.get(p["slug"], 0) + toques.get(p["slug"], 0)))
+    for p in elegidos[:3]:
+        poner(p, "Más elegido")
+    for p in visibles:
+        prom, n = resenas.get(p["slug"], (0, 0))
+        if prom >= 4.5 and n >= 3:
+            poner(p, "Mejor valorado")
+    evaluados = [(evaluacion(p["slug"]), p) for p in visibles]
+    evaluados = sorted(((e, p) for e, p in evaluados if e is not None), key=lambda x: -x[0])
+    caros = [p for e, p in evaluados if p["precio_web"] >= 15000 and e >= 7][:3]
+    for p in caros + [p for e, p in evaluados if e >= 7.5][:2]:
+        poner(p, "Recomendado por Carpi")
+    for p in visibles:
+        ruta_i = RAIZ / "productos" / p["slug"] / "info.yaml"
+        ev = (yaml.safe_load(ruta_i.read_text(encoding="utf-8")) or {}).get("evaluacion") or {} if ruta_i.exists() else {}
+        if isinstance(ev.get("regalo"), (int, float)) and ev["regalo"] >= 8:
+            poner(p, "Ideal para regalar")
+    return lista
 
 
 def agrupar_variantes(lista):
