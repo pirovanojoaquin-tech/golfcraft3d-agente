@@ -714,32 +714,32 @@
       "codigo": 13,
       "estado": "publicado",
       "pack": 2,
-      "categoria": "MLA2550",
-      "categoria_nombre": "Golf > Palos y Sets > Maderas y Híbridos",
+      "categoria": "MLA1358",
+      "categoria_nombre": "Otros",
       "calculo": [
         {
           "pack": 1,
           "precio": 12600,
-          "comision": 5740,
+          "comision": 4676,
           "envio": 0,
           "filamento": 1488,
-          "ganancia": 5372
+          "ganancia": 6436
         },
         {
           "pack": 2,
           "precio": 25200,
-          "comision": 11704,
+          "comision": 10672,
           "envio": 0,
           "filamento": 2976,
-          "ganancia": 10520
+          "ganancia": 11552
         },
         {
           "pack": 3,
           "precio": 36000,
-          "comision": 15061,
+          "comision": 5760,
           "envio": 0,
           "filamento": 4464,
-          "ganancia": 16475
+          "ganancia": 25776
         },
         {
           "pack": 5,
@@ -761,17 +761,14 @@
       "referencia": null,
       "envio_estimado": [],
       "fecha": "2026-11-05",
-      "sha_fotos": "c56836c19308d574d453507ba9738d3192b9a49c",
-      "item_id": "MLA2274894393",
-      "link": "http://articulo.mercadolibre.com.ar/MLA-2274894393-soporte-de-plano-de-swing-golf-pack-x2-impreso-3d-verde-_JM",
-      "status_ml": "under_review",
-      "entrada": {
-        "pack": 1,
-        "item_id": "MLA4178264356",
-        "link": "http://articulo.mercadolibre.com.ar/MLA-4178264356-soporte-de-plano-de-swing-golf-impreso-3d-verde-_JM",
-        "precio": 12600,
-        "ganancia": 5372
-      }
+      "sha_fotos": "8a1dacbec8404b255f8fbed2c3a4444d99d2fc16",
+      "anteriores": [
+        "MLA2274894393",
+        "MLA4178264356"
+      ],
+      "item_id": "MLA2423292907",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-2423292907-soporte-de-plano-de-swing-golf-pack-x2-impreso-3d-_JM",
+      "status_ml": "paused"
     },
     "anillo-de-precision-para-el-putt": {
       "codigo": 14,
