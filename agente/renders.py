@@ -90,7 +90,8 @@ def main():
 
     principal = (info.get("colores") or ["verde"])[0]
     for vista, (ang, giro) in VISTAS_ML.items():
-        if not (salida / f"ml-{vista}.png").exists():
+        # el render completo rehace también estas vistas: si cambió el modelo o el color, las viejas quedan mal
+        if not a.solo_ml or not (salida / f"ml-{vista}.png").exists():
             render(stl, salida / f"ml-{vista}.png", principal, ang, giro, a.muestras)
     if a.solo_ml and info.get("medidas_mm"):
         return
