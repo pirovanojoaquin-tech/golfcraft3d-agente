@@ -3097,7 +3097,7 @@
     "imagenes": [
       "contenido/media/2026-12-21/historia-3.jpg"
     ],
-    "estado": "pendiente",
+    "estado": "publicado",
     "estilo": {
       "nombre": "collage·verde-nieve-dorado·rayas·sans",
       "temporada": "fiestas",
@@ -3119,7 +3119,9 @@
       "plantilla": "producto",
       "carpi": true,
       "atmosfera": "navideno"
-    }
+    },
+    "ig_media_id": "18401103157202348",
+    "publicado_en": "2026-12-21T20:43:45-03:00"
   },
   {
     "id": "2026-12-22-historia-1",
