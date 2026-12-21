@@ -3418,5 +3418,20 @@
     },
     "musica": "local-forecast",
     "voz": true
+  },
+  {
+    "id": "2026-12-25-reel",
+    "fecha": "2026-12-25",
+    "hora": "19:00",
+    "tipo": "REEL",
+    "producto": "portabebidas-bolsa-de-golf",
+    "imagenes": [
+      "contenido/media/2026-12-25/reel.mp4"
+    ],
+    "caption": "¿La lata se te calienta en la mano? 🏌️\n\nNavidad, cuarenta grados... y la lata se me calienta en la mano antes del brindis. Por eso uso el portalatas con forma de bolsa de golf. La agarrás del asa, no moja la mesa, y queda divino en el quincho. El swing se hace con calma.\n\nPortalatas bolsa de golf · Diseño original de CHurc, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf",
+    "estado": "pendiente",
+    "mascota": "carpi",
+    "fuente": "higgsfield",
+    "ambiente": "patio-navidad-verano"
   }
 ]

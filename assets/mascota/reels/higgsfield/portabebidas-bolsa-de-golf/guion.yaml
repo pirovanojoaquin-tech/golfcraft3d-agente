@@ -1,0 +1,35 @@
+id: 2026-12-25-reel
+salida: contenido/media/2026-12-25/reel.mp4
+ambiente: patio-navidad-verano
+voz: assets/mascota/reels/higgsfield/portabebidas-bolsa-de-golf/voz.mp3
+subtitulos: assets/mascota/reels/higgsfield/portabebidas-bolsa-de-golf/palabras.json
+voz_desde: 0
+edicion:
+  transiciones:
+  - corte
+escenas:
+- video: assets/mascota/reels/higgsfield/portabebidas-bolsa-de-golf/carpi-habla.mp4
+  desde: 0.0
+  dur: 6.0
+  texto: ¿La lata se te calienta en la mano?
+- imagen: productos/portabebidas-bolsa-de-golf/fotos/uso-1.jpg
+  dur: 3.3
+  mov: push_in
+  texto: Portalatas bolsa de golf
+- imagen: productos/portabebidas-bolsa-de-golf/fotos/uso-2.jpg
+  dur: 3.2
+  mov: push_in
+  texto: Para latas de 354 ml
+- video: assets/mascota/reels/higgsfield/portabebidas-bolsa-de-golf/carpi-habla.mp4
+  desde: 12.5
+  dur: 4.6
+cierre:
+  producto: portabebidas-bolsa-de-golf
+  png: azul.png
+  titulo: Portalatas bolsa de golf
+  sub: Diseño original de CHurc, con permiso
+  cta: Link en la bio
+  dur: 3.6
+fuente: Higgsfield, prueba de 3 días (Seedance 2.5, 720p, con la voz de Carpi como
+  referencia), reel 2 de contenido/reels-higgsfield/guiones.yaml. La voz es la del
+  propio video (sincronizada).

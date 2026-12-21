@@ -1,0 +1,278 @@
+[
+ {
+  "text": "Navidad,",
+  "start": 0.0,
+  "end": 0.8,
+  "type": "word"
+ },
+ {
+  "text": "cuarenta",
+  "start": 0.8,
+  "end": 1.6,
+  "type": "word"
+ },
+ {
+  "text": "grados...",
+  "start": 1.6,
+  "end": 2.56,
+  "type": "word"
+ },
+ {
+  "text": "y",
+  "start": 2.56,
+  "end": 3.1,
+  "type": "word"
+ },
+ {
+  "text": "la",
+  "start": 3.1,
+  "end": 3.22,
+  "type": "word"
+ },
+ {
+  "text": "lata",
+  "start": 3.22,
+  "end": 3.44,
+  "type": "word"
+ },
+ {
+  "text": "se",
+  "start": 3.44,
+  "end": 3.64,
+  "type": "word"
+ },
+ {
+  "text": "me",
+  "start": 3.64,
+  "end": 3.76,
+  "type": "word"
+ },
+ {
+  "text": "calienta",
+  "start": 3.76,
+  "end": 4.24,
+  "type": "word"
+ },
+ {
+  "text": "en",
+  "start": 4.24,
+  "end": 4.3,
+  "type": "word"
+ },
+ {
+  "text": "la",
+  "start": 4.3,
+  "end": 4.4,
+  "type": "word"
+ },
+ {
+  "text": "mano",
+  "start": 4.4,
+  "end": 4.64,
+  "type": "word"
+ },
+ {
+  "text": "antes",
+  "start": 4.64,
+  "end": 4.92,
+  "type": "word"
+ },
+ {
+  "text": "del",
+  "start": 4.92,
+  "end": 5.12,
+  "type": "word"
+ },
+ {
+  "text": "brindis.",
+  "start": 5.12,
+  "end": 5.68,
+  "type": "word"
+ },
+ {
+  "text": "Por",
+  "start": 5.68,
+  "end": 6.42,
+  "type": "word"
+ },
+ {
+  "text": "eso",
+  "start": 6.42,
+  "end": 6.6,
+  "type": "word"
+ },
+ {
+  "text": "uso",
+  "start": 6.6,
+  "end": 6.86,
+  "type": "word"
+ },
+ {
+  "text": "el",
+  "start": 6.86,
+  "end": 6.98,
+  "type": "word"
+ },
+ {
+  "text": "portalatas",
+  "start": 6.98,
+  "end": 7.58,
+  "type": "word"
+ },
+ {
+  "text": "con",
+  "start": 7.58,
+  "end": 7.84,
+  "type": "word"
+ },
+ {
+  "text": "forma",
+  "start": 7.84,
+  "end": 8.24,
+  "type": "word"
+ },
+ {
+  "text": "de",
+  "start": 8.24,
+  "end": 8.46,
+  "type": "word"
+ },
+ {
+  "text": "bolsa",
+  "start": 8.46,
+  "end": 8.82,
+  "type": "word"
+ },
+ {
+  "text": "de",
+  "start": 8.82,
+  "end": 8.94,
+  "type": "word"
+ },
+ {
+  "text": "golf.",
+  "start": 8.94,
+  "end": 9.24,
+  "type": "word"
+ },
+ {
+  "text": "La",
+  "start": 9.6,
+  "end": 10.12,
+  "type": "word"
+ },
+ {
+  "text": "agarrás",
+  "start": 10.12,
+  "end": 10.56,
+  "type": "word"
+ },
+ {
+  "text": "del",
+  "start": 10.56,
+  "end": 10.82,
+  "type": "word"
+ },
+ {
+  "text": "asa,",
+  "start": 10.82,
+  "end": 11.14,
+  "type": "word"
+ },
+ {
+  "text": "no",
+  "start": 11.42,
+  "end": 11.52,
+  "type": "word"
+ },
+ {
+  "text": "moja",
+  "start": 11.52,
+  "end": 11.78,
+  "type": "word"
+ },
+ {
+  "text": "la",
+  "start": 11.78,
+  "end": 11.92,
+  "type": "word"
+ },
+ {
+  "text": "mesa,",
+  "start": 11.92,
+  "end": 12.28,
+  "type": "word"
+ },
+ {
+  "text": "y",
+  "start": 12.28,
+  "end": 13.08,
+  "type": "word"
+ },
+ {
+  "text": "queda",
+  "start": 13.08,
+  "end": 13.32,
+  "type": "word"
+ },
+ {
+  "text": "divino",
+  "start": 13.32,
+  "end": 13.78,
+  "type": "word"
+ },
+ {
+  "text": "en",
+  "start": 13.78,
+  "end": 13.88,
+  "type": "word"
+ },
+ {
+  "text": "el",
+  "start": 13.88,
+  "end": 14.02,
+  "type": "word"
+ },
+ {
+  "text": "quincho.",
+  "start": 14.02,
+  "end": 14.8,
+  "type": "word"
+ },
+ {
+  "text": "El",
+  "start": 15.12,
+  "end": 15.2,
+  "type": "word"
+ },
+ {
+  "text": "swing",
+  "start": 15.2,
+  "end": 15.46,
+  "type": "word"
+ },
+ {
+  "text": "se",
+  "start": 15.46,
+  "end": 15.8,
+  "type": "word"
+ },
+ {
+  "text": "hace",
+  "start": 15.8,
+  "end": 15.96,
+  "type": "word"
+ },
+ {
+  "text": "con",
+  "start": 15.96,
+  "end": 16.18,
+  "type": "word"
+ },
+ {
+  "text": "calma.",
+  "start": 16.18,
+  "end": 16.7,
+  "type": "word"
+ }
+]
