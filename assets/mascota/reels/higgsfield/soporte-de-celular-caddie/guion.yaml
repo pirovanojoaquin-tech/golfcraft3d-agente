@@ -11,8 +11,8 @@ escenas:
 - video: assets/mascota/reels/higgsfield/soporte-de-celular-caddie/carpi-habla.mp4
   desde: 0.0
   hasta: 6.4
-  velocidad: 0.7
-  dur: 9.2
+  velocidad: 1.15
+  dur: 5.6
   texto: ¿Mirás tu swing con el celu en la mano?
 - video: assets/mascota/reels/higgsfield/soporte-de-celular-caddie/carpi-habla.mp4
   desde: 6.6
@@ -25,7 +25,7 @@ escenas:
   dur: 1.9
   mov: push_in
 - imagen: productos/soporte-de-celular-caddie/fotos/uso-3.jpg
-  dur: 1.7
+  dur: 1.3
   mov: push_in
   texto: Blanco, negro o rojo
 - video: assets/mascota/reels/higgsfield/soporte-de-celular-caddie/carpi-habla.mp4
