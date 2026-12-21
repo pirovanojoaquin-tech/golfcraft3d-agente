@@ -902,7 +902,14 @@
       ],
       "item_id": "MLA2423141379",
       "link": "http://articulo.mercadolibre.com.ar/MLA-2423141379-union-en-t-para-varillas-de-alineacion-golf-pack-x3-_JM",
-      "status_ml": "paused"
+      "status_ml": "paused",
+      "entrada": {
+        "pack": 1,
+        "item_id": "MLA2423204187",
+        "link": "http://articulo.mercadolibre.com.ar/MLA-2423204187-union-en-t-para-varillas-de-alineacion-golf-impreso-3d-_JM",
+        "precio": 7900,
+        "ganancia": 3060
+      }
     },
     "adaptador-de-varilla-para-el-grip": {
       "codigo": 16,
