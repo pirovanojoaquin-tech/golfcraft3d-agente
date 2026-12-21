@@ -761,6 +761,25 @@ El dueño tiene permiso de los autores de MakerWorld para **vender las impresion
 - Escenas nuevas en `escenas.py`: utilería de casa para `mesa > props` (`lapiz`, `birome`, `planta`, `lata`, `cartas`,
   `telefono` con foto en pantalla, `tee`) y la escena `pileta` (agua con ondas, azulejos, borde y sol).
 
+### Colección 40 (21/12/2026): 40 modelos más con permiso, 6 nuevos
+
+El dueño subió a la bóveda `Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip` (115 STL, carpetas
+"01 - …" a "40 - …"). Mismas reglas que la Colección Golf (STL solo en la bóveda y en `disenos/*/modelo-privado/`, sin 3D
+en la web, giro 360°, autor en la ficha). Los 40 ya los había publicado el dueño a mano en Instagram (jul-ago 2026, ver
+`contenido/ig-publicaciones.json`, `del_agente: false`); el permalink de cada uno queda en `info.yaml > ig_permalink`.
+- **6 nuevos** (`coleccion: golf-con-permiso-40`, `estreno_desde: 2027-01-04`, `orden_estreno` 1-6): hoyo de práctica con
+  bandera, valija para 6 pelotas, base de tee para pasto sintético x3, cápsula roscada para tees, escultura de golfista y
+  posavasos x4. Fichas, laminado, precio, tomas, giro, ML y portada con Carpi hechos.
+- **El zip no trae los autores:** `autor_original: PENDIENTE`, `espera_autor: true` y la descripción termina en "Diseño
+  original de PENDIENTE, con permiso.". **No se agendan ni se publican hasta tener el autor** (`planificar.py` rechaza un post
+  con autor PENDIENTE). Cuando llegue: completar `autor_original`, `autor`, `titulo_original`, `mencion` y la descripción
+  (info.yaml de `productos/` y `disenos/`), y `espera_autor: false`.
+- **Duplicados y en pausa** (con el motivo, en el panel y en la bóveda `Productos/Colección 40.md`): 21 casi iguales a
+  productos que ya tenemos; 13 en pausa (6 sin forma de saber cómo se arman, 5 que no pasan el filtro y 2 por marcas de
+  terceros: llavero con la silueta del logo del Masters y golfista con forma de figura de LEGO).
+- Vistas armadas (privadas, se rearman desde las piezas): ver `piezas_nota` de cada info.yaml. El hoyo usa la escena
+  `alfombra` con `agujero: [x, y, r]` (pasto recortado y pared de tierra) y `levantar_mm` negativo.
+
 ## Diseños propios (entrenamiento de golf)
 
 Objetivo: productos originales de GolfCraft3D, sin depender de licencias de terceros.

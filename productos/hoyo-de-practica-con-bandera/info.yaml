@@ -1,0 +1,256 @@
+nombre: Hoyo de práctica con bandera para el jardín
+descripcion: Copa de 11 cm para enterrar al ras en el pasto del jardín, con mástil de dos tramos (45 cm sobre el pasto)
+  y banderín. Se desarma para guardarlo. Diseño original de PENDIENTE, con permiso.
+personalizable: Color del banderín a elección; copa y mástil en blanco
+precio: 27700
+gramos: 217.7
+tiempo: 8 h 44 min
+colores:
+- rojo
+- amarillo
+- azul
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso-40
+diseno: hoyo-de-practica-con-bandera
+autor: PENDIENTE
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+mencion: Diseño original de PENDIENTE, con permiso.
+sin_3d: true
+printables_id: null
+url: null
+carpeta_zip: 03 - Hoyo con bandera desmontable
+piezas:
+- archivo: bandera.stl
+  ruta: disenos/hoyo-de-practica-con-bandera/modelo-privado/bandera-vista.stl
+  gramos: 28.9
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 03 - Hoyo con bandera desmontable/04
+    - Bandera.stl
+- archivo: copa.stl
+  ruta: disenos/hoyo-de-practica-con-bandera/modelo-privado/copa-vista.stl
+  gramos: 132.6
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 03 - Hoyo con bandera desmontable/03
+    - Copa.stl
+  color: blanco
+- archivo: mastil-a.stl
+  ruta: disenos/hoyo-de-practica-con-bandera/modelo-privado/mastil-vista.stl
+  gramos: 28.1
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 03 - Hoyo con bandera desmontable/01
+    - Mástil A.stl
+  color: blanco
+- archivo: mastil-b.stl
+  ruta: disenos/hoyo-de-practica-con-bandera/modelo-privado/mastil-vista.stl
+  gramos: 28.1
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 03 - Hoyo con bandera desmontable/02
+    - Mástil B.stl
+modelo_vista: disenos/hoyo-de-practica-con-bandera/modelo-privado/bandera-vista.stl
+piezas_nota: La ruta de cada pieza apunta a su versión ubicada para las fotos (mismas piezas, armadas); el mástil-vista
+  son los 2 tramos encastrados (el tramo B no suma otra vez a la foto). Los gramos son de las piezas tal como se imprimen.
+armado: '4 piezas a encastre, sin tornillos: la copa se entierra, el mástil va en 2 tramos (uno encastra en el centro
+  de la copa y el otro arriba) y el banderín en la punta.'
+escala: null
+reel: true
+ml_titulo: Hoyo De Golf Para Jardin Con Bandera Copa Practica Chipping
+problema: 'Practicar chips y putts en el jardín sin un hoyo de verdad: tirás a un tee o a una lata y nunca sabés si la
+  hubieras embocado.'
+palabra: CHIP
+categoria: entrenamiento
+ficha:
+  que_es: 'Un hoyo de golf de práctica para el jardín: copa para enterrar en el pasto, mástil de dos tramos y banderín.'
+  para_que_sirve: Tener un objetivo real en el jardín para practicar chips, approach y putts, con una bandera que se
+    ve de lejos. Para el golfista que practica en casa y para los chicos que arrancan; también regalo.
+  como_se_usa:
+  - Se hace un pozo en el pasto (pala o sacabocados) y se entierra la copa al ras.
+  - Se encastra un tramo del mástil en el centro de la copa y el otro tramo arriba.
+  - 'Se pone el banderín en la punta y a practicar: chips desde unos metros o putts cortos.'
+  - Para cortar el pasto o guardarlo, se sacan la bandera y el mástil; la copa puede quedar enterrada.
+  donde_y_cuando: En el jardín o el patio con pasto, todo el año; ideal en verano y vacaciones.
+  escenas:
+  - 'Toma baja en el jardín: la copa enterrada al ras, mástil blanco y banderín rojo, una pelota cerca del hoyo y el
+    pasto hasta el horizonte.'
+  - 'De más arriba: la pelota al borde de la copa enterrada, se ve el hoyo por dentro.'
+  - 'Detalle: la copa enterrada con dos pelotas alrededor y la base del mástil.'
+  errores_a_evitar:
+  - La copa apoyada arriba del pasto (va enterrada al ras).
+  - Mostrarlo adentro de la casa sobre una alfombra o un piso.
+  - Banderín verde sobre el pasto.
+  - Pelotas atravesando la copa o el mástil.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: 'Se entiende en una foto: hoyo enterrado con bandera y pelota al lado.'
+  publico: Golfista que practica en casa; chicos que arrancan; regalo.
+  ocasion: Verano y vacaciones; Navidad y Día del Padre.
+  colores_motivo: 'Banderín rojo primero: es el clásico del golf y se ve de lejos sobre el pasto; copa y mástil en blanco
+    fijo, como un hoyo de verdad.'
+uso_dificil_en_foto: false
+combinaciones:
+- nombre: Clásico
+  colores:
+    banderín: rojo
+    copa y mástil: blanco
+- nombre: Alta visibilidad
+  colores:
+    banderín: amarillo
+    copa y mástil: blanco
+- nombre: Azul
+  colores:
+    banderín: azul
+    copa y mástil: blanco
+portada_carpi:
+  titulo: Tu hoyo en el jardín
+  subtitulo: Copa, mástil y bandera
+  etiqueta: Entrená
+  temporada: verano
+listo_para_planificar: true
+espera_autor: true
+estreno_desde: '2027-01-04'
+orden_estreno: 1
+ig_permalink: https://www.instagram.com/p/DcO6B2Gmofa/
+giro_dir: productos/hoyo-de-practica-con-bandera/fotos/giro
+medidas_mm:
+  largo: 188
+  ancho: 114
+  alto: 562
+colores_png:
+- rojo
+- amarillo
+- azul
+- negro
+- blanco
+- verde
+tomas:
+- nombre: uso-1
+  escena: alfombra
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_alfombra_mm: 3000
+    putter: false
+    horizonte: true
+    cielo:
+    - 0.62
+    - 0.8
+    - 1.0
+    pelotas_sueltas:
+    - - 60
+      - -110
+    agujero:
+    - -37
+    - 0
+    - 57.8
+    levantar_mm: -110
+    fstop: 5
+    encuadre_mm:
+    - 15
+    - -20
+    - 215
+    - 250
+    - 240
+    - 470
+  color: rojo
+  angulo: 9
+  giro: 25
+  margen: 1.12
+- nombre: uso-2
+  escena: alfombra
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_alfombra_mm: 3000
+    putter: false
+    horizonte: true
+    desplazar:
+    - 0.2
+    - 0.1
+    pelotas_sueltas:
+    - - 42
+      - -25
+    - - -90
+      - -120
+    agujero:
+    - -37
+    - 0
+    - 57.8
+    levantar_mm: -110
+    fstop: 3.2
+    encuadre_mm:
+    - -30
+    - -30
+    - 40
+    - 260
+    - 220
+    - 110
+  color: amarillo
+  angulo: 38
+  giro: -30
+  margen: 1.0
+- nombre: uso-3
+  escena: alfombra
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_alfombra_mm: 3000
+    putter: false
+    horizonte: true
+    cielo:
+    - 0.66
+    - 0.82
+    - 1.0
+    desplazar:
+    - 0.35
+    - 0.3
+    pelotas_sueltas:
+    - - 70
+      - 60
+    - - -110
+      - -70
+    agujero:
+    - -37
+    - 0
+    - 57.8
+    levantar_mm: -110
+    fstop: 6
+    encuadre_mm:
+    - 15
+    - 0
+    - 215
+    - 260
+    - 260
+    - 470
+  color: azul
+  angulo: 16
+  giro: 150
+  margen: 1.2
+- nombre: colores
+  escena: alfombra
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_alfombra_mm: 3000
+    putter: false
+    horizonte: true
+    cielo:
+    - 0.62
+    - 0.8
+    - 1.0
+    pelotas_sueltas:
+    - - 60
+      - -110
+    agujero:
+    - -37
+    - 0
+    - 57.8
+    levantar_mm: -110
+    fstop: 6
+    encuadre_mm:
+    - 20
+    - 0
+    - 220
+    - 230
+    - 150
+    - 470
+  colores:
+  - rojo
+  - amarillo
+  - azul
+  angulo: 10
+  giro: 25
+  margen: 1.08

@@ -27,7 +27,7 @@ def coleccion():
     lista = []
     for info_yaml in PRODUCTOS.glob("*/info.yaml"):
         info = yaml.safe_load(info_yaml.read_text(encoding="utf-8"))
-        if info.get("coleccion") == "golf-con-permiso" and info.get("portada_carpi"):
+        if str(info.get("coleccion", "")).startswith("golf-con-permiso") and info.get("portada_carpi"):
             fecha = dt.date.fromisoformat(str(info["estreno_desde"])) + dt.timedelta(days=info["orden_estreno"] - 1)
             lista.append((fecha.isoformat(), info_yaml.parent.name, info))
     return sorted(lista)
