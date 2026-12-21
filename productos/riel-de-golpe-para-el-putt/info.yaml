@@ -50,5 +50,100 @@ combinaciones:
   colores:
     riel: negro
     marcas: amarillo
+uso_dificil_en_foto: false
 ficha:
-  colores_motivo: "Rojo primero: marca el camino del putter sobre la alfombra verde y se ve de lejos."
+  colores_motivo: 'Rojo primero: marca el camino del putter sobre la alfombra verde y se ve de lejos.'
+  que_es: Dos rieles paralelos unidos atrás, con marcas cada 5 cm, que forman un carril para el putter.
+  para_que_sirve: 'Te obliga a llevar el putter derecho atrás y adelante: si la cara se abre o se cierra, toca el
+    riel. Además las marcas miden el largo del backswing para dosificar la distancia. Para cualquier jugador que
+    pierde putts cortos.'
+  como_se_usa:
+  - Apoyás el riel sobre la alfombra o el green apuntando al hoyo, con la unión atrás.
+  - Ponés la bola entre los rieles, adelante, y la cabeza del putter detrás de la bola.
+  - Hacés el golpe sin tocar los rieles; usás las marcas para repetir el mismo backswing.
+  donde_y_cuando: En la alfombra de putt de casa o en el putting green, en la práctica.
+  escenas:
+  - 'Alfombra de putt en el living: el riel rojo con el putter entre los rieles y la bola adelante.'
+  - 'Desde atrás, bajo, mirando hacia el objetivo: los dos rieles como vías con la bola y el putter.'
+  - Desde arriba en diagonal sobre el green, con la bola y otra pelota más allá.
+  errores_a_evitar:
+  - Riel en una mesa o una repisa.
+  - Putter atravesando los rieles o cabeza más ancha que el carril.
+  - Riel verde sobre la alfombra.
+  publico: Golfista de cualquier nivel que practica putt; regalo práctico.
+  ocasion: Uso diario; Navidad y Día del Padre.
+tomas:  # 21/12/2026: no tenía fotos en uso (solo renders de estudio)
+- nombre: uso-1
+  escena: alfombra
+  color: rojo
+  angulo: 30
+  giro: -40
+  margen: 1.25
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_textura_mm: 1200
+    ancho_alfombra_mm: 700
+    piso: fondos/madera-clara.jpg
+    putter: false
+    pelotas_sueltas:
+    - [45, 2]
+    fstop: 3.2
+    props:
+    - tipo: putter
+      talon: [-35, -48, 0]
+      direccion: [0, 1]
+- nombre: uso-2
+  escena: alfombra
+  color: rojo
+  angulo: 16
+  giro: -90
+  margen: 1.15
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_textura_mm: 800
+    ancho_alfombra_mm: 3000
+    putter: false
+    pelotas_sueltas:
+    - [45, 2]
+    fstop: 2.8
+    props:
+    - tipo: putter
+      talon: [-35, -48, 0]
+      direccion: [0, 1]
+    horizonte: true
+    cielo: [0.74, 0.83, 0.95]
+- nombre: uso-3
+  escena: alfombra
+  color: rojo
+  angulo: 55
+  giro: 30
+  margen: 1.3
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_textura_mm: 1200
+    ancho_alfombra_mm: 700
+    piso: fondos/madera-oscura.jpg
+    putter: false
+    pelotas_sueltas:
+    - [45, 2]
+    - [260, 120]
+    fstop: 4
+    props:
+    - tipo: putter
+      talon: [-35, -48, 0]
+      direccion: [0, 1]
+- nombre: colores
+  escena: alfombra
+  colores: [rojo, blanco, negro]
+  angulo: 40
+  giro: -30
+  margen: 1.4
+  tam: [1200, 460]
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_textura_mm: 1200
+    ancho_alfombra_mm: 3000
+    putter: false
+    pelotas_sueltas:
+    - [45, 2]
+    fstop: 5
