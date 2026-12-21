@@ -331,6 +331,8 @@ def generar(salida, previa=False):
                 .replace("{{ANIO}}", time.strftime("%Y")))
     (salida / "index.html").write_text(html, encoding="utf-8")
     (salida / ".nojekyll").write_text("")
+    from . import web_basicos  # privacidad, términos, arrepentimiento, 404, robots, sitemap, íconos, imagen para compartir
+    web_basicos.generar(salida)
     print(f"Tienda: {len(datos)} productos ({sum(1 for d in datos if d['ml'])} en Mercado Libre) -> {salida}")
 
 
