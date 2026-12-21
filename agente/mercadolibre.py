@@ -1168,10 +1168,44 @@ def diagnostico():
         print("  atributos:", [(a["id"], a.get("value_name")) for a in it.get("attributes") or []])
 
 
+def moderaciones():
+    """Por qué están frenados los avisos que no están activos (solo lee). Prueba las rutas de moderación de ML y
+    muestra estado, categoría, atributos y la categoría que sugiere ML hoy, para compararlas."""
+    estado = cargar()
+    uid = estado["user_id"]
+    for slug, etiqueta, item_id, n in avisos_publicados(estado):
+        try:
+            it = api("GET", f"/items/{item_id}")
+        except ErrorML as e:
+            print(f"{slug} {etiqueta}: {e}")
+            continue
+        malo = it.get("status") != "active"
+        print(f"{'!!' if malo else 'ok'} {slug} {etiqueta} {item_id} [{it.get('status')} {it.get('sub_status')}] "
+              f"{it.get('category_id')} {it.get('domain_id')} | {it.get('title')} | modificado {it.get('last_updated')}")
+        if not malo:
+            continue
+        print("   tags:", it.get("tags"), "| fotos:", len(it.get("pictures") or []),
+              "| variantes:", len(it.get("variations") or []))
+        print("   atributos:", [(a["id"], a.get("value_name")) for a in it.get("attributes") or [] if a.get("value_name")])
+        for ruta, params in ((f"/moderations/last_moderation/{item_id}-ITM", None),
+                             (f"/moderations/last_moderation/{item_id}", None),
+                             (f"/moderations/infractions/{uid}", {"related_item_id": item_id})):
+            try:
+                print(f"   {ruta.split('/')[2]}:", json.dumps(api("GET", ruta, params=params), ensure_ascii=False)[:1800])
+            except ErrorML as e:
+                print(f"   {ruta.split('/')[2]}: {e}")
+        try:
+            sug = api("GET", f"/sites/{CFG['sitio']}/domain_discovery/search", auth=False,
+                      params={"q": it.get("title"), "limit": 4})
+            print("   ML sugiere:", [(c.get("category_id"), c.get("category_name"), c.get("domain_name")) for c in sug])
+        except ErrorML as e:
+            print("   sugerencias:", e)
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for c in ("pendientes", "aprobaciones", "revisar", "link", "diagnostico", "titulos", "reporte", "calidad", "mejorar_calidad", "mayoristas_todos"):
+    for c in ("pendientes", "aprobaciones", "revisar", "link", "diagnostico", "titulos", "reporte", "calidad", "mejorar_calidad", "mayoristas_todos", "moderaciones"):
         sub.add_parser(c)
     for c in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada", "fotos", "pausar"):
         sub.add_parser(c).add_argument("slug")
@@ -1191,7 +1225,7 @@ def main():
     elif a.cmd == "diagnostico":
         diagnostico()
     elif a.cmd in ("pendientes", "aprobaciones", "revisar", "titulos", "reporte", "calidad", "mejorar_calidad",
-                   "mayoristas_todos"):
+                   "mayoristas_todos", "moderaciones"):
         globals()[a.cmd]()
     elif a.cmd == "entrada" and a.slug == "todos":
         for slug in [s for s, p in cargar()["productos"].items() if p.get("estado") == "publicado"]:
