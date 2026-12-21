@@ -1,0 +1,231 @@
+nombre: Cápsula roscada para tees y marcadores
+descripcion: Frasco de 7,5 cm con tapa a rosca y textura antideslizante para guardar juntos los tees, el marcador y el
+  arreglapiques. Va en la bolsa o en el escritorio. Diseño original de PENDIENTE, con permiso.
+personalizable: Color a elección (10 colores de PLA)
+precio: 12600
+gramos: 92.5
+tiempo: 4 h 09 min
+colores:
+- negro
+- rojo
+- blanco
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso-40
+diseno: capsula-roscada-para-tees
+autor: PENDIENTE
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+mencion: Diseño original de PENDIENTE, con permiso.
+sin_3d: true
+printables_id: null
+url: null
+carpeta_zip: 37 - Cápsula roscada para tees
+piezas:
+- archivo: cuerpo.stl
+  ruta: disenos/capsula-roscada-para-tees/modelo-privado/vista.stl
+  gramos: 55.0
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 37 - Cápsula roscada para tees/01
+    - Cuerpo.stl
+- archivo: tapa.stl
+  ruta: disenos/capsula-roscada-para-tees/modelo-privado/vista.stl
+  gramos: 37.5
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 37 - Cápsula roscada para tees/02
+    - Tapa.stl
+modelo_vista: disenos/capsula-roscada-para-tees/modelo-privado/vista.stl
+piezas_nota: vista.stl = cuerpo con la tapa enroscada; vista-abierta.stl = cuerpo con la tapa al costado (mismas piezas).
+  Los gramos son de las piezas tal como se imprimen.
+armado: '2 piezas: cuerpo y tapa a rosca.'
+escala: null
+reel: false
+ml_titulo: Porta Tees Golf Frasco Con Tapa Rosca Marcador Arreglapiques
+problema: Los tees, el marcador y el arreglapiques sueltos en el bolsillo de la bolsa se pierden entre todo lo demás.
+palabra: TEES
+categoria: accesorio
+ficha:
+  que_es: Un frasco chico de plástico con tapa a rosca y textura de agarre, para los accesorios chicos del golf.
+  para_que_sirve: Tener juntos y a mano los tees, los marcadores y el arreglapiques, en la bolsa o en el escritorio,
+    sin que se desparramen.
+  como_se_usa:
+  - Se desenrosca la tapa.
+  - Se guardan adentro los tees, el marcador y el arreglapiques.
+  - Se enrosca la tapa y va al bolsillo de la bolsa.
+  donde_y_cuando: En la bolsa de golf o en el escritorio, antes y después de jugar.
+  escenas:
+  - Cerrada sobre una mesa de madera con unos tees y una pelota al lado.
+  - 'Abierta: la tapa al costado y tees asomando del frasco.'
+  - Detalle de la textura de agarre de cerca, con tees y pelota.
+  errores_a_evitar:
+  - Tees atravesando el frasco o la tapa.
+  - Mostrarla vacía y abierta sin nada al lado.
+  - Ponerla en el green.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Abierta con los tees se entiende.
+  publico: Golfista habitual; regalo chico.
+  ocasion: Todo el año; amigo invisible.
+  colores_motivo: 'Negro primero: la textura se ve elegante y los tees de madera resaltan al lado; rojo para regalar
+    en las fiestas.'
+uso_dificil_en_foto: false
+combinaciones:
+- nombre: Clásico
+  colores:
+    cápsula: negro
+- nombre: Fiestas
+  colores:
+    cápsula: rojo
+- nombre: Pelota
+  colores:
+    cápsula: blanco
+portada_carpi:
+  titulo: Todo chico, todo junto
+  subtitulo: Tees, marcador y arreglapiques
+  etiqueta: Orden
+  temporada: verano
+listo_para_planificar: true
+espera_autor: true
+estreno_desde: '2027-01-04'
+orden_estreno: 4
+ig_permalink: https://www.instagram.com/p/DbKIJkBjWBC/
+giro_dir: productos/capsula-roscada-para-tees/fotos/giro
+medidas_mm:
+  largo: 75
+  ancho: 75
+  alto: 74
+colores_png:
+- negro
+- rojo
+- blanco
+- azul
+- verde
+- amarillo
+tomas:
+- nombre: uso-1
+  escena: mesa
+  modelo: disenos/capsula-roscada-para-tees/modelo-privado/vista-abierta.stl
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#E6B8A2'
+    luces: false
+    fstop: 3.5
+    props:
+    - &id001
+      tipo: tee
+      desde:
+      - -20
+      - -60
+      - 5
+      hacia:
+      - 30
+      - -75
+      - 5
+    - &id002
+      tipo: tee
+      desde:
+      - -40
+      - -75
+      - 5
+      hacia:
+      - -5
+      - -110
+      - 5
+      color: '#C62828'
+    - &id003
+      tipo: tee
+      desde:
+      - 10
+      - -95
+      - 5
+      hacia:
+      - 60
+      - -105
+      - 5
+      color: '#F2C200'
+    - tipo: pelota
+      pos:
+      - -130
+      - -40
+  color: negro
+  angulo: 42
+  giro: -15
+  margen: 1.2
+- nombre: uso-2
+  escena: mesa
+  params:
+    textura: fondos/terrazo-claro.jpg
+    pared: '#EFE6D8'
+    luces: false
+    fstop: 3.0
+    props:
+    - tipo: tee
+      desde:
+      - -15
+      - -55
+      - 5
+      hacia:
+      - 35
+      - -70
+      - 5
+    - tipo: tee
+      desde:
+      - 30
+      - -45
+      - 5
+      hacia:
+      - 60
+      - -85
+      - 5
+      color: '#F2F2F2'
+    - tipo: pelota
+      pos:
+      - -70
+      - -30
+  color: rojo
+  angulo: 26
+  giro: -20
+  margen: 1.6
+- nombre: uso-3
+  escena: mesa
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#1E3A2C'
+    luces: true
+    fstop: 2.4
+    props:
+    - tipo: pelota
+      pos:
+      - -70
+      - 30
+    - tipo: tee
+      desde:
+      - -10
+      - -55
+      - 5
+      hacia:
+      - 40
+      - -60
+      - 5
+  color: blanco
+  angulo: 14
+  giro: 35
+  margen: 1.5
+- nombre: colores
+  escena: mesa
+  modelo: disenos/capsula-roscada-para-tees/modelo-privado/vista-abierta.stl
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#E9DCC7'
+    luces: false
+    fstop: 3.5
+    props:
+    - *id001
+    - *id002
+    - *id003
+  colores:
+  - negro
+  - rojo
+  - blanco
+  angulo: 42
+  giro: -15
+  margen: 1.2
