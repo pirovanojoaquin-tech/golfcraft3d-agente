@@ -193,9 +193,12 @@ def productos(salida, previa=False):
             "medidas": [round(medidas[k]) for k in ("largo", "ancho", "alto") if medidas.get(k)],
             "navideno": any(k in slug for k in NAVIDENOS),
             "personalizable": "nombre" in slug or "inicial" in slug,
+            # variantes (21/12/2026, pedido del dueño): el mismo producto en otro tamaño es UNA publicación con
+            # selector ("Compacto" / "Grande"). En info.yaml: variante_de: <slug principal>, variante: "Grande".
+            "grupo": info.get("variante_de") or slug, "variante": info.get("variante"),
         })
         con_promo(lista[-1], p if en_ml else {}, fila)
-    return ordenar(lista)
+    return ordenar(agrupar_variantes(lista))
 
 
 def rendimiento():
@@ -237,23 +240,75 @@ def rendimiento():
     return puntaje
 
 
+def agrupar_variantes(lista):
+    """Junta los tamaños de un mismo producto: todos llevan `variantes` [{slug, nombre, precio_web}] y solo el
+    principal (el del grupo) se ve en el catálogo y el hero; los demás quedan `oculto` (se llega con el selector)."""
+    grupos = {}
+    for p in lista:
+        grupos.setdefault(p["grupo"], []).append(p)
+    for g, ps in grupos.items():
+        if len(ps) < 2:
+            continue
+        ps.sort(key=lambda p: p["precio_web"])
+        vs = [{"slug": p["slug"], "nombre": p["variante"] or p["nombre"], "precio_web": p["precio_web"]} for p in ps]
+        principal = next((p for p in ps if p["slug"] == g), ps[0])
+        for p in ps:
+            p["variantes"] = vs
+            p["oculto"] = p is not principal
+    return lista
+
+
+ORDEN = RAIZ / "contenido" / "orden-web.json"
+
+
+def evaluacion(slug):
+    """Criterio del agente (AGENTE.md > "Qué producto va primero en la web"): `evaluacion` en info.yaml, notas
+    de 1 a 10. Devuelve el promedio ponderado (0-10) o None si todavía no se evaluó."""
+    ruta = RAIZ / "productos" / slug / "info.yaml"
+    if not ruta.exists():
+        return None
+    ev = (yaml.safe_load(ruta.read_text(encoding="utf-8")) or {}).get("evaluacion") or {}
+    pesos = {"compra": 3, "funcion": 2, "lindo": 2, "innovador": 1.5, "publico": 1.5, "regalo": 1}
+    notas = {k: float(ev[k]) for k in pesos if isinstance(ev.get(k), (int, float))}
+    if not notas:
+        return None
+    return sum(notas[k] * pesos[k] for k in notas) / sum(pesos[k] for k in notas)
+
+
 def ordenar(lista):
-    """Orden de la web: primero los que eligió el dueño (config.yaml > tienda > primero, en ese orden); después el
-    resto de mejor a peor según `rendimiento()`. Los productos nuevos sin datos van al medio (puntaje de la mediana)
-    para que se vean. Nunca dos seguidos del mismo color principal (solo se reacomoda la parte automática)."""
+    """Orden de la web (contenido/orden-web.json, que guarda la página "Orden de la tienda" del dueño):
+    - modo "dueño": exactamente el orden que guardó el dueño; lo que no está en su lista va después, de mejor a peor.
+    - modo "agente": el agente decide con su criterio. Puntaje = 45 % evaluación del agente (`evaluacion` en
+      info.yaml: compra, función, lindo, innovador, público, regalo) + 35 % rendimiento real (Instagram, ML, web)
+      + 20 % el lugar que le dio el dueño. Se usa cuando todo el catálogo está en la web y evaluado.
+    Sin archivo: `tienda.primero` de config.yaml y después el rendimiento.
+    Nunca dos seguidos del mismo color principal en la parte automática."""
     import statistics as st
-    primero = [s for s in ((CONFIG.get("tienda") or {}).get("primero") or [])]
+    visibles = [p for p in lista if not p.get("oculto")]
+    ocultos = [p for p in lista if p.get("oculto")]
+    cfg = json.loads(ORDEN.read_text(encoding="utf-8")) if ORDEN.exists() else {}
+    modo = cfg.get("modo", "dueño")
+    del_duenio = [s for s in (cfg.get("slugs") or (CONFIG.get("tienda") or {}).get("primero") or [])]
     pts = rendimiento()
     medio = st.median(pts.values()) if pts else 0
-    for p in lista:
+    for p in visibles:
         p["puntaje"] = round(pts.get(p["slug"], medio), 3)
-    elegidos = sorted((p for p in lista if p["slug"] in primero), key=lambda p: primero.index(p["slug"]))
-    resto = [p for p in lista if p["slug"] not in primero]
+    if modo == "agente":
+        maxr = max([p["puntaje"] for p in visibles] + [1])
+        n = max(len(del_duenio), 1)
+        def total(p):
+            ev = evaluacion(p["slug"])
+            ev = 5.0 if ev is None else ev
+            lugar = 1 - del_duenio.index(p["slug"]) / n if p["slug"] in del_duenio else 0.3
+            return 0.45 * ev / 10 + 0.35 * p["puntaje"] / maxr + 0.20 * lugar
+        for p in visibles:
+            p["puntaje_agente"] = round(total(p), 4)
+        visibles.sort(key=lambda p: -p["puntaje_agente"])
+        return sin_seguidos(visibles) + ocultos
+    elegidos = sorted((p for p in visibles if p["slug"] in del_duenio), key=lambda p: del_duenio.index(p["slug"]))
+    resto = [p for p in visibles if p["slug"] not in del_duenio]
     resto.sort(key=lambda x: (-x["puntaje"], x["ml"] is None, not x.get("promo"), x["nombre"]))
-    orden = list(elegidos)
-    for p in sin_seguidos(resto, previo=(elegidos[-1] if elegidos else None)):
-        orden.append(p)
-    return orden
+    return elegidos + sin_seguidos(resto, previo=(elegidos[-1] if elegidos else None)) + ocultos
 
 
 def sin_seguidos(lista, previo=None):
@@ -294,7 +349,7 @@ def heroe(lista, temporada_clave, cuantos=8):
     def puntaje(p):
         return ((p["navideno"] and temporada_clave == "navidad") * 100 + bool(p["problema"]) * 20 + bool(p["modelo"]) * 12
                 + (p["categoria"] == "Entrenamiento") * 6 + p["en_uso"] * 3 + bool(p["ml"]) * 2 + p["destacado"] * 4)
-    candidatos = [p for p in lista if p["colores"] and (p["problema"] or p["modelo"] or p["destacado"])
+    candidatos = [p for p in lista if not p.get("oculto") and p["colores"] and (p["problema"] or p["modelo"] or p["destacado"])
                   and (temporada_clave == "navidad" or not p["navideno"])]
     candidatos.sort(key=lambda p: (-puntaje(p), -p["precio_web"]))
     navidad, utiles, palabras = [], [], set()

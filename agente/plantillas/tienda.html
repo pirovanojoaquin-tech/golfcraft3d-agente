@@ -425,6 +425,7 @@ body.en-hero .flotante { opacity: 0; pointer-events: none; transform: translateY
         </div>
       </div>
       <aside class="panel anim" style="--i:2" aria-label="Opciones de compra">
+        <div class="grupo" id="g-tamano" hidden><h2>Tamaño</h2><div class="opciones" id="p-tamano" role="radiogroup" aria-label="Tamaño"></div></div>
         <div class="grupo"><h2>Color <span id="p-color-nombre"></span></h2><div class="puntos-color" id="p-colores" role="radiogroup" aria-label="Color"></div></div>
         <div class="grupo"><h2>Cantidad</h2><div class="opciones" id="p-cantidad" role="radiogroup" aria-label="Cantidad"></div></div>
         <div class="total"><div><small id="p-unidad"></small><s id="p-antes"></s><strong id="p-total"></strong></div></div>
@@ -542,7 +543,7 @@ function precioUnidad(p, cant) {
 // ---------- slides del hero ----------
 const porSlug = Object.fromEntries(PRODUCTOS.map(p => [p.slug, p]));
 let slides = EXTRA.heroe.map(s => porSlug[s]).filter(Boolean);
-if (!slides.length) slides = PRODUCTOS.slice(0, 6);
+if (!slides.length) slides = PRODUCTOS.filter(p => !p.oculto).slice(0, 6);
 const fondoDe = i => FONDOS[i % FONDOS.length];
 let actual = -1, estado = { color: null, cant: 1 };
 
@@ -653,6 +654,8 @@ function actualizarPanel() {
   $("#p-wa span").textContent = `Pedir por ${POR}`;
 }
 function armarPanel(p) {
+  $("#g-tamano").hidden = !p.variantes;
+  $("#p-tamano").innerHTML = (p.variantes || []).map(v => `<button type="button" role="radio" aria-checked="${v.slug === p.slug}" class="${v.slug === p.slug ? "activo" : ""}" data-slug="${esc(v.slug)}">${esc(v.nombre)}<small>${plata(precioUnidad(porSlug[v.slug] || p, 1).unidad)}</small></button>`).join("");
   $("#p-colores").innerHTML = p.colores.map(c => `<button type="button" role="radio" aria-checked="${c.nombre === estado.color}" class="${c.nombre === estado.color ? "activo" : ""}"
     style="background:${c.hex}" data-color="${c.nombre}" aria-label="${c.nombre}" title="${c.nombre}"></button>`).join("");
   const cants = [1, ...MAYOR.map(([c]) => c)];
@@ -674,6 +677,10 @@ $("#p-colores").addEventListener("click", e => {
   estado.color = b.dataset.color;
   document.querySelectorAll("#p-colores button").forEach(x => { x.classList.toggle("activo", x === b); x.setAttribute("aria-checked", x === b); });
   pintar(slides[actual], estado.color); actualizarPanel(); pausar();
+});
+$("#p-tamano").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b || !porSlug[b.dataset.slug] || b.dataset.slug === slides[actual].slug) return;
+  const i = actual; slides[i] = porSlug[b.dataset.slug]; actual = -1; ir(i, 1); pausar();
 });
 $("#p-cantidad").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
@@ -785,7 +792,7 @@ const frases = EXTRA.promo ? [EXTRA.promo.frase, ...EXTRA.temporada.cinta] : EXT
 $("#cinta").innerHTML = [...frases, ...frases].map(f => `<span>${esc(f)}</span>`).join("");
 
 // ---------- catálogo (tarjetas de colores) ----------
-const categorias = ["Todos", ...new Set(PRODUCTOS.map(p => p.categoria))];
+const categorias = ["Todos", ...new Set(PRODUCTOS.filter(p => !p.oculto).map(p => p.categoria))];
 $("#filtros").innerHTML = categorias.map((c, i) => `<button type="button" class="${i ? "" : "activo"}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
 $("#filtros").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
@@ -793,7 +800,7 @@ $("#filtros").addEventListener("click", e => {
   document.querySelectorAll(".carta").forEach(t => t.classList.toggle("oculta", b.dataset.c !== "Todos" && t.dataset.c !== b.dataset.c));
   $("#vacio").classList.toggle("visible", !document.querySelector(".carta:not(.oculta)"));
 });
-$("#menu").innerHTML = PRODUCTOS.map((p, i) => {
+$("#menu").innerHTML = PRODUCTOS.filter(p => !p.oculto).map((p, i) => {
   const f = FONDOS[(i + 1) % FONDOS.length];
   const u = precioUnidad(p, 1);
   const etiquetaPromo = u.unidad < u.lista ? `-${Math.round((1 - u.unidad / u.lista) * 100)}%` : (p.promo?.etiqueta && p.ml ? `${p.promo.etiqueta} en ML` : "");
@@ -804,7 +811,7 @@ $("#menu").innerHTML = PRODUCTOS.map((p, i) => {
   return `<button type="button" class="carta" data-c="${esc(p.categoria)}" data-slug="${p.slug}" style="--c:${f.fondo};--t:${f.tinte}" aria-label="Ver ${esc(p.nombre)}">
     <div class="foto"><div class="insignias">${ins}</div>${img}</div>
     <div class="cuerpo"><h3>${esc(p.nombre)}</h3><p>${esc(p.problema || p.descripcion)}</p>
-      <div class="pie"><span class="precio">${u.unidad < u.lista ? `<s>${plata(u.lista)}</s>` : ""}${plata(u.unidad)}<small>${p.ml ? "También en Mercado Libre" : "A pedido · " + p.colores.length + " colores"}</small></span>
+      <div class="pie"><span class="precio">${u.unidad < u.lista ? `<s>${plata(u.lista)}</s>` : ""}${p.variantes ? "Desde " : ""}${plata(p.variantes ? Math.min(...p.variantes.map(v => precioUnidad(porSlug[v.slug] || p, 1).unidad)) : u.unidad)}<small>${p.variantes ? p.variantes.length + " tamaños · " : ""}${p.ml ? "También en Mercado Libre" : "A pedido · " + p.colores.length + " colores"}</small></span>
       <span class="mini-colores">${p.colores.slice(0, 5).map(c => `<i style="background:${c.hex}"></i>`).join("")}</span></div></div>
     <span class="ver" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button>`;
 }).join("");
