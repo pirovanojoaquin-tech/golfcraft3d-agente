@@ -1,0 +1,265 @@
+nombre: Valija para 6 pelotas de golf
+descripcion: Valija rígida de 16 × 11 × 6,4 cm con tapa, bisagra y dos broches, y 6 alojamientos para pelotas de golf.
+  Para llevarlas en la bolsa o el auto, o regalarlas armadas. Diseño original de PENDIENTE, con permiso.
+personalizable: Color de la valija a elección; broches en blanco
+precio: 21700
+gramos: 167.7
+tiempo: 5 h 02 min
+colores:
+- negro
+- azul
+- rojo
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso-40
+diseno: valija-para-6-pelotas-de-golf
+autor: PENDIENTE
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+mencion: Diseño original de PENDIENTE, con permiso.
+sin_3d: true
+printables_id: null
+url: null
+carpeta_zip: 34 - Valija para pelotas
+piezas:
+- archivo: cuerpo.stl
+  ruta: disenos/valija-para-6-pelotas-de-golf/modelo-privado/vista.stl
+  gramos: 104.4
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 34 - Valija para pelotas/04 - Cuerpo.stl
+- archivo: tapa.stl
+  ruta: disenos/valija-para-6-pelotas-de-golf/modelo-privado/vista.stl
+  gramos: 58.0
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 34 - Valija para pelotas/03 - Tapa.stl
+- archivo: broche-a.stl
+  ruta: disenos/valija-para-6-pelotas-de-golf/modelo-privado/broches-vista.stl
+  gramos: 2.6
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 34 - Valija para pelotas/01 - Broche
+    A.stl
+  color: blanco
+- archivo: broche-b.stl
+  ruta: disenos/valija-para-6-pelotas-de-golf/modelo-privado/broches-vista.stl
+  gramos: 2.7
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 34 - Valija para pelotas/02 - Broche
+    B.stl
+modelo_vista: disenos/valija-para-6-pelotas-de-golf/modelo-privado/vista.stl
+piezas_nota: vista.stl = cuerpo + tapa cerrados (mismas piezas, armadas); vista-abierta.stl = con la tapa abierta; broches-vista.stl
+  = los 2 broches en su lugar. Los gramos son de las piezas tal como se imprimen.
+armado: '4 piezas: cuerpo, tapa (bisagra a encastre) y 2 broches de cierre.'
+escala: null
+reel: false
+ml_titulo: Estuche Valija Para 6 Pelotas De Golf Rigido Con Broches
+problema: Las pelotas nuevas sueltas en la bolsa o en el auto se golpean, se pierden y nunca sabés cuántas te quedan.
+palabra: BOLAS
+categoria: accesorio
+ficha:
+  que_es: Una valija chica y rígida, con tapa y dos broches, que lleva 6 pelotas de golf en sus alojamientos.
+  para_que_sirve: Llevar las pelotas nuevas ordenadas y protegidas en la bolsa, el auto o el locker, y regalar pelotas
+    con una presentación que después sigue sirviendo.
+  como_se_usa:
+  - Se abren los dos broches y se levanta la tapa.
+  - Se pone una pelota en cada uno de los 6 alojamientos.
+  - Se cierra la tapa y se trabán los broches; va al bolsillo de la bolsa o a la guantera.
+  donde_y_cuando: En la bolsa de golf, el auto o el escritorio; antes de salir a jugar o como regalo.
+  escenas:
+  - Abierta sobre una mesa de madera con las 6 pelotas en sus alojamientos.
+  - Cerrada con los broches, sobre la mesa al lado de unas pelotas y tees.
+  - 'Abierta de más arriba: detalle de los alojamientos con las pelotas.'
+  errores_a_evitar:
+  - Mostrarla abierta y vacía.
+  - Pelotas flotando o atravesando la valija.
+  - Ponerla en el green o en el pasto.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Abierta con las 6 pelotas se entiende en un segundo.
+  publico: Golfista habitual; regalo para el que juega.
+  ocasion: Todo el año; Navidad, Reyes y Día del Padre.
+  colores_motivo: 'Negro primero: parece un estuche de verdad, elegante en la bolsa y las pelotas blancas resaltan adentro;
+    broches blancos de contraste.'
+uso_dificil_en_foto: false
+combinaciones:
+- nombre: Clásico
+  colores:
+    valija: negro
+    broches: blanco
+- nombre: Azul
+  colores:
+    valija: azul
+    broches: blanco
+- nombre: Fiestas
+  colores:
+    valija: rojo
+    broches: blanco
+portada_carpi:
+  titulo: Tus 6 pelotas, a salvo
+  subtitulo: Valija rígida con broches
+  etiqueta: Regalo
+  temporada: fiestas
+listo_para_planificar: true
+espera_autor: true
+estreno_desde: '2027-01-04'
+orden_estreno: 2
+ig_permalink: https://www.instagram.com/p/DbKFVMhDbki/
+giro_dir: productos/valija-para-6-pelotas-de-golf/fotos/giro
+medidas_mm:
+  largo: 160
+  ancho: 118
+  alto: 64
+colores_png:
+- negro
+- azul
+- rojo
+- blanco
+- verde
+- amarillo
+tomas:
+- nombre: uso-1
+  escena: mesa
+  modelo: disenos/valija-para-6-pelotas-de-golf/modelo-privado/vista-abierta.stl
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#E9DCC7'
+    luces: false
+    fstop: 3.0
+    props: &id001
+    - tipo: pelota
+      pos:
+      - -50
+      - 4.7
+      - 18.2
+    - tipo: pelota
+      pos:
+      - 0
+      - 4.7
+      - 18.2
+    - tipo: pelota
+      pos:
+      - 50
+      - 4.7
+      - 18.2
+    - tipo: pelota
+      pos:
+      - -50
+      - 51.7
+      - 16.1
+    - tipo: pelota
+      pos:
+      - 0
+      - 51.7
+      - 16.1
+    - tipo: pelota
+      pos:
+      - 50
+      - 51.7
+      - 16.1
+    - tipo: tee
+      desde:
+      - 120
+      - 110
+      - 5
+      hacia:
+      - 160
+      - 80
+      - 5
+  color: negro
+  angulo: 38
+  giro: 200
+  margen: 1.15
+- nombre: uso-2
+  escena: mesa
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#7A1F22'
+    luces: true
+    fstop: 2.8
+    props:
+    - tipo: pelota
+      pos:
+      - 120
+      - 70
+    - tipo: pelota
+      pos:
+      - 150
+      - 25
+    - tipo: tee
+      desde:
+      - -120
+      - 90
+      - 5
+      hacia:
+      - -150
+      - 50
+      - 5
+    - tipo: tee
+      desde:
+      - -110
+      - 110
+      - 5
+      hacia:
+      - -130
+      - 150
+      - 5
+      color: '#C62828'
+  color: azul
+  angulo: 24
+  giro: 205
+  margen: 1.25
+- nombre: uso-3
+  escena: mesa
+  modelo: disenos/valija-para-6-pelotas-de-golf/modelo-privado/vista-abierta.stl
+  params:
+    textura: fondos/terrazo-claro.jpg
+    pared: '#EFE6D8'
+    luces: false
+    fstop: 4.0
+    props:
+    - tipo: pelota
+      pos:
+      - -50
+      - 4.7
+      - 18.2
+    - tipo: pelota
+      pos:
+      - 0
+      - 4.7
+      - 18.2
+    - tipo: pelota
+      pos:
+      - 50
+      - 4.7
+      - 18.2
+    - tipo: pelota
+      pos:
+      - -50
+      - 51.7
+      - 16.1
+    - tipo: pelota
+      pos:
+      - 0
+      - 51.7
+      - 16.1
+    - tipo: pelota
+      pos:
+      - 50
+      - 51.7
+      - 16.1
+  color: rojo
+  angulo: 62
+  giro: 185
+  margen: 1.05
+- nombre: colores
+  escena: mesa
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#E9DCC7'
+    luces: false
+    fstop: 3.0
+    props: *id001
+  colores:
+  - negro
+  - azul
+  - rojo
+  angulo: 38
+  giro: 200
+  margen: 1.15
+  modelo: disenos/valija-para-6-pelotas-de-golf/modelo-privado/vista-abierta.stl

@@ -1,0 +1,174 @@
+nombre: Escultura de golfista low poly
+descripcion: Figura de 13 cm de un golfista en el final del swing, con estilo facetado (low poly) y base redonda con
+  pelotas. Para el escritorio, la biblioteca o para regalar. Diseño original de PENDIENTE, con permiso.
+personalizable: Color a elección (10 colores de PLA)
+precio: 8100
+gramos: 54.4
+tiempo: 2 h 28 min
+colores:
+- blanco
+- negro
+- gris
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso-40
+diseno: escultura-de-golfista
+autor: PENDIENTE
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+mencion: Diseño original de PENDIENTE, con permiso.
+sin_3d: true
+printables_id: null
+url: null
+carpeta_zip: 38 - Escultura de golfista
+piezas:
+- archivo: escultura.stl
+  ruta: disenos/escultura-de-golfista/modelo-privado/escultura.stl
+  gramos: 54.4
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 38 - Escultura de golfista.stl
+armado: Una sola pieza.
+escala: null
+reel: false
+ml_titulo: Escultura Golfista Low Poly Figura Decoracion Escritorio Regalo
+problema: El escritorio o la biblioteca del golfista no tienen nada que hable de su pasión, y los trofeos genéricos no
+  dicen nada.
+palabra: SWING
+categoria: decoracion
+ficha:
+  que_es: Una figura decorativa de un golfista en el final del swing, facetada, sobre una base redonda.
+  para_que_sirve: Decorar el escritorio, la biblioteca o la oficina de un golfista; regalo para el que ya tiene de todo.
+  como_se_usa:
+  - Se apoya en el escritorio, un estante o la biblioteca.
+  - 'Listo: no lleva armado.'
+  donde_y_cuando: En la casa o la oficina, todo el año; regalo de cumpleaños, Navidad o Día del Padre.
+  escenas:
+  - En una repisa de madera con libros y una planta atrás.
+  - Sobre el escritorio al lado de una lapicera y una pelota.
+  - Detalle de cerca del final del swing, de costado.
+  errores_a_evitar:
+  - Mostrarla en el green o en el pasto.
+  - 'Escala falsa: tiene 13 cm, al lado de objetos reales.'
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: 'Es decoración: se entiende en una repisa.'
+  publico: Regalo para golfistas.
+  ocasion: Navidad, cumpleaños y Día del Padre.
+  colores_motivo: 'Blanco primero: parece porcelana y las facetas se leen mejor con la luz; negro para un escritorio
+    moderno.'
+uso_dificil_en_foto: false
+combinaciones:
+- nombre: Porcelana
+  colores:
+    escultura: blanco
+- nombre: Moderno
+  colores:
+    escultura: negro
+- nombre: Piedra
+  colores:
+    escultura: gris
+portada_carpi:
+  titulo: El swing, en tu escritorio
+  subtitulo: Escultura facetada de 13 cm
+  etiqueta: Regalo
+  temporada: fiestas
+listo_para_planificar: true
+espera_autor: true
+estreno_desde: '2027-01-04'
+orden_estreno: 5
+ig_permalink: https://www.instagram.com/p/DbLmRbrFt7k/
+giro_dir: productos/escultura-de-golfista/fotos/giro
+medidas_mm:
+  largo: 121
+  ancho: 109
+  alto: 132
+colores_png:
+- blanco
+- negro
+- gris
+- rojo
+- azul
+- verde
+tomas:
+- nombre: uso-1
+  escena: mesa
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#EFE6D8'
+    luces: false
+    fstop: 3.2
+    props:
+    - tipo: birome
+      desde:
+      - -120
+      - -30
+      - 4
+      hacia:
+      - -60
+      - -70
+      - 4
+    - tipo: pelota
+      pos:
+      - 115
+      - -15
+  color: blanco
+  angulo: 10
+  giro: 30
+  margen: 1.25
+- nombre: uso-2
+  escena: mesa
+  params:
+    textura: fondos/terrazo-claro.jpg
+    pared: '#1E3A2C'
+    luces: true
+    fstop: 2.6
+    props:
+    - tipo: lapiz
+      desde:
+      - 80
+      - -60
+      - 4
+      hacia:
+      - 150
+      - -20
+      - 4
+    - tipo: pelota
+      pos:
+      - -110
+      - 50
+  color: negro
+  angulo: 14
+  giro: -40
+  margen: 1.3
+- nombre: uso-3
+  escena: mesa
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#E6B8A2'
+    luces: false
+    fstop: 2.8
+    encuadre_mm:
+    - 0
+    - 0
+    - 95
+    - 120
+    - 100
+    - 75
+  color: gris
+  angulo: 15
+  giro: 70
+  margen: 1.05
+- nombre: colores
+  escena: mesa
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#EFE6D8'
+    luces: false
+    fstop: 3.2
+  colores:
+  - blanco
+  - negro
+  - gris
+  angulo: 10
+  giro: 30
+  margen: 1.2

@@ -1,0 +1,14 @@
+nombre: Valija para 6 pelotas de golf
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+estado: listo
+producto: productos/valija-para-6-pelotas-de-golf
+carpeta_zip: 34 - Valija para pelotas
+archivos: 'Privados: en la bóveda (Modelos con permiso/Colección 40/) y en modelo-privado/ solo en local (no se suben
+  al repo público).'
+piezas:
+- cuerpo.stl
+- tapa.stl
+- broche-a.stl
+- broche-b.stl
