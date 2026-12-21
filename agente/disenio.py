@@ -840,7 +840,7 @@ def _portada_revista(foto, titulo, subtitulo, etiqueta, extras):
     if etiqueta:
         _etiqueta(d, (60, alto_foto - 90), etiqueta)
     titulo = _titulo_txt(titulo)
-    W = _ancho_txt(960, 640)
+    W = _ancho_txt(960, 560)  # con Carpi: la mano llega a x≈620
     f_tit = ajustar_titulo(d, titulo, W, 270, 110, minimo=50, interlineado=1.0)
     y = texto_bloque(d, (60, alto_foto + 46), titulo, f_tit, c["texto"], W, 1.0)
     if subtitulo:
