@@ -512,6 +512,24 @@ def mundo(color=(0.9, 0.88, 0.85), fuerza=0.35):
     bg.inputs["Strength"].default_value = fuerza
 
 
+def cielo_de_fondo(color):
+    """Lo que ve la cámara detrás de todo (cielo de día afuera) sin cambiar la luz de la escena: solo los rayos de
+    cámara ven `color`; el resto sigue iluminando con el mundo de antes (21/12/2026)."""
+    arbol = bpy.context.scene.world.node_tree
+    n, l = arbol.nodes, arbol.links
+    salida = n["World Output"]
+    luz = salida.inputs["Surface"].links[0].from_socket
+    cielo = n.new("ShaderNodeBackground")
+    cielo.inputs["Color"].default_value = (*color, 1)
+    cielo.inputs["Strength"].default_value = 1.0
+    camino = n.new("ShaderNodeLightPath")
+    mezcla = n.new("ShaderNodeMixShader")
+    l.new(camino.outputs["Is Camera Ray"], mezcla.inputs["Fac"])
+    l.new(luz, mezcla.inputs[1])
+    l.new(cielo.outputs["Background"], mezcla.inputs[2])
+    l.new(mezcla.outputs["Shader"], salida.inputs["Surface"])
+
+
 def caja_redondeada(nombre, tam, material, radio=1.5, ubicacion=(0, 0, 0)):
     bpy.ops.mesh.primitive_cube_add(size=1, location=ubicacion)
     o = bpy.context.active_object
@@ -992,9 +1010,161 @@ def telefono(pos, rot, mm, tam=(75, 160, 8), pantalla="fondos/green-bajo.jpg", n
     return _rotar(objs, rot, pos, mm)
 
 
+def varilla(desde, hacia, mm, color="#F2F2F2", diam=9.5, nombre="Varilla"):
+    """Varilla de alineación (mm) de fibra, de `desde` a `hacia`, con las puntas redondeadas (21/12/2026)."""
+    L = (Vector(hacia) - Vector(desde)).length
+    r = diam / 2
+    perfil = [(0, 0.3 * r), (0.4 * r, 0.8 * r), (r, r), (L - r, r), (L - 0.4 * r, 0.8 * r), (L, 0.3 * r)]
+    o = revolucion(nombre, [(d * mm, q * mm) for d, q in perfil], liso(color, 0.35), Vector(desde) * mm,
+                   Vector(hacia) * mm, lados=32)
+    o["grupo"] = nombre
+    return [o]
+
+
+def fibron(desde, hacia, mm, color="#1A1A1A", nombre="Fibron"):
+    """Fibrón indeleble (mm): `desde` = el fondo, `hacia` = la punta (cónica, de 1,4 mm)."""
+    L = (Vector(hacia) - Vector(desde)).length
+    eje = (Vector(hacia) - Vector(desde)).normalized()
+    cuerpo = revolucion(nombre, [(0, 6.0 * mm), ((L - 16) * mm, 6.0 * mm), ((L - 9) * mm, 3.2 * mm),
+                                 ((L - 5) * mm, 1.6 * mm), (L * mm, 0.7 * mm)], liso("#E9E9E6", 0.4),
+                        Vector(desde) * mm, Vector(hacia) * mm, lados=32)
+    tapa = revolucion(nombre + "Fondo", [(0, 6.2 * mm), (22 * mm, 6.2 * mm)], liso(color, 0.35),
+                      Vector(desde) * mm, (Vector(desde) + eje * 22) * mm, lados=32)
+    for o in (cuerpo, tapa):
+        o["grupo"] = nombre
+    return [cuerpo, tapa]
+
+
+def palo(desde, hacia, mm, r_grip=(13.8, 10.8), largo=860, piso_z=0.0, grip="#1C1C1C", nombre="Palo"):
+    """Putter acostado (mm): `desde` = el centro de la punta del grip, `hacia` = un punto hacia la cabeza.
+    Grip de goma de 270 mm (radio r_grip[0] en la punta a r_grip[1]), varilla de acero y una paleta apoyada en
+    el piso (`piso_z`) al final, con la cara hacia arriba. Para productos que van en el grip (21/12/2026)."""
+    a = Vector(desde)
+    eje = (Vector(hacia) - a).normalized()
+    g = revolucion(nombre + "Grip", [(0, (r_grip[0] - 0.6) * mm), (0.6 * mm, r_grip[0] * mm),
+                                     (270 * mm, r_grip[1] * mm), (276 * mm, 8.0 * mm)],
+                   liso(grip, 0.75), a * mm, (a + eje * 276) * mm, lados=48)
+    fin = a + eje * (largo - 40)
+    v = revolucion(nombre + "Var", [(0, 7.6 * mm), ((largo - 316) * mm, 4.6 * mm)], metal("#D5D8DC", 0.12),
+                   (a + eje * 276) * mm, fin * mm, lados=24)
+    lado = Vector((-eje.y, eje.x, 0)).normalized()
+    cab = caja_redondeada(nombre + "Cab", (24 * mm, 100 * mm, 18 * mm), metal("#9EA3A8", 0.3), 3 * mm, (0, 0, 0))
+    centro = Vector((fin.x, fin.y, piso_z + 9)) + lado * 38
+    cab.data.transform(Matrix.Translation(centro * mm) @ Matrix.Rotation(math.atan2(eje.y, eje.x), 4, "Z"))
+    cuello = revolucion(nombre + "Cuello", [(0, 4.6 * mm), (1, 4.6 * mm)], metal("#D5D8DC", 0.12),
+                        fin * mm, Vector((fin.x, fin.y, piso_z + 14)) * mm, lados=16)
+    for o in (g, v, cab, cuello):
+        o["grupo"] = nombre
+    return [g, v, cab, cuello]
+
+
+def anillo_joya(pos, mm, r=9.5, nombre="Anillo", rot=(0, 0, 0)):
+    """Anillo de oro con una piedra (mm), `pos` = centro, acostado (rot en grados)."""
+    bpy.ops.mesh.primitive_torus_add(major_radius=r * mm, minor_radius=1.2 * mm, location=(0, 0, 0),
+                                     major_segments=64, minor_segments=16)
+    aro = bpy.context.active_object
+    aro.name = nombre
+    bpy.ops.object.shade_smooth()
+    aro.data.materials.append(metal("#E0B44C", 0.18))
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=2.4 * mm, location=(0, r * mm, 2.2 * mm))
+    piedra = bpy.context.active_object
+    piedra.name = nombre + "Piedra"
+    m = bpy.data.materials.new("Piedra")
+    m.use_nodes = True
+    pb = m.node_tree.nodes["Principled BSDF"]
+    pb.inputs["Base Color"].default_value = (0.95, 0.97, 1.0, 1)
+    pb.inputs["Roughness"].default_value = 0.02
+    pb.inputs["Transmission Weight" if "Transmission Weight" in pb.inputs else "Transmission"].default_value = 1.0
+    pb.inputs["IOR"].default_value = 2.4
+    piedra.data.materials.append(m)
+    M = Matrix.Translation(Vector(pos) * mm) @ Euler([math.radians(x) for x in rot]).to_matrix().to_4x4()
+    for o in (aro, piedra):
+        o.data.transform(M)
+        o["grupo"] = nombre
+    return [aro, piedra]
+
+
+def orientar_producto(obj, rotar=None, pieza=None):
+    """Gira el producto (grados XYZ) y/o deja una sola pieza suelta del STL (`pieza` = índice de izquierda a
+    derecha en X, ej: un tee del pack de 8) y lo vuelve a centrar y apoyar en z = 0 (21/12/2026)."""
+    if rotar is None and pieza is None:
+        return
+    import bmesh
+    if pieza is not None:
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        bm.verts.ensure_lookup_table()
+        vistos, islas = set(), []
+        for v in bm.verts:
+            if v.index in vistos:
+                continue
+            pila, isla = [v], []
+            vistos.add(v.index)
+            while pila:
+                a = pila.pop()
+                isla.append(a)
+                for e in a.link_edges:
+                    b = e.other_vert(a)
+                    if b.index not in vistos:
+                        vistos.add(b.index)
+                        pila.append(b)
+            islas.append(isla)
+        # una pieza puede venir en varias cáscaras superpuestas (ej: la copa y el cuerpo de un tee): se juntan las
+        # islas cuyo centro en X está a menos de 6 mm de la anterior
+        islas.sort(key=lambda i: sum(v.co.x for v in i) / len(i))
+        piezas, ultimo = [], None
+        for isla in islas:
+            x = sum(v.co.x for v in isla) / len(isla)
+            if ultimo is None or x - ultimo > 6 * obj["escala"]:
+                piezas.append([])
+            piezas[-1] += isla
+            ultimo = x
+        quedan = set(piezas[pieza])
+        bmesh.ops.delete(bm, geom=[v for v in bm.verts if v not in quedan], context="VERTS")
+        bm.to_mesh(obj.data)
+        bm.free()
+    if rotar:
+        obj.data.transform(Euler([math.radians(a) for a in rotar]).to_matrix().to_4x4())
+    pts = [v.co for v in obj.data.vertices]
+    mn = Vector([min(p[i] for p in pts) for i in range(3)])
+    mx = Vector([max(p[i] for p in pts) for i in range(3)])
+    obj.data.transform(Matrix.Translation(-Vector(((mn.x + mx.x) / 2, (mn.y + mx.y) / 2, mn.z))))
+    obj.data.update()
+    bpy.context.view_layer.update()
+
+
 def utileria(p, mm, k=0):
     """Objetos de casa/escritorio para `mesa > props` (tipos nuevos del 18/12/2026)."""
     t = p["tipo"]
+    if t == "varilla":
+        return varilla(p["desde"], p["hacia"], mm, p.get("color", "#F2F2F2"), p.get("diam", 9.5), f"Varilla{k}")
+    if t == "fibron":
+        return fibron(p["desde"], p["hacia"], mm, p.get("color", "#1A1A1A"), f"Fibron{k}")
+    if t == "palo":
+        return palo(p["desde"], p["hacia"], mm, tuple(p.get("r_grip", (13.8, 10.8))), p.get("largo", 860),
+                    p.get("piso_z", 0.0), p.get("color", "#1C1C1C"), f"Palo{k}")
+    if t == "putter":
+        partes = putter_parado(p["talon"], p.get("direccion", (1, 0)), mm, p.get("largo", 520))
+        for o in partes:
+            o["grupo"] = f"Putter{k}"
+        return partes
+    if t == "anillo":
+        return anillo_joya(p["pos"], mm, p.get("r", 9.5), f"Anillo{k}", p.get("rot", (0, 0, 0)))
+    if t == "pelota":
+        pos = p["pos"]
+        centro = (pos[0], pos[1], 21.4 + (pos[2] if len(pos) > 2 else 0))
+        bola = pelota(centro, mm, f"P{k}")
+        if not p.get("linea"):
+            return [bola]
+        # línea de fibrón alrededor de la bola (21/12/2026, marcador de línea): aro fino pegado a la superficie
+        bpy.ops.mesh.primitive_torus_add(major_radius=21.0 * mm, minor_radius=0.6 * mm, major_segments=96,
+                                         minor_segments=8, location=Vector(centro) * mm,
+                                         rotation=(math.radians(90), 0, math.radians(p.get("giro_linea", 0))))
+        aro = bpy.context.active_object
+        aro.name = f"P{k}Linea"
+        aro.data.materials.append(liso("#151515", 0.5))
+        bola["grupo"] = aro["grupo"] = f"P{k}"
+        return [bola, aro]
     if t == "lapiz":
         return lapiz(p["desde"], p["hacia"], mm, p.get("color", "#E8B417"), f"Lapiz{k}")
     if t == "birome":
@@ -1017,11 +1187,19 @@ def utileria(p, mm, k=0):
 
 def alfombra(obj, textura="fondos/hoyo-cenital.jpg", ancho_textura_mm=1500, desplazar=(0.0, 0.0), piso=None,
              ancho_alfombra_mm=600, putter=True, pelotas_sueltas=((-260, -160),), giro_producto=0, hoyo=None,
-             fstop=4.0, encuadre_mm=None):
+             fstop=4.0, encuadre_mm=None, props=(), levantar_mm=0, rotar_producto=None, pieza_producto=None,
+             encuadrar=(), horizonte=False, cielo=None):
     """Producto apoyado sobre una alfombra de putt (pasto sintético de una foto cenital real, a escala) en el piso
-    de madera de un living, con un putter y pelotas. `putter`: el putter sacando la pelota del frente del producto."""
+    de madera de un living, con un putter y pelotas. `putter`: el putter sacando la pelota del frente del producto.
+    Desde el 21/12/2026: `props` (utilería de `utileria()`: varilla, palo, putter, pelota, tee, telefono...),
+    `levantar_mm` (el producto sube o, en negativo, se clava en el pasto) y `rotar_producto` / `pieza_producto`
+    (ver orientar_producto)."""
     import os
     mm = obj["escala"]
+    orientar_producto(obj, rotar_producto, pieza_producto)
+    if levantar_mm:
+        obj.data.transform(Matrix.Translation((0, 0, levantar_mm * mm)))
+        obj.data.update()
     if giro_producto:
         obj.data.transform(Matrix.Rotation(math.radians(giro_producto), 4, "Z"))
         obj.data.update()
@@ -1040,6 +1218,11 @@ def alfombra(obj, textura="fondos/hoyo-cenital.jpg", ancho_textura_mm=1500, desp
         suelo = plano("Piso", 4000 * mm, 4000 * mm, foto_material(os.path.join(raiz, piso), 1400, 4000, 0.5),
                       (0, 0, 0), (0, 0, 0))
         visibles.append(suelo)
+    if horizonte:   # pasto que sigue hasta lejos (tomas bajas al aire libre): sin esto se ve el fondo gris
+        lejos = plano("PisoLejos", 40000 * mm, 40000 * mm,
+                      foto_material(os.path.join(raiz, textura), ancho_textura_mm, 40000, 0.9, desplazar=desplazar),
+                      (0, 0, -0.5 * mm), (0, 0, 0))
+        visibles.append(lejos)
     encuadre = [obj]
     for k, (x, y, *z) in enumerate(pelotas_sueltas or []):   # [x, y] o [x, y, z]: z = altura del apoyo (ej: un canal)
         b = pelota((x, y, 21.4 + (z[0] if z else 0)), mm, f"Suelta{k}")
@@ -1049,6 +1232,13 @@ def alfombra(obj, textura="fondos/hoyo-cenital.jpg", ancho_textura_mm=1500, desp
         partes = putter_parado((tx, ty, 0), (1, 0.15), mm)
         visibles += partes
         encuadre.append(partes[0])
+    for k, p in enumerate(props or []):
+        extra = utileria(p, mm, k)
+        if extra is None:
+            raise ValueError(f"alfombra: utilería desconocida {p['tipo']}")
+        visibles += extra
+    for nombre in encuadrar:
+        encuadre += [o for o in visibles if o.name.startswith(nombre)]
     if encuadre_mm:
         encuadre = [caja_encuadre(encuadre_mm, mm)]
     f = (mm * 234) ** 2
@@ -1056,6 +1246,8 @@ def alfombra(obj, textura="fondos/hoyo-cenital.jpg", ancho_textura_mm=1500, desp
     luz_area("Relleno", (700 * mm, -900 * mm, 400 * mm), 300 * f, 1200 * mm, (0, 0, 0))
     luz_area("Contra", (300 * mm, 900 * mm, 500 * mm), 500 * f, 400 * mm, (0, 0, 0))
     mundo((0.95, 0.9, 0.84), 0.3)
+    if cielo:
+        cielo_de_fondo(cielo)
     obj["dof"] = fstop
     obj["ancla"] = (0, 0, 0)
     return encuadre, visibles
@@ -1063,11 +1255,12 @@ def alfombra(obj, textura="fondos/hoyo-cenital.jpg", ancho_textura_mm=1500, desp
 
 def mesa(obj, textura="fondos/madera-oscura.jpg", ancho_textura_mm=900, desplazar=(0.0, 0.0), pared="#1E3A2C",
          props=(), luces=True, fstop=2.8, giro_producto=0, levantar_mm=0, rama=None, luz=1.0, encuadrar=(),
-         encuadre_mm=None, fondo_mm=900):
+         encuadre_mm=None, fondo_mm=900, rotar_producto=None, pieza_producto=None):
     """Producto sobre una mesa o repisa de madera (foto real como textura) contra una pared, con adornos 3D de
     fiestas (`props`: [{tipo: regalo|esfera|pelota|vela, pos: [x, y, z], ...}]) y lucecitas desenfocadas atrás."""
     import os
     mm = obj["escala"]
+    orientar_producto(obj, rotar_producto, pieza_producto)
     if giro_producto:
         obj.data.transform(Matrix.Rotation(math.radians(giro_producto), 4, "Z"))
         obj.data.update()
@@ -1095,7 +1288,7 @@ def mesa(obj, textura="fondos/madera-oscura.jpg", ancho_textura_mm=900, desplaza
                                            Vector((pos[0], pos[1], z + p.get("r", 30))) * mm,
                                            Vector((pos[0], pos[1], z + p.get("r", 30) + p.get("hilo", 60))) * mm, lados=6))
         elif t == "pelota":
-            visibles.append(pelota((pos[0], pos[1], 21.4 + (pos[2] if len(pos) > 2 else 0)), mm, f"P{k}"))
+            visibles += utileria(p, mm, k)
         elif t == "rama":
             visibles += rama_pino(p["desde"], p["hacia"], mm, p.get("aguja", 22), semilla=k + 1)
         elif (extra := utileria(p, mm, k)) is not None:
