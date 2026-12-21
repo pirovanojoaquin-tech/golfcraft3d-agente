@@ -48,5 +48,111 @@ combinaciones:
   colores:
     cuerpo: negro
     logo: amarillo
+uso_dificil_en_foto: false
 ficha:
-  colores_motivo: "Rojo primero: se clava en el pasto del range y tiene que verse en el swing; el verde no se veía."
+  colores_motivo: 'Rojo primero: se clava en el pasto del range y tiene que verse en el swing; el verde no se veía.'
+  que_es: Una base plana con dos tubos inclinados a 45° y 55° donde se calza una varilla de alineación.
+  para_que_sirve: Marca el plano del swing con una varilla inclinada al ángulo justo, en alfombras o tapetes donde
+    no se puede clavar nada. Si en el swing tocás la varilla o pasás muy lejos, saliste del plano. Para el que practica
+    el swing en el driving o en casa.
+  como_se_usa:
+  - Apoyás la base detrás de la bola, apuntando al objetivo.
+  - Calzás la varilla en el tubo de 45° (hierros) o en el de 55° (wedges y hierros cortos).
+  - Hacés el swing por debajo de la varilla sin tocarla.
+  donde_y_cuando: En la alfombra del driving range, en el tapete de práctica de casa o en el pasto, durante la práctica.
+  escenas:
+  - 'Alfombra de práctica: el soporte rojo con la varilla blanca puesta a 55° y la bola adelante.'
+  - 'Detalle de cerca: la varilla entrando en el tubo y los ángulos grabados en la base.'
+  - Desde atrás del jugador, la varilla a 45° marcando el plano con la bola.
+  errores_a_evitar:
+  - El soporte sin varilla (no se entiende).
+  - La varilla atravesando el soporte o fuera del tubo.
+  - Soporte verde sobre la alfombra verde.
+  - En una mesa o repisa.
+  publico: Golfista que trabaja el swing en la práctica; regalo para el que entrena en casa.
+  ocasion: Uso en cada práctica; Navidad y Día del Padre.
+tomas:  # 21/12/2026: no tenía fotos en uso (solo renders de estudio)
+- nombre: uso-1
+  escena: alfombra
+  color: rojo
+  angulo: 18
+  giro: -60
+  margen: 1.15
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_textura_mm: 1100
+    ancho_alfombra_mm: 3000
+    putter: false
+    pelotas_sueltas:
+    - [-260, -140]
+    fstop: 3.5
+    props:
+    - tipo: varilla
+      desde: [24, -2.9, 2.9]
+      hacia: [24, 630, 908]
+    encuadre_mm: [-60, 120, 120, 380, 340, 260]
+    horizonte: true
+    cielo: [0.74, 0.83, 0.95]
+- nombre: uso-2
+  escena: alfombra
+  color: rojo
+  angulo: 24
+  giro: -25
+  margen: 1.15
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_textura_mm: 800
+    ancho_alfombra_mm: 3000
+    putter: false
+    pelotas_sueltas: []
+    fstop: 2.4
+    props:
+    - tipo: varilla
+      desde: [24, -2.9, 2.9]
+      hacia: [24, 630, 908]
+    encuadre_mm: [0, 15, 30, 130, 100, 70]
+    horizonte: true
+    cielo: [0.74, 0.83, 0.95]
+- nombre: uso-3
+  escena: alfombra
+  color: rojo
+  angulo: 12
+  giro: -100
+  margen: 1.15
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_textura_mm: 1100
+    ancho_alfombra_mm: 3000
+    putter: false
+    pelotas_sueltas:
+    - [-200, -120]
+    fstop: 3.5
+    props:
+    - tipo: varilla
+      desde: [-24, -3.5, 3.5]
+      hacia: [-24, 760, 767]
+      color: '#E8742A'
+    encuadre_mm: [-60, 200, 200, 400, 500, 420]
+    horizonte: true
+    cielo: [0.74, 0.83, 0.95]
+- nombre: colores
+  escena: alfombra
+  colores: [rojo, negro, amarillo]
+  angulo: 22
+  giro: -35
+  margen: 1.2
+  tam: [1200, 460]
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_textura_mm: 1100
+    ancho_alfombra_mm: 3000
+    putter: false
+    pelotas_sueltas: []
+    fstop: 4
+    props:
+    - tipo: varilla
+      desde: [24, -2.9, 2.9]
+      hacia: [24, 630, 908]
+    encuadre_mm: [0, 10, 30, 160, 90, 60]
+    horizonte: true
+    cielo: [0.74, 0.83, 0.95]
