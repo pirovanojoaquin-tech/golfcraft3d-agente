@@ -31,6 +31,7 @@ colores_png:
 - blanco
 - amarillo
 en_uso:
+  color: azul
   foto: {id: gcZcCqpGEw0, nombre: gorra-beige}
   escena: gorra
   params: {para_foto: true}
