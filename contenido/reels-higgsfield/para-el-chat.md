@@ -100,3 +100,9 @@ Reglas para todos los videos: vertical, luz linda y cálida, cámara suave, esti
 - ID del producto: `8613f6c3-5bdc-4220-9bab-d27ad9d35b3d`
 - Texto de la voz: "El putt no se entrena en la cancha: se entrena en casa, de noche, con calma. Pongo el arco en la alfombra y apunto a pasar la bola justo por el medio. Si pasa limpia, la línea está bien. El swing se hace con calma."
 - Prompt del video: "Video vertical de varias tomas con Carpi (imágenes 1 y 2) hablando con la voz de @Audio 1, boca sincronizada. Tomas en orden: Carpi habla a cámara en living de noche con lámpara cálida, alfombra de putt; Carpi patea con el putter una bola que pasa justo por el medio de un pequeño arco sobre la alfombra de putt; cámara baja; Carpi habla a cámara en mismo living, Carpi a cámara. El producto es exactamente el de la imagen 3."
+
+---
+## Voces de la segunda tanda (21/12)
+- **Reel 12:** voz `337421dc-0fae-40e9-981c-df71d29ccdb6`, 22,4 s → video de **24 s**.
+- **Reel 13:** la voz original (18028a13) inventó frases en el medio. Usar la recortada, ya subida:
+  `5da92e21-b57b-4f8f-a56d-da4ddeeee99a` (audio), 12,7 s → video de **14 s**. También se quitó "Te dura el doble" (no hay un dato que lo respalde).
