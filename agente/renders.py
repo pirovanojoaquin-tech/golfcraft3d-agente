@@ -62,12 +62,13 @@ def medidas(stl, extras=(), escala=1.0):
     return {"largo": round(largo), "ancho": round(ancho), "alto": round(m.get("z", 0))}
 
 
+GIRO_BASE = [0]  # `giro_estudio` en info.yaml (22/12/2026): el modelo viene de espaldas o con el texto al revés
 ACENTOS = []  # piezas de color fijo (productos de varios colores, AMS): se cargan en main()
 
 
 def render(stl, destino, color, angulo, giro, muestras, pelota=False):
     cmd = ["blender", "-b", "-P", str(RAIZ / "agente" / "render.py"), "--", str(stl), str(destino),
-           "--color", CONFIG["colores"][color], "--angulo", str(angulo), "--giro", str(giro),
+           "--color", CONFIG["colores"][color], "--angulo", str(angulo), "--giro", str(giro + GIRO_BASE[0]),
            "--tam", "1080", "--muestras", str(muestras), "--transparente", "--acentos", acentos_arg(ACENTOS)]
     if pelota:
         cmd.append("--pelota")
@@ -86,6 +87,7 @@ def main():
     info = yaml.safe_load((carpeta / "info.yaml").read_text(encoding="utf-8"))
     stl = stl_del_producto(info)
     ACENTOS[:] = [(RAIZ / p["ruta"], p["color"]) for p in info["piezas"][1:] if p.get("color") and p.get("ruta")]
+    GIRO_BASE[0] = info.get("giro_estudio") or 0
     salida = carpeta / "fotos" / "png"
     salida.mkdir(parents=True, exist_ok=True)
 
@@ -97,6 +99,8 @@ def main():
     if a.solo_ml and info.get("medidas_mm"):
         return
     colores = list(dict.fromkeys((info.get("colores") or []) + ORDEN_COLORES))[:6]
+    if info.get("colores_cerrados"):   # letras o dibujos de color fijo: solo los colores donde se leen
+        colores = list(info["colores"])
     render(stl, salida / "hero.png", principal, 26, 35, a.muestras, pelota=True)
     render(stl, salida / "detalle.png", principal, 70, 15, a.muestras)
     for c in colores:

@@ -532,7 +532,7 @@ def descripcion(info, n, colores, con_variantes):
     if con_variantes:
         lineas.append("Elegí el color al comprar.")
     else:
-        lineas.append(f"Colores disponibles: {', '.join(c.capitalize() for c in colores)} y más. "
+        lineas.append(f"Colores disponibles: {', '.join(c.capitalize() for c in colores)}{'' if info.get('colores_cerrados') else ' y más'}. "
                       "Después de la compra indicanos por mensaje el color que querés.")
     if a_convenir(info):
         lineas += ["", "Envío a convenir: después de la compra coordinamos por mensaje el envío (correo o moto) "

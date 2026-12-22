@@ -282,3 +282,4 @@ tomas:
     color: blanco
 en_preparacion: true
 ml_categoria: MLA1358
+giro_estudio: 180  # el modelo viene de espaldas a la cámara

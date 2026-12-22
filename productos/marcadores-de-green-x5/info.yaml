@@ -172,3 +172,4 @@ piezas_nota: 'vista.stl = las 5 bases (hasta 2,5 mm); dibujos-vista.stl = los re
   en la capa de 2,5 mm. Gramos ya contados en cada motivo.'
 medidas_unidad: {largo: 30, ancho: 30, alto: 3}
 paquete_mm: {largo: 60, ancho: 35, alto: 10}  # como viaja: apilado o desarmado
+colores_cerrados: true  # letras o dibujos de color fijo: no ofrecer otros colores (no se leen)

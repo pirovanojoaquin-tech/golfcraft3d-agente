@@ -11,7 +11,6 @@ tiempo: 2 h 07 min
 colores:
 - blanco
 - amarillo
-- azul
 destacado: false
 notas: null
 origen: tercero_con_permiso
@@ -144,7 +143,8 @@ ficha:
   publico: Golfista que juega 9 hoyos; regalo chico.
   ocasion: Todo el año; amigo invisible.
   colores_motivo: 'Blanco primero: como una tarjeta de score y los cursores negros
-    contrastan; amarillo para verlo en la bolsa.'
+    contrastan; amarillo para verlo en la bolsa. Sin azul (22/12/2026): las letras
+    verdes no se leen sobre azul.'
 uso_dificil_en_foto: false
 combinaciones:
 - nombre: Tarjeta
@@ -155,11 +155,6 @@ combinaciones:
 - nombre: Visible
   colores:
     tablero: amarillo
-    cursores: negro
-    letras y números: verde
-- nombre: Azul
-  colores:
-    tablero: azul
     cursores: negro
     letras y números: verde
 portada_carpi:
@@ -180,10 +175,6 @@ medidas_mm:
 colores_png:
 - blanco
 - amarillo
-- azul
-- negro
-- rojo
-- verde
 tomas:
 - nombre: uso-1
   escena: alfombra
@@ -256,7 +247,7 @@ tomas:
       - 125
       - -40
       - 5
-  color: azul
+  color: blanco
   angulo: 40
   giro: 175
   margen: 1.25
@@ -273,9 +264,10 @@ tomas:
   colores:
   - blanco
   - amarillo
-  - azul
   angulo: 38
   giro: 185
   margen: 1.2
 en_preparacion: true
 ml_categoria: MLA1358
+colores_cerrados: true  # letras o dibujos de color fijo: no ofrecer otros colores (no se leen)
+giro_estudio: 180  # el modelo viene de espaldas a la cámara

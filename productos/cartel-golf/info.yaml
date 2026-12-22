@@ -188,3 +188,4 @@ tomas:
 modelo_vista: disenos/cartel-golf/modelo-privado/base-vista.stl
 piezas_nota: 'Mismo cartel separado en la capa de 7,44 mm: base-vista.stl y letras-vista.stl (letras, marco y dibujo en negro,
   cambio de filamento). Gramos ya contados. Escalado a 25 cm (el original de 35 cm no entra en la cama de 256 mm).'
+colores_cerrados: true  # letras o dibujos de color fijo: no ofrecer otros colores (no se leen)
