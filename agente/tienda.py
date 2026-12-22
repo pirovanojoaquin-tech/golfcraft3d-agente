@@ -27,7 +27,7 @@ from pathlib import Path
 import yaml
 from PIL import Image
 
-from . import calendario, credito
+from . import calendario, control_fotos, credito
 from .calendario import RAIZ
 from .disenio import recortar
 
@@ -148,6 +148,8 @@ def productos(salida, previa=False):
             continue  # todavía no se estrenó en Instagram
         if info.get("en_preparacion"):
             continue  # el agente todavía está haciendo sus fotos en uso (Colección 40, 22/12/2026)
+        if control_fotos.falta_aprobar(info):
+            continue  # nadie comparó sus fotos con la foto real del producto (info.yaml > fotos_aprobadas)
         if info.get("descartado"):
             continue  # el dueño lo dio de baja (info.yaml > descartado: {fecha, motivo})
         colores = [c for c in (info.get("colores_png") or []) if (png / f"{c}.png").exists()]
@@ -155,7 +157,10 @@ def productos(salida, previa=False):
             webp(png / f"{c}.png", salida / "img" / slug / f"{c}.webp", 720)
         # regla de oro (17/12/2026): la tarjeta abre con el producto en uso; los colores cambian al render
         en_uso = info_yaml.parent / "fotos" / "en-uso.jpg"
-        if en_uso.exists():
+        motivo = control_fotos.problema(en_uso) if en_uso.exists() else "no existe"
+        if motivo and en_uso.exists():   # sin sello del control: la tarjeta abre con el render de catálogo
+            print(f"AVISO {slug}: la web no muestra la foto en uso: {motivo}")
+        if not motivo:
             foto = Image.open(en_uso).convert("RGB")
             lado = min(foto.size)
             foto = foto.crop(((foto.width - lado) // 2, (foto.height - lado) // 2,
@@ -190,7 +195,7 @@ def productos(salida, previa=False):
             "slug": slug, "nombre": info["nombre"], "descripcion": (info.get("descripcion") or "").strip(),
             "categoria": categoria(slug, info),
             "colores": [{"nombre": c, "hex": CONFIG["colores"][c]} for c in colores],
-            "propio": info.get("origen") == "propio", "nuevo": nuevo, "en_uso": en_uso.exists(),
+            "propio": info.get("origen") == "propio", "nuevo": nuevo, "en_uso": not motivo,
             "ml": p.get("link") if en_ml else None,
             "pack": p.get("pack") if en_ml else None,
             "precio": precio(fila["precio"]) if en_ml and fila else None,

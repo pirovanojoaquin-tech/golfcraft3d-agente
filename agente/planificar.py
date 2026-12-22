@@ -18,7 +18,7 @@ from pathlib import Path
 
 import yaml
 
-from . import calendario, disenio
+from . import calendario, control_fotos, disenio
 
 RAIZ = disenio.RAIZ
 CONFIG = disenio.CONFIG
@@ -39,6 +39,8 @@ def foto(slug, nombre):
     ruta = PRODUCTOS / slug / "fotos" / nombre
     if not ruta.exists():
         sys.exit(f"No existe la foto {ruta.relative_to(RAIZ)}")
+    if motivo := control_fotos.problema(ruta):   # nada deformado ni quemado llega a Instagram (22/12/2026)
+        sys.exit(f"{slug}/{nombre} no se puede publicar: {motivo}")
     return disenio.cargar_foto(ruta)
 
 
