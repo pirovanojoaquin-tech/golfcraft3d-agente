@@ -106,3 +106,4 @@ piezas_nota: vista.stl = bandera arriba; mastil-vista.stl = los 4 tramos parados
   piezas tal como se imprimen.
 tomas_bandera_levantar: -40
 en_preparacion: true
+ml_categoria: MLA1358  # Deportes y Fitness > Otros (Golf > Otros no tiene Mercado Envíos)

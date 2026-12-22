@@ -1,7 +1,7 @@
 nombre: Rampa de velocidad para putt
 descripcion: 'Rampa de 17 cm con un cuenco en la punta: la bola tiene que subir y quedarse ahí. Si se pasa, le pegaste
-  fuerte; si no llega, corto. Entrena el control de la distancia, distinto del entrenador de presión del catálogo. Diseño
-  de un autor independiente, con su permiso.'
+  fuerte; si no llega, corto. Para entrenar el control de la distancia. Diseño de un autor independiente, con su
+  permiso.'
 personalizable: Color a elección (10 colores de PLA)
 precio: 7000
 gramos: 32.4
@@ -80,3 +80,4 @@ orden_estreno: 15
 ig_permalink: https://www.instagram.com/p/DbLlDDklr-8/
 giro_dir: null
 en_preparacion: true
+ml_categoria: MLA1358  # Deportes y Fitness > Otros (Golf > Otros no tiene Mercado Envíos)

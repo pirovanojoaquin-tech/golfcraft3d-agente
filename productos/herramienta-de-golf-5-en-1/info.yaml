@@ -1,7 +1,7 @@
 nombre: Herramienta de golf 5 en 1
-descripcion: 'Herramienta de bolsillo de 6,6 cm que arregla piques, lleva un tee, limpia las ranuras del palo, alinea
-  la bola y sirve de apoyo para el palo en el green. Distinta del arreglapiques con marcador del catálogo: suma el portatee,
-  el limpiador y el apoyo. Diseño de un autor independiente, con su permiso.'
+descripcion: Herramienta de bolsillo de 6,6 cm que arregla piques, lleva un tee, limpia las ranuras del palo, alinea
+  la bola y sirve de apoyo para el palo en el green. Todo en una sola pieza. Diseño de un autor independiente, con
+  su permiso.
 personalizable: Color a elección (10 colores de PLA)
 precio: 7000
 gramos: 5.1
@@ -166,3 +166,4 @@ tomas:
   angulo: 26
   giro: 30
   margen: 1.3
+ml_categoria: MLA1358  # Deportes y Fitness > Otros (Golf > Otros no tiene Mercado Envíos)

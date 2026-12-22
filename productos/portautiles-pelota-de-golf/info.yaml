@@ -1,6 +1,6 @@
 nombre: Portaútiles pelota de golf abierto
 descripcion: 'Portaútiles de 12,7 cm con textura de pelota de golf y la boca abierta: entran tijeras, reglas, resaltadores
-  y lápices. Más alto y profundo que el cuenco green del catálogo. Diseño de un autor independiente, con su permiso.'
+  y lápices. Alto y profundo, para que no se vuelque nada. Diseño de un autor independiente, con su permiso.'
 personalizable: Color a elección (10 colores de PLA)
 precio: 14700
 gramos: 109.9
@@ -78,3 +78,4 @@ orden_estreno: 26
 ig_permalink: https://www.instagram.com/p/DbMctxSjZql/
 giro_dir: null
 en_preparacion: true
+ml_categoria: MLA388338  # Organizadores de Escritorio

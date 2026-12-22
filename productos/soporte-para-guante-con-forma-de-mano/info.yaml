@@ -1,7 +1,6 @@
 nombre: Soporte para guante con forma de mano
-descripcion: 'Mano plana de 19 × 10 cm que mantiene el guante abierto y estirado, con un gancho para colgarlo de la bolsa:
-  el guante se seca y no se arruga. Es otra forma, más grande y con gancho, del porta guante del catálogo. Diseño de
-  un autor independiente, con su permiso.'
+descripcion: 'Mano plana de 19 × 10 cm que mantiene el guante abierto y estirado, con un gancho para colgarlo de
+  la bolsa: el guante se seca y no se arruga. Diseño de un autor independiente, con su permiso.'
 personalizable: Color a elección (10 colores de PLA)
 precio: 7000
 gramos: 34.0
@@ -158,3 +157,4 @@ tomas:
   angulo: 28
   giro: 30
   margen: 1.3
+ml_categoria: MLA1358  # Deportes y Fitness > Otros (Golf > Otros no tiene Mercado Envíos)

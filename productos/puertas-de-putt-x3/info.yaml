@@ -1,7 +1,7 @@
 nombre: Puertas de precisión para putt x3
-descripcion: 'Juego de 3 puertas de putt en 3 anchos (grande, mediana y chica) para ir achicando el margen; se fijan
-  al green con tees por los agujeros de las patas. Más que el arco de putting del catálogo: tres medidas para armar ejercicios.
-  Diseño de un autor independiente, con su permiso.'
+descripcion: Juego de 3 puertas de putt en 3 anchos (grande, mediana y chica) para ir achicando el margen; se fijan
+  al green con tees por los agujeros de las patas. Tres medidas para armar tus ejercicios. Diseño de un autor independiente,
+  con su permiso.
 personalizable: Color a elección (10 colores de PLA)
 precio: 7000
 gramos: 18.0
@@ -167,3 +167,4 @@ tomas:
   angulo: 26
   giro: 30
   margen: 1.3
+ml_categoria: MLA1358  # Deportes y Fitness > Otros (Golf > Otros no tiene Mercado Envíos)

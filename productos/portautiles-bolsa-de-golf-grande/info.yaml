@@ -1,6 +1,6 @@
 nombre: Portaútiles bolsa de golf grande
-descripcion: 'Portaútiles de 13 cm con forma de bolsa de golf con asa, más ancho y alto que los lapiceros del catálogo:
-  entran lápices, tijera, regla y resaltadores. Diseño de un autor independiente, con su permiso.'
+descripcion: 'Portaútiles de 13 cm con forma de bolsa de golf con asa, ancho y alto: entran lápices, tijera, regla
+  y resaltadores. Para el escritorio o la oficina. Diseño de un autor independiente, con su permiso.'
 personalizable: Color a elección (10 colores de PLA)
 precio: 21100
 gramos: 162.6
@@ -78,3 +78,4 @@ orden_estreno: 22
 ig_permalink: https://www.instagram.com/p/DbMgeWmjREz/
 giro_dir: null
 en_preparacion: true
+ml_categoria: MLA388338  # Organizadores de Escritorio

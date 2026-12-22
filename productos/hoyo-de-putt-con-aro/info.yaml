@@ -1,6 +1,6 @@
 nombre: Hoyo de putt con aro para alfombra
 descripcion: 'Hoyo de práctica de 17 cm: un aro con rampa suave y una copa en el centro para embocar en la alfombra,
-  el pasto sintético o el patio. Más chato y portátil que la rampa con retorno del catálogo. Diseño de un autor independiente,
+  el pasto sintético o el patio. Es chato y liviano: se guarda en cualquier lado. Diseño de un autor independiente,
   con su permiso.'
 personalizable: Color a elección (10 colores de PLA)
 precio: 7100
@@ -161,3 +161,4 @@ tomas:
   angulo: 26
   giro: 30
   margen: 1.3
+ml_categoria: MLA1358  # Deportes y Fitness > Otros (Golf > Otros no tiene Mercado Envíos)

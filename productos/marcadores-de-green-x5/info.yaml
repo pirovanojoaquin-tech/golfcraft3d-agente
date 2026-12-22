@@ -1,7 +1,7 @@
 nombre: Marcadores de green con dibujos x5
-descripcion: 'Juego de 5 marcadores de bola de 3 cm con dibujos de golf en relieve (palos cruzados, bandera, pelota,
-  golfista y bolsa). Distintos a los marcadores con inicial del catálogo: cada uno con su dibujo. Diseño de un autor
-  independiente, con su permiso.'
+descripcion: 'Juego de 5 marcadores de bola de 3 cm con dibujos de golf en relieve: palos cruzados, bandera, pelota,
+  golfista y bolsa. Cada uno con su dibujo, para repartir entre amigos o tener de repuesto. Diseño de un autor independiente,
+  con su permiso.'
 personalizable: Color a elección (10 colores de PLA)
 precio: 7000
 gramos: 8.8
@@ -100,3 +100,4 @@ ig_permalink: https://www.instagram.com/p/DbMaNPhDTe-/
 giro_dir: null
 modelo_vista: disenos/marcadores-de-green-x5/modelo-privado/vista.stl
 en_preparacion: true
+ml_categoria: MLA1358  # Deportes y Fitness > Otros (Golf > Otros no tiene Mercado Envíos)
