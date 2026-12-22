@@ -3466,7 +3466,16 @@
     "estado": "pendiente",
     "mascota": "carpi",
     "fuente": "higgsfield",
-    "ambiente": "living"
+    "ambiente": "living",
+    "edicion": {
+      "atmosfera": "tranquilo",
+      "transicion": "match",
+      "movimiento": "pull_out",
+      "textos": "etiqueta",
+      "ritmo": "medio"
+    },
+    "musica": "local-forecast",
+    "voz": true
   },
   {
     "id": "2026-12-27-reel",
@@ -3481,7 +3490,16 @@
     "estado": "pendiente",
     "mascota": "carpi",
     "fuente": "higgsfield",
-    "ambiente": "verano-pileta"
+    "ambiente": "verano-pileta",
+    "edicion": {
+      "atmosfera": "gracioso",
+      "transicion": "zoom",
+      "movimiento": "paneo",
+      "textos": "banda",
+      "ritmo": "rapido"
+    },
+    "musica": "monkeys-spinning-monkeys",
+    "voz": true
   },
   {
     "id": "2026-12-31-reel",
@@ -3496,6 +3514,15 @@
     "estado": "pendiente",
     "mascota": "carpi",
     "fuente": "higgsfield",
-    "ambiente": "club-house-navidad"
+    "ambiente": "club-house-navidad",
+    "edicion": {
+      "atmosfera": "navideno",
+      "transicion": "deslizar",
+      "movimiento": "ken_burns",
+      "textos": "borde",
+      "ritmo": "medio"
+    },
+    "musica": "deck-the-halls",
+    "voz": true
   }
 ]
