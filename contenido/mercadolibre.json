@@ -2091,7 +2091,7 @@
     },
     "capsula-roscada-para-tees": {
       "codigo": 36,
-      "estado": "propuesto",
+      "estado": "publicado",
       "pack": 1,
       "categoria": "MLA1358",
       "categoria_nombre": "Otros",
@@ -2139,7 +2139,11 @@
       ],
       "referencia": null,
       "envio_estimado": [],
-      "fecha": "2026-12-22"
+      "fecha": "2026-12-22",
+      "sha_fotos": "142be8f2f156e182e16e9c28f31313ba7338fa95",
+      "item_id": "MLA4365288594",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-4365288594-porta-tees-golf-frasco-con-tapa-rosca-marcador-arreglapiques-_JM",
+      "status_ml": "paused"
     }
   }
 }
