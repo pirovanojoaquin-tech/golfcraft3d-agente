@@ -1,0 +1,320 @@
+[
+ {
+  "text": "¡Otra",
+  "start": 4.4,
+  "end": 4.68,
+  "type": "word"
+ },
+ {
+  "text": "vez!",
+  "start": 4.68,
+  "end": 4.88,
+  "type": "word"
+ },
+ {
+  "text": "Carpi,",
+  "start": 4.94,
+  "end": 5.26,
+  "type": "word"
+ },
+ {
+  "text": "¿cómo",
+  "start": 5.74,
+  "end": 5.88,
+  "type": "word"
+ },
+ {
+  "text": "hacés",
+  "start": 5.88,
+  "end": 6.1,
+  "type": "word"
+ },
+ {
+  "text": "para",
+  "start": 6.1,
+  "end": 6.26,
+  "type": "word"
+ },
+ {
+  "text": "jugar",
+  "start": 6.26,
+  "end": 6.5,
+  "type": "word"
+ },
+ {
+  "text": "así?",
+  "start": 6.5,
+  "end": 6.8,
+  "type": "word"
+ },
+ {
+  "text": "Con",
+  "start": 7.22,
+  "end": 7.42,
+  "type": "word"
+ },
+ {
+  "text": "calma...",
+  "start": 7.42,
+  "end": 8.3,
+  "type": "word"
+ },
+ {
+  "text": "y",
+  "start": 8.52,
+  "end": 8.54,
+  "type": "word"
+ },
+ {
+  "text": "con",
+  "start": 8.54,
+  "end": 8.74,
+  "type": "word"
+ },
+ {
+  "text": "GolfCraft3D.",
+  "start": 8.74,
+  "end": 9.78,
+  "type": "word"
+ },
+ {
+  "text": "Vení,",
+  "start": 10.18,
+  "end": 10.52,
+  "type": "word"
+ },
+ {
+  "text": "te",
+  "start": 10.6,
+  "end": 10.7,
+  "type": "word"
+ },
+ {
+  "text": "muestro.",
+  "start": 10.7,
+  "end": 11.06,
+  "type": "word"
+ },
+ {
+  "text": "Con",
+  "start": 11.62,
+  "end": 11.82,
+  "type": "word"
+ },
+ {
+  "text": "esto",
+  "start": 11.82,
+  "end": 12.02,
+  "type": "word"
+ },
+ {
+  "text": "practico",
+  "start": 12.02,
+  "end": 12.52,
+  "type": "word"
+ },
+ {
+  "text": "el",
+  "start": 12.52,
+  "end": 12.64,
+  "type": "word"
+ },
+ {
+  "text": "plano",
+  "start": 12.64,
+  "end": 12.9,
+  "type": "word"
+ },
+ {
+  "text": "del",
+  "start": 12.9,
+  "end": 13.08,
+  "type": "word"
+ },
+ {
+  "text": "swing.",
+  "start": 13.08,
+  "end": 13.4,
+  "type": "word"
+ },
+ {
+  "text": "Y",
+  "start": 14.1,
+  "end": 14.24,
+  "type": "word"
+ },
+ {
+  "text": "con",
+  "start": 14.24,
+  "end": 14.4,
+  "type": "word"
+ },
+ {
+  "text": "la",
+  "start": 14.4,
+  "end": 14.52,
+  "type": "word"
+ },
+ {
+  "text": "rampa,",
+  "start": 14.52,
+  "end": 15.0,
+  "type": "word"
+ },
+ {
+  "text": "el",
+  "start": 15.38,
+  "end": 15.44,
+  "type": "word"
+ },
+ {
+  "text": "putt",
+  "start": 15.44,
+  "end": 15.73,
+  "type": "word"
+ },
+ {
+  "text": "en",
+  "start": 15.73,
+  "end": 15.88,
+  "type": "word"
+ },
+ {
+  "text": "el",
+  "start": 15.94,
+  "end": 15.98,
+  "type": "word"
+ },
+ {
+  "text": "living:",
+  "start": 15.98,
+  "end": 16.24,
+  "type": "word"
+ },
+ {
+  "text": "la",
+  "start": 16.7,
+  "end": 16.8,
+  "type": "word"
+ },
+ {
+  "text": "bola",
+  "start": 16.8,
+  "end": 17.0,
+  "type": "word"
+ },
+ {
+  "text": "vuelve",
+  "start": 17.0,
+  "end": 17.38,
+  "type": "word"
+ },
+ {
+  "text": "sola.",
+  "start": 17.38,
+  "end": 17.66,
+  "type": "word"
+ },
+ {
+  "text": "Para",
+  "start": 18.0,
+  "end": 18.16,
+  "type": "word"
+ },
+ {
+  "text": "la",
+  "start": 18.16,
+  "end": 18.34,
+  "type": "word"
+ },
+ {
+  "text": "cancha,",
+  "start": 18.34,
+  "end": 18.76,
+  "type": "word"
+ },
+ {
+  "text": "mi",
+  "start": 19.08,
+  "end": 19.2,
+  "type": "word"
+ },
+ {
+  "text": "marcador",
+  "start": 19.2,
+  "end": 19.7,
+  "type": "word"
+ },
+ {
+  "text": "y",
+  "start": 19.7,
+  "end": 19.82,
+  "type": "word"
+ },
+ {
+  "text": "los",
+  "start": 19.82,
+  "end": 20.0,
+  "type": "word"
+ },
+ {
+  "text": "tees,",
+  "start": 20.0,
+  "end": 20.2,
+  "type": "word"
+ },
+ {
+  "text": "siempre",
+  "start": 20.62,
+  "end": 21.06,
+  "type": "word"
+ },
+ {
+  "text": "a",
+  "start": 21.06,
+  "end": 21.2,
+  "type": "word"
+ },
+ {
+  "text": "mano.",
+  "start": 21.2,
+  "end": 21.46,
+  "type": "word"
+ },
+ {
+  "text": "Y",
+  "start": 21.86,
+  "end": 21.94,
+  "type": "word"
+ },
+ {
+  "text": "en",
+  "start": 21.94,
+  "end": 22.08,
+  "type": "word"
+ },
+ {
+  "text": "casa...",
+  "start": 22.08,
+  "end": 22.46,
+  "type": "word"
+ },
+ {
+  "text": "se",
+  "start": 23.0,
+  "end": 23.3,
+  "type": "word"
+ },
+ {
+  "text": "respira",
+  "start": 23.3,
+  "end": 23.78,
+  "type": "word"
+ },
+ {
+  "text": "golf.",
+  "start": 23.78,
+  "end": 24.12,
+  "type": "word"
+ }
+]

@@ -1,0 +1,50 @@
+id: null
+salida: assets/mascota/reels/higgsfield/especial-tito/reel-media.mp4
+ambiente: green-atardecer
+voz: assets/mascota/reels/higgsfield/especial-tito/voz-media.mp3
+subtitulos: assets/mascota/reels/higgsfield/especial-tito/palabras-media.json
+voz_desde: 0
+edicion:
+  transiciones:
+  - corte
+escenas:
+- video: assets/mascota/reels/higgsfield/especial-tito/A.mp4
+  desde: 0.7
+  dur: 4.44
+  texto: Cuando querés pegarle fuerte...
+- video: assets/mascota/reels/higgsfield/especial-tito/A.mp4
+  desde: 5.72
+  dur: 2.88
+- video: assets/mascota/reels/higgsfield/especial-tito/A.mp4
+  desde: 9.1
+  dur: 3.92
+- imagen: assets/mascota/reels/higgsfield/especial-tito/insertos/entrenador-de-alineacion-zwing.jpg
+  dur: 2.68
+  mov: push_in
+  texto: Entrenador de swing
+- imagen: assets/mascota/reels/higgsfield/especial-tito/insertos/rampa-de-putt-con-retorno.jpg
+  dur: 4.16
+  mov: push_in
+  texto: Rampa de putt con retorno
+- imagen: assets/mascota/reels/higgsfield/especial-tito/insertos/marcador-de-bola.jpg
+  dur: 2.04
+  mov: push_in
+  texto: Marcador de bola
+- imagen: assets/mascota/reels/higgsfield/especial-tito/insertos/pack-de-8-tees-de-golf.jpg
+  dur: 1.88
+  mov: push_in
+  texto: Tees en pack de 8
+- imagen: assets/mascota/reels/higgsfield/especial-tito/insertos/maceta-pelota-de-golf.jpg
+  dur: 1.36
+  mov: push_in
+  texto: Maceta pelota
+- imagen: assets/mascota/reels/higgsfield/especial-tito/insertos/exhibidor-modular-de-pelotas.jpg
+  dur: 1.32
+  mov: push_in
+  texto: Exhibidor de pelotas
+cierre:
+  fondo: assets/mascota/reels/higgsfield/especial-tito/cierre-fondo.jpg
+  titulo: Elegí el tuyo en la web
+  cta: Link en la bio
+  dur: 2.8
+fuente: Higgsfield (Seedance 2.5) + renders propios. Reel especial para promocionar.
