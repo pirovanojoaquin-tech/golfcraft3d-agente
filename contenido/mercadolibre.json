@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 62,
+  "siguiente": 63,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -3541,6 +3541,58 @@
       "item_id": "MLA2424708151",
       "link": "http://articulo.mercadolibre.com.ar/MLA-2424708151-varillas-alineacion-golf-cortas-34-y-15-cm-hexagonales-setup-_JM",
       "status_ml": "paused"
+    },
+    "bandera-de-golf-para-el-jardin": {
+      "codigo": 62,
+      "estado": "propuesto",
+      "pack": 1,
+      "categoria": "MLA1358",
+      "categoria_nombre": "Otros",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 34800,
+          "comision": 5568,
+          "envio": 0,
+          "filamento": 4485,
+          "ganancia": 24747
+        },
+        {
+          "pack": 2,
+          "precio": 69600,
+          "comision": 11136,
+          "envio": 0,
+          "filamento": 8969,
+          "ganancia": 49495
+        },
+        {
+          "pack": 3,
+          "precio": 99200,
+          "comision": 15872,
+          "envio": 0,
+          "filamento": 13454,
+          "ganancia": 69874
+        },
+        {
+          "pack": 5,
+          "precio": 156600,
+          "comision": 25056,
+          "envio": 0,
+          "filamento": 22423,
+          "ganancia": 109121
+        },
+        {
+          "pack": 10,
+          "precio": 295800,
+          "comision": 47328,
+          "envio": 0,
+          "filamento": 44846,
+          "ganancia": 203626
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2026-12-22"
     }
   }
 }
