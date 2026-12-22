@@ -773,6 +773,13 @@ def entrada(slug):
                     f"(te quedan ~{plata(f['ganancia'])})\n<a href=\"{nuevo.get('permalink', '')}\">Ver publicación</a>")
 
 
+def subir_foto(ruta):
+    """Sube el archivo directo a ML y devuelve su id. Con "source" (link) ML la baja cuando quiere y el aviso puede
+    quedar pausado horas en picture_download_pending (22/12/2026: varillas desmontables)."""
+    with open(ruta, "rb") as f:
+        return api("POST", "/pictures/items/upload", files={"file": (ruta.name, f, "image/jpeg")})["id"]
+
+
 def fotos(slug):
     """Rehace las fotos de ML de un aviso YA publicado (y de su pack de entrada) con las fotos en uso actuales del
     producto y las cambia en el aviso. Para cuando se corrigen las tomas en uso (18/12/2026: soporte de pared, las
@@ -791,8 +798,18 @@ def fotos(slug):
     sha = subir(f"Mercado Libre: fotos nuevas de {slug}", [f"productos/{slug}/fotos/{c}" for c, _, _ in avisos])
     for carpeta, n, item_id in avisos:
         dir_ = RAIZ / "productos" / slug / "fotos" / carpeta
-        nuevas = [{"source": url_foto(slug, x.name, sha, carpeta)} for x in sorted(dir_.glob("[0-9]*-*.jpg"))]
+        nuevas = [{"id": subir_foto(x)} for x in sorted(dir_.glob("[0-9]*-*.jpg"))]
         it = api("GET", f"/items/{item_id}")
+        if "picture_download_pending" in (it.get("sub_status") or []) and it.get("variations"):
+            # las fotos trabadas pueden ser las de los colores: se suben de nuevo también
+            variantes = []
+            for v in it["variations"]:
+                color = next(c["value_name"] for c in v["attribute_combinations"] if c["id"] == "COLOR").lower()
+                variantes.append({"id": v["id"], "picture_ids": [subir_foto(dir_ / f"color-{color}.jpg")]})
+            de_color = [{"id": v["picture_ids"][0]} for v in variantes]
+            api("PUT", f"/items/{item_id}", json={"pictures": nuevas[:12 - len(de_color)] + de_color, "variations": variantes})
+            print(f"{slug} {carpeta}: fotos y colores subidos directo a {item_id}")
+            continue
         # las fotos que usan las variantes de color se mantienen (por id), si no ML las desarma
         de_variantes = {pid for v in it.get("variations") or [] for pid in v.get("picture_ids") or []}
         viejas = [{"id": f["id"]} for f in it.get("pictures") or [] if f["id"] in de_variantes]
