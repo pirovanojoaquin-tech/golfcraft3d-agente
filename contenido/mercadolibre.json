@@ -2147,7 +2147,7 @@
     },
     "escultura-de-golfista": {
       "codigo": 37,
-      "estado": "propuesto",
+      "estado": "publicado",
       "pack": 1,
       "categoria": "MLA412687",
       "categoria_nombre": "Adornos y Decoración del Hogar > Figuras Decorativas > Estatuas",
@@ -2195,7 +2195,11 @@
       ],
       "referencia": null,
       "envio_estimado": [],
-      "fecha": "2026-12-22"
+      "fecha": "2026-12-22",
+      "sha_fotos": "58272df5605fd54cb01d8a8cfbe8acf372d4b75d",
+      "item_id": "MLA4365366792",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-4365366792-escultura-golfista-low-poly-figura-decoracion-escritorio-reg-blanco-_JM",
+      "status_ml": "paused"
     }
   }
 }
