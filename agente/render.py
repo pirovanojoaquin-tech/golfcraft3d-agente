@@ -117,12 +117,12 @@ def normalizar(obj):
     controlar_sombreado(obj)
 
 
-def controlar_sombreado(obj, grados=45, maximo=0.02):
-    """Barrera contra productos deformados (22/12/2026): si las normales de las caras se tuercen, el render muestra
-    planos abombados y aristas derretidas aunque la malla esté bien. Corta antes de sacar la foto."""
+def _caras_torcidas(obj, grados):
+    """(caras cuyas normales de dibujo se apartan más de `grados` de la cara real, áreas) del objeto ya sombreado."""
     import numpy as np
     bpy.context.view_layer.update()
-    me = obj.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh()
+    ev = obj.evaluated_get(bpy.context.evaluated_depsgraph_get())
+    me = ev.to_mesh()
     n, caras = len(me.loops), len(me.polygons)
     esquinas = np.empty(n * 3, dtype=np.float32)
     if not hasattr(me, "calc_normals_split"):   # Blender 4.1 en adelante
@@ -138,8 +138,25 @@ def controlar_sombreado(obj, grados=45, maximo=0.02):
     torcidas = (esquinas.reshape(-1, 3) * normales.reshape(-1, 3)[cara]).sum(axis=1) < math.cos(math.radians(grados))
     mal = np.zeros(caras, bool)
     mal[cara[torcidas]] = True
+    ev.to_mesh_clear()
+    return mal, areas
+
+
+def controlar_sombreado(obj, maximo=0.02):
+    """Barrera contra productos deformados (22/12/2026): si las normales de las caras se tuercen, el render muestra
+    planos abombados y aristas derretidas aunque la malla esté bien. Primero endereza las caras sueltas que quedaron
+    torcidas (donde una arista filosa muere en una zona curva); si igual queda parte torcida, corta antes de la foto."""
+    for _ in range(3):
+        mal, _areas = _caras_torcidas(obj, 30)
+        if not mal.any():
+            break
+        me = obj.data
+        for k in mal.nonzero()[0]:
+            for li in me.polygons[int(k)].loop_indices:
+                me.edges[me.loops[li].edge_index].use_edge_sharp = True
+        me.update()
+    mal, areas = _caras_torcidas(obj, 45)
     parte = float(areas[mal].sum() / max(areas.sum(), 1e-12))
-    obj.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh_clear()
     print(f"SOMBREADO torcido={parte:.2%}")
     if parte > maximo:
         print(f"DEFORMADO: {parte:.0%} de la superficie tiene las normales torcidas; el producto saldría inflado")
