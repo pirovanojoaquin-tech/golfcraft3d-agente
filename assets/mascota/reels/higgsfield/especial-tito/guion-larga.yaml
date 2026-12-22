@@ -57,6 +57,12 @@ escenas:
 - video: assets/mascota/reels/higgsfield/especial-tito/B.mp4
   desde: 17.0
   dur: 4.0
+- video: assets/mascota/reels/higgsfield/especial-tito/C.mp4
+  desde: 1.2
+  dur: 3.84
+- video: assets/mascota/reels/higgsfield/especial-tito/C.mp4
+  desde: 5.9
+  dur: 3.08
 cierre:
   fondo: assets/mascota/reels/higgsfield/especial-tito/cierre-fondo.jpg
   titulo: Elegí el tuyo en la web

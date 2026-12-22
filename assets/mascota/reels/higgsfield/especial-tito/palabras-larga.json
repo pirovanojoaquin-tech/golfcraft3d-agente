@@ -388,5 +388,59 @@
   "start": 29.14,
   "end": 29.64,
   "type": "word"
+ },
+ {
+  "text": "¡Entró!",
+  "start": 31.79,
+  "end": 32.49,
+  "type": "word"
+ },
+ {
+  "text": "¡Entró!",
+  "start": 32.49,
+  "end": 32.79,
+  "type": "word"
+ },
+ {
+  "text": "¿Viste?",
+  "start": 34.23,
+  "end": 34.65,
+  "type": "word"
+ },
+ {
+  "text": "El",
+  "start": 35.29,
+  "end": 35.49,
+  "type": "word"
+ },
+ {
+  "text": "swing",
+  "start": 35.49,
+  "end": 35.71,
+  "type": "word"
+ },
+ {
+  "text": "se",
+  "start": 35.71,
+  "end": 35.91,
+  "type": "word"
+ },
+ {
+  "text": "hace",
+  "start": 35.91,
+  "end": 36.07,
+  "type": "word"
+ },
+ {
+  "text": "con",
+  "start": 36.07,
+  "end": 36.27,
+  "type": "word"
+ },
+ {
+  "text": "calma.",
+  "start": 36.27,
+  "end": 36.65,
+  "type": "word"
  }
 ]
