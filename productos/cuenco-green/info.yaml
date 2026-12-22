@@ -61,92 +61,79 @@ listo_para_planificar: true
 estreno_desde: '2026-12-24'
 orden_estreno: 7
 giro_dir: productos/cuenco-green/fotos/giro
-tomas:
+tomas:   # escena "real" (22/12/2026)
 - nombre: uso-1
-  escena: mesa
-  params:
-    textura: fondos/terrazo-claro.jpg
-    pared: '#E6B8A2'
-    luces: false
-    fstop: 3.0
+  escena: real
+  params: &living
+    hdri: lythwood_room
+    hdri_color: 0.5
+    exposicion: -0.1
+    madera: wood_floor
+    madera_mm: 1000
+    madera_color: 0.8
+    mesa_mm: [2600, 1800]
+    mesa_centro: [0, -100]
+    fstop: 5
+    ventana: 0.4
     props:
-    - tipo: pelota
-      pos: [-28, -18, 4]
-    - tipo: pelota
-      pos: [22, -25, 4]
-    - tipo: pelota
-      pos: [0, 26, 4]
-    - tipo: pelota
-      pos: [-6, 0, 40]
-    - tipo: tee
-      desde: [40, 10, 8]
-      hacia: [62, -30, 20]
-    - tipo: tee
-      desde: [-50, 25, 9]
-      hacia: [-30, 52, 22]
-      color: '#C62828'
-    luz: 0.65
+    - {tipo: pelota, pos: [-28, -18, 4]}
+    - {tipo: pelota, pos: [22, -25, 4]}
+    - {tipo: pelota, pos: [0, 26, 4]}
+    encuadre_mm: [0, 0, 28, 180, 150, 60]
   color: negro
-  angulo: 34
+  angulo: 28
   giro: -15
-  margen: 1.1
+  margen: 1.15
 - nombre: uso-2
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-oscura.jpg
-    pared: '#7A1F22'
-    luces: false
-    fstop: 2.6
+    hdri: reading_room
+    hdri_giro: 180
+    hdri_color: 0.8
+    exposicion: -0.45
+    madera: wood_table_worn
+    madera_mm: 1200
+    madera_brillo: 1.2
+    madera_color: 0.9
+    mesa_mm: [2600, 1800]
+    fstop: 5
+    ventana: 0.3
     props:
-    - tipo: pelota
-      pos: [-28, -18, 4]
-    - tipo: pelota
-      pos: [22, -25, 4]
-    - tipo: pelota
-      pos: [0, 26, 4]
-    - tipo: pelota
-      pos: [-150, -70]
+    - {tipo: pelota, pos: [-28, -18, 4]}
+    - {tipo: pelota, pos: [22, -25, 4]}
+    - {tipo: pelota, pos: [0, 26, 4]}
+    pelotas: [[-135, -60]]
+    encuadre_mm: [-12, 0, 28, 195, 150, 60]
   color: blanco
-  angulo: 50
+  angulo: 42
   giro: 20
   margen: 1.15
 - nombre: uso-3
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/mantel-lino.jpg
-    pared: '#EFE6D8'
-    luces: false
-    fstop: 4.0
+    <<: *living
+    madera: wood_table_001
+    madera_mm: 1100
+    madera_brillo: 1.1
+    madera_color: 0.6
     props:
-    - tipo: pelota
-      pos: [-28, -18, 4]
-    - tipo: pelota
-      pos: [22, -25, 4]
-    - tipo: pelota
-      pos: [0, 26, 4]
-    encuadre_mm: [0, -60, 30, 120, 60, 60]
+    - {tipo: pelota, pos: [-28, -18, 4]}
+    - {tipo: pelota, pos: [22, -25, 4]}
+    - {tipo: pelota, pos: [0, 26, 4]}
+    encuadre_mm: [0, -40, 28, 150, 90, 60]
   color: rojo
-  angulo: 18
+  angulo: 16
   giro: 5
-  margen: 1.0
+  margen: 1.05
 - nombre: colores
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#E9DCC7'
-    luces: false
-    fstop: 2.4
-    props:
-    - tipo: pelota
-      pos: [-28, -18, 4]
-    - tipo: pelota
-      pos: [22, -25, 4]
-    - tipo: pelota
-      pos: [0, 26, 4]
+    <<: *living
+    encuadre_mm: [0, 0, 24, 190, 150, 50]
   colores: [negro, blanco, rojo]
-  angulo: 30
+  angulo: 28
   giro: 0
-  margen: 1.1
+  margen: 1.45
   tam: [1200, 460]
 medidas_mm:
   largo: 173
