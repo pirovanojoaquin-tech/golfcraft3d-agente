@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 42,
+  "siguiente": 43,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -2423,6 +2423,62 @@
       "sha_fotos": "b49dc6249a8acb9895e2dc5942078515ced87d51",
       "item_id": "MLA2424637703",
       "link": "http://articulo.mercadolibre.com.ar/MLA-2424637703-base-para-tee-golf-alfombra-pasto-sintetico-simulador-x3-rojo-_JM",
+      "status_ml": "paused"
+    },
+    "rampa-de-velocidad-para-putt": {
+      "codigo": 42,
+      "estado": "publicado",
+      "pack": 1,
+      "categoria": "MLA1358",
+      "categoria_nombre": "Otros",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 14000,
+          "comision": 4900,
+          "envio": 0,
+          "filamento": 1102,
+          "ganancia": 7998
+        },
+        {
+          "pack": 2,
+          "precio": 28000,
+          "comision": 11120,
+          "envio": 0,
+          "filamento": 2203,
+          "ganancia": 14677
+        },
+        {
+          "pack": 3,
+          "precio": 39900,
+          "comision": 6384,
+          "envio": 0,
+          "filamento": 3305,
+          "ganancia": 30211
+        },
+        {
+          "pack": 5,
+          "precio": 63000,
+          "comision": 10080,
+          "envio": 0,
+          "filamento": 5508,
+          "ganancia": 47412
+        },
+        {
+          "pack": 10,
+          "precio": 119000,
+          "comision": 19040,
+          "envio": 0,
+          "filamento": 11016,
+          "ganancia": 88944
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2026-12-22",
+      "sha_fotos": "dc4d4c3aa54b763a24ddd07c8d3140643ec78df7",
+      "item_id": "MLA2424626091",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-2424626091-entrenador-putt-golf-rampa-velocidad-control-distancia-alfom-_JM",
       "status_ml": "paused"
     }
   }
