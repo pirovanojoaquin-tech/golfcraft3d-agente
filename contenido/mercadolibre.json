@@ -3152,7 +3152,7 @@
     },
     "portatees-colgante": {
       "codigo": 55,
-      "estado": "propuesto",
+      "estado": "publicado",
       "pack": 1,
       "categoria": "MLA1358",
       "categoria_nombre": "Otros",
@@ -3200,7 +3200,11 @@
       ],
       "referencia": null,
       "envio_estimado": [],
-      "fecha": "2026-12-22"
+      "fecha": "2026-12-22",
+      "sha_fotos": "57cc4e6a64cfe70f40d4658574a83041a1d985d8",
+      "item_id": "MLA2424641663",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-2424641663-porta-tees-golf-colgante-bolsa-carro-organizador-llavero-_JM",
+      "status_ml": "paused"
     }
   }
 }
