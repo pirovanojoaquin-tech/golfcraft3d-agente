@@ -252,7 +252,7 @@ def normalizar_audio(mp4):
     # objetivo de pico -1,5 en la pasada final: el AAC sube ~0,3-0,5 dB, así el archivo queda en -1 dBTP o menos
     filtro = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
               f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:"
-              f"linear=true,aresample=44100")
+              f"linear=true,alimiter=limit=0.76:level=false,aresample=44100")  # tope: los golpes cortos pasaban de -1 dBTP
     r = subprocess.run(["ffmpeg", "-nostdin", "-y", "-loglevel", "error", "-i", str(mp4), "-c:v", "copy", "-af", filtro,
                         "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", str(tmp)], capture_output=True, text=True)
     if r.returncode != 0:
