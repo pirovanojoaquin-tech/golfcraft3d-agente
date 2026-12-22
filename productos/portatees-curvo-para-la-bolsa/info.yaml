@@ -1,0 +1,81 @@
+nombre: Portatees curvo para la bolsa
+descripcion: 'Portatees curvo de 13 cm con una hilera de tees a la vista y enganche para colgarlo de la bolsa: sacás
+  un tee sin buscar. Diseño de un autor independiente, con su permiso.'
+personalizable: Color a elección (10 colores de PLA)
+precio: 7000
+gramos: 42.1
+tiempo: 2 h 17 min
+colores:
+- blanco
+- amarillo
+- azul
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso-40
+diseno: portatees-curvo-para-la-bolsa
+autor: PENDIENTE
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+mencion: Diseño de un autor independiente, con su permiso.
+sin_3d: true
+printables_id: null
+url: null
+carpeta_zip: 35 - Dispensador curvo de tees
+piezas:
+- archivo: portatees.stl
+  ruta: disenos/portatees-curvo-para-la-bolsa/modelo-privado/portatees.stl
+  gramos: 42.1
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 35 - Dispensador curvo de tees.stl
+armado: Una sola pieza.
+escala: null
+reel: false
+ml_titulo: ''
+problema: Buscar un tee en los bolsillos de la bolsa en cada salida.
+palabra: TEES
+categoria: accesorio
+ficha:
+  que_es: Un portatees curvo que se cuelga de la bolsa y lleva una hilera de tees.
+  para_que_sirve: Tener los tees a mano en la bolsa.
+  como_se_usa:
+  - Se cargan los tees en la hilera.
+  - Se cuelga de la bolsa.
+  - En cada salida se saca uno.
+  donde_y_cuando: En la bolsa de golf, en la cancha.
+  escenas:
+  - Sobre una mesa con tees al lado y una pelota.
+  - Sobre el pasto con tees.
+  - De cerca, con tees.
+  errores_a_evitar:
+  - Tees atravesando la pieza.
+  - Portatees verde sobre el pasto.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Se entiende en una foto.
+  publico: Golfista habitual.
+  ocasion: Todo el año.
+  colores_motivo: 'Blanco primero: color liso que se ve en la bolsa.'
+uso_dificil_en_foto: false
+combinaciones:
+- nombre: Blanco
+  colores:
+    producto: blanco
+- nombre: Amarillo
+  colores:
+    producto: amarillo
+- nombre: Azul
+  colores:
+    producto: azul
+portada_carpi:
+  titulo: Tees en fila
+  subtitulo: Portatees curvo
+  etiqueta: Salida
+  temporada: verano
+tomas_plantilla: mesa
+listo_para_planificar: true
+espera_autor: true
+estreno_desde: '2027-01-04'
+orden_estreno: 33
+ig_permalink: https://www.instagram.com/p/DbKHRIJDTLp/
+giro_dir: null
+sin_ml: true

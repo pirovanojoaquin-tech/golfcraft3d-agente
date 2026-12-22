@@ -400,7 +400,7 @@ def pendientes():
                   and ahora - p.get("desde", 0) > 6 * 3600}
     candidatos = sorted((publicados - set(estado["productos"])) | reintentar)
     candidatos = [s for s in candidatos if (RAIZ / "productos" / s / "info.yaml").exists()
-                  and not info_producto(s).get("descartado")]
+                  and not info_producto(s).get("descartado") and not info_producto(s).get("sin_ml")]
     if not candidatos:
         print("Nada nuevo para proponer")
         return
