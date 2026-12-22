@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 39,
+  "siguiente": 40,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -2256,6 +2256,58 @@
       "item_id": "MLA4365289910",
       "link": "http://articulo.mercadolibre.com.ar/MLA-4365289910-hoyo-practica-putt-golf-alfombra-copa-aro-portatil-entrenami-_JM",
       "status_ml": "paused"
+    },
+    "posavasos-de-golf-x4": {
+      "codigo": 39,
+      "estado": "propuesto",
+      "pack": 1,
+      "categoria": "MLA413965",
+      "categoria_nombre": "Bazar y Cocina > Vajilla y Artículos de Servir > Bases y Soportes > Posavasos",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 22600,
+          "comision": 8723,
+          "envio": 0,
+          "filamento": 2774,
+          "ganancia": 11102
+        },
+        {
+          "pack": 2,
+          "precio": 45200,
+          "comision": 6486,
+          "envio": 0,
+          "filamento": 5549,
+          "ganancia": 33165
+        },
+        {
+          "pack": 3,
+          "precio": 64500,
+          "comision": 9256,
+          "envio": 0,
+          "filamento": 8323,
+          "ganancia": 46921
+        },
+        {
+          "pack": 5,
+          "precio": 101700,
+          "comision": 14594,
+          "envio": 0,
+          "filamento": 13872,
+          "ganancia": 73234
+        },
+        {
+          "pack": 10,
+          "precio": 192100,
+          "comision": 27566,
+          "envio": 0,
+          "filamento": 27744,
+          "ganancia": 136790
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2026-12-22"
     }
   }
 }
