@@ -1037,7 +1037,7 @@ def fibron(desde, hacia, mm, color="#1A1A1A", nombre="Fibron"):
     return [cuerpo, tapa]
 
 
-def palo(desde, hacia, mm, r_grip=(13.8, 10.8), largo=860, piso_z=0.0, grip="#1C1C1C", nombre="Palo"):
+def palo(desde, hacia, mm, r_grip=(13.8, 10.8), largo=860, piso_z=0.0, grip="#1C1C1C", nombre="Palo", cabeza=True):
     """Putter acostado (mm): `desde` = el centro de la punta del grip, `hacia` = un punto hacia la cabeza.
     Grip de goma de 270 mm (radio r_grip[0] en la punta a r_grip[1]), varilla de acero y una paleta apoyada en
     el piso (`piso_z`) al final, con la cara hacia arriba. Para productos que van en el grip (21/12/2026)."""
@@ -1057,6 +1057,10 @@ def palo(desde, hacia, mm, r_grip=(13.8, 10.8), largo=860, piso_z=0.0, grip="#1C
                         fin * mm, Vector((fin.x, fin.y, piso_z + 14)) * mm, lados=16)
     for o in (g, v, cab, cuello):
         o["grupo"] = nombre
+    if not cabeza:   # el palo sigue fuera de cuadro (ej: recogepelotas con el putter para arriba)
+        for o in (cab, cuello):
+            bpy.data.objects.remove(o)
+        return [g, v]
     return [g, v, cab, cuello]
 
 
@@ -1135,7 +1139,141 @@ def orientar_producto(obj, rotar=None, pieza=None):
     bpy.context.view_layer.update()
 
 
-def utileria(p, mm, k=0):
+def pieza_stl(ruta, pos, mm, color=None, nombre="Pieza", isla=None):
+    """Otra pieza del producto desde su STL (ej: los tornillos niveladores), con su centro en XY y apoyo en z como
+    vienen en el archivo, corrida a `pos` (mm). Sin `color` usa el filamento del producto. `isla`: de un STL con varias
+    piezas sueltas, solo esa (de izquierda a derecha en X), centrada y apoyada en z = 0."""
+    import os
+    raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    antes = set(bpy.data.objects)
+    try:
+        bpy.ops.wm.stl_import(filepath=os.path.join(raiz, ruta))
+    except AttributeError:
+        bpy.ops.import_mesh.stl(filepath=os.path.join(raiz, ruta))
+    o = [x for x in bpy.data.objects if x not in antes][0]
+    if isla is not None:
+        bpy.ops.object.select_all(action="DESELECT")
+        o.select_set(True)
+        bpy.context.view_layer.objects.active = o
+        bpy.ops.mesh.separate(type="LOOSE")
+        sueltas = sorted((x for x in bpy.data.objects if x not in antes),
+                         key=lambda x: sum(v.co.x for v in x.data.vertices) / len(x.data.vertices))
+        o = sueltas.pop(isla)
+        for x in sueltas:
+            bpy.data.objects.remove(x)
+        lo, hi = caja_malla(o)
+        o.data.transform(Matrix.Translation(-Vector(((lo.x + hi.x) / 2, (lo.y + hi.y) / 2, lo.z))))
+    o.name = nombre
+    o.data.transform(Matrix.Translation(Vector(pos) * mm) @ Matrix.Scale(mm, 4))
+    o.data.update()
+    o.data.materials.clear()
+    o.data.materials.append(liso(color, 0.42) if color else bpy.data.materials["PLA"])
+    return [o]
+
+
+def pieza_scad(scad, variables, pos, mm, color=None, nombre="Pieza"):
+    """Otra unidad de un pack que se arma desde su .scad con otras variables (ej: los conos 1 a 5). Sin `color` usa
+    el filamento del producto."""
+    import os
+    import subprocess
+    import tempfile
+    raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    stl = os.path.join(tempfile.mkdtemp(), "pieza.stl")
+    defs = [a for k, v in (variables or {}).items() for a in ("-D", f'{k}="{v}"' if isinstance(v, str) else f"{k}={v}")]
+    subprocess.run(["openscad", "-q", "-o", stl, *defs, os.path.join(raiz, scad)], check=True)
+    return pieza_stl(stl, pos, mm, color, nombre)
+
+
+def correa(puntos, mm, ancho=22, espesor=1.8, color="#22262B", nombre="Correa"):
+    """Cinta plana (correa de la bolsa) que sigue `puntos` [x, y, z] en mm; el ancho va en Y."""
+    pts = [Vector(p) for p in puntos]
+    verts = []
+    for i, p in enumerate(pts):
+        t = (pts[min(i + 1, len(pts) - 1)] - pts[max(i - 1, 0)]).normalized()
+        n = Vector((-t.z, 0, t.x)).normalized() * (espesor / 2)
+        for y, s in ((-ancho / 2, -1), (ancho / 2, -1), (ancho / 2, 1), (-ancho / 2, 1)):
+            verts.append((p + n * s + Vector((0, y, 0))) * mm)
+    caras = [(4 * i + a, 4 * i + (a + 1) % 4, 4 * i + 4 + (a + 1) % 4, 4 * i + 4 + a)
+             for i in range(len(pts) - 1) for a in range(4)]
+    caras += [(3, 2, 1, 0), tuple(4 * (len(pts) - 1) + a for a in range(4))]
+    return [malla(nombre, verts, caras, tela(color), suave=False)]
+
+
+def guante(mm, centro, z=0.0, solo_dedos=False, color="#E9E7E1"):
+    """Guante de golf puesto en la "mano" del porta guante (silueta de porta-guante-de-golf/comun.scad). `centro`
+    es el centro de la silueta en las coordenadas del .scad y `z` lo que se levantó el producto. `solo_dedos`: a
+    medio poner. El producto queda adentro a propósito: no pasa por el control de choques."""
+    from mathutils.geometry import convex_hull_2d
+    cuero, costura, velcro = liso(color, 0.62), liso("#B9B6AE", 0.7), liso("#23262B", 0.8)
+    piezas = []
+
+    def prisma(circulos, z0, z1, material, radio, nombre="Guante"):
+        pts = [Vector((x + r * math.cos(a * math.pi / 24), y + r * math.sin(a * math.pi / 24)))
+               for x, y, r in circulos for a in range(48)]
+        borde = [pts[i] for i in convex_hull_2d(pts)]
+        n = len(borde)
+        verts = [Vector(((p.x - centro[0]) * mm, (p.y - centro[1]) * mm, (h + z) * mm)) for h in (z0, z1) for p in borde]
+        caras = [(k, (k + 1) % n, (k + 1) % n + n, k + n) for k in range(n)]
+        caras += [tuple(range(n - 1, -1, -1)), tuple(range(n, 2 * n))]
+        o = malla(nombre, verts, caras, material, suave=True)
+        bev = o.modifiers.new("Bisel", "BEVEL")
+        bev.width, bev.segments, bev.limit_method = radio * mm, 5, "ANGLE"
+        piezas.append(o)
+
+    def fundir():
+        """Une las partes de cuero en una sola pieza lisa (remallado por vóxeles) para que se vea cosida."""
+        dg = bpy.context.evaluated_depsgraph_get()
+        verts, caras = [], []
+        for o in piezas:
+            me = o.evaluated_get(dg).to_mesh()
+            n = len(verts)
+            verts += [v.co.copy() for v in me.vertices]
+            caras += [[n + i for i in c.vertices] for c in me.polygons]
+            o.evaluated_get(dg).to_mesh_clear()
+        for o in piezas:
+            bpy.data.objects.remove(o)
+        piezas.clear()
+        o = malla("Guante", verts, caras, cuero, suave=True)
+        mod = o.modifiers.new("Remallar", "REMESH")
+        mod.mode, mod.voxel_size, mod.use_smooth_shade = "VOXEL", 0.7 * mm, True
+        suave = o.modifiers.new("Suavizar", "SMOOTH")
+        suave.factor, suave.iterations = 0.6, 8
+        piezas.append(o)
+
+    # dedos: (base, punta, radio), igual que dedo() del .scad y apenas más gordos
+    dedos = [((x, 72), (x, 72 + largo), a / 2 + 0.6) for x, largo, a in ((-28, 50, 17), (-9, 60, 17), (10, 56, 17),
+                                                                         (28, 44, 15))]
+    ang = math.radians(40)
+    desde = 0.45 if solo_dedos else 0.0   # a medio poner: el pulgar también entra solo por la punta
+    dedos.append(((-38 - 46 * desde * math.sin(ang), 40 + 46 * desde * math.cos(ang)),
+                  (-38 - 46 * math.sin(ang), 40 + 46 * math.cos(ang)), 10.4))
+    for k, (base, punta, r) in enumerate(dedos):
+        prisma([(*base, r), (*punta, r - 0.6)], -2.2, 7.2, cuero, 4.4)
+    if solo_dedos:
+        prisma([(-33, 72, 7.5), (33, 72, 7.5)], -2.3, 7.4, cuero, 3.5)
+    else:
+        prisma([(-38, 16, 11.5), (38, 16, 11.5), (-34, 70, 9.5), (34, 70, 9.5)], -2.3, 7.6, cuero, 4.5)
+        prisma([(-33, 11, 8), (33, 11, 8)], -2.4, 8.2, cuero, 2.5)                  # puño
+    fundir()
+    for base, punta, _r in dedos:   # costuras sobre los dedos
+        ini, fin = ([base[i] + (punta[i] - base[i]) * f for i in (0, 1)] for f in (0.12, 0.85))
+        prisma([(ini[0], ini[1], 0.5), (fin[0], fin[1], 0.5)], 6.6, 7.45, costura, 0.25, "GuanteCostura")
+    if not solo_dedos:
+        prisma([(-6, 25, 6.5), (43, 25, 6.5)], 6.0, 9.6, velcro, 1.4, "GuanteCierre")   # tira con velcro
+        for x in (-22, -3, 16):   # nervios del dorso
+            prisma([(x, 42, 0.5), (x, 66, 0.5)], 7.0, 7.9, costura, 0.25, "GuanteCostura")
+    return piezas
+
+
+def gorra_puesta(obj, mm, color="#1F2A44", z=0.0):
+    """La gorra de la escena `gorra` (sin su tee) calzada en el clip, para usarla dentro de `mesa` o `alfombra`."""
+    piezas = [o for o in gorra(obj, color_gorra=color, agujero=None)[1] if o is not obj]
+    for o in piezas:
+        o.location.z += z * mm
+    return piezas
+
+
+def utileria(p, mm, k=0, obj=None):
     """Objetos de casa/escritorio para `mesa > props` (tipos nuevos del 18/12/2026)."""
     t = p["tipo"]
     if t == "varilla":
@@ -1144,7 +1282,7 @@ def utileria(p, mm, k=0):
         return fibron(p["desde"], p["hacia"], mm, p.get("color", "#1A1A1A"), f"Fibron{k}")
     if t == "palo":
         return palo(p["desde"], p["hacia"], mm, tuple(p.get("r_grip", (13.8, 10.8))), p.get("largo", 860),
-                    p.get("piso_z", 0.0), p.get("color", "#1C1C1C"), f"Palo{k}")
+                    p.get("piso_z", 0.0), p.get("color", "#1C1C1C"), f"Palo{k}", p.get("cabeza", True))
     if t == "putter":
         partes = putter_parado(p["talon"], p.get("direccion", (1, 0)), mm, p.get("largo", 520))
         for o in partes:
@@ -1181,6 +1319,27 @@ def utileria(p, mm, k=0):
     if t == "telefono":
         return telefono(p["pos"], p.get("rot", (0, 0, 0)), mm, p.get("tam", (75, 160, 8)),
                         p.get("pantalla", "fondos/green-bajo.jpg"), f"Telefono{k}")
+    if t == "scad":   # otra unidad del pack (21/12/2026: conos numerados)
+        return pieza_scad(p["scad"], p.get("vars"), p.get("pos", (0, 0, 0)), mm, p.get("color"), f"Cono{k}")
+    if t == "stl":
+        piezas = pieza_stl(p["ruta"], p.get("pos", (0, 0, 0)), mm, p.get("color"), f"{p.get('nombre', 'Pieza')}{k}", p.get("isla"))
+        if p.get("encajada"):   # va roscada/encastrada en el producto: no pasa por el control de choques
+            piezas[0]["superficie"] = True
+        return piezas
+    if t == "caja":   # aparato genérico liso, sin marca (ej: launch monitor)
+        o = caja_redondeada(f"Caja{k}", tuple(v * mm for v in p["tam"]), liso(p.get("color", "#2B2F34"), 0.45),
+                            p.get("radio", 6) * mm, tuple(v * mm for v in p["pos"]))
+        return [o]
+    if t == "correa":
+        return correa(p["puntos"], mm, p.get("ancho", 22), p.get("espesor", 1.8), p.get("color", "#22262B"),
+                      f"Correa{k}")
+    if t == "guante":
+        piezas = guante(mm, p["centro"], p.get("z", 0.0), p.get("solo_dedos", False), p.get("color", "#E9E7E1"))
+        for o in piezas:
+            o["superficie"] = True   # envuelve al producto a propósito
+        return piezas
+    if t == "gorra":
+        return gorra_puesta(obj, mm, p.get("color", "#1F2A44"), p.get("z", 0.0))
     if t == "tee":
         o = tee(Vector(p["desde"]) * mm, Vector(p["hacia"]) * mm, mm, p.get("color", "#E2C9A0"))
         if p.get("clavado"):   # va metido a propósito en el producto (ej: base de tee): no es un choque
@@ -1240,7 +1399,7 @@ def alfombra(obj, textura="fondos/hoyo-cenital.jpg", ancho_textura_mm=1500, desp
         visibles += partes
         encuadre.append(partes[0])
     for k, p in enumerate(props or []):
-        extra = utileria(p, mm, k)
+        extra = utileria(p, mm, k, obj)
         if extra is None:
             raise ValueError(f"alfombra: utilería desconocida {p['tipo']}")
         visibles += extra
@@ -1340,7 +1499,7 @@ def mesa(obj, textura="fondos/madera-oscura.jpg", ancho_textura_mm=900, desplaza
             visibles += utileria(p, mm, k)
         elif t == "rama":
             visibles += rama_pino(p["desde"], p["hacia"], mm, p.get("aguja", 22), semilla=k + 1)
-        elif (extra := utileria(p, mm, k)) is not None:
+        elif (extra := utileria(p, mm, k, obj)) is not None:
             visibles += extra
         elif t == "vela":
             visibles.append(revolucion("Vela", [(0, 30 * mm), (p.get("alto", 90) * mm, 30 * mm)], liso("#F3EEE2", 0.5),

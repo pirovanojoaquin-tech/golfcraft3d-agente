@@ -100,3 +100,8 @@ modelo_vista: disenos/varillas-de-alineacion-desmontables/modelo-privado/vista.s
 en_preparacion: true
 ml_categoria: MLA1358  # Deportes y Fitness > Otros (Golf > Otros no tiene Mercado Envíos)
 paquete_mm: {largo: 290, ancho: 40, alto: 20}  # como viaja: apilado o desarmado
+tomas:
+- {nombre: uso-1, escena: alfombra, params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_alfombra_mm: 1500, putter: [25, -175], pelotas_sueltas: [[70, -75]], fstop: 10.0, piso: fondos/madera-clara.jpg}, color: amarillo, angulo: 34, giro: 62, margen: 0.95}
+- {nombre: uso-2, escena: alfombra, params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_alfombra_mm: 1500, putter: false, pelotas_sueltas: [[20, 48]], fstop: 10.0, piso: fondos/hormigon-claro.jpg, desplazar: [0.2, 0.1]}, color: rojo, angulo: 46, giro: -52, margen: 0.92}
+- {nombre: uso-3, escena: alfombra, params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_alfombra_mm: 1500, putter: false, pelotas_sueltas: [[-200, -62]], fstop: 11.0, piso: fondos/deck-madera.jpg}, color: blanco, angulo: 24, giro: 76, margen: 0.92}
+- {nombre: colores, escena: alfombra, params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_alfombra_mm: 1500, putter: false, pelotas_sueltas: [[70, -75]], fstop: 10.0, piso: fondos/madera-clara.jpg}, colores: [amarillo, rojo, blanco], angulo: 40, giro: 55, margen: 0.95}
