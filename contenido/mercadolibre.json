@@ -2203,7 +2203,7 @@
     },
     "hoyo-de-putt-con-aro": {
       "codigo": 38,
-      "estado": "propuesto",
+      "estado": "publicado",
       "pack": 1,
       "categoria": "MLA1358",
       "categoria_nombre": "Otros",
@@ -2251,7 +2251,11 @@
       ],
       "referencia": null,
       "envio_estimado": [],
-      "fecha": "2026-12-22"
+      "fecha": "2026-12-22",
+      "sha_fotos": "68a0841ef99bb63c8c32b5086cdfde6da0b67df8",
+      "item_id": "MLA4365289910",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-4365289910-hoyo-practica-putt-golf-alfombra-copa-aro-portatil-entrenami-_JM",
+      "status_ml": "paused"
     }
   }
 }
