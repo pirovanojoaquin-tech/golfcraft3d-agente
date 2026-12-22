@@ -110,7 +110,7 @@ tomas:
       color: '#2E7D32'
   color: rojo
   angulo: 12
-  giro: 90
+  giro: 35
   margen: 1.1
 - nombre: colores
   escena: mesa
