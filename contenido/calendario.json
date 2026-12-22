@@ -3132,7 +3132,7 @@
     "imagenes": [
       "contenido/media/2026-12-22/historia-1.jpg"
     ],
-    "estado": "pendiente",
+    "estado": "publicado",
     "estilo": {
       "nombre": "sangre·rojo-nieve-dorado·radial·serif",
       "temporada": "fiestas",
@@ -3154,7 +3154,9 @@
       "plantilla": "producto",
       "carpi": true,
       "atmosfera": "navideno"
-    }
+    },
+    "ig_media_id": "18123662647769591",
+    "publicado_en": "2026-12-22T10:13:41-03:00"
   },
   {
     "id": "2026-12-22-post",
@@ -3230,6 +3232,22 @@
       "carpi": true,
       "atmosfera": "navideno"
     }
+  },
+  {
+    "id": "2026-12-22-reel",
+    "fecha": "2026-12-22",
+    "hora": "19:00",
+    "tipo": "REEL",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2026-12-22/reel.mp4"
+    ],
+    "caption": "¿Y el hándicap? Va bajando 🏌️\n\nTito le pega con todo y saca más pasto que pelotas. Carpi practica un rato todos los días, con calma: el plano del swing, el putt en el living, y el marcador y los tees siempre a mano.\n\n¿Vos sos más Tito o más Carpi? Contanos abajo 👇\n\nTodo lo que ves lo imprimimos en 3D en Argentina, en el color que quieras. Elegí el tuyo en la web: link en la bio.\n\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf",
+    "estado": "pendiente",
+    "mascota": "carpi",
+    "fuente": "higgsfield",
+    "ambiente": "green-atardecer",
+    "voz": true
   },
   {
     "id": "2026-12-22-historia-3",
@@ -3547,22 +3565,6 @@
       "ritmo": "medio"
     },
     "musica": "deck-the-halls",
-    "voz": true
-  },
-  {
-    "id": "2026-12-22-reel",
-    "fecha": "2026-12-22",
-    "hora": "19:00",
-    "tipo": "REEL",
-    "producto": null,
-    "imagenes": [
-      "contenido/media/2026-12-22/reel.mp4"
-    ],
-    "caption": "¿Y el hándicap? Va bajando 🏌️\n\nTito le pega con todo y saca más pasto que pelotas. Carpi practica un rato todos los días, con calma: el plano del swing, el putt en el living, y el marcador y los tees siempre a mano.\n\n¿Vos sos más Tito o más Carpi? Contanos abajo 👇\n\nTodo lo que ves lo imprimimos en 3D en Argentina, en el color que quieras. Elegí el tuyo en la web: link en la bio.\n\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf",
-    "estado": "pendiente",
-    "mascota": "carpi",
-    "fuente": "higgsfield",
-    "ambiente": "green-atardecer",
     "voz": true
   }
 ]
