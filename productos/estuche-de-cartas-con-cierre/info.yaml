@@ -145,7 +145,7 @@ modelo_vista: disenos/estuche-de-cartas-con-cierre/modelo-privado/vista.stl
 medidas_mm:
   largo: 102
   ancho: 93
-  alto: 58
+  alto: 49
 colores_png:
 - azul
 - negro
