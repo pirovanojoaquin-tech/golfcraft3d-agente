@@ -81,3 +81,8 @@ ig_permalink: https://www.instagram.com/p/DbLlDDklr-8/
 giro_dir: null
 en_preparacion: true
 ml_categoria: MLA1358  # Deportes y Fitness > Otros (Golf > Otros no tiene Mercado Envíos)
+tomas:
+- {nombre: uso-1, escena: alfombra, params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_alfombra_mm: 1500, putter: false, pelotas_sueltas: [[0, 45, 38.3], [5, -165]], fstop: 6.0, piso: fondos/madera-clara.jpg}, color: blanco, angulo: 22, giro: 62, margen: 1.02}
+- {nombre: uso-2, escena: alfombra, params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_alfombra_mm: 1500, putter: false, pelotas_sueltas: [[0, -18, 10.3]], fstop: 6.0, piso: fondos/hormigon-claro.jpg, desplazar: [0.2, 0.1]}, color: amarillo, angulo: 30, giro: -50, margen: 1.02}
+- {nombre: uso-3, escena: alfombra, params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_alfombra_mm: 1500, putter: [-35, -185], pelotas_sueltas: [[0, 45, 38.3], [0, -135]], fstop: 6.0, piso: fondos/deck-madera.jpg, horizonte: true, cielo: [0.55, 0.7, 0.9]}, color: rojo, angulo: 17, giro: 78, margen: 0.95}
+- {nombre: colores, escena: alfombra, params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_alfombra_mm: 1500, putter: false, pelotas_sueltas: [[0, 45, 38.3]], fstop: 6.0, piso: fondos/madera-clara.jpg}, colores: [blanco, amarillo, rojo], angulo: 26, giro: 55, margen: 1.02}

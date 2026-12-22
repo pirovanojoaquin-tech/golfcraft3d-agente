@@ -1,14 +1,14 @@
 nombre: Cartel GOLF para el escritorio o la pared
-descripcion: Cartel de 35 × 11 cm con la palabra GOLF en relieve y una pelota, para apoyar en una repisa o el escritorio
-  o colgar en la pared del quincho, la oficina o el cuarto. Diseño de un autor independiente, con su permiso.
-personalizable: Color a elección (10 colores de PLA)
+descripcion: Cartel de 35 × 11 cm con la palabra GOLF en relieve y una pelota, para apoyar en una repisa o el escritorio o
+  colgar en la pared del quincho, la oficina o el cuarto. Diseño de un autor independiente, con su permiso.
+personalizable: Color de base a elección (10 colores de PLA), con las letras en negro
 precio: 19500
 gramos: 149.7
 tiempo: 4 h 38 min
 colores:
 - blanco
-- negro
 - amarillo
+- rojo
 destacado: false
 notas: null
 origen: tercero_con_permiso
@@ -25,9 +25,13 @@ url: null
 carpeta_zip: 01 - Cartel de golf
 piezas:
 - archivo: cartel.stl
-  ruta: disenos/cartel-golf/modelo-privado/cartel.stl
+  ruta: disenos/cartel-golf/modelo-privado/base-vista.stl
   gramos: 149.7
   origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 01 - Cartel de golf.stl
+- archivo: letras.stl
+  ruta: disenos/cartel-golf/modelo-privado/letras-vista.stl
+  gramos: 0
+  color: negro
 armado: Una sola pieza.
 escala: null
 reel: false
@@ -53,18 +57,18 @@ ficha:
   uso_dificil_en_foto_motivo: Se entiende en una foto.
   publico: Regalo para golfistas.
   ocasion: Navidad, Día del Padre.
-  colores_motivo: Blanco primero, con el relieve que se lee con la luz; negro para una oficina moderna.
+  colores_motivo: 'Letras en negro sobre base clara o fuerte: el cartel se lee de lejos.'
 uso_dificil_en_foto: false
 combinaciones:
 - nombre: Blanco
   colores:
     producto: blanco
-- nombre: Negro
-  colores:
-    producto: negro
 - nombre: Amarillo
   colores:
     producto: amarillo
+- nombre: Rojo
+  colores:
+    producto: rojo
 portada_carpi:
   titulo: GOLF, en tu rincón
   subtitulo: Cartel decorativo
@@ -78,9 +82,109 @@ orden_estreno: 29
 ig_permalink: https://www.instagram.com/p/DbZmIHLjdUC/
 giro_dir: null
 en_preparacion: true
-ml_categoria: MLA378160  # Carteles Decorativos
+ml_categoria: MLA378160
 tomas:
-- {nombre: uso-1, escena: mesa, params: {textura: fondos/madera-oscura.jpg, pared: '#1E3A2C', luces: false, fstop: 4.0, props: [{tipo: pelota, pos: [130, -125]}, {tipo: tee, desde: [-120.0, -115.0, 5.0], hacia: [-68.0, -128.0, 5.0]}], fondo_mm: 70, rotar_producto: [90, 0, 0]}, color: blanco, angulo: 20, giro: 16, margen: 0.98}
-- {nombre: uso-2, escena: mesa, params: {textura: fondos/madera-clara.jpg, pared: '#E9DCC7', luces: false, fstop: 4.0, props: [{tipo: pelota, pos: [-135, -125]}, {tipo: pelota, pos: [-85, -145]}], fondo_mm: 70, rotar_producto: [90, 0, 0], luz: 1.7}, color: negro, angulo: 22, giro: -24, margen: 0.98}
-- {nombre: uso-3, escena: mesa, params: {textura: fondos/terrazo-claro.jpg, pared: '#1F2A44', luces: false, fstop: 4.0, props: [{tipo: pelota, pos: [150, -115]}], fondo_mm: 70, rotar_producto: [90, 0, 0]}, color: amarillo, angulo: 18, giro: 28, margen: 0.95}
-- {nombre: colores, escena: mesa, params: {textura: fondos/madera-clara.jpg, pared: '#3B4F6B', luces: false, fstop: 4.0, props: [{tipo: pelota, pos: [130, -125]}], fondo_mm: 70, rotar_producto: [90, 0, 0]}, colores: [blanco, negro, amarillo], angulo: 20, giro: 16, margen: 0.98}
+- nombre: uso-1
+  escena: mesa
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#1E3A2C'
+    luces: false
+    fstop: 4.0
+    props:
+    - tipo: pelota
+      pos:
+      - 130
+      - -125
+    - tipo: tee
+      desde:
+      - -120.0
+      - -115.0
+      - 5.0
+      hacia:
+      - -68.0
+      - -128.0
+      - 5.0
+    fondo_mm: 70
+    rotar_producto:
+    - 90
+    - 0
+    - 0
+  color: blanco
+  angulo: 20
+  giro: 16
+  margen: 0.98
+- nombre: uso-2
+  escena: mesa
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#E9DCC7'
+    luces: false
+    fstop: 4.0
+    props:
+    - tipo: pelota
+      pos:
+      - -135
+      - -125
+    - tipo: pelota
+      pos:
+      - -85
+      - -145
+    fondo_mm: 70
+    rotar_producto:
+    - 90
+    - 0
+    - 0
+    luz: 1.7
+  color: rojo
+  angulo: 22
+  giro: -24
+  margen: 0.98
+- nombre: uso-3
+  escena: mesa
+  params:
+    textura: fondos/terrazo-claro.jpg
+    pared: '#1F2A44'
+    luces: false
+    fstop: 4.0
+    props:
+    - tipo: pelota
+      pos:
+      - 150
+      - -115
+    fondo_mm: 70
+    rotar_producto:
+    - 90
+    - 0
+    - 0
+  color: amarillo
+  angulo: 18
+  giro: 28
+  margen: 0.95
+- nombre: colores
+  escena: mesa
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#3B4F6B'
+    luces: false
+    fstop: 4.0
+    props:
+    - tipo: pelota
+      pos:
+      - 130
+      - -125
+    fondo_mm: 70
+    rotar_producto:
+    - 90
+    - 0
+    - 0
+  colores:
+  - blanco
+  - amarillo
+  - rojo
+  angulo: 20
+  giro: 16
+  margen: 0.98
+modelo_vista: disenos/cartel-golf/modelo-privado/base-vista.stl
+piezas_nota: 'Mismo cartel separado en la capa de 10,44 mm: base-vista.stl y letras-vista.stl (letras, marco y dibujo en negro,
+  cambio de filamento). Gramos ya contados.'
