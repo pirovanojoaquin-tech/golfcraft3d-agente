@@ -1,7 +1,7 @@
 nombre: Rampa de velocidad para putt
-descripcion: 'Rampa de 17 cm con un cuenco en la punta: la bola tiene que subir y quedarse ahí. Si se pasa, le pegaste
-  fuerte; si no llega, corto. Para entrenar el control de la distancia. Diseño de un autor independiente, con su
-  permiso.'
+descripcion: 'Rampa de 17 cm con un cuenco en la punta: la bola tiene que subir y
+  quedarse ahí. Si se pasa, le pegaste fuerte; si no llega, corto. Para entrenar el
+  control de la distancia. Diseño de un autor independiente, con su permiso.'
 personalizable: Color a elección (10 colores de PLA)
 precio: 7000
 gramos: 32.4
@@ -18,7 +18,8 @@ diseno: rampa-de-velocidad-para-putt
 autor: PENDIENTE
 autor_original: PENDIENTE
 titulo_original: PENDIENTE
-licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026;
+  autor y comprobante pendientes)
 mencion: Diseño de un autor independiente, con su permiso.
 sin_3d: true
 printables_id: null
@@ -28,7 +29,8 @@ piezas:
 - archivo: rampa.stl
   ruta: disenos/rampa-de-velocidad-para-putt/modelo-privado/rampa.stl
   gramos: 32.4
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 21 - Rampa de control de velocidad.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 21 - Rampa de control de velocidad.stl
 armado: Una sola pieza.
 escala: null
 reel: false
@@ -38,7 +40,8 @@ palabra: VELOCIDAD
 categoria: entrenamiento
 ficha:
   que_es: Una rampa angosta con un cuenco arriba para frenar la bola.
-  para_que_sirve: 'Entrenar la velocidad justa del putt: la bola tiene que quedar en la punta.'
+  para_que_sirve: 'Entrenar la velocidad justa del putt: la bola tiene que quedar
+    en la punta.'
   como_se_usa:
   - Se apoya la rampa en la alfombra o el green apuntando hacia vos.
   - 'Se patea: la bola sube y tiene que quedar en el cuenco.'
@@ -79,10 +82,98 @@ estreno_desde: '2027-01-04'
 orden_estreno: 15
 ig_permalink: https://www.instagram.com/p/DbLlDDklr-8/
 giro_dir: null
-en_preparacion: true
-ml_categoria: MLA1358  # Deportes y Fitness > Otros (Golf > Otros no tiene Mercado Envíos)
+ml_categoria: MLA1358
 tomas:
-- {nombre: uso-1, escena: alfombra, params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_alfombra_mm: 1500, putter: false, pelotas_sueltas: [[0, 45, 38.3], [5, -165]], fstop: 6.0, piso: fondos/madera-clara.jpg}, color: blanco, angulo: 22, giro: 62, margen: 1.02}
-- {nombre: uso-2, escena: alfombra, params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_alfombra_mm: 1500, putter: false, pelotas_sueltas: [[0, -18, 10.3]], fstop: 6.0, piso: fondos/hormigon-claro.jpg, desplazar: [0.2, 0.1]}, color: amarillo, angulo: 30, giro: -50, margen: 1.02}
-- {nombre: uso-3, escena: alfombra, params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_alfombra_mm: 1500, putter: [-35, -185], pelotas_sueltas: [[0, 45, 38.3], [0, -135]], fstop: 6.0, piso: fondos/deck-madera.jpg, horizonte: true, cielo: [0.55, 0.7, 0.9]}, color: rojo, angulo: 17, giro: 78, margen: 0.95}
-- {nombre: colores, escena: alfombra, params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_alfombra_mm: 1500, putter: false, pelotas_sueltas: [[0, 45, 38.3]], fstop: 6.0, piso: fondos/madera-clara.jpg}, colores: [blanco, amarillo, rojo], angulo: 26, giro: 55, margen: 1.02}
+- nombre: uso-1
+  escena: alfombra
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_alfombra_mm: 1500
+    putter: false
+    pelotas_sueltas:
+    - - 0
+      - 45
+      - 38.3
+    - - 5
+      - -165
+    fstop: 6.0
+    piso: fondos/madera-clara.jpg
+  color: blanco
+  angulo: 22
+  giro: 62
+  margen: 1.02
+- nombre: uso-2
+  escena: alfombra
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_alfombra_mm: 1500
+    putter: false
+    pelotas_sueltas:
+    - - 0
+      - -18
+      - 10.3
+    fstop: 6.0
+    piso: fondos/hormigon-claro.jpg
+    desplazar:
+    - 0.2
+    - 0.1
+  color: amarillo
+  angulo: 30
+  giro: -50
+  margen: 1.02
+- nombre: uso-3
+  escena: alfombra
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_alfombra_mm: 1500
+    putter:
+    - -35
+    - -185
+    pelotas_sueltas:
+    - - 0
+      - 45
+      - 38.3
+    - - 0
+      - -135
+    fstop: 6.0
+    piso: fondos/deck-madera.jpg
+    horizonte: true
+    cielo:
+    - 0.55
+    - 0.7
+    - 0.9
+  color: rojo
+  angulo: 17
+  giro: 78
+  margen: 0.95
+- nombre: colores
+  escena: alfombra
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_alfombra_mm: 1500
+    putter: false
+    pelotas_sueltas:
+    - - 0
+      - 45
+      - 38.3
+    fstop: 6.0
+    piso: fondos/madera-clara.jpg
+  colores:
+  - blanco
+  - amarillo
+  - rojo
+  angulo: 26
+  giro: 55
+  margen: 1.02
+medidas_mm:
+  largo: 173
+  ancho: 44
+  alto: 63
+colores_png:
+- blanco
+- amarillo
+- rojo
+- negro
+- azul
+- verde
+fotos_aprobadas: '2026-12-22'

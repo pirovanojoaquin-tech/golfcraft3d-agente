@@ -1,6 +1,7 @@
 nombre: Hoyo de putt con banderín
-descripcion: Hoyo de práctica de 17 × 17 cm con rampa, copa y banderín, para embocar sobre la alfombra o el piso. Con
-  su bandera, se ve como un green chiquito en el living. Diseño de un autor independiente, con su permiso.
+descripcion: Hoyo de práctica de 17 × 17 cm con rampa, copa y banderín, para embocar
+  sobre la alfombra o el piso. Con su bandera, se ve como un green chiquito en el
+  living. Diseño de un autor independiente, con su permiso.
 personalizable: Color a elección (10 colores de PLA)
 precio: 14100
 gramos: 104.8
@@ -17,7 +18,8 @@ diseno: hoyo-de-putt-con-banderin
 autor: PENDIENTE
 autor_original: PENDIENTE
 titulo_original: PENDIENTE
-licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026;
+  autor y comprobante pendientes)
 mencion: Diseño de un autor independiente, con su permiso.
 sin_3d: true
 printables_id: null
@@ -27,7 +29,8 @@ piezas:
 - archivo: hoyo.stl
   ruta: disenos/hoyo-de-putt-con-banderin/modelo-privado/hoyo.stl
   gramos: 104.8
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 22 - Hoyo de putt con banderín.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 22 - Hoyo de putt con banderín.stl
 armado: Una sola pieza.
 escala: null
 reel: false
@@ -37,7 +40,8 @@ palabra: GREEN
 categoria: entrenamiento
 ficha:
   que_es: Un hoyo de práctica con rampa, copa y un banderín, todo en una pieza.
-  para_que_sirve: Tener un objetivo con bandera para practicar putt en el living o la oficina.
+  para_que_sirve: Tener un objetivo con bandera para practicar putt en el living o
+    la oficina.
   como_se_usa:
   - Se apoya sobre la alfombra o el piso.
   - 'Se patea: la bola sube la rampa y cae en la copa.'
@@ -77,10 +81,96 @@ estreno_desde: '2027-01-04'
 orden_estreno: 16
 ig_permalink: https://www.instagram.com/p/DbLnaNOFhuK/
 giro_dir: null
-en_preparacion: true
-ml_categoria: MLA1358  # Deportes y Fitness > Otros (Golf > Otros no tiene Mercado Envíos)
+ml_categoria: MLA1358
 tomas:
-- {nombre: uso-1, escena: alfombra, params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_alfombra_mm: 1500, putter: false, pelotas_sueltas: [[0, -58, 4.6]], fstop: 6.0, piso: fondos/madera-clara.jpg}, color: blanco, angulo: 24, giro: 26, margen: 1.08}
-- {nombre: uso-2, escena: alfombra, params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_alfombra_mm: 1500, putter: false, pelotas_sueltas: [[0, 30, 2], [-105, -45], [108, -55]], fstop: 6.0, piso: fondos/hormigon-claro.jpg}, color: amarillo, angulo: 52, giro: -32, margen: 1.02}
-- {nombre: uso-3, escena: alfombra, params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_alfombra_mm: 1500, putter: false, pelotas_sueltas: [[0, 30, 2]], fstop: 4.0, piso: fondos/deck-madera.jpg, desplazar: [0.2, 0.15], horizonte: true, cielo: [0.55, 0.7, 0.9]}, color: negro, angulo: 22, giro: -22, margen: 1.05}
-- {nombre: colores, escena: alfombra, params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_alfombra_mm: 1500, putter: false, pelotas_sueltas: [[0, -58, 4.6]], fstop: 6.0, piso: fondos/madera-clara.jpg}, colores: [blanco, amarillo, negro], angulo: 28, giro: 26, margen: 1.08}
+- nombre: uso-1
+  escena: alfombra
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_alfombra_mm: 1500
+    putter: false
+    pelotas_sueltas:
+    - - 0
+      - -58
+      - 4.6
+    fstop: 6.0
+    piso: fondos/madera-clara.jpg
+  color: blanco
+  angulo: 24
+  giro: 26
+  margen: 1.08
+- nombre: uso-2
+  escena: alfombra
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_alfombra_mm: 1500
+    putter: false
+    pelotas_sueltas:
+    - - 0
+      - 30
+      - 2
+    - - -105
+      - -45
+    - - 108
+      - -55
+    fstop: 6.0
+    piso: fondos/hormigon-claro.jpg
+  color: amarillo
+  angulo: 52
+  giro: -32
+  margen: 1.02
+- nombre: uso-3
+  escena: alfombra
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_alfombra_mm: 1500
+    putter: false
+    pelotas_sueltas:
+    - - 0
+      - 30
+      - 2
+    fstop: 4.0
+    piso: fondos/deck-madera.jpg
+    desplazar:
+    - 0.2
+    - 0.15
+    horizonte: true
+    cielo:
+    - 0.55
+    - 0.7
+    - 0.9
+  color: negro
+  angulo: 22
+  giro: -22
+  margen: 1.05
+- nombre: colores
+  escena: alfombra
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_alfombra_mm: 1500
+    putter: false
+    pelotas_sueltas:
+    - - 0
+      - -58
+      - 4.6
+    fstop: 6.0
+    piso: fondos/madera-clara.jpg
+  colores:
+  - blanco
+  - amarillo
+  - negro
+  angulo: 28
+  giro: 26
+  margen: 1.08
+medidas_mm:
+  largo: 170
+  ancho: 170
+  alto: 130
+colores_png:
+- blanco
+- amarillo
+- negro
+- rojo
+- azul
+- verde
+fotos_aprobadas: '2026-12-22'

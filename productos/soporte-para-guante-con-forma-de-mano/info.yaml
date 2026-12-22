@@ -77,7 +77,6 @@ estreno_desde: '2027-01-04'
 orden_estreno: 11
 ig_permalink: https://www.instagram.com/p/DcMQEE4GgbE/
 giro_dir: productos/soporte-para-guante-con-forma-de-mano/fotos/giro
-en_preparacion: true
 medidas_mm:
   largo: 192
   ancho: 100
@@ -158,3 +157,4 @@ tomas:
   giro: 30
   margen: 1.3
 ml_categoria: MLA1358  # Deportes y Fitness > Otros (Golf > Otros no tiene Mercado Envíos)
+fotos_aprobadas: '2026-12-22'

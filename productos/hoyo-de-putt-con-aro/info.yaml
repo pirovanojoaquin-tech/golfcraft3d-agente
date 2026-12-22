@@ -85,7 +85,6 @@ orden_estreno: 14
 ig_permalink: https://www.instagram.com/p/Db7AoEZjZ8W/
 giro_dir: productos/hoyo-de-putt-con-aro/fotos/giro
 modelo_vista: disenos/hoyo-de-putt-con-aro/modelo-privado/vista.stl
-en_preparacion: true
 medidas_mm:
   largo: 168
   ancho: 168
@@ -162,3 +161,4 @@ tomas:
   giro: 30
   margen: 1.3
 ml_categoria: MLA1358  # Deportes y Fitness > Otros (Golf > Otros no tiene Mercado Envíos)
+fotos_aprobadas: '2026-12-22'
