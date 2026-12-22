@@ -774,9 +774,10 @@ en la web, giro 360°, autor en la ficha). Los 40 ya los había publicado el due
 - **6 nuevos** (`coleccion: golf-con-permiso-40`, `estreno_desde: 2027-01-04`, `orden_estreno` 1-6): hoyo de práctica con
   bandera, valija para 6 pelotas, base de tee para pasto sintético x3, cápsula roscada para tees, escultura de golfista y
   posavasos x4. Fichas, laminado, precio, tomas, giro, ML y portada con Carpi hechos.
-- **El zip no trae los autores:** `autor_original: PENDIENTE`, `espera_autor: true` y la descripción termina en "Diseño
-  original de PENDIENTE, con permiso.". **No se agendan ni se publican hasta tener el autor** (`planificar.py` rechaza un post
-  con autor PENDIENTE). Cuando llegue: completar `autor_original`, `autor`, `titulo_original`, `mencion` y la descripción
+- **El zip no trae los autores:** `autor_original: PENDIENTE`, `espera_autor: true` en info.yaml. **Cambio del dueño (22/12/2026): tiene los permisos guardados, no se
+  frena nada por el nombre.** Mientras falte, la descripción y `mencion` dicen "Diseño de un autor independiente, con su
+  permiso." (`agente/credito.py`); nunca se muestra PENDIENTE ni se inventa un autor. Los que tienen `ig_permalink` van a
+  la web apenas están listos, porque ya salieron en Instagram. Cuando llegue el nombre: completar `autor_original`, `autor`, `titulo_original`, `mencion` y la descripción
   (info.yaml de `productos/` y `disenos/`), y `espera_autor: false`.
 - **Duplicados y en pausa** (con el motivo, en el panel y en la bóveda `Productos/Colección 40.md`): 21 casi iguales a
   productos que ya tenemos; 13 en pausa (6 sin forma de saber cómo se arman, 5 que no pasan el filtro y 2 por marcas de

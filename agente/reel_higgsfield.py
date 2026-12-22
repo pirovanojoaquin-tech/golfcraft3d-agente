@@ -25,7 +25,7 @@ from pathlib import Path
 
 import yaml
 
-from . import calendario
+from . import calendario, credito
 from .calendario import RAIZ
 
 GUIONES = RAIZ / "contenido" / "reels-higgsfield" / "guiones.yaml"
@@ -161,17 +161,16 @@ def cierre(slug):
     pngs = RAIZ / "productos" / slug / "fotos" / "png"
     color = (info.get("colores") or ["blanco"])[0]
     png = f"{color}.png" if (pngs / f"{color}.png").exists() else "blanco.png"
-    autor = info.get("autor_original")
     return info, {"producto": slug, "png": png, "titulo": info["nombre"],
-                  "sub": f"Diseño original de {autor}, con permiso" if autor else "Diseño propio GolfCraft3D",
+                  "sub": credito.linea(info) or "Diseño propio GolfCraft3D",
                   "cta": "Link en la bio", "dur": 3.6}
 
 
 def caption(r, info):
-    autor = info.get("autor_original")
+    autor = credito.linea(info)
     tags = "#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
     return (f"{r['gancho']} 🏌️\n\n{texto_limpio(r['narracion'])}\n\n{info['nombre']} · "
-            f"{'Diseño original de ' + autor + ', con permiso. Impreso por GolfCraft3D' if autor else 'Diseño exclusivo GolfCraft3D'}"
+            f"{autor + '. Impreso por GolfCraft3D' if autor else 'Diseño exclusivo GolfCraft3D'}"
             f", en el color que quieras.\n{tags}")
 
 

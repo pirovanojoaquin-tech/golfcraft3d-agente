@@ -27,7 +27,7 @@ from pathlib import Path
 import yaml
 from PIL import Image
 
-from . import calendario
+from . import calendario, credito
 from .calendario import RAIZ
 from .disenio import recortar
 
@@ -139,9 +139,10 @@ def productos(salida, previa=False):
         if slug.startswith("_") or not (png / "hero.png").exists():
             continue
         p = ml.get(slug, {})
-        if slug not in ya_salieron and p.get("estado") != "publicado" and not previa:
-            continue  # todavía no se estrenó en Instagram
         info = yaml.safe_load(info_yaml.read_text(encoding="utf-8"))
+        # ig_permalink: el dueño ya lo había publicado a mano en Instagram (Colección 40, jul-ago 2026)
+        if slug not in ya_salieron and p.get("estado") != "publicado" and not info.get("ig_permalink") and not previa:
+            continue  # todavía no se estrenó en Instagram
         if info.get("descartado"):
             continue  # el dueño lo dio de baja (info.yaml > descartado: {fecha, motivo})
         colores = [c for c in (info.get("colores_png") or []) if (png / f"{c}.png").exists()]
@@ -191,7 +192,7 @@ def productos(salida, previa=False):
             "destacado": bool(info.get("destacado")),
             "problema": (info.get("problema") or "").strip(), "palabra": palabra(slug, info),
             "modelo": modelo, "giro": giro, "giro_color": giro_color, "muestra": muestra, "precio_web": base,
-            "autor": (f"Diseño original de {info['autor_original']}, con permiso" if info.get("autor_original") else None),
+            "autor": credito.linea(info),
             "medidas": [round(medidas[k]) for k in ("largo", "ancho", "alto") if medidas.get(k)],
             "navideno": any(k in slug for k in NAVIDENOS),
             "personalizable": "nombre" in slug or "inicial" in slug,

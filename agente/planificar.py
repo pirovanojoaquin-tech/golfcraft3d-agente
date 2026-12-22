@@ -205,10 +205,6 @@ def validar_post(fecha, p, items):
     if not p.get("producto"):
         sys.exit(f"{fecha}: el post no tiene producto. Cada día va un producto nuevo (si faltan, diseñá más: "
                  "AGENTE.md > Regla de oro); los tips y saludos van en historias.")
-    if str(producto(p["producto"]).get("autor_original", "")).upper() == "PENDIENTE":
-        # modelos con permiso (21/12/2026): sin el autor no se agenda ni se publica (crédito obligatorio)
-        sys.exit(f"{fecha}: {p['producto']} todavía no tiene `autor_original` (PENDIENTE). Pedile el autor al dueño "
-                 "antes de agendarlo (AGENTE.md > Modelos con permiso).")
     primero = p["slides"][0]
     if primero["tipo"] not in PORTADAS_FOTO or not primero.get("foto"):
         sys.exit(f"{fecha}: la portada del post tiene que ser la foto del producto en uso "

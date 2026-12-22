@@ -31,7 +31,7 @@ from datetime import datetime, timedelta, timezone
 import requests
 import yaml
 
-from . import calendario, novedades, telegram
+from . import calendario, credito, novedades, telegram
 from .calendario import RAIZ
 
 CONFIG = yaml.safe_load((RAIZ / "config.yaml").read_text(encoding="utf-8"))
@@ -536,7 +536,9 @@ def descripcion(info, n, colores, con_variantes):
     lineas += ["", f"Se fabrica a pedido: se despacha dentro de los {CFG['dias_preparacion']} días hábiles."
                if CFG["dias_preparacion"] else "Stock disponible: se despacha en 24 horas hábiles.",
                "Diseños GolfCraft3D."]
-    if info.get("autor") and info.get("licencia"):
+    if credito.pendiente(info):
+        lineas.append(credito.GENERICO + ".")
+    elif info.get("autor") and info.get("licencia"):
         lineas.append(f"Diseño original: {info['autor']} (licencia {info['licencia']}).")
     return "\n".join(lineas)
 
