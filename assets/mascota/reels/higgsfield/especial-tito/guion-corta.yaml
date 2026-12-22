@@ -1,0 +1,34 @@
+id: null
+salida: assets/mascota/reels/higgsfield/especial-tito/reel-corta.mp4
+ambiente: green-atardecer
+voz: assets/mascota/reels/higgsfield/especial-tito/voz-corta.mp3
+subtitulos: assets/mascota/reels/higgsfield/especial-tito/palabras-corta.json
+voz_desde: 0
+edicion:
+  transiciones:
+  - corte
+escenas:
+- video: assets/mascota/reels/higgsfield/especial-tito/A.mp4
+  desde: 0.9
+  dur: 4.04
+  texto: Cuando querés pegarle fuerte...
+- video: assets/mascota/reels/higgsfield/especial-tito/A.mp4
+  desde: 5.72
+  dur: 2.88
+- video: assets/mascota/reels/higgsfield/especial-tito/A.mp4
+  desde: 9.1
+  dur: 3.92
+- imagen: assets/mascota/reels/higgsfield/especial-tito/insertos/entrenador-de-alineacion-zwing.jpg
+  dur: 2.68
+  mov: push_in
+  texto: Entrenador de swing
+- imagen: assets/mascota/reels/higgsfield/especial-tito/insertos/rampa-de-putt-con-retorno.jpg
+  dur: 4.16
+  mov: push_in
+  texto: Rampa de putt con retorno
+cierre:
+  fondo: assets/mascota/reels/higgsfield/especial-tito/cierre-fondo.jpg
+  titulo: Elegí el tuyo en la web
+  cta: Link en la bio
+  dur: 2.8
+fuente: Higgsfield (Seedance 2.5) + renders propios. Reel especial para promocionar.
