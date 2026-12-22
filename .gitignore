@@ -8,3 +8,4 @@ sitio/
 # Modelos de otros autores con permiso (Colección Golf, 18/12/2026): el permiso es para vender
 # impresiones, no para redistribuir los archivos. Los STL quedan solo en local y en la bóveda privada.
 disenos/*/modelo-privado/
+productos/*/fotos/*.png.json
