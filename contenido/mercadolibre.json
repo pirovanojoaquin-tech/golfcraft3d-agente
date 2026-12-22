@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 38,
+  "siguiente": 42,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -2199,6 +2199,230 @@
       "sha_fotos": "58272df5605fd54cb01d8a8cfbe8acf372d4b75d",
       "item_id": "MLA4365366792",
       "link": "http://articulo.mercadolibre.com.ar/MLA-4365366792-escultura-golfista-low-poly-figura-decoracion-escritorio-reg-blanco-_JM",
+      "status_ml": "paused"
+    },
+    "hoyo-de-putt-con-aro": {
+      "codigo": 38,
+      "estado": "publicado",
+      "pack": 1,
+      "categoria": "MLA1358",
+      "categoria_nombre": "Otros",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 14200,
+          "comision": 4932,
+          "envio": 0,
+          "filamento": 1584,
+          "ganancia": 7684
+        },
+        {
+          "pack": 2,
+          "precio": 28400,
+          "comision": 11184,
+          "envio": 0,
+          "filamento": 3169,
+          "ganancia": 14047
+        },
+        {
+          "pack": 3,
+          "precio": 40500,
+          "comision": 6480,
+          "envio": 0,
+          "filamento": 4753,
+          "ganancia": 29267
+        },
+        {
+          "pack": 5,
+          "precio": 63900,
+          "comision": 10224,
+          "envio": 0,
+          "filamento": 7922,
+          "ganancia": 45754
+        },
+        {
+          "pack": 10,
+          "precio": 120700,
+          "comision": 19312,
+          "envio": 0,
+          "filamento": 15844,
+          "ganancia": 85544
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2026-12-22",
+      "sha_fotos": "68a0841ef99bb63c8c32b5086cdfde6da0b67df8",
+      "item_id": "MLA4365289910",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-4365289910-hoyo-practica-putt-golf-alfombra-copa-aro-portatil-entrenami-_JM",
+      "status_ml": "paused"
+    },
+    "posavasos-de-golf-x4": {
+      "codigo": 39,
+      "estado": "publicado",
+      "pack": 1,
+      "categoria": "MLA413965",
+      "categoria_nombre": "Bazar y Cocina > Vajilla y Artículos de Servir > Bases y Soportes > Posavasos",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 22600,
+          "comision": 8723,
+          "envio": 0,
+          "filamento": 2774,
+          "ganancia": 11102
+        },
+        {
+          "pack": 2,
+          "precio": 45200,
+          "comision": 6486,
+          "envio": 0,
+          "filamento": 5549,
+          "ganancia": 33165
+        },
+        {
+          "pack": 3,
+          "precio": 64500,
+          "comision": 9256,
+          "envio": 0,
+          "filamento": 8323,
+          "ganancia": 46921
+        },
+        {
+          "pack": 5,
+          "precio": 101700,
+          "comision": 14594,
+          "envio": 0,
+          "filamento": 13872,
+          "ganancia": 73234
+        },
+        {
+          "pack": 10,
+          "precio": 192100,
+          "comision": 27566,
+          "envio": 0,
+          "filamento": 27744,
+          "ganancia": 136790
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2026-12-22",
+      "sha_fotos": "15a787b3566f59672202df9dbd0406218df8db9c",
+      "item_id": "MLA4365251028",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-4365251028-posavasos-golf-x4-pelota-en-relieve-regalo-golfista-quincho-negro-_JM",
+      "status_ml": "paused"
+    },
+    "soporte-para-guante-con-forma-de-mano": {
+      "codigo": 40,
+      "estado": "publicado",
+      "pack": 1,
+      "categoria": "MLA1358",
+      "categoria_nombre": "Otros",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 14000,
+          "comision": 4900,
+          "envio": 0,
+          "filamento": 1156,
+          "ganancia": 7944
+        },
+        {
+          "pack": 2,
+          "precio": 28000,
+          "comision": 11120,
+          "envio": 0,
+          "filamento": 2312,
+          "ganancia": 14568
+        },
+        {
+          "pack": 3,
+          "precio": 39900,
+          "comision": 6384,
+          "envio": 0,
+          "filamento": 3468,
+          "ganancia": 30048
+        },
+        {
+          "pack": 5,
+          "precio": 63000,
+          "comision": 10080,
+          "envio": 0,
+          "filamento": 5780,
+          "ganancia": 47140
+        },
+        {
+          "pack": 10,
+          "precio": 119000,
+          "comision": 19040,
+          "envio": 0,
+          "filamento": 11560,
+          "ganancia": 88400
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2026-12-22",
+      "sha_fotos": "069e7b1f9a4085b123992f77344f67dd9c5e2699",
+      "item_id": "MLA2424624553",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-2424624553-soporte-guante-golf-mano-secado-colgante-bolsa-ordenador-_JM",
+      "status_ml": "paused"
+    },
+    "base-de-tee-para-pasto-sintetico-x3": {
+      "codigo": 41,
+      "estado": "publicado",
+      "pack": 1,
+      "categoria": "MLA412580",
+      "categoria_nombre": "Golf > Tees",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 14000,
+          "comision": 4900,
+          "envio": 0,
+          "filamento": 1030,
+          "ganancia": 8070
+        },
+        {
+          "pack": 2,
+          "precio": 28000,
+          "comision": 11120,
+          "envio": 0,
+          "filamento": 2060,
+          "ganancia": 14820
+        },
+        {
+          "pack": 3,
+          "precio": 39900,
+          "comision": 6384,
+          "envio": 0,
+          "filamento": 3091,
+          "ganancia": 30425
+        },
+        {
+          "pack": 5,
+          "precio": 63000,
+          "comision": 10080,
+          "envio": 0,
+          "filamento": 5151,
+          "ganancia": 47769
+        },
+        {
+          "pack": 10,
+          "precio": 119000,
+          "comision": 19040,
+          "envio": 0,
+          "filamento": 10302,
+          "ganancia": 89658
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2026-12-22",
+      "sha_fotos": "b49dc6249a8acb9895e2dc5942078515ced87d51",
+      "item_id": "MLA2424637703",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-2424637703-base-para-tee-golf-alfombra-pasto-sintetico-simulador-x3-rojo-_JM",
       "status_ml": "paused"
     }
   }
