@@ -1,0 +1,45 @@
+id: 2026-12-29-reel
+salida: contenido/media/2026-12-29/reel.mp4
+ambiente: living
+voz: assets/mascota/reels/higgsfield/maceta-pelota-de-golf/voz.mp3
+subtitulos: assets/mascota/reels/higgsfield/maceta-pelota-de-golf/palabras.json
+voz_desde: 0
+edicion:
+  transiciones:
+  - corte
+escenas:
+- video: assets/mascota/reels/higgsfield/maceta-pelota-de-golf/carpi-habla.mp4
+  desde: 3.1
+  dur: 2.36
+  texto: Una pelota que no se pierde nunca
+- video: assets/mascota/reels/higgsfield/maceta-pelota-de-golf/carpi-habla.mp4
+  desde: 7.9
+  dur: 0.92
+- imagen: productos/maceta-pelota-de-golf/fotos/uso-1.jpg
+  dur: 1.28
+  mov: push_in
+  texto: Maceta pelota de golf
+- imagen: productos/maceta-pelota-de-golf/fotos/uso-2.jpg
+  dur: 1.6
+  mov: push_in
+  texto: Hoyuelos en toda la maceta
+- imagen: productos/maceta-pelota-de-golf/fotos/uso-3.jpg
+  dur: 1.44
+  mov: push_in
+  texto: Boca de 9 cm
+- video: assets/mascota/reels/higgsfield/maceta-pelota-de-golf/carpi-habla.mp4
+  desde: 18.35
+  dur: 1.0
+- video: assets/mascota/reels/higgsfield/maceta-pelota-de-golf/carpi-habla.mp4
+  desde: 19.55
+  dur: 1.48
+cierre:
+  producto: maceta-pelota-de-golf
+  png: blanco.png
+  titulo: Maceta pelota de golf
+  sub: Diseño original de Jake Bartlett, con permiso
+  cta: Link en la bio
+  dur: 3.6
+fuente: Higgsfield, prueba de 3 días (Seedance 2.5, voz de Carpi como referencia),
+  reel 6 de contenido/reels-higgsfield/guiones.yaml. Los planos donde la IA inventaba
+  otra maceta se cambiaron por nuestras fotos.

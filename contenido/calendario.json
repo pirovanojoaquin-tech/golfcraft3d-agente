@@ -3544,6 +3544,30 @@
     "voz": true
   },
   {
+    "id": "2026-12-29-reel",
+    "fecha": "2026-12-29",
+    "hora": "19:00",
+    "tipo": "REEL",
+    "producto": "maceta-pelota-de-golf",
+    "imagenes": [
+      "contenido/media/2026-12-29/reel.mp4"
+    ],
+    "caption": "Una pelota que no se pierde nunca 🏌️\n\nPerdí tantas pelotas en el lago... que a esta la puse a trabajar de maceta. Tiene los hoyuelos de verdad, una suculenta adentro, y no se me va a ningún lado. El swing se hace con calma.\n\nMaceta pelota de golf · Diseño original de Jake Bartlett, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf",
+    "estado": "pendiente",
+    "mascota": "carpi",
+    "fuente": "higgsfield",
+    "edicion": {
+      "atmosfera": "tranquilo",
+      "transicion": "match",
+      "movimiento": "ken_burns",
+      "textos": "caja",
+      "ritmo": "medio"
+    },
+    "musica": "local-forecast",
+    "ambiente": "living",
+    "voz": true
+  },
+  {
     "id": "2026-12-31-reel",
     "fecha": "2026-12-31",
     "hora": "19:00",
