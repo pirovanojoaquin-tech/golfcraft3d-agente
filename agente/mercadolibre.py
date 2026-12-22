@@ -581,6 +581,8 @@ def atributos_principales(info, n, atributos, ya):
     conocidos = {
         "COLOR": COLORES_ML.get(color, color.capitalize()), "MAIN_COLOR": COLORES_ML.get(color),
         "MATERIAL": "Plástico", "MATERIALS": "Plástico", "SHAPE": "Sin forma", "WITH_LED_LIGHT": "No",
+        "ITEM_CONDITION": "Nuevo", "MANUFACTURER": "GolfCraft3D",  # nunca "No aplica": ML rechaza el aviso
+        "PRODUCT_TYPE": "Portalápices",  # solo se usa donde la categoría lo tiene en su lista (escritorio)
         "SALE_FORMAT": "Pack" if n > 1 else "Unidad", "PACKS_NUMBER": "1",
         "UNITS_PER_PACK": str(n), "UNITS_PER_PACKAGE": str(n),
         "LENGTH": f"{m['largo']} mm" if m.get("largo") else None,
