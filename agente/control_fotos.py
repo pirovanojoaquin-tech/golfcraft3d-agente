@@ -68,8 +68,11 @@ def problema(ruta):
     if not ruta.name.startswith(PREFIJOS):
         return None
     info = ruta.parent.parent / "info.yaml"
-    if not info.exists() or not (yaml.safe_load(info.read_text(encoding="utf-8")) or {}).get("tomas"):
+    if not info.exists():
         return None
+    if not (yaml.safe_load(info.read_text(encoding="utf-8")) or {}).get("tomas"):
+        # producto pegado sobre una foto de stock: sale cortado, minúsculo o fuera de escala (22/12/2026)
+        return "es un montaje viejo sobre foto: agregale `tomas` a info.yaml y rehacela con en_uso --tomas"
     sello = _leer(ruta.parent).get(ruta.name)
     if not sello:
         return "no pasó por el control (sin sello): rehacela con en_uso --tomas"
