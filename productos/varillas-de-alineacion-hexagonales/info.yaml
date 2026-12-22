@@ -1,7 +1,8 @@
 nombre: Varillas de alineación cortas (34 y 15 cm)
-descripcion: 'Dos varillas de alineación impresas, hexagonales: una de 34 cm y otra de 15 cm (son cortas, no reemplazan
-  a las de 120 cm). Se apoyan en el piso o la alfombra para marcar la línea de los pies y la dirección al objetivo; entran
-  en cualquier bolsillo de la bolsa. Diseño de un autor independiente, con su permiso.'
+descripcion: 'Dos varillas de alineación impresas, hexagonales: una de 34 cm y otra
+  de 15 cm (son cortas, no reemplazan a las de 120 cm). Se apoyan en el piso o la
+  alfombra para marcar la línea de los pies y la dirección al objetivo; entran en
+  cualquier bolsillo de la bolsa. Diseño de un autor independiente, con su permiso.'
 personalizable: Color a elección (10 colores de PLA)
 precio: 7000
 gramos: 15.1
@@ -18,7 +19,8 @@ diseno: varillas-de-alineacion-hexagonales
 autor: PENDIENTE
 autor_original: PENDIENTE
 titulo_original: PENDIENTE
-licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026;
+  autor y comprobante pendientes)
 mencion: Diseño de un autor independiente, con su permiso.
 sin_3d: true
 printables_id: null
@@ -28,13 +30,13 @@ piezas:
 - archivo: larga.stl
   ruta: disenos/varillas-de-alineacion-hexagonales/modelo-privado/vista.stl
   gramos: 10.5
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 12 - Varillas hexagonales de alineación/01
-    - Larga.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 12 - Varillas hexagonales de alineación/01 - Larga.stl
 - archivo: corta.stl
   ruta: disenos/varillas-de-alineacion-hexagonales/modelo-privado/corta.stl
   gramos: 4.6
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 12 - Varillas hexagonales de alineación/02
-    - Corta.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 12 - Varillas hexagonales de alineación/02 - Corta.stl
 armado: '2 varillas: 34 cm y 15 cm.'
 escala: null
 reel: false
@@ -44,8 +46,8 @@ palabra: SETUP
 categoria: entrenamiento
 ficha:
   que_es: Dos varillas cortas hexagonales para marcar líneas en el piso.
-  para_que_sirve: Tener una referencia de alineación chica y fácil de llevar, para practicar el setup en casa o en el
-    driving.
+  para_que_sirve: Tener una referencia de alineación chica y fácil de llevar, para
+    practicar el setup en casa o en el driving.
   como_se_usa:
   - Se apoya la varilla larga en el piso apuntando al objetivo.
   - La corta se pone cruzada para marcar dónde va la bola o los pies.
@@ -87,11 +89,89 @@ orden_estreno: 30
 ig_permalink: https://www.instagram.com/p/Dbo9qCxDdmL/
 giro_dir: null
 modelo_vista: disenos/varillas-de-alineacion-hexagonales/modelo-privado/vista.stl
-en_preparacion: true
-ml_categoria: MLA1358  # Deportes y Fitness > Otros (Golf > Otros no tiene Mercado Envíos)
-paquete_mm: {largo: 345, ancho: 30, alto: 20}  # como viaja: apilado o desarmado
+ml_categoria: MLA1358
+paquete_mm:
+  largo: 345
+  ancho: 30
+  alto: 20
 tomas:
-- {nombre: uso-1, escena: alfombra, params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_alfombra_mm: 1500, putter: [-25, -155], pelotas_sueltas: [[20, -55]], fstop: 10.0, piso: fondos/madera-clara.jpg}, color: amarillo, angulo: 34, giro: 62, margen: 0.95}
-- {nombre: uso-2, escena: alfombra, params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_alfombra_mm: 1500, putter: false, pelotas_sueltas: [[228, 42]], fstop: 10.0, piso: fondos/hormigon-claro.jpg, desplazar: [0.2, 0.1]}, color: blanco, angulo: 48, giro: -48, margen: 0.92}
-- {nombre: uso-3, escena: alfombra, params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_alfombra_mm: 1500, putter: false, pelotas_sueltas: [[228, 15]], fstop: 11.0, piso: fondos/deck-madera.jpg}, color: rojo, angulo: 24, giro: -76, margen: 0.92}
-- {nombre: colores, escena: alfombra, params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_alfombra_mm: 1500, putter: false, pelotas_sueltas: [[20, -55]], fstop: 10.0, piso: fondos/madera-clara.jpg}, colores: [amarillo, rojo, blanco], angulo: 40, giro: 55, margen: 0.95}
+- nombre: uso-1
+  escena: alfombra
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_alfombra_mm: 1500
+    putter:
+    - -25
+    - -155
+    pelotas_sueltas:
+    - - 20
+      - -55
+    fstop: 10.0
+    piso: fondos/madera-clara.jpg
+  color: amarillo
+  angulo: 34
+  giro: 62
+  margen: 0.95
+- nombre: uso-2
+  escena: alfombra
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_alfombra_mm: 1500
+    putter: false
+    pelotas_sueltas:
+    - - 228
+      - 42
+    fstop: 10.0
+    piso: fondos/hormigon-claro.jpg
+    desplazar:
+    - 0.2
+    - 0.1
+  color: blanco
+  angulo: 48
+  giro: -48
+  margen: 0.92
+- nombre: uso-3
+  escena: alfombra
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_alfombra_mm: 1500
+    putter: false
+    pelotas_sueltas:
+    - - 228
+      - 15
+    fstop: 11.0
+    piso: fondos/deck-madera.jpg
+  color: rojo
+  angulo: 24
+  giro: -76
+  margen: 0.92
+- nombre: colores
+  escena: alfombra
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_alfombra_mm: 1500
+    putter: false
+    pelotas_sueltas:
+    - - 20
+      - -55
+    fstop: 10.0
+    piso: fondos/madera-clara.jpg
+  colores:
+  - amarillo
+  - rojo
+  - blanco
+  angulo: 40
+  giro: 55
+  margen: 0.95
+medidas_mm:
+  largo: 387
+  ancho: 150
+  alto: 7
+colores_png:
+- amarillo
+- rojo
+- blanco
+- negro
+- azul
+- verde
+fotos_aprobadas: '2026-12-22'

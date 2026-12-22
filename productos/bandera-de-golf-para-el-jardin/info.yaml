@@ -104,7 +104,6 @@ giro_dir: productos/bandera-de-golf-para-el-jardin/fotos/giro
 modelo_vista: disenos/bandera-de-golf-para-el-jardin/modelo-privado/vista.stl
 piezas_nota: vista.stl = bandera arriba; mastil-vista.stl = los 4 tramos parados y encastrados. Los gramos
   son de las piezas tal como se imprimen.
-en_preparacion: true
 ml_categoria: MLA1358  # Deportes y Fitness > Otros (Golf > Otros no tiene Mercado Envíos)
 medidas_mm:
   largo: 157
@@ -182,3 +181,4 @@ tomas:
   giro: 30
   margen: 1.3
 paquete_mm: {largo: 160, ancho: 130, alto: 40}  # como viaja: apilado o desarmado
+fotos_aprobadas: '2026-12-22'

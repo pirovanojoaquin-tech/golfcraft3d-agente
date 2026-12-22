@@ -1,7 +1,8 @@
 nombre: Varilla de alineación desmontable (tramos de 28, 28 y 22 cm)
-descripcion: 'Varilla de alineación impresa en tramos: dos de 28 cm que se unen con un conector y uno de 22 cm con punta.
-  Armada mide unos 56 cm (78 con el tramo corto); se desarma para llevarla en la bolsa. Es más corta que una varilla
-  de 120 cm. Diseño de un autor independiente, con su permiso.'
+descripcion: 'Varilla de alineación impresa en tramos: dos de 28 cm que se unen con
+  un conector y uno de 22 cm con punta. Armada mide unos 56 cm (78 con el tramo corto);
+  se desarma para llevarla en la bolsa. Es más corta que una varilla de 120 cm. Diseño
+  de un autor independiente, con su permiso.'
 personalizable: Color a elección (10 colores de PLA)
 precio: 7000
 gramos: 26.4
@@ -18,7 +19,8 @@ diseno: varillas-de-alineacion-desmontables
 autor: PENDIENTE
 autor_original: PENDIENTE
 titulo_original: PENDIENTE
-licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026;
+  autor y comprobante pendientes)
 mencion: Diseño de un autor independiente, con su permiso.
 sin_3d: true
 printables_id: null
@@ -28,34 +30,36 @@ piezas:
 - archivo: larga-a.stl
   ruta: disenos/varillas-de-alineacion-desmontables/modelo-privado/vista.stl
   gramos: 8.7
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 15 - Varillas de alineación con
-    unión/01 - Larga A.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 15 - Varillas de alineación con unión/01 - Larga A.stl
 - archivo: conector.stl
   ruta: disenos/varillas-de-alineacion-desmontables/modelo-privado/conector-vista.stl
   gramos: 2.2
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 15 - Varillas de alineación con
-    unión/03 - Conector.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 15 - Varillas de alineación con unión/03 - Conector.stl
   color: negro
 - archivo: larga-b.stl
   ruta: disenos/varillas-de-alineacion-desmontables/modelo-privado/larga-b.stl
   gramos: 8.7
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 15 - Varillas de alineación con
-    unión/04 - Larga B.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 15 - Varillas de alineación con unión/04 - Larga B.stl
 - archivo: corta.stl
   ruta: disenos/varillas-de-alineacion-desmontables/modelo-privado/corta.stl
   gramos: 6.8
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 15 - Varillas de alineación con
-    unión/02 - Corta.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 15 - Varillas de alineación con unión/02 - Corta.stl
 armado: '4 piezas: 2 tramos de 28 cm, conector y tramo de 22 cm.'
 escala: null
 reel: false
 ml_titulo: Varilla Alineacion Golf Desmontable Tramos Conector Setup
-problema: Las varillas de alineación largas no entran en la bolsa y sin ellas practicás el setup sin referencia.
+problema: Las varillas de alineación largas no entran en la bolsa y sin ellas practicás
+  el setup sin referencia.
 palabra: SETUP
 categoria: entrenamiento
 ficha:
   que_es: Una varilla de alineación en tramos que se unen con un conector.
-  para_que_sirve: Marcar la línea de los pies y del objetivo con algo que se desarma y entra en la bolsa.
+  para_que_sirve: Marcar la línea de los pies y del objetivo con algo que se desarma
+    y entra en la bolsa.
   como_se_usa:
   - Se unen los dos tramos largos con el conector.
   - Se apoya en el piso apuntando al objetivo (o se clava el tramo con punta).
@@ -97,11 +101,89 @@ orden_estreno: 31
 ig_permalink: https://www.instagram.com/p/DblpHnwmlc_/
 giro_dir: null
 modelo_vista: disenos/varillas-de-alineacion-desmontables/modelo-privado/vista.stl
-en_preparacion: true
-ml_categoria: MLA1358  # Deportes y Fitness > Otros (Golf > Otros no tiene Mercado Envíos)
-paquete_mm: {largo: 290, ancho: 40, alto: 20}  # como viaja: apilado o desarmado
+ml_categoria: MLA1358
+paquete_mm:
+  largo: 290
+  ancho: 40
+  alto: 20
 tomas:
-- {nombre: uso-1, escena: alfombra, params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_alfombra_mm: 1500, putter: [25, -175], pelotas_sueltas: [[70, -75]], fstop: 10.0, piso: fondos/madera-clara.jpg}, color: amarillo, angulo: 34, giro: 62, margen: 0.95}
-- {nombre: uso-2, escena: alfombra, params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_alfombra_mm: 1500, putter: false, pelotas_sueltas: [[20, 48]], fstop: 10.0, piso: fondos/hormigon-claro.jpg, desplazar: [0.2, 0.1]}, color: rojo, angulo: 46, giro: -52, margen: 0.92}
-- {nombre: uso-3, escena: alfombra, params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_alfombra_mm: 1500, putter: false, pelotas_sueltas: [[-200, -62]], fstop: 11.0, piso: fondos/deck-madera.jpg}, color: blanco, angulo: 24, giro: 76, margen: 0.92}
-- {nombre: colores, escena: alfombra, params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_alfombra_mm: 1500, putter: false, pelotas_sueltas: [[70, -75]], fstop: 10.0, piso: fondos/madera-clara.jpg}, colores: [amarillo, rojo, blanco], angulo: 40, giro: 55, margen: 0.95}
+- nombre: uso-1
+  escena: alfombra
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_alfombra_mm: 1500
+    putter:
+    - 25
+    - -175
+    pelotas_sueltas:
+    - - 70
+      - -75
+    fstop: 10.0
+    piso: fondos/madera-clara.jpg
+  color: amarillo
+  angulo: 34
+  giro: 62
+  margen: 0.95
+- nombre: uso-2
+  escena: alfombra
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_alfombra_mm: 1500
+    putter: false
+    pelotas_sueltas:
+    - - 20
+      - 48
+    fstop: 10.0
+    piso: fondos/hormigon-claro.jpg
+    desplazar:
+    - 0.2
+    - 0.1
+  color: rojo
+  angulo: 46
+  giro: -52
+  margen: 0.92
+- nombre: uso-3
+  escena: alfombra
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_alfombra_mm: 1500
+    putter: false
+    pelotas_sueltas:
+    - - -200
+      - -62
+    fstop: 11.0
+    piso: fondos/deck-madera.jpg
+  color: blanco
+  angulo: 24
+  giro: 76
+  margen: 0.92
+- nombre: colores
+  escena: alfombra
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_alfombra_mm: 1500
+    putter: false
+    pelotas_sueltas:
+    - - 70
+      - -75
+    fstop: 10.0
+    piso: fondos/madera-clara.jpg
+  colores:
+  - amarillo
+  - rojo
+  - blanco
+  angulo: 40
+  giro: 55
+  margen: 0.95
+medidas_mm:
+  largo: 564
+  ancho: 55
+  alto: 12
+colores_png:
+- amarillo
+- rojo
+- blanco
+- negro
+- azul
+- verde
+fotos_aprobadas: '2026-12-22'
