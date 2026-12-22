@@ -1,6 +1,7 @@
 nombre: Marcador de gorra con contador de golpes
-descripcion: Marcador de bola de 3 × 3 cm con una rueda numerada que cuenta los golpes del hoyo y muescas para arreglar
-  piques, más un clip para llevarlo en la visera de la gorra. Diseño de un autor independiente, con su permiso.
+descripcion: Marcador de bola de 3 × 3 cm con una rueda numerada que cuenta los golpes
+  del hoyo y muescas para arreglar piques, más un clip para llevarlo en la visera
+  de la gorra. Diseño de un autor independiente, con su permiso.
 personalizable: Color del marcador a elección; rueda en blanco y clip en gris
 precio: 7000
 gramos: 9.7
@@ -17,7 +18,8 @@ diseno: marcador-de-gorra-con-contador
 autor: PENDIENTE
 autor_original: PENDIENTE
 titulo_original: PENDIENTE
-licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026;
+  autor y comprobante pendientes)
 mencion: Diseño de un autor independiente, con su permiso.
 sin_3d: true
 printables_id: null
@@ -27,51 +29,55 @@ piezas:
 - archivo: dorso.stl
   ruta: disenos/marcador-de-gorra-con-contador/modelo-privado/vista.stl
   gramos: 2.2
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 04 - Marcador con contador de golpes/05
-    - Dorso.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 04 - Marcador con contador de golpes/05 - Dorso.stl
 - archivo: frente.stl
   ruta: disenos/marcador-de-gorra-con-contador/modelo-privado/vista.stl
   gramos: 1.3
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 04 - Marcador con contador de golpes/03
-    - Frente.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 04 - Marcador con contador de golpes/03 - Frente.stl
 - archivo: rueda.stl
   ruta: disenos/marcador-de-gorra-con-contador/modelo-privado/rueda-vista.stl
   gramos: 0.9
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 04 - Marcador con contador de golpes/04
-    - Rueda numerada.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 04 - Marcador con contador de golpes/04 - Rueda numerada.stl
   color: blanco
 - archivo: clip.stl
   ruta: disenos/marcador-de-gorra-con-contador/modelo-privado/clip-vista.stl
   gramos: 5.2
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 04 - Marcador con contador de golpes/02
-    - Clip.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 04 - Marcador con contador de golpes/02 - Clip.stl
   color: gris
 - archivo: resorte.stl
   ruta: disenos/marcador-de-gorra-con-contador/modelo-privado/resorte.stl
   gramos: 0.1
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 04 - Marcador con contador de golpes/01
-    - Resorte.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 04 - Marcador con contador de golpes/01 - Resorte.stl
 modelo_vista: disenos/marcador-de-gorra-con-contador/modelo-privado/vista.stl
-piezas_nota: vista.stl = dorso + frente armados (la rueda gira en el perno del dorso y su número se ve por la ventanita)
-  montados arriba del clip; rueda-vista.stl = la rueda en su lugar; clip-vista.stl = el clip acostado, con la ranura
-  donde entra la visera. Armado tomado de la foto del post del dueño.
-armado: '5 piezas: dorso, frente, rueda numerada y resorte (el contador) y el clip para la gorra.'
+piezas_nota: vista.stl = dorso + frente armados (la rueda gira en el perno del dorso
+  y su número se ve por la ventanita) montados arriba del clip; rueda-vista.stl =
+  la rueda en su lugar; clip-vista.stl = el clip acostado, con la ranura donde entra
+  la visera. Armado tomado de la foto del post del dueño.
+armado: '5 piezas: dorso, frente, rueda numerada y resorte (el contador) y el clip
+  para la gorra.'
 escala: null
 reel: false
 ml_titulo: Marcador Pelota Golf Con Contador De Golpes Clip Gorra Visera
-problema: Perder la cuenta de los golpes en un hoyo largo y buscar el marcador en el bolsillo cada vez que llegás al
-  green.
+problema: Perder la cuenta de los golpes en un hoyo largo y buscar el marcador en
+  el bolsillo cada vez que llegás al green.
 palabra: MARCÁ
 categoria: accesorio
 ficha:
-  que_es: Un marcador de bola con un contador de golpes de rueda, que se lleva enganchado en la visera de la gorra con
-    un clip.
-  para_que_sirve: Tener el marcador siempre a mano en la gorra y llevar la cuenta de los golpes del hoyo girando la rueda.
+  que_es: Un marcador de bola con un contador de golpes de rueda, que se lleva enganchado
+    en la visera de la gorra con un clip.
+  para_que_sirve: Tener el marcador siempre a mano en la gorra y llevar la cuenta
+    de los golpes del hoyo girando la rueda.
   como_se_usa:
   - Se engancha el clip en la visera de la gorra y el marcador en el clip.
   - 'En cada golpe se gira la rueda: el número aparece en la ventanita.'
   - En el green se saca el marcador, se marca la bola y se vuelve a poner en la gorra.
-  donde_y_cuando: En la cancha, en la visera de la gorra; en el green al marcar la bola.
+  donde_y_cuando: En la cancha, en la visera de la gorra; en el green al marcar la
+    bola.
   escenas:
   - Sobre el green al lado de la pelota, con el número en la ventanita.
   - De cerca, el marcador y el clip juntos sobre el pasto.
@@ -83,7 +89,8 @@ ficha:
   uso_dificil_en_foto_motivo: Marcador con el número a la vista al lado de la bola.
   publico: Golfista habitual; regalo chico.
   ocasion: Todo el año.
-  colores_motivo: 'Negro primero: contrasta con el pasto y la rueda blanca se lee; azul y rojo para encontrarlo fácil.'
+  colores_motivo: 'Negro primero: contrasta con el pasto y la rueda blanca se lee;
+    azul y rojo para encontrarlo fácil.'
 uso_dificil_en_foto: false
 combinaciones:
 - nombre: Clásico
@@ -113,9 +120,9 @@ orden_estreno: 8
 ig_permalink: https://www.instagram.com/p/DcO41NZGlBL/
 giro_dir: productos/marcador-de-gorra-con-contador/fotos/giro
 medidas_mm:
-  largo: 77
+  largo: 35
   ancho: 33
-  alto: 10
+  alto: 17
 colores_png:
 - negro
 - azul

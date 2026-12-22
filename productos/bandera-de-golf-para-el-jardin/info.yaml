@@ -1,7 +1,7 @@
 nombre: Bandera de golf para el jardín
-descripcion: Bandera de práctica de 62 cm con mástil en 4 tramos que se encastran y punta para clavar en el pasto. Marca
-  un objetivo para el approach y el juego corto en el jardín; se desarma para guardarla. Diseño de un autor independiente,
-  con su permiso.
+descripcion: Bandera de práctica de 62 cm con mástil en 4 tramos que se encastran y punta para clavar
+  en el pasto. Marca un objetivo para el approach y el juego corto en el jardín; se desarma para guardarla.
+  Diseño de un autor independiente, con su permiso.
 personalizable: Color a elección (10 colores de PLA)
 precio: 17400
 gramos: 131.9
@@ -18,7 +18,8 @@ diseno: bandera-de-golf-para-el-jardin
 autor: PENDIENTE
 autor_original: PENDIENTE
 titulo_original: PENDIENTE
-licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante
+  pendientes)
 mencion: Diseño de un autor independiente, con su permiso.
 sin_3d: true
 printables_id: null
@@ -28,29 +29,29 @@ piezas:
 - archivo: bandera.stl
   ruta: disenos/bandera-de-golf-para-el-jardin/modelo-privado/vista.stl
   gramos: 67.0
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 23 - Bandera de golf modular/01
-    - Bandera.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 23 - Bandera de
+    golf modular/01 - Bandera.stl
 - archivo: mastil.stl
   ruta: disenos/bandera-de-golf-para-el-jardin/modelo-privado/mastil-vista.stl
   gramos: 16.3
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 23 - Bandera de golf modular/03
-    - Tramo B.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 23 - Bandera de
+    golf modular/03 - Tramo B.stl
   color: blanco
 - archivo: tramo-a.stl
   ruta: disenos/bandera-de-golf-para-el-jardin/modelo-privado/tramo-a.stl
   gramos: 16.2
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 23 - Bandera de golf modular/02
-    - Tramo A.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 23 - Bandera de
+    golf modular/02 - Tramo A.stl
 - archivo: tramo-c.stl
   ruta: disenos/bandera-de-golf-para-el-jardin/modelo-privado/tramo-c.stl
   gramos: 16.2
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 23 - Bandera de golf modular/04
-    - Tramo C.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 23 - Bandera de
+    golf modular/04 - Tramo C.stl
 - archivo: tramo-d.stl
   ruta: disenos/bandera-de-golf-para-el-jardin/modelo-privado/tramo-d.stl
   gramos: 16.2
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 23 - Bandera de golf modular/05
-    - Tramo D.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 23 - Bandera de
+    golf modular/05 - Tramo D.stl
 armado: '5 piezas: bandera y 4 tramos de mástil a encastre.'
 escala: null
 reel: false
@@ -94,16 +95,89 @@ portada_carpi:
   subtitulo: Bandera para el jardín
   etiqueta: Approach
   temporada: verano
-tomas_plantilla: pasto
 listo_para_planificar: true
 espera_autor: true
 estreno_desde: '2027-01-04'
 orden_estreno: 17
 ig_permalink: https://www.instagram.com/p/DbKEA6IDZwy/
-giro_dir: null
+giro_dir: productos/bandera-de-golf-para-el-jardin/fotos/giro
 modelo_vista: disenos/bandera-de-golf-para-el-jardin/modelo-privado/vista.stl
-piezas_nota: vista.stl = bandera arriba; mastil-vista.stl = los 4 tramos parados y encastrados. Los gramos son de las
-  piezas tal como se imprimen.
-tomas_bandera_levantar: -40
+piezas_nota: vista.stl = bandera arriba; mastil-vista.stl = los 4 tramos parados y encastrados. Los gramos
+  son de las piezas tal como se imprimen.
 en_preparacion: true
 ml_categoria: MLA1358  # Deportes y Fitness > Otros (Golf > Otros no tiene Mercado Envíos)
+medidas_mm:
+  largo: 157
+  ancho: 20
+  alto: 626
+colores_png:
+- amarillo
+- rojo
+- azul
+- negro
+- blanco
+- verde
+tomas:
+- nombre: uso-1
+  escena: alfombra
+  params: &id001
+    textura: fondos/green-cenital.jpg
+    ancho_alfombra_mm: 20000
+    putter: false
+    pelotas_sueltas:
+    - - 123.5
+      - -25
+    fstop: 3.5
+    levantar_mm: -40
+  color: amarillo
+  angulo: 40
+  giro: 30
+  margen: 1.3
+- nombre: uso-2
+  escena: alfombra
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_alfombra_mm: 20000
+    putter: false
+    pelotas_sueltas:
+    - - -123.5
+      - 15
+    fstop: 2.8
+    desplazar:
+    - 0.2
+    - 0.1
+    levantar_mm: -40
+  color: rojo
+  angulo: 42
+  giro: -35
+  margen: 1.3
+- nombre: uso-3
+  escena: alfombra
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_alfombra_mm: 20000
+    putter: false
+    pelotas_sueltas:
+    - - 123.5
+      - 30
+    - - -123.5
+      - -40
+    fstop: 3.5
+    desplazar:
+    - 0.4
+    - 0.3
+    levantar_mm: -40
+  color: azul
+  angulo: 42
+  giro: 150
+  margen: 1.3
+- nombre: colores
+  escena: alfombra
+  params: *id001
+  colores:
+  - amarillo
+  - rojo
+  - azul
+  angulo: 40
+  giro: 30
+  margen: 1.3
