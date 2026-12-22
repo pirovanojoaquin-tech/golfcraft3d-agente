@@ -3548,5 +3548,21 @@
     },
     "musica": "deck-the-halls",
     "voz": true
+  },
+  {
+    "id": "2026-12-22-reel",
+    "fecha": "2026-12-22",
+    "hora": "19:00",
+    "tipo": "REEL",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2026-12-22/reel.mp4"
+    ],
+    "caption": "¿Y el hándicap? Va bajando 🏌️\n\nTito le pega con todo y saca más pasto que pelotas. Carpi practica un rato todos los días, con calma: el plano del swing, el putt en el living, y el marcador y los tees siempre a mano.\n\n¿Vos sos más Tito o más Carpi? Contanos abajo 👇\n\nTodo lo que ves lo imprimimos en 3D en Argentina, en el color que quieras. Elegí el tuyo en la web: link en la bio.\n\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf",
+    "estado": "pendiente",
+    "mascota": "carpi",
+    "fuente": "higgsfield",
+    "ambiente": "green-atardecer",
+    "voz": true
   }
 ]

@@ -32,14 +32,14 @@ escenas:
 - video: assets/mascota/reels/higgsfield/especial-tito/B.mp4
   desde: 8.05
   dur: 1.16
-- imagen: assets/mascota/reels/higgsfield/especial-tito/insertos/marcador-de-bola.jpg
+- imagen: assets/mascota/reels/higgsfield/especial-tito/insertos/marcadores-de-green-x5.jpg
   dur: 1.12
   mov: push_in
-  texto: Marcador de bola
-- imagen: assets/mascota/reels/higgsfield/especial-tito/insertos/pack-de-8-tees-de-golf.jpg
+  texto: Marcadores de green
+- imagen: assets/mascota/reels/higgsfield/especial-tito/insertos/tees-de-aletas-x10.jpg
   dur: 1.56
   mov: push_in
-  texto: Tees en pack de 8
+  texto: Tees con aletas
 - video: assets/mascota/reels/higgsfield/especial-tito/B.mp4
   desde: 12.05
   dur: 0.72
