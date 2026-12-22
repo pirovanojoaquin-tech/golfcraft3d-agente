@@ -107,19 +107,14 @@ tomas:
     fstop: 3.5
     props:
     - tipo: tee
-      desde:
-      - -3
-      - 24
-      - 28.5
-      hacia:
-      - -3
-      - 24
-      - 82.5
+      clavado: true
+      desde: [-3, 24, 8.5]
+      hacia: [-3, 24, 62.5]
     - tipo: pelota
       pos:
       - -3
       - 24
-      - 78.5
+      - 58.5
     encuadre_mm:
     - -3
     - 24
@@ -144,19 +139,14 @@ tomas:
     fstop: 4.0
     props:
     - tipo: tee
-      desde:
-      - -3
-      - 24
-      - 28.5
-      hacia:
-      - -3
-      - 24
-      - 82.5
+      clavado: true
+      desde: [-3, 24, 8.5]
+      hacia: [-3, 24, 62.5]
     - tipo: pelota
       pos:
       - -3
       - 24
-      - 78.5
+      - 58.5
     - tipo: tee
       desde:
       - 90
@@ -178,32 +168,27 @@ tomas:
     piso: fondos/deck-madera.jpg
     putter: false
     pelotas_sueltas: []
-    fstop: 2.8
+    fstop: 6
     desplazar:
     - 0.2
     - 0.15
     props:
     - tipo: tee
-      desde:
-      - -3
-      - 24
-      - 28.5
-      hacia:
-      - -3
-      - 24
-      - 82.5
+      clavado: true
+      desde: [-3, 24, 8.5]
+      hacia: [-3, 24, 62.5]
     - tipo: pelota
       pos:
       - -3
       - 24
-      - 78.5
+      - 58.5
     encuadre_mm:
     - -3
     - 24
-    - 45
-    - 70
-    - 70
-    - 95
+    - 42
+    - 105
+    - 105
+    - 84
   color: blanco
   angulo: 18
   giro: 140
@@ -219,19 +204,14 @@ tomas:
     fstop: 4.0
     props:
     - tipo: tee
-      desde:
-      - -3
-      - 24
-      - 28.5
-      hacia:
-      - -3
-      - 24
-      - 82.5
+      clavado: true
+      desde: [-3, 24, 8.5]
+      hacia: [-3, 24, 62.5]
     - tipo: pelota
       pos:
       - -3
       - 24
-      - 78.5
+      - 58.5
   colores:
   - rojo
   - amarillo

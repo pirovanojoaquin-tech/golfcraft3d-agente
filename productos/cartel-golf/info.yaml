@@ -79,3 +79,8 @@ ig_permalink: https://www.instagram.com/p/DbZmIHLjdUC/
 giro_dir: null
 en_preparacion: true
 ml_categoria: MLA378160  # Carteles Decorativos
+tomas:
+- {nombre: uso-1, escena: mesa, params: {textura: fondos/madera-oscura.jpg, pared: '#1E3A2C', luces: false, fstop: 4.0, props: [{tipo: pelota, pos: [130, -125]}, {tipo: tee, desde: [-120.0, -115.0, 5.0], hacia: [-68.0, -128.0, 5.0]}], fondo_mm: 70, rotar_producto: [90, 0, 0]}, color: blanco, angulo: 20, giro: 16, margen: 0.98}
+- {nombre: uso-2, escena: mesa, params: {textura: fondos/madera-clara.jpg, pared: '#E9DCC7', luces: false, fstop: 4.0, props: [{tipo: pelota, pos: [-135, -125]}, {tipo: pelota, pos: [-85, -145]}], fondo_mm: 70, rotar_producto: [90, 0, 0], luz: 1.7}, color: negro, angulo: 22, giro: -24, margen: 0.98}
+- {nombre: uso-3, escena: mesa, params: {textura: fondos/terrazo-claro.jpg, pared: '#1F2A44', luces: false, fstop: 4.0, props: [{tipo: pelota, pos: [150, -115]}], fondo_mm: 70, rotar_producto: [90, 0, 0]}, color: amarillo, angulo: 18, giro: 28, margen: 0.95}
+- {nombre: colores, escena: mesa, params: {textura: fondos/madera-clara.jpg, pared: '#3B4F6B', luces: false, fstop: 4.0, props: [{tipo: pelota, pos: [130, -125]}], fondo_mm: 70, rotar_producto: [90, 0, 0]}, colores: [blanco, negro, amarillo], angulo: 20, giro: 16, margen: 0.98}

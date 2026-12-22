@@ -322,7 +322,7 @@ def choque(obj_info, grupo, dg, mm):
 def _grupos(obj, visibles):
     grupos = {}
     for o in visibles:
-        if o is obj or o.type not in ("MESH", "CURVE") or o.hide_render or o.get("superficie"):
+        if o is obj or o.type not in ("MESH", "CURVE") or o.hide_render or o.get("superficie") or o.get("clavado"):
             continue
         if o.name.startswith(SUPERFICIES) or o.is_shadow_catcher:
             continue
@@ -1182,7 +1182,10 @@ def utileria(p, mm, k=0):
         return telefono(p["pos"], p.get("rot", (0, 0, 0)), mm, p.get("tam", (75, 160, 8)),
                         p.get("pantalla", "fondos/green-bajo.jpg"), f"Telefono{k}")
     if t == "tee":
-        return [tee(Vector(p["desde"]) * mm, Vector(p["hacia"]) * mm, mm, p.get("color", "#E2C9A0"))]
+        o = tee(Vector(p["desde"]) * mm, Vector(p["hacia"]) * mm, mm, p.get("color", "#E2C9A0"))
+        if p.get("clavado"):   # va metido a propósito en el producto (ej: base de tee): no es un choque
+            o["clavado"] = True
+        return [o]
     return None
 
 # ---------- escenas completas: alfombra de putt, mesa navideña, árbol ----------
