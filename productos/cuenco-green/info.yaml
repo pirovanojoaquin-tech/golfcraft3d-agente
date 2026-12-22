@@ -124,7 +124,7 @@ tomas:   # escena "real" (22/12/2026)
   color: rojo
   angulo: 16
   giro: 5
-  margen: 1.05
+  margen: 1.35
 - nombre: colores
   escena: real
   params:

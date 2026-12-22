@@ -1,0 +1,224 @@
+[
+ {
+  "text": "Llegué",
+  "start": 0.0,
+  "end": 0.3,
+  "type": "word"
+ },
+ {
+  "text": "al",
+  "start": 0.3,
+  "end": 0.4,
+  "type": "word"
+ },
+ {
+  "text": "primer",
+  "start": 0.4,
+  "end": 0.7,
+  "type": "word"
+ },
+ {
+  "text": "hoyo...",
+  "start": 0.7,
+  "end": 0.98,
+  "type": "word"
+ },
+ {
+  "text": "y",
+  "start": 1.2,
+  "end": 1.32,
+  "type": "word"
+ },
+ {
+  "text": "los",
+  "start": 1.32,
+  "end": 1.5,
+  "type": "word"
+ },
+ {
+  "text": "tees",
+  "start": 1.5,
+  "end": 2.1,
+  "type": "word"
+ },
+ {
+  "text": "en",
+  "start": 2.1,
+  "end": 2.26,
+  "type": "word"
+ },
+ {
+  "text": "casa.",
+  "start": 2.26,
+  "end": 2.48,
+  "type": "word"
+ },
+ {
+  "text": "Desde",
+  "start": 2.75,
+  "end": 2.95,
+  "type": "word"
+ },
+ {
+  "text": "que",
+  "start": 2.95,
+  "end": 3.19,
+  "type": "word"
+ },
+ {
+  "text": "tengo",
+  "start": 3.19,
+  "end": 3.45,
+  "type": "word"
+ },
+ {
+  "text": "el",
+  "start": 3.45,
+  "end": 3.61,
+  "type": "word"
+ },
+ {
+  "text": "cuenco",
+  "start": 3.61,
+  "end": 3.97,
+  "type": "word"
+ },
+ {
+  "text": "green",
+  "start": 3.97,
+  "end": 4.23,
+  "type": "word"
+ },
+ {
+  "text": "en",
+  "start": 4.23,
+  "end": 4.43,
+  "type": "word"
+ },
+ {
+  "text": "la",
+  "start": 4.43,
+  "end": 4.55,
+  "type": "word"
+ },
+ {
+  "text": "entrada,",
+  "start": 4.55,
+  "end": 4.95,
+  "type": "word"
+ },
+ {
+  "text": "dejo",
+  "start": 5.31,
+  "end": 5.65,
+  "type": "word"
+ },
+ {
+  "text": "todo",
+  "start": 5.65,
+  "end": 5.85,
+  "type": "word"
+ },
+ {
+  "text": "ahí:",
+  "start": 5.85,
+  "end": 6.09,
+  "type": "word"
+ },
+ {
+  "text": "pelotas,",
+  "start": 6.35,
+  "end": 7.01,
+  "type": "word"
+ },
+ {
+  "text": "tees,",
+  "start": 7.13,
+  "end": 7.51,
+  "type": "word"
+ },
+ {
+  "text": "marcador",
+  "start": 7.73,
+  "end": 8.33,
+  "type": "word"
+ },
+ {
+  "text": "y",
+  "start": 8.33,
+  "end": 8.79,
+  "type": "word"
+ },
+ {
+  "text": "las",
+  "start": 8.79,
+  "end": 8.95,
+  "type": "word"
+ },
+ {
+  "text": "llaves.",
+  "start": 8.95,
+  "end": 9.31,
+  "type": "word"
+ },
+ {
+  "text": "Salís,",
+  "start": 9.47,
+  "end": 9.93,
+  "type": "word"
+ },
+ {
+  "text": "agarrás,",
+  "start": 10.35,
+  "end": 10.91,
+  "type": "word"
+ },
+ {
+  "text": "y",
+  "start": 10.91,
+  "end": 11.33,
+  "type": "word"
+ },
+ {
+  "text": "listo.",
+  "start": 11.33,
+  "end": 11.75,
+  "type": "word"
+ },
+ {
+  "text": "El",
+  "start": 11.82,
+  "end": 12.0,
+  "type": "word"
+ },
+ {
+  "text": "swing",
+  "start": 12.0,
+  "end": 12.26,
+  "type": "word"
+ },
+ {
+  "text": "se",
+  "start": 12.26,
+  "end": 12.42,
+  "type": "word"
+ },
+ {
+  "text": "hace",
+  "start": 12.42,
+  "end": 12.56,
+  "type": "word"
+ },
+ {
+  "text": "con",
+  "start": 12.56,
+  "end": 12.78,
+  "type": "word"
+ },
+ {
+  "text": "calma.",
+  "start": 12.78,
+  "end": 13.24,
+  "type": "word"
+ }
+]

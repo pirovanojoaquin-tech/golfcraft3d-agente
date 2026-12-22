@@ -1,0 +1,48 @@
+id: 2026-12-30-reel
+salida: contenido/media/2026-12-30/reel.mp4
+ambiente: living
+voz: assets/mascota/reels/higgsfield/cuenco-green/voz.mp3
+subtitulos: assets/mascota/reels/higgsfield/cuenco-green/palabras.json
+voz_desde: 0
+edicion:
+  transiciones:
+  - corte
+escenas:
+- video: assets/mascota/reels/higgsfield/cuenco-green/carpi-habla.mp4
+  desde: 1.0
+  dur: 1.24
+  texto: ¿Saliste a la cancha sin tees otra vez?
+- video: assets/mascota/reels/higgsfield/cuenco-green/carpi-habla.mp4
+  desde: 4.05
+  dur: 1.6
+  texto: ¿Saliste a la cancha sin tees otra vez?
+- video: assets/mascota/reels/higgsfield/cuenco-green/carpi-habla.mp4
+  desde: 6.35
+  dur: 2.04
+- imagen: productos/cuenco-green/fotos/uso-1.jpg
+  dur: 1.64
+  mov: push_in
+  texto: Cuenco green
+- video: assets/mascota/reels/higgsfield/cuenco-green/carpi-habla.mp4
+  desde: 10.38
+  dur: 1.44
+- imagen: productos/cuenco-green/fotos/uso-3.jpg
+  dur: 1.76
+  mov: push_in
+  texto: 17 cm de ancho
+- video: assets/mascota/reels/higgsfield/cuenco-green/carpi-habla.mp4
+  desde: 14.5
+  dur: 2.4
+- video: assets/mascota/reels/higgsfield/cuenco-green/carpi-habla.mp4
+  desde: 18.15
+  dur: 1.52
+cierre:
+  producto: cuenco-green
+  png: negro.png
+  titulo: Cuenco green para pelotas y llaves
+  sub: Diseño original de Dominik´s 3D druck, con permiso
+  cta: Link en la bio
+  dur: 3.6
+fuente: Higgsfield, prueba de 3 días (Seedance 2.5, voz de Carpi como referencia),
+  reel 7 de contenido/reels-higgsfield/guiones.yaml. La toma del cuenco con las llaves
+  es de la IA y respeta nuestro modelo; se sumaron dos fotos propias.
