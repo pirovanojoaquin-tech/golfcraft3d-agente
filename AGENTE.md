@@ -637,7 +637,7 @@ los que encontrás vos), pensalo como un vendedor con sentido común y escribí 
 - `uso_dificil_en_foto` y el motivo (si cuesta mostrarlo en fotos: reel con IA).
 - `publico` y `ocasion` (uso diario, regalo, Navidad, Día del Padre).
 
-Cómo deducirlo: mirá el modelo 3D desde varios ángulos (renders), medí las piezas (`medidas_mm`), fijate qué
+Cómo deducirlo: mirá el modelo 3D desde varios ángulos (renders), medí las piezas (`medidas_mm`; en packs, `medidas_unidad` = lo que mide cada unidad y `paquete_mm` = cómo viaja apilado o desarmado), fijate qué
 encastra con qué (diámetros de grip de 25-28 mm, bola de 42,7 mm, tee, varilla de alineación) y qué dijo el
 dueño en el panel. Si con todo eso la función sigue sin estar clara, no inventes: dejale una pregunta al
 dueño en el panel ("Mis diseños" → motivo) y seguí con otro producto.

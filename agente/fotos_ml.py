@@ -168,7 +168,7 @@ def generar(slug, pack=1, carpeta_salida="ml"):
         rutas.append(guardar(con_carpi(Image.open(otra).convert("RGB")), salida / "1c-en-uso-carpi.jpg"))
     for n, vista in enumerate(VISTAS, 2):
         rutas.append(guardar(portada(png / f"ml-{vista}.png"), salida / f"{n}-{vista}.jpg"))
-    if info.get("medidas_mm") and len(info.get("piezas", [])) == 1:
+    if info.get("medidas_mm") and len(info.get("piezas", [])) == 1 and not info.get("medidas_unidad"):
         rutas.append(guardar(medidas(png / "ml-arriba.png", png / "ml-frente.png", info["medidas_mm"]),
                              salida / "6-medidas.jpg"))
     rutas.append(guardar(colores([(png / f"{c}.png", c) for c in lista]), salida / "7-colores.jpg"))

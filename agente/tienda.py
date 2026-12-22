@@ -190,7 +190,7 @@ def productos(salida, previa=False):
                     shutil.copy(f, salida / "img" / slug / "giro" / f"{k:02d}.webp")
                 giro, giro_color = len(cuadros), sub.name
         muestra = any(isinstance(x, dict) and x.get("foto") for x in info.get("piezas") or [])
-        medidas = info.get("medidas_mm") or {}
+        medidas = info.get("medidas_unidad") or info.get("medidas_mm") or {}   # packs: lo que mide cada unidad
         base = precio_unidad(float(info.get("precio") or 0))
         lista.append({
             "slug": slug, "nombre": info["nombre"], "descripcion": (info.get("descripcion") or "").strip(),

@@ -297,7 +297,8 @@ def costo_filamento(info):
 
 def dimensiones(info, n):
     """Paquete para el envío: 'LxAxH,gramos' en cm (unidades apiladas + embalaje)."""
-    m = info.get("medidas_mm") or {"largo": 100, "ancho": 60, "alto": 30}
+    # `paquete_mm` (22/12/2026): packs y productos que viajan desarmados; `medidas_mm` es el conjunto armado de la foto
+    m = info.get("paquete_mm") or info.get("medidas_mm") or {"largo": 100, "ancho": 60, "alto": 30}
     lados = [math.ceil((m["largo"] + 20) / 10), math.ceil((m["ancho"] + 20) / 10),
              math.ceil((m["alto"] * n + 20) / 10)]
     return f"{lados[0]}x{lados[1]}x{lados[2]},{math.ceil(info['gramos'] * n + CFG['embalaje_g'])}"
@@ -521,8 +522,11 @@ def descripcion(info, n, colores, con_variantes):
     lineas = [info["nombre"].upper(), "", info.get("descripcion", "").strip(), ""]
     if n > 1:
         lineas.append(f"Pack de {n} unidades.")
-    lineas += [f"Material: {CONFIG['produccion']['material']} (impreso en 3D).", f"Peso por unidad: {round(info['gramos'])} g."]
-    if m and len(info.get("piezas", [])) == 1:
+    lineas += [f"Material: {CONFIG['produccion']['material']} (impreso en 3D).", f"{'Peso del juego' if info.get('medidas_unidad') else 'Peso por unidad'}: {round(info['gramos'])} g."]
+    if info.get("medidas_unidad"):   # packs: lo que mide cada unidad, no el conjunto de la foto
+        m = info["medidas_unidad"]
+        lineas.append(f"Medidas aproximadas de cada unidad: {m['largo']} x {m['ancho']} x {m['alto']} mm.")
+    elif m and len(info.get("piezas", [])) == 1:
         lineas.append(f"Medidas aproximadas: {m['largo']} x {m['ancho']} x {m['alto']} mm.")
     lineas.append("")
     if con_variantes:
@@ -572,7 +576,7 @@ COLORES_ML = {"negro": "Negro", "blanco": "Blanco", "rojo": "Rojo", "azul": "Azu
 def atributos_principales(info, n, atributos, ya):
     """Completa las características principales (relevance 1) de la categoría que todavía no tienen valor.
     Lo que no aplica al producto va como "No aplica" (value_id -1), que ML cuenta como completo."""
-    m = info.get("medidas_mm") or {}
+    m = info.get("medidas_unidad") or info.get("medidas_mm") or {}
     color = (info.get("colores") or ["verde"])[0]
     conocidos = {
         "COLOR": COLORES_ML.get(color, color.capitalize()), "MAIN_COLOR": COLORES_ML.get(color),

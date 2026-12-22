@@ -169,3 +169,4 @@ tomas:
   margen: 1.3
 ml_categoria: MLA1358  # Deportes y Fitness > Otros (Golf > Otros no tiene Mercado Envíos)
 fotos_aprobadas: '2026-12-22'
+paquete_mm: {largo: 110, ancho: 75, alto: 35}  # como viaja: apilado o desarmado

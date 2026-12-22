@@ -99,3 +99,4 @@ giro_dir: null
 modelo_vista: disenos/varillas-de-alineacion-desmontables/modelo-privado/vista.stl
 en_preparacion: true
 ml_categoria: MLA1358  # Deportes y Fitness > Otros (Golf > Otros no tiene Mercado Envíos)
+paquete_mm: {largo: 290, ancho: 40, alto: 20}  # como viaja: apilado o desarmado

@@ -173,3 +173,5 @@ tomas:
     props: []
 piezas_nota: vista.stl = 10 tees acostados en abanico sin las franjas; franjas-vista.stl = 3 franjas rojas por tee (a 38-43,
   47-52 y 56-61 mm de la copa). Gramos ya contados.
+medidas_unidad: {largo: 69, ancho: 14, alto: 14}
+paquete_mm: {largo: 75, ancho: 70, alto: 28}  # como viaja: apilado o desarmado
