@@ -1,0 +1,242 @@
+[
+ {
+  "text": "Después",
+  "start": 0.0,
+  "end": 0.28,
+  "type": "word"
+ },
+ {
+  "text": "del",
+  "start": 0.28,
+  "end": 0.48,
+  "type": "word"
+ },
+ {
+  "text": "golf,",
+  "start": 0.48,
+  "end": 0.8,
+  "type": "word"
+ },
+ {
+  "text": "partida",
+  "start": 1.1,
+  "end": 1.52,
+  "type": "word"
+ },
+ {
+  "text": "de",
+  "start": 1.52,
+  "end": 1.62,
+  "type": "word"
+ },
+ {
+  "text": "cartas",
+  "start": 1.62,
+  "end": 2.0,
+  "type": "word"
+ },
+ {
+  "text": "en",
+  "start": 2.0,
+  "end": 2.12,
+  "type": "word"
+ },
+ {
+  "text": "el",
+  "start": 2.12,
+  "end": 2.22,
+  "type": "word"
+ },
+ {
+  "text": "club...",
+  "start": 2.22,
+  "end": 2.38,
+  "type": "word"
+ },
+ {
+  "text": "y",
+  "start": 2.5,
+  "end": 2.62,
+  "type": "word"
+ },
+ {
+  "text": "siempre",
+  "start": 2.62,
+  "end": 2.88,
+  "type": "word"
+ },
+ {
+  "text": "aparecen",
+  "start": 2.88,
+  "end": 3.3,
+  "type": "word"
+ },
+ {
+  "text": "dobladas",
+  "start": 3.3,
+  "end": 3.7,
+  "type": "word"
+ },
+ {
+  "text": "en",
+  "start": 3.7,
+  "end": 3.84,
+  "type": "word"
+ },
+ {
+  "text": "el",
+  "start": 3.84,
+  "end": 3.92,
+  "type": "word"
+ },
+ {
+  "text": "fondo",
+  "start": 3.92,
+  "end": 4.1,
+  "type": "word"
+ },
+ {
+  "text": "del",
+  "start": 4.1,
+  "end": 4.28,
+  "type": "word"
+ },
+ {
+  "text": "bolso.",
+  "start": 4.28,
+  "end": 4.66,
+  "type": "word"
+ },
+ {
+  "text": "Con",
+  "start": 4.85,
+  "end": 4.97,
+  "type": "word"
+ },
+ {
+  "text": "este",
+  "start": 4.97,
+  "end": 5.13,
+  "type": "word"
+ },
+ {
+  "text": "estuche",
+  "start": 5.13,
+  "end": 5.47,
+  "type": "word"
+ },
+ {
+  "text": "van",
+  "start": 5.47,
+  "end": 5.67,
+  "type": "word"
+ },
+ {
+  "text": "separadas,",
+  "start": 5.67,
+  "end": 6.25,
+  "type": "word"
+ },
+ {
+  "text": "con",
+  "start": 6.4,
+  "end": 6.56,
+  "type": "word"
+ },
+ {
+  "text": "tapa",
+  "start": 6.56,
+  "end": 6.88,
+  "type": "word"
+ },
+ {
+  "text": "y",
+  "start": 6.88,
+  "end": 7.22,
+  "type": "word"
+ },
+ {
+  "text": "dos",
+  "start": 7.22,
+  "end": 7.38,
+  "type": "word"
+ },
+ {
+  "text": "trabas.",
+  "start": 7.38,
+  "end": 7.78,
+  "type": "word"
+ },
+ {
+  "text": "Lo",
+  "start": 7.95,
+  "end": 8.11,
+  "type": "word"
+ },
+ {
+  "text": "abrís,",
+  "start": 8.11,
+  "end": 8.51,
+  "type": "word"
+ },
+ {
+  "text": "repartís,",
+  "start": 8.79,
+  "end": 9.51,
+  "type": "word"
+ },
+ {
+  "text": "y",
+  "start": 10.3,
+  "end": 10.48,
+  "type": "word"
+ },
+ {
+  "text": "a",
+  "start": 10.48,
+  "end": 10.56,
+  "type": "word"
+ },
+ {
+  "text": "jugar.",
+  "start": 10.56,
+  "end": 10.72,
+  "type": "word"
+ },
+ {
+  "text": "El",
+  "start": 11.35,
+  "end": 11.61,
+  "type": "word"
+ },
+ {
+  "text": "swing",
+  "start": 11.61,
+  "end": 11.97,
+  "type": "word"
+ },
+ {
+  "text": "se",
+  "start": 11.97,
+  "end": 12.57,
+  "type": "word"
+ },
+ {
+  "text": "hace",
+  "start": 12.57,
+  "end": 12.77,
+  "type": "word"
+ },
+ {
+  "text": "con",
+  "start": 13.03,
+  "end": 13.47,
+  "type": "word"
+ },
+ {
+  "text": "calma.",
+  "start": 13.47,
+  "end": 13.97,
+  "type": "word"
+ }
+]

@@ -1,0 +1,48 @@
+id: 2027-01-01-reel
+salida: contenido/media/2027-01-01/reel.mp4
+ambiente: club-house
+voz: assets/mascota/reels/higgsfield/estuche-de-cartas-con-cierre/voz.mp3
+subtitulos: assets/mascota/reels/higgsfield/estuche-de-cartas-con-cierre/palabras.json
+voz_desde: 0
+edicion:
+  transiciones:
+  - corte
+escenas:
+- video: assets/mascota/reels/higgsfield/estuche-de-cartas-con-cierre/carpi-habla.mp4
+  desde: 0.45
+  dur: 2.52
+  texto: ¿Las cartas siempre terminan dobladas?
+- video: assets/mascota/reels/higgsfield/estuche-de-cartas-con-cierre/carpi-habla.mp4
+  desde: 3.7
+  dur: 2.4
+  texto: ¿Las cartas siempre terminan dobladas?
+- imagen: assets/mascota/reels/higgsfield/estuche-de-cartas-con-cierre/insertos/uso-2.jpg
+  dur: 1.6
+  mov: push_in
+  texto: Estuche para cartas
+- imagen: assets/mascota/reels/higgsfield/estuche-de-cartas-con-cierre/insertos/uso-1.jpg
+  dur: 1.6
+  mov: push_in
+  texto: Tapa y dos trabas
+- imagen: assets/mascota/reels/higgsfield/estuche-de-cartas-con-cierre/insertos/uso-3.jpg
+  dur: 0.88
+  mov: push_in
+- video: assets/mascota/reels/higgsfield/estuche-de-cartas-con-cierre/carpi-habla.mp4
+  desde: 15.2
+  dur: 1.56
+- video: assets/mascota/reels/higgsfield/estuche-de-cartas-con-cierre/carpi-habla.mp4
+  desde: 17.2
+  dur: 1.08
+- video: assets/mascota/reels/higgsfield/estuche-de-cartas-con-cierre/carpi-habla.mp4
+  desde: 18.65
+  dur: 2.76
+cierre:
+  producto: estuche-de-cartas-con-cierre
+  png: azul.png
+  titulo: Estuche para cartas con cierre
+  sub: Diseño original de mteomarch, con permiso
+  cta: Link en la bio
+  dur: 3.6
+fuente: Higgsfield, prueba de 3 días (Seedance 2.5, voz de Carpi como referencia),
+  reel 9 de contenido/reels-higgsfield/guiones.yaml. En el video la tapa se abría
+  con bisagra; esos planos se cambiaron por nuestras fotos (la tapa real sale entera).

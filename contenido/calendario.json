@@ -3617,5 +3617,29 @@
     },
     "musica": "deck-the-halls",
     "voz": true
+  },
+  {
+    "id": "2027-01-01-reel",
+    "fecha": "2027-01-01",
+    "hora": "19:00",
+    "tipo": "REEL",
+    "producto": "estuche-de-cartas-con-cierre",
+    "imagenes": [
+      "contenido/media/2027-01-01/reel.mp4"
+    ],
+    "caption": "¿Las cartas siempre terminan dobladas? 🏌️\n\nDespués del golf, partida de cartas en el club... y siempre aparecen dobladas en el fondo del bolso. Con este estuche van separadas, con tapa y dos trabas. Lo abrís, repartís, y a jugar. El swing se hace con calma.\n\nEstuche para cartas con cierre · Diseño original de mteomarch, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf",
+    "estado": "pendiente",
+    "mascota": "carpi",
+    "fuente": "higgsfield",
+    "edicion": {
+      "atmosfera": "tranquilo",
+      "transicion": "fundido",
+      "movimiento": "ken_burns",
+      "textos": "caja",
+      "ritmo": "medio"
+    },
+    "musica": "bossa-antigua",
+    "ambiente": "club-house",
+    "voz": true
   }
 ]

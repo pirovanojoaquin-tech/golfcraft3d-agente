@@ -966,15 +966,33 @@ def lata(pos, mm, color="#C62828", alto=122, radio=33, nombre="Lata"):
     return [cuerpo, tapa]
 
 
-def cartas(pos, tam, mm, rot=(0, 0, 0), color="#B3121F", nombre="Cartas"):
-    """Mazo de cartas (mm): caja blanca con el dorso de color arriba; `pos` = centro de la base."""
+def cartas(pos, tam, mm, rot=(0, 0, 0), color=None, nombre="Cartas", cara="as-pica"):
+    """Mazo de cartas (mm): cartas apiladas con un corrimiento apenas visible y la de arriba con su dibujo
+    (`cara`: as-pica, as-corazon, dorso-azul o dorso-rojo, de fondos/carta-*.jpg, sin marcas). `pos` = centro de la base."""
+    import os
+    import random
     w, d, h = tam
-    mazo = caja_redondeada(nombre, (w * mm, d * mm, h * mm), liso("#F4F1EA", 0.6), 2.5 * mm, (0, 0, h / 2 * mm))
-    dorso = caja_redondeada(nombre + "Dorso", ((w - 0.4) * mm, (d - 0.4) * mm, 0.6 * mm), liso(color, 0.5), 2.4 * mm,
-                            (0, 0, (h + 0.1) * mm))
-    marco = caja_redondeada(nombre + "Marco", ((w - 10) * mm, (d - 10) * mm, 0.7 * mm), liso("#F4F1EA", 0.5), 2 * mm,
-                            (0, 0, (h + 0.2) * mm))
-    objs = [mazo, dorso, marco]
+    azar, objs, n = random.Random(7), [], max(6, round(h / 0.9))
+    for i in range(n):   # capas de ~3 cartas: el canto se ve como un mazo y no como un bloque
+        e = h / n
+        objs.append(caja_redondeada(f"{nombre}{i}", (w * mm, d * mm, e * 0.86 * mm), liso("#EFEAE0", 0.55), 0.3 * mm,
+                                    (azar.uniform(-0.35, 0.35) * mm, azar.uniform(-0.35, 0.35) * mm, (i + 0.5) * e * mm)))
+    bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, (h + 0.05) * mm))
+    pan = bpy.context.active_object
+    pan.name = nombre + "Cara"
+    pan.scale = ((w - 0.6) * mm, (d - 0.6) * mm, 1)
+    bpy.ops.object.transform_apply(scale=True)
+    m = bpy.data.materials.new("Carta")
+    m.use_nodes = True
+    n_, l_ = m.node_tree.nodes, m.node_tree.links
+    raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    tex = n_.new("ShaderNodeTexImage")
+    tex.image = bpy.data.images.load(os.path.join(raiz, "fondos", f"carta-{cara}{'-h' if w > d else ''}.jpg"))
+    l_.new(tex.outputs["Color"], n_["Principled BSDF"].inputs["Base Color"])
+    n_["Principled BSDF"].inputs["Roughness"].default_value = 0.32
+    pan.data.materials.append(m)
+    pan["superficie"] = True
+    objs.append(pan)
     for o in objs:
         o["grupo"] = nombre
     return _rotar(objs, rot, pos, mm)
@@ -1314,8 +1332,8 @@ def utileria(p, mm, k=0, obj=None):
     if t == "lata":
         return lata(p["pos"], mm, p.get("color", "#C62828"), p.get("alto", 122), p.get("radio", 33), f"Lata{k}")
     if t == "cartas":
-        return cartas(p["pos"], p.get("tam", (63, 88, 20)), mm, p.get("rot", (0, 0, 0)), p.get("color", "#B3121F"),
-                      f"Cartas{k}")
+        return cartas(p["pos"], p.get("tam", (63, 88, 20)), mm, p.get("rot", (0, 0, 0)), None,
+                      f"Cartas{k}", p.get("cara", "as-pica"))
     if t == "telefono":
         return telefono(p["pos"], p.get("rot", (0, 0, 0)), mm, p.get("tam", (75, 160, 8)),
                         p.get("pantalla", "fondos/green-bajo.jpg"), f"Telefono{k}")
