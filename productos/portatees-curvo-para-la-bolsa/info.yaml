@@ -71,12 +71,91 @@ portada_carpi:
   subtitulo: Portatees curvo
   etiqueta: Salida
   temporada: verano
-tomas_plantilla: mesa
 listo_para_planificar: true
 espera_autor: true
 estreno_desde: '2027-01-04'
 orden_estreno: 33
 ig_permalink: https://www.instagram.com/p/DbKHRIJDTLp/
-giro_dir: null
+giro_dir: productos/portatees-curvo-para-la-bolsa/fotos/giro
 sin_ml: true
+medidas_mm:
+  largo: 81
+  ancho: 61
+  alto: 128
+colores_png:
+- blanco
+- amarillo
+- azul
+- negro
+- rojo
+- verde
+tomas:
+- nombre: uso-1
+  escena: mesa
+  params: &id001
+    textura: fondos/madera-clara.jpg
+    pared: '#E9DCC7'
+    luces: false
+    fstop: 3.2
+    props:
+    - tipo: pelota
+      pos:
+      - 85.5
+      - -20
+  color: blanco
+  angulo: 16
+  giro: 30
+  margen: 1.3
+- nombre: uso-2
+  escena: mesa
+  params:
+    textura: fondos/terrazo-claro.jpg
+    pared: '#1E3A2C'
+    luces: true
+    fstop: 2.8
+    props:
+    - tipo: pelota
+      pos:
+      - -85.5
+      - 10
+    - tipo: tee
+      desde:
+      - 65.5
+      - -40
+      - 5
+      hacia:
+      - 105.5
+      - -20
+      - 5
+  color: amarillo
+  angulo: 10
+  giro: -35
+  margen: 1.3
+- nombre: uso-3
+  escena: mesa
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#EFE6D8'
+    luces: false
+    fstop: 3.5
+    props:
+    - tipo: pelota
+      pos:
+      - 85.5
+      - 30
+  color: azul
+  angulo: 33
+  giro: 150
+  margen: 1.3
+- nombre: colores
+  escena: mesa
+  params: *id001
+  colores:
+  - blanco
+  - amarillo
+  - azul
+  angulo: 16
+  giro: 30
+  margen: 1.3
 en_preparacion: true
+pausa_motivo: "En pausa (22/12): aunque tenga colores lisos, la forma sigue pareciendo un cargador de fusil y en la foto no se entiende que es un portatees. No se publica; queda oculto con en_preparacion."
