@@ -3172,7 +3172,7 @@
       "contenido/media/2026-12-22/post-5.jpg"
     ],
     "caption": "La pelota del hoyo en uno merece algo mejor que un cajón 🎅⛳\n\nGorrito de Papá Noel que se calza a presión en cualquier pelota de golf y la convierte en adorno para el árbol. Banda y pompón blancos, con argolla para colgar.\n\nIdeal para regalar con su pelota especial adentro. Diseño exclusivo GolfCraft3D.\n#navidad #regalogolf #hoyoenuno #diseñopropio\n#golf #golfargentina #impresion3d #golfcraft3d",
-    "estado": "pendiente",
+    "estado": "publicado",
     "estilo": {
       "nombre": "sangre·rojo-nieve-dorado·radial·serif",
       "temporada": "fiestas",
@@ -3200,7 +3200,8 @@
       "atmosfera": "navideno"
     },
     "intentos": 1,
-    "error": "POST 17841445495228241/media_publish -> 400: {'message': 'Media ID is not available', 'type': 'OAuthException', 'code': 9007, 'error_subcode': 2207027, 'is_transient': False, 'error_user_title': 'Cannot Publish', 'error_user_msg': 'The media is not ready for publishing, please wait for a moment', 'fbtrace_id': 'A2i1CTnNBjJWxCws-52D-DF'}"
+    "ig_media_id": "17893714209690382",
+    "publicado_en": "2026-12-22T12:59:41-03:00"
   },
   {
     "id": "2026-12-22-historia-2",
