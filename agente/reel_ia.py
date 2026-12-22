@@ -256,6 +256,23 @@ def lamina_cierre(c, paleta=None):
     """Cierre de marca: fondo del ambiente (verde por defecto), render del producto, título, lema y logo."""
     im = D._fondo_base((W, H), tuple(paleta["cierre"]), "radial") if paleta else D.fondo((W, H), "verde")
     d = ImageDraw.Draw(im)
+    if c.get("fondo"):   # cierre de marca sin producto (reel especial, 22/12/2026): un cuadro del video + logo y lema
+        import numpy as np
+        im = Image.open(RAIZ / c["fondo"]).convert("RGBA").resize((W, H), Image.LANCZOS)
+        base = tuple(paleta["cierre"]) if paleta else D.VERDE
+        y = np.linspace(0, 1, H)
+        alfa = np.clip((y - 0.46) / 0.16, 0, 1) ** 0.8 * 242   # verde abajo, la cara de Carpi queda limpia
+        velo = Image.new("RGBA", (W, H), base + (255,))
+        velo.putalpha(Image.fromarray(np.repeat(alfa[:, None], W, 1).astype("uint8")))
+        im.alpha_composite(velo)
+        d = ImageDraw.Draw(im)
+        l = D.logo(140, blanco=True)
+        im.alpha_composite(l, ((W - l.width) // 2, 1080))
+        y = D.texto_bloque(d, (190, 1250), c["titulo"], D.ajustar_fuente(d, c["titulo"], 700, 230, 96), D.BLANCO,
+                           700, 1.08, centrado=True) + 50
+        D.pastilla(d, (W // 2, y), c.get("cta", "Link en la bio"), D.fuente(48, 800), D.BLANCO, base, pad=(48, 24),
+                   centro=True)
+        return im.convert("RGB")
     l = D.logo(110, blanco=True)
     im.alpha_composite(l, ((W - l.width) // 2, 230))
     png = Image.open(RAIZ / "productos" / c["producto"] / "fotos" / "png" / c.get("png", "hero.png")).convert("RGBA")
