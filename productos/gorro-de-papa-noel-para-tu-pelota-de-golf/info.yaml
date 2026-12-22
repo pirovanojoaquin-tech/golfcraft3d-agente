@@ -77,7 +77,7 @@ tomas:
       desde: [-260, 30, 370]
       hacia: [200, 10, 345]
       aguja: 30
-      hilo: 60
+      hilo: 33
       otras:
       - desde: [-300, 140, 470]
         hacia: [250, 120, 500]
@@ -142,7 +142,7 @@ tomas:
       desde: [-200, 20, 370]
       hacia: [160, 0, 345]
       aguja: 30
-      hilo: 60
+      hilo: 33
       otras:
       - desde: [-260, 160, 430]
         hacia: [240, 150, 470]
@@ -163,7 +163,7 @@ tomas:
       desde: [-260, 30, 370]
       hacia: [200, 10, 345]
       aguja: 30
-      hilo: 60
+      hilo: 33
     encuadre_mm: [0, 0, 300, 160, 80, 230]
   colores: [rojo, azul, negro]
   angulo: 4

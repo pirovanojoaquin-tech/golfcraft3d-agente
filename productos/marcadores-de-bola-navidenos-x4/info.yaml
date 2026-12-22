@@ -99,7 +99,7 @@ tomas:
     putter: false
     pelotas_sueltas: []
     desplazar: [-0.2, 0.1]
-    fstop: 1.6
+    fstop: 4.5
     ancho_alfombra_mm: 3000
     encuadre_mm: [-30, 0, 10, 90, 60, 30]
   color: negro

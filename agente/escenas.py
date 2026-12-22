@@ -1345,9 +1345,13 @@ def mesa(obj, textura="fondos/madera-oscura.jpg", ancho_textura_mm=900, desplaza
     if rama:   # rama de pino de la que cuelga el producto (adornos para el árbol), con un hilo hasta la argolla
         visibles += rama_pino(rama["desde"], rama["hacia"], mm, rama.get("aguja", 24), densidad=11, semilla=7)
         if rama.get("hilo"):
-            z0 = obj.dimensions.z + levantar_mm * mm - 3 * mm
+            # la argolla puede no estar en el centro (gorro con la punta ladeada): el hilo sale del punto más alto
+            tope = max(v.co.z for v in obj.data.vertices)
+            punta = [v.co for v in obj.data.vertices if v.co.z > tope - 2 * mm]
+            cx, cy = (sum(c[i] for c in punta) / len(punta) for i in (0, 1))
+            z0 = tope - 0.1 * mm
             visibles.append(revolucion("HiloP", [(0, 0.6 * mm), (rama["hilo"] * mm, 0.6 * mm)], metal("#D9A93A", 0.3),
-                                       Vector((0, 0, z0)), Vector((0, 0, z0 + rama["hilo"] * mm)), lados=6))
+                                       Vector((cx, cy, z0)), Vector((cx, cy, z0 + rama["hilo"] * mm)), lados=6))
         for k, r2 in enumerate(rama.get("otras", [])):
             visibles += rama_pino(r2["desde"], r2["hacia"], mm, r2.get("aguja", 24), densidad=10, semilla=11 + k)
     if luces:
