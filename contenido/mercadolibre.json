@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 60,
+  "siguiente": 61,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -3428,6 +3428,62 @@
       "sha_fotos": "e082584f871ac9d455f9e3a0f1c4b2dada63c1b8",
       "item_id": "MLA2424668845",
       "link": "http://articulo.mercadolibre.com.ar/MLA-2424668845-tees-golf-x10-aletas-colores-plastico-impreso-3d-salida-blanco-_JM",
+      "status_ml": "paused"
+    },
+    "varillas-de-alineacion-desmontables": {
+      "codigo": 60,
+      "estado": "publicado",
+      "pack": 1,
+      "categoria": "MLA1358",
+      "categoria_nombre": "Otros",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 14000,
+          "comision": 4900,
+          "envio": 0,
+          "filamento": 898,
+          "ganancia": 8202
+        },
+        {
+          "pack": 2,
+          "precio": 28000,
+          "comision": 11120,
+          "envio": 0,
+          "filamento": 1795,
+          "ganancia": 15085
+        },
+        {
+          "pack": 3,
+          "precio": 39900,
+          "comision": 6384,
+          "envio": 0,
+          "filamento": 2693,
+          "ganancia": 30823
+        },
+        {
+          "pack": 5,
+          "precio": 63000,
+          "comision": 10080,
+          "envio": 0,
+          "filamento": 4488,
+          "ganancia": 48432
+        },
+        {
+          "pack": 10,
+          "precio": 119000,
+          "comision": 19040,
+          "envio": 0,
+          "filamento": 8976,
+          "ganancia": 90984
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2026-12-22",
+      "sha_fotos": "eade089c6ca420b7057cb76c7df5eb0e705d9afd",
+      "item_id": "MLA2424694885",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-2424694885-varilla-alineacion-golf-desmontable-tramos-conector-setup-_JM",
       "status_ml": "paused"
     }
   }
