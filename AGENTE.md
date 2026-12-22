@@ -441,6 +441,11 @@ para conservar las que tiene: `db` con reglas de escritura solo para editores y 
    - Interiores: `hdri_color` 0,5 a 0,8 (sin eso todo sale naranja) y `exposicion` entre -0,15 y -0,5 con piezas claras.
    - Pasto: green `alto` 4,5 y `por_cm2` 110; tee 12 y 20; alfombra 6 y 55 con `despejar_producto: true`.
    - En vertical, centrá el `encuadre_mm` un poco más abajo que el producto: así el subtítulo no lo tapa.
+   - **Todo el catálogo va en `real` (22/12/2026, pedido del dueño).** Los ambientes ya calibrados (luz + mesa, alfombra o
+     cancha) están en `agente/ambientes.py`: copialos de ahí, no inventes exposiciones. `python -m agente.realista <slug>`
+     pasa tomas viejas de `mesa` y `alfombra` a `real` sin tocar pose, color ni utilería y rota los ambientes. En la cancha
+     el sol entra de atrás de la cámara (`hdri_giro` = giro de la cámara + el del ambiente). `pared` y `pileta` aceptan
+     `hdri` y `exposicion`. Mirá siempre una vista previa antes del render final.
 7. **Las tomas salen de la ficha** (ver "Entender el producto antes de hacer nada"): cada toma de `info.yaml > tomas`
    es una de las `escenas` de la ficha y ninguna cae en sus `errores_a_evitar` (`en_uso.py` los muestra al renderizar
    y `planificar.py` avisa si falta la ficha o las tomas).
