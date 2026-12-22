@@ -190,6 +190,8 @@ def gorra(obj, color_gorra="#1F2A44", color_tee="#E2C9A0", ranura_z=5.6, ranura_
     bpy.ops.object.shade_smooth()
     boton.data.materials.append(tela(color_gorra))
 
+    if agujero is None:   # 22/12/2026: clip sin tee (ej. marcador con contador enganchado en la visera)
+        return [obj], [obj, visera, copa, boton] + costuras
     ax, az = agujero
     t = tee(Vector((ax * mm, lado_tee * mm, az * mm)), Vector((ax * mm, -lado_tee * mm, az * mm)), mm, color_tee)
     return [obj, t], [obj, t, visera, copa, boton] + costuras

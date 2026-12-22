@@ -125,32 +125,32 @@ tomas:
     - tipo: pelota
       pos:
       - -50
-      - 4.7
+      - -5.0
       - 18.2
     - tipo: pelota
       pos:
       - 0
-      - 4.7
+      - -5.0
       - 18.2
     - tipo: pelota
       pos:
       - 50
-      - 4.7
+      - -5.0
       - 18.2
     - tipo: pelota
       pos:
       - -50
-      - 51.7
+      - 42.0
       - 16.1
     - tipo: pelota
       pos:
       - 0
-      - 51.7
+      - 42.0
       - 16.1
     - tipo: pelota
       pos:
       - 50
-      - 51.7
+      - 42.0
       - 16.1
     - tipo: tee
       desde:
@@ -216,32 +216,32 @@ tomas:
     - tipo: pelota
       pos:
       - -50
-      - 4.7
+      - -5.0
       - 18.2
     - tipo: pelota
       pos:
       - 0
-      - 4.7
+      - -5.0
       - 18.2
     - tipo: pelota
       pos:
       - 50
-      - 4.7
+      - -5.0
       - 18.2
     - tipo: pelota
       pos:
       - -50
-      - 51.7
+      - 42.0
       - 16.1
     - tipo: pelota
       pos:
       - 0
-      - 51.7
+      - 42.0
       - 16.1
     - tipo: pelota
       pos:
       - 50
-      - 51.7
+      - 42.0
       - 16.1
   color: rojo
   angulo: 62

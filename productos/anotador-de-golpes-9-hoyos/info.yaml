@@ -2,7 +2,7 @@ nombre: Anotador de golpes de 9 hoyos
 descripcion: Tablero de 11 × 15 cm con un riel por hoyo (1 al 9) y un cursor que se corre hasta el número de golpes,
   del 0 al 10. Lleva la tarjeta de la vuelta sin lápiz ni papel; con agujero para colgarlo de la bolsa. Diseño de un
   autor independiente, con su permiso.
-personalizable: Color del tablero a elección; cursores en negro
+personalizable: Color del tablero a elección; letras y números en verde, cursores en negro
 precio: 7400
 gramos: 49.1
 tiempo: 2 h 07 min
@@ -36,6 +36,12 @@ piezas:
   origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 36 - Anotador de golpes por hoyo/02
     - Cursor 01.stl
   color: negro
+- archivo: texto (cambio de color del tablero)
+  ruta: disenos/anotador-de-golpes-9-hoyos/modelo-privado/texto-vista.stl
+  gramos: 0
+  color: verde
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 36 - Anotador de golpes por hoyo/14
+    - Tablero.stl
 - archivo: cursor-02.stl
   ruta: disenos/anotador-de-golpes-9-hoyos/modelo-privado/cursor-02.stl
   gramos: 0.2
@@ -97,8 +103,9 @@ piezas:
   origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 36 - Anotador de golpes por hoyo/01
     - Varilla.stl
 modelo_vista: disenos/anotador-de-golpes-9-hoyos/modelo-privado/vista.stl
-piezas_nota: vista.stl = tablero; cursores-vista.stl = 9 cursores puestos en sus rieles (marcando una vuelta de ejemplo).
-  Vienen 12 cursores (3 de repuesto) y una varilla; los gramos son de todas las piezas tal como se imprimen.
+piezas_nota: 'vista.stl = tablero sin el relieve; texto-vista.stl = letras y números del mismo tablero (cambio de filamento:
+  verde), como en el post del dueño; cursores-vista.stl = 9 cursores triangulares acostados en sus rieles marcando una
+  vuelta. Vienen 12 cursores (3 de repuesto) y una varilla.'
 armado: Tablero, 12 cursores (9 + 3 de repuesto) que se encastran en los rieles y una varilla.
 escala: null
 reel: false
@@ -135,14 +142,17 @@ combinaciones:
   colores:
     tablero: blanco
     cursores: negro
+    letras y números: verde
 - nombre: Visible
   colores:
     tablero: amarillo
     cursores: negro
+    letras y números: verde
 - nombre: Azul
   colores:
     tablero: azul
     cursores: negro
+    letras y números: verde
 portada_carpi:
   titulo: El score, sin lápiz
   subtitulo: Anotador de 9 hoyos
