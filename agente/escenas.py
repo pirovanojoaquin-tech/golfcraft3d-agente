@@ -1444,7 +1444,7 @@ def perforar(objetos, agujero, mm, profundidad=160):
     se ve lo que está enterrado) y pone una pared de tierra oscura alrededor, hasta `profundidad` mm."""
     x, y, r = agujero
     for o in objetos:
-        if not o.name.startswith(("Alfombra", "Piso", "PisoLejos")):
+        if not o.name.startswith(("Alfombra", "Piso", "PisoLejos", "Mesa")):
             continue
         for mat in o.data.materials:
             n, l = mat.node_tree.nodes, mat.node_tree.links
@@ -1479,6 +1479,50 @@ def perforar(objetos, agujero, mm, profundidad=160):
     return [tierra]
 
 
+def adorno(p, mm, k, obj):
+    """Utilería de mesa: adornos de fiestas (regalo, esfera, rama, vela) o cualquier cosa de utileria()."""
+    t, pos = p["tipo"], p.get("pos", (0, 0, 0))
+    if t == "regalo":
+        return regalo(pos, p.get("tam", (90, 90, 70)), p.get("color", "#B3121F"), p.get("cinta", "#E9D9A6"), mm,
+                      p.get("giro", 0))
+    if t == "esfera":
+        r = p.get("r", 30)
+        z = pos[2] if len(pos) > 2 else r
+        partes = list(esfera_navidad((pos[0], pos[1], z), r, p.get("color", "#B3121F"), mm))
+        if len(pos) > 2:   # colgada: hilo dorado hacia arriba
+            largo = p.get("hilo", 60)
+            partes.append(revolucion("Hilo", [(0, 0.5 * mm), (largo * mm, 0.5 * mm)], metal("#D9A93A", 0.3),
+                                     Vector((pos[0], pos[1], z + r)) * mm, Vector((pos[0], pos[1], z + r + largo)) * mm,
+                                     lados=6))
+        return partes
+    if t == "rama":
+        return list(rama_pino(p["desde"], p["hacia"], mm, p.get("aguja", 22), semilla=k + 1))
+    if t == "vela":
+        alto = p.get("alto", 90)
+        return [revolucion("Vela", [(0, 30 * mm), (alto * mm, 30 * mm)], liso("#F3EEE2", 0.5), Vector(pos) * mm,
+                           (Vector(pos) + Vector((0, 0, alto))) * mm)]
+    extra = utileria(p, mm, k, obj)
+    if extra is None:
+        raise ValueError(f"utilería desconocida: {t}")
+    return list(extra)
+
+
+def rama_colgante(obj, rama, mm):
+    """Rama de pino de la que cuelga el producto (adornos para el árbol), con un hilo hasta la argolla."""
+    partes = list(rama_pino(rama["desde"], rama["hacia"], mm, rama.get("aguja", 24), densidad=11, semilla=7))
+    if rama.get("hilo"):
+        # la argolla puede no estar en el centro (gorro con la punta ladeada): el hilo sale del punto más alto
+        tope = max(v.co.z for v in obj.data.vertices)
+        punta = [v.co for v in obj.data.vertices if v.co.z > tope - 2 * mm]
+        cx, cy = (sum(c[i] for c in punta) / len(punta) for i in (0, 1))
+        z0 = tope - 0.1 * mm
+        partes.append(revolucion("HiloP", [(0, 0.6 * mm), (rama["hilo"] * mm, 0.6 * mm)], metal("#D9A93A", 0.3),
+                                 Vector((cx, cy, z0)), Vector((cx, cy, z0 + rama["hilo"] * mm)), lados=6))
+    for k, r2 in enumerate(rama.get("otras", [])):
+        partes += rama_pino(r2["desde"], r2["hacia"], mm, r2.get("aguja", 24), densidad=10, semilla=11 + k)
+    return partes
+
+
 def mesa(obj, textura="fondos/madera-oscura.jpg", ancho_textura_mm=900, desplazar=(0.0, 0.0), pared="#1E3A2C",
          props=(), luces=True, fstop=2.8, giro_producto=0, levantar_mm=0, rama=None, luz=1.0, encuadrar=(),
          encuadre_mm=None, fondo_mm=900, rotar_producto=None, pieza_producto=None):
@@ -1501,39 +1545,9 @@ def mesa(obj, textura="fondos/madera-oscura.jpg", ancho_textura_mm=900, desplaza
     muro = plano("Pared", 5000 * mm, 4000 * mm, pintura(pared), (0, fondo_mm * mm, 0), (math.radians(90), 0, 0))
     visibles, encuadre = [obj, tabla, muro], [obj]
     for k, p in enumerate(props or []):
-        t = p["tipo"]
-        pos = p.get("pos", (0, 0, 0))
-        if t == "regalo":
-            visibles += regalo(pos, p.get("tam", (90, 90, 70)), p.get("color", "#B3121F"), p.get("cinta", "#E9D9A6"),
-                               mm, p.get("giro", 0))
-        elif t == "esfera":
-            z = pos[2] if len(pos) > 2 else p.get("r", 30)
-            visibles += esfera_navidad((pos[0], pos[1], z), p.get("r", 30), p.get("color", "#B3121F"), mm)
-            if len(pos) > 2:   # colgada: hilo dorado hacia arriba
-                visibles.append(revolucion("Hilo", [(0, 0.5 * mm), (p.get("hilo", 60) * mm, 0.5 * mm)], metal("#D9A93A", 0.3),
-                                           Vector((pos[0], pos[1], z + p.get("r", 30))) * mm,
-                                           Vector((pos[0], pos[1], z + p.get("r", 30) + p.get("hilo", 60))) * mm, lados=6))
-        elif t == "pelota":
-            visibles += utileria(p, mm, k)
-        elif t == "rama":
-            visibles += rama_pino(p["desde"], p["hacia"], mm, p.get("aguja", 22), semilla=k + 1)
-        elif (extra := utileria(p, mm, k, obj)) is not None:
-            visibles += extra
-        elif t == "vela":
-            visibles.append(revolucion("Vela", [(0, 30 * mm), (p.get("alto", 90) * mm, 30 * mm)], liso("#F3EEE2", 0.5),
-                                       Vector(pos) * mm, (Vector(pos) + Vector((0, 0, p.get("alto", 90)))) * mm))
-    if rama:   # rama de pino de la que cuelga el producto (adornos para el árbol), con un hilo hasta la argolla
-        visibles += rama_pino(rama["desde"], rama["hacia"], mm, rama.get("aguja", 24), densidad=11, semilla=7)
-        if rama.get("hilo"):
-            # la argolla puede no estar en el centro (gorro con la punta ladeada): el hilo sale del punto más alto
-            tope = max(v.co.z for v in obj.data.vertices)
-            punta = [v.co for v in obj.data.vertices if v.co.z > tope - 2 * mm]
-            cx, cy = (sum(c[i] for c in punta) / len(punta) for i in (0, 1))
-            z0 = tope - 0.1 * mm
-            visibles.append(revolucion("HiloP", [(0, 0.6 * mm), (rama["hilo"] * mm, 0.6 * mm)], metal("#D9A93A", 0.3),
-                                       Vector((cx, cy, z0)), Vector((cx, cy, z0 + rama["hilo"] * mm)), lados=6))
-        for k, r2 in enumerate(rama.get("otras", [])):
-            visibles += rama_pino(r2["desde"], r2["hacia"], mm, r2.get("aguja", 24), densidad=10, semilla=11 + k)
+        visibles += adorno(p, mm, k, obj)
+    if rama:
+        visibles += rama_colgante(obj, rama, mm)
     if luces:
         visibles += lucecitas(mm, (0, fondo_mm - 40, 260), 1800, 650, n=70, fuerza=25)
     f = (mm * 200) ** 2
@@ -1773,10 +1787,30 @@ def _hebras(nombre, lado, alto, por_cm2, ancho, inclina, mm, material, semilla, 
 
 
 def pasto_real(mm, tam, alto, por_cm2, centro=(0, 0), z=0.0, oscuro="#2B5418", claro="#7CA63A", ancho=0.9,
-               inclina=0.7, baldosa=250, despejar=(), nombre="Alfombra"):
+               inclina=0.7, baldosa=250, despejar=(), nombre="Alfombra", agujero=None, silueta=None):
     """Pasto hebra por hebra en un rectángulo `tam` [x, y] mm. Se arma con baldosas repetidas y giradas (liviano); las
-    que tocan una zona de `despejar` ([x, y, medio_ancho, medio_fondo] mm) se hacen aparte, sin hebras ahí."""
+    que tocan una zona de `despejar` ([x, y, medio_ancho, medio_fondo] mm) se hacen aparte, sin hebras ahí. `agujero`
+    ([x, y, r]) deja un hoyo y `silueta` (un objeto) saca solo las hebras que quedarían debajo de él o lo pincharían."""
     import numpy as np
+    zonas, arbol = [list(d) for d in despejar], None
+    if agujero:
+        zonas.append([agujero[0], agujero[1], agujero[2] + 5, agujero[2] + 5, "agujero"])
+    if silueta is not None:
+        from mathutils.bvhtree import BVHTree
+        vs = [v.co for v in silueta.data.vertices]
+        x0, x1 = min(v.x for v in vs) / mm, max(v.x for v in vs) / mm
+        y0, y1 = min(v.y for v in vs) / mm, max(v.y for v in vs) / mm
+        arbol = BVHTree.FromPolygons(vs, [p.vertices for p in silueta.data.polygons])
+        zonas.append([(x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2 + 4, (y1 - y0) / 2 + 4, "silueta"])
+
+    def pisa(x, y):
+        """¿Hay producto justo arriba de esta hebra (o de donde se inclina)?"""
+        r = 0.45 * alto
+        for dx, dy in ((0, 0), (r, 0), (-r, 0), (0, r), (0, -r)):
+            toca = arbol.ray_cast(Vector(((x + dx) * mm, (y + dy) * mm, (z - 1) * mm)), Vector((0, 0, 1)), (alto + 1.5) * mm)
+            if toca[0] is not None:
+                return True
+        return False
     tierra = bpy.data.materials.new("Tierra")
     tierra.use_nodes = True
     p = tierra.node_tree.nodes["Principled BSDF"]
@@ -1792,12 +1826,19 @@ def pasto_real(mm, tam, alto, por_cm2, centro=(0, 0), z=0.0, oscuro="#2B5418", c
     for i in range(nx):
         for j in range(ny):
             cx, cy = (centro[0] + (i - (nx - 1) / 2) * baldosa, centro[1] + (j - (ny - 1) / 2) * baldosa)
-            cerca = [d for d in despejar if abs(cx - d[0]) < d[2] + baldosa / 2 and abs(cy - d[1]) < d[3] + baldosa / 2]
+            cerca = [d for d in zonas if abs(cx - d[0]) < d[2] + baldosa / 2 and abs(cy - d[1]) < d[3] + baldosa / 2]
             if cerca:
                 def tapado(x, y, cerca=cerca, cx=cx, cy=cy):
                     r = np.zeros(len(x), bool)
                     for d in cerca:
-                        r |= (abs(x + cx - d[0]) < d[2]) & (abs(y + cy - d[1]) < d[3])
+                        caja = (abs(x + cx - d[0]) < d[2]) & (abs(y + cy - d[1]) < d[3])
+                        if len(d) == 4:
+                            r |= caja
+                        elif d[4] == "agujero":
+                            r |= np.hypot(x + cx - agujero[0], y + cy - agujero[1]) < agujero[2]
+                        else:
+                            for i in np.nonzero(caja & ~r)[0]:
+                                r[i] = pisa(float(x[i] + cx), float(y[i] + cy))
                     return r
                 malla_, giro = _hebras("HebrasU", baldosa, alto, por_cm2, ancho, inclina, mm, verde, 100 + i * 37 + j,
                                        tapado), 0
@@ -1812,9 +1853,12 @@ def pasto_real(mm, tam, alto, por_cm2, centro=(0, 0), z=0.0, oscuro="#2B5418", c
 
 def real(obj, hdri="limpopo_golf_course", hdri_giro=0, fuerza=1.0, hdri_color=1.0, pasto=None, madera=None, madera_mm=900,
          madera_brillo=1.0, madera_color=1.0, mesa_mm=(1400, 700), mesa_centro=(0, 0), pelotas=(), props=(), fstop=4.0, encuadre_mm=None, levantar_mm=0,
-         rotar_producto=None, pieza_producto=None, giro_producto=0, ventana=0.0, sol=None, exposicion=0.0):
+         rotar_producto=None, pieza_producto=None, giro_producto=0, ventana=0.0, sol=None, exposicion=0.0, madera_z=0.0, muro=None, rama=None, encuadrar=(),
+         agujero=None):
     """Producto real en un lugar real: `hdri` da la luz, los reflejos y el fondo; el piso es `pasto` (uno o varios
-    {tam: [x, y], alto, por_cm2...} de pasto_real) y/o una mesa de `madera`. `ventana`: luz extra suave de costado."""
+    {tam: [x, y], alto, por_cm2...} de pasto_real) y/o una mesa de `madera`. `ventana`: luz extra suave de costado. `madera_z`: altura
+    del piso si el pasto va encima (alfombra de putt). `muro` {y, color}: pared atrás (o donde va colgado). `rama`,
+    `encuadrar` y `agujero`: igual que en mesa() y alfombra()."""
     mm = obj["escala"]
     orientar_producto(obj, rotar_producto, pieza_producto)
     m = Matrix.Translation((0, 0, levantar_mm * mm)) @ Matrix.Rotation(math.radians(giro_producto), 4, "Z")
@@ -1825,7 +1869,7 @@ def real(obj, hdri="limpopo_golf_course", hdri_giro=0, fuerza=1.0, hdri_color=1.
     visibles = [obj]
     if madera:
         tabla = plano("Mesa", mesa_mm[0] * mm, mesa_mm[1] * mm, madera_pbr(madera, madera_mm, 1, madera_brillo, madera_color),
-                      (mesa_centro[0] * mm, mesa_centro[1] * mm, 0), (0, 0, 0))
+                      (mesa_centro[0] * mm, mesa_centro[1] * mm, madera_z * mm), (0, 0, 0))
         mapa = next(n for n in tabla.data.materials[0].node_tree.nodes if n.type == "MAPPING")
         mapa.inputs["Scale"].default_value = (mesa_mm[0] / madera_mm, mesa_mm[1] / madera_mm, 1)
         visibles.append(tabla)
@@ -1837,7 +1881,14 @@ def real(obj, hdri="limpopo_golf_course", hdri_giro=0, fuerza=1.0, hdri_color=1.
                 x0, y0, *_ = [min(v.co[j] for v in obj.data.vertices) / mm for j in range(3)]
                 x1, y1, *_ = [max(v.co[j] for v in obj.data.vertices) / mm for j in range(3)]
                 c["despejar"] = [*c.get("despejar", []), ((x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2)]
-            visibles += pasto_real(mm, nombre=f"Alfombra{i}", **c)[:1]   # las hebras no cuentan como choque
+            if c.pop("silueta", False):
+                c["silueta"] = obj
+            visibles += pasto_real(mm, nombre=f"Alfombra{i}", agujero=agujero, **c)[:1]   # las hebras no cuentan como choque
+    if agujero:
+        visibles += perforar(visibles, agujero, mm)
+    if muro:
+        visibles.append(plano("Pared", 5000 * mm, 4000 * mm, pintura(muro.get("color", "#EFE6D8")), (0, muro["y"] * mm, 0),
+                              (math.radians(90), 0, 0)))
     for k, (x, y, *zz) in enumerate(pelotas):
         visibles.append(pelota((x, y, 21.3 + (zz[0] if zz else 0)), mm, f"Suelta{k}", detalle=7))
     for k, p in enumerate(props or []):
@@ -1845,10 +1896,12 @@ def real(obj, hdri="limpopo_golf_course", hdri_giro=0, fuerza=1.0, hdri_color=1.
             visibles += planta_real(p["pos"], p.get("radio", 45), mm, p.get("modelo", "potted_plant_04"),
                                     p.get("giro", 0), f"Planta{k}")
         else:
-            nuevos = utileria(p, mm, k, obj)
+            nuevos = adorno(p, mm, k, obj)
             if p["tipo"] == "pelota":   # que no estén todas giradas igual
                 nuevos[0].rotation_euler = (k * 1.7, k * 2.3, k * 0.9)
             visibles += nuevos
+    if rama:
+        visibles += rama_colgante(obj, rama, mm)
     cielo_hdri(hdri, hdri_giro, fuerza, hdri_color)
     if sol:   # [x, y, z, fuerza]: refuerza la dirección de la luz del lugar
         d = bpy.data.lights.new("Sol", "SUN")
@@ -1860,7 +1913,9 @@ def real(obj, hdri="limpopo_golf_course", hdri_giro=0, fuerza=1.0, hdri_color=1.
         f = (mm * 200) ** 2
         luz_area("Ventana", (-700 * mm, -500 * mm, 650 * mm), 900 * f * ventana, 600 * mm, (0, 0, 40 * mm))
     obj["dof"], obj["ancla"] = fstop, (0, 0, 0)
-    return [caja_encuadre(encuadre_mm, mm)] if encuadre_mm else [obj], visibles
+    if encuadre_mm:
+        return [caja_encuadre(encuadre_mm, mm)], visibles
+    return [obj] + [o for nombre in encuadrar for o in visibles if o.name.startswith(nombre)], visibles
 
 
 ESCENAS["real"] = real
