@@ -128,13 +128,13 @@ dias:
       slides:
         - {tipo: "portada", foto: "uso-1.jpg", titulo: "Tu pelota, al árbol", subtitulo: "Gorro de Papá Noel para pelota de golf", etiqueta: "Nuevo"}
         - {tipo: "uso", foto: "uso-2.jpg", titulo: "Cualquier pelota, un adorno", texto: "Entra a presión, con banda y pompón blancos", pose: "senala"}
-        - {tipo: "pasos", foto: "uso-3.jpg", titulo: "Cómo se usa", pasos: ["Elegí tu pelota especial", "Calzala a presión en el gorro", "Colgala del árbol con la argolla"], carpi: "¡La del hoyo en uno!"}
+        - {tipo: "pasos", foto: "uso-1.jpg", titulo: "Cómo se usa", pasos: ["Elegí tu pelota especial", "Calzala a presión en el gorro", "Colgala del árbol con la argolla"], carpi: "¡La del hoyo en uno!"}
         - {tipo: "colores", titulo: "Elegí tu color"}
         - {tipo: "cta_producto", foto: "uso-2.jpg", nombre_corto: "el gorro navideño"}
     historias:
       - {tipo: "foto", producto: "gorro-de-papa-noel-para-tu-pelota-de-golf", foto: "uso-1.jpg", etiqueta: "Nuevo", titulo: "Tu pelota, al árbol", subtitulo: "Gorro de Papá Noel"}
       - {tipo: "texto", etiqueta: "Regalos", titulo: "Todavía llegás", texto: "Imprimimos a pedido y en tu color. Escribinos por DM y te ayudamos a elegir el regalo.", mascota: "contento"}
-      - {tipo: "foto", producto: "gorro-de-papa-noel-para-tu-pelota-de-golf", foto: "uso-3.jpg", etiqueta: "Ideal para regalar", titulo: "Gorro para pelota", subtitulo: "Adorno para el árbol", carpi: "Regalala con su pelota especial adentro."}
+      - {tipo: "foto", producto: "gorro-de-papa-noel-para-tu-pelota-de-golf", foto: "uso-3.jpg", etiqueta: "Ideal para regalar", titulo: "Gorro para pelota", subtitulo: "Regalalo con su pelota especial adentro"}
 
   - fecha: 2026-12-23
     post:
@@ -155,4 +155,4 @@ dias:
     historias:
       - {tipo: "foto", producto: "caja-de-regalo-para-3-pelotas-de-golf", foto: "uso-1.jpg", etiqueta: "Nuevo", titulo: "Regalo resuelto", subtitulo: "Caja para 3 pelotas"}
       - {tipo: "texto", etiqueta: "Felices fiestas", titulo: "¡Felices fiestas!", texto: "Gracias por acompañarnos este año. Que el 2027 venga con muchos buenos golpes. Seguimos tomando pedidos por DM.", mascota: "contento"}
-      - {tipo: "foto", producto: "caja-de-regalo-para-3-pelotas-de-golf", foto: "uso-2.jpg", etiqueta: "Último momento", titulo: "Caja de regalo", subtitulo: "Para 3 pelotas", carpi: "Llegás justo. Escribinos por DM."}
+      - {tipo: "foto", producto: "caja-de-regalo-para-3-pelotas-de-golf", foto: "uso-2.jpg", etiqueta: "Último momento", titulo: "Caja de regalo", subtitulo: "Llegás justo: escribinos por DM"}
