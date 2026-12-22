@@ -172,6 +172,8 @@ def render_toma(info, toma, color, destino, muestras=24, tam=(1080, 1350), solo_
                                      if p.get("color") and p.get("ruta") and (not p.get("foto") or toma.get("con_extras"))])]
     # toma["acentos"] (22/12/2026): piezas de color fijo propias de esa toma (ej: con la tapa abierta, los broches
     # giran con ella y van en otra malla), [{ruta, color}]
+    if toma.get("fondo"):   # escenas sin escenario propio (ej: gorra): color del estudio; el crema por defecto se quema
+        cmd += ["--fondo", toma["fondo"]]
     png = Path(str(destino) + ".png")
     cmd[cmd.index(str(destino))] = str(png)
     if solo_revisar:

@@ -1,7 +1,8 @@
 nombre: Contador de golpes de bolsillo
-descripcion: 'Contador de 6,6 × 3,5 cm con dos ruedas numeradas: una para los golpes del hoyo y otra para el total. Se
-  gira con el pulgar y el número queda en la ventanita; entra en el bolsillo o en la mano con el guante. Diseño de un
-  autor independiente, con su permiso.'
+descripcion: 'Contador de 6,6 × 3,5 cm con dos ruedas numeradas: una para los golpes
+  del hoyo y otra para el total. Se gira con el pulgar y el número queda en la ventanita;
+  entra en el bolsillo o en la mano con el guante. Diseño de un autor independiente,
+  con su permiso.'
 personalizable: Color del cuerpo a elección; ruedas en blanco
 precio: 7000
 gramos: 17.9
@@ -18,7 +19,8 @@ diseno: contador-de-golpes-de-bolsillo
 autor: PENDIENTE
 autor_original: PENDIENTE
 titulo_original: PENDIENTE
-licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026;
+  autor y comprobante pendientes)
 mencion: Diseño de un autor independiente, con su permiso.
 sin_3d: true
 printables_id: null
@@ -28,44 +30,46 @@ piezas:
 - archivo: carcasa.stl
   ruta: disenos/contador-de-golpes-de-bolsillo/modelo-privado/vista.stl
   gramos: 4.3
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 17 - Contador de bolsillo/01 -
-    Carcasa.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 17 - Contador de bolsillo/01 - Carcasa.stl
 - archivo: contratapa.stl
   ruta: disenos/contador-de-golpes-de-bolsillo/modelo-privado/vista.stl
   gramos: 8.7
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 17 - Contador de bolsillo/05 -
-    Contratapa.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 17 - Contador de bolsillo/05 - Contratapa.stl
 - archivo: discos.stl
   ruta: disenos/contador-de-golpes-de-bolsillo/modelo-privado/discos-vista.stl
   gramos: 2.8
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 17 - Contador de bolsillo/02 -
-    Disco grande.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 17 - Contador de bolsillo/02 - Disco grande.stl
   color: blanco
 - archivo: disco-chico.stl
   ruta: disenos/contador-de-golpes-de-bolsillo/modelo-privado/disco-chico.stl
   gramos: 1.6
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 17 - Contador de bolsillo/03 -
-    Disco chico.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 17 - Contador de bolsillo/03 - Disco chico.stl
 - archivo: resorte.stl
   ruta: disenos/contador-de-golpes-de-bolsillo/modelo-privado/resorte.stl
   gramos: 0.5
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 17 - Contador de bolsillo/04 -
-    Resorte.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 17 - Contador de bolsillo/04 - Resorte.stl
 modelo_vista: disenos/contador-de-golpes-de-bolsillo/modelo-privado/vista.stl
-piezas_nota: vista.stl = carcasa + contratapa armadas; discos-vista.stl = las 2 ruedas numeradas en su lugar (ejes y
-  ventanitas de la contratapa). Armado tomado de la foto del post del dueño. Los gramos son de las 5 piezas tal como
-  se imprimen.
+piezas_nota: vista.stl = carcasa + contratapa armadas; discos-vista.stl = las 2 ruedas
+  numeradas en su lugar (ejes y ventanitas de la contratapa). Armado tomado de la
+  foto del post del dueño. Los gramos son de las 5 piezas tal como se imprimen.
 armado: '5 piezas: carcasa, contratapa, 2 ruedas numeradas y un resorte impreso.'
 escala: null
 reel: false
 ml_titulo: Contador De Golpes Golf Bolsillo Score Ruedas Numeradas
-problema: Perder la cuenta de los golpes durante la vuelta y tener que sacar la tarjeta y el lápiz en cada hoyo.
+problema: Perder la cuenta de los golpes durante la vuelta y tener que sacar la tarjeta
+  y el lápiz en cada hoyo.
 palabra: CONTÁ
 categoria: accesorio
 ficha:
-  que_es: Un contador de golpes de bolsillo con dos ruedas numeradas que se giran con el pulgar.
-  para_que_sirve: Llevar la cuenta del hoyo y del total sin lápiz; para el que juega y no quiere sacar la tarjeta en
-    cada golpe.
+  que_es: Un contador de golpes de bolsillo con dos ruedas numeradas que se giran
+    con el pulgar.
+  para_que_sirve: Llevar la cuenta del hoyo y del total sin lápiz; para el que juega
+    y no quiere sacar la tarjeta en cada golpe.
   como_se_usa:
   - En cada golpe se gira la rueda del hoyo con el pulgar.
   - Al terminar el hoyo se suma al total con la otra rueda.
@@ -82,7 +86,8 @@ ficha:
   uso_dificil_en_foto_motivo: Se entiende como contador con las ruedas numeradas.
   publico: Golfista habitual; regalo chico.
   ocasion: Todo el año; amigo invisible.
-  colores_motivo: 'Azul primero, como en el post del dueño: contrasta con el pasto y las ruedas blancas se leen.'
+  colores_motivo: 'Azul primero, como en el post del dueño: contrasta con el pasto
+    y las ruedas blancas se leen.'
 uso_dificil_en_foto: false
 combinaciones:
 - nombre: Azul
@@ -109,9 +114,9 @@ orden_estreno: 10
 ig_permalink: https://www.instagram.com/p/DbYUgKmlubz/
 giro_dir: productos/contador-de-golpes-de-bolsillo/fotos/giro
 medidas_mm:
-  largo: 72
+  largo: 71
   ancho: 40
-  alto: 16
+  alto: 10
 colores_png:
 - azul
 - negro
@@ -195,6 +200,5 @@ tomas:
   angulo: 32
   giro: 20
   margen: 1.3
-
-en_preparacion: true  # 22/12: fotos deformadas y quemadas; vuelve a la web con las fotos rehechas
-ml_categoria: MLA1358  # Deportes y Fitness > Otros (Golf > Otros no tiene Mercado Envíos)
+en_preparacion: true
+ml_categoria: MLA1358

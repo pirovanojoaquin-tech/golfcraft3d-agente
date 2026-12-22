@@ -132,6 +132,7 @@ colores_png:
 - amarillo
 tomas:
 - nombre: uso-1
+  fondo: '#9AA39B'
   escena: gorra
   params:
     color_gorra: '#1F2A44'
@@ -143,9 +144,10 @@ tomas:
   giro: 35
   margen: 1.6
 - nombre: uso-2
+  fondo: '#5E6A72'
   escena: gorra
   params:
-    color_gorra: '#E9E4D8'
+    color_gorra: '#B8AC94'
     ranura_z: 5.2
     ranura_x: -15
     agujero: null
@@ -168,6 +170,7 @@ tomas:
   giro: 20
   margen: 1.4
 - nombre: colores
+  fondo: '#9AA39B'
   escena: gorra
   params:
     color_gorra: '#1F2A44'
@@ -181,6 +184,5 @@ tomas:
   angulo: 25
   giro: 35
   margen: 1.6
-
-en_preparacion: true  # 22/12: fotos deformadas y quemadas; vuelve a la web con las fotos rehechas
-ml_categoria: MLA1358  # Deportes y Fitness > Otros (Golf > Otros no tiene Mercado Envíos)
+en_preparacion: true
+ml_categoria: MLA1358
