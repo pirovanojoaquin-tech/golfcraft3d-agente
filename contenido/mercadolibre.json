@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 64,
+  "siguiente": 65,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -3653,6 +3653,58 @@
       "item_id": "MLA2424695623",
       "link": "http://articulo.mercadolibre.com.ar/MLA-2424695623-anotador-golf-tarjeta-score-9-hoyos-contador-golpes-sin-lapi-_JM",
       "status_ml": "paused"
+    },
+    "valija-para-6-pelotas-de-golf": {
+      "codigo": 64,
+      "estado": "propuesto",
+      "pack": 1,
+      "categoria": "MLA1358",
+      "categoria_nombre": "Otros",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 43400,
+          "comision": 6944,
+          "envio": 0,
+          "filamento": 5702,
+          "ganancia": 30754
+        },
+        {
+          "pack": 2,
+          "precio": 86800,
+          "comision": 13888,
+          "envio": 0,
+          "filamento": 11404,
+          "ganancia": 61508
+        },
+        {
+          "pack": 3,
+          "precio": 123700,
+          "comision": 19792,
+          "envio": 0,
+          "filamento": 17105,
+          "ganancia": 86803
+        },
+        {
+          "pack": 5,
+          "precio": 195300,
+          "comision": 31248,
+          "envio": 0,
+          "filamento": 28509,
+          "ganancia": 135543
+        },
+        {
+          "pack": 10,
+          "precio": 368900,
+          "comision": 59024,
+          "envio": 0,
+          "filamento": 57018,
+          "ganancia": 252858
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2026-12-22"
     }
   }
 }
