@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 52,
+  "siguiente": 53,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -2982,6 +2982,58 @@
       "sha_fotos": "e3587d5a6d42e3b2b99b129552a0cec6f77aadfe",
       "intentos": 1,
       "desde": 1797918962
+    },
+    "cartel-golf": {
+      "codigo": 52,
+      "estado": "propuesto",
+      "pack": 1,
+      "categoria": "MLA378160",
+      "categoria_nombre": "Adornos y Decoración del Hogar > Cuadros, Carteles y Espejos > Carteles Decorativos",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 18800,
+          "comision": 8168,
+          "envio": 0,
+          "filamento": 2213,
+          "ganancia": 8418
+        },
+        {
+          "pack": 2,
+          "precio": 37600,
+          "comision": 5377,
+          "envio": 0,
+          "filamento": 4427,
+          "ganancia": 27796
+        },
+        {
+          "pack": 3,
+          "precio": 53600,
+          "comision": 7665,
+          "envio": 0,
+          "filamento": 6640,
+          "ganancia": 39295
+        },
+        {
+          "pack": 5,
+          "precio": 84600,
+          "comision": 12098,
+          "envio": 0,
+          "filamento": 11067,
+          "ganancia": 61435
+        },
+        {
+          "pack": 10,
+          "precio": 159800,
+          "comision": 22851,
+          "envio": 0,
+          "filamento": 22134,
+          "ganancia": 114815
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2026-12-22"
     }
   }
 }
