@@ -432,6 +432,15 @@ para conservar las que tiene: `db` con reglas de escritura solo para editores y 
    - `giro_estudio: 180` en `info.yaml` si las fotos de estudio salen de espaldas. `colores_cerrados: true` si las letras o
      los dibujos son de un color fijo: solo se ofrecen los `colores` de la lista, porque en otros no se leen.
    - Un reel usa las fotos de `productos/<slug>/fotos/`: si se rehacen las fotos, hay que rearmar el reel.
+6 ter. **Escena `real`: usala en todas las tomas nuevas (22/12/2026, pedido del dueño: fotos más realistas).** La luz, los
+   reflejos y el fondo salen de una foto 360° de un lugar de verdad (`hdri`: `limpopo_golf_course` para la cancha,
+   `lythwood_room` o `reading_room` para la casa), el pasto se hace hebra por hebra y las plantas son escaneadas
+   (`props: {tipo: planta_real}`; la `planta` vieja parece plástico, no va más). Todo es de Poly Haven (CC0) y lo baja
+   solo `agente/assets3d.py`. Ejemplos para copiar: `tomas` de `maceta-pelota-de-golf` (mesa) y
+   `assets/mascota/reels/higgsfield/especial-tito/insertos/tomas.py` (green, tee, alfombra de putt y verticales de reel).
+   - Interiores: `hdri_color` 0,5 a 0,8 (sin eso todo sale naranja) y `exposicion` entre -0,15 y -0,5 con piezas claras.
+   - Pasto: green `alto` 4,5 y `por_cm2` 110; tee 12 y 20; alfombra 6 y 55 con `despejar_producto: true`.
+   - En vertical, centrá el `encuadre_mm` un poco más abajo que el producto: así el subtítulo no lo tapa.
 7. **Las tomas salen de la ficha** (ver "Entender el producto antes de hacer nada"): cada toma de `info.yaml > tomas`
    es una de las `escenas` de la ficha y ninguna cae en sus `errores_a_evitar` (`en_uso.py` los muestra al renderizar
    y `planificar.py` avisa si falta la ficha o las tomas).

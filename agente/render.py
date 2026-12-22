@@ -409,7 +409,13 @@ def main():
         alto = a.alto or a.tam
         with open(a.salida + ".json", "w") as f:
             json.dump({"ancla": [v.x * a.tam, (1 - v.y) * alto]}, f)
-    if propia:
+    if obj.get("foto_real"):   # luz de un lugar real: el rango de una cámara, sin cielos quemados
+        try:   # pensado para producto: respeta el color del filamento y no quema los blancos (Blender 4.2 en adelante)
+            esc.view_settings.view_transform = "Khronos PBR Neutral"
+        except TypeError:
+            esc.view_settings.view_transform = "AgX"
+        esc.view_settings.exposure = float(obj.get("exposicion", 0.0))
+    elif propia:
         esc.view_settings.exposure = exponer(esc)
     if a.cuadros:
         # animación para reels: el producto gira sobre su eje; cámara y luces quedan fijas

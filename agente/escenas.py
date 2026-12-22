@@ -738,11 +738,11 @@ ESCENAS["pared"] = pared
 
 # ---------- utilería para las escenas completas ----------
 
-def pelota(pos, mm, nombre="Pelota"):
+def pelota(pos, mm, nombre="Pelota", detalle=6):
     """Pelota de golf de 42,67 mm con hoyuelos (centro en `pos`, en mm)."""
     from mathutils.kdtree import KDTree
     r = 42.67 / 2 * mm
-    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=6, radius=1, location=Vector(pos) * mm)
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=detalle, radius=1, location=Vector(pos) * mm)
     bola = bpy.context.active_object
     bola.name = nombre
     total = 332
@@ -1610,3 +1610,239 @@ def pileta(obj, nivel_mm=110, profundidad_mm=600, color_agua="#3FA7C9", fstop=5.
 
 
 ESCENAS["pileta"] = pileta
+
+
+# ---------- escena "real" (22/12/2026): luz de un lugar fotografiado, pasto de verdad y plantas escaneadas ----------
+def _asset(nombre, archivo):
+    import os
+    raiz = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    return os.path.join(raiz, "descargas", "polyhaven", nombre, archivo)   # lo baja antes agente/assets3d.py
+
+
+def cielo_hdri(nombre, giro=0, fuerza=1.0, color=1.0):
+    """Ilumina y rodea la escena con una foto 360° (HDRI) de un lugar real."""
+    m = bpy.context.scene.world or bpy.data.worlds.new("Mundo")
+    bpy.context.scene.world = m
+    m.use_nodes = True
+    n, l = m.node_tree.nodes, m.node_tree.links
+    env, mapa, coord = n.new("ShaderNodeTexEnvironment"), n.new("ShaderNodeMapping"), n.new("ShaderNodeTexCoord")
+    env.image = bpy.data.images.load(_asset(nombre, f"{nombre}.hdr"))
+    mapa.inputs["Rotation"].default_value = (0, 0, math.radians(giro))
+    l.new(coord.outputs["Generated"], mapa.inputs["Vector"])
+    l.new(mapa.outputs["Vector"], env.inputs["Vector"])
+    tono = n.new("ShaderNodeHueSaturation")   # color < 1: balance de blancos para interiores de luz muy cálida
+    tono.inputs["Saturation"].default_value = color
+    l.new(env.outputs["Color"], tono.inputs["Color"])
+    l.new(tono.outputs["Color"], n["Background"].inputs["Color"])
+    n["Background"].inputs["Strength"].default_value = fuerza
+
+
+def planta_real(pos, radio, mm, modelo="potted_plant_04", giro=0, nombre="Planta"):
+    """Suculenta escaneada con su tierra y piedritas (sin la maceta del escaneo). `pos` = centro de la tierra;
+    `radio` = radio de la tierra en mm."""
+    antes = set(bpy.data.objects)
+    bpy.ops.import_scene.gltf(filepath=_asset(modelo, f"{modelo}.gltf"))
+    partes = []
+    for o in [o for o in bpy.data.objects if o not in antes]:
+        if o.type != "MESH" or o.name.split(".")[0].endswith("_pot"):
+            bpy.data.objects.remove(o)
+        else:
+            o.data.transform(o.matrix_world)
+            o.parent, o.matrix_world = None, Matrix.Identity(4)
+            partes.append(o)
+    suelo = [v.co for o in partes if "plant" not in o.name.split("_")[-1] for v in o.data.vertices]
+    r0 = max(max(abs(c.x), abs(c.y)) for c in suelo)
+    z0 = sorted(c.z for c in suelo)[len(suelo) // 2]
+    k = radio * mm / r0
+    for i, o in enumerate(partes):
+        o.data.transform(Matrix.Translation(Vector(pos) * mm) @ Matrix.Rotation(math.radians(giro), 4, "Z")
+                         @ Matrix.Scale(k, 4) @ Matrix.Translation((0, 0, -z0)))
+        o.data.update()
+        o.name, o["grupo"] = f"{nombre}{i}", nombre   # planta, tierra y piedras se mueven juntas
+    return partes
+
+
+def madera_pbr(nombre, ancho_mm, tam_plano_mm, brillo=1.0, color=1.0):
+    m = bpy.data.materials.new("Madera")
+    m.use_nodes = True
+    n, l = m.node_tree.nodes, m.node_tree.links
+    p, coord, mapa = n["Principled BSDF"], n.new("ShaderNodeTexCoord"), n.new("ShaderNodeMapping")
+    mapa.inputs["Scale"].default_value = (tam_plano_mm / ancho_mm,) * 2 + (1,)
+    l.new(coord.outputs["UV"], mapa.inputs["Vector"])
+    im = {}
+    for archivo in ("color", "rugosidad", "normal"):
+        im[archivo] = n.new("ShaderNodeTexImage")
+        im[archivo].image = bpy.data.images.load(_asset(nombre, f"{archivo}.jpg"))
+        if archivo != "color":
+            im[archivo].image.colorspace_settings.name = "Non-Color"
+        l.new(mapa.outputs["Vector"], im[archivo].inputs["Vector"])
+    tono, nor = n.new("ShaderNodeHueSaturation"), n.new("ShaderNodeNormalMap")
+    tono.inputs["Value"].default_value, tono.inputs["Saturation"].default_value = brillo, color
+    l.new(im["color"].outputs["Color"], tono.inputs["Color"])
+    l.new(tono.outputs["Color"], p.inputs["Base Color"])
+    l.new(im["rugosidad"].outputs["Color"], p.inputs["Roughness"])
+    l.new(im["normal"].outputs["Color"], nor.inputs["Color"])
+    l.new(nor.outputs["Normal"], p.inputs["Normal"])
+    return m
+
+
+def _verde(oscuro, claro):
+    """Material del pasto: cada hebra con su verde (atributo `tono`), más oscura al pie, y deja pasar algo de luz."""
+    m = bpy.data.materials.new("Hebra")
+    m.use_nodes = True
+    n, l = m.node_tree.nodes, m.node_tree.links
+    p, at, mezcla, pie = (n["Principled BSDF"], n.new("ShaderNodeAttribute"), n.new("ShaderNodeMix"),
+                          n.new("ShaderNodeHueSaturation"))
+    at.attribute_name = "tono"   # R = variación de la hebra, G = altura (0 pie, 1 punta)
+    sep = n.new("ShaderNodeSeparateColor")
+    l.new(at.outputs["Color"], sep.inputs["Color"])
+    mezcla.data_type = "RGBA"
+    mezcla.inputs[6].default_value, mezcla.inputs[7].default_value = hex_a_lineal(oscuro), hex_a_lineal(claro)
+    l.new(sep.outputs["Red"], mezcla.inputs["Factor"])
+    l.new(mezcla.outputs[2], pie.inputs["Color"])
+    rango = n.new("ShaderNodeMapRange")
+    rango.inputs["To Min"].default_value, rango.inputs["To Max"].default_value = 0.45, 1.15
+    l.new(sep.outputs["Green"], rango.inputs["Value"])
+    l.new(rango.outputs["Result"], pie.inputs["Value"])
+    l.new(pie.outputs["Color"], p.inputs["Base Color"])
+    p.inputs["Roughness"].default_value = 0.5
+    trans, suma = n.new("ShaderNodeBsdfTranslucent"), n.new("ShaderNodeMixShader")
+    suma.inputs["Fac"].default_value = 0.35
+    l.new(pie.outputs["Color"], trans.inputs["Color"])
+    l.new(p.outputs["BSDF"], suma.inputs[1])
+    l.new(trans.outputs["BSDF"], suma.inputs[2])
+    l.new(suma.outputs["Shader"], n["Material Output"].inputs["Surface"])
+    return m
+
+
+def _hebras(nombre, lado, alto, por_cm2, ancho, inclina, mm, material, semilla, tapado=None):
+    """Malla con hebras de pasto (3 tramos que se curvan) en un cuadrado de `lado` mm centrado en 0,0."""
+    import numpy as np
+    rng = np.random.default_rng(semilla)
+    n = int(lado * lado / 100 * por_cm2)
+    x, y = rng.uniform(-lado / 2, lado / 2, n), rng.uniform(-lado / 2, lado / 2, n)
+    if tapado is not None:
+        queda = ~tapado(x, y)
+        x, y = x[queda], y[queda]
+        n = len(x)
+    h, g = alto * rng.uniform(0.6, 1.0, n), rng.uniform(0, 2 * np.pi, n)
+    vuelco, w = h * inclina * rng.uniform(0.2, 1.0, n), ancho * rng.uniform(0.7, 1.2, n) / 2
+    dx, dy = np.cos(g), np.sin(g)
+    v = np.empty((n, 7, 3), np.float32)
+    for i, (f, an) in enumerate(((0, 1.0), (0.4, 0.95), (0.75, 0.7))):
+        cx, cy, z = x + dx * vuelco * f * f, y + dy * vuelco * f * f, h * f
+        v[:, 2 * i] = np.stack([cx - dy * w * an, cy + dx * w * an, z], 1)
+        v[:, 2 * i + 1] = np.stack([cx + dy * w * an, cy - dx * w * an, z], 1)
+    v[:, 6] = np.stack([x + dx * vuelco, y + dy * vuelco, h], 1)
+    base = (np.arange(n) * 7)[:, None]
+    tri = np.array([0, 1, 3, 0, 3, 2, 2, 3, 5, 2, 5, 4, 4, 5, 6])
+    idx = (base + tri).reshape(-1)
+    me = bpy.data.meshes.new(nombre)
+    me.vertices.add(n * 7)
+    me.vertices.foreach_set("co", (v * mm).reshape(-1))
+    me.loops.add(len(idx))
+    me.loops.foreach_set("vertex_index", idx.astype(np.int32))
+    me.polygons.add(len(idx) // 3)
+    me.polygons.foreach_set("loop_start", np.arange(0, len(idx), 3, dtype=np.int32))
+    me.update(calc_edges=True)
+    tono = me.color_attributes.new("tono", "FLOAT_COLOR", "POINT")
+    c = np.ones((n, 7, 4), np.float32)
+    c[:, :, 0] = rng.beta(2, 2, n)[:, None]
+    c[:, :, 1] = np.array([0, 0, 0.4, 0.4, 0.75, 0.75, 1.0])
+    tono.data.foreach_set("color", c.reshape(-1))
+    me.materials.append(material)
+    return me
+
+
+def pasto_real(mm, tam, alto, por_cm2, centro=(0, 0), z=0.0, oscuro="#2B5418", claro="#7CA63A", ancho=0.9,
+               inclina=0.7, baldosa=250, despejar=(), nombre="Alfombra"):
+    """Pasto hebra por hebra en un rectángulo `tam` [x, y] mm. Se arma con baldosas repetidas y giradas (liviano); las
+    que tocan una zona de `despejar` ([x, y, medio_ancho, medio_fondo] mm) se hacen aparte, sin hebras ahí."""
+    import numpy as np
+    tierra = bpy.data.materials.new("Tierra")
+    tierra.use_nodes = True
+    p = tierra.node_tree.nodes["Principled BSDF"]
+    p.inputs["Base Color"].default_value = [c * 0.35 for c in hex_a_lineal(oscuro)[:3]] + [1]
+    p.inputs["Roughness"].default_value = 1.0
+    if "Specular IOR Level" in p.inputs:
+        p.inputs["Specular IOR Level"].default_value = 0.0
+    suelo = plano(nombre, tam[0] * mm, tam[1] * mm, tierra, (centro[0] * mm, centro[1] * mm, z * mm), (0, 0, 0))
+    verde = _verde(oscuro, claro)
+    comunes = [_hebras(f"Hebras{i}", baldosa, alto, por_cm2, ancho, inclina, mm, verde, 10 + i) for i in range(3)]
+    nx, ny = (max(1, round(t / baldosa)) for t in tam)
+    objetos, rng = [suelo], np.random.default_rng(5)
+    for i in range(nx):
+        for j in range(ny):
+            cx, cy = (centro[0] + (i - (nx - 1) / 2) * baldosa, centro[1] + (j - (ny - 1) / 2) * baldosa)
+            cerca = [d for d in despejar if abs(cx - d[0]) < d[2] + baldosa / 2 and abs(cy - d[1]) < d[3] + baldosa / 2]
+            if cerca:
+                def tapado(x, y, cerca=cerca, cx=cx, cy=cy):
+                    r = np.zeros(len(x), bool)
+                    for d in cerca:
+                        r |= (abs(x + cx - d[0]) < d[2]) & (abs(y + cy - d[1]) < d[3])
+                    return r
+                malla_, giro = _hebras("HebrasU", baldosa, alto, por_cm2, ancho, inclina, mm, verde, 100 + i * 37 + j,
+                                       tapado), 0
+            else:
+                malla_, giro = comunes[int(rng.integers(3))], int(rng.integers(4)) * math.pi / 2
+            o = bpy.data.objects.new(f"{nombre}H", malla_)
+            o.location, o.rotation_euler = (cx * mm, cy * mm, z * mm), (0, 0, giro)
+            bpy.context.collection.objects.link(o)
+            objetos.append(o)
+    return objetos
+
+
+def real(obj, hdri="limpopo_golf_course", hdri_giro=0, fuerza=1.0, hdri_color=1.0, pasto=None, madera=None, madera_mm=900,
+         madera_brillo=1.0, madera_color=1.0, mesa_mm=(1400, 700), mesa_centro=(0, 0), pelotas=(), props=(), fstop=4.0, encuadre_mm=None, levantar_mm=0,
+         rotar_producto=None, pieza_producto=None, giro_producto=0, ventana=0.0, sol=None, exposicion=0.0):
+    """Producto real en un lugar real: `hdri` da la luz, los reflejos y el fondo; el piso es `pasto` (uno o varios
+    {tam: [x, y], alto, por_cm2...} de pasto_real) y/o una mesa de `madera`. `ventana`: luz extra suave de costado."""
+    mm = obj["escala"]
+    orientar_producto(obj, rotar_producto, pieza_producto)
+    m = Matrix.Translation((0, 0, levantar_mm * mm)) @ Matrix.Rotation(math.radians(giro_producto), 4, "Z")
+    obj.data.transform(m)
+    obj.data.update()
+    obj["sin_escenario"] = True
+    obj["foto_real"], obj["exposicion"] = True, exposicion
+    visibles = [obj]
+    if madera:
+        tabla = plano("Mesa", mesa_mm[0] * mm, mesa_mm[1] * mm, madera_pbr(madera, madera_mm, 1, madera_brillo, madera_color),
+                      (mesa_centro[0] * mm, mesa_centro[1] * mm, 0), (0, 0, 0))
+        mapa = next(n for n in tabla.data.materials[0].node_tree.nodes if n.type == "MAPPING")
+        mapa.inputs["Scale"].default_value = (mesa_mm[0] / madera_mm, mesa_mm[1] / madera_mm, 1)
+        visibles.append(tabla)
+    if pasto:
+        capas = pasto if isinstance(pasto, list) else [pasto]
+        for i, c in enumerate(capas):
+            c = dict(c)
+            if c.pop("despejar_producto", False):   # sin hebras debajo del producto: no lo atraviesan
+                x0, y0, *_ = [min(v.co[j] for v in obj.data.vertices) / mm for j in range(3)]
+                x1, y1, *_ = [max(v.co[j] for v in obj.data.vertices) / mm for j in range(3)]
+                c["despejar"] = [*c.get("despejar", []), ((x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / 2, (y1 - y0) / 2)]
+            visibles += pasto_real(mm, nombre=f"Alfombra{i}", **c)[:1]   # las hebras no cuentan como choque
+    for k, (x, y, *zz) in enumerate(pelotas):
+        visibles.append(pelota((x, y, 21.3 + (zz[0] if zz else 0)), mm, f"Suelta{k}", detalle=7))
+    for k, p in enumerate(props or []):
+        if p["tipo"] == "planta_real":
+            visibles += planta_real(p["pos"], p.get("radio", 45), mm, p.get("modelo", "potted_plant_04"),
+                                    p.get("giro", 0), f"Planta{k}")
+        else:
+            nuevos = utileria(p, mm, k, obj)
+            if p["tipo"] == "pelota":   # que no estén todas giradas igual
+                nuevos[0].rotation_euler = (k * 1.7, k * 2.3, k * 0.9)
+            visibles += nuevos
+    cielo_hdri(hdri, hdri_giro, fuerza, hdri_color)
+    if sol:   # [x, y, z, fuerza]: refuerza la dirección de la luz del lugar
+        d = bpy.data.lights.new("Sol", "SUN")
+        d.energy, d.angle, d.color = sol[3], math.radians(3), (1, 0.93, 0.82)
+        o = bpy.data.objects.new("Sol", d)
+        bpy.context.collection.objects.link(o)
+        o.rotation_euler = Vector(sol[:3]).to_track_quat("Z", "Y").to_euler()
+    if ventana:
+        f = (mm * 200) ** 2
+        luz_area("Ventana", (-700 * mm, -500 * mm, 650 * mm), 900 * f * ventana, 600 * mm, (0, 0, 40 * mm))
+    obj["dof"], obj["ancla"] = fstop, (0, 0, 0)
+    return [caja_encuadre(encuadre_mm, mm)] if encuadre_mm else [obj], visibles
+
+
+ESCENAS["real"] = real

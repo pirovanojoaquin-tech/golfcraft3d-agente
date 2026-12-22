@@ -62,77 +62,77 @@ listo_para_planificar: true
 estreno_desde: '2026-12-24'
 orden_estreno: 6
 giro_dir: productos/maceta-pelota-de-golf/fotos/giro
-tomas:
+tomas:   # escena "real" (22/12/2026): suculenta escaneada, madera y luz de lugares reales
 - nombre: uso-1
-  escena: mesa
-  params:
-    textura: fondos/azulejos-azules.jpg
-    pared: '#F4F1EA'
-    luces: false
-    fstop: 3.2
+  escena: real
+  params: &living
+    hdri: lythwood_room
+    hdri_color: 0.5
+    exposicion: -0.15
+    madera: wood_table_001
+    madera_mm: 1100
+    madera_brillo: 1.1
+    madera_color: 0.6
+    mesa_mm: [2400, 1600]
+    mesa_centro: [0, -100]
     props:
-    - tipo: planta
-      pos: [0, 0, 82]
-      radio: 48
-    - tipo: pelota
-      pos: [150, -60]
+    - {tipo: planta_real, pos: [0, 0, 82], radio: 42, giro: 40}
+    pelotas: [[95, -55]]
+    fstop: 4
+    ventana: 0.4
+    encuadre_mm: [8, 0, 70, 165, 100, 160]
   color: blanco
-  angulo: 16
+  angulo: 20
   giro: -20
-  margen: 1.2
+  margen: 1.05
 - nombre: uso-2
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-oscura.jpg
-    pared: '#1E3A2C'
-    luces: false
-    fstop: 2.4
+    hdri: reading_room
+    hdri_giro: 180
+    hdri_color: 0.8
+    exposicion: -0.4
+    madera: wood_table_worn
+    madera_mm: 1200
+    madera_brillo: 1.2
+    madera_color: 0.9
+    mesa_mm: [2400, 1600]
     props:
-    - tipo: planta
-      pos: [0, 0, 82]
-      radio: 48
-      color: '#6E9B5F'
-    - tipo: pelota
-      pos: [-120, -90]
-    - tipo: tee
-      desde: [-60, -130, 0.5]
-      hacia: [-10, -150, 3]
+    - {tipo: planta_real, pos: [0, 0, 82], radio: 42, giro: 160}
+    pelotas: [[-105, -40]]
+    fstop: 4
+    ventana: 0.3
+    encuadre_mm: [-10, 0, 70, 165, 100, 160]
   color: amarillo
-  angulo: 28
-  giro: 25
-  margen: 1.15
+  angulo: 26
+  giro: 20
+  margen: 1.05
 - nombre: uso-3
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/hormigon-claro.jpg
-    pared: '#F2C9A0'
-    luces: false
-    fstop: 1.8
+    <<: *living
+    hdri_giro: 120
+    exposicion: 0.1
+    madera: wood_floor
+    madera_mm: 900
+    madera_color: 0.8
+    pelotas: []
     props:
-    - tipo: planta
-      pos: [0, 0, 82]
-      radio: 48
-    encuadre_mm: [0, -30, 60, 130, 80, 90]
-    luz: 0.6
+    - {tipo: planta_real, pos: [0, 0, 82], radio: 42, giro: 280}
+    encuadre_mm: [0, 0, 75, 130, 100, 150]
   color: negro
-  angulo: 24
+  angulo: 34
   giro: 10
   margen: 1.0
 - nombre: colores
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#C9DCE5'
-    luces: false
-    fstop: 2.4
-    props:
-    - tipo: planta
-      pos: [0, 0, 82]
-      radio: 48
+    <<: *living
+    encuadre_mm: [0, 0, 80, 200, 120, 60]
   colores: [blanco, amarillo, negro]
-  angulo: 22
-  giro: 0
-  margen: 1.6
+  angulo: 18
+  giro: -20
+  margen: 1.75
   tam: [1200, 460]
 medidas_mm:
   largo: 128

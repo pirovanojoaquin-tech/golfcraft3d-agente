@@ -45,7 +45,7 @@ from pathlib import Path
 import yaml
 from PIL import Image
 
-from . import control_fotos, montaje
+from . import assets3d, control_fotos, montaje
 from .calendario import RAIZ
 from .preparar import CONFIG
 from .preparar import acentos_arg
@@ -174,6 +174,8 @@ def render_toma(info, toma, color, destino, muestras=24, tam=(1080, 1350), solo_
     # giran con ella y van en otra malla), [{ruta, color}]
     if toma.get("fondo"):   # escenas sin escenario propio (ej: gorra): color del estudio; el crema por defecto se quema
         cmd += ["--fondo", toma["fondo"]]
+    if toma["escena"] == "real":
+        assets3d.preparar(toma.get("params", {}))
     Path(destino).parent.mkdir(parents=True, exist_ok=True)   # producto nuevo: todavía no tiene carpeta fotos/
     png = Path(str(destino) + ".png")
     cmd[cmd.index(str(destino))] = str(png)
