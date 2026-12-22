@@ -40,7 +40,7 @@ Aprobado el 21/12. Va en la fila de videos justo después del Reel 8. La prueba 
 
 Falta reemplazar `<TITO>` por el job_id de la versión que elija el dueño.
 
-> Elegí la versión de Tito `<TITO>`. Mandá ahora los 3 videos del ESPECIAL, de a uno, en este orden y antes que cualquier otro reel. Los tres con `generate_video`: modelo `seedance_2_6`, `mode: omni_reference`, `use_unlim: true`, `aspect_ratio: 9:16`, `resolution: 1080p`, `generate_audio: true`. Medias: `image_references` = [ae3cc8c2-466b-47a4-a693-346c60d23968, bc2809ac-2723-4031-8669-d62a35a25172, <TITO>] y `audio_references` = [el audio de cada video]. No gastes créditos.
+> Elegí la versión de Tito `<TITO>`. Mandá ahora los 3 videos del ESPECIAL, de a uno, en este orden y antes que cualquier otro reel. Los tres con `generate_video`: modelo `seedance_2_5` y `resolution: 720p` (lo mismo que funcionó sin gastar en el Reel 8), `mode: omni_reference`, `use_unlim: true`, `aspect_ratio: 9:16`, `generate_audio: true`. Medias: `image_references` = [ae3cc8c2-466b-47a4-a693-346c60d23968, bc2809ac-2723-4031-8669-d62a35a25172, <TITO>] y `audio_references` = [el audio de cada video]. No gastes créditos.
 >
 > Para los tres: Carpi es el carpincho de las imágenes 1 y 2, IGUAL en todos los cuadros (gorra verde oscura, chomba blanca). Tito es el peludo de la imagen 3, IGUAL en todos los cuadros (visera amarilla, chomba celeste). Estilo animación 3D tipo película, luz cálida, cámara suave. Diálogo en español argentino con @Audio 1: la voz aguda y ansiosa es la de Tito, la voz grave y tranquila es la de Carpi; cada boca se mueve solo cuando habla ese personaje. Sin textos, sin logos, sin personas, sin otros personajes.
 >
