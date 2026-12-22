@@ -132,3 +132,6 @@ tomas:  # 21/12/2026: no tenía fotos en uso (solo renders de estudio)
   margen: 1.5
   tam: [1200, 460]
   params: {textura: fondos/madera-clara.jpg, pared: '#E9DCC7', luces: false, fstop: 3}
+descartado:  # lo descartó el dueño: no va en la web, Instagram ni Mercado Libre
+  fecha: 2026-12-22
+  motivo: "El dueño decidió no publicarlo en Mercado Libre y descartarlo."

@@ -178,3 +178,6 @@ tomas:  # 21/12/2026: no tenía fotos en uso (solo renders de estudio)
     encuadre_mm: [0, 0, 470, 110, 40, 200]
     horizonte: true
     cielo: [0.74, 0.83, 0.95]
+descartado:  # lo descartó el dueño: no va en la web, Instagram ni Mercado Libre
+  fecha: 2026-12-22
+  motivo: "El dueño decidió no publicarlo en Mercado Libre y descartarlo."
