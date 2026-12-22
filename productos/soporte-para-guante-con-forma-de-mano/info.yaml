@@ -72,11 +72,89 @@ portada_carpi:
   subtitulo: Soporte con forma de mano
   etiqueta: Bolsa
   temporada: verano
-tomas_plantilla: mesa
 listo_para_planificar: true
 espera_autor: true
 estreno_desde: '2027-01-04'
 orden_estreno: 11
 ig_permalink: https://www.instagram.com/p/DcMQEE4GgbE/
-giro_dir: null
+giro_dir: productos/soporte-para-guante-con-forma-de-mano/fotos/giro
 en_preparacion: true
+medidas_mm:
+  largo: 192
+  ancho: 100
+  alto: 10
+colores_png:
+- negro
+- blanco
+- rojo
+- azul
+- verde
+- amarillo
+tomas:
+- nombre: uso-1
+  escena: mesa
+  params: &id001
+    textura: fondos/madera-clara.jpg
+    pared: '#E9DCC7'
+    luces: false
+    fstop: 3.2
+    props:
+    - tipo: pelota
+      pos:
+      - 141.0
+      - -20
+  color: negro
+  angulo: 28
+  giro: 30
+  margen: 1.3
+- nombre: uso-2
+  escena: mesa
+  params:
+    textura: fondos/terrazo-claro.jpg
+    pared: '#1E3A2C'
+    luces: true
+    fstop: 2.8
+    props:
+    - tipo: pelota
+      pos:
+      - -141.0
+      - 10
+    - tipo: tee
+      desde:
+      - 121.0
+      - -40
+      - 5
+      hacia:
+      - 161.0
+      - -20
+      - 5
+  color: blanco
+  angulo: 20
+  giro: -35
+  margen: 1.3
+- nombre: uso-3
+  escena: mesa
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#EFE6D8'
+    luces: false
+    fstop: 3.5
+    props:
+    - tipo: pelota
+      pos:
+      - 141.0
+      - 30
+  color: rojo
+  angulo: 45
+  giro: 150
+  margen: 1.3
+- nombre: colores
+  escena: mesa
+  params: *id001
+  colores:
+  - negro
+  - blanco
+  - rojo
+  angulo: 28
+  giro: 30
+  margen: 1.3
