@@ -1,0 +1,99 @@
+nombre: Varilla de alineación desmontable (tramos de 28, 28 y 22 cm)
+descripcion: 'Varilla de alineación impresa en tramos: dos de 28 cm que se unen con un conector y uno de 22 cm con punta.
+  Armada mide unos 56 cm (78 con el tramo corto); se desarma para llevarla en la bolsa. Es más corta que una varilla
+  de 120 cm. Diseño de un autor independiente, con su permiso.'
+personalizable: Color a elección (10 colores de PLA)
+precio: 7000
+gramos: 26.4
+tiempo: 0 h 54 min
+colores:
+- amarillo
+- rojo
+- blanco
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso-40
+diseno: varillas-de-alineacion-desmontables
+autor: PENDIENTE
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+mencion: Diseño de un autor independiente, con su permiso.
+sin_3d: true
+printables_id: null
+url: null
+carpeta_zip: 15 - Varillas de alineación con unión
+piezas:
+- archivo: larga-a.stl
+  ruta: disenos/varillas-de-alineacion-desmontables/modelo-privado/vista.stl
+  gramos: 8.7
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 15 - Varillas de alineación con
+    unión/01 - Larga A.stl
+- archivo: conector.stl
+  ruta: disenos/varillas-de-alineacion-desmontables/modelo-privado/conector-vista.stl
+  gramos: 2.2
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 15 - Varillas de alineación con
+    unión/03 - Conector.stl
+  color: negro
+- archivo: larga-b.stl
+  ruta: disenos/varillas-de-alineacion-desmontables/modelo-privado/larga-b.stl
+  gramos: 8.7
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 15 - Varillas de alineación con
+    unión/04 - Larga B.stl
+- archivo: corta.stl
+  ruta: disenos/varillas-de-alineacion-desmontables/modelo-privado/corta.stl
+  gramos: 6.8
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 15 - Varillas de alineación con
+    unión/02 - Corta.stl
+armado: '4 piezas: 2 tramos de 28 cm, conector y tramo de 22 cm.'
+escala: null
+reel: false
+ml_titulo: Varilla Alineacion Golf Desmontable Tramos Conector Setup
+problema: Las varillas de alineación largas no entran en la bolsa y sin ellas practicás el setup sin referencia.
+palabra: SETUP
+categoria: entrenamiento
+ficha:
+  que_es: Una varilla de alineación en tramos que se unen con un conector.
+  para_que_sirve: Marcar la línea de los pies y del objetivo con algo que se desarma y entra en la bolsa.
+  como_se_usa:
+  - Se unen los dos tramos largos con el conector.
+  - Se apoya en el piso apuntando al objetivo (o se clava el tramo con punta).
+  - Se practica el setup siguiendo la línea.
+  donde_y_cuando: En el driving, el patio o la alfombra de práctica.
+  escenas:
+  - Sobre el pasto armada, con la pelota al lado.
+  - Sobre la alfombra, de cerca, el conector.
+  - Desde atrás, apuntando al objetivo.
+  errores_a_evitar:
+  - Prometer el largo de una varilla de 120 cm.
+  - Varilla verde sobre el pasto.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Se entiende en una foto.
+  publico: Golfista que practica.
+  ocasion: Todo el año.
+  colores_motivo: 'Amarillo primero: se ve sobre el pasto; conector negro.'
+uso_dificil_en_foto: false
+combinaciones:
+- nombre: Amarillo
+  colores:
+    producto: amarillo
+- nombre: Rojo
+  colores:
+    producto: rojo
+- nombre: Blanco
+  colores:
+    producto: blanco
+portada_carpi:
+  titulo: Armala y alineá
+  subtitulo: Varilla desmontable
+  etiqueta: Setup
+  temporada: verano
+tomas_plantilla: pasto
+listo_para_planificar: true
+espera_autor: true
+estreno_desde: '2027-01-04'
+orden_estreno: 31
+ig_permalink: https://www.instagram.com/p/DblpHnwmlc_/
+giro_dir: null
+modelo_vista: disenos/varillas-de-alineacion-desmontables/modelo-privado/vista.stl

@@ -1,0 +1,81 @@
+nombre: Rampa de velocidad para putt
+descripcion: 'Rampa de 17 cm con un cuenco en la punta: la bola tiene que subir y quedarse ahí. Si se pasa, le pegaste
+  fuerte; si no llega, corto. Entrena el control de la distancia, distinto del entrenador de presión del catálogo. Diseño
+  de un autor independiente, con su permiso.'
+personalizable: Color a elección (10 colores de PLA)
+precio: 7000
+gramos: 32.4
+tiempo: 1 h 13 min
+colores:
+- blanco
+- amarillo
+- rojo
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso-40
+diseno: rampa-de-velocidad-para-putt
+autor: PENDIENTE
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+mencion: Diseño de un autor independiente, con su permiso.
+sin_3d: true
+printables_id: null
+url: null
+carpeta_zip: 21 - Rampa de control de velocidad
+piezas:
+- archivo: rampa.stl
+  ruta: disenos/rampa-de-velocidad-para-putt/modelo-privado/rampa.stl
+  gramos: 32.4
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 21 - Rampa de control de velocidad.stl
+armado: Una sola pieza.
+escala: null
+reel: false
+ml_titulo: Entrenador Putt Golf Rampa Velocidad Control Distancia Alfombra
+problema: Los putts se pasan o se quedan cortos porque no tenés control de la velocidad.
+palabra: VELOCIDAD
+categoria: entrenamiento
+ficha:
+  que_es: Una rampa angosta con un cuenco arriba para frenar la bola.
+  para_que_sirve: 'Entrenar la velocidad justa del putt: la bola tiene que quedar en la punta.'
+  como_se_usa:
+  - Se apoya la rampa en la alfombra o el green apuntando hacia vos.
+  - 'Se patea: la bola sube y tiene que quedar en el cuenco.'
+  - Si se cae de vuelta o se pasa, corregís la fuerza.
+  donde_y_cuando: En la alfombra de putt o el green de práctica.
+  escenas:
+  - Sobre la alfombra con la bola en el cuenco de la punta.
+  - Con una bola subiendo la rampa.
+  - Desde el costado, de cerca.
+  errores_a_evitar:
+  - Bola flotando.
+  - Rampa verde sobre la alfombra.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Se entiende en una foto.
+  publico: Golfista que entrena putt.
+  ocasion: Todo el año.
+  colores_motivo: 'Blanco primero, como en el post del dueño: se ve sobre el verde.'
+uso_dificil_en_foto: false
+combinaciones:
+- nombre: Blanco
+  colores:
+    producto: blanco
+- nombre: Amarillo
+  colores:
+    producto: amarillo
+- nombre: Rojo
+  colores:
+    producto: rojo
+portada_carpi:
+  titulo: Si queda, fue perfecto
+  subtitulo: Rampa de velocidad
+  etiqueta: Putt
+  temporada: verano
+tomas_plantilla: alfombra
+listo_para_planificar: true
+espera_autor: true
+estreno_desde: '2027-01-04'
+orden_estreno: 15
+ig_permalink: https://www.instagram.com/p/DbLlDDklr-8/
+giro_dir: null

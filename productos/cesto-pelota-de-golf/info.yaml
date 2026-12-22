@@ -1,0 +1,80 @@
+nombre: Cesto pelota de golf
+descripcion: 'Cesto con textura de pelota de golf, en dos tamaños: compacto de 12 × 12 × 12 cm para el escritorio y grande
+  de 20 × 20 × 20 cm como tacho para la oficina o el cuarto. Diseño de un autor independiente, con su permiso.'
+personalizable: Color a elección (10 colores de PLA)
+precio: 16400
+gramos: 124.0
+tiempo: 6 h 18 min
+colores:
+- blanco
+- negro
+- rojo
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso-40
+diseno: cesto-pelota-de-golf
+autor: PENDIENTE
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+mencion: Diseño de un autor independiente, con su permiso.
+sin_3d: true
+printables_id: null
+url: null
+carpeta_zip: 18 - Cesto de golf compacto
+piezas:
+- archivo: cesto.stl
+  ruta: disenos/cesto-pelota-de-golf/modelo-privado/cesto.stl
+  gramos: 124.0
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 18 - Cesto de golf compacto.stl
+armado: Una sola pieza.
+escala: null
+reel: false
+ml_titulo: Cesto Tacho Pelota De Golf Escritorio Oficina Regalo Golfista
+problema: El tacho o el portaobjetos del escritorio es cualquier cosa y no dice nada.
+palabra: CESTO
+categoria: decoracion
+ficha:
+  que_es: Un cesto con forma de pelota de golf (hoyuelos), en dos tamaños.
+  para_que_sirve: Juntar papeles o cosas en el escritorio, la oficina o el cuarto, con un detalle golfero.
+  como_se_usa:
+  - Se apoya en el escritorio (compacto) o en el piso (grande).
+  - Se usa como tacho o para guardar cosas.
+  donde_y_cuando: En la oficina, el escritorio o el cuarto.
+  escenas:
+  - Sobre el escritorio con lápices al lado.
+  - En el piso de madera junto a la pared.
+  - De cerca, los hoyuelos.
+  errores_a_evitar:
+  - En el green.
+  - Vacío y sin contexto.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Se entiende en una foto.
+  publico: Regalo para golfistas.
+  ocasion: Navidad, Día del Padre.
+  colores_motivo: 'Blanco primero: se ve como una pelota de golf.'
+uso_dificil_en_foto: false
+combinaciones:
+- nombre: Blanco
+  colores:
+    producto: blanco
+- nombre: Negro
+  colores:
+    producto: negro
+- nombre: Rojo
+  colores:
+    producto: rojo
+portada_carpi:
+  titulo: Una pelota de tacho
+  subtitulo: Cesto pelota de golf
+  etiqueta: Oficina
+  temporada: fiestas
+tomas_plantilla: mesa
+listo_para_planificar: true
+espera_autor: true
+estreno_desde: '2027-01-04'
+orden_estreno: 27
+ig_permalink: https://www.instagram.com/p/DbUOVKZjRn9/
+giro_dir: null
+variante: Compacto

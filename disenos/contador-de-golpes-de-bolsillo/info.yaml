@@ -1,0 +1,15 @@
+nombre: Contador de golpes de bolsillo
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+estado: listo
+producto: productos/contador-de-golpes-de-bolsillo
+carpeta_zip: 17 - Contador de bolsillo
+archivos: 'Privados: en la bóveda (Modelos con permiso/Colección 40/) y en modelo-privado/ solo en local (no se suben
+  al repo público).'
+piezas:
+- carcasa.stl
+- contratapa.stl
+- discos.stl
+- disco-chico.stl
+- resorte.stl

@@ -1,0 +1,81 @@
+nombre: Tee calado para alfombra y simulador x3
+descripcion: Pack de 3 tees de 4,5 cm, calados y sin punta, que se apoyan sobre el pasto sintético, la alfombra del driving
+  o el simulador para dejar la bola a la altura del drive. Diseño de un autor independiente, con su permiso.
+personalizable: Color a elección (10 colores de PLA)
+precio: 7000
+gramos: 24.3
+tiempo: 1 h 54 min
+colores:
+- rojo
+- amarillo
+- blanco
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso-40
+diseno: tee-calado-para-alfombra-x3
+autor: PENDIENTE
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+mencion: Diseño de un autor independiente, con su permiso.
+sin_3d: true
+printables_id: null
+url: null
+carpeta_zip: 29 - Tee calado para simulador
+piezas:
+- archivo: tee.stl
+  ruta: disenos/tee-calado-para-alfombra-x3/modelo-privado/vista.stl
+  gramos: 24.3
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 29 - Tee calado para simulador.stl
+armado: 3 tees iguales.
+escala: null
+reel: false
+ml_titulo: Tee Golf Simulador Alfombra Pasto Sintetico Base X3
+problema: En el simulador o la alfombra el tee común no se clava y no podés practicar con el driver.
+palabra: SIMULADOR
+categoria: entrenamiento
+ficha:
+  que_es: Un tee cónico calado, con base ancha, que se apoya sin clavarlo.
+  para_que_sirve: Pegarle con el driver sobre superficies donde el tee no entra.
+  como_se_usa:
+  - Se apoya el tee sobre la alfombra o el pasto sintético.
+  - Se pone la bola arriba y se pega.
+  donde_y_cuando: En el simulador, la jaula de práctica o la alfombra del driving.
+  escenas:
+  - Sobre la alfombra con la bola arriba.
+  - Los 3 tees sobre la alfombra.
+  - De cerca, el calado.
+  errores_a_evitar:
+  - Tee clavado en pasto natural.
+  - Bola flotando.
+  - Tee verde sobre la alfombra.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Se entiende en una foto.
+  publico: Golfista que practica en simulador.
+  ocasion: Todo el año.
+  colores_motivo: 'Rojo primero: contrasta con la alfombra verde.'
+uso_dificil_en_foto: false
+combinaciones:
+- nombre: Rojo
+  colores:
+    producto: rojo
+- nombre: Amarillo
+  colores:
+    producto: amarillo
+- nombre: Blanco
+  colores:
+    producto: blanco
+portada_carpi:
+  titulo: Drive bajo techo
+  subtitulo: Tee para simulador x3
+  etiqueta: Drive
+  temporada: verano
+tomas_plantilla: alfombra
+listo_para_planificar: true
+espera_autor: true
+estreno_desde: '2027-01-04'
+orden_estreno: 23
+ig_permalink: https://www.instagram.com/p/DbMsqjUjW0i/
+giro_dir: null
+modelo_vista: disenos/tee-calado-para-alfombra-x3/modelo-privado/vista.stl

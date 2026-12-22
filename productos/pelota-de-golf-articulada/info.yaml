@@ -1,0 +1,80 @@
+nombre: Pelota de golf articulada
+descripcion: 'Figura de 10 cm: una pelota de golf con brazos y piernas articulados, que se sienta en el borde de un estante
+  o el escritorio. Se imprime en una sola pieza, con las articulaciones móviles. Diseño de un autor independiente, con
+  su permiso.'
+personalizable: Color a elección (10 colores de PLA)
+precio: 7000
+gramos: 19.8
+tiempo: 1 h 02 min
+colores:
+- blanco
+- amarillo
+- rojo
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso-40
+diseno: pelota-de-golf-articulada
+autor: PENDIENTE
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+mencion: Diseño de un autor independiente, con su permiso.
+sin_3d: true
+printables_id: null
+url: null
+carpeta_zip: 40 - Pelota articulada
+piezas:
+- archivo: pelota.stl
+  ruta: disenos/pelota-de-golf-articulada/modelo-privado/pelota.stl
+  gramos: 19.8
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 40 - Pelota articulada.stl
+armado: Una sola pieza.
+escala: null
+reel: false
+ml_titulo: Figura Pelota De Golf Articulada Decoracion Escritorio Regalo
+problema: Un regalo de golf con humor para el escritorio, que no sea otra taza.
+palabra: HUMOR
+categoria: decoracion
+ficha:
+  que_es: Una figura de pelota de golf con brazos y piernas que se mueven.
+  para_que_sirve: Decorar el escritorio o un estante con humor golfero; regalo chico.
+  como_se_usa:
+  - Se acomodan los brazos y las piernas.
+  - Se sienta en el borde de un estante o se apoya en el escritorio.
+  donde_y_cuando: En el escritorio, un estante o la biblioteca.
+  escenas:
+  - Sobre el escritorio con una pelota de verdad al lado.
+  - En una repisa con una planta.
+  - De cerca, las articulaciones.
+  errores_a_evitar:
+  - En el green.
+  - Mostrarla como algo útil para jugar.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Se entiende en una foto.
+  publico: Regalo para golfistas, chicos.
+  ocasion: Navidad, cumpleaños, amigo invisible.
+  colores_motivo: 'Blanco primero: es una pelota de golf.'
+uso_dificil_en_foto: false
+combinaciones:
+- nombre: Blanco
+  colores:
+    producto: blanco
+- nombre: Amarillo
+  colores:
+    producto: amarillo
+- nombre: Rojo
+  colores:
+    producto: rojo
+portada_carpi:
+  titulo: La pelota con patas
+  subtitulo: Figura articulada
+  etiqueta: Humor
+  temporada: fiestas
+tomas_plantilla: mesa
+listo_para_planificar: true
+espera_autor: true
+estreno_desde: '2027-01-04'
+orden_estreno: 32
+ig_permalink: https://www.instagram.com/p/DbMbyxljZEw/
+giro_dir: null

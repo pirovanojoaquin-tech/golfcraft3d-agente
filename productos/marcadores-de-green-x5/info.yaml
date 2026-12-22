@@ -1,0 +1,101 @@
+nombre: Marcadores de green con dibujos x5
+descripcion: 'Juego de 5 marcadores de bola de 3 cm con dibujos de golf en relieve (palos cruzados, bandera, pelota,
+  golfista y bolsa). Distintos a los marcadores con inicial del catálogo: cada uno con su dibujo. Diseño de un autor
+  independiente, con su permiso.'
+personalizable: Color a elección (10 colores de PLA)
+precio: 7000
+gramos: 8.8
+tiempo: 0 h 17 min
+colores:
+- blanco
+- negro
+- rojo
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso-40
+diseno: marcadores-de-green-x5
+autor: PENDIENTE
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+mencion: Diseño de un autor independiente, con su permiso.
+sin_3d: true
+printables_id: null
+url: null
+carpeta_zip: 31 - Marcadores de green
+piezas:
+- archivo: motivo-1.stl
+  ruta: disenos/marcadores-de-green-x5/modelo-privado/vista.stl
+  gramos: 1.8
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 31 - Marcadores de green/01 - Motivo
+    1.stl
+- archivo: motivo-2.stl
+  ruta: disenos/marcadores-de-green-x5/modelo-privado/motivo-2.stl
+  gramos: 1.7
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 31 - Marcadores de green/02 - Motivo
+    2.stl
+- archivo: motivo-3.stl
+  ruta: disenos/marcadores-de-green-x5/modelo-privado/motivo-3.stl
+  gramos: 1.8
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 31 - Marcadores de green/03 - Motivo
+    3.stl
+- archivo: motivo-4.stl
+  ruta: disenos/marcadores-de-green-x5/modelo-privado/motivo-4.stl
+  gramos: 1.8
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 31 - Marcadores de green/04 - Motivo
+    4.stl
+- archivo: motivo-5.stl
+  ruta: disenos/marcadores-de-green-x5/modelo-privado/motivo-5.stl
+  gramos: 1.7
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 31 - Marcadores de green/05 - Motivo
+    5.stl
+armado: 5 marcadores (uno por dibujo).
+escala: null
+reel: false
+ml_titulo: Marcadores Pelota Golf X5 Dibujos Green Regalo Golfista
+problema: Marcar la bola en el green con una moneda que se confunde con la de tu compañero.
+palabra: MARCÁ
+categoria: accesorio
+ficha:
+  que_es: Cinco marcadores de bola redondos con dibujos de golf.
+  para_que_sirve: Marcar la bola con algo propio y que se distinga.
+  como_se_usa:
+  - Se apoya el marcador detrás de la bola en el green.
+  - Se levanta la bola, se limpia y se vuelve a poner.
+  donde_y_cuando: En el green, durante la vuelta.
+  escenas:
+  - Sobre el green junto a la pelota.
+  - Los 5 marcadores sobre una mesa.
+  - De cerca, los dibujos.
+  errores_a_evitar:
+  - Marcadores verdes sobre el pasto.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Se entiende en una foto.
+  publico: Golfista habitual; regalo chico.
+  ocasion: Todo el año; amigo invisible.
+  colores_motivo: 'Blanco primero, como en el post del dueño: el relieve se lee y se ven en el green.'
+uso_dificil_en_foto: false
+combinaciones:
+- nombre: Blanco
+  colores:
+    producto: blanco
+- nombre: Negro
+  colores:
+    producto: negro
+- nombre: Rojo
+  colores:
+    producto: rojo
+portada_carpi:
+  titulo: Cinco formas de marcar
+  subtitulo: Marcadores x5
+  etiqueta: Green
+  temporada: verano
+tomas_plantilla: pasto
+listo_para_planificar: true
+espera_autor: true
+estreno_desde: '2027-01-04'
+orden_estreno: 24
+ig_permalink: https://www.instagram.com/p/DbMaNPhDTe-/
+giro_dir: null
+modelo_vista: disenos/marcadores-de-green-x5/modelo-privado/vista.stl

@@ -1,0 +1,79 @@
+nombre: Portaútiles pelota de golf abierto
+descripcion: 'Portaútiles de 12,7 cm con textura de pelota de golf y la boca abierta: entran tijeras, reglas, resaltadores
+  y lápices. Más alto y profundo que el cuenco green del catálogo. Diseño de un autor independiente, con su permiso.'
+personalizable: Color a elección (10 colores de PLA)
+precio: 14700
+gramos: 109.9
+tiempo: 4 h 24 min
+colores:
+- blanco
+- negro
+- rojo
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso-40
+diseno: portautiles-pelota-de-golf
+autor: PENDIENTE
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+mencion: Diseño de un autor independiente, con su permiso.
+sin_3d: true
+printables_id: null
+url: null
+carpeta_zip: 39 - Cuenco portalápices de golf
+piezas:
+- archivo: portautiles.stl
+  ruta: disenos/portautiles-pelota-de-golf/modelo-privado/portautiles.stl
+  gramos: 109.9
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 39 - Cuenco portalápices de golf.stl
+armado: Una sola pieza.
+escala: null
+reel: false
+ml_titulo: Portalapices Organizador Pelota De Golf Escritorio Regalo
+problema: Tijeras, reglas y resaltadores sin lugar en el escritorio.
+palabra: ORDEN
+categoria: regalo
+ficha:
+  que_es: Un recipiente con forma de pelota de golf abierta arriba.
+  para_que_sirve: Ordenar útiles grandes en el escritorio con un detalle golfero.
+  como_se_usa:
+  - Se apoya en el escritorio.
+  - Se guardan tijeras, reglas, lápices y resaltadores.
+  donde_y_cuando: En el escritorio o la oficina.
+  escenas:
+  - En el escritorio con lápices y tijera.
+  - En una repisa con una pelota.
+  - De cerca, la textura.
+  errores_a_evitar:
+  - Mostrarlo vacío.
+  - En el green.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Se entiende en una foto.
+  publico: Regalo para golfistas.
+  ocasion: Navidad, Día del Padre.
+  colores_motivo: 'Blanco primero: se ve como una pelota de golf.'
+uso_dificil_en_foto: false
+combinaciones:
+- nombre: Blanco
+  colores:
+    producto: blanco
+- nombre: Negro
+  colores:
+    producto: negro
+- nombre: Rojo
+  colores:
+    producto: rojo
+portada_carpi:
+  titulo: La oficina, con golf
+  subtitulo: Portaútiles pelota
+  etiqueta: Escritorio
+  temporada: fiestas
+tomas_plantilla: mesa
+listo_para_planificar: true
+espera_autor: true
+estreno_desde: '2027-01-04'
+orden_estreno: 26
+ig_permalink: https://www.instagram.com/p/DbMctxSjZql/
+giro_dir: null

@@ -1,0 +1,79 @@
+nombre: Cartel GOLF para el escritorio o la pared
+descripcion: Cartel de 35 × 11 cm con la palabra GOLF en relieve y una pelota, para apoyar en una repisa o el escritorio
+  o colgar en la pared del quincho, la oficina o el cuarto. Diseño de un autor independiente, con su permiso.
+personalizable: Color a elección (10 colores de PLA)
+precio: 19500
+gramos: 149.7
+tiempo: 4 h 38 min
+colores:
+- blanco
+- negro
+- amarillo
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso-40
+diseno: cartel-golf
+autor: PENDIENTE
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+mencion: Diseño de un autor independiente, con su permiso.
+sin_3d: true
+printables_id: null
+url: null
+carpeta_zip: 01 - Cartel de golf
+piezas:
+- archivo: cartel.stl
+  ruta: disenos/cartel-golf/modelo-privado/cartel.stl
+  gramos: 149.7
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 01 - Cartel de golf.stl
+armado: Una sola pieza.
+escala: null
+reel: false
+ml_titulo: Cartel Golf Decorativo Escritorio Pared Quincho Regalo Golfista
+problema: El rincón golfero de la casa o la oficina no tiene nada que lo identifique.
+palabra: GOLF
+categoria: decoracion
+ficha:
+  que_es: Un cartel decorativo con la palabra GOLF en relieve.
+  para_que_sirve: Decorar el escritorio, el quincho o el cuarto de un golfista; regalo.
+  como_se_usa:
+  - Se apoya parado en una repisa o el escritorio.
+  - O se cuelga en la pared.
+  donde_y_cuando: En la casa, la oficina o el quincho, todo el año.
+  escenas:
+  - Parado en una repisa de madera con una pelota al lado.
+  - Sobre el escritorio contra la pared.
+  - De cerca, las letras en relieve.
+  errores_a_evitar:
+  - Cartel acostado sin que se lea.
+  - En el green.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Se entiende en una foto.
+  publico: Regalo para golfistas.
+  ocasion: Navidad, Día del Padre.
+  colores_motivo: Blanco primero, con el relieve que se lee con la luz; negro para una oficina moderna.
+uso_dificil_en_foto: false
+combinaciones:
+- nombre: Blanco
+  colores:
+    producto: blanco
+- nombre: Negro
+  colores:
+    producto: negro
+- nombre: Amarillo
+  colores:
+    producto: amarillo
+portada_carpi:
+  titulo: GOLF, en tu rincón
+  subtitulo: Cartel decorativo
+  etiqueta: Deco
+  temporada: fiestas
+tomas_plantilla: mesa
+listo_para_planificar: true
+espera_autor: true
+estreno_desde: '2027-01-04'
+orden_estreno: 29
+ig_permalink: https://www.instagram.com/p/DbZmIHLjdUC/
+giro_dir: null

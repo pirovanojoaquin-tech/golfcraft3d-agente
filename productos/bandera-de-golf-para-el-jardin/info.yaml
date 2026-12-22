@@ -1,0 +1,107 @@
+nombre: Bandera de golf para el jardín
+descripcion: Bandera de práctica de 62 cm con mástil en 4 tramos que se encastran y punta para clavar en el pasto. Marca
+  un objetivo para el approach y el juego corto en el jardín; se desarma para guardarla. Diseño de un autor independiente,
+  con su permiso.
+personalizable: Color a elección (10 colores de PLA)
+precio: 17400
+gramos: 131.9
+tiempo: 4 h 20 min
+colores:
+- amarillo
+- rojo
+- azul
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso-40
+diseno: bandera-de-golf-para-el-jardin
+autor: PENDIENTE
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+mencion: Diseño de un autor independiente, con su permiso.
+sin_3d: true
+printables_id: null
+url: null
+carpeta_zip: 23 - Bandera de golf modular
+piezas:
+- archivo: bandera.stl
+  ruta: disenos/bandera-de-golf-para-el-jardin/modelo-privado/vista.stl
+  gramos: 67.0
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 23 - Bandera de golf modular/01
+    - Bandera.stl
+- archivo: mastil.stl
+  ruta: disenos/bandera-de-golf-para-el-jardin/modelo-privado/mastil-vista.stl
+  gramos: 16.3
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 23 - Bandera de golf modular/03
+    - Tramo B.stl
+  color: blanco
+- archivo: tramo-a.stl
+  ruta: disenos/bandera-de-golf-para-el-jardin/modelo-privado/tramo-a.stl
+  gramos: 16.2
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 23 - Bandera de golf modular/02
+    - Tramo A.stl
+- archivo: tramo-c.stl
+  ruta: disenos/bandera-de-golf-para-el-jardin/modelo-privado/tramo-c.stl
+  gramos: 16.2
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 23 - Bandera de golf modular/04
+    - Tramo C.stl
+- archivo: tramo-d.stl
+  ruta: disenos/bandera-de-golf-para-el-jardin/modelo-privado/tramo-d.stl
+  gramos: 16.2
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 23 - Bandera de golf modular/05
+    - Tramo D.stl
+armado: '5 piezas: bandera y 4 tramos de mástil a encastre.'
+escala: null
+reel: false
+ml_titulo: Bandera Golf Jardin Practica Approach Mastil Desmontable
+problema: Practicar approach en el jardín sin un objetivo que se vea de lejos.
+palabra: APPROACH
+categoria: entrenamiento
+ficha:
+  que_es: Una bandera de golf para clavar en el pasto, con mástil en tramos.
+  para_que_sirve: Marcar un objetivo visible para practicar approach y chips en el jardín.
+  como_se_usa:
+  - Se encastran los 4 tramos del mástil.
+  - Se pone la bandera arriba y se clava la punta en el pasto.
+  - Se practica approach apuntando a la bandera.
+  donde_y_cuando: En el jardín o un campo, en verano y vacaciones.
+  escenas:
+  - Clavada en el pasto del jardín con pelotas alrededor, toma baja con cielo.
+  - De más lejos, con varias pelotas en el pasto.
+  - Detalle de la bandera arriba.
+  errores_a_evitar:
+  - Bandera verde sobre el pasto.
+  - Mástil apoyado sin clavar.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Se entiende en una foto.
+  publico: Golfista que practica en casa.
+  ocasion: Verano y vacaciones.
+  colores_motivo: 'Amarillo primero: se ve de lejos sobre el pasto; mástil blanco.'
+uso_dificil_en_foto: false
+combinaciones:
+- nombre: Amarillo
+  colores:
+    producto: amarillo
+- nombre: Rojo
+  colores:
+    producto: rojo
+- nombre: Azul
+  colores:
+    producto: azul
+portada_carpi:
+  titulo: Apuntá a la bandera
+  subtitulo: Bandera para el jardín
+  etiqueta: Approach
+  temporada: verano
+tomas_plantilla: pasto
+listo_para_planificar: true
+espera_autor: true
+estreno_desde: '2027-01-04'
+orden_estreno: 17
+ig_permalink: https://www.instagram.com/p/DbKEA6IDZwy/
+giro_dir: null
+modelo_vista: disenos/bandera-de-golf-para-el-jardin/modelo-privado/vista.stl
+piezas_nota: vista.stl = bandera arriba; mastil-vista.stl = los 4 tramos parados y encastrados. Los gramos son de las
+  piezas tal como se imprimen.
+tomas_bandera_levantar: -40

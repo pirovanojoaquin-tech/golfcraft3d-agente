@@ -1,0 +1,20 @@
+nombre: Guía de salida para putt ajustable
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+estado: listo
+producto: productos/guia-de-salida-para-putt
+carpeta_zip: 14 - Guía de salida para putt
+archivos: 'Privados: en la bóveda (Modelos con permiso/Colección 40/) y en modelo-privado/ solo en local (no se suben
+  al repo público).'
+piezas:
+- placa.stl
+- guia.stl
+- perillas.stl
+- perilla-grande-b.stl
+- perilla-chica-a.stl
+- perilla-chica-b.stl
+- separador-a.stl
+- separador-b.stl
+- separador-c.stl
+- separador-d.stl

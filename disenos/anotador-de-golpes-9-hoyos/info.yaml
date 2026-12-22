@@ -1,0 +1,24 @@
+nombre: Anotador de golpes de 9 hoyos
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+estado: listo
+producto: productos/anotador-de-golpes-9-hoyos
+carpeta_zip: 36 - Anotador de golpes por hoyo
+archivos: 'Privados: en la bóveda (Modelos con permiso/Colección 40/) y en modelo-privado/ solo en local (no se suben
+  al repo público).'
+piezas:
+- tablero.stl
+- cursores.stl
+- cursor-02.stl
+- cursor-03.stl
+- cursor-04.stl
+- cursor-05.stl
+- cursor-06.stl
+- cursor-07.stl
+- cursor-08.stl
+- cursor-09.stl
+- cursor-10.stl
+- cursor-11.stl
+- cursor-12.stl
+- varilla.stl

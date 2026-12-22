@@ -1,0 +1,81 @@
+nombre: Soporte para guante con forma de mano
+descripcion: 'Mano plana de 19 × 10 cm que mantiene el guante abierto y estirado, con un gancho para colgarlo de la bolsa:
+  el guante se seca y no se arruga. Es otra forma, más grande y con gancho, del porta guante del catálogo. Diseño de
+  un autor independiente, con su permiso.'
+personalizable: Color a elección (10 colores de PLA)
+precio: 7000
+gramos: 34.0
+tiempo: 1 h 03 min
+colores:
+- negro
+- blanco
+- rojo
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso-40
+diseno: soporte-para-guante-con-forma-de-mano
+autor: PENDIENTE
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+mencion: Diseño de un autor independiente, con su permiso.
+sin_3d: true
+printables_id: null
+url: null
+carpeta_zip: 05 - Soporte para guante
+piezas:
+- archivo: soporte.stl
+  ruta: disenos/soporte-para-guante-con-forma-de-mano/modelo-privado/soporte.stl
+  gramos: 34.0
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 05 - Soporte para guante.stl
+armado: Una sola pieza.
+escala: null
+reel: false
+ml_titulo: Soporte Guante Golf Mano Secado Colgante Bolsa Ordenador
+problema: El guante queda hecho un bollo en la bolsa, se seca arrugado y cuesta ponérselo.
+palabra: GUANTE
+categoria: accesorio
+ficha:
+  que_es: Una mano plana con dedos que se mete dentro del guante y lo deja abierto, con gancho para la bolsa.
+  para_que_sirve: Que el guante se seque con su forma y esté listo para ponerlo en cada golpe.
+  como_se_usa:
+  - Se mete la mano de plástico dentro del guante.
+  - Se cuelga de la bolsa con el gancho.
+  - Antes del golpe se saca el guante, ya abierto.
+  donde_y_cuando: En la bolsa de golf, durante la vuelta y después de jugar.
+  escenas:
+  - Sobre una mesa de madera, con un guante blanco al lado y una pelota.
+  - Sobre el pasto junto a la pelota y un tee.
+  - Detalle de la mano de cerca.
+  errores_a_evitar:
+  - Guante flotando o atravesando la mano.
+  - Mano verde sobre el pasto.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Se entiende en una foto.
+  publico: Golfista habitual.
+  ocasion: Todo el año.
+  colores_motivo: 'Negro primero: el guante blanco contrasta y en la bolsa se ve prolijo.'
+uso_dificil_en_foto: false
+combinaciones:
+- nombre: Negro
+  colores:
+    producto: negro
+- nombre: Blanco
+  colores:
+    producto: blanco
+- nombre: Rojo
+  colores:
+    producto: rojo
+portada_carpi:
+  titulo: Tu guante, siempre abierto
+  subtitulo: Soporte con forma de mano
+  etiqueta: Bolsa
+  temporada: verano
+tomas_plantilla: mesa
+listo_para_planificar: true
+espera_autor: true
+estreno_desde: '2027-01-04'
+orden_estreno: 11
+ig_permalink: https://www.instagram.com/p/DcMQEE4GgbE/
+giro_dir: null

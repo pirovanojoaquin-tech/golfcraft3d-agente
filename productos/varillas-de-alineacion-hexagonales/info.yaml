@@ -1,0 +1,89 @@
+nombre: Varillas de alineación cortas (34 y 15 cm)
+descripcion: 'Dos varillas de alineación impresas, hexagonales: una de 34 cm y otra de 15 cm (son cortas, no reemplazan
+  a las de 120 cm). Se apoyan en el piso o la alfombra para marcar la línea de los pies y la dirección al objetivo; entran
+  en cualquier bolsillo de la bolsa. Diseño de un autor independiente, con su permiso.'
+personalizable: Color a elección (10 colores de PLA)
+precio: 7000
+gramos: 15.1
+tiempo: 0 h 23 min
+colores:
+- amarillo
+- rojo
+- blanco
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso-40
+diseno: varillas-de-alineacion-hexagonales
+autor: PENDIENTE
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+mencion: Diseño de un autor independiente, con su permiso.
+sin_3d: true
+printables_id: null
+url: null
+carpeta_zip: 12 - Varillas hexagonales de alineación
+piezas:
+- archivo: larga.stl
+  ruta: disenos/varillas-de-alineacion-hexagonales/modelo-privado/vista.stl
+  gramos: 10.5
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 12 - Varillas hexagonales de alineación/01
+    - Larga.stl
+- archivo: corta.stl
+  ruta: disenos/varillas-de-alineacion-hexagonales/modelo-privado/corta.stl
+  gramos: 4.6
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 12 - Varillas hexagonales de alineación/02
+    - Corta.stl
+armado: '2 varillas: 34 cm y 15 cm.'
+escala: null
+reel: false
+ml_titulo: Varillas Alineacion Golf Cortas 34 Y 15 Cm Hexagonales Setup
+problema: Practicar el setup sin una referencia de la línea de los pies y del objetivo.
+palabra: SETUP
+categoria: entrenamiento
+ficha:
+  que_es: Dos varillas cortas hexagonales para marcar líneas en el piso.
+  para_que_sirve: Tener una referencia de alineación chica y fácil de llevar, para practicar el setup en casa o en el
+    driving.
+  como_se_usa:
+  - Se apoya la varilla larga en el piso apuntando al objetivo.
+  - La corta se pone cruzada para marcar dónde va la bola o los pies.
+  - Se arma el setup siguiendo las líneas.
+  donde_y_cuando: En el driving, el patio o la alfombra de práctica.
+  escenas:
+  - Sobre el pasto con la pelota, marcando la línea al objetivo.
+  - En la alfombra con la pelota al lado de la corta.
+  - De cerca, el perfil hexagonal.
+  errores_a_evitar:
+  - Prometer que reemplazan a las varillas de 120 cm.
+  - Varillas verdes sobre el pasto.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Se entiende en una foto.
+  publico: Golfista que practica.
+  ocasion: Todo el año.
+  colores_motivo: 'Amarillo primero: se ve sobre el pasto como las varillas de verdad.'
+uso_dificil_en_foto: false
+combinaciones:
+- nombre: Amarillo
+  colores:
+    producto: amarillo
+- nombre: Rojo
+  colores:
+    producto: rojo
+- nombre: Blanco
+  colores:
+    producto: blanco
+portada_carpi:
+  titulo: Alineá el setup
+  subtitulo: Varillas cortas 34 y 15 cm
+  etiqueta: Setup
+  temporada: verano
+tomas_plantilla: pasto
+listo_para_planificar: true
+espera_autor: true
+estreno_desde: '2027-01-04'
+orden_estreno: 30
+ig_permalink: https://www.instagram.com/p/Dbo9qCxDdmL/
+giro_dir: null
+modelo_vista: disenos/varillas-de-alineacion-hexagonales/modelo-privado/vista.stl

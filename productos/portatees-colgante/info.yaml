@@ -1,0 +1,80 @@
+nombre: Portatees colgante para la bolsa
+descripcion: 'Portatees chato de 7,5 cm con una fila de agujeros y argolla para colgarlo de la bolsa o el carro: sacás
+  un tee sin buscar en los bolsillos. Diseño de un autor independiente, con su permiso.'
+personalizable: Color a elección (10 colores de PLA)
+precio: 7000
+gramos: 8.6
+tiempo: 0 h 17 min
+colores:
+- negro
+- blanco
+- amarillo
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso-40
+diseno: portatees-colgante
+autor: PENDIENTE
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+mencion: Diseño de un autor independiente, con su permiso.
+sin_3d: true
+printables_id: null
+url: null
+carpeta_zip: 25 - Portatees para carro
+piezas:
+- archivo: portatees.stl
+  ruta: disenos/portatees-colgante/modelo-privado/portatees.stl
+  gramos: 8.6
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 25 - Portatees para carro.stl
+armado: Una sola pieza.
+escala: null
+reel: false
+ml_titulo: Porta Tees Golf Colgante Bolsa Carro Organizador Llavero
+problema: Buscar un tee en el fondo de la bolsa en cada salida.
+palabra: TEES
+categoria: accesorio
+ficha:
+  que_es: Una tira chata con agujeros para tees y una argolla para colgar.
+  para_que_sirve: Tener los tees a mano colgados de la bolsa o el carro.
+  como_se_usa:
+  - Se cargan los tees en los agujeros.
+  - Se cuelga de la bolsa o el carro.
+  - En cada salida se saca uno.
+  donde_y_cuando: En la bolsa o el carro, en la cancha.
+  escenas:
+  - Sobre una mesa con tees de madera al lado y una pelota.
+  - Sobre el pasto con tees y pelota.
+  - De cerca, con tees al lado.
+  errores_a_evitar:
+  - Tees atravesando la pieza.
+  - Portatees verde sobre el pasto.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Se entiende en una foto.
+  publico: Golfista habitual; regalo chico.
+  ocasion: Todo el año.
+  colores_motivo: 'Negro primero: los tees de madera contrastan.'
+uso_dificil_en_foto: false
+combinaciones:
+- nombre: Negro
+  colores:
+    producto: negro
+- nombre: Blanco
+  colores:
+    producto: blanco
+- nombre: Amarillo
+  colores:
+    producto: amarillo
+portada_carpi:
+  titulo: Un tee a mano
+  subtitulo: Portatees colgante
+  etiqueta: Salida
+  temporada: verano
+tomas_plantilla: mesa
+listo_para_planificar: true
+espera_autor: true
+estreno_desde: '2027-01-04'
+orden_estreno: 18
+ig_permalink: https://www.instagram.com/p/DbMeUxQDdTJ/
+giro_dir: null

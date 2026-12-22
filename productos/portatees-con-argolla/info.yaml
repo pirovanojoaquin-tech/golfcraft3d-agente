@@ -1,0 +1,80 @@
+nombre: Portatees largo con argolla
+descripcion: Portatees de 15 cm con argolla, que se cuelga de la bolsa y lleva una fila de tees para sacar uno rápido
+  antes de cada salida. Diseño de un autor independiente, con su permiso.
+personalizable: Color a elección (10 colores de PLA)
+precio: 7000
+gramos: 16.8
+tiempo: 0 h 35 min
+colores:
+- blanco
+- negro
+- rojo
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso-40
+diseno: portatees-con-argolla
+autor: PENDIENTE
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+mencion: Diseño de un autor independiente, con su permiso.
+sin_3d: true
+printables_id: null
+url: null
+carpeta_zip: 27 - Portatees para bolsa
+piezas:
+- archivo: portatees.stl
+  ruta: disenos/portatees-con-argolla/modelo-privado/portatees.stl
+  gramos: 16.8
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 27 - Portatees para bolsa.stl
+armado: Una sola pieza.
+escala: null
+reel: false
+ml_titulo: Porta Tees Golf Con Argolla Bolsa Organizador Largo
+problema: Llegar al tee de salida y no encontrar un tee en la bolsa.
+palabra: TEES
+categoria: accesorio
+ficha:
+  que_es: Una barra con agujeros para tees y una argolla para colgar de la bolsa.
+  para_que_sirve: Llevar varios tees ordenados y a mano.
+  como_se_usa:
+  - Se cargan los tees en la barra.
+  - Se engancha la argolla en la bolsa.
+  - En cada salida se saca uno.
+  donde_y_cuando: En la bolsa de golf, en la cancha.
+  escenas:
+  - Sobre una mesa con tees y una pelota.
+  - Sobre el pasto con tees.
+  - De cerca, con tees al lado.
+  errores_a_evitar:
+  - Tees atravesando la barra.
+  - Barra verde sobre el pasto.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Se entiende en una foto.
+  publico: Golfista habitual.
+  ocasion: Todo el año.
+  colores_motivo: 'Blanco primero: se ve en la bolsa negra y combina con los tees.'
+uso_dificil_en_foto: false
+combinaciones:
+- nombre: Blanco
+  colores:
+    producto: blanco
+- nombre: Negro
+  colores:
+    producto: negro
+- nombre: Rojo
+  colores:
+    producto: rojo
+portada_carpi:
+  titulo: Tees ordenados
+  subtitulo: Portatees con argolla
+  etiqueta: Salida
+  temporada: verano
+tomas_plantilla: mesa
+listo_para_planificar: true
+espera_autor: true
+estreno_desde: '2027-01-04'
+orden_estreno: 19
+ig_permalink: https://www.instagram.com/p/DbMdm_9jTAk/
+giro_dir: null

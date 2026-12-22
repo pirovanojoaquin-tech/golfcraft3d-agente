@@ -1,0 +1,15 @@
+nombre: Bandera de golf para el jardín
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+estado: listo
+producto: productos/bandera-de-golf-para-el-jardin
+carpeta_zip: 23 - Bandera de golf modular
+archivos: 'Privados: en la bóveda (Modelos con permiso/Colección 40/) y en modelo-privado/ solo en local (no se suben
+  al repo público).'
+piezas:
+- bandera.stl
+- mastil.stl
+- tramo-a.stl
+- tramo-c.stl
+- tramo-d.stl

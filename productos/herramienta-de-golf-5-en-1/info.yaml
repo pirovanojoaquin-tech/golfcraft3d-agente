@@ -1,0 +1,82 @@
+nombre: Herramienta de golf 5 en 1
+descripcion: 'Herramienta de bolsillo de 6,6 cm que arregla piques, lleva un tee, limpia las ranuras del palo, alinea
+  la bola y sirve de apoyo para el palo en el green. Distinta del arreglapiques con marcador del catálogo: suma el portatee,
+  el limpiador y el apoyo. Diseño de un autor independiente, con su permiso.'
+personalizable: Color a elección (10 colores de PLA)
+precio: 7000
+gramos: 5.1
+tiempo: 0 h 13 min
+colores:
+- blanco
+- negro
+- amarillo
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso-40
+diseno: herramienta-de-golf-5-en-1
+autor: PENDIENTE
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+mencion: Diseño de un autor independiente, con su permiso.
+sin_3d: true
+printables_id: null
+url: null
+carpeta_zip: 07 - Multiherramienta de cancha 5 en 1
+piezas:
+- archivo: herramienta.stl
+  ruta: disenos/herramienta-de-golf-5-en-1/modelo-privado/herramienta.stl
+  gramos: 5.1
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 07 - Multiherramienta de cancha
+    5 en 1.stl
+armado: Una sola pieza.
+escala: null
+reel: false
+ml_titulo: Arreglapiques Golf 5 En 1 Porta Tee Limpia Ranuras Alineador
+problema: Ir al green con el arreglapiques en un bolsillo, el tee en otro y sin nada para limpiar las ranuras del palo.
+palabra: 5 EN 1
+categoria: accesorio
+ficha:
+  que_es: 'Un arreglapiques de bolsillo con cinco funciones: piques, tee, ranuras, alineación y apoyo del palo.'
+  para_que_sirve: Tener todo lo del green en una sola pieza en el bolsillo.
+  como_se_usa:
+  - Con las puntas se levanta el pique en el green.
+  - En la ranura se lleva un tee; con el borde se limpian las ranuras del palo.
+  - Se usa para alinear la bola y para apoyar el palo sin dejarlo en el pasto.
+  donde_y_cuando: En la cancha, en el bolsillo o la bolsa; en el green.
+  escenas:
+  - Sobre el green al lado de la pelota.
+  - Sobre una mesa con un tee y una pelota.
+  - De cerca, la herramienta con un tee al lado.
+  errores_a_evitar:
+  - Herramienta verde sobre el pasto.
+  - Tee atravesando la herramienta.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Se entiende en una foto.
+  publico: Golfista habitual; regalo chico.
+  ocasion: Todo el año.
+  colores_motivo: 'Blanco primero, como en el post del dueño: sobre el pasto se ve y se encuentra fácil.'
+uso_dificil_en_foto: false
+combinaciones:
+- nombre: Blanco
+  colores:
+    producto: blanco
+- nombre: Negro
+  colores:
+    producto: negro
+- nombre: Amarillo
+  colores:
+    producto: amarillo
+portada_carpi:
+  titulo: Cinco en una
+  subtitulo: Herramienta de green
+  etiqueta: Green
+  temporada: verano
+tomas_plantilla: pasto
+listo_para_planificar: true
+espera_autor: true
+estreno_desde: '2027-01-04'
+orden_estreno: 13
+ig_permalink: https://www.instagram.com/p/Db__87njdNs/
+giro_dir: null

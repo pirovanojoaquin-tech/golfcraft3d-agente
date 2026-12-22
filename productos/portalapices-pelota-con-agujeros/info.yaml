@@ -1,0 +1,79 @@
+nombre: Portalápices pelota de golf con agujeros
+descripcion: 'Media pelota de golf de 10,5 cm con hoyuelos y agujeros arriba: cada lápiz o birome va en su agujero, parado.
+  Distinta de la maceta del catálogo: es para el escritorio. Diseño de un autor independiente, con su permiso.'
+personalizable: Color a elección (10 colores de PLA)
+precio: 18500
+gramos: 141.6
+tiempo: 6 h 12 min
+colores:
+- blanco
+- negro
+- amarillo
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso-40
+diseno: portalapices-pelota-con-agujeros
+autor: PENDIENTE
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+mencion: Diseño de un autor independiente, con su permiso.
+sin_3d: true
+printables_id: null
+url: null
+carpeta_zip: 32 - Portalápices pelota de golf
+piezas:
+- archivo: portalapices.stl
+  ruta: disenos/portalapices-pelota-con-agujeros/modelo-privado/portalapices.stl
+  gramos: 141.6
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 32 - Portalápices pelota de golf.stl
+armado: Una sola pieza.
+escala: null
+reel: false
+ml_titulo: Portalapices Pelota De Golf Escritorio Organizador Regalo Golfista
+problema: Las biromes y lápices tirados en el escritorio, cada uno en una punta.
+palabra: ESCRITORIO
+categoria: regalo
+ficha:
+  que_es: Una media pelota de golf con agujeros para poner lápices parados.
+  para_que_sirve: Ordenar lápices y biromes en el escritorio; regalo para golfistas.
+  como_se_usa:
+  - Se apoya en el escritorio.
+  - Se pone un lápiz o birome en cada agujero.
+  donde_y_cuando: En el escritorio de casa o la oficina.
+  escenas:
+  - En el escritorio con lápices y biromes parados.
+  - En una repisa con una pelota al lado.
+  - De cerca, los hoyuelos.
+  errores_a_evitar:
+  - Mostrarla vacía.
+  - En el green.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Se entiende en una foto.
+  publico: Regalo para golfistas.
+  ocasion: Navidad, Día del Padre.
+  colores_motivo: 'Blanco primero: es una pelota de golf gigante.'
+uso_dificil_en_foto: false
+combinaciones:
+- nombre: Blanco
+  colores:
+    producto: blanco
+- nombre: Negro
+  colores:
+    producto: negro
+- nombre: Amarillo
+  colores:
+    producto: amarillo
+portada_carpi:
+  titulo: Un lápiz en cada hoyo
+  subtitulo: Portalápices pelota
+  etiqueta: Escritorio
+  temporada: fiestas
+tomas_plantilla: mesa
+listo_para_planificar: true
+espera_autor: true
+estreno_desde: '2027-01-04'
+orden_estreno: 25
+ig_permalink: https://www.instagram.com/p/DbMhQE3DQ4b/
+giro_dir: null

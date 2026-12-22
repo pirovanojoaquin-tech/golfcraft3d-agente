@@ -1,0 +1,88 @@
+nombre: Hoyo de putt con aro para alfombra
+descripcion: 'Hoyo de práctica de 17 cm: un aro con rampa suave y una copa en el centro para embocar en la alfombra,
+  el pasto sintético o el patio. Más chato y portátil que la rampa con retorno del catálogo. Diseño de un autor independiente,
+  con su permiso.'
+personalizable: Color a elección (10 colores de PLA)
+precio: 7100
+gramos: 46.6
+tiempo: 1 h 23 min
+colores:
+- negro
+- verde
+- azul
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso-40
+diseno: hoyo-de-putt-con-aro
+autor: PENDIENTE
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+mencion: Diseño de un autor independiente, con su permiso.
+sin_3d: true
+printables_id: null
+url: null
+carpeta_zip: 09 - Hoyo de práctica con aro
+piezas:
+- archivo: aro.stl
+  ruta: disenos/hoyo-de-putt-con-aro/modelo-privado/vista.stl
+  gramos: 35.2
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 09 - Hoyo de práctica con aro/01
+    - Aro exterior.stl
+- archivo: copa.stl
+  ruta: disenos/hoyo-de-putt-con-aro/modelo-privado/copa-vista.stl
+  gramos: 11.4
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 09 - Hoyo de práctica con aro/02
+    - Copa interior.stl
+  color: blanco
+armado: '2 piezas: aro y copa central (la copa va en blanco).'
+escala: null
+reel: false
+ml_titulo: Hoyo Practica Putt Golf Alfombra Copa Aro Portatil Entrenamiento
+problema: 'Practicar putt en casa sin un hoyo: tirás a una pata de la silla y no sabés si la hubieras metido.'
+palabra: HOYO
+categoria: entrenamiento
+ficha:
+  que_es: 'Un hoyo de práctica chato: aro con rampa y copa central.'
+  para_que_sirve: Tener un objetivo real para practicar putt en casa.
+  como_se_usa:
+  - Se apoya sobre la alfombra o el pasto sintético.
+  - 'Se patea desde unos metros: la bola sube la rampa y cae en la copa.'
+  donde_y_cuando: En la alfombra de putt, el living o el patio.
+  escenas:
+  - Sobre la alfombra de putt con una bola entrando.
+  - Desde arriba con dos pelotas cerca.
+  - Con la bola adentro de la copa.
+  errores_a_evitar:
+  - Bola flotando.
+  - Hoyo verde oscuro sobre alfombra verde sin contraste.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Se entiende en una foto.
+  publico: Golfista que practica en casa.
+  ocasion: Todo el año.
+  colores_motivo: 'Negro primero: contrasta con la alfombra verde y la copa blanca marca el hoyo.'
+uso_dificil_en_foto: false
+combinaciones:
+- nombre: Negro
+  colores:
+    producto: negro
+- nombre: Verde
+  colores:
+    producto: verde
+- nombre: Azul
+  colores:
+    producto: azul
+portada_carpi:
+  titulo: Un hoyo en el living
+  subtitulo: Aro con copa
+  etiqueta: Putt
+  temporada: verano
+tomas_plantilla: alfombra
+listo_para_planificar: true
+espera_autor: true
+estreno_desde: '2027-01-04'
+orden_estreno: 14
+ig_permalink: https://www.instagram.com/p/Db7AoEZjZ8W/
+giro_dir: null
+modelo_vista: disenos/hoyo-de-putt-con-aro/modelo-privado/vista.stl

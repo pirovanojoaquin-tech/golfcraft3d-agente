@@ -1,0 +1,79 @@
+nombre: Hoyo de putt con rampa y flecha
+descripcion: Hoyo de práctica de 18 × 13 cm con una rampa marcada con una flecha que guía la bola hasta la copa. Para
+  el pasto sintético, la alfombra o el patio. Diseño de un autor independiente, con su permiso.
+personalizable: Color a elección (10 colores de PLA)
+precio: 9900
+gramos: 70.0
+tiempo: 2 h 24 min
+colores:
+- blanco
+- negro
+- amarillo
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso-40
+diseno: hoyo-de-putt-con-rampa-y-flecha
+autor: PENDIENTE
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+mencion: Diseño de un autor independiente, con su permiso.
+sin_3d: true
+printables_id: null
+url: null
+carpeta_zip: 08 - Rampa de putt con guía
+piezas:
+- archivo: rampa.stl
+  ruta: disenos/hoyo-de-putt-con-rampa-y-flecha/modelo-privado/rampa.stl
+  gramos: 70.0
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 08 - Rampa de putt con guía.stl
+armado: Una sola pieza.
+escala: null
+reel: false
+ml_titulo: Hoyo Practica Putt Golf Rampa Flecha Alfombra Pasto Sintetico
+problema: Practicar putt en casa sin un hoyo que te dé una línea clara hacia el objetivo.
+palabra: FLECHA
+categoria: entrenamiento
+ficha:
+  que_es: Un hoyo de práctica con una rampa y una flecha que marca la dirección.
+  para_que_sirve: Tener un objetivo con línea marcada para practicar putt en casa.
+  como_se_usa:
+  - Se apoya en la alfombra o el pasto sintético.
+  - 'Se apunta siguiendo la flecha y se patea: la bola sube la rampa y entra en el hoyo.'
+  donde_y_cuando: En la alfombra de putt o el patio.
+  escenas:
+  - Sobre la alfombra con la bola por entrar.
+  - Desde arriba, con la flecha a la vista.
+  - Con dos pelotas alrededor.
+  errores_a_evitar:
+  - Bola flotando.
+  - Rampa verde sobre la alfombra.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Se entiende en una foto.
+  publico: Golfista que practica en casa.
+  ocasion: Todo el año.
+  colores_motivo: 'Blanco primero: se ve sobre el verde y la flecha se lee.'
+uso_dificil_en_foto: false
+combinaciones:
+- nombre: Blanco
+  colores:
+    producto: blanco
+- nombre: Negro
+  colores:
+    producto: negro
+- nombre: Amarillo
+  colores:
+    producto: amarillo
+portada_carpi:
+  titulo: Seguí la flecha
+  subtitulo: Hoyo de putt con rampa
+  etiqueta: Putt
+  temporada: verano
+tomas_plantilla: alfombra
+listo_para_planificar: true
+espera_autor: true
+estreno_desde: '2027-01-04'
+orden_estreno: 20
+ig_permalink: https://www.instagram.com/p/Db84mZyGqBS/
+giro_dir: null

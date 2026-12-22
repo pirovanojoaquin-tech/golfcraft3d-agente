@@ -1,0 +1,95 @@
+nombre: Puertas de precisión para putt x3
+descripcion: 'Juego de 3 puertas de putt en 3 anchos (grande, mediana y chica) para ir achicando el margen; se fijan
+  al green con tees por los agujeros de las patas. Más que el arco de putting del catálogo: tres medidas para armar ejercicios.
+  Diseño de un autor independiente, con su permiso.'
+personalizable: Color a elección (10 colores de PLA)
+precio: 7000
+gramos: 18.0
+tiempo: 0 h 38 min
+colores:
+- blanco
+- amarillo
+- rojo
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso-40
+diseno: puertas-de-putt-x3
+autor: PENDIENTE
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+mencion: Diseño de un autor independiente, con su permiso.
+sin_3d: true
+printables_id: null
+url: null
+carpeta_zip: 06 - Puertas de precisión para putt
+piezas:
+- archivo: grande.stl
+  ruta: disenos/puertas-de-putt-x3/modelo-privado/vista.stl
+  gramos: 6.1
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 06 - Puertas de precisión para
+    putt/01 - Grande.stl
+- archivo: mediana.stl
+  ruta: disenos/puertas-de-putt-x3/modelo-privado/mediana.stl
+  gramos: 6.0
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 06 - Puertas de precisión para
+    putt/03 - Mediana.stl
+- archivo: chica.stl
+  ruta: disenos/puertas-de-putt-x3/modelo-privado/chica.stl
+  gramos: 5.9
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 06 - Puertas de precisión para
+    putt/02 - Chica.stl
+armado: 3 puertas (grande, mediana y chica).
+escala: null
+reel: false
+ml_titulo: Puertas Putt Golf X3 Entrenamiento Precision Gate Alfombra
+problema: En la práctica de putt no tenés una referencia de cuánto te desviás, y una sola puerta se vuelve fácil enseguida.
+palabra: PUTT
+categoria: entrenamiento
+ficha:
+  que_es: Tres puertas en U, de tres anchos, para que la bola pase por el medio en la práctica de putt.
+  para_que_sirve: Entrenar la dirección del putt y achicar el margen de error de a poco.
+  como_se_usa:
+  - Se ponen en la línea del putt, una detrás de otra o la que corresponda al nivel.
+  - Se fijan al green o al pasto con tees por los agujeros de las patas.
+  - 'Se patea: la bola tiene que pasar sin tocar las patas.'
+  donde_y_cuando: En el green de práctica o la alfombra de putt de casa.
+  escenas:
+  - Las 3 puertas en fila sobre la alfombra con la bola por pasar.
+  - De cerca, la bola entrando por la puerta chica.
+  - Desde atrás de la bola, alineadas al hoyo.
+  errores_a_evitar:
+  - Puertas acostadas.
+  - Bola atravesando una pata.
+  - Puertas verdes sobre el pasto.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Se entiende en una foto.
+  publico: Golfista que entrena putt.
+  ocasion: Todo el año.
+  colores_motivo: 'Blanco primero: se ven sobre el verde como las marcas de la cancha.'
+uso_dificil_en_foto: false
+combinaciones:
+- nombre: Blanco
+  colores:
+    producto: blanco
+- nombre: Amarillo
+  colores:
+    producto: amarillo
+- nombre: Rojo
+  colores:
+    producto: rojo
+portada_carpi:
+  titulo: Pasá por el medio
+  subtitulo: 3 puertas de putt
+  etiqueta: Putt
+  temporada: verano
+tomas_plantilla: alfombra
+listo_para_planificar: true
+espera_autor: true
+estreno_desde: '2027-01-04'
+orden_estreno: 12
+ig_permalink: https://www.instagram.com/p/DcH-zEIjZyU/
+giro_dir: null
+modelo_vista: disenos/puertas-de-putt-x3/modelo-privado/vista.stl
+piezas_nota: vista.stl = las 3 puertas paradas en fila (mismas piezas).

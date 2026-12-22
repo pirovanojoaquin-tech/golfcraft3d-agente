@@ -1,0 +1,80 @@
+nombre: Tees de aletas x10
+descripcion: Pack de 10 tees de 7 cm con punta para clavar y copa abierta de aletas para apoyar la bola; las franjas
+  ayudan a repetir la altura. Diseño de un autor independiente, con su permiso.
+personalizable: Color a elección (10 colores de PLA)
+precio: 7000
+gramos: 20.0
+tiempo: 4 h 36 min
+colores:
+- rojo
+- amarillo
+- blanco
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso-40
+diseno: tees-de-aletas-x10
+autor: PENDIENTE
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+mencion: Diseño de un autor independiente, con su permiso.
+sin_3d: true
+printables_id: null
+url: null
+carpeta_zip: 26 - Tee de aletas
+piezas:
+- archivo: tee.stl
+  ruta: disenos/tees-de-aletas-x10/modelo-privado/vista.stl
+  gramos: 20.0
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 26 - Tee de aletas.stl
+armado: 10 tees iguales.
+escala: null
+reel: false
+ml_titulo: Tees Golf X10 Aletas Colores Plastico Impreso 3d Salida
+problema: Los tees se rompen o se pierden y nunca repetís la misma altura en la salida.
+palabra: TEES
+categoria: accesorio
+ficha:
+  que_es: Un pack de 10 tees de golf con copa de aletas.
+  para_que_sirve: Tener tees de colores, fáciles de encontrar, para la salida.
+  como_se_usa:
+  - Se clava el tee en el pasto hasta la franja que quieras.
+  - Se apoya la bola en la copa de aletas y se pega.
+  donde_y_cuando: En el tee de salida de la cancha o el driving.
+  escenas:
+  - Sobre una mesa con los 10 tees y una pelota.
+  - Sobre el pasto con tees y pelota.
+  - De cerca, los tees en abanico.
+  errores_a_evitar:
+  - Tee flotando.
+  - Tees verdes sobre el pasto.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Se entiende en una foto.
+  publico: Golfista habitual; regalo chico.
+  ocasion: Todo el año.
+  colores_motivo: 'Rojo primero: se encuentran fácil en el pasto.'
+uso_dificil_en_foto: false
+combinaciones:
+- nombre: Rojo
+  colores:
+    producto: rojo
+- nombre: Amarillo
+  colores:
+    producto: amarillo
+- nombre: Blanco
+  colores:
+    producto: blanco
+portada_carpi:
+  titulo: Diez tees, diez salidas
+  subtitulo: Tees de aletas x10
+  etiqueta: Salida
+  temporada: verano
+tomas_plantilla: mesa
+listo_para_planificar: true
+espera_autor: true
+estreno_desde: '2027-01-04'
+orden_estreno: 21
+ig_permalink: https://www.instagram.com/p/DbMtyTfDUFO/
+giro_dir: null
+modelo_vista: disenos/tees-de-aletas-x10/modelo-privado/vista.stl
