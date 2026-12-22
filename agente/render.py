@@ -103,9 +103,47 @@ def normalizar(obj):
     obj.data.update()
     bpy.context.view_layer.update()
     obj.data.shade_smooth()
-    if hasattr(obj.data, "use_auto_smooth"):
+    # las aristas de más de 35° quedan filosas; si esto no corre, las caras planas salen "infladas" (22/12/2026)
+    if hasattr(obj.data, "use_auto_smooth"):        # Blender hasta 4.0
         obj.data.use_auto_smooth = True
         obj.data.auto_smooth_angle = math.radians(35)
+    elif hasattr(obj.data, "set_sharp_from_angle"):  # Blender 4.1 en adelante
+        obj.data.set_sharp_from_angle(angle=math.radians(35))
+    else:
+        raise SystemExit("Este Blender no permite marcar aristas filosas: el producto saldría deformado")
+    # las caras grandes mandan sobre los redondeos chicos: un plano se ve plano aunque termine en un borde redondeado
+    mod = obj.modifiers.new("Normales", "WEIGHTED_NORMAL")
+    mod.keep_sharp = True
+    controlar_sombreado(obj)
+
+
+def controlar_sombreado(obj, grados=45, maximo=0.02):
+    """Barrera contra productos deformados (22/12/2026): si las normales de las caras se tuercen, el render muestra
+    planos abombados y aristas derretidas aunque la malla esté bien. Corta antes de sacar la foto."""
+    import numpy as np
+    bpy.context.view_layer.update()
+    me = obj.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh()
+    n, caras = len(me.loops), len(me.polygons)
+    esquinas = np.empty(n * 3, dtype=np.float32)
+    if not hasattr(me, "calc_normals_split"):   # Blender 4.1 en adelante
+        me.corner_normals.foreach_get("vector", esquinas)
+    else:
+        me.calc_normals_split()
+        me.loops.foreach_get("normal", esquinas)
+    normales, areas, lados = np.empty(caras * 3, np.float32), np.empty(caras, np.float32), np.empty(caras, np.int32)
+    me.polygons.foreach_get("normal", normales)
+    me.polygons.foreach_get("area", areas)
+    me.polygons.foreach_get("loop_total", lados)
+    cara = np.repeat(np.arange(caras), lados)
+    torcidas = (esquinas.reshape(-1, 3) * normales.reshape(-1, 3)[cara]).sum(axis=1) < math.cos(math.radians(grados))
+    mal = np.zeros(caras, bool)
+    mal[cara[torcidas]] = True
+    parte = float(areas[mal].sum() / max(areas.sum(), 1e-12))
+    obj.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh_clear()
+    print(f"SOMBREADO torcido={parte:.2%}")
+    if parte > maximo:
+        print(f"DEFORMADO: {parte:.0%} de la superficie tiene las normales torcidas; el producto saldría inflado")
+        sys.exit(4)
 
 
 def es_claro(color):
@@ -232,6 +270,33 @@ def camara(objetos, angulo, giro, margen=1.02):
     bpy.context.scene.camera = cam
 
 
+def exponer(esc, base=-1.0, techo=0.82, minimo=-3.0):
+    """Fotómetro (22/12/2026): mide la escena con un render chico y baja la exposición si las luces se queman.
+
+    Deja el 3 % más brillante de la foto en `techo` (lineal): los blancos conservan volumen. Nunca aclara."""
+    import os
+    import tempfile
+    import numpy as np
+    r = esc.render
+    antes = (r.resolution_percentage, esc.cycles.samples, r.filepath, r.image_settings.file_format,
+             r.image_settings.color_mode)
+    ruta = os.path.join(tempfile.mkdtemp(), "medida.exr")
+    r.resolution_percentage = max(5, int(16000 / max(r.resolution_x, 1)))
+    esc.cycles.samples = 24
+    r.image_settings.file_format = "OPEN_EXR"
+    r.filepath = ruta
+    bpy.ops.render.render(write_still=True)
+    img = bpy.data.images.load(ruta)
+    px = np.array(img.pixels[:]).reshape(-1, 4)[:, :3].max(axis=1)
+    bpy.data.images.remove(img)
+    (r.resolution_percentage, esc.cycles.samples, r.filepath, r.image_settings.file_format,
+     r.image_settings.color_mode) = antes
+    brillo = float(np.percentile(px, 97))
+    exp = max(minimo, min(base, math.log2(techo / max(brillo, 1e-4))))
+    print(f"FOTOMETRO brillo={brillo:.2f} exposicion={exp:.2f}")
+    return exp
+
+
 def main():
     a = args()
     bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -327,6 +392,8 @@ def main():
         alto = a.alto or a.tam
         with open(a.salida + ".json", "w") as f:
             json.dump({"ancla": [v.x * a.tam, (1 - v.y) * alto]}, f)
+    if propia:
+        esc.view_settings.exposure = exponer(esc)
     if a.cuadros:
         # animación para reels: el producto gira sobre su eje; cámara y luces quedan fijas
         base = a.salida.rsplit(".", 1)[0]

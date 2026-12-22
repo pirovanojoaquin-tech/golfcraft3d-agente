@@ -45,7 +45,7 @@ from pathlib import Path
 import yaml
 from PIL import Image
 
-from . import montaje
+from . import control_fotos, montaje
 from .calendario import RAIZ
 from .preparar import CONFIG
 from .preparar import acentos_arg
@@ -179,6 +179,8 @@ def render_toma(info, toma, color, destino, muestras=24, tam=(1080, 1350), solo_
             print(f"  {destino.name}: {linea}", file=sys.stderr)
     if "CHOQUE:" in r.stdout:
         raise TomaDescartada(next(l for l in r.stdout.splitlines() if l.startswith("CHOQUE:")))
+    if "DEFORMADO:" in r.stdout:
+        raise TomaDescartada(next(l for l in r.stdout.splitlines() if l.startswith("DEFORMADO:")))
     if solo_revisar:
         if "REVISION OK" not in r.stdout:
             raise RuntimeError(f"Falló la revisión de {destino.name}: {r.stdout[-1500:]}")
@@ -192,7 +194,12 @@ def render_toma(info, toma, color, destino, muestras=24, tam=(1080, 1350), solo_
         x0, y0, x1, y1 = toma["recorte"]
         im = im.crop((round(x0 * im.width), round(y0 * im.height), round(x1 * im.width), round(y1 * im.height)))
         im = im.resize(tam, Image.LANCZOS)
-    im.save(destino, quality=92)
+    nueva = destino.with_name(destino.stem + ".nueva.jpg")
+    im.save(nueva, quality=92)
+    if motivo := control_fotos.revisar(nueva):   # una foto mala nunca reemplaza a la anterior
+        nueva.replace(Path(tempfile.gettempdir()) / f"descartada-{info.get('nombre', '')[:20]}-{destino.name}")
+        raise TomaDescartada(motivo)
+    nueva.replace(destino)
     return destino
 
 
@@ -245,8 +252,7 @@ def generar_tomas(slug, muestras=24, solo=None, prueba=None, revisar=False):
                 hechas += _una_toma(slug, carpeta, info_toma, toma, k, color, nombre, destino, tam, muestras, prueba)
             except TomaDescartada as e:
                 # no se publica una toma con la utilería atravesando el producto: queda la foto anterior (si había)
-                print(f"AVISO {slug} {nombre}: toma descartada, la utilería atraviesa el producto ({e}). "
-                      "Corregí la receta (posición de props/params de la escena).", file=sys.stderr)
+                print(f"AVISO {slug} {nombre}: toma descartada ({e}). Corregí la receta.", file=sys.stderr)
     return hechas
 
 
@@ -258,10 +264,12 @@ def _una_toma(slug, carpeta, info, toma, k, color, nombre, destino, tam, muestra
         print(destino)
         return [destino]
     render_toma(info, toma, color, destino, toma.get("muestras", muestras), tam)
+    control_fotos.sellar(destino)
     print(f"{slug}: {destino.relative_to(RAIZ)}")
     if k == 0 and not toma.get("colores"):
         import shutil
         shutil.copy(destino, carpeta / "fotos" / "en-uso.jpg")
+        control_fotos.sellar(carpeta / "fotos" / "en-uso.jpg")
     return [destino]
 
 

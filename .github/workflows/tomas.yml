@@ -1,0 +1,90 @@
+name: Rehacer tomas en uso
+
+# Renderiza las `tomas` de info.yaml con el Blender oficial (el mismo que se usa en local: así las fotos salen iguales en
+# los dos lados). Un producto por máquina. Cada foto pasa por agente/control_fotos.py antes de guardarse.
+
+on:
+  workflow_dispatch:
+    inputs:
+      productos:
+        description: 'JSON con carpetas de productos/: ["arco-de-putting"]'
+        required: true
+
+permissions:
+  contents: write
+
+env:
+  BLENDER: blender-4.2.3-linux-x64
+
+jobs:
+  tomas:
+    runs-on: ubuntu-24.04
+    strategy:
+      fail-fast: false
+      matrix:
+        slug: ${{ fromJSON(inputs.productos) }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - uses: actions/cache@v4
+        with:
+          path: ~/blender
+          key: ${{ env.BLENDER }}
+
+      - name: Instalar Blender y laminador
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends prusa-slicer openscad \
+            libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libxkbcommon0 libsm6
+          pip install -r requirements.txt
+          if [ ! -x ~/blender/$BLENDER/blender ]; then
+            mkdir -p ~/blender
+            curl -fsSL "https://download.blender.org/release/Blender4.2/$BLENDER.tar.xz" | tar xJ -C ~/blender
+          fi
+          echo "$HOME/blender/$BLENDER" >> "$GITHUB_PATH"
+
+      - name: Renderizar
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          BLENDER_OIDN: "1"
+          SLUG: ${{ matrix.slug }}
+        run: |
+          blender --version | head -1
+          D="disenos/$(python -c "import yaml,os;print(yaml.safe_load(open('productos/'+os.environ['SLUG']+'/info.yaml')).get('diseno') or os.environ['SLUG'])")"
+          if [ -f "$D/modelo.scad" ] && [ ! -f "$D/modelo.stl" ]; then openscad -q -o "$D/modelo.stl" "$D/modelo.scad"; fi
+          python -m agente.en_uso "$SLUG" --tomas --muestras 32
+          tar czf tomas.tgz productos/$SLUG/fotos/*.jpg productos/$SLUG/fotos/control.json
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tomas-${{ strategy.job-index }}
+          path: tomas.tgz
+
+  guardar:
+    needs: tomas
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: tomas-*
+          path: artefactos
+
+      - name: Subir al repo
+        run: |
+          for t in artefactos/*/tomas.tgz; do tar xzf "$t"; done
+          git config user.name "golfcraft3d-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add productos/
+          if ! git diff --cached --quiet; then
+            git commit -m "Tomas en uso rehechas"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push origin "HEAD:${GITHUB_REF_NAME}"
+          fi

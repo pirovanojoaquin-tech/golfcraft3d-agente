@@ -35,7 +35,7 @@ jobs:
       - name: Instalar Blender, laminador y ffmpeg
         run: |
           sudo apt-get update -qq
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends prusa-slicer blender ffmpeg
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends prusa-slicer blender python3-numpy ffmpeg
           pip install -r requirements.txt
 
       - name: Generar

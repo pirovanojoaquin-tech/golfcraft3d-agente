@@ -69,7 +69,7 @@ jobs:
         if: env.ACCION == 'proponer'
         run: |
           sudo apt-get update -qq
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends prusa-slicer blender
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends prusa-slicer blender python3-numpy
 
       - name: Proponer
         if: env.ACCION == 'proponer'
