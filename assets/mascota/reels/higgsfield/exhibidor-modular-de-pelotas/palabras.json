@@ -1,0 +1,254 @@
+[
+ {
+  "text": "Tengo",
+  "start": 0.0,
+  "end": 0.36,
+  "type": "word"
+ },
+ {
+  "text": "una",
+  "start": 0.36,
+  "end": 0.52,
+  "type": "word"
+ },
+ {
+  "text": "pelota",
+  "start": 0.52,
+  "end": 0.94,
+  "type": "word"
+ },
+ {
+  "text": "de",
+  "start": 0.94,
+  "end": 1.1,
+  "type": "word"
+ },
+ {
+  "text": "cada",
+  "start": 1.1,
+  "end": 1.32,
+  "type": "word"
+ },
+ {
+  "text": "cancha",
+  "start": 1.32,
+  "end": 1.76,
+  "type": "word"
+ },
+ {
+  "text": "que",
+  "start": 1.76,
+  "end": 1.92,
+  "type": "word"
+ },
+ {
+  "text": "jugué...",
+  "start": 1.92,
+  "end": 2.26,
+  "type": "word"
+ },
+ {
+  "text": "y",
+  "start": 2.35,
+  "end": 2.47,
+  "type": "word"
+ },
+ {
+  "text": "todas",
+  "start": 2.47,
+  "end": 2.71,
+  "type": "word"
+ },
+ {
+  "text": "en",
+  "start": 2.71,
+  "end": 2.95,
+  "type": "word"
+ },
+ {
+  "text": "un",
+  "start": 2.95,
+  "end": 3.07,
+  "type": "word"
+ },
+ {
+  "text": "cajón.",
+  "start": 3.07,
+  "end": 3.45,
+  "type": "word"
+ },
+ {
+  "text": "Ahora",
+  "start": 3.65,
+  "end": 3.91,
+  "type": "word"
+ },
+ {
+  "text": "están",
+  "start": 3.91,
+  "end": 4.17,
+  "type": "word"
+ },
+ {
+  "text": "en",
+  "start": 4.17,
+  "end": 4.33,
+  "type": "word"
+ },
+ {
+  "text": "el",
+  "start": 4.33,
+  "end": 4.43,
+  "type": "word"
+ },
+ {
+  "text": "exhibidor:",
+  "start": 4.43,
+  "end": 4.95,
+  "type": "word"
+ },
+ {
+  "text": "estantes",
+  "start": 5.05,
+  "end": 5.61,
+  "type": "word"
+ },
+ {
+  "text": "que",
+  "start": 5.61,
+  "end": 5.79,
+  "type": "word"
+ },
+ {
+  "text": "se",
+  "start": 5.79,
+  "end": 5.91,
+  "type": "word"
+ },
+ {
+  "text": "encastran,",
+  "start": 5.91,
+  "end": 6.35,
+  "type": "word"
+ },
+ {
+  "text": "en",
+  "start": 6.35,
+  "end": 6.45,
+  "type": "word"
+ },
+ {
+  "text": "la",
+  "start": 6.45,
+  "end": 6.55,
+  "type": "word"
+ },
+ {
+  "text": "pared",
+  "start": 6.55,
+  "end": 6.97,
+  "type": "word"
+ },
+ {
+  "text": "o",
+  "start": 6.97,
+  "end": 7.21,
+  "type": "word"
+ },
+ {
+  "text": "en",
+  "start": 7.21,
+  "end": 7.29,
+  "type": "word"
+ },
+ {
+  "text": "el",
+  "start": 7.29,
+  "end": 7.39,
+  "type": "word"
+ },
+ {
+  "text": "mueble.",
+  "start": 7.39,
+  "end": 7.75,
+  "type": "word"
+ },
+ {
+  "text": "Cada",
+  "start": 7.9,
+  "end": 8.24,
+  "type": "word"
+ },
+ {
+  "text": "pelota,",
+  "start": 8.24,
+  "end": 8.76,
+  "type": "word"
+ },
+ {
+  "text": "una",
+  "start": 9.18,
+  "end": 9.32,
+  "type": "word"
+ },
+ {
+  "text": "historia",
+  "start": 9.32,
+  "end": 9.68,
+  "type": "word"
+ },
+ {
+  "text": "a",
+  "start": 9.68,
+  "end": 9.88,
+  "type": "word"
+ },
+ {
+  "text": "la",
+  "start": 9.88,
+  "end": 10.0,
+  "type": "word"
+ },
+ {
+  "text": "vista.",
+  "start": 10.0,
+  "end": 10.12,
+  "type": "word"
+ },
+ {
+  "text": "El",
+  "start": 10.35,
+  "end": 10.47,
+  "type": "word"
+ },
+ {
+  "text": "swing",
+  "start": 10.47,
+  "end": 10.79,
+  "type": "word"
+ },
+ {
+  "text": "se",
+  "start": 10.79,
+  "end": 11.27,
+  "type": "word"
+ },
+ {
+  "text": "hace",
+  "start": 11.27,
+  "end": 11.45,
+  "type": "word"
+ },
+ {
+  "text": "con",
+  "start": 11.45,
+  "end": 11.69,
+  "type": "word"
+ },
+ {
+  "text": "calma.",
+  "start": 11.69,
+  "end": 12.15,
+  "type": "word"
+ }
+]

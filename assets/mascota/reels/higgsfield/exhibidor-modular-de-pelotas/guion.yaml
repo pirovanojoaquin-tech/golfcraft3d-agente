@@ -1,0 +1,47 @@
+id: 2027-01-02-reel
+salida: contenido/media/2027-01-02/reel.mp4
+ambiente: club-house
+voz: assets/mascota/reels/higgsfield/exhibidor-modular-de-pelotas/voz.mp3
+subtitulos: assets/mascota/reels/higgsfield/exhibidor-modular-de-pelotas/palabras.json
+voz_desde: 0
+edicion:
+  transiciones:
+  - corte
+escenas:
+- video: assets/mascota/reels/higgsfield/exhibidor-modular-de-pelotas/carpi-habla.mp4
+  desde: 0.7
+  dur: 2.4
+  texto: ¿Tus pelotas de recuerdo viven en un cajón?
+- video: assets/mascota/reels/higgsfield/exhibidor-modular-de-pelotas/carpi-habla.mp4
+  desde: 4.05
+  dur: 0.56
+- video: assets/mascota/reels/higgsfield/exhibidor-modular-de-pelotas/carpi-habla.mp4
+  desde: 6.4
+  dur: 0.8
+- imagen: assets/mascota/reels/higgsfield/exhibidor-modular-de-pelotas/insertos/uso-1.jpg
+  dur: 1.44
+  mov: push_in
+  texto: Exhibidor para 12 pelotas
+- imagen: assets/mascota/reels/higgsfield/exhibidor-modular-de-pelotas/insertos/uso-2.jpg
+  dur: 2.88
+  mov: push_in
+  texto: En la pared o en el mueble
+- video: assets/mascota/reels/higgsfield/exhibidor-modular-de-pelotas/carpi-habla.mp4
+  desde: 9.85
+  dur: 1.0
+- imagen: assets/mascota/reels/higgsfield/exhibidor-modular-de-pelotas/insertos/uso-3.jpg
+  dur: 1.56
+  mov: push_in
+- video: assets/mascota/reels/higgsfield/exhibidor-modular-de-pelotas/carpi-habla.mp4
+  desde: 17.5
+  dur: 1.92
+cierre:
+  producto: exhibidor-modular-de-pelotas
+  png: gris.png
+  titulo: Exhibidor modular de pelotas de golf
+  sub: Diseño original de dusti, con permiso
+  cta: Link en la bio
+  dur: 3.6
+fuente: 'Higgsfield, prueba de 3 días (Seedance 2.5, voz de Carpi como referencia),
+  reel 10 de contenido/reels-higgsfield/guiones.yaml. La IA dibujaba un exhibidor
+  de 9 pelotas: esos planos se cambiaron por fotos del nuestro (12).'
