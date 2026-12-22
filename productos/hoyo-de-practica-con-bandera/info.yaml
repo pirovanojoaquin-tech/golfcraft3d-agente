@@ -243,6 +243,6 @@ tomas:
   angulo: 38
   giro: 25
   margen: 1.08
-en_preparacion: true
 ml_categoria: MLA1358  # Deportes y Fitness > Otros (Golf > Otros no tiene Mercado Envíos)
 paquete_mm: {largo: 250, ancho: 115, alto: 120}  # como viaja: apilado o desarmado
+fotos_aprobadas: '2026-12-22'
