@@ -1,0 +1,164 @@
+[
+ {
+  "text": "¿Buscás",
+  "start": 0.0,
+  "end": 0.6,
+  "type": "word"
+ },
+ {
+  "text": "un",
+  "start": 0.6,
+  "end": 0.78,
+  "type": "word"
+ },
+ {
+  "text": "regalo",
+  "start": 0.78,
+  "end": 1.14,
+  "type": "word"
+ },
+ {
+  "text": "chiquito",
+  "start": 1.14,
+  "end": 1.6,
+  "type": "word"
+ },
+ {
+  "text": "para",
+  "start": 1.6,
+  "end": 1.8,
+  "type": "word"
+ },
+ {
+  "text": "un",
+  "start": 1.8,
+  "end": 1.92,
+  "type": "word"
+ },
+ {
+  "text": "golfista?",
+  "start": 1.92,
+  "end": 2.48,
+  "type": "word"
+ },
+ {
+  "text": "Este",
+  "start": 2.65,
+  "end": 3.29,
+  "type": "word"
+ },
+ {
+  "text": "lapicero",
+  "start": 3.29,
+  "end": 3.95,
+  "type": "word"
+ },
+ {
+  "text": "es",
+  "start": 3.95,
+  "end": 4.49,
+  "type": "word"
+ },
+ {
+  "text": "una",
+  "start": 4.49,
+  "end": 4.69,
+  "type": "word"
+ },
+ {
+  "text": "bolsa",
+  "start": 4.69,
+  "end": 5.13,
+  "type": "word"
+ },
+ {
+  "text": "de",
+  "start": 5.13,
+  "end": 5.23,
+  "type": "word"
+ },
+ {
+  "text": "golf",
+  "start": 5.23,
+  "end": 5.49,
+  "type": "word"
+ },
+ {
+  "text": "en",
+  "start": 5.49,
+  "end": 5.87,
+  "type": "word"
+ },
+ {
+  "text": "miniatura:",
+  "start": 5.87,
+  "end": 6.43,
+  "type": "word"
+ },
+ {
+  "text": "las",
+  "start": 6.55,
+  "end": 6.79,
+  "type": "word"
+ },
+ {
+  "text": "biromes",
+  "start": 6.79,
+  "end": 7.15,
+  "type": "word"
+ },
+ {
+  "text": "quedan",
+  "start": 7.15,
+  "end": 7.55,
+  "type": "word"
+ },
+ {
+  "text": "paradas,",
+  "start": 7.55,
+  "end": 8.09,
+  "type": "word"
+ },
+ {
+  "text": "como",
+  "start": 8.23,
+  "end": 8.53,
+  "type": "word"
+ },
+ {
+  "text": "los",
+  "start": 8.53,
+  "end": 8.69,
+  "type": "word"
+ },
+ {
+  "text": "palos.",
+  "start": 8.69,
+  "end": 9.13,
+  "type": "word"
+ },
+ {
+  "text": "Entra",
+  "start": 9.25,
+  "end": 9.67,
+  "type": "word"
+ },
+ {
+  "text": "en",
+  "start": 9.67,
+  "end": 9.75,
+  "type": "word"
+ },
+ {
+  "text": "cualquier",
+  "start": 9.75,
+  "end": 10.03,
+  "type": "word"
+ },
+ {
+  "text": "escritorio.",
+  "start": 10.03,
+  "end": 10.79,
+  "type": "word"
+ }
+]

@@ -1,0 +1,44 @@
+id: 2027-01-03-reel
+salida: contenido/media/2027-01-03/reel.mp4
+ambiente: living
+voz: assets/mascota/reels/higgsfield/lapicero-bolsa-de-golf-compacta/voz.mp3
+subtitulos: assets/mascota/reels/higgsfield/lapicero-bolsa-de-golf-compacta/palabras.json
+voz_desde: 0
+edicion:
+  transiciones:
+  - corte
+escenas:
+- video: assets/mascota/reels/higgsfield/lapicero-bolsa-de-golf-compacta/carpi-habla.mp4
+  desde: 0.75
+  dur: 2.68
+  texto: Un regalo chico para el golfista
+- video: assets/mascota/reels/higgsfield/lapicero-bolsa-de-golf-compacta/carpi-habla.mp4
+  desde: 9.2
+  dur: 1.36
+- imagen: assets/mascota/reels/higgsfield/lapicero-bolsa-de-golf-compacta/insertos/uso-1.jpg
+  dur: 1.32
+  mov: push_in
+  texto: Lapicero bolsa de golf
+- imagen: assets/mascota/reels/higgsfield/lapicero-bolsa-de-golf-compacta/insertos/uso-3.jpg
+  dur: 1.36
+  mov: push_in
+- imagen: assets/mascota/reels/higgsfield/lapicero-bolsa-de-golf-compacta/insertos/uso-2.jpg
+  dur: 1.4
+  mov: push_in
+  texto: 9,7 cm de alto
+- video: assets/mascota/reels/higgsfield/lapicero-bolsa-de-golf-compacta/carpi-habla.mp4
+  desde: 17.7
+  dur: 1.36
+- video: assets/mascota/reels/higgsfield/lapicero-bolsa-de-golf-compacta/carpi-habla.mp4
+  desde: 19.4
+  dur: 1.64
+cierre:
+  producto: lapicero-bolsa-de-golf-compacta
+  png: azul.png
+  titulo: Lapicero bolsa de golf compacta
+  sub: Diseño original de BourneToPrint3D, con permiso
+  cta: Link en la bio
+  dur: 3.6
+fuente: 'Higgsfield, prueba de 3 días (Seedance 2.5, voz de Carpi como referencia),
+  reel 11 de contenido/reels-higgsfield/guiones.yaml. La IA dibujó un disco liso en
+  el bolsillo de abajo: los primeros planos son fotos del nuestro.'

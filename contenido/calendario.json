@@ -3667,5 +3667,29 @@
     "musica": "wallpaper",
     "ambiente": "club-house",
     "voz": true
+  },
+  {
+    "id": "2027-01-03-reel",
+    "fecha": "2027-01-03",
+    "hora": "19:00",
+    "tipo": "REEL",
+    "producto": "lapicero-bolsa-de-golf-compacta",
+    "imagenes": [
+      "contenido/media/2027-01-03/reel.mp4"
+    ],
+    "caption": "Un regalo chico para el golfista 🏌️\n\n¿Buscás un regalo chiquito para un golfista? Este lapicero es una bolsa de golf en miniatura: las biromes quedan paradas, como los palos. Entra en cualquier escritorio.\n\nLapicero bolsa de golf compacta · Diseño original de BourneToPrint3D, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf",
+    "estado": "pendiente",
+    "mascota": "carpi",
+    "fuente": "higgsfield",
+    "edicion": {
+      "atmosfera": "tranquilo",
+      "transicion": "deslizar",
+      "movimiento": "ken_burns",
+      "textos": "caja",
+      "ritmo": "medio"
+    },
+    "musica": "local-forecast",
+    "ambiente": "living",
+    "voz": true
   }
 ]
