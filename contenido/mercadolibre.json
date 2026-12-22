@@ -2595,7 +2595,7 @@
     },
     "marcador-de-gorra-con-contador": {
       "codigo": 45,
-      "estado": "propuesto",
+      "estado": "publicado",
       "pack": 1,
       "categoria": "MLA1358",
       "categoria_nombre": "Otros",
@@ -2643,7 +2643,11 @@
       ],
       "referencia": null,
       "envio_estimado": [],
-      "fecha": "2026-12-22"
+      "fecha": "2026-12-22",
+      "sha_fotos": "1a332703a7be43319bf30e6fa46be117f1f71810",
+      "item_id": "MLA2424600993",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-2424600993-marcador-pelota-golf-con-contador-de-golpes-clip-gorra-viser-_JM",
+      "status_ml": "paused"
     }
   }
 }
