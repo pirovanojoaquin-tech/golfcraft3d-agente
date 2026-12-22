@@ -56,7 +56,9 @@ jobs:
         run: |
           blender --version | head -1
           D="disenos/$(python -c "import yaml,os;print(yaml.safe_load(open('productos/'+os.environ['SLUG']+'/info.yaml')).get('diseno') or os.environ['SLUG'])")"
-          if [ -f "$D/modelo.scad" ] && [ ! -f "$D/modelo.stl" ]; then openscad -q -o "$D/modelo.stl" "$D/modelo.scad"; fi
+          for p in modelo cuerpo acento; do   # modelos de una o dos piezas (dos colores)
+            if [ -f "$D/$p.scad" ] && [ ! -f "$D/$p.stl" ]; then openscad -q -o "$D/$p.stl" "$D/$p.scad"; fi
+          done
           python -m agente.en_uso "$SLUG" --tomas --muestras 32
           tar czf tomas.tgz productos/$SLUG/fotos/*.jpg productos/$SLUG/fotos/control.json
 

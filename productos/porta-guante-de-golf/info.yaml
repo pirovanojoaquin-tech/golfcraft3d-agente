@@ -74,3 +74,8 @@ combinaciones:
     acento: blanco
 ficha:
   colores_motivo: "Negro primero: cuelga de la bolsa y combina con todo; el acento verde de la marca se ve sobre el negro."
+tomas:
+- {"nombre": "uso-1", "escena": "mesa", "color": "negro", "angulo": 62, "giro": -28, "margen": 1.0, "params": {"textura": "fondos/madera-clara.jpg", "ancho_textura_mm": 900, "pared": "#1E3A2C", "luces": false, "fstop": 8, "levantar_mm": 2.4, "props": [{"tipo": "guante", "centro": [-14.03, 64.75], "z": 2.4, "solo_dedos": false, "color": "#E9E7E1"}, {"tipo": "pelota", "pos": [-58, -50]}], "encuadrar": ["Guante"]}}
+- {"nombre": "uso-2", "escena": "mesa", "color": "rojo", "angulo": 68, "giro": 22, "margen": 1.0, "params": {"textura": "fondos/madera-oscura.jpg", "ancho_textura_mm": 900, "pared": "#EFE6D8", "luces": false, "fstop": 8, "levantar_mm": 2.4, "props": []}}
+- {"nombre": "uso-3", "escena": "mesa", "color": "azul", "angulo": 55, "giro": 35, "margen": 1.0, "params": {"textura": "fondos/terrazo-claro.jpg", "ancho_textura_mm": 900, "pared": "#1E3A2C", "luces": false, "fstop": 8, "levantar_mm": 2.4, "props": [{"tipo": "guante", "centro": [-14.03, 64.75], "z": 2.4, "solo_dedos": false, "color": "#2A2D33"}, {"tipo": "pelota", "pos": [-66, -44]}], "encuadrar": ["Guante"]}}
+- {"nombre": "colores", "escena": "mesa", "colores": ["negro", "rojo", "azul"], "angulo": 75, "giro": -90, "margen": 1.78, "tam": [1200, 460], "params": {"textura": "fondos/madera-clara.jpg", "ancho_textura_mm": 900, "pared": "#E9DCC7", "luces": false, "fstop": 8, "levantar_mm": 2.4, "props": []}}

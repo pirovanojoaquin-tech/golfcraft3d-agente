@@ -73,3 +73,8 @@ combinaciones:
     inicial: blanco
 ficha:
   colores_motivo: "Negro primero: con la inicial amarilla se lee perfecto y en el green contrasta con el pasto."
+tomas:
+- {"nombre": "uso-1", "escena": "alfombra", "color": "negro", "angulo": 45, "giro": -15, "margen": 1.0, "params": {"textura": "fondos/green-cenital.jpg", "ancho_textura_mm": 600, "ancho_alfombra_mm": 3000, "putter": false, "pelotas_sueltas": [[40, 26]], "desplazar": [0.15, 0.2], "fstop": 5, "encuadre_mm": [8, 6, 10, 95, 75, 30]}}
+- {"nombre": "uso-2", "escena": "mesa", "color": "rojo", "angulo": 62, "giro": 12, "margen": 1.08, "params": {"textura": "fondos/madera-oscura.jpg", "ancho_textura_mm": 700, "luces": false, "fstop": 6, "props": [{"tipo": "pelota", "pos": [-62, 20]}, {"tipo": "tee", "desde": [-38, -44, 5], "hacia": [10, -52, 3]}, {"tipo": "tee", "desde": [40, -34, 5], "hacia": [-8, -64, 3], "color": "#F4F1EA"}], "encuadre_mm": [0, 0, 10, 120, 80, 25]}}
+- {"nombre": "uso-3", "escena": "alfombra", "color": "azul", "angulo": 30, "giro": 24, "margen": 1.02, "params": {"textura": "fondos/hoyo-cenital.jpg", "ancho_textura_mm": 1100, "ancho_alfombra_mm": 3000, "putter": false, "pelotas_sueltas": [[-45, 28]], "desplazar": [-0.2, 0.1], "fstop": 5, "props": [{"tipo": "putter", "talon": [-50, 78, 0], "direccion": [1, 0]}], "encuadre_mm": [-8, 6, 12, 100, 80, 35]}}
+- {"nombre": "colores", "escena": "alfombra", "colores": ["negro", "rojo", "azul"], "angulo": 55, "giro": 0, "margen": 1.0, "tam": [1200, 460], "params": {"textura": "fondos/green-cenital.jpg", "ancho_textura_mm": 600, "ancho_alfombra_mm": 3000, "putter": false, "pelotas_sueltas": [], "desplazar": [0.1, 0.0], "fstop": 8, "encuadre_mm": [0, 0, 5, 150, 60, 20]}}
