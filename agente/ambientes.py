@@ -29,10 +29,10 @@ PISOS = {   # alfombra de putt sobre el piso de una casa
 ALFOMBRA = dict(alto=6, por_cm2=55, ancho=0.8, inclina=0.6, z=-4, oscuro="#2F7A2C", claro="#79B455", silueta=True)
 GREEN = dict(tam=[4000, 4000], alto=4.5, por_cm2=110, ancho=0.6, z=-3, oscuro="#34661F", claro="#8DBB4C", silueta=True)
 LEJOS = dict(tam=[5000, 5000], alto=22, por_cm2=2.5, ancho=3, z=-4, baldosa=300)
-# giro del cielo respecto de la cámara: el sol entra de costado y un poco de atrás de la cámara (de frente lava el
+# giro del cielo para una cámara con giro 0 (a cada toma se le resta su giro): el sol entra de costado y un poco de atrás de la cámara (de frente lava el
 # color y de contraluz lo apaga)
 CANCHAS = {
-    "green": dict(hdri="limpopo_golf_course", hdri_giro=-10, exposicion=0.1),
-    "green-tarde": dict(hdri="limpopo_golf_course", hdri_giro=15, exposicion=0.1),
-    "green-lago": dict(hdri="limpopo_golf_course", hdri_giro=-28, exposicion=0.1),
+    "green": dict(hdri="limpopo_golf_course", hdri_giro=20, exposicion=0.1),
+    "green-tarde": dict(hdri="limpopo_golf_course", hdri_giro=40, exposicion=0.1),
+    "green-lago": dict(hdri="limpopo_golf_course", hdri_giro=5, exposicion=0.1),
 }

@@ -65,7 +65,7 @@ def lejos(toma, params):
     dx, dy = -math.sin(a), math.cos(a)   # hacia donde mira la cámara (giro 0 = mira hacia +y)
     cerca = [round(dx * 1200), round(dy * 1200)]
     params["pasto"][0]["centro"] = cerca
-    params["hdri_giro"] = round((params["hdri_giro"] + toma.get("giro", 30)) % 360)
+    params["hdri_giro"] = round((params["hdri_giro"] - toma.get("giro", 30)) % 360)
     d = 4500 / max(abs(dx), abs(dy))   # pegado al pasto corto, sin encimarse
     c = copy.deepcopy(ambientes.LEJOS)
     c["centro"] = [round(cerca[0] + dx * d), round(cerca[1] + dy * d)]

@@ -444,7 +444,7 @@ para conservar las que tiene: `db` con reglas de escritura solo para editores y 
    - **Todo el catálogo va en `real` (22/12/2026, pedido del dueño).** Los ambientes ya calibrados (luz + mesa, alfombra o
      cancha) están en `agente/ambientes.py`: copialos de ahí, no inventes exposiciones. `python -m agente.realista <slug>`
      pasa tomas viejas de `mesa` y `alfombra` a `real` sin tocar pose, color ni utilería y rota los ambientes. En la cancha
-     el sol entra de atrás de la cámara (`hdri_giro` = giro de la cámara + el del ambiente). `pared` y `pileta` aceptan
+     el sol entra de atrás de la cámara (`hdri_giro` = el del ambiente − el giro de la cámara). `pared` y `pileta` aceptan
      `hdri` y `exposicion`. Mirá siempre una vista previa antes del render final.
 7. **Las tomas salen de la ficha** (ver "Entender el producto antes de hacer nada"): cada toma de `info.yaml > tomas`
    es una de las `escenas` de la ficha y ninguna cae en sus `errores_a_evitar` (`en_uso.py` los muestra al renderizar

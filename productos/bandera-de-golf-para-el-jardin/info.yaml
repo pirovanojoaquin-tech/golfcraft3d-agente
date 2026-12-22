@@ -162,7 +162,7 @@ tomas:
   escena: real
   params:
     hdri: limpopo_golf_course
-    hdri_giro: 315
+    hdri_giro: 75
     exposicion: 0.1
     pasto:
     - tam:
@@ -203,7 +203,7 @@ tomas:
   escena: real
   params:
     hdri: limpopo_golf_course
-    hdri_giro: 165
+    hdri_giro: 215
     exposicion: 0.1
     pasto:
     - tam:

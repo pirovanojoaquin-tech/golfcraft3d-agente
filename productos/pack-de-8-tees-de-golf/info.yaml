@@ -77,7 +77,7 @@ tomas:
   margen: 1.25
   params:
     hdri: limpopo_golf_course
-    hdri_giro: 335
+    hdri_giro: 35
     exposicion: 0.1
     pasto:
     - tam:
