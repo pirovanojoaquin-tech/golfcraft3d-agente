@@ -416,6 +416,17 @@ para conservar las que tiene: `db` con reglas de escritura solo para editores y 
    presenta la tienda en la sección "Carpi presenta" (`img/carpi/presenta.webp`).
 6. **Control como cliente** antes de cerrar: hoja de contactos de cada día y `python -m agente.grilla <último día>`.
    Si en 2 segundos no se entiende qué es y para qué sirve, o el producto no se ve claro, rehacé la toma.
+6 bis. **Control de fotos (22/12/2026, pedido del dueño: no más fotos deformadas ni quemadas).**
+   - Causa del error: con Blender 4.1 o más nuevo `use_auto_smooth` no existe y los planos salían "inflados"; además la
+     luz de las escenas quemaba los blancos. `render.py` ya marca las aristas en todas las versiones, corta si el
+     producto sale deformado (`controlar_sombreado`) y mide la luz antes de sacar la foto (`exponer`).
+   - `agente/control_fotos.py` revisa cada foto antes de guardarla y la sella en `fotos/control.json`. Sin sello, la
+     web no la muestra y `planificar.py` no la usa. No se edita el sello a mano: se rehace la foto.
+   - Para ver qué falta: `python -m agente.control_fotos`. Para rehacer: workflow `tomas.yml` (o local con el Blender
+     oficial 4.2.3 y `BLENDER_OIDN=1`). Si un arreglo obliga a rehacer todo, subí `MOTOR`.
+   - **Modelos de terceros armados por nosotros (Colección 40):** compará siempre con la foto real del dueño
+     (`python -m agente.control_fotos --comparar <slug> <foto> <salida.jpg>`): piezas en su lugar, medidas, colores.
+     Recién ahí se anota `fotos_aprobadas: 'AAAA-MM-DD'` en `info.yaml`; sin eso no sale en la web.
 7. **Las tomas salen de la ficha** (ver "Entender el producto antes de hacer nada"): cada toma de `info.yaml > tomas`
    es una de las `escenas` de la ficha y ninguna cae en sus `errores_a_evitar` (`en_uso.py` los muestra al renderizar
    y `planificar.py` avisa si falta la ficha o las tomas).
