@@ -3208,7 +3208,7 @@
     },
     "portatees-con-argolla": {
       "codigo": 56,
-      "estado": "propuesto",
+      "estado": "publicado",
       "pack": 1,
       "categoria": "MLA1358",
       "categoria_nombre": "Otros",
@@ -3256,7 +3256,11 @@
       ],
       "referencia": null,
       "envio_estimado": [],
-      "fecha": "2026-12-22"
+      "fecha": "2026-12-22",
+      "sha_fotos": "2d86189a11d241ad30b2b39c05e69256d8aa3080",
+      "item_id": "MLA2424655165",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-2424655165-porta-tees-golf-con-argolla-bolsa-organizador-largo-_JM",
+      "status_ml": "paused"
     }
   }
 }
