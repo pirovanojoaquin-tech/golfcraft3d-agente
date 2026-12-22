@@ -197,7 +197,7 @@ tomas:
   params:
     hdri: lythwood_room
     hdri_color: 0.5
-    exposicion: -0.15
+    exposicion: -0.55
     madera: wood_floor
     madera_mm: 1000
     madera_brillo: 1.1
