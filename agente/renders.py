@@ -16,6 +16,7 @@ import subprocess
 
 import yaml
 
+from . import control_fotos
 from .calendario import RAIZ
 from .makerworld import modelo_de_pieza
 from .preparar import CONFIG, DESCARGAS, a_stl, acentos_arg, descargar, formato_tiempo, laminar, link_descarga
@@ -100,6 +101,7 @@ def main():
     render(stl, salida / "detalle.png", principal, 70, 15, a.muestras)
     for c in colores:
         render(stl, salida / f"{c}.png", c, 30, 35, a.muestras)
+    control_fotos.sellar_carpeta(salida)
 
     if info.get("origen") == "makerworld" and not info.get("gramos_verificados"):
         # los gramos de la propuesta salieron del perfil de MakerWorld: se recalculan con nuestro perfil

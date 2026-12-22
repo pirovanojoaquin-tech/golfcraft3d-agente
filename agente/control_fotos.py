@@ -83,6 +83,17 @@ def problema(ruta):
     return None
 
 
+def sellar_carpeta(carpeta):
+    """Sello de los renders de catálogo (fotos/png) y del giro: con qué motor se hicieron."""
+    (Path(carpeta) / "motor.json").write_text(json.dumps({"motor": MOTOR}) + "\n", encoding="utf-8")
+
+
+def carpeta_vieja(carpeta):
+    """True si los renders de esa carpeta son de antes del arreglo del 22/12/2026 (salían "derretidos")."""
+    f = Path(carpeta) / "motor.json"
+    return not f.exists() or json.loads(f.read_text(encoding="utf-8")).get("motor", 0) < MOTOR
+
+
 def falta_aprobar(info):
     """Modelos armados a mano a partir de archivos de terceros: alguien tiene que comparar las fotos con la foto real
     del producto (piezas en su lugar, medidas, colores) y anotar `fotos_aprobadas: 'AAAA-MM-DD'` en info.yaml."""

@@ -17,6 +17,7 @@ import math
 import yaml
 from PIL import Image, ImageDraw
 
+from . import control_fotos
 from .disenio import RAIZ, fuente, recortar
 
 TAM = 1200
@@ -147,6 +148,10 @@ def generar(slug, pack=1, carpeta_salida="ml"):
     info = yaml.safe_load((carpeta / "info.yaml").read_text(encoding="utf-8"))
     png = carpeta / "fotos" / "png"
     salida = carpeta / "fotos" / carpeta_salida
+    # los modelos con permiso se renderizan fuera de renders.yml: sin sello, pueden ser los deformados del 21/12/2026
+    if str(info.get("coleccion") or "").startswith("golf-con-permiso") and control_fotos.carpeta_vieja(png):
+        raise SystemExit(f"{slug}: los renders de catálogo son de antes del arreglo; rehacelos (agente.renders) antes de "
+                         "armar las fotos de Mercado Libre")
     principal = (info.get("colores") or ["verde"])[0]
     lista = info.get("colores_png") or [principal]
     rutas = [guardar(portada(png / f"{principal}.png", pack), salida / "1-portada.jpg")]

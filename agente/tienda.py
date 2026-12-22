@@ -180,7 +180,8 @@ def productos(salida, previa=False):
             modelo = f"3d/{slug}.glb"
         # giro de 360° pre-renderizado (Colección Golf, 18/12/2026): cuadros webp del color principal, sin GLB
         giro, giro_color = 0, None
-        if not modelo and info.get("giro_dir") and (RAIZ / info["giro_dir"]).exists():
+        # solo giros hechos con el render arreglado (los de antes del 22/12/2026 deformaban el producto)
+        if not modelo and info.get("giro_dir") and not control_fotos.carpeta_vieja(RAIZ / info["giro_dir"]):
             sub = next((d for d in sorted((RAIZ / info["giro_dir"]).iterdir()) if d.is_dir()), None)
             cuadros = sorted(sub.glob("*.webp")) if sub else []
             if cuadros:
