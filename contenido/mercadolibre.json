@@ -2371,7 +2371,7 @@
     },
     "base-de-tee-para-pasto-sintetico-x3": {
       "codigo": 41,
-      "estado": "propuesto",
+      "estado": "publicado",
       "pack": 1,
       "categoria": "MLA412580",
       "categoria_nombre": "Golf > Tees",
@@ -2419,7 +2419,11 @@
       ],
       "referencia": null,
       "envio_estimado": [],
-      "fecha": "2026-12-22"
+      "fecha": "2026-12-22",
+      "sha_fotos": "b49dc6249a8acb9895e2dc5942078515ced87d51",
+      "item_id": "MLA2424637703",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-2424637703-base-para-tee-golf-alfombra-pasto-sintetico-simulador-x3-rojo-_JM",
+      "status_ml": "paused"
     }
   }
 }
