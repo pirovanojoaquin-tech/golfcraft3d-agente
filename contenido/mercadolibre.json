@@ -2821,7 +2821,7 @@
     },
     "portautiles-pelota-de-golf": {
       "codigo": 49,
-      "estado": "propuesto",
+      "estado": "publicado",
       "pack": 1,
       "categoria": "MLA388338",
       "categoria_nombre": "Librería > Comercial y Oficina > Organización de Escritorio > Organizadores de Escritorio",
@@ -2870,9 +2870,12 @@
       "referencia": null,
       "envio_estimado": [],
       "fecha": "2026-12-22",
-      "sha_fotos": "731ca4fec8bc2ce8dac9f6196a3d056767375c14",
+      "sha_fotos": "31c070c2c103055743d6fae6be69c2324b564e73",
       "intentos": 1,
-      "desde": 1797918739
+      "desde": 1797918739,
+      "item_id": "MLA2424670825",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-2424670825-portalapices-organizador-pelota-de-golf-escritorio-regalo-_JM",
+      "status_ml": "paused"
     },
     "portautiles-bolsa-de-golf-grande": {
       "codigo": 50,
