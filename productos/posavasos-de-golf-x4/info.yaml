@@ -1,0 +1,193 @@
+nombre: Posavasos de golf x4
+descripcion: Juego de 4 posavasos de 10 cm con una pelota de golf en relieve. Para la mesa del quincho, el bar o la oficina;
+  buen regalo para el 19° hoyo de casa. Diseño original de PENDIENTE, con permiso.
+personalizable: Color a elección (10 colores de PLA)
+precio: 11300
+gramos: 81.6
+tiempo: 2 h 08 min
+colores:
+- negro
+- blanco
+- rojo
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso-40
+diseno: posavasos-de-golf-x4
+autor: PENDIENTE
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+mencion: Diseño original de PENDIENTE, con permiso.
+sin_3d: true
+printables_id: null
+url: null
+carpeta_zip: 02 - Posavasos Green
+piezas:
+- archivo: posavasos.stl
+  ruta: disenos/posavasos-de-golf-x4/modelo-privado/vista.stl
+  gramos: 81.6
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 02 - Posavasos Green.stl
+modelo_vista: disenos/posavasos-de-golf-x4/modelo-privado/vista.stl
+piezas_nota: vista.stl = los 4 posavasos del juego (para las fotos). Gramos y tiempo del juego de 4.
+armado: 4 piezas iguales (juego de 4).
+escala: null
+reel: false
+ml_titulo: Posavasos Golf X4 Pelota En Relieve Regalo Golfista Quincho
+problema: En el 19° hoyo de casa o en el quincho, los vasos y las latas frías mojan la mesa y dejan marcas.
+palabra: 19°
+categoria: regalo
+ficha:
+  que_es: Un juego de 4 posavasos redondos con una pelota de golf en relieve.
+  para_que_sirve: Que los vasos y las latas no marquen la mesa, con un detalle golfero; regalo para el quincho o la oficina.
+  como_se_usa:
+  - Se reparten en la mesa.
+  - Se apoya el vaso o la lata arriba.
+  donde_y_cuando: En la mesa del quincho, el bar de casa o la oficina, sobre todo en verano.
+  escenas:
+  - Mesa de madera con una lata arriba de un posavasos y los otros 3 al lado.
+  - 'De arriba: los 4 posavasos con la pelota en relieve.'
+  - Detalle de uno con la lata, de cerca.
+  errores_a_evitar:
+  - Mostrarlos en el green o en el pasto.
+  - La lata flotando o atravesando el posavasos.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Con la lata arriba se entiende.
+  publico: Regalo para golfistas; quinchos y bares.
+  ocasion: Verano, Navidad, Día del Padre.
+  colores_motivo: 'Negro primero: sobre la madera queda elegante y el relieve se lee; blanco como pelota y rojo para
+    las fiestas.'
+uso_dificil_en_foto: false
+combinaciones:
+- nombre: Elegante
+  colores:
+    posavasos: negro
+- nombre: Pelota
+  colores:
+    posavasos: blanco
+- nombre: Fiestas
+  colores:
+    posavasos: rojo
+portada_carpi:
+  titulo: El 19° hoyo, sin marcas
+  subtitulo: Juego de 4 posavasos
+  etiqueta: Regalo
+  temporada: verano
+listo_para_planificar: true
+espera_autor: true
+estreno_desde: '2027-01-04'
+orden_estreno: 6
+ig_permalink: null
+giro_dir: productos/posavasos-de-golf-x4/fotos/giro
+medidas_mm:
+  largo: 330
+  ancho: 225
+  alto: 4
+colores_png:
+- negro
+- blanco
+- rojo
+- azul
+- verde
+- amarillo
+tomas:
+- nombre: uso-1
+  escena: mesa
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#E6B8A2'
+    luces: false
+    fstop: 3.2
+    props:
+    - tipo: lata
+      pos:
+      - -3
+      - 62.5
+      - 4
+      color: '#C62828'
+    - tipo: pelota
+      pos:
+      - 185
+      - -100
+    encuadre_mm:
+    - 0
+    - 0
+    - 45
+    - 330
+    - 250
+    - 110
+  color: negro
+  angulo: 32
+  giro: 15
+  margen: 1.0
+- nombre: uso-2
+  escena: mesa
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#EFE6D8'
+    luces: true
+    fstop: 4.0
+    props:
+    - tipo: lata
+      pos:
+      - 115
+      - 27.5
+      - 4
+      color: '#1E4FBF'
+  color: blanco
+  angulo: 70
+  giro: 0
+  margen: 1.1
+- nombre: uso-3
+  escena: mesa
+  params:
+    textura: fondos/terrazo-claro.jpg
+    pared: '#7A1F22'
+    luces: true
+    fstop: 6.0
+    props:
+    - tipo: lata
+      pos:
+      - 7
+      - -62.5
+      - 4
+      color: '#F2C200'
+    encuadre_mm:
+    - 7
+    - -62.5
+    - 50
+    - 120
+    - 110
+    - 110
+  color: rojo
+  angulo: 22
+  giro: 10
+  margen: 1.05
+- nombre: colores
+  escena: mesa
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#E9DCC7'
+    luces: false
+    fstop: 3.5
+    props:
+    - tipo: lata
+      pos:
+      - -3
+      - 62.5
+      - 4
+      color: '#C62828'
+    encuadre_mm:
+    - 0
+    - 0
+    - 45
+    - 330
+    - 250
+    - 110
+  colores:
+  - negro
+  - blanco
+  - rojo
+  angulo: 35
+  giro: 15
+  margen: 1.0
