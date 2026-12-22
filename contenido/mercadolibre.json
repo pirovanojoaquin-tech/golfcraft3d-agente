@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 56,
+  "siguiente": 57,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -3205,6 +3205,58 @@
       "item_id": "MLA2424641663",
       "link": "http://articulo.mercadolibre.com.ar/MLA-2424641663-porta-tees-golf-colgante-bolsa-carro-organizador-llavero-_JM",
       "status_ml": "paused"
+    },
+    "portatees-con-argolla": {
+      "codigo": 56,
+      "estado": "propuesto",
+      "pack": 1,
+      "categoria": "MLA1358",
+      "categoria_nombre": "Otros",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 14000,
+          "comision": 4900,
+          "envio": 0,
+          "filamento": 571,
+          "ganancia": 8529
+        },
+        {
+          "pack": 2,
+          "precio": 28000,
+          "comision": 11120,
+          "envio": 0,
+          "filamento": 1142,
+          "ganancia": 15738
+        },
+        {
+          "pack": 3,
+          "precio": 39900,
+          "comision": 6384,
+          "envio": 0,
+          "filamento": 1714,
+          "ganancia": 31802
+        },
+        {
+          "pack": 5,
+          "precio": 63000,
+          "comision": 10080,
+          "envio": 0,
+          "filamento": 2856,
+          "ganancia": 50064
+        },
+        {
+          "pack": 10,
+          "precio": 119000,
+          "comision": 19040,
+          "envio": 0,
+          "filamento": 5712,
+          "ganancia": 94248
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2026-12-22"
     }
   }
 }
