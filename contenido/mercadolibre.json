@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 51,
+  "siguiente": 52,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -2927,6 +2927,58 @@
       "sha_fotos": "de8fd64557fa36c807957dc6fc4ce1f7a459a694",
       "intentos": 1,
       "desde": 1797918855
+    },
+    "portalapices-pelota-con-agujeros": {
+      "codigo": 51,
+      "estado": "propuesto",
+      "pack": 1,
+      "categoria": "MLA388338",
+      "categoria_nombre": "Librería > Comercial y Oficina > Organización de Escritorio > Organizadores de Escritorio",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 37000,
+          "comision": 5550,
+          "envio": 0,
+          "filamento": 4814,
+          "ganancia": 26636
+        },
+        {
+          "pack": 2,
+          "precio": 74000,
+          "comision": 11100,
+          "envio": 0,
+          "filamento": 9629,
+          "ganancia": 53271
+        },
+        {
+          "pack": 3,
+          "precio": 105500,
+          "comision": 15825,
+          "envio": 0,
+          "filamento": 14443,
+          "ganancia": 75232
+        },
+        {
+          "pack": 5,
+          "precio": 166500,
+          "comision": 24975,
+          "envio": 0,
+          "filamento": 24072,
+          "ganancia": 117453
+        },
+        {
+          "pack": 10,
+          "precio": 314500,
+          "comision": 47175,
+          "envio": 0,
+          "filamento": 48144,
+          "ganancia": 219181
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2026-12-22"
     }
   }
 }
