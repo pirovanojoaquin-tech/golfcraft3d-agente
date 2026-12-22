@@ -2762,7 +2762,7 @@
     },
     "cesto-pelota-de-golf-grande": {
       "codigo": 48,
-      "estado": "propuesto",
+      "estado": "publicado",
       "pack": 1,
       "categoria": "MLA121951",
       "categoria_nombre": "Bazar y Cocina > Almacenamiento y Organización > Cestos de Residuos",
@@ -2810,7 +2810,11 @@
       ],
       "referencia": null,
       "envio_estimado": [],
-      "fecha": "2026-12-22"
+      "fecha": "2026-12-22",
+      "sha_fotos": "3adfaa3e2e5bb309a040f9e4190183948e2cc1c1",
+      "item_id": "MLA2424640233",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-2424640233-cesto-tacho-pelota-de-golf-grande-oficina-regalo-golfista-blanco-_JM",
+      "status_ml": "paused"
     }
   }
 }
