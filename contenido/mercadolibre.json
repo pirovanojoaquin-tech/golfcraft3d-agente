@@ -2873,7 +2873,7 @@
     },
     "portautiles-bolsa-de-golf-grande": {
       "codigo": 50,
-      "estado": "propuesto",
+      "estado": "error",
       "pack": 1,
       "categoria": "MLA388338",
       "categoria_nombre": "Librería > Comercial y Oficina > Organización de Escritorio > Organizadores de Escritorio",
@@ -2923,7 +2923,10 @@
       "envio_estimado": [
         3
       ],
-      "fecha": "2026-12-22"
+      "fecha": "2026-12-22",
+      "sha_fotos": "de8fd64557fa36c807957dc6fc4ce1f7a459a694",
+      "intentos": 1,
+      "desde": 1797918855
     }
   }
 }
