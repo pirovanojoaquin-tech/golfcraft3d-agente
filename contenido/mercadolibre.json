@@ -3107,7 +3107,7 @@
     },
     "pelota-de-golf-articulada": {
       "codigo": 54,
-      "estado": "propuesto",
+      "estado": "publicado",
       "pack": 1,
       "categoria": "MLA455181",
       "categoria_nombre": "Adornos y Decoración del Hogar > Figuras Decorativas > Otros",
@@ -3156,9 +3156,12 @@
       "referencia": null,
       "envio_estimado": [],
       "fecha": "2026-12-22",
-      "sha_fotos": "d231721c724f30dc02b1d11906273b40799d32a7",
+      "sha_fotos": "a7d5965eb122bf7969982bc9fc63e8a8efd62a00",
       "intentos": 1,
-      "desde": 1797919360
+      "desde": 1797919360,
+      "item_id": "MLA2424632665",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-2424632665-figura-pelota-de-golf-articulada-decoracion-escritorio-regal-blanco-_JM",
+      "status_ml": "paused"
     },
     "portatees-colgante": {
       "codigo": 55,
