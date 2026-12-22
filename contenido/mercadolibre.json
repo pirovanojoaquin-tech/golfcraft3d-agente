@@ -3264,7 +3264,7 @@
     },
     "tee-calado-para-alfombra-x3": {
       "codigo": 57,
-      "estado": "propuesto",
+      "estado": "publicado",
       "pack": 1,
       "categoria": "MLA412580",
       "categoria_nombre": "Golf > Tees",
@@ -3312,7 +3312,11 @@
       ],
       "referencia": null,
       "envio_estimado": [],
-      "fecha": "2026-12-22"
+      "fecha": "2026-12-22",
+      "sha_fotos": "2e9984820697f926e8c7d1b2af38d535da1d1c96",
+      "item_id": "MLA2424694021",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-2424694021-tee-golf-simulador-alfombra-pasto-sintetico-base-x3-rojo-_JM",
+      "status_ml": "paused"
     }
   }
 }
