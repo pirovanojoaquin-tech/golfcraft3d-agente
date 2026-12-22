@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 46,
+  "siguiente": 47,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -2648,6 +2648,58 @@
       "item_id": "MLA2424600993",
       "link": "http://articulo.mercadolibre.com.ar/MLA-2424600993-marcador-pelota-golf-con-contador-de-golpes-clip-gorra-viser-_JM",
       "status_ml": "paused"
+    },
+    "hoyo-de-practica-con-bandera": {
+      "codigo": 46,
+      "estado": "propuesto",
+      "pack": 1,
+      "categoria": "MLA1358",
+      "categoria_nombre": "Otros",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 55400,
+          "comision": 8864,
+          "envio": 0,
+          "filamento": 7402,
+          "ganancia": 39134
+        },
+        {
+          "pack": 2,
+          "precio": 110800,
+          "comision": 17728,
+          "envio": 0,
+          "filamento": 14804,
+          "ganancia": 78268
+        },
+        {
+          "pack": 3,
+          "precio": 157900,
+          "comision": 25264,
+          "envio": 0,
+          "filamento": 22205,
+          "ganancia": 110431
+        },
+        {
+          "pack": 5,
+          "precio": 249300,
+          "comision": 39888,
+          "envio": 0,
+          "filamento": 37009,
+          "ganancia": 172403
+        },
+        {
+          "pack": 10,
+          "precio": 470900,
+          "comision": 75344,
+          "envio": 0,
+          "filamento": 74018,
+          "ganancia": 321538
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2026-12-22"
     }
   }
 }
