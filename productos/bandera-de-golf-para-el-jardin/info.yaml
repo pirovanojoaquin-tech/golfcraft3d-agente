@@ -105,3 +105,4 @@ modelo_vista: disenos/bandera-de-golf-para-el-jardin/modelo-privado/vista.stl
 piezas_nota: vista.stl = bandera arriba; mastil-vista.stl = los 4 tramos parados y encastrados. Los gramos son de las
   piezas tal como se imprimen.
 tomas_bandera_levantar: -40
+en_preparacion: true

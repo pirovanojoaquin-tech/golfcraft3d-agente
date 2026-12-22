@@ -1,0 +1,201 @@
+nombre: Marcador de gorra con contador de golpes
+descripcion: Marcador de bola de 3 × 3 cm con una rueda numerada que cuenta los golpes del hoyo y muescas para arreglar
+  piques, más un clip para llevarlo en la visera de la gorra. Diseño de un autor independiente, con su permiso.
+personalizable: Color del marcador a elección; rueda en blanco y clip en gris
+precio: 7000
+gramos: 9.7
+tiempo: 0 h 29 min
+colores:
+- negro
+- azul
+- rojo
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso-40
+diseno: marcador-de-gorra-con-contador
+autor: PENDIENTE
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+mencion: Diseño de un autor independiente, con su permiso.
+sin_3d: true
+printables_id: null
+url: null
+carpeta_zip: 04 - Marcador con contador de golpes
+piezas:
+- archivo: dorso.stl
+  ruta: disenos/marcador-de-gorra-con-contador/modelo-privado/vista.stl
+  gramos: 2.2
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 04 - Marcador con contador de golpes/05
+    - Dorso.stl
+- archivo: frente.stl
+  ruta: disenos/marcador-de-gorra-con-contador/modelo-privado/vista.stl
+  gramos: 1.3
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 04 - Marcador con contador de golpes/03
+    - Frente.stl
+- archivo: rueda.stl
+  ruta: disenos/marcador-de-gorra-con-contador/modelo-privado/rueda-vista.stl
+  gramos: 0.9
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 04 - Marcador con contador de golpes/04
+    - Rueda numerada.stl
+  color: blanco
+- archivo: clip.stl
+  ruta: disenos/marcador-de-gorra-con-contador/modelo-privado/clip-vista.stl
+  gramos: 5.2
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 04 - Marcador con contador de golpes/02
+    - Clip.stl
+  color: gris
+- archivo: resorte.stl
+  ruta: disenos/marcador-de-gorra-con-contador/modelo-privado/resorte.stl
+  gramos: 0.1
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 04 - Marcador con contador de golpes/01
+    - Resorte.stl
+modelo_vista: disenos/marcador-de-gorra-con-contador/modelo-privado/vista.stl
+piezas_nota: vista.stl = dorso + frente armados; rueda-vista.stl = la rueda numerada en su lugar; clip-vista.stl = el
+  clip de gorra al lado. Armado tomado de la foto del post del dueño. Los gramos son de las piezas tal como se imprimen.
+armado: '5 piezas: dorso, frente, rueda numerada y resorte (el contador) y el clip para la gorra.'
+escala: null
+reel: false
+ml_titulo: Marcador Pelota Golf Con Contador De Golpes Clip Gorra Visera
+problema: Perder la cuenta de los golpes en un hoyo largo y buscar el marcador en el bolsillo cada vez que llegás al
+  green.
+palabra: MARCÁ
+categoria: accesorio
+ficha:
+  que_es: Un marcador de bola con un contador de golpes de rueda, que se lleva enganchado en la visera de la gorra con
+    un clip.
+  para_que_sirve: Tener el marcador siempre a mano en la gorra y llevar la cuenta de los golpes del hoyo girando la rueda.
+  como_se_usa:
+  - Se engancha el clip en la visera de la gorra y el marcador en el clip.
+  - 'En cada golpe se gira la rueda: el número aparece en la ventanita.'
+  - En el green se saca el marcador, se marca la bola y se vuelve a poner en la gorra.
+  donde_y_cuando: En la cancha, en la visera de la gorra; en el green al marcar la bola.
+  escenas:
+  - Sobre el green al lado de la pelota, con el número en la ventanita.
+  - De cerca, el marcador y el clip juntos sobre el pasto.
+  - Sobre una mesa con la pelota y tees, después de jugar.
+  errores_a_evitar:
+  - Rueda flotando fuera del marcador.
+  - Marcador verde sobre el pasto.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Marcador con el número a la vista al lado de la bola.
+  publico: Golfista habitual; regalo chico.
+  ocasion: Todo el año.
+  colores_motivo: 'Negro primero: contrasta con el pasto y la rueda blanca se lee; azul y rojo para encontrarlo fácil.'
+uso_dificil_en_foto: false
+combinaciones:
+- nombre: Clásico
+  colores:
+    marcador: negro
+    rueda: blanco
+    clip: gris
+- nombre: Azul
+  colores:
+    marcador: azul
+    rueda: blanco
+    clip: gris
+- nombre: Rojo
+  colores:
+    marcador: rojo
+    rueda: blanco
+    clip: gris
+portada_carpi:
+  titulo: Marcá y contá
+  subtitulo: Marcador con contador
+  etiqueta: Green
+  temporada: verano
+listo_para_planificar: true
+espera_autor: true
+estreno_desde: '2027-01-04'
+orden_estreno: 8
+ig_permalink: https://www.instagram.com/p/DcO41NZGlBL/
+giro_dir: productos/marcador-de-gorra-con-contador/fotos/giro
+medidas_mm:
+  largo: 77
+  ancho: 33
+  alto: 10
+colores_png:
+- negro
+- azul
+- rojo
+- blanco
+- verde
+- amarillo
+tomas:
+- nombre: uso-1
+  escena: alfombra
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_alfombra_mm: 3000
+    putter: false
+    horizonte: true
+    cielo:
+    - 0.62
+    - 0.8
+    - 1.0
+    pelotas_sueltas:
+    - - -45
+      - 15
+    fstop: 3.2
+  color: negro
+  angulo: 30
+  giro: 20
+  margen: 1.3
+- nombre: uso-2
+  escena: alfombra
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_alfombra_mm: 3000
+    putter: false
+    pelotas_sueltas:
+    - - -50
+      - 40
+    fstop: 2.8
+  color: azul
+  angulo: 50
+  giro: 200
+  margen: 1.15
+- nombre: uso-3
+  escena: mesa
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#E9DCC7'
+    luces: false
+    fstop: 3.0
+    props:
+    - tipo: pelota
+      pos:
+      - -55
+      - 30
+    - tipo: tee
+      desde:
+      - -30
+      - -45
+      - 5
+      hacia:
+      - 10
+      - -60
+      - 5
+  color: rojo
+  angulo: 35
+  giro: 15
+  margen: 1.4
+- nombre: colores
+  escena: alfombra
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_alfombra_mm: 3000
+    putter: false
+    pelotas_sueltas:
+    - - -45
+      - 15
+    fstop: 3.2
+  colores:
+  - negro
+  - azul
+  - rojo
+  angulo: 32
+  giro: 20
+  margen: 1.3
+en_preparacion: true

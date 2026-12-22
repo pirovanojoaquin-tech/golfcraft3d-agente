@@ -1,0 +1,222 @@
+nombre: Guía de salida para putt ajustable
+descripcion: 'Placa de 25 × 21 cm con un riel en U y 4 perillas: la bola sale por el canal y te muestra si el putter
+  la empuja derecho a la línea. Se apoya sobre la alfombra o el green de práctica. Diseño de un autor independiente,
+  con su permiso.'
+personalizable: Color de la placa a elección; riel y perillas en negro
+precio: 16100
+gramos: 121.3
+tiempo: 3 h 33 min
+colores:
+- blanco
+- gris
+- amarillo
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso-40
+diseno: guia-de-salida-para-putt
+autor: PENDIENTE
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+mencion: Diseño de un autor independiente, con su permiso.
+sin_3d: true
+printables_id: null
+url: null
+carpeta_zip: 14 - Guía de salida para putt
+piezas:
+- archivo: placa.stl
+  ruta: disenos/guia-de-salida-para-putt/modelo-privado/vista.stl
+  gramos: 81.6
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 14 - Guía de salida para putt/04
+    - Placa.stl
+- archivo: guia.stl
+  ruta: disenos/guia-de-salida-para-putt/modelo-privado/guia-vista.stl
+  gramos: 21.5
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 14 - Guía de salida para putt/02
+    - Guía.stl
+  color: negro
+- archivo: perillas.stl
+  ruta: disenos/guia-de-salida-para-putt/modelo-privado/perillas-vista.stl
+  gramos: 6.4
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 14 - Guía de salida para putt/01
+    - Perilla grande A.stl
+  color: negro
+- archivo: perilla-grande-b.stl
+  ruta: disenos/guia-de-salida-para-putt/modelo-privado/perilla-grande-b.stl
+  gramos: 6.4
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 14 - Guía de salida para putt/03
+    - Perilla grande B.stl
+- archivo: perilla-chica-a.stl
+  ruta: disenos/guia-de-salida-para-putt/modelo-privado/perilla-chica-a.stl
+  gramos: 2.5
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 14 - Guía de salida para putt/05
+    - Perilla chica A.stl
+- archivo: perilla-chica-b.stl
+  ruta: disenos/guia-de-salida-para-putt/modelo-privado/perilla-chica-b.stl
+  gramos: 2.5
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 14 - Guía de salida para putt/06
+    - Perilla chica B.stl
+- archivo: separador-a.stl
+  ruta: disenos/guia-de-salida-para-putt/modelo-privado/separador-a.stl
+  gramos: 0.1
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 14 - Guía de salida para putt/07
+    - Separador A.stl
+- archivo: separador-b.stl
+  ruta: disenos/guia-de-salida-para-putt/modelo-privado/separador-b.stl
+  gramos: 0.1
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 14 - Guía de salida para putt/08
+    - Separador B.stl
+- archivo: separador-c.stl
+  ruta: disenos/guia-de-salida-para-putt/modelo-privado/separador-c.stl
+  gramos: 0.1
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 14 - Guía de salida para putt/09
+    - Separador C.stl
+- archivo: separador-d.stl
+  ruta: disenos/guia-de-salida-para-putt/modelo-privado/separador-d.stl
+  gramos: 0.1
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 14 - Guía de salida para putt/10
+    - Separador D.stl
+modelo_vista: disenos/guia-de-salida-para-putt/modelo-privado/vista.stl
+piezas_nota: vista.stl = placa; guia-vista.stl = riel y separadores en su lugar (los agujeros del riel coinciden con
+  los de la placa); perillas-vista.stl = las 4 perillas arriba. Armado tomado de la foto del post del dueño. Los gramos
+  son de las 10 piezas tal como se imprimen.
+armado: '10 piezas: placa, riel en U, 4 perillas (2 grandes y 2 chicas) y 4 separadores.'
+escala: null
+reel: false
+ml_titulo: Entrenador Putt Golf Guia Linea De Salida Placa Riel Ajustable
+problema: La bola sale torcida en los putts cortos y no te das cuenta si es la cara del putter o el recorrido.
+palabra: LÍNEA
+categoria: entrenamiento
+ficha:
+  que_es: Una placa de práctica de putt con un riel en U que marca la línea de salida de la bola.
+  para_que_sirve: 'Entrenar la salida derecha de la bola en los putts: si el putter va torcido, la bola toca el riel.
+    Para el que practica putt en casa o en el green de práctica.'
+  como_se_usa:
+  - Se apoya la placa sobre la alfombra o el green, apuntando al hoyo.
+  - Se pone la bola al principio del riel.
+  - 'Se pega el putt: la bola tiene que salir por el canal sin tocar los lados.'
+  donde_y_cuando: En la alfombra de putt de casa o el green de práctica, antes de jugar.
+  escenas:
+  - Sobre la alfombra de putt con la bola al principio del riel y el putter detrás.
+  - De cerca, la bola en el canal entre las perillas.
+  - Desde atrás, apuntando a la bola, con otra pelota más adelante.
+  errores_a_evitar:
+  - Bola flotando arriba del riel.
+  - Placa verde sobre el pasto.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Con la bola en el canal y el putter atrás se entiende.
+  publico: Golfista que entrena putt.
+  ocasion: Todo el año; Día del Padre.
+  colores_motivo: 'Blanco primero: sobre la alfombra verde se ve y el riel negro marca la línea; gris como en el post
+    del dueño.'
+uso_dificil_en_foto: false
+combinaciones:
+- nombre: Clásico
+  colores:
+    placa: blanco
+    riel y perillas: negro
+- nombre: Gris
+  colores:
+    placa: gris
+    riel y perillas: negro
+- nombre: Alta visibilidad
+  colores:
+    placa: amarillo
+    riel y perillas: negro
+portada_carpi:
+  titulo: Que salga derecha
+  subtitulo: Guía de salida para putt
+  etiqueta: Putt
+  temporada: verano
+listo_para_planificar: true
+espera_autor: true
+estreno_desde: '2027-01-04'
+orden_estreno: 9
+ig_permalink: https://www.instagram.com/p/DblzuVCmld9/
+giro_dir: productos/guia-de-salida-para-putt/fotos/giro
+medidas_mm:
+  largo: 253
+  ancho: 210
+  alto: 31
+colores_png:
+- blanco
+- gris
+- amarillo
+- negro
+- rojo
+- azul
+tomas:
+- nombre: uso-1
+  escena: alfombra
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    piso: fondos/madera-clara.jpg
+    ancho_alfombra_mm: 650
+    putter: &id001
+    - 150
+    - 0
+    pelotas_sueltas: &id002
+    - - 95
+      - 0
+      - 5
+    fstop: 3.5
+  color: blanco
+  angulo: 30
+  giro: 150
+  margen: 1.25
+- nombre: uso-2
+  escena: alfombra
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    piso: fondos/madera-clara.jpg
+    ancho_alfombra_mm: 650
+    putter: *id001
+    pelotas_sueltas: *id002
+    fstop: 2.8
+    encuadre_mm:
+    - 60
+    - 0
+    - 15
+    - 110
+    - 90
+    - 40
+  color: gris
+  angulo: 40
+  giro: 200
+  margen: 1.0
+- nombre: uso-3
+  escena: alfombra
+  params:
+    textura: fondos/hoyo-cenital.jpg
+    piso: fondos/madera-oscura.jpg
+    ancho_alfombra_mm: 650
+    putter: *id001
+    pelotas_sueltas:
+    - - 95
+      - 0
+      - 5
+    - - -260
+      - 30
+    fstop: 3.5
+  color: amarillo
+  angulo: 22
+  giro: 95
+  margen: 1.3
+- nombre: colores
+  escena: alfombra
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    piso: fondos/madera-clara.jpg
+    ancho_alfombra_mm: 650
+    putter: *id001
+    pelotas_sueltas: *id002
+    fstop: 3.5
+  colores:
+  - blanco
+  - gris
+  - amarillo
+  angulo: 30
+  giro: 150
+  margen: 1.25
+en_preparacion: true

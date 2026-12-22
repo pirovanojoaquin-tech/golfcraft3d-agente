@@ -146,6 +146,8 @@ def productos(salida, previa=False):
         if slug not in ya_salieron and p.get("estado") != "publicado" and not (info.get("ig_permalink")
                 or info.get("en_web")) and not previa:
             continue  # todavía no se estrenó en Instagram
+        if info.get("en_preparacion"):
+            continue  # el agente todavía está haciendo sus fotos en uso (Colección 40, 22/12/2026)
         if info.get("descartado"):
             continue  # el dueño lo dio de baja (info.yaml > descartado: {fecha, motivo})
         colores = [c for c in (info.get("colores_png") or []) if (png / f"{c}.png").exists()]
