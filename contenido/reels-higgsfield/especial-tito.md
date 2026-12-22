@@ -57,3 +57,11 @@ Falta reemplazar `<TITO>` por el job_id de la versión que elija el dueño.
 - **A:** Tito 5,2-7,6; Carpi 8,3-12,1.
 - **B:** entrenamiento 0,6-6,7; accesorios 7,5-10,9; decoración 11,7-14,2; Tito 15,0-15,7; Carpi 16,4-19,8.
 - **C:** Tito 3,1-4,0; Carpi 6,1-8,3.
+
+## Cambios del dueño (22/12/2026)
+
+- El golpe de Tito del video A se veía sin palo ("todo es invisible"): se reemplazó el principio por `tito-golpe.mp4`
+  (imagen `tito-golpe.jpg` hecha en Magnific gratis y animada en Higgsfield con MAGI-2, 4 s, los 10 créditos de prueba).
+  Después sigue el primer plano de Tito con el pasto en la visera (video A desde 1,25 s).
+- Música distinta («Sneaky Snitch») y más baja: `MUSICA_DB` pasó de -20 a -27 dB para todos los reels nuevos.
+- **Regla:** en cada golpe se tienen que ver el palo y la bola; ningún reel especial sale sin que el dueño lo apruebe.

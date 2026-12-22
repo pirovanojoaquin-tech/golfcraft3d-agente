@@ -1,446 +1,446 @@
 [
  {
   "text": "¡Otra",
-  "start": 4.4,
-  "end": 4.72,
+  "start": 6.05,
+  "end": 6.37,
   "type": "word"
  },
  {
   "text": "vez!",
-  "start": 4.72,
-  "end": 4.84,
+  "start": 6.37,
+  "end": 6.49,
   "type": "word"
  },
  {
   "text": "Carpi,",
-  "start": 4.96,
-  "end": 5.28,
+  "start": 6.61,
+  "end": 6.93,
   "type": "word"
  },
  {
   "text": "¿cómo",
-  "start": 5.74,
-  "end": 5.88,
+  "start": 7.39,
+  "end": 7.53,
   "type": "word"
  },
  {
   "text": "hacés",
-  "start": 5.88,
-  "end": 6.1,
+  "start": 7.53,
+  "end": 7.75,
   "type": "word"
  },
  {
   "text": "para",
-  "start": 6.1,
-  "end": 6.28,
+  "start": 7.75,
+  "end": 7.93,
   "type": "word"
  },
  {
   "text": "jugar",
-  "start": 6.28,
-  "end": 6.48,
+  "start": 7.93,
+  "end": 8.13,
   "type": "word"
  },
  {
   "text": "así?",
-  "start": 6.48,
-  "end": 6.78,
+  "start": 8.13,
+  "end": 8.43,
   "type": "word"
  },
  {
   "text": "Con",
-  "start": 7.23,
-  "end": 7.41,
+  "start": 8.88,
+  "end": 9.06,
   "type": "word"
  },
  {
   "text": "calma...",
-  "start": 7.41,
-  "end": 8.37,
+  "start": 9.06,
+  "end": 10.02,
   "type": "word"
  },
  {
   "text": "y",
-  "start": 8.37,
-  "end": 8.55,
+  "start": 10.02,
+  "end": 10.2,
   "type": "word"
  },
  {
   "text": "con",
-  "start": 8.55,
-  "end": 8.73,
+  "start": 10.2,
+  "end": 10.38,
   "type": "word"
  },
  {
   "text": "GolfCraft3D.",
-  "start": 8.73,
-  "end": 9.79,
+  "start": 10.38,
+  "end": 11.44,
   "type": "word"
  },
  {
   "text": "Vení,",
-  "start": 10.19,
-  "end": 10.51,
+  "start": 11.84,
+  "end": 12.16,
   "type": "word"
  },
  {
   "text": "te",
-  "start": 10.51,
-  "end": 10.69,
+  "start": 12.16,
+  "end": 12.34,
   "type": "word"
  },
  {
   "text": "muestro.",
-  "start": 10.69,
-  "end": 11.07,
+  "start": 12.34,
+  "end": 12.72,
   "type": "word"
  },
  {
   "text": "Con",
-  "start": 11.13,
-  "end": 11.35,
+  "start": 12.78,
+  "end": 13.0,
   "type": "word"
  },
  {
   "text": "esto",
-  "start": 11.35,
-  "end": 11.55,
+  "start": 13.0,
+  "end": 13.2,
   "type": "word"
  },
  {
   "text": "practico",
-  "start": 11.55,
-  "end": 12.11,
+  "start": 13.2,
+  "end": 13.76,
   "type": "word"
  },
  {
   "text": "el",
-  "start": 12.11,
-  "end": 12.21,
+  "start": 13.76,
+  "end": 13.86,
   "type": "word"
  },
  {
   "text": "plano",
-  "start": 12.21,
-  "end": 12.47,
+  "start": 13.86,
+  "end": 14.12,
   "type": "word"
  },
  {
   "text": "del",
-  "start": 12.47,
-  "end": 12.67,
+  "start": 14.12,
+  "end": 14.32,
   "type": "word"
  },
  {
   "text": "swing.",
-  "start": 12.67,
-  "end": 13.01,
+  "start": 14.32,
+  "end": 14.66,
   "type": "word"
  },
  {
   "text": "Y",
-  "start": 13.63,
-  "end": 13.89,
+  "start": 15.28,
+  "end": 15.54,
   "type": "word"
  },
  {
   "text": "con",
-  "start": 13.89,
-  "end": 14.07,
+  "start": 15.54,
+  "end": 15.72,
   "type": "word"
  },
  {
   "text": "la",
-  "start": 14.07,
-  "end": 14.21,
+  "start": 15.72,
+  "end": 15.86,
   "type": "word"
  },
  {
   "text": "rampa,",
-  "start": 14.21,
-  "end": 14.87,
+  "start": 15.86,
+  "end": 16.52,
   "type": "word"
  },
  {
   "text": "el",
-  "start": 15.05,
-  "end": 15.13,
+  "start": 16.7,
+  "end": 16.78,
   "type": "word"
  },
  {
   "text": "putt",
-  "start": 15.13,
-  "end": 15.49,
+  "start": 16.78,
+  "end": 17.14,
   "type": "word"
  },
  {
   "text": "en",
-  "start": 15.49,
-  "end": 15.57,
+  "start": 17.14,
+  "end": 17.22,
   "type": "word"
  },
  {
   "text": "el",
-  "start": 15.57,
-  "end": 15.69,
+  "start": 17.22,
+  "end": 17.34,
   "type": "word"
  },
  {
   "text": "living:",
-  "start": 15.69,
-  "end": 15.93,
+  "start": 17.34,
+  "end": 17.58,
   "type": "word"
  },
  {
   "text": "la",
-  "start": 16.51,
-  "end": 16.59,
+  "start": 18.16,
+  "end": 18.24,
   "type": "word"
  },
  {
   "text": "bola",
-  "start": 16.59,
-  "end": 16.79,
+  "start": 18.24,
+  "end": 18.44,
   "type": "word"
  },
  {
   "text": "vuelve",
-  "start": 16.79,
-  "end": 17.15,
+  "start": 18.44,
+  "end": 18.8,
   "type": "word"
  },
  {
   "text": "sola.",
-  "start": 17.15,
-  "end": 17.37,
+  "start": 18.8,
+  "end": 19.02,
   "type": "word"
  },
  {
   "text": "Para",
-  "start": 17.93,
-  "end": 18.13,
+  "start": 19.58,
+  "end": 19.78,
   "type": "word"
  },
  {
   "text": "la",
-  "start": 18.13,
-  "end": 18.29,
+  "start": 19.78,
+  "end": 19.94,
   "type": "word"
  },
  {
   "text": "cancha,",
-  "start": 18.29,
-  "end": 18.75,
+  "start": 19.94,
+  "end": 20.4,
   "type": "word"
  },
  {
   "text": "mi",
-  "start": 18.97,
-  "end": 19.11,
+  "start": 20.62,
+  "end": 20.76,
   "type": "word"
  },
  {
   "text": "marcador",
-  "start": 19.11,
-  "end": 19.61,
+  "start": 20.76,
+  "end": 21.26,
   "type": "word"
  },
  {
   "text": "y",
-  "start": 19.61,
-  "end": 19.73,
+  "start": 21.26,
+  "end": 21.38,
   "type": "word"
  },
  {
   "text": "los",
-  "start": 19.73,
-  "end": 19.87,
+  "start": 21.38,
+  "end": 21.52,
   "type": "word"
  },
  {
   "text": "tees,",
-  "start": 19.87,
-  "end": 20.21,
+  "start": 21.52,
+  "end": 21.86,
   "type": "word"
  },
  {
   "text": "siempre",
-  "start": 20.21,
-  "end": 20.73,
+  "start": 21.86,
+  "end": 22.38,
   "type": "word"
  },
  {
   "text": "a",
-  "start": 20.73,
-  "end": 21.01,
+  "start": 22.38,
+  "end": 22.66,
   "type": "word"
  },
  {
   "text": "mano.",
-  "start": 21.01,
-  "end": 21.23,
+  "start": 22.66,
+  "end": 22.88,
   "type": "word"
  },
  {
   "text": "Y",
-  "start": 21.63,
-  "end": 21.83,
+  "start": 23.28,
+  "end": 23.48,
   "type": "word"
  },
  {
   "text": "en",
-  "start": 21.83,
-  "end": 21.95,
+  "start": 23.48,
+  "end": 23.6,
   "type": "word"
  },
  {
   "text": "casa...",
-  "start": 21.95,
-  "end": 22.29,
+  "start": 23.6,
+  "end": 23.94,
   "type": "word"
  },
  {
   "text": "se",
-  "start": 22.29,
-  "end": 22.93,
+  "start": 23.94,
+  "end": 24.58,
   "type": "word"
  },
  {
   "text": "respira",
-  "start": 22.93,
-  "end": 23.43,
-  "type": "word"
- },
- {
-  "text": "golf.",
-  "start": 23.43,
-  "end": 23.67,
-  "type": "word"
- },
- {
-  "text": "¿Y",
-  "start": 24.78,
+  "start": 24.58,
   "end": 25.08,
   "type": "word"
  },
  {
-  "text": "el",
+  "text": "golf.",
   "start": 25.08,
-  "end": 25.16,
+  "end": 25.32,
+  "type": "word"
+ },
+ {
+  "text": "¿Y",
+  "start": 26.43,
+  "end": 26.73,
+  "type": "word"
+ },
+ {
+  "text": "el",
+  "start": 26.73,
+  "end": 26.81,
   "type": "word"
  },
  {
   "text": "hándicap?",
-  "start": 25.16,
-  "end": 25.72,
+  "start": 26.81,
+  "end": 27.37,
   "type": "word"
  },
  {
   "text": "Practico",
-  "start": 25.88,
-  "end": 26.64,
+  "start": 27.53,
+  "end": 28.29,
   "type": "word"
  },
  {
   "text": "un",
-  "start": 26.64,
-  "end": 26.82,
+  "start": 28.29,
+  "end": 28.47,
   "type": "word"
  },
  {
   "text": "rato",
-  "start": 26.82,
-  "end": 27.14,
+  "start": 28.47,
+  "end": 28.79,
   "type": "word"
  },
  {
   "text": "todos",
-  "start": 27.14,
-  "end": 27.36,
+  "start": 28.79,
+  "end": 29.01,
   "type": "word"
  },
  {
   "text": "los",
-  "start": 27.36,
-  "end": 27.62,
+  "start": 29.01,
+  "end": 29.27,
   "type": "word"
  },
  {
   "text": "días...",
-  "start": 27.62,
-  "end": 27.88,
+  "start": 29.27,
+  "end": 29.53,
   "type": "word"
  },
  {
   "text": "y",
-  "start": 27.88,
-  "end": 29.02,
+  "start": 29.53,
+  "end": 30.67,
   "type": "word"
  },
  {
   "text": "va",
-  "start": 29.02,
-  "end": 29.14,
+  "start": 30.67,
+  "end": 30.79,
   "type": "word"
  },
  {
   "text": "bajando.",
-  "start": 29.14,
-  "end": 29.64,
+  "start": 30.79,
+  "end": 31.29,
   "type": "word"
  },
  {
   "text": "¡Entró!",
-  "start": 31.79,
-  "end": 32.49,
+  "start": 33.44,
+  "end": 34.14,
   "type": "word"
  },
  {
   "text": "¡Entró!",
-  "start": 32.49,
-  "end": 32.79,
+  "start": 34.14,
+  "end": 34.44,
   "type": "word"
  },
  {
   "text": "¿Viste?",
-  "start": 34.23,
-  "end": 34.65,
+  "start": 35.88,
+  "end": 36.3,
   "type": "word"
  },
  {
   "text": "El",
-  "start": 35.29,
-  "end": 35.49,
+  "start": 36.94,
+  "end": 37.14,
   "type": "word"
  },
  {
   "text": "swing",
-  "start": 35.49,
-  "end": 35.71,
+  "start": 37.14,
+  "end": 37.36,
   "type": "word"
  },
  {
   "text": "se",
-  "start": 35.71,
-  "end": 35.91,
+  "start": 37.36,
+  "end": 37.56,
   "type": "word"
  },
  {
   "text": "hace",
-  "start": 35.91,
-  "end": 36.07,
+  "start": 37.56,
+  "end": 37.72,
   "type": "word"
  },
  {
   "text": "con",
-  "start": 36.07,
-  "end": 36.27,
+  "start": 37.72,
+  "end": 37.92,
   "type": "word"
  },
  {
   "text": "calma.",
-  "start": 36.27,
-  "end": 36.65,
+  "start": 37.92,
+  "end": 38.3,
   "type": "word"
  }
 ]

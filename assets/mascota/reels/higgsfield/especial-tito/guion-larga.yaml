@@ -1,6 +1,7 @@
 id: null
 salida: assets/mascota/reels/higgsfield/especial-tito/reel-larga.mp4
 ambiente: green-atardecer
+musica: sneaky-snitch
 voz: assets/mascota/reels/higgsfield/especial-tito/voz-larga.mp3
 subtitulos: assets/mascota/reels/higgsfield/especial-tito/palabras-larga.json
 voz_desde: 0
@@ -8,21 +9,24 @@ edicion:
   transiciones:
   - corte
 escenas:
-- video: assets/mascota/reels/higgsfield/especial-tito/A.mp4
-  desde: 0.7
-  dur: 4.44
+- video: assets/mascota/reels/higgsfield/especial-tito/tito-golpe.mp4
+  desde: 0.04
+  dur: 2.24
   texto: Cuando querés pegarle fuerte...
+- video: assets/mascota/reels/higgsfield/especial-tito/A.mp4
+  desde: 1.25
+  dur: 3.88
 - video: assets/mascota/reels/higgsfield/especial-tito/A.mp4
   desde: 5.72
   dur: 2.88
 - video: assets/mascota/reels/higgsfield/especial-tito/A.mp4
   desde: 9.1
-  dur: 3.92
+  dur: 3.96
 - video: assets/mascota/reels/higgsfield/especial-tito/B.mp4
   desde: 0.95
-  dur: 1.04
+  dur: 1.0
 - imagen: assets/mascota/reels/higgsfield/especial-tito/insertos/entrenador-de-alineacion-zwing.jpg
-  dur: 2.64
+  dur: 2.68
   mov: push_in
   texto: Entrenador de swing
 - imagen: assets/mascota/reels/higgsfield/especial-tito/insertos/rampa-de-putt-con-retorno.jpg
@@ -31,7 +35,7 @@ escenas:
   texto: Rampa de putt con retorno
 - video: assets/mascota/reels/higgsfield/especial-tito/B.mp4
   desde: 8.05
-  dur: 1.16
+  dur: 1.12
 - imagen: assets/mascota/reels/higgsfield/especial-tito/insertos/marcadores-de-green-x5.jpg
   dur: 1.12
   mov: push_in
@@ -42,18 +46,18 @@ escenas:
   texto: Tees con aletas
 - video: assets/mascota/reels/higgsfield/especial-tito/B.mp4
   desde: 12.05
-  dur: 0.72
+  dur: 0.76
 - imagen: assets/mascota/reels/higgsfield/especial-tito/insertos/maceta-pelota-de-golf.jpg
-  dur: 0.96
+  dur: 0.92
   mov: push_in
   texto: Maceta pelota
 - imagen: assets/mascota/reels/higgsfield/especial-tito/insertos/exhibidor-modular-de-pelotas.jpg
-  dur: 0.96
+  dur: 1.0
   mov: push_in
   texto: Exhibidor de pelotas
 - video: assets/mascota/reels/higgsfield/especial-tito/B.mp4
   desde: 14.68
-  dur: 1.76
+  dur: 1.72
 - video: assets/mascota/reels/higgsfield/especial-tito/B.mp4
   desde: 17.0
   dur: 4.0
