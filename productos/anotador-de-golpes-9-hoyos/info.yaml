@@ -1,0 +1,260 @@
+nombre: Anotador de golpes de 9 hoyos
+descripcion: Tablero de 11 × 15 cm con un riel por hoyo (1 al 9) y un cursor que se corre hasta el número de golpes,
+  del 0 al 10. Lleva la tarjeta de la vuelta sin lápiz ni papel; con agujero para colgarlo de la bolsa. Diseño de un
+  autor independiente, con su permiso.
+personalizable: Color del tablero a elección; cursores en negro
+precio: 7400
+gramos: 49.1
+tiempo: 2 h 07 min
+colores:
+- blanco
+- amarillo
+- azul
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso-40
+diseno: anotador-de-golpes-9-hoyos
+autor: PENDIENTE
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+mencion: Diseño de un autor independiente, con su permiso.
+sin_3d: true
+printables_id: null
+url: null
+carpeta_zip: 36 - Anotador de golpes por hoyo
+piezas:
+- archivo: tablero.stl
+  ruta: disenos/anotador-de-golpes-9-hoyos/modelo-privado/vista.stl
+  gramos: 46.3
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 36 - Anotador de golpes por hoyo/14
+    - Tablero.stl
+- archivo: cursores.stl
+  ruta: disenos/anotador-de-golpes-9-hoyos/modelo-privado/cursores-vista.stl
+  gramos: 0.2
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 36 - Anotador de golpes por hoyo/02
+    - Cursor 01.stl
+  color: negro
+- archivo: cursor-02.stl
+  ruta: disenos/anotador-de-golpes-9-hoyos/modelo-privado/cursor-02.stl
+  gramos: 0.2
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 36 - Anotador de golpes por hoyo/03
+    - Cursor 02.stl
+- archivo: cursor-03.stl
+  ruta: disenos/anotador-de-golpes-9-hoyos/modelo-privado/cursor-03.stl
+  gramos: 0.2
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 36 - Anotador de golpes por hoyo/04
+    - Cursor 03.stl
+- archivo: cursor-04.stl
+  ruta: disenos/anotador-de-golpes-9-hoyos/modelo-privado/cursor-04.stl
+  gramos: 0.2
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 36 - Anotador de golpes por hoyo/05
+    - Cursor 04.stl
+- archivo: cursor-05.stl
+  ruta: disenos/anotador-de-golpes-9-hoyos/modelo-privado/cursor-05.stl
+  gramos: 0.2
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 36 - Anotador de golpes por hoyo/06
+    - Cursor 05.stl
+- archivo: cursor-06.stl
+  ruta: disenos/anotador-de-golpes-9-hoyos/modelo-privado/cursor-06.stl
+  gramos: 0.2
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 36 - Anotador de golpes por hoyo/07
+    - Cursor 06.stl
+- archivo: cursor-07.stl
+  ruta: disenos/anotador-de-golpes-9-hoyos/modelo-privado/cursor-07.stl
+  gramos: 0.2
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 36 - Anotador de golpes por hoyo/08
+    - Cursor 07.stl
+- archivo: cursor-08.stl
+  ruta: disenos/anotador-de-golpes-9-hoyos/modelo-privado/cursor-08.stl
+  gramos: 0.2
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 36 - Anotador de golpes por hoyo/09
+    - Cursor 08.stl
+- archivo: cursor-09.stl
+  ruta: disenos/anotador-de-golpes-9-hoyos/modelo-privado/cursor-09.stl
+  gramos: 0.2
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 36 - Anotador de golpes por hoyo/10
+    - Cursor 09.stl
+- archivo: cursor-10.stl
+  ruta: disenos/anotador-de-golpes-9-hoyos/modelo-privado/cursor-10.stl
+  gramos: 0.2
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 36 - Anotador de golpes por hoyo/11
+    - Cursor 10.stl
+- archivo: cursor-11.stl
+  ruta: disenos/anotador-de-golpes-9-hoyos/modelo-privado/cursor-11.stl
+  gramos: 0.2
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 36 - Anotador de golpes por hoyo/12
+    - Cursor 11.stl
+- archivo: cursor-12.stl
+  ruta: disenos/anotador-de-golpes-9-hoyos/modelo-privado/cursor-12.stl
+  gramos: 0.2
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 36 - Anotador de golpes por hoyo/13
+    - Cursor 12.stl
+- archivo: varilla.stl
+  ruta: disenos/anotador-de-golpes-9-hoyos/modelo-privado/varilla.stl
+  gramos: 0.4
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 36 - Anotador de golpes por hoyo/01
+    - Varilla.stl
+modelo_vista: disenos/anotador-de-golpes-9-hoyos/modelo-privado/vista.stl
+piezas_nota: vista.stl = tablero; cursores-vista.stl = 9 cursores puestos en sus rieles (marcando una vuelta de ejemplo).
+  Vienen 12 cursores (3 de repuesto) y una varilla; los gramos son de todas las piezas tal como se imprimen.
+armado: Tablero, 12 cursores (9 + 3 de repuesto) que se encastran en los rieles y una varilla.
+escala: null
+reel: false
+ml_titulo: Anotador Golf Tarjeta Score 9 Hoyos Contador Golpes Sin Lapiz
+problema: Anotar la tarjeta en la cancha con un lápiz que se pierde y un papel que se moja o se rompe.
+palabra: SCORE
+categoria: accesorio
+ficha:
+  que_es: 'Una tarjeta de score rígida de 9 hoyos: un riel por hoyo con un cursor que se corre hasta los golpes.'
+  para_que_sirve: Llevar los golpes de cada hoyo sin lápiz ni papel, en cualquier clima; para el que juega 9 hoyos o
+    practica con amigos.
+  como_se_usa:
+  - Al terminar cada hoyo, se corre el cursor de ese hoyo hasta el número de golpes.
+  - Se cuelga de la bolsa con el agujero de la esquina o se lleva en el bolsillo.
+  - Al final de la vuelta se suman los 9 números; para volver a usar, se llevan los cursores a 0.
+  donde_y_cuando: En la cancha, durante la vuelta, colgado de la bolsa o en el bolsillo.
+  escenas:
+  - Sobre el pasto al lado de la pelota y un tee, con los cursores marcando una vuelta.
+  - De cerca, en ángulo, los cursores apuntando a los números.
+  - Sobre una mesa con una pelota y tees, después de jugar.
+  errores_a_evitar:
+  - Cursores flotando fuera de los rieles.
+  - Mostrarlo sin cursores.
+  - Tablero verde sobre el pasto.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Con los cursores en los números se entiende que es un anotador.
+  publico: Golfista que juega 9 hoyos; regalo chico.
+  ocasion: Todo el año; amigo invisible.
+  colores_motivo: 'Blanco primero: como una tarjeta de score y los cursores negros contrastan; amarillo para verlo en
+    la bolsa.'
+uso_dificil_en_foto: false
+combinaciones:
+- nombre: Tarjeta
+  colores:
+    tablero: blanco
+    cursores: negro
+- nombre: Visible
+  colores:
+    tablero: amarillo
+    cursores: negro
+- nombre: Azul
+  colores:
+    tablero: azul
+    cursores: negro
+portada_carpi:
+  titulo: El score, sin lápiz
+  subtitulo: Anotador de 9 hoyos
+  etiqueta: Cancha
+  temporada: verano
+listo_para_planificar: true
+espera_autor: true
+estreno_desde: '2027-01-04'
+orden_estreno: 7
+ig_permalink: https://www.instagram.com/p/DbMjCIpjW9k/
+giro_dir: productos/anotador-de-golpes-9-hoyos/fotos/giro
+medidas_mm:
+  largo: 150
+  ancho: 110
+  alto: 11
+colores_png:
+- blanco
+- amarillo
+- azul
+- negro
+- rojo
+- verde
+tomas:
+- nombre: uso-1
+  escena: alfombra
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_alfombra_mm: 3000
+    putter: false
+    horizonte: true
+    cielo:
+    - 0.62
+    - 0.8
+    - 1.0
+    pelotas_sueltas:
+    - - 95
+      - -60
+    props:
+    - tipo: tee
+      desde:
+      - -90
+      - -70
+      - 5
+      hacia:
+      - -60
+      - -110
+      - 5
+    fstop: 4
+  color: blanco
+  angulo: 32
+  giro: 185
+  margen: 1.25
+- nombre: uso-2
+  escena: alfombra
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_alfombra_mm: 3000
+    putter: false
+    pelotas_sueltas:
+    - - 90
+      - 30
+    fstop: 3.0
+    encuadre_mm:
+    - 0
+    - 0
+    - 5
+    - 110
+    - 90
+    - 20
+  color: amarillo
+  angulo: 48
+  giro: 200
+  margen: 1.0
+- nombre: uso-3
+  escena: mesa
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#E9DCC7'
+    luces: false
+    fstop: 3.5
+    props:
+    - tipo: pelota
+      pos:
+      - 100
+      - 40
+    - tipo: tee
+      desde:
+      - 85
+      - -60
+      - 5
+      hacia:
+      - 125
+      - -40
+      - 5
+  color: azul
+  angulo: 40
+  giro: 175
+  margen: 1.25
+- nombre: colores
+  escena: alfombra
+  params:
+    textura: fondos/green-cenital.jpg
+    ancho_alfombra_mm: 3000
+    putter: false
+    pelotas_sueltas:
+    - - 95
+      - -60
+    fstop: 4
+  colores:
+  - blanco
+  - amarillo
+  - azul
+  angulo: 38
+  giro: 185
+  margen: 1.2
