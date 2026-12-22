@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 57,
+  "siguiente": 58,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -3261,6 +3261,58 @@
       "item_id": "MLA2424655165",
       "link": "http://articulo.mercadolibre.com.ar/MLA-2424655165-porta-tees-golf-con-argolla-bolsa-organizador-largo-_JM",
       "status_ml": "paused"
+    },
+    "tee-calado-para-alfombra-x3": {
+      "codigo": 57,
+      "estado": "propuesto",
+      "pack": 1,
+      "categoria": "MLA412580",
+      "categoria_nombre": "Golf > Tees",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 14000,
+          "comision": 4900,
+          "envio": 0,
+          "filamento": 826,
+          "ganancia": 8274
+        },
+        {
+          "pack": 2,
+          "precio": 28000,
+          "comision": 11120,
+          "envio": 0,
+          "filamento": 1652,
+          "ganancia": 15228
+        },
+        {
+          "pack": 3,
+          "precio": 39900,
+          "comision": 6384,
+          "envio": 0,
+          "filamento": 2479,
+          "ganancia": 31037
+        },
+        {
+          "pack": 5,
+          "precio": 63000,
+          "comision": 10080,
+          "envio": 0,
+          "filamento": 4131,
+          "ganancia": 48789
+        },
+        {
+          "pack": 10,
+          "precio": 119000,
+          "comision": 19040,
+          "envio": 0,
+          "filamento": 8262,
+          "ganancia": 91698
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2026-12-22"
     }
   }
 }
