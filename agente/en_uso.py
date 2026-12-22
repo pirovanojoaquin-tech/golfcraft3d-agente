@@ -174,6 +174,7 @@ def render_toma(info, toma, color, destino, muestras=24, tam=(1080, 1350), solo_
     # giran con ella y van en otra malla), [{ruta, color}]
     if toma.get("fondo"):   # escenas sin escenario propio (ej: gorra): color del estudio; el crema por defecto se quema
         cmd += ["--fondo", toma["fondo"]]
+    Path(destino).parent.mkdir(parents=True, exist_ok=True)   # producto nuevo: todavía no tiene carpeta fotos/
     png = Path(str(destino) + ".png")
     cmd[cmd.index(str(destino))] = str(png)
     if solo_revisar:
@@ -191,7 +192,7 @@ def render_toma(info, toma, color, destino, muestras=24, tam=(1080, 1350), solo_
             raise RuntimeError(f"Falló la revisión de {destino.name}: {r.stdout[-1500:]}")
         return destino
     if not png.exists():
-        raise RuntimeError(f"Falló el render de {destino.name}: {r.stdout[-1500:]}")
+        raise RuntimeError(f"Falló el render de {destino.name}: {r.stdout[-1500:]}\n{r.stderr[-1500:]}")
     im = Image.open(png).convert("RGB")
     png.unlink()
     Path(str(png) + ".json").unlink(missing_ok=True)
