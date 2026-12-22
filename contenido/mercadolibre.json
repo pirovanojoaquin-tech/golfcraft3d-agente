@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 53,
+  "siguiente": 54,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -3038,6 +3038,58 @@
       "item_id": "MLA2424667281",
       "link": "http://articulo.mercadolibre.com.ar/MLA-2424667281-cartel-golf-decorativo-escritorio-pared-quincho-regalo-golfi-_JM",
       "status_ml": "paused"
+    },
+    "hoyo-de-putt-con-rampa-y-flecha": {
+      "codigo": 53,
+      "estado": "propuesto",
+      "pack": 1,
+      "categoria": "MLA1358",
+      "categoria_nombre": "Otros",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 19800,
+          "comision": 8648,
+          "envio": 0,
+          "filamento": 2380,
+          "ganancia": 8772
+        },
+        {
+          "pack": 2,
+          "precio": 39600,
+          "comision": 6336,
+          "envio": 0,
+          "filamento": 4760,
+          "ganancia": 28504
+        },
+        {
+          "pack": 3,
+          "precio": 56500,
+          "comision": 9040,
+          "envio": 0,
+          "filamento": 7140,
+          "ganancia": 40320
+        },
+        {
+          "pack": 5,
+          "precio": 89100,
+          "comision": 14256,
+          "envio": 0,
+          "filamento": 11900,
+          "ganancia": 62944
+        },
+        {
+          "pack": 10,
+          "precio": 168300,
+          "comision": 26928,
+          "envio": 0,
+          "filamento": 23800,
+          "ganancia": 117572
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2026-12-22"
     }
   }
 }
