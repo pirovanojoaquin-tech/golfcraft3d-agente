@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 63,
+  "siguiente": 64,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -3597,6 +3597,58 @@
       "item_id": "MLA2424630747",
       "link": "http://articulo.mercadolibre.com.ar/MLA-2424630747-bandera-golf-jardin-practica-approach-mastil-desmontable-_JM",
       "status_ml": "paused"
+    },
+    "anotador-de-golpes-9-hoyos": {
+      "codigo": 63,
+      "estado": "propuesto",
+      "pack": 1,
+      "categoria": "MLA1358",
+      "categoria_nombre": "Otros",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 14800,
+          "comision": 5028,
+          "envio": 0,
+          "filamento": 1669,
+          "ganancia": 8103
+        },
+        {
+          "pack": 2,
+          "precio": 29600,
+          "comision": 11376,
+          "envio": 0,
+          "filamento": 3339,
+          "ganancia": 14885
+        },
+        {
+          "pack": 3,
+          "precio": 42200,
+          "comision": 6752,
+          "envio": 0,
+          "filamento": 5008,
+          "ganancia": 30440
+        },
+        {
+          "pack": 5,
+          "precio": 66600,
+          "comision": 10656,
+          "envio": 0,
+          "filamento": 8347,
+          "ganancia": 47597
+        },
+        {
+          "pack": 10,
+          "precio": 125800,
+          "comision": 20128,
+          "envio": 0,
+          "filamento": 16694,
+          "ganancia": 88978
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2026-12-22"
     }
   }
 }
