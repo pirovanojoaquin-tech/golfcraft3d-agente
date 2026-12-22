@@ -436,7 +436,7 @@ def _subtitular(video, grupos, estilo, tmp, salida, off=0.0):
         lamina_subtitulo(gr["texto"], estilo).save(png)
         entradas += ["-i", png]
         a, b = gr["desde"] + off, gr["hasta"] + off
-        filtro += f"{prev}[{k + 1}:v]overlay=enable='between(t,{a:.2f},{b:.2f})'[s{k}];"
+        filtro += f"{prev}[{k + 1}:v]overlay=enable='gte(t,{a:.2f})*lt(t,{b:.2f})'[s{k}];"
         prev = f"[s{k}]"
     ffmpeg(*entradas, "-filter_complex", filtro.rstrip(";"), "-map", prev, "-map", "0:a", "-c:v", "libx264",
            "-preset", "slow", "-crf", "20", "-pix_fmt", "yuv420p", "-profile:v", "high", "-c:a", "copy",
