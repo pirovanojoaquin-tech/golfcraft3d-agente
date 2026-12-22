@@ -65,67 +65,133 @@ ficha:
   - 'Trofeo verde: el dorado es el color de ganador.'
   publico: Grupos de amigos, empresas y clubes que organizan torneos.
   ocasion: Torneos de fin de año, Día del Padre, cumpleaños golfistas.
-tomas:  # 21/12/2026: no tenía fotos en uso (solo renders de estudio)
+tomas:
 - nombre: uso-1
-  escena: mesa
+  escena: real
   color: amarillo
   angulo: 10
   giro: -30
   margen: 1.3
   params:
-    textura: fondos/madera-oscura.jpg
-    pared: '#1E3A2C'
-    luces: true
-    fstop: 3.2
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: christmas_photo_studio_01
+    hdri_color: 0.55
+    exposicion: -0.4
+    madera: wood_planks
+    madera_mm: 1400
     props:
     - tipo: pelota
-      pos: [95, -80]
+      pos:
+      - 95
+      - -80
+    fstop: 5
 - nombre: uso-2
-  escena: mesa
+  escena: real
   color: amarillo
   angulo: 14
   giro: 25
   margen: 1.35
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#EFE6D8'
-    luces: false
-    fstop: 3.2
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: christmas_photo_studio_04
+    hdri_color: 0.7
+    exposicion: -0.2
+    madera: wood_table
+    madera_mm: 1200
     props:
     - tipo: pelota
-      pos: [-95, -60]
+      pos:
+      - -95
+      - -60
     - tipo: pelota
-      pos: [-60, -120]
+      pos:
+      - -60
+      - -120
+    fstop: 5
 - nombre: uso-3
-  escena: mesa
+  escena: real
   color: amarillo
   angulo: 12
   giro: -10
   margen: 1.6
   params:
-    textura: fondos/madera-oscura.jpg
-    pared: '#7A1E1E'
-    luces: true
-    fstop: 2.8
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: christmas_photo_studio_01
+    hdri_color: 0.55
+    exposicion: -0.4
+    madera: wood_planks
+    madera_mm: 1400
     props:
     - tipo: regalo
-      pos: [-150, 80, 0]
-      tam: [100, 90, 80]
+      pos:
+      - -150
+      - 80
+      - 0
+      tam:
+      - 100
+      - 90
+      - 80
       color: '#1E3A2C'
     - tipo: regalo
-      pos: [150, 60, 0]
-      tam: [80, 80, 60]
+      pos:
+      - 150
+      - 60
+      - 0
+      tam:
+      - 80
+      - 80
+      - 60
       color: '#EFE6D8'
       cinta: '#B3121F'
     - tipo: esfera
-      pos: [110, -90]
+      pos:
+      - 110
+      - -90
       r: 25
       color: '#B3121F'
+    fstop: 5
 - nombre: colores
-  escena: mesa
-  colores: [amarillo, gris, blanco]
+  escena: real
+  colores:
+  - amarillo
+  - gris
+  - blanco
   angulo: 10
   giro: -25
-  margen: 2.6
-  tam: [1200, 460]
-  params: {textura: fondos/madera-oscura.jpg, pared: '#1E3A2C', luces: false, fstop: 4}
+  margen: 2.57
+  tam:
+  - 1200
+  - 460
+  params:
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: christmas_photo_studio_04
+    hdri_color: 0.7
+    exposicion: -0.35
+    madera: wood_table
+    madera_mm: 1200
+    props: []
+    fstop: 5

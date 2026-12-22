@@ -72,93 +72,246 @@ ficha:
   - Guía verde sobre pasto.
   publico: Principiantes y golfistas que están mejorando el agarre; regalo para el que recién empieza.
   ocasion: Uso en la práctica; Navidad, cumpleaños y Día del Padre.
-tomas:  # 21/12/2026: no tenía fotos en uso (solo renders de estudio)
+tomas:
 - nombre: uso-1
-  escena: alfombra
+  escena: real
   color: negro
   angulo: 26
   giro: -40
   margen: 1.15
   params:
-    textura: fondos/pasto-sintetico-cenital.jpg
-    ancho_textura_mm: 1100
-    ancho_alfombra_mm: 3000
-    putter: false
-    piso: fondos/madera-clara.jpg
-    pelotas_sueltas:
-    - [90, 230]
-    levantar_mm: 3.8
-    fstop: 3.2
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: lythwood_room
+    hdri_color: 0.45
+    exposicion: -0.4
+    madera: wood_floor
+    madera_mm: 1000
+    madera_brillo: 1.1
+    madera_color: 0.8
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 1000
     props:
     - tipo: palo
-      desde: [4.2, -100, 10.1]
-      hacia: [4.2, 900, 10.1]
-      r_grip: [10.15, 8.05]
+      desde:
+      - 4.2
+      - -100
+      - 10.1
+      hacia:
+      - 4.2
+      - 900
+      - 10.1
+      r_grip:
+      - 10.15
+      - 8.05
       color: '#D4D1CA'
-    encuadre_mm: [4, 20, 15, 160, 300, 30]
+    pelotas:
+    - - 90
+      - 230
+    fstop: 5
+    levantar_mm: 3.8
+    encuadre_mm:
+    - 4
+    - 20
+    - 15
+    - 160
+    - 300
+    - 30
 - nombre: uso-2
-  escena: alfombra
+  escena: real
   color: negro
   angulo: 30
   giro: 60
   margen: 1.1
   params:
-    textura: fondos/green-cenital.jpg
-    ancho_textura_mm: 800
-    ancho_alfombra_mm: 3000
-    putter: false
-    pelotas_sueltas: []
-    levantar_mm: 3.8
-    fstop: 2.4
+    hdri: limpopo_golf_course
+    hdri_giro: 75
+    exposicion: 0.1
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+      centro:
+      - -1039
+      - 600
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - -5539
+      - 3198
     props:
     - tipo: palo
-      desde: [4.2, -100, 10.1]
-      hacia: [4.2, 900, 10.1]
-      r_grip: [10.15, 8.05]
+      desde:
+      - 4.2
+      - -100
+      - 10.1
+      hacia:
+      - 4.2
+      - 900
+      - 10.1
+      r_grip:
+      - 10.15
+      - 8.05
       color: '#D4D1CA'
-    encuadre_mm: [4, 0, 15, 70, 170, 30]
+    fstop: 5
+    levantar_mm: 3.8
+    encuadre_mm:
+    - 4
+    - 0
+    - 15
+    - 70
+    - 170
+    - 30
 - nombre: uso-3
-  escena: alfombra
+  escena: real
   color: negro
   angulo: 40
   giro: 150
   margen: 1.15
   params:
-    textura: fondos/green-cenital.jpg
-    ancho_textura_mm: 800
-    ancho_alfombra_mm: 3000
-    putter: false
-    pelotas_sueltas:
-    - [-90, 260]
-    levantar_mm: 3.8
-    fstop: 3.2
-    desplazar: [0.2, 0.3]
+    hdri: limpopo_golf_course
+    hdri_giro: 122
+    exposicion: 0.1
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+      centro:
+      - -600
+      - -1039
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - -3198
+      - -5539
     props:
     - tipo: palo
-      desde: [4.2, -100, 10.1]
-      hacia: [4.2, 900, 10.1]
-      r_grip: [10.15, 8.05]
+      desde:
+      - 4.2
+      - -100
+      - 10.1
+      hacia:
+      - 4.2
+      - 900
+      - 10.1
+      r_grip:
+      - 10.15
+      - 8.05
       color: '#E9E6DF'
-    encuadre_mm: [4, 60, 15, 200, 380, 30]
+    pelotas:
+    - - -90
+      - 260
+    fstop: 5
+    levantar_mm: 3.8
+    encuadre_mm:
+    - 4
+    - 60
+    - 15
+    - 200
+    - 380
+    - 30
 - nombre: colores
-  escena: alfombra
-  colores: [negro, rojo, azul]
+  escena: real
+  colores:
+  - negro
+  - rojo
+  - azul
   angulo: 26
   giro: -70
-  margen: 1.15
-  tam: [1200, 460]
+  margen: 1.34
+  tam:
+  - 1200
+  - 460
   params:
-    textura: fondos/pasto-sintetico-cenital.jpg
-    ancho_textura_mm: 1100
-    ancho_alfombra_mm: 3000
-    putter: false
-    pelotas_sueltas: []
-    levantar_mm: 3.8
-    fstop: 4
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: lythwood_room
+    hdri_color: 0.45
+    exposicion: -0.4
+    madera: wood_floor
+    madera_mm: 1000
+    madera_brillo: 1.1
+    madera_color: 0.8
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 1000
     props:
     - tipo: palo
-      desde: [4.2, -100, 10.1]
-      hacia: [4.2, 900, 10.1]
-      r_grip: [10.15, 8.05]
+      desde:
+      - 4.2
+      - -100
+      - 10.1
+      hacia:
+      - 4.2
+      - 900
+      - 10.1
+      r_grip:
+      - 10.15
+      - 8.05
       color: '#D4D1CA'
-    encuadre_mm: [4, 0, 12, 50, 180, 30]
+    fstop: 5
+    levantar_mm: 3.8
+    encuadre_mm:
+    - 4
+    - 0
+    - 12
+    - 50
+    - 180
+    - 30
