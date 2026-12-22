@@ -67,7 +67,7 @@ ficha:
   como_se_usa:
   - Se abren los dos broches y se levanta la tapa.
   - Se pone una pelota en cada uno de los 6 alojamientos.
-  - Se cierra la tapa y se trabán los broches; va al bolsillo de la bolsa o a la guantera.
+  - Se cierra la tapa y se traban los broches; va al bolsillo de la bolsa o a la guantera.
   donde_y_cuando: En la bolsa de golf, el auto o el escritorio; antes de salir a jugar
     o como regalo.
   escenas:
@@ -124,6 +124,9 @@ tomas:
 - nombre: uso-1
   escena: mesa
   modelo: disenos/valija-para-6-pelotas-de-golf/modelo-privado/vista-abierta.stl
+  acentos:
+  - ruta: disenos/valija-para-6-pelotas-de-golf/modelo-privado/broches-abierta.stl
+    color: blanco
   params:
     textura: fondos/madera-clara.jpg
     pared: '#E9DCC7'
@@ -134,32 +137,32 @@ tomas:
       pos:
       - -50
       - -5.0
-      - 18.2
+      - 22.0
     - tipo: pelota
       pos:
       - 0
       - -5.0
-      - 18.2
+      - 22.0
     - tipo: pelota
       pos:
       - 50
       - -5.0
-      - 18.2
+      - 22.0
     - tipo: pelota
       pos:
       - -50
       - 42.0
-      - 16.1
+      - 17.0
     - tipo: pelota
       pos:
       - 0
       - 42.0
-      - 16.1
+      - 17.0
     - tipo: pelota
       pos:
       - 50
       - 42.0
-      - 16.1
+      - 17.0
     - tipo: tee
       desde:
       - 120
@@ -215,6 +218,9 @@ tomas:
 - nombre: uso-3
   escena: mesa
   modelo: disenos/valija-para-6-pelotas-de-golf/modelo-privado/vista-abierta.stl
+  acentos:
+  - ruta: disenos/valija-para-6-pelotas-de-golf/modelo-privado/broches-abierta.stl
+    color: blanco
   params:
     textura: fondos/terrazo-claro.jpg
     pared: '#EFE6D8'
@@ -225,32 +231,32 @@ tomas:
       pos:
       - -50
       - -5.0
-      - 18.2
+      - 22.0
     - tipo: pelota
       pos:
       - 0
       - -5.0
-      - 18.2
+      - 22.0
     - tipo: pelota
       pos:
       - 50
       - -5.0
-      - 18.2
+      - 22.0
     - tipo: pelota
       pos:
       - -50
       - 42.0
-      - 16.1
+      - 17.0
     - tipo: pelota
       pos:
       - 0
       - 42.0
-      - 16.1
+      - 17.0
     - tipo: pelota
       pos:
       - 50
       - 42.0
-      - 16.1
+      - 17.0
   color: rojo
   angulo: 62
   giro: 185
@@ -271,5 +277,8 @@ tomas:
   giro: 200
   margen: 1.15
   modelo: disenos/valija-para-6-pelotas-de-golf/modelo-privado/vista-abierta.stl
+  acentos:
+  - ruta: disenos/valija-para-6-pelotas-de-golf/modelo-privado/broches-abierta.stl
+    color: blanco
 en_preparacion: true
 ml_categoria: MLA1358  # Deportes y Fitness > Otros (Golf > Otros no tiene Mercado Envíos)
