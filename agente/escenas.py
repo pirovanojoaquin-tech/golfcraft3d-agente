@@ -1223,11 +1223,14 @@ def correa(puntos, mm, ancho=22, espesor=1.8, color="#22262B", nombre="Correa"):
     return [malla(nombre, verts, caras, tela(color), suave=False)]
 
 
-def guante(mm, centro, z=0.0, solo_dedos=False, color="#E9E7E1"):
+def guante(mm, centro, z=0.0, solo_dedos=False, color="#E9E7E1", forma=None):
     """Guante de golf puesto en la "mano" del porta guante (silueta de porta-guante-de-golf/comun.scad). `centro`
     es el centro de la silueta en las coordenadas del .scad y `z` lo que se levantó el producto. `solo_dedos`: a
     medio poner. El producto queda adentro a propósito: no pasa por el control de choques."""
     from mathutils.geometry import convex_hull_2d
+    # `forma`: la misma mano con otra silueta (soporte-para-guante): dedos, palma, puño, tira, nervios y espesor extra
+    F = forma or {}
+    extra = F.get("extra", 0.0)
     cuero, costura, velcro = liso(color, 0.62), liso("#B9B6AE", 0.7), liso("#23262B", 0.8)
     piezas = []
 
@@ -1236,7 +1239,8 @@ def guante(mm, centro, z=0.0, solo_dedos=False, color="#E9E7E1"):
                for x, y, r in circulos for a in range(48)]
         borde = [pts[i] for i in convex_hull_2d(pts)]
         n = len(borde)
-        verts = [Vector(((p.x - centro[0]) * mm, (p.y - centro[1]) * mm, (h + z) * mm)) for h in (z0, z1) for p in borde]
+        verts = [Vector(((p.x - centro[0]) * mm, (p.y - centro[1]) * mm, (h + (extra if h > 0 else 0) + z) * mm))
+                 for h in (z0, z1) for p in borde]
         caras = [(k, (k + 1) % n, (k + 1) % n + n, k + n) for k in range(n)]
         caras += [tuple(range(n - 1, -1, -1)), tuple(range(n, 2 * n))]
         o = malla(nombre, verts, caras, material, suave=True)
@@ -1271,21 +1275,23 @@ def guante(mm, centro, z=0.0, solo_dedos=False, color="#E9E7E1"):
     desde = 0.45 if solo_dedos else 0.0   # a medio poner: el pulgar también entra solo por la punta
     dedos.append(((-38 - 46 * desde * math.sin(ang), 40 + 46 * desde * math.cos(ang)),
                   (-38 - 46 * math.sin(ang), 40 + 46 * math.cos(ang)), 10.4))
+    if F:
+        dedos = [(tuple(d[0]), tuple(d[1]), d[2]) for d in F["dedos"]]
     for k, (base, punta, r) in enumerate(dedos):
         prisma([(*base, r), (*punta, r - 0.6)], -2.2, 7.2, cuero, 4.4)
     if solo_dedos:
         prisma([(-33, 72, 7.5), (33, 72, 7.5)], -2.3, 7.4, cuero, 3.5)
     else:
-        prisma([(-38, 16, 11.5), (38, 16, 11.5), (-34, 70, 9.5), (34, 70, 9.5)], -2.3, 7.6, cuero, 4.5)
-        prisma([(-33, 11, 8), (33, 11, 8)], -2.4, 8.2, cuero, 2.5)                  # puño
+        prisma(F.get("palma") or [(-38, 16, 11.5), (38, 16, 11.5), (-34, 70, 9.5), (34, 70, 9.5)], -2.3, 7.6, cuero, 4.5)
+        prisma(F.get("puno") or [(-33, 11, 8), (33, 11, 8)], -2.4, 8.2, cuero, 2.5)                  # puño
     fundir()
     for base, punta, _r in dedos:   # costuras sobre los dedos
         ini, fin = ([base[i] + (punta[i] - base[i]) * f for i in (0, 1)] for f in (0.12, 0.85))
         prisma([(ini[0], ini[1], 0.5), (fin[0], fin[1], 0.5)], 6.6, 7.45, costura, 0.25, "GuanteCostura")
     if not solo_dedos:
-        prisma([(-6, 25, 6.5), (43, 25, 6.5)], 6.0, 9.6, velcro, 1.4, "GuanteCierre")   # tira con velcro
-        for x in (-22, -3, 16):   # nervios del dorso
-            prisma([(x, 42, 0.5), (x, 66, 0.5)], 7.0, 7.9, costura, 0.25, "GuanteCostura")
+        prisma(F.get("cierre") or [(-6, 25, 6.5), (43, 25, 6.5)], 6.0, 9.6, velcro, 1.4, "GuanteCierre")   # tira con velcro
+        for x, y0, y1 in F.get("nervios") or [(-22, 42, 66), (-3, 42, 66), (16, 42, 66)]:   # nervios del dorso
+            prisma([(x, y0, 0.5), (x, y1, 0.5)], 7.0, 7.9, costura, 0.25, "GuanteCostura")
     return piezas
 
 
@@ -1358,7 +1364,8 @@ def utileria(p, mm, k=0, obj=None):
         return correa(p["puntos"], mm, p.get("ancho", 22), p.get("espesor", 1.8), p.get("color", "#22262B"),
                       f"Correa{k}")
     if t == "guante":
-        piezas = guante(mm, p["centro"], p.get("z", 0.0), p.get("solo_dedos", False), p.get("color", "#E9E7E1"))
+        piezas = guante(mm, p["centro"], p.get("z", 0.0), p.get("solo_dedos", False), p.get("color", "#E9E7E1"),
+                        p.get("forma"))
         for o in piezas:
             o["superficie"] = True   # envuelve al producto a propósito
         return piezas

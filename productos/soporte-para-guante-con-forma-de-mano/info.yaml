@@ -112,11 +112,83 @@ tomas:
       pos:
       - 141.0
       - -20
+    - tipo: guante
+      centro:
+      - 0
+      - 0
+      z: 2.5
+      forma:
+        extra: 6.6
+        dedos:
+        - - - -43
+            - 8
+          - - -43.3
+            - 61
+          - 7.6
+        - - - -25.5
+            - 8
+          - - -24.2
+            - 82
+          - 7.6
+        - - - -6
+            - 8
+          - - -6
+            - 91
+          - 7.6
+        - - - 11.3
+            - 8
+          - - 11.3
+            - 81
+          - 7.6
+        - - - 26
+            - -30
+          - - 43
+            - 26
+          - 8.4
+        palma:
+        - - -41
+          - 4
+          - 9
+        - - 12
+          - 4
+          - 9
+        - - -38
+          - -38
+          - 13
+        - - 21
+          - -38
+          - 12
+        puno:
+        - - -33
+          - -51
+          - 9.5
+        - - 17
+          - -51
+          - 9.5
+        cierre:
+        - - -14
+          - -38
+          - 6.5
+        - - 22
+          - -38
+          - 6.5
+        nervios:
+        - - -26
+          - -16
+          - 2
+        - - -7
+          - -16
+          - 2
+        - - 10
+          - -16
+          - 2
+      color: '#E9E7E1'
     fstop: 5
+    levantar_mm: 2.5
   color: negro
   angulo: 28
   giro: 30
-  margen: 1.3
+  margen: 1.1
 - nombre: uso-2
   escena: real
   params:
@@ -150,7 +222,7 @@ tomas:
   color: rojo
   angulo: 20
   giro: -35
-  margen: 1.3
+  margen: 1.1
 - nombre: uso-3
   escena: real
   params:
@@ -171,11 +243,83 @@ tomas:
       pos:
       - 141.0
       - 30
+    - tipo: guante
+      centro:
+      - 0
+      - 0
+      z: 2.5
+      forma:
+        extra: 6.6
+        dedos:
+        - - - -43
+            - 8
+          - - -43.3
+            - 61
+          - 7.6
+        - - - -25.5
+            - 8
+          - - -24.2
+            - 82
+          - 7.6
+        - - - -6
+            - 8
+          - - -6
+            - 91
+          - 7.6
+        - - - 11.3
+            - 8
+          - - 11.3
+            - 81
+          - 7.6
+        - - - 26
+            - -30
+          - - 43
+            - 26
+          - 8.4
+        palma:
+        - - -41
+          - 4
+          - 9
+        - - 12
+          - 4
+          - 9
+        - - -38
+          - -38
+          - 13
+        - - 21
+          - -38
+          - 12
+        puno:
+        - - -33
+          - -51
+          - 9.5
+        - - 17
+          - -51
+          - 9.5
+        cierre:
+        - - -14
+          - -38
+          - 6.5
+        - - 22
+          - -38
+          - 6.5
+        nervios:
+        - - -26
+          - -16
+          - 2
+        - - -7
+          - -16
+          - 2
+        - - 10
+          - -16
+          - 2
+      color: '#2A2C30'
     fstop: 5
+    levantar_mm: 2.5
   color: blanco
   angulo: 45
   giro: 150
-  margen: 1.3
+  margen: 1.1
 - nombre: colores
   escena: real
   params:
@@ -197,12 +341,13 @@ tomas:
       - 141.0
       - -20
     fstop: 5
+    levantar_mm: 2.5
   colores:
   - negro
   - blanco
   - rojo
   angulo: 28
   giro: 30
-  margen: 1.3
+  margen: 1.1
 ml_categoria: MLA1358  # Deportes y Fitness > Otros (Golf > Otros no tiene Mercado Envíos)
 fotos_aprobadas: '2026-12-22'
