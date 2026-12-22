@@ -1,0 +1,241 @@
+nombre: Base de tee para pasto sintético x3
+descripcion: 3 bases de 5 cm que sostienen un tee de madera común encastrado en el centro, para pegarle a la pelota sobre
+  la alfombra del driving, el pasto sintético o el simulador, donde el tee no se clava. Diseño original de PENDIENTE,
+  con permiso.
+personalizable: Color a elección (10 colores de PLA); el tee de madera no viene incluido
+precio: 7000
+gramos: 30.3
+tiempo: 1 h 22 min
+colores:
+- rojo
+- amarillo
+- blanco
+destacado: false
+notas: null
+origen: tercero_con_permiso
+coleccion: golf-con-permiso-40
+diseno: base-de-tee-para-pasto-sintetico-x3
+autor: PENDIENTE
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+mencion: Diseño original de PENDIENTE, con permiso.
+sin_3d: true
+printables_id: null
+url: null
+carpeta_zip: 20 - Base de tee para césped sintético
+piezas:
+- archivo: base.stl
+  ruta: disenos/base-de-tee-para-pasto-sintetico-x3/modelo-privado/vista.stl
+  gramos: 30.3
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 20 - Base de tee para césped sintético.stl
+modelo_vista: disenos/base-de-tee-para-pasto-sintetico-x3/modelo-privado/vista.stl
+piezas_nota: vista.stl = las 3 bases del pack juntas (para las fotos). Gramos y tiempo del pack de 3.
+armado: Una pieza por base (pack de 3). El tee de madera se encastra en el centro.
+escala: null
+reel: false
+ml_titulo: Base Para Tee Golf Alfombra Pasto Sintetico Simulador X3
+problema: En la alfombra del driving o el pasto sintético el tee de madera no se clava y la pelota se cae antes de pegarle.
+palabra: DRIVE
+categoria: entrenamiento
+ficha:
+  que_es: Una base redonda y chata con un poste en el centro que agarra un tee de madera común; viene de a 3.
+  para_que_sirve: 'Poder usar tee a la altura de siempre sobre superficies donde no se clava: alfombras de driving, pasto
+    sintético del patio, simuladores. Para el que practica drive en casa o en un simulador.'
+  como_se_usa:
+  - Se apoya la base sobre la alfombra o el pasto sintético.
+  - Se encastra un tee de madera en el poste del centro, a la altura que quieras.
+  - Se pone la pelota arriba del tee y se pega; si sale volando, se busca y se vuelve a usar.
+  donde_y_cuando: En la alfombra del driving, el pasto sintético del patio o el simulador, al practicar con el driver
+    o las maderas.
+  escenas:
+  - Base sobre la alfombra de pasto sintético con un tee de madera encastrado y la pelota arriba, toma baja.
+  - Las 3 bases sobre la alfombra, una con tee y pelota y las otras dos al lado.
+  - Detalle de cerca de la base con el tee encastrado.
+  errores_a_evitar:
+  - Base sobre pasto natural de la cancha (ahí el tee se clava solo).
+  - Pelota flotando sin tee o tee atravesando la base.
+  - Base verde sobre la alfombra verde.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: 'Se entiende: base apoyada, tee encastrado y pelota arriba.'
+  publico: Golfista que practica en casa o en simulador; driving ranges.
+  ocasion: Todo el año; regalo chico.
+  colores_motivo: 'Rojo primero: contrasta con la alfombra verde y se encuentra fácil si sale volando; amarillo y blanco
+    de alternativa.'
+uso_dificil_en_foto: false
+combinaciones:
+- nombre: Alta visibilidad
+  colores:
+    bases: rojo
+- nombre: Amarillo flúo
+  colores:
+    bases: amarillo
+- nombre: Clásico
+  colores:
+    bases: blanco
+portada_carpi:
+  titulo: Tee firme en la alfombra
+  subtitulo: Pack de 3 bases
+  etiqueta: Drive
+  temporada: verano
+listo_para_planificar: true
+espera_autor: true
+estreno_desde: '2027-01-04'
+orden_estreno: 3
+ig_permalink: https://www.instagram.com/p/DbUCb8oGpTS/
+giro_dir: productos/base-de-tee-para-pasto-sintetico-x3/fotos/giro
+medidas_mm:
+  largo: 201
+  ancho: 99
+  alto: 28
+colores_png:
+- rojo
+- amarillo
+- blanco
+- negro
+- azul
+- verde
+tomas:
+- nombre: uso-1
+  escena: alfombra
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    piso: fondos/hormigon-claro.jpg
+    ancho_alfombra_mm: 1500
+    putter: false
+    pelotas_sueltas: []
+    fstop: 3.5
+    props:
+    - tipo: tee
+      desde:
+      - -3
+      - 24
+      - 28.5
+      hacia:
+      - -3
+      - 24
+      - 82.5
+    - tipo: pelota
+      pos:
+      - -3
+      - 24
+      - 78.5
+    encuadre_mm:
+    - -3
+    - 24
+    - 55
+    - 140
+    - 120
+    - 115
+  color: rojo
+  angulo: 9
+  giro: 20
+  margen: 1.15
+- nombre: uso-2
+  escena: alfombra
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    piso: fondos/hormigon-claro.jpg
+    ancho_alfombra_mm: 1500
+    putter: false
+    pelotas_sueltas:
+    - - 160
+      - 60
+    fstop: 4.0
+    props:
+    - tipo: tee
+      desde:
+      - -3
+      - 24
+      - 28.5
+      hacia:
+      - -3
+      - 24
+      - 82.5
+    - tipo: pelota
+      pos:
+      - -3
+      - 24
+      - 78.5
+    - tipo: tee
+      desde:
+      - 90
+      - -70
+      - 5
+      hacia:
+      - 140
+      - -60
+      - 5
+  color: amarillo
+  angulo: 30
+  giro: -25
+  margen: 1.2
+- nombre: uso-3
+  escena: alfombra
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_alfombra_mm: 1500
+    piso: fondos/deck-madera.jpg
+    putter: false
+    pelotas_sueltas: []
+    fstop: 2.8
+    desplazar:
+    - 0.2
+    - 0.15
+    props:
+    - tipo: tee
+      desde:
+      - -3
+      - 24
+      - 28.5
+      hacia:
+      - -3
+      - 24
+      - 82.5
+    - tipo: pelota
+      pos:
+      - -3
+      - 24
+      - 78.5
+    encuadre_mm:
+    - -3
+    - 24
+    - 45
+    - 70
+    - 70
+    - 95
+  color: blanco
+  angulo: 18
+  giro: 140
+  margen: 1.1
+- nombre: colores
+  escena: alfombra
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    piso: fondos/hormigon-claro.jpg
+    ancho_alfombra_mm: 1500
+    putter: false
+    pelotas_sueltas: []
+    fstop: 4.0
+    props:
+    - tipo: tee
+      desde:
+      - -3
+      - 24
+      - 28.5
+      hacia:
+      - -3
+      - 24
+      - 82.5
+    - tipo: pelota
+      pos:
+      - -3
+      - 24
+      - 78.5
+  colores:
+  - rojo
+  - amarillo
+  - blanco
+  angulo: 20
+  giro: 20
+  margen: 1.15
