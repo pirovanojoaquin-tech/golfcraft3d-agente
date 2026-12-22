@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 55,
+  "siguiente": 56,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -3149,6 +3149,58 @@
       "sha_fotos": "d231721c724f30dc02b1d11906273b40799d32a7",
       "intentos": 1,
       "desde": 1797919360
+    },
+    "portatees-colgante": {
+      "codigo": 55,
+      "estado": "propuesto",
+      "pack": 1,
+      "categoria": "MLA1358",
+      "categoria_nombre": "Otros",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 14000,
+          "comision": 4900,
+          "envio": 0,
+          "filamento": 292,
+          "ganancia": 8808
+        },
+        {
+          "pack": 2,
+          "precio": 28000,
+          "comision": 11120,
+          "envio": 0,
+          "filamento": 585,
+          "ganancia": 16295
+        },
+        {
+          "pack": 3,
+          "precio": 39900,
+          "comision": 6384,
+          "envio": 0,
+          "filamento": 877,
+          "ganancia": 32639
+        },
+        {
+          "pack": 5,
+          "precio": 63000,
+          "comision": 10080,
+          "envio": 0,
+          "filamento": 1462,
+          "ganancia": 51458
+        },
+        {
+          "pack": 10,
+          "precio": 119000,
+          "comision": 19040,
+          "envio": 0,
+          "filamento": 2924,
+          "ganancia": 97036
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2026-12-22"
     }
   }
 }
