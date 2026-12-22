@@ -1,0 +1,230 @@
+[
+ {
+  "text": "En",
+  "start": 0.0,
+  "end": 0.58,
+  "type": "word"
+ },
+ {
+  "text": "la",
+  "start": 0.58,
+  "end": 0.7,
+  "type": "word"
+ },
+ {
+  "text": "oficina",
+  "start": 0.7,
+  "end": 1.26,
+  "type": "word"
+ },
+ {
+  "text": "las",
+  "start": 1.68,
+  "end": 1.76,
+  "type": "word"
+ },
+ {
+  "text": "biromes",
+  "start": 1.76,
+  "end": 2.5,
+  "type": "word"
+ },
+ {
+  "text": "desaparecen.",
+  "start": 2.5,
+  "end": 3.48,
+  "type": "word"
+ },
+ {
+  "text": "Por",
+  "start": 3.7,
+  "end": 4.7,
+  "type": "word"
+ },
+ {
+  "text": "eso",
+  "start": 4.7,
+  "end": 4.88,
+  "type": "word"
+ },
+ {
+  "text": "tengo",
+  "start": 4.88,
+  "end": 5.26,
+  "type": "word"
+ },
+ {
+  "text": "el",
+  "start": 5.26,
+  "end": 5.46,
+  "type": "word"
+ },
+ {
+  "text": "lapicero",
+  "start": 5.46,
+  "end": 5.98,
+  "type": "word"
+ },
+ {
+  "text": "bolsa",
+  "start": 5.98,
+  "end": 6.44,
+  "type": "word"
+ },
+ {
+  "text": "de",
+  "start": 6.44,
+  "end": 6.56,
+  "type": "word"
+ },
+ {
+  "text": "golf:",
+  "start": 6.56,
+  "end": 6.86,
+  "type": "word"
+ },
+ {
+  "text": "cuatro",
+  "start": 7.2,
+  "end": 7.84,
+  "type": "word"
+ },
+ {
+  "text": "compartimentos,",
+  "start": 7.84,
+  "end": 8.78,
+  "type": "word"
+ },
+ {
+  "text": "como",
+  "start": 8.78,
+  "end": 9.16,
+  "type": "word"
+ },
+ {
+  "text": "los",
+  "start": 9.16,
+  "end": 9.4,
+  "type": "word"
+ },
+ {
+  "text": "separadores",
+  "start": 9.4,
+  "end": 10.06,
+  "type": "word"
+ },
+ {
+  "text": "de",
+  "start": 10.06,
+  "end": 10.32,
+  "type": "word"
+ },
+ {
+  "text": "una",
+  "start": 10.32,
+  "end": 10.48,
+  "type": "word"
+ },
+ {
+  "text": "bolsa",
+  "start": 10.48,
+  "end": 10.94,
+  "type": "word"
+ },
+ {
+  "text": "de",
+  "start": 10.94,
+  "end": 11.08,
+  "type": "word"
+ },
+ {
+  "text": "verdad.",
+  "start": 11.08,
+  "end": 11.28,
+  "type": "word"
+ },
+ {
+  "text": "Cada",
+  "start": 11.45,
+  "end": 11.89,
+  "type": "word"
+ },
+ {
+  "text": "lápiz",
+  "start": 11.89,
+  "end": 12.39,
+  "type": "word"
+ },
+ {
+  "text": "en",
+  "start": 12.39,
+  "end": 12.53,
+  "type": "word"
+ },
+ {
+  "text": "su",
+  "start": 12.53,
+  "end": 12.69,
+  "type": "word"
+ },
+ {
+  "text": "lugar,",
+  "start": 12.69,
+  "end": 13.05,
+  "type": "word"
+ },
+ {
+  "text": "como",
+  "start": 13.37,
+  "end": 13.61,
+  "type": "word"
+ },
+ {
+  "text": "cada",
+  "start": 13.61,
+  "end": 13.89,
+  "type": "word"
+ },
+ {
+  "text": "palo.",
+  "start": 13.89,
+  "end": 14.27,
+  "type": "word"
+ },
+ {
+  "text": "El",
+  "start": 14.3,
+  "end": 14.6,
+  "type": "word"
+ },
+ {
+  "text": "swing",
+  "start": 14.6,
+  "end": 14.88,
+  "type": "word"
+ },
+ {
+  "text": "se",
+  "start": 14.88,
+  "end": 15.14,
+  "type": "word"
+ },
+ {
+  "text": "hace",
+  "start": 15.14,
+  "end": 15.28,
+  "type": "word"
+ },
+ {
+  "text": "con",
+  "start": 15.28,
+  "end": 15.5,
+  "type": "word"
+ },
+ {
+  "text": "calma.",
+  "start": 15.5,
+  "end": 16.02,
+  "type": "word"
+ }
+]

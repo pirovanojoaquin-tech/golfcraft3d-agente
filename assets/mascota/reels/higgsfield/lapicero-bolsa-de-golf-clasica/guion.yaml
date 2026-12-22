@@ -1,0 +1,51 @@
+id: 2026-12-28-reel
+salida: contenido/media/2026-12-28/reel.mp4
+ambiente: club-house
+voz: assets/mascota/reels/higgsfield/lapicero-bolsa-de-golf-clasica/voz.mp3
+subtitulos: assets/mascota/reels/higgsfield/lapicero-bolsa-de-golf-clasica/palabras.json
+voz_desde: 0
+edicion:
+  transiciones:
+  - corte
+escenas:
+- video: assets/mascota/reels/higgsfield/lapicero-bolsa-de-golf-clasica/carpi-habla.mp4
+  desde: 0.9
+  dur: 3.72
+  texto: ¿Tu escritorio es un caos de biromes?
+- video: assets/mascota/reels/higgsfield/lapicero-bolsa-de-golf-clasica/carpi-habla.mp4
+  desde: 4.95
+  dur: 0.96
+- imagen: productos/lapicero-bolsa-de-golf-clasica/fotos/uso-1.jpg
+  dur: 2.48
+  mov: push_in
+  texto: Lapicero bolsa de golf
+- imagen: productos/lapicero-bolsa-de-golf-clasica/fotos/uso-3.jpg
+  dur: 2.44
+  mov: push_in
+  texto: 4 compartimentos
+- imagen: productos/lapicero-bolsa-de-golf-clasica/fotos/uso-2.jpg
+  dur: 2.04
+  mov: push_in
+- imagen: productos/lapicero-bolsa-de-golf-clasica/fotos/uso-2.jpg
+  dur: 1.0
+  mov: push_in
+- imagen: productos/lapicero-bolsa-de-golf-clasica/fotos/uso-1.jpg
+  dur: 1.44
+  mov: push_in
+  texto: Negro, blanco o rojo
+- video: assets/mascota/reels/higgsfield/lapicero-bolsa-de-golf-clasica/carpi-habla.mp4
+  desde: 15.25
+  dur: 0.56
+- video: assets/mascota/reels/higgsfield/lapicero-bolsa-de-golf-clasica/carpi-habla.mp4
+  desde: 16.15
+  dur: 1.88
+cierre:
+  producto: lapicero-bolsa-de-golf-clasica
+  png: negro.png
+  titulo: Lapicero bolsa de golf clásica
+  sub: Diseño original de BUZZ3D, con permiso
+  cta: Link en la bio
+  dur: 3.6
+fuente: Higgsfield, prueba de 3 días (Seedance 2.5, voz de Carpi como referencia),
+  reel 5 de contenido/reels-higgsfield/guiones.yaml. Los planos donde la IA inventaba
+  otro lapicero se cambiaron por nuestras fotos.

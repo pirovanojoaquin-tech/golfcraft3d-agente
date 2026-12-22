@@ -3502,6 +3502,30 @@
     "voz": true
   },
   {
+    "id": "2026-12-28-reel",
+    "fecha": "2026-12-28",
+    "hora": "19:00",
+    "tipo": "REEL",
+    "producto": "lapicero-bolsa-de-golf-clasica",
+    "imagenes": [
+      "contenido/media/2026-12-28/reel.mp4"
+    ],
+    "caption": "¿Tu escritorio es un caos de biromes? 🏌️\n\nEn la oficina las biromes desaparecen. Por eso tengo el lapicero bolsa de golf: cuatro compartimentos, como los separadores de una bolsa de verdad. Cada lápiz en su lugar, como cada palo. El swing se hace con calma.\n\nLapicero bolsa de golf clásica · Diseño original de BUZZ3D, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf",
+    "estado": "pendiente",
+    "mascota": "carpi",
+    "fuente": "higgsfield",
+    "edicion": {
+      "atmosfera": "tranquilo",
+      "transicion": "deslizar",
+      "movimiento": "pull_out",
+      "textos": "etiqueta",
+      "ritmo": "lento"
+    },
+    "musica": "bossa-antigua",
+    "ambiente": "club-house",
+    "voz": true
+  },
+  {
     "id": "2026-12-31-reel",
     "fecha": "2026-12-31",
     "hora": "19:00",
