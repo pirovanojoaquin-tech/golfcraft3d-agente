@@ -63,73 +63,127 @@ orden_estreno: 8
 giro_dir: productos/portabebidas-pelota-con-asa/fotos/giro
 tomas:
 - nombre: uso-1
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/deck-madera.jpg
-    pared: '#14213D'
-    luces: true
-    fstop: 3.0
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: wooden_lounge
+    hdri_color: 0.55
+    exposicion: -0.7
+    madera: walnut_veneer
+    madera_mm: 1500
     props:
     - tipo: lata
-      pos: [24.4, -0.2, 16.6]
+      pos:
+      - 24.4
+      - -0.2
+      - 16.6
       radio: 32.5
       color: '#C62828'
     - tipo: pelota
-      pos: [170, -90]
+      pos:
+      - 170
+      - -90
+    fstop: 5
   color: amarillo
   angulo: 16
   giro: -25
   margen: 1.2
 - nombre: uso-2
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/azulejos-azules.jpg
-    pared: '#F4F1EA'
-    luces: false
-    fstop: 2.6
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: photo_studio_loft_hall
+    hdri_color: 0.5
+    exposicion: -1.1
+    madera: oak_veneer_01
+    madera_mm: 1500
     props:
     - tipo: lata
-      pos: [24.4, -0.2, 16.6]
+      pos:
+      - 24.4
+      - -0.2
+      - 16.6
       radio: 32.5
       color: '#C9CDD2'
+    fstop: 5
   color: blanco
   angulo: 20
   giro: 200
   margen: 1.15
 - nombre: uso-3
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#EFE6D8'
-    luces: false
-    fstop: 2.0
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: comfy_cafe
+    hdri_color: 0.6
+    exposicion: -0.2
+    madera: terrazzo_tiles
+    madera_mm: 1200
     props:
     - tipo: lata
-      pos: [24.4, -0.2, 16.6]
+      pos:
+      - 24.4
+      - -0.2
+      - 16.6
       radio: 32.5
       color: '#2E7D32'
+    fstop: 5
   color: rojo
   angulo: 12
   giro: 35
   margen: 1.1
 - nombre: colores
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/hormigon-claro.jpg
-    pared: '#C9DCE5'
-    luces: false
-    fstop: 2.4
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: kiara_interior
+    hdri_color: 0.35
+    exposicion: -1.1
+    madera: marble_01
+    madera_mm: 1500
     props:
     - tipo: lata
-      pos: [24.4, -0.2, 16.6]
+      pos:
+      - 24.4
+      - -0.2
+      - 16.6
       radio: 32.5
       color: '#C62828'
-    luz: 0.6
-  colores: [amarillo, blanco, rojo]
+    fstop: 5
+  colores:
+  - amarillo
+  - blanco
+  - rojo
   angulo: 14
   giro: -25
-  margen: 1.5
-  tam: [1200, 460]
+  margen: 2.46
+  tam:
+  - 1200
+  - 460
 medidas_mm:
   largo: 182
   ancho: 136

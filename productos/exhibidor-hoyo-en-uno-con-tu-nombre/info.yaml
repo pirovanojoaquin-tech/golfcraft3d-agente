@@ -79,75 +79,139 @@ ficha:
   - 'Texto ilegible por el ángulo: siempre de frente o casi de frente.'
   publico: El que hizo hoyo en uno o su familia y amigos que se lo regalan.
   ocasion: Regalo para el hoyo en uno; Navidad, cumpleaños y Día del Padre.
-tomas:  # 21/12/2026: no tenía fotos en uso (solo renders de estudio)
+tomas:
 - nombre: uso-1
-  escena: mesa
+  escena: real
   color: azul
   angulo: 14
   giro: -18
   margen: 1.35
   params:
-    textura: fondos/madera-oscura.jpg
-    pared: '#EFE6D8'
-    luces: false
-    fstop: 2.8
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: christmas_photo_studio_04
+    hdri_color: 0.7
+    exposicion: -0.2
+    madera: wood_table
+    madera_mm: 1200
     props:
     - tipo: pelota
-      pos: [0, 6, 23.45]
+      pos:
+      - 0
+      - 6
+      - 23.45
+    fstop: 5
 - nombre: uso-2
-  escena: mesa
+  escena: real
   color: azul
   angulo: 18
   giro: 20
   margen: 1.5
   params:
-    textura: fondos/terrazo-claro.jpg
-    pared: '#E9DCC7'
-    luces: false
-    fstop: 2.6
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: christmas_photo_studio_01
+    hdri_color: 0.55
+    exposicion: -0.4
+    madera: wood_planks
+    madera_mm: 1400
     props:
     - tipo: pelota
-      pos: [0, 6, 23.45]
-    - tipo: planta
-      pos: [-130, 90, 0]
-      radio: 45
+      pos:
+      - 0
+      - 6
+      - 23.45
     - tipo: lapiz
-      desde: [90, -70, 3.6]
-      hacia: [150, 30, 3.6]
+      desde:
+      - 90
+      - -70
+      - 3.6
+      hacia:
+      - 150
+      - 30
+      - 3.6
+    fstop: 5
 - nombre: uso-3
-  escena: mesa
+  escena: real
   color: azul
   angulo: 12
   giro: -5
   margen: 1.6
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#1E3A2C'
-    luces: true
-    fstop: 2.4
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: christmas_photo_studio_04
+    hdri_color: 0.7
+    exposicion: -0.2
+    madera: wood_table
+    madera_mm: 1200
     props:
     - tipo: pelota
-      pos: [0, 6, 23.45]
+      pos:
+      - 0
+      - 6
+      - 23.45
     - tipo: regalo
-      pos: [130, 70, 0]
-      tam: [90, 80, 70]
+      pos:
+      - 130
+      - 70
+      - 0
+      tam:
+      - 90
+      - 80
+      - 70
       color: '#B3121F'
     - tipo: esfera
-      pos: [-110, -20]
+      pos:
+      - -110
+      - -20
       r: 22
       color: '#C9A23A'
+    fstop: 5
 - nombre: colores
-  escena: mesa
-  colores: [azul, negro, rojo]
+  escena: real
+  colores:
+  - azul
+  - negro
+  - rojo
   angulo: 12
   giro: -10
   margen: 2.2
-  tam: [1200, 460]
+  tam:
+  - 1200
+  - 460
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#EFE6D8'
-    luces: false
-    fstop: 3
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: christmas_photo_studio_01
+    hdri_color: 0.55
+    exposicion: -0.4
+    madera: wood_planks
+    madera_mm: 1400
     props:
     - tipo: pelota
-      pos: [0, 6, 23.45]
+      pos:
+      - 0
+      - 6
+      - 23.45
+    fstop: 5

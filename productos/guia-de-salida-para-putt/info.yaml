@@ -148,20 +148,39 @@ colores_png:
 - azul
 tomas:
 - nombre: uso-1
-  escena: alfombra
+  escena: real
   color: blanco
   angulo: 30
   giro: -30
   margen: 1.25
   params:
-    ancho_alfombra_mm: 650
-    fstop: 3.5
-    pelotas_sueltas:
-    - - -137
-      - 0
-    piso: fondos/madera-clara.jpg
-    putter: false
-    textura: fondos/pasto-sintetico-cenital.jpg
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: lythwood_room
+    hdri_color: 0.45
+    exposicion: -0.55
+    madera: wood_floor
+    madera_mm: 1000
+    madera_brillo: 1.1
+    madera_color: 0.8
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 750
     props:
     - tipo: putter
       talon:
@@ -171,14 +190,55 @@ tomas:
       direccion:
       - 0
       - -1
+    pelotas:
+    - - -137
+      - 0
+    fstop: 5
 - nombre: uso-2
-  escena: alfombra
+  escena: real
   color: gris
   angulo: 40
   giro: -55
   margen: 1.0
   params:
-    ancho_alfombra_mm: 650
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: photo_studio_loft_hall
+    hdri_color: 0.5
+    exposicion: -0.95
+    madera: herringbone_parquet
+    madera_mm: 1300
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 750
+    props:
+    - tipo: putter
+      talon:
+      - -173
+      - 50
+      - 0
+      direccion:
+      - 0
+      - -1
+    pelotas:
+    - - -137
+      - 0
+    fstop: 5
     encuadre_mm:
     - -70
     - 0
@@ -186,37 +246,39 @@ tomas:
     - 170
     - 130
     - 40
-    fstop: 5
-    pelotas_sueltas:
-    - - -137
-      - 0
-    piso: fondos/madera-clara.jpg
-    putter: false
-    textura: fondos/pasto-sintetico-cenital.jpg
-    props:
-    - tipo: putter
-      talon:
-      - -173
-      - 50
-      - 0
-      direccion:
-      - 0
-      - -1
 - nombre: uso-3
-  escena: alfombra
+  escena: real
   color: amarillo
   angulo: 22
   giro: -85
   margen: 1.3
   params:
-    ancho_alfombra_mm: 650
-    fstop: 3.5
-    pelotas_sueltas:
-    - - -137
-      - 0
-    piso: fondos/madera-oscura.jpg
-    putter: false
-    textura: fondos/hoyo-cenital.jpg
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: reading_room
+    hdri_giro: 180
+    hdri_color: 0.7
+    exposicion: -0.4
+    madera: laminate_floor_02
+    madera_mm: 1400
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 750
     props:
     - tipo: putter
       talon:
@@ -226,8 +288,12 @@ tomas:
       direccion:
       - 0
       - -1
+    pelotas:
+    - - -137
+      - 0
+    fstop: 5
 - nombre: colores
-  escena: alfombra
+  escena: real
   colores:
   - blanco
   - gris
@@ -236,14 +302,33 @@ tomas:
   giro: -30
   margen: 1.1
   params:
-    ancho_alfombra_mm: 650
-    fstop: 3.5
-    pelotas_sueltas:
-    - - -137
-      - 0
-    piso: fondos/madera-clara.jpg
-    putter: false
-    textura: fondos/pasto-sintetico-cenital.jpg
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: lythwood_room
+    hdri_color: 0.45
+    exposicion: -0.55
+    madera: wood_floor
+    madera_mm: 1000
+    madera_brillo: 1.1
+    madera_color: 0.8
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 750
     props:
     - tipo: putter
       talon:
@@ -253,6 +338,9 @@ tomas:
       direccion:
       - 0
       - -1
-
+    pelotas:
+    - - -137
+      - 0
+    fstop: 5
 ml_categoria: MLA1358  # Deportes y Fitness > Otros (Golf > Otros no tiene Mercado Envíos)
 fotos_aprobadas: '2026-12-22'

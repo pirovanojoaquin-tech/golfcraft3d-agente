@@ -89,35 +89,62 @@ modelo_vista: disenos/hoyo-flotante-con-bandera-para-pileta/modelo-privado/vista
 tomas:
 - nombre: uso-1
   escena: pileta
-  params: {nivel_mm: 118, fstop: 6}
+  params:
+    nivel_mm: 118
+    fstop: 6
+    hdri: limpopo_golf_course
+    hdri_giro: 0
+    exposicion: 0.0
+    borde: false
   color: verde
   angulo: 16
   giro: 20
-  margen: 1.25
-  recorte: [0.12, 0.25, 0.88, 1.0]
+  margen: 1.2
 - nombre: uso-2
   escena: pileta
-  params: {nivel_mm: 118, fstop: 3.5, color_agua: '#2E9CC4'}
+  params:
+    nivel_mm: 118
+    fstop: 3.5
+    color_agua: '#2E9CC4'
+    hdri: limpopo_golf_course
+    hdri_giro: 60
+    exposicion: 0.0
   color: azul
   angulo: 28
   giro: -35
-  margen: 1.1
-  recorte: [0.09, 0.15, 0.91, 1.0]
+  margen: 1.15
 - nombre: uso-3
   escena: pileta
-  params: {nivel_mm: 118, fstop: 4, borde: false}
+  params:
+    nivel_mm: 118
+    fstop: 4
+    borde: false
+    hdri: limpopo_golf_course
+    hdri_giro: 150
+    exposicion: 0.0
   color: blanco
   angulo: 6
   giro: 60
   margen: 1.15
 - nombre: colores
   escena: pileta
-  params: {nivel_mm: 118, fstop: 5}
-  colores: [verde, azul, blanco]
+  params:
+    nivel_mm: 118
+    fstop: 5
+    hdri: limpopo_golf_course
+    hdri_giro: 0
+    exposicion: 0.0
+    borde: false
+  colores:
+  - verde
+  - azul
+  - blanco
   angulo: 14
   giro: 20
-  margen: 1.35
-  tam: [1200, 460]
+  margen: 2.3
+  tam:
+  - 1200
+  - 460
 combinaciones:
 - nombre: Clásico
   colores:

@@ -84,12 +84,20 @@ giro_dir: null
 ml_categoria: MLA1358
 tomas:
 - nombre: uso-1
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#1E3A2C'
-    luces: false
-    fstop: 8.0
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: wooden_lounge
+    hdri_color: 0.55
+    exposicion: -0.7
+    madera: walnut_veneer
+    madera_mm: 1500
     props:
     - tipo: tee
       desde:
@@ -164,6 +172,7 @@ tomas:
       - 78.0
       - 8.0
       - 5.0
+    fstop: 8.0
     levantar_mm: 1.4
     encuadre_mm:
     - 0
@@ -177,14 +186,33 @@ tomas:
   giro: 24
   margen: 1.02
 - nombre: uso-2
-  escena: alfombra
+  escena: real
   params:
-    textura: fondos/pasto-sintetico-cenital.jpg
-    ancho_alfombra_mm: 1500
-    putter: false
-    pelotas_sueltas: []
-    fstop: 8.0
-    piso: fondos/madera-clara.jpg
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: photo_studio_loft_hall
+    hdri_color: 0.5
+    exposicion: -1.1
+    madera: herringbone_parquet
+    madera_mm: 1300
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 1500
     props:
     - tipo: tee
       desde:
@@ -250,6 +278,7 @@ tomas:
       - 20.0
       - 5.0
       color: '#E2C9A0'
+    fstop: 8.0
     levantar_mm: 1.4
     encuadre_mm:
     - 0
@@ -263,12 +292,20 @@ tomas:
   giro: -28
   margen: 1.02
 - nombre: uso-3
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/terrazo-claro.jpg
-    pared: '#1F2A44'
-    luces: false
-    fstop: 7.0
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: comfy_cafe
+    hdri_color: 0.6
+    exposicion: -0.2
+    madera: terrazzo_tiles
+    madera_mm: 1200
     props:
     - tipo: tee
       desde:
@@ -324,6 +361,7 @@ tomas:
       pos:
       - -38
       - 56
+    fstop: 7.0
     levantar_mm: 1.4
     encuadre_mm:
     - 0
@@ -337,12 +375,20 @@ tomas:
   giro: 38
   margen: 1.0
 - nombre: colores
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-oscura.jpg
-    pared: '#EFE6D8'
-    luces: false
-    fstop: 8.0
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: kiara_interior
+    hdri_color: 0.35
+    exposicion: -1.1
+    madera: marble_01
+    madera_mm: 1500
     props:
     - tipo: tee
       desde:
@@ -408,6 +454,7 @@ tomas:
       pos:
       - -30
       - 62
+    fstop: 8.0
     levantar_mm: 1.4
     encuadre_mm:
     - 0

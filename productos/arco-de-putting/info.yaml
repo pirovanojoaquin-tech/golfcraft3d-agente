@@ -36,51 +36,123 @@ colores_png:
 - azul
 palabra: "PUTT"
 categoria: entrenamiento  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
-tomas:  # 20/12/2026: el arco no tenía fotos en uso (solo renders de estudio)
+tomas:
 - nombre: uso-1
-  escena: alfombra
+  escena: real
   color: blanco
   angulo: 26
   giro: -35
   margen: 1.9
   params:
-    ancho_alfombra_mm: 650
-    fstop: 3.2
-    pelotas_sueltas:
-    - [0, 110]
-    piso: fondos/madera-clara.jpg
-    putter: false
-    textura: fondos/pasto-sintetico-cenital.jpg
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: lythwood_room
+    hdri_color: 0.45
+    exposicion: -0.55
+    madera: wood_floor
+    madera_mm: 1000
+    madera_brillo: 1.1
+    madera_color: 0.8
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 750
+    props: []
+    pelotas:
+    - - 0
+      - 110
+    fstop: 5
 - nombre: uso-2
-  escena: alfombra
+  escena: real
   color: amarillo
   angulo: 18
   giro: 15
   margen: 1.8
   params:
-    ancho_alfombra_mm: 650
-    fstop: 3.0
-    pelotas_sueltas:
-    - [0, 120]
-    piso: fondos/madera-oscura.jpg
-    putter: false
-    textura: fondos/pasto-sintetico-cenital.jpg
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: photo_studio_loft_hall
+    hdri_color: 0.5
+    exposicion: -0.95
+    madera: herringbone_parquet
+    madera_mm: 1300
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 750
+    props: []
+    pelotas:
+    - - 0
+      - 120
+    fstop: 5
 - nombre: uso-3
-  escena: alfombra
+  escena: real
   color: rojo
   angulo: 32
   giro: -60
   margen: 2.0
   params:
-    ancho_alfombra_mm: 650
-    fstop: 3.4
-    pelotas_sueltas:
-    - [-10, -150]
-    - [40, 160]
-    piso: fondos/madera-oscura.jpg
-    putter: false
-    textura: fondos/hoyo-cenital.jpg
-
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: reading_room
+    hdri_giro: 180
+    hdri_color: 0.7
+    exposicion: -0.4
+    madera: laminate_floor_02
+    madera_mm: 1400
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 750
+    props: []
+    pelotas:
+    - - -10
+      - -150
+    - - 40
+      - 160
+    fstop: 5
 combinaciones:
 - nombre: Clásico
   colores:

@@ -71,88 +71,229 @@ ficha:
   - En una mesa o repisa.
   publico: Golfista que trabaja el swing en la práctica; regalo para el que entrena en casa.
   ocasion: Uso en cada práctica; Navidad y Día del Padre.
-tomas:  # 21/12/2026: no tenía fotos en uso (solo renders de estudio)
+tomas:
 - nombre: uso-1
-  escena: alfombra
+  escena: real
   color: rojo
   angulo: 18
   giro: -60
   margen: 1.15
   params:
-    textura: fondos/pasto-sintetico-cenital.jpg
-    ancho_textura_mm: 1100
-    ancho_alfombra_mm: 3000
-    putter: false
-    pelotas_sueltas:
-    - [-260, -140]
-    fstop: 3.5
+    hdri: limpopo_golf_course
+    hdri_giro: 272
+    exposicion: 0.1
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+      centro:
+      - 1039
+      - 600
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - 5539
+      - 3198
     props:
     - tipo: varilla
-      desde: [24, -2.9, 2.9]
-      hacia: [24, 630, 908]
-    encuadre_mm: [-60, 120, 120, 380, 340, 260]
-    horizonte: true
-    cielo: [0.74, 0.83, 0.95]
+      desde:
+      - 24
+      - -2.9
+      - 2.9
+      hacia:
+      - 24
+      - 630
+      - 908
+    pelotas:
+    - - -260
+      - -140
+    fstop: 5
+    encuadre_mm:
+    - -60
+    - 120
+    - 120
+    - 380
+    - 340
+    - 260
 - nombre: uso-2
-  escena: alfombra
+  escena: real
   color: rojo
   angulo: 24
   giro: -25
   margen: 1.15
   params:
-    textura: fondos/green-cenital.jpg
-    ancho_textura_mm: 800
-    ancho_alfombra_mm: 3000
-    putter: false
-    pelotas_sueltas: []
-    fstop: 2.4
+    hdri: limpopo_golf_course
+    hdri_giro: 325
+    exposicion: 0.1
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+      centro:
+      - 507
+      - 1088
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - 2605
+      - 5588
     props:
     - tipo: varilla
-      desde: [24, -2.9, 2.9]
-      hacia: [24, 630, 908]
-    encuadre_mm: [0, 15, 30, 130, 100, 70]
-    horizonte: true
-    cielo: [0.74, 0.83, 0.95]
+      desde:
+      - 24
+      - -2.9
+      - 2.9
+      hacia:
+      - 24
+      - 630
+      - 908
+    fstop: 5
+    encuadre_mm:
+    - 0
+    - 15
+    - 30
+    - 130
+    - 100
+    - 70
 - nombre: uso-3
-  escena: alfombra
+  escena: real
   color: rojo
   angulo: 12
   giro: -100
   margen: 1.15
   params:
-    textura: fondos/pasto-sintetico-cenital.jpg
-    ancho_textura_mm: 1100
-    ancho_alfombra_mm: 3000
-    putter: false
-    pelotas_sueltas:
-    - [-200, -120]
-    fstop: 3.5
+    hdri: limpopo_golf_course
+    hdri_giro: 275
+    exposicion: 0.1
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+      centro:
+      - 1182
+      - -208
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - 5682
+      - -1001
     props:
     - tipo: varilla
-      desde: [-24, -3.5, 3.5]
-      hacia: [-24, 760, 767]
+      desde:
+      - -24
+      - -3.5
+      - 3.5
+      hacia:
+      - -24
+      - 760
+      - 767
       color: '#E8742A'
-    encuadre_mm: [-60, 200, 200, 400, 500, 420]
-    horizonte: true
-    cielo: [0.74, 0.83, 0.95]
+    pelotas:
+    - - -200
+      - -120
+    fstop: 5
+    encuadre_mm:
+    - -60
+    - 200
+    - 200
+    - 400
+    - 500
+    - 420
 - nombre: colores
-  escena: alfombra
-  colores: [rojo, negro, amarillo]
+  escena: real
+  colores:
+  - rojo
+  - negro
+  - amarillo
   angulo: 22
   giro: -35
-  margen: 1.2
-  tam: [1200, 460]
+  margen: 2.07
+  tam:
+  - 1200
+  - 460
   params:
-    textura: fondos/pasto-sintetico-cenital.jpg
-    ancho_textura_mm: 1100
-    ancho_alfombra_mm: 3000
-    putter: false
-    pelotas_sueltas: []
-    fstop: 4
+    hdri: limpopo_golf_course
+    hdri_giro: 297
+    exposicion: 0.1
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+      centro:
+      - 688
+      - 983
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - 3839
+      - 5483
     props:
     - tipo: varilla
-      desde: [24, -2.9, 2.9]
-      hacia: [24, 630, 908]
-    encuadre_mm: [0, 10, 30, 160, 90, 60]
-    horizonte: true
-    cielo: [0.74, 0.83, 0.95]
+      desde:
+      - 24
+      - -2.9
+      - 2.9
+      hacia:
+      - 24
+      - 630
+      - 908
+    fstop: 5
+    encuadre_mm:
+    - 0
+    - 10
+    - 30
+    - 160
+    - 90
+    - 60

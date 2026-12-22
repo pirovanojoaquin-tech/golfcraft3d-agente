@@ -32,7 +32,7 @@ LEJOS = dict(tam=[5000, 5000], alto=22, por_cm2=2.5, ancho=3, z=-4, baldosa=300)
 # giro del cielo respecto de la cámara: el sol entra de costado y un poco de atrás de la cámara (de frente lava el
 # color y de contraluz lo apaga)
 CANCHAS = {
-    "green": dict(hdri="limpopo_golf_course", hdri_giro=-10, exposicion=0.25),
-    "green-tarde": dict(hdri="limpopo_golf_course", hdri_giro=15, exposicion=0.25),
-    "green-lago": dict(hdri="limpopo_golf_course", hdri_giro=-28, exposicion=0.25),
+    "green": dict(hdri="limpopo_golf_course", hdri_giro=-10, exposicion=0.1),
+    "green-tarde": dict(hdri="limpopo_golf_course", hdri_giro=15, exposicion=0.1),
+    "green-lago": dict(hdri="limpopo_golf_course", hdri_giro=-28, exposicion=0.1),
 }

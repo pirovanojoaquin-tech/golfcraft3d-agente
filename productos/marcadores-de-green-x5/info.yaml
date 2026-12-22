@@ -108,54 +108,96 @@ modelo_vista: disenos/marcadores-de-green-x5/modelo-privado/vista.stl
 ml_categoria: MLA1358
 tomas:
 - nombre: uso-1
-  escena: alfombra
+  escena: real
   color: blanco
   angulo: 48
   giro: 10
   margen: 1.12
   params:
-    textura: fondos/pasto-sintetico-cenital.jpg
-    ancho_alfombra_mm: 1500
-    putter: false
-    pelotas_sueltas:
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: lythwood_room
+    hdri_color: 0.45
+    exposicion: -0.55
+    madera: wood_floor
+    madera_mm: 1000
+    madera_brillo: 1.1
+    madera_color: 0.8
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 1500
+    props: []
+    pelotas:
     - - 0
       - 52
     fstop: 9.0
-    piso: fondos/madera-clara.jpg
 - nombre: uso-2
-  escena: mesa
+  escena: real
   color: amarillo
   angulo: 62
   giro: -18
   margen: 1.1
   params:
-    textura: fondos/madera-oscura.jpg
-    pared: '#1F2A44'
-    luces: false
-    fstop: 10.0
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: comfy_cafe
+    hdri_color: 0.6
+    exposicion: -0.2
+    madera: terrazzo_tiles
+    madera_mm: 1200
     props:
     - tipo: pelota
       pos:
       - -6
       - 56
+    fstop: 10.0
 - nombre: uso-3
-  escena: mesa
+  escena: real
   color: rojo
   angulo: 50
   giro: 30
   margen: 1.1
   params:
-    textura: fondos/terrazo-claro.jpg
-    pared: '#2F5D50'
-    luces: false
-    fstop: 10.0
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: kiara_interior
+    hdri_color: 0.35
+    exposicion: -0.95
+    madera: marble_01
+    madera_mm: 1500
     props:
     - tipo: pelota
       pos:
       - 4
       - 56
+    fstop: 10.0
 - nombre: colores
-  escena: mesa
+  escena: real
   colores:
   - blanco
   - amarillo
@@ -164,11 +206,22 @@ tomas:
   giro: 10
   margen: 1.1
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#EFE6D8'
-    luces: false
-    fstop: 10.0
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: lythwood_room
+    hdri_color: 0.5
+    exposicion: -0.4
+    madera: wood_table_001
+    madera_mm: 1100
+    madera_brillo: 1.1
+    madera_color: 0.6
     props: []
+    fstop: 10.0
 piezas_nota: 'vista.stl = las 5 bases (hasta 2,5 mm); dibujos-vista.stl = los relieves
   (0,4 mm) en negro: cambio de filamento en la capa de 2,5 mm. Gramos ya contados
   en cada motivo.'

@@ -126,20 +126,42 @@ colores_png:
 - verde
 tomas:
 - nombre: uso-1
-  escena: alfombra
+  escena: real
   params:
-    textura: fondos/green-cenital.jpg
-    ancho_alfombra_mm: 20000
-    putter: false
-    pelotas_sueltas:
+    hdri: limpopo_golf_course
+    hdri_giro: 40
+    exposicion: 0.1
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+      centro:
+      - -507
+      - 1088
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - -2605
+      - 5588
+    props: []
+    pelotas:
     - - 60
       - -110
-    agujero:
-    - -37
-    - 0
-    - 57.8
-    levantar_mm: -110
     fstop: 5
+    levantar_mm: -110
     encuadre_mm:
     - 15
     - -20
@@ -147,31 +169,53 @@ tomas:
     - 250
     - 240
     - 470
+    agujero:
+    - -37
+    - 0
+    - 57.8
   color: rojo
   angulo: 38
   giro: 25
   margen: 1.12
 - nombre: uso-2
-  escena: alfombra
+  escena: real
   params:
-    textura: fondos/green-cenital.jpg
-    ancho_alfombra_mm: 3000
-    putter: false
-    horizonte: true
-    desplazar:
-    - 0.2
-    - 0.1
-    pelotas_sueltas:
+    hdri: limpopo_golf_course
+    hdri_giro: 312
+    exposicion: 0.1
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+      centro:
+      - 410
+      - 1128
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - 2048
+      - 5628
+    props: []
+    pelotas:
     - - 50
       - -30
     - - -105
       - 40
-    agujero:
-    - -37
-    - 0
-    - 57.8
-    levantar_mm: -110
     fstop: 8
+    levantar_mm: -110
     encuadre_mm:
     - -37
     - 0
@@ -179,30 +223,53 @@ tomas:
     - 150
     - 150
     - 60
+    agujero:
+    - -37
+    - 0
+    - 57.8
   color: amarillo
   angulo: 68
   giro: -20
   margen: 1.0
 - nombre: uso-3
-  escena: alfombra
+  escena: real
   params:
-    textura: fondos/green-cenital.jpg
-    ancho_alfombra_mm: 20000
-    putter: false
-    desplazar:
-    - 0.35
-    - 0.3
-    pelotas_sueltas:
+    hdri: limpopo_golf_course
+    hdri_giro: 140
+    exposicion: 0.1
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+      centro:
+      - -600
+      - -1039
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - -3198
+      - -5539
+    props: []
+    pelotas:
     - - 70
       - 60
     - - -110
       - -70
-    agujero:
-    - -37
-    - 0
-    - 57.8
-    levantar_mm: -110
     fstop: 6
+    levantar_mm: -110
     encuadre_mm:
     - 15
     - 0
@@ -210,25 +277,51 @@ tomas:
     - 260
     - 260
     - 470
+    agujero:
+    - -37
+    - 0
+    - 57.8
   color: azul
   angulo: 40
   giro: 150
   margen: 1.2
 - nombre: colores
-  escena: alfombra
+  escena: real
   params:
-    textura: fondos/green-cenital.jpg
-    ancho_alfombra_mm: 20000
-    putter: false
-    pelotas_sueltas:
+    hdri: limpopo_golf_course
+    hdri_giro: 40
+    exposicion: 0.1
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+      centro:
+      - -507
+      - 1088
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - -2605
+      - 5588
+    props: []
+    pelotas:
     - - 60
       - -110
-    agujero:
-    - -37
-    - 0
-    - 57.8
-    levantar_mm: -110
     fstop: 6
+    levantar_mm: -110
     encuadre_mm:
     - 20
     - 0
@@ -236,6 +329,10 @@ tomas:
     - 230
     - 150
     - 470
+    agujero:
+    - -37
+    - 0
+    - 57.8
   colores:
   - rojo
   - amarillo

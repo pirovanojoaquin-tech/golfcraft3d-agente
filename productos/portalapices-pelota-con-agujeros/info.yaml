@@ -83,12 +83,20 @@ giro_dir: null
 ml_categoria: MLA388338
 tomas:
 - nombre: uso-1
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-oscura.jpg
-    pared: '#1E3A2C'
-    luces: false
-    fstop: 3.5
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: cayley_interior
+    hdri_color: 0.6
+    exposicion: -0.35
+    madera: white_oak_veneer
+    madera_mm: 1500
     props:
     - tipo: lapiz
       desde:
@@ -164,17 +172,29 @@ tomas:
       pos:
       - -98
       - -30
+    fstop: 5
   color: blanco
   angulo: 22
   giro: 10
   margen: 1.45
 - nombre: uso-2
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#2F4858'
-    luces: false
-    fstop: 3.5
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: reading_room
+    hdri_giro: 180
+    hdri_color: 0.8
+    exposicion: -0.45
+    madera: wood_table_worn
+    madera_mm: 1200
+    madera_brillo: 1.2
+    madera_color: 0.9
     props:
     - tipo: lapiz
       desde:
@@ -239,17 +259,26 @@ tomas:
       - -60.0
       - -75.0
       - 5.0
+    fstop: 5
   color: negro
   angulo: 17
   giro: -30
   margen: 1.45
 - nombre: uso-3
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/terrazo-claro.jpg
-    pared: '#8C2F39'
-    luces: false
-    fstop: 3.5
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: wooden_lounge
+    hdri_color: 0.55
+    exposicion: -0.7
+    madera: walnut_veneer
+    madera_mm: 1500
     props:
     - tipo: lapiz
       desde:
@@ -305,17 +334,26 @@ tomas:
       pos:
       - -70
       - -85
+    fstop: 5
   color: amarillo
   angulo: 30
   giro: 40
   margen: 1.45
 - nombre: colores
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#1F2A44'
-    luces: false
-    fstop: 3.5
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: photo_studio_loft_hall
+    hdri_color: 0.5
+    exposicion: -1.1
+    madera: oak_veneer_01
+    madera_mm: 1500
     props:
     - tipo: lapiz
       desde:
@@ -387,6 +425,7 @@ tomas:
       - -70.2
       - 117.5
       color: '#1E4FBF'
+    fstop: 5
   colores:
   - blanco
   - negro

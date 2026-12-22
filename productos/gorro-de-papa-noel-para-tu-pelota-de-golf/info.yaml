@@ -68,108 +68,240 @@ en_uso:
 palabra: "NOEL"
 tomas:
 - nombre: uso-1
-  escena: mesa
+  escena: real
   params:
-    pared: '#173226'
-    fstop: 1.6
-    levantar_mm: 230
-    rama:
-      desde: [-260, 30, 370]
-      hacia: [200, 10, 345]
-      aguja: 30
-      hilo: 33
-      otras:
-      - desde: [-300, 140, 470]
-        hacia: [250, 120, 500]
-        aguja: 34
-      - desde: [300, 90, 260]
-        hacia: [-120, 120, 230]
-        aguja: 32
-      - desde: [-320, 160, 160]
-        hacia: [60, 180, 200]
-        aguja: 30
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: christmas_photo_studio_01
+    hdri_color: 0.55
+    exposicion: -0.4
+    madera: wood_planks
+    madera_mm: 1400
     props:
     - tipo: esfera
-      pos: [-150, 40, 250]
+      pos:
+      - -150
+      - 40
+      - 250
       r: 28
       color: '#D9A93A'
       hilo: 80
     - tipo: esfera
-      pos: [140, 70, 210]
+      pos:
+      - 140
+      - 70
+      - 210
       r: 24
       color: '#B3121F'
       hilo: 110
-    encuadre_mm: [0, 0, 300, 200, 80, 200]
+    fstop: 5
+    levantar_mm: 230
+    encuadre_mm:
+    - 0
+    - 0
+    - 300
+    - 200
+    - 80
+    - 200
+    rama:
+      desde:
+      - -260
+      - 30
+      - 370
+      hacia:
+      - 200
+      - 10
+      - 345
+      aguja: 30
+      hilo: 33
+      otras:
+      - desde:
+        - -300
+        - 140
+        - 470
+        hacia:
+        - 250
+        - 120
+        - 500
+        aguja: 34
+      - desde:
+        - 300
+        - 90
+        - 260
+        hacia:
+        - -120
+        - 120
+        - 230
+        aguja: 32
+      - desde:
+        - -320
+        - 160
+        - 160
+        hacia:
+        - 60
+        - 180
+        - 200
+        aguja: 30
   color: rojo
   angulo: 4
   giro: -12
   margen: 1.0
   con_extras: true
 - nombre: uso-2
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-oscura.jpg
-    pared: '#EFE6D8'
-    fstop: 1.8
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: christmas_photo_studio_04
+    hdri_color: 0.7
+    exposicion: -0.2
+    madera: wood_table
+    madera_mm: 1200
     props:
     - tipo: pelota
-      pos: [95, -30]
+      pos:
+      - 95
+      - -30
     - tipo: regalo
-      pos: [-150, 80, 0]
-      tam: [90, 90, 70]
+      pos:
+      - -150
+      - 80
+      - 0
+      tam:
+      - 90
+      - 90
+      - 70
       color: '#1E4A30'
       cinta: '#D9A93A'
       giro: 25
     - tipo: rama
-      desde: [-260, -60, 10]
-      hacia: [-60, -110, 14]
+      desde:
+      - -260
+      - -60
+      - 10
+      hacia:
+      - -60
+      - -110
+      - 14
     - tipo: esfera
-      pos: [190, 90]
+      pos:
+      - 190
+      - 90
       r: 26
       color: '#B3121F'
+    fstop: 5
   color: rojo
   angulo: 12
   giro: -20
   margen: 1.7
   con_extras: true
 - nombre: uso-3
-  escena: mesa
+  escena: real
   params:
-    pared: '#2A1416'
-    fstop: 1.4
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: christmas_photo_studio_01
+    hdri_color: 0.55
+    exposicion: -0.4
+    madera: wood_planks
+    madera_mm: 1400
+    props: []
+    fstop: 5
     levantar_mm: 230
+    encuadre_mm:
+    - 0
+    - 0
+    - 270
+    - 80
+    - 60
+    - 100
     rama:
-      desde: [-200, 20, 370]
-      hacia: [160, 0, 345]
+      desde:
+      - -200
+      - 20
+      - 370
+      hacia:
+      - 160
+      - 0
+      - 345
       aguja: 30
       hilo: 33
       otras:
-      - desde: [-260, 160, 430]
-        hacia: [240, 150, 470]
+      - desde:
+        - -260
+        - 160
+        - 430
+        hacia:
+        - 240
+        - 150
+        - 470
         aguja: 34
-    encuadre_mm: [0, 0, 270, 80, 60, 100]
   color: azul
   angulo: 10
   giro: 25
   margen: 1.0
   con_extras: true
 - nombre: colores
-  escena: mesa
+  escena: real
   params:
-    pared: '#173226'
-    fstop: 1.6
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: christmas_photo_studio_04
+    hdri_color: 0.7
+    exposicion: -0.2
+    madera: wood_table
+    madera_mm: 1200
+    props: []
+    fstop: 5
     levantar_mm: 230
+    encuadre_mm:
+    - 0
+    - 0
+    - 300
+    - 160
+    - 80
+    - 230
     rama:
-      desde: [-260, 30, 370]
-      hacia: [200, 10, 345]
+      desde:
+      - -260
+      - 30
+      - 370
+      hacia:
+      - 200
+      - 10
+      - 345
       aguja: 30
       hilo: 33
-    encuadre_mm: [0, 0, 300, 160, 80, 230]
-  colores: [rojo, azul, negro]
+  colores:
+  - rojo
+  - azul
+  - negro
   angulo: 4
   giro: -12
   margen: 1.0
-  tam: [600, 1000]
+  tam:
+  - 600
+  - 1000
   con_extras: true
 ficha:
   que_es: Un gorrito de Papá Noel que se calza a presión en cualquier pelota de golf, con argolla para colgar.

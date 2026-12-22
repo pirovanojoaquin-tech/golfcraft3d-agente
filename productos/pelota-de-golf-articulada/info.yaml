@@ -84,28 +84,47 @@ giro_dir: null
 ml_categoria: MLA455181
 tomas:
 - nombre: uso-1
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#3B5E4A'
-    luces: false
-    fstop: 8.0
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: lythwood_room
+    hdri_color: 0.5
+    exposicion: -0.4
+    madera: wood_table_001
+    madera_mm: 1100
+    madera_brillo: 1.1
+    madera_color: 0.6
     props:
     - tipo: pelota
       pos:
       - 56
       - 52
+    fstop: 8.0
   color: blanco
   angulo: 22
   giro: 22
   margen: 1.05
 - nombre: uso-2
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-oscura.jpg
-    pared: '#E6B8A2'
-    luces: false
-    fstop: 8.0
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: cayley_interior
+    hdri_color: 0.6
+    exposicion: -0.2
+    madera: white_oak_veneer
+    madera_mm: 1500
     props:
     - tipo: pelota
       pos:
@@ -120,17 +139,29 @@ tomas:
       - 92.0
       - 10.0
       - 5.0
+    fstop: 8.0
   color: amarillo
   angulo: 16
   giro: -30
   margen: 1.05
 - nombre: uso-3
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/terrazo-claro.jpg
-    pared: '#1F2A44'
-    luces: false
-    fstop: 9.0
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: reading_room
+    hdri_giro: 180
+    hdri_color: 0.8
+    exposicion: -0.45
+    madera: wood_table_worn
+    madera_mm: 1200
+    madera_brillo: 1.2
+    madera_color: 0.9
     props:
     - tipo: pelota
       pos:
@@ -145,22 +176,32 @@ tomas:
       - -68.0
       - -55.0
       - 5.0
+    fstop: 9.0
   color: rojo
   angulo: 40
   giro: 10
   margen: 1.05
 - nombre: colores
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#1F2A44'
-    luces: false
-    fstop: 8.0
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: wooden_lounge
+    hdri_color: 0.55
+    exposicion: -0.85
+    madera: walnut_veneer
+    madera_mm: 1500
     props:
     - tipo: pelota
       pos:
       - 56
       - 52
+    fstop: 8.0
   colores:
   - blanco
   - amarillo

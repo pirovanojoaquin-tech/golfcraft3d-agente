@@ -88,12 +88,23 @@ giro_dir: null
 ml_categoria: MLA378160
 tomas:
 - nombre: uso-1
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-oscura.jpg
-    pared: '#1E3A2C'
-    luces: false
-    fstop: 4.0
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: cayley_interior
+    hdri_color: 0.6
+    exposicion: -0.35
+    madera: white_oak_veneer
+    madera_mm: 1500
+    muro:
+      y: 50
+      color: '#1E3A2C'
     props:
     - tipo: pelota
       pos:
@@ -108,7 +119,7 @@ tomas:
       - -48.5
       - -91.2
       - 5.0
-    fondo_mm: 50
+    fstop: 5
     rotar_producto:
     - 90
     - 0
@@ -118,12 +129,26 @@ tomas:
   giro: 16
   margen: 0.98
 - nombre: uso-2
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#E9DCC7'
-    luces: false
-    fstop: 4.0
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: reading_room
+    hdri_giro: 180
+    hdri_color: 0.8
+    exposicion: -0.45
+    madera: wood_table_worn
+    madera_mm: 1200
+    madera_brillo: 1.2
+    madera_color: 0.9
+    muro:
+      y: 50
+      color: '#E9DCC7'
     props:
     - tipo: pelota
       pos:
@@ -133,29 +158,39 @@ tomas:
       pos:
       - -60.6
       - -103.3
-    fondo_mm: 50
+    fstop: 5
     rotar_producto:
     - 90
     - 0
     - 0
-    luz: 1.7
   color: rojo
   angulo: 22
   giro: -24
   margen: 0.98
 - nombre: uso-3
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/terrazo-claro.jpg
-    pared: '#1F2A44'
-    luces: false
-    fstop: 4.0
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: wooden_lounge
+    hdri_color: 0.55
+    exposicion: -0.7
+    madera: walnut_veneer
+    madera_mm: 1500
+    muro:
+      y: 50
+      color: '#1F2A44'
     props:
     - tipo: pelota
       pos:
       - 106.9
       - -81.9
-    fondo_mm: 50
+    fstop: 5
     rotar_producto:
     - 90
     - 0
@@ -165,18 +200,29 @@ tomas:
   giro: 28
   margen: 0.95
 - nombre: colores
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#3B4F6B'
-    luces: false
-    fstop: 4.0
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: photo_studio_loft_hall
+    hdri_color: 0.5
+    exposicion: -1.1
+    madera: oak_veneer_01
+    madera_mm: 1500
+    muro:
+      y: 50
+      color: '#3B4F6B'
     props:
     - tipo: pelota
       pos:
       - 92.6
       - -89.1
-    fondo_mm: 50
+    fstop: 5
     rotar_producto:
     - 90
     - 0

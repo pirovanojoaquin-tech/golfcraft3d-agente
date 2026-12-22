@@ -86,23 +86,49 @@ modelo_vista: disenos/tee-calado-para-alfombra-x3/modelo-privado/vista.stl
 ml_categoria: MLA412580
 tomas:
 - nombre: uso-1
-  escena: alfombra
+  escena: real
   modelo: disenos/tee-calado-para-alfombra-x3/modelo-privado/tee.stl
   params:
-    textura: fondos/pasto-sintetico-cenital.jpg
-    ancho_alfombra_mm: 1500
-    putter:
-    - -150
-    - -25
-    pelotas_sueltas: []
-    fstop: 4.0
-    piso: fondos/hormigon-claro.jpg
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: photo_studio_loft_hall
+    hdri_color: 0.5
+    exposicion: -0.95
+    madera: herringbone_parquet
+    madera_mm: 1300
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 1500
     props:
     - tipo: pelota
       pos:
       - 0
       - 0
       - 44.1
+    - tipo: putter
+      talon:
+      - -150
+      - -25
+      - 0
+      direccion:
+      - 1
+      - 0.15
+    fstop: 5
     encuadre_mm:
     - 0
     - 0
@@ -115,44 +141,89 @@ tomas:
   giro: 15
   margen: 1.05
 - nombre: uso-2
-  escena: alfombra
+  escena: real
   params:
-    textura: fondos/pasto-sintetico-cenital.jpg
-    ancho_alfombra_mm: 1500
-    putter: false
-    pelotas_sueltas:
-    - - 55
-      - 75
-    fstop: 6.0
-    piso: fondos/madera-clara.jpg
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: reading_room
+    hdri_giro: 180
+    hdri_color: 0.7
+    exposicion: -0.4
+    madera: laminate_floor_02
+    madera_mm: 1400
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 1500
     props:
     - tipo: pelota
       pos:
       - -2.5
       - 22.5
       - 44.1
+    pelotas:
+    - - 55
+      - 75
+    fstop: 6.0
   color: amarillo
   angulo: 30
   giro: -18
   margen: 1.0
 - nombre: uso-3
-  escena: alfombra
+  escena: real
   modelo: disenos/tee-calado-para-alfombra-x3/modelo-privado/tee.stl
   params:
-    textura: fondos/pasto-sintetico-cenital.jpg
-    ancho_alfombra_mm: 1500
-    putter: false
-    pelotas_sueltas:
-    - - -85
-      - 45
-    fstop: 3.0
-    piso: fondos/deck-madera.jpg
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: lythwood_room
+    hdri_color: 0.45
+    exposicion: -0.55
+    madera: wood_floor
+    madera_mm: 1000
+    madera_brillo: 1.1
+    madera_color: 0.8
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 1500
     props:
     - tipo: pelota
       pos:
       - 0
       - 0
       - 44.1
+    pelotas:
+    - - -85
+      - 45
+    fstop: 5
     encuadre_mm:
     - 0
     - 0
@@ -160,28 +231,45 @@ tomas:
     - 80
     - 80
     - 90
-    desplazar:
-    - 0.2
-    - 0.15
   color: blanco
   angulo: 26
   giro: 35
   margen: 1.1
 - nombre: colores
-  escena: alfombra
+  escena: real
   params:
-    textura: fondos/pasto-sintetico-cenital.jpg
-    ancho_alfombra_mm: 1500
-    putter: false
-    pelotas_sueltas: []
-    fstop: 6.0
-    piso: fondos/hormigon-claro.jpg
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: photo_studio_loft_hall
+    hdri_color: 0.5
+    exposicion: -1.1
+    madera: herringbone_parquet
+    madera_mm: 1300
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 1500
     props:
     - tipo: pelota
       pos:
       - -2.5
       - 22.5
       - 44.1
+    fstop: 6.0
   colores:
   - rojo
   - amarillo

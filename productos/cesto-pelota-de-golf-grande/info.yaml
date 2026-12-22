@@ -85,12 +85,20 @@ variante_de: cesto-pelota-de-golf
 ml_categoria: MLA121951
 tomas:
 - nombre: uso-1
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/deck-madera.jpg
-    pared: '#1F2A44'
-    luces: false
-    fstop: 4.0
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: kiara_interior
+    hdri_color: 0.35
+    exposicion: -1.1
+    madera: marble_01
+    madera_mm: 1500
     props:
     - tipo: pelota
       pos:
@@ -170,18 +178,28 @@ tomas:
       pos:
       - 150
       - -110
-    fondo_mm: 500
+    fstop: 5
   color: blanco
   angulo: 34
   giro: 15
   margen: 1.2
 - nombre: uso-2
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#3B5E4A'
-    luces: false
-    fstop: 4.0
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: lythwood_room
+    hdri_color: 0.5
+    exposicion: -0.25
+    madera: wood_table_001
+    madera_mm: 1100
+    madera_brillo: 1.1
+    madera_color: 0.6
     props:
     - tipo: varilla
       desde:
@@ -211,18 +229,26 @@ tomas:
       pos:
       - 175
       - 10
-    fondo_mm: 500
+    fstop: 5
   color: negro
   angulo: 16
   giro: -20
   margen: 1.25
 - nombre: uso-3
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/hormigon-claro.jpg
-    pared: '#E6B8A2'
-    luces: false
-    fstop: 4.0
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: cayley_interior
+    hdri_color: 0.6
+    exposicion: -0.2
+    madera: white_oak_veneer
+    madera_mm: 1500
     props:
     - tipo: pelota
       pos:
@@ -298,18 +324,29 @@ tomas:
       pos:
       - -150
       - -90
-    fondo_mm: 600
+    fstop: 5
   color: rojo
   angulo: 42
   giro: 35
   margen: 1.2
 - nombre: colores
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-oscura.jpg
-    pared: '#EFE6D8'
-    luces: false
-    fstop: 4.0
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: reading_room
+    hdri_giro: 180
+    hdri_color: 0.8
+    exposicion: -0.45
+    madera: wood_table_worn
+    madera_mm: 1200
+    madera_brillo: 1.2
+    madera_color: 0.9
     props:
     - tipo: pelota
       pos:
@@ -385,7 +422,7 @@ tomas:
       pos:
       - -160
       - -70
-    fondo_mm: 500
+    fstop: 5
   colores:
   - blanco
   - negro

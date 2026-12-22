@@ -69,37 +69,192 @@ en_uso:
 palabra: "RITMO"
 tomas:
 - nombre: uso-1
-  escena: alfombra
-  params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_textura_mm: 700, piso: fondos/madera-oscura.jpg, putter: [-235, -70], pelotas_sueltas: [[-60, -190]], desplazar: [0.25, 0.1], fstop: 2.8}
+  escena: real
+  params:
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: photo_studio_loft_hall
+    hdri_color: 0.5
+    exposicion: -1.1
+    madera: herringbone_parquet
+    madera_mm: 1300
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 500
+    props:
+    - tipo: putter
+      talon:
+      - -235
+      - -70
+      - 0
+      direccion:
+      - 1
+      - 0.15
+    pelotas:
+    - - -60
+      - -190
+    fstop: 5
   color: blanco
   angulo: 26
   giro: -30
   margen: 1.3
   con_extras: true
 - nombre: uso-2
-  escena: alfombra
-  params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_textura_mm: 700, piso: fondos/madera-oscura.jpg, putter: [-215, -62], pelotas_sueltas: [], desplazar: [0.3, -0.2], fstop: 2.4, encuadre_mm: [-110, -40, 30, 190, 120, 80]}
+  escena: real
+  params:
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: reading_room
+    hdri_giro: 180
+    hdri_color: 0.7
+    exposicion: -0.55
+    madera: laminate_floor_02
+    madera_mm: 1400
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 500
+    props:
+    - tipo: putter
+      talon:
+      - -215
+      - -62
+      - 0
+      direccion:
+      - 1
+      - 0.15
+    fstop: 5
+    encuadre_mm:
+    - -110
+    - -40
+    - 30
+    - 190
+    - 120
+    - 80
   color: blanco
   angulo: 34
   giro: -40
   margen: 1.0
   con_extras: true
 - nombre: uso-3
-  escena: alfombra
-  params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_textura_mm: 700, piso: fondos/madera-oscura.jpg, putter: [-235, -70], pelotas_sueltas: [[-40, -170], [90, -230]], desplazar: [-0.2, 0.3], fstop: 5.6}
+  escena: real
+  params:
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: lythwood_room
+    hdri_color: 0.45
+    exposicion: -0.55
+    madera: wood_floor
+    madera_mm: 1000
+    madera_brillo: 1.1
+    madera_color: 0.8
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 500
+    props:
+    - tipo: putter
+      talon:
+      - -235
+      - -70
+      - 0
+      direccion:
+      - 1
+      - 0.15
+    pelotas:
+    - - -40
+      - -170
+    - - 90
+      - -230
+    fstop: 5.6
   color: blanco
   angulo: 62
   giro: 8
   margen: 1.25
   con_extras: true
 - nombre: colores
-  escena: alfombra
-  params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_textura_mm: 700, piso: fondos/madera-oscura.jpg, putter: false, pelotas_sueltas: [], desplazar: [0.1, 0.0], fstop: 2.8}
-  colores: [blanco, verde, negro]
+  escena: real
+  params:
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: photo_studio_loft_hall
+    hdri_color: 0.5
+    exposicion: -1.1
+    madera: herringbone_parquet
+    madera_mm: 1300
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 500
+    props: []
+    fstop: 5
+  colores:
+  - blanco
+  - verde
+  - negro
   angulo: 30
   giro: -28
-  margen: 1.05
-  tam: [1200, 460]
+  margen: 2.2
+  tam:
+  - 1200
+  - 460
   con_extras: true
 ficha:
   que_es: Una rampa con canaleta para 5 pelotas que las hace rodar solas hasta un bolsillo abierto adelante.

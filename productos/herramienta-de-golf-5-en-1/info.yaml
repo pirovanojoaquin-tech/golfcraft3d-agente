@@ -92,73 +92,163 @@ colores_png:
 - verde
 tomas:
 - nombre: uso-1
-  escena: alfombra
-  params: &id001
-    textura: fondos/green-cenital.jpg
-    ancho_alfombra_mm: 3000
-    putter: false
-    pelotas_sueltas:
+  escena: real
+  params:
+    hdri: limpopo_golf_course
+    hdri_giro: 20
+    exposicion: -0.05
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+      centro:
+      - -600
+      - 1039
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - -3198
+      - 5539
+    props: []
+    pelotas:
     - - 78.0
       - -25
-    fstop: 3.5
-    horizonte: true
-    cielo:
-    - 0.62
-    - 0.8
-    - 1.0
+    fstop: 5
   color: blanco
   angulo: 26
   giro: 30
   margen: 1.3
 - nombre: uso-2
-  escena: alfombra
+  escena: real
   params:
-    textura: fondos/green-cenital.jpg
-    ancho_alfombra_mm: 3000
-    putter: false
-    pelotas_sueltas:
+    hdri: limpopo_golf_course
+    hdri_giro: 340
+    exposicion: 0.1
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+      centro:
+      - 688
+      - 983
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - 3839
+      - 5483
+    props: []
+    pelotas:
     - - -78.0
       - 15
-    fstop: 2.8
-    horizonte: true
-    cielo:
-    - 0.62
-    - 0.8
-    - 1.0
-    desplazar:
-    - 0.2
-    - 0.1
+    fstop: 5
   color: negro
   angulo: 40
   giro: -35
   margen: 1.3
 - nombre: uso-3
-  escena: alfombra
+  escena: real
   params:
-    textura: fondos/green-cenital.jpg
-    ancho_alfombra_mm: 3000
-    putter: false
-    pelotas_sueltas:
+    hdri: limpopo_golf_course
+    hdri_giro: 122
+    exposicion: 0.1
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+      centro:
+      - -600
+      - -1039
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - -3198
+      - -5539
+    props: []
+    pelotas:
     - - 78.0
       - 30
     - - -78.0
       - -40
-    fstop: 3.5
-    horizonte: true
-    cielo:
-    - 0.62
-    - 0.8
-    - 1.0
-    desplazar:
-    - 0.4
-    - 0.3
+    fstop: 5
   color: amarillo
   angulo: 18
   giro: 150
   margen: 1.3
 - nombre: colores
-  escena: alfombra
-  params: *id001
+  escena: real
+  params:
+    hdri: limpopo_golf_course
+    hdri_giro: 20
+    exposicion: -0.05
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+      centro:
+      - -600
+      - 1039
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - -3198
+      - 5539
+    props: []
+    pelotas:
+    - - 78.0
+      - -25
+    fstop: 5
   colores:
   - blanco
   - negro

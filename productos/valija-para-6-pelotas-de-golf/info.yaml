@@ -122,17 +122,27 @@ colores_png:
 - amarillo
 tomas:
 - nombre: uso-1
-  escena: mesa
+  escena: real
   modelo: disenos/valija-para-6-pelotas-de-golf/modelo-privado/vista-abierta.stl
   acentos:
   - ruta: disenos/valija-para-6-pelotas-de-golf/modelo-privado/broches-abierta.stl
     color: blanco
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#E9DCC7'
-    luces: false
-    fstop: 3.0
-    props: &id001
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: lythwood_room
+    hdri_color: 0.5
+    exposicion: -0.25
+    madera: wood_table_001
+    madera_mm: 1100
+    madera_brillo: 1.1
+    madera_color: 0.6
+    props:
     - tipo: pelota
       pos:
       - -50
@@ -172,17 +182,26 @@ tomas:
       - 160
       - 80
       - 5
+    fstop: 5
   color: negro
   angulo: 38
   giro: 200
   margen: 1.15
 - nombre: uso-2
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-oscura.jpg
-    pared: '#7A1F22'
-    luces: true
-    fstop: 2.8
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: cayley_interior
+    hdri_color: 0.6
+    exposicion: -0.2
+    madera: white_oak_veneer
+    madera_mm: 1500
     props:
     - tipo: pelota
       pos:
@@ -211,21 +230,33 @@ tomas:
       - 150
       - 5
       color: '#C62828'
+    fstop: 5
   color: azul
   angulo: 24
   giro: 205
   margen: 1.25
 - nombre: uso-3
-  escena: mesa
+  escena: real
   modelo: disenos/valija-para-6-pelotas-de-golf/modelo-privado/vista-abierta.stl
   acentos:
   - ruta: disenos/valija-para-6-pelotas-de-golf/modelo-privado/broches-abierta.stl
     color: blanco
   params:
-    textura: fondos/terrazo-claro.jpg
-    pared: '#EFE6D8'
-    luces: false
-    fstop: 4.0
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: reading_room
+    hdri_giro: 180
+    hdri_color: 0.8
+    exposicion: -0.45
+    madera: wood_table_worn
+    madera_mm: 1200
+    madera_brillo: 1.2
+    madera_color: 0.9
     props:
     - tipo: pelota
       pos:
@@ -257,18 +288,67 @@ tomas:
       - 50
       - 42.0
       - 17.0
+    fstop: 5
   color: rojo
   angulo: 62
   giro: 185
   margen: 1.05
 - nombre: colores
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#E9DCC7'
-    luces: false
-    fstop: 3.0
-    props: *id001
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: wooden_lounge
+    hdri_color: 0.55
+    exposicion: -0.7
+    madera: walnut_veneer
+    madera_mm: 1500
+    props:
+    - tipo: pelota
+      pos:
+      - -50
+      - -5.0
+      - 22.0
+    - tipo: pelota
+      pos:
+      - 0
+      - -5.0
+      - 22.0
+    - tipo: pelota
+      pos:
+      - 50
+      - -5.0
+      - 22.0
+    - tipo: pelota
+      pos:
+      - -50
+      - 42.0
+      - 17.0
+    - tipo: pelota
+      pos:
+      - 0
+      - 42.0
+      - 17.0
+    - tipo: pelota
+      pos:
+      - 50
+      - 42.0
+      - 17.0
+    - tipo: tee
+      desde:
+      - 120
+      - 110
+      - 5
+      hacia:
+      - 160
+      - 80
+      - 5
+    fstop: 5
   colores:
   - negro
   - azul

@@ -78,9 +78,11 @@ def margen_tira(toma, info):
     m = info.get("medidas_mm") or {}
     caja = (toma["params"].get("encuadre_mm") or [0, 0, 0, m.get("largo", 100), m.get("ancho", 100), m.get("alto", 50)])[3:]
     a = math.radians(toma.get("angulo", 15))
-    proyectado = caja[2] * math.cos(a) + max(caja[0], caja[1]) * math.sin(a)
+    g = math.radians(toma.get("giro", 30))
+    fondo = abs(caja[0] * math.sin(g)) + abs(caja[1] * math.cos(g))
+    proyectado = caja[2] * math.cos(a) + fondo * math.sin(a)
     diagonal = math.sqrt(sum(v * v for v in caja))
-    return round(1.35 * proyectado / (diagonal * alto / ancho), 2)
+    return round((1.3 if toma["params"].get("encuadre_mm") else 1.5) * proyectado / (diagonal * alto / ancho), 2)
 
 
 def convertir(info, slug, elegidos=None):

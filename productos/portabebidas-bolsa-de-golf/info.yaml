@@ -64,73 +64,130 @@ orden_estreno: 2
 giro_dir: productos/portabebidas-bolsa-de-golf/fotos/giro
 tomas:
 - nombre: uso-1
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/deck-madera.jpg
-    pared: '#F2E3C6'
-    luces: true
-    fstop: 3.0
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: cayley_interior
+    hdri_color: 0.6
+    exposicion: -0.2
+    madera: white_oak_veneer
+    madera_mm: 1500
     props:
     - tipo: lata
-      pos: [-12.9, 0, 12.9]
+      pos:
+      - -12.9
+      - 0
+      - 12.9
       radio: 32.6
       color: '#C62828'
     - tipo: pelota
-      pos: [140, -80]
+      pos:
+      - 140
+      - -80
+    fstop: 5
   color: azul
   angulo: 14
   giro: -30
   margen: 1.2
 - nombre: uso-2
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-oscura.jpg
-    pared: '#7A1F22'
-    luces: false
-    fstop: 2.6
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: reading_room
+    hdri_giro: 180
+    hdri_color: 0.8
+    exposicion: -0.45
+    madera: wood_table_worn
+    madera_mm: 1200
+    madera_brillo: 1.2
+    madera_color: 0.9
     props:
     - tipo: lata
-      pos: [-12.9, 0, 12.9]
+      pos:
+      - -12.9
+      - 0
+      - 12.9
       radio: 32.6
       color: '#C9CDD2'
+    fstop: 5
   color: blanco
   angulo: 18
   giro: 150
   margen: 1.15
 - nombre: uso-3
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/hormigon-claro.jpg
-    pared: '#EFE6D8'
-    luces: false
-    fstop: 2.0
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: wooden_lounge
+    hdri_color: 0.55
+    exposicion: -0.7
+    madera: walnut_veneer
+    madera_mm: 1500
     props:
     - tipo: lata
-      pos: [-12.9, 0, 12.9]
+      pos:
+      - -12.9
+      - 0
+      - 12.9
       radio: 32.6
       color: '#1E4FBF'
-    luz: 0.6
+    fstop: 5
   color: negro
   angulo: 10
   giro: 20
   margen: 1.05
 - nombre: colores
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#E9DCC7'
-    luces: false
-    fstop: 2.4
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: photo_studio_loft_hall
+    hdri_color: 0.5
+    exposicion: -1.1
+    madera: oak_veneer_01
+    madera_mm: 1500
     props:
     - tipo: lata
-      pos: [-12.9, 0, 12.9]
+      pos:
+      - -12.9
+      - 0
+      - 12.9
       radio: 32.6
       color: '#C62828'
-  colores: [azul, blanco, negro]
+    fstop: 5
+  colores:
+  - azul
+  - blanco
+  - negro
   angulo: 14
   giro: -30
-  margen: 1.6
-  tam: [1200, 460]
+  margen: 3.06
+  tam:
+  - 1200
+  - 460
 medidas_mm:
   largo: 120
   ancho: 102

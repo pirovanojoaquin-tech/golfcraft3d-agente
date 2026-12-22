@@ -84,20 +84,40 @@ ficha:
   publico: Golfista que trabaja el swing, diestro o zurdo.
 tomas:
 - nombre: uso-1
-  escena: alfombra
+  escena: real
   color: amarillo
   angulo: 22
   giro: -35
   margen: 1.15
   params:
-    textura: fondos/pasto-sintetico-cenital.jpg
-    ancho_textura_mm: 1100
-    ancho_alfombra_mm: 3000
-    putter: false
-    pelotas_sueltas:
-    - - -230
-      - -60
-    fstop: 3.5
+    hdri: limpopo_golf_course
+    hdri_giro: 297
+    exposicion: 0.1
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+      centro:
+      - 688
+      - 983
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - 3839
+      - 5483
     props:
     - tipo: varilla
       desde:
@@ -108,6 +128,10 @@ tomas:
       - 45.7
       - -585
       - 714
+    pelotas:
+    - - -230
+      - -60
+    fstop: 5
     encuadre_mm:
     - -40
     - -50
@@ -115,24 +139,41 @@ tomas:
     - 330
     - 220
     - 170
-    horizonte: true
-    cielo:
-    - 0.74
-    - 0.83
-    - 0.95
 - nombre: uso-2
-  escena: alfombra
+  escena: real
   color: amarillo
   angulo: 42
   giro: 12
   margen: 1.1
   params:
-    textura: fondos/pasto-sintetico-cenital.jpg
-    ancho_textura_mm: 800
-    ancho_alfombra_mm: 3000
-    putter: false
-    pelotas_sueltas: []
-    fstop: 4
+    hdri: limpopo_golf_course
+    hdri_giro: 2
+    exposicion: 0.1
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+      centro:
+      - -249
+      - 1174
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - -1206
+      - 5674
     props:
     - tipo: varilla
       desde:
@@ -143,6 +184,7 @@ tomas:
       - 61.2
       - -424.8
       - 814
+    fstop: 5
     encuadre_mm:
     - 0
     - 0
@@ -150,26 +192,41 @@ tomas:
     - 200
     - 120
     - 60
-    horizonte: true
-    cielo:
-    - 0.74
-    - 0.83
-    - 0.95
 - nombre: uso-3
-  escena: alfombra
+  escena: real
   color: amarillo
   angulo: 14
   giro: 40
   margen: 1.15
   params:
-    textura: fondos/green-cenital.jpg
-    ancho_textura_mm: 800
-    ancho_alfombra_mm: 3000
-    putter: false
-    pelotas_sueltas:
-    - - -240
-      - -40
-    fstop: 3.5
+    hdri: limpopo_golf_course
+    hdri_giro: 55
+    exposicion: 0.1
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+      centro:
+      - -771
+      - 919
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - -4547
+      - 5419
     props:
     - tipo: varilla
       desde:
@@ -181,6 +238,10 @@ tomas:
       - -424.8
       - 814
       color: '#E8742A'
+    pelotas:
+    - - -240
+      - -40
+    fstop: 5
     encuadre_mm:
     - -50
     - -40
@@ -188,9 +249,4 @@ tomas:
     - 340
     - 220
     - 200
-    horizonte: true
-    cielo:
-    - 0.74
-    - 0.83
-    - 0.95
 ml_categoria: MLA1358  # Deportes y Fitness > Otros (tiene Mercado Envíos)

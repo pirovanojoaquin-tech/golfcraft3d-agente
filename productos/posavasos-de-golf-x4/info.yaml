@@ -93,12 +93,20 @@ colores_png:
 - amarillo
 tomas:
 - nombre: uso-1
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#E6B8A2'
-    luces: false
-    fstop: 3.2
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: comfy_cafe
+    hdri_color: 0.6
+    exposicion: -0.2
+    madera: terrazzo_tiles
+    madera_mm: 1200
     props:
     - tipo: lata
       pos:
@@ -110,6 +118,7 @@ tomas:
       pos:
       - 185
       - -100
+    fstop: 5
     encuadre_mm:
     - 0
     - 0
@@ -122,12 +131,20 @@ tomas:
   giro: 15
   margen: 1.0
 - nombre: uso-2
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-oscura.jpg
-    pared: '#EFE6D8'
-    luces: true
-    fstop: 4.0
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: kiara_interior
+    hdri_color: 0.35
+    exposicion: -1.1
+    madera: marble_01
+    madera_mm: 1500
     props:
     - tipo: lata
       pos:
@@ -135,17 +152,28 @@ tomas:
       - 27.5
       - 4
       color: '#1E4FBF'
+    fstop: 5
   color: blanco
   angulo: 70
   giro: 0
   margen: 1.1
 - nombre: uso-3
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/terrazo-claro.jpg
-    pared: '#7A1F22'
-    luces: true
-    fstop: 6.0
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: lythwood_room
+    hdri_color: 0.5
+    exposicion: -0.25
+    madera: wood_table_001
+    madera_mm: 1100
+    madera_brillo: 1.1
+    madera_color: 0.6
     props:
     - tipo: lata
       pos:
@@ -153,6 +181,7 @@ tomas:
       - -62.5
       - 4
       color: '#F2C200'
+    fstop: 6.0
     encuadre_mm:
     - 7
     - -62.5
@@ -165,12 +194,20 @@ tomas:
   giro: 10
   margen: 1.05
 - nombre: colores
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#E9DCC7'
-    luces: false
-    fstop: 3.5
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: cayley_interior
+    hdri_color: 0.6
+    exposicion: -0.35
+    madera: white_oak_veneer
+    madera_mm: 1500
     props:
     - tipo: lata
       pos:
@@ -178,6 +215,7 @@ tomas:
       - 62.5
       - 4
       color: '#C62828'
+    fstop: 5
     encuadre_mm:
     - 0
     - 0
@@ -192,7 +230,6 @@ tomas:
   angulo: 35
   giro: 15
   margen: 1.0
-
 ml_categoria: MLA413965  # Posavasos
 fotos_aprobadas: '2026-12-22'
 medidas_unidad: {largo: 100, ancho: 100, alto: 4}

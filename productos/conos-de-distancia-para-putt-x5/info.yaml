@@ -80,7 +80,444 @@ combinaciones:
 ficha:
   colores_motivo: "Rojo primero: van en el green a distintas distancias y tienen que verse desde lejos; amarillo y azul para diferenciar cada cono."
 tomas:
-- {"nombre": "uso-1", "escena": "alfombra", "color": "rojo", "angulo": 30, "giro": 0, "margen": 0.82, "params": {"textura": "fondos/green-cenital.jpg", "ancho_textura_mm": 800, "ancho_alfombra_mm": 3000, "putter": false, "pelotas_sueltas": [[-45, -90]], "desplazar": [0.15, 0.2], "fstop": 8, "props": [{"tipo": "scad", "scad": "disenos/conos-de-distancia-para-putt/cuerpo.scad", "vars": {"numero": "1"}, "pos": [-55, -170, 0]}, {"tipo": "scad", "scad": "disenos/conos-de-distancia-para-putt/acento.scad", "vars": {"numero": "1"}, "pos": [-55, -170, 0], "color": "#F2F2F2"}, {"tipo": "scad", "scad": "disenos/conos-de-distancia-para-putt/cuerpo.scad", "vars": {"numero": "2"}, "pos": [30, -88, 0]}, {"tipo": "scad", "scad": "disenos/conos-de-distancia-para-putt/acento.scad", "vars": {"numero": "2"}, "pos": [30, -88, 0], "color": "#F2F2F2"}, {"tipo": "scad", "scad": "disenos/conos-de-distancia-para-putt/cuerpo.scad", "vars": {"numero": "4"}, "pos": [35, 92, 0]}, {"tipo": "scad", "scad": "disenos/conos-de-distancia-para-putt/acento.scad", "vars": {"numero": "4"}, "pos": [35, 92, 0], "color": "#F2F2F2"}, {"tipo": "scad", "scad": "disenos/conos-de-distancia-para-putt/cuerpo.scad", "vars": {"numero": "5"}, "pos": [-45, 185, 0]}, {"tipo": "scad", "scad": "disenos/conos-de-distancia-para-putt/acento.scad", "vars": {"numero": "5"}, "pos": [-45, 185, 0], "color": "#F2F2F2"}], "encuadrar": ["Cono"], "horizonte": true, "cielo": [0.74, 0.83, 0.95]}}
-- {"nombre": "uso-2", "escena": "alfombra", "color": "amarillo", "angulo": 38, "giro": -16, "margen": 0.85, "params": {"textura": "fondos/pasto-sintetico-cenital.jpg", "ancho_textura_mm": 1200, "ancho_alfombra_mm": 700, "putter": false, "pelotas_sueltas": [[-40, -125]], "desplazar": [0, 0], "fstop": 8, "props": [{"tipo": "scad", "scad": "disenos/conos-de-distancia-para-putt/cuerpo.scad", "vars": {"numero": "1"}, "pos": [-105, -105, 0]}, {"tipo": "scad", "scad": "disenos/conos-de-distancia-para-putt/acento.scad", "vars": {"numero": "1"}, "pos": [-105, -105, 0], "color": "#F2F2F2"}, {"tipo": "scad", "scad": "disenos/conos-de-distancia-para-putt/cuerpo.scad", "vars": {"numero": "2"}, "pos": [-55, -52, 0]}, {"tipo": "scad", "scad": "disenos/conos-de-distancia-para-putt/acento.scad", "vars": {"numero": "2"}, "pos": [-55, -52, 0], "color": "#F2F2F2"}, {"tipo": "scad", "scad": "disenos/conos-de-distancia-para-putt/cuerpo.scad", "vars": {"numero": "4"}, "pos": [55, 52, 0]}, {"tipo": "scad", "scad": "disenos/conos-de-distancia-para-putt/acento.scad", "vars": {"numero": "4"}, "pos": [55, 52, 0], "color": "#F2F2F2"}, {"tipo": "scad", "scad": "disenos/conos-de-distancia-para-putt/cuerpo.scad", "vars": {"numero": "5"}, "pos": [105, 105, 0]}, {"tipo": "scad", "scad": "disenos/conos-de-distancia-para-putt/acento.scad", "vars": {"numero": "5"}, "pos": [105, 105, 0], "color": "#F2F2F2"}], "encuadrar": ["Cono"], "piso": "fondos/madera-clara.jpg"}}
-- {"nombre": "uso-3", "escena": "alfombra", "color": "azul", "angulo": 22, "giro": 10, "margen": 0.85, "params": {"textura": "fondos/green-cenital.jpg", "ancho_textura_mm": 600, "ancho_alfombra_mm": 3000, "putter": false, "pelotas_sueltas": [[-50, -70]], "desplazar": [-0.2, -0.1], "fstop": 11, "props": [{"tipo": "scad", "scad": "disenos/conos-de-distancia-para-putt/cuerpo.scad", "vars": {"numero": "1"}, "pos": [105, -105, 0]}, {"tipo": "scad", "scad": "disenos/conos-de-distancia-para-putt/acento.scad", "vars": {"numero": "1"}, "pos": [105, -105, 0], "color": "#F2F2F2"}, {"tipo": "scad", "scad": "disenos/conos-de-distancia-para-putt/cuerpo.scad", "vars": {"numero": "2"}, "pos": [55, -52, 0]}, {"tipo": "scad", "scad": "disenos/conos-de-distancia-para-putt/acento.scad", "vars": {"numero": "2"}, "pos": [55, -52, 0], "color": "#F2F2F2"}, {"tipo": "scad", "scad": "disenos/conos-de-distancia-para-putt/cuerpo.scad", "vars": {"numero": "4"}, "pos": [-55, 52, 0]}, {"tipo": "scad", "scad": "disenos/conos-de-distancia-para-putt/acento.scad", "vars": {"numero": "4"}, "pos": [-55, 52, 0], "color": "#F2F2F2"}, {"tipo": "scad", "scad": "disenos/conos-de-distancia-para-putt/cuerpo.scad", "vars": {"numero": "5"}, "pos": [-105, 105, 0]}, {"tipo": "scad", "scad": "disenos/conos-de-distancia-para-putt/acento.scad", "vars": {"numero": "5"}, "pos": [-105, 105, 0], "color": "#F2F2F2"}], "encuadrar": ["Cono"], "horizonte": true, "cielo": [0.74, 0.83, 0.95]}}
-- {"nombre": "colores", "escena": "alfombra", "colores": ["rojo", "amarillo", "azul"], "angulo": 20, "giro": 0, "margen": 1.05, "tam": [1200, 460], "params": {"textura": "fondos/green-cenital.jpg", "ancho_textura_mm": 800, "ancho_alfombra_mm": 3000, "putter": false, "pelotas_sueltas": [], "desplazar": [0, 0], "fstop": 8, "props": [{"tipo": "scad", "scad": "disenos/conos-de-distancia-para-putt/cuerpo.scad", "vars": {"numero": "1"}, "pos": [-150, 0, 0]}, {"tipo": "scad", "scad": "disenos/conos-de-distancia-para-putt/acento.scad", "vars": {"numero": "1"}, "pos": [-150, 0, 0], "color": "#F2F2F2"}, {"tipo": "scad", "scad": "disenos/conos-de-distancia-para-putt/cuerpo.scad", "vars": {"numero": "2"}, "pos": [-75, 0, 0]}, {"tipo": "scad", "scad": "disenos/conos-de-distancia-para-putt/acento.scad", "vars": {"numero": "2"}, "pos": [-75, 0, 0], "color": "#F2F2F2"}, {"tipo": "scad", "scad": "disenos/conos-de-distancia-para-putt/cuerpo.scad", "vars": {"numero": "4"}, "pos": [75, 0, 0]}, {"tipo": "scad", "scad": "disenos/conos-de-distancia-para-putt/acento.scad", "vars": {"numero": "4"}, "pos": [75, 0, 0], "color": "#F2F2F2"}, {"tipo": "scad", "scad": "disenos/conos-de-distancia-para-putt/cuerpo.scad", "vars": {"numero": "5"}, "pos": [150, 0, 0]}, {"tipo": "scad", "scad": "disenos/conos-de-distancia-para-putt/acento.scad", "vars": {"numero": "5"}, "pos": [150, 0, 0], "color": "#F2F2F2"}], "encuadrar": ["Cono"]}}
+- nombre: uso-1
+  escena: real
+  color: rojo
+  angulo: 30
+  giro: 0
+  margen: 0.82
+  params:
+    hdri: limpopo_golf_course
+    hdri_giro: 15
+    exposicion: 0.1
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+      centro:
+      - 0
+      - 1200
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - 0
+      - 5700
+    props:
+    - tipo: scad
+      scad: disenos/conos-de-distancia-para-putt/cuerpo.scad
+      vars:
+        numero: '1'
+      pos:
+      - -55
+      - -170
+      - 0
+    - tipo: scad
+      scad: disenos/conos-de-distancia-para-putt/acento.scad
+      vars:
+        numero: '1'
+      pos:
+      - -55
+      - -170
+      - 0
+      color: '#F2F2F2'
+    - tipo: scad
+      scad: disenos/conos-de-distancia-para-putt/cuerpo.scad
+      vars:
+        numero: '2'
+      pos:
+      - 30
+      - -88
+      - 0
+    - tipo: scad
+      scad: disenos/conos-de-distancia-para-putt/acento.scad
+      vars:
+        numero: '2'
+      pos:
+      - 30
+      - -88
+      - 0
+      color: '#F2F2F2'
+    - tipo: scad
+      scad: disenos/conos-de-distancia-para-putt/cuerpo.scad
+      vars:
+        numero: '4'
+      pos:
+      - 35
+      - 92
+      - 0
+    - tipo: scad
+      scad: disenos/conos-de-distancia-para-putt/acento.scad
+      vars:
+        numero: '4'
+      pos:
+      - 35
+      - 92
+      - 0
+      color: '#F2F2F2'
+    - tipo: scad
+      scad: disenos/conos-de-distancia-para-putt/cuerpo.scad
+      vars:
+        numero: '5'
+      pos:
+      - -45
+      - 185
+      - 0
+    - tipo: scad
+      scad: disenos/conos-de-distancia-para-putt/acento.scad
+      vars:
+        numero: '5'
+      pos:
+      - -45
+      - 185
+      - 0
+      color: '#F2F2F2'
+    pelotas:
+    - - -45
+      - -90
+    fstop: 8
+    encuadrar:
+    - Cono
+- nombre: uso-2
+  escena: real
+  color: amarillo
+  angulo: 38
+  giro: -16
+  margen: 0.85
+  params:
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: reading_room
+    hdri_giro: 180
+    hdri_color: 0.7
+    exposicion: -0.4
+    madera: laminate_floor_02
+    madera_mm: 1400
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 750
+    props:
+    - tipo: scad
+      scad: disenos/conos-de-distancia-para-putt/cuerpo.scad
+      vars:
+        numero: '1'
+      pos:
+      - -105
+      - -105
+      - 0
+    - tipo: scad
+      scad: disenos/conos-de-distancia-para-putt/acento.scad
+      vars:
+        numero: '1'
+      pos:
+      - -105
+      - -105
+      - 0
+      color: '#F2F2F2'
+    - tipo: scad
+      scad: disenos/conos-de-distancia-para-putt/cuerpo.scad
+      vars:
+        numero: '2'
+      pos:
+      - -55
+      - -52
+      - 0
+    - tipo: scad
+      scad: disenos/conos-de-distancia-para-putt/acento.scad
+      vars:
+        numero: '2'
+      pos:
+      - -55
+      - -52
+      - 0
+      color: '#F2F2F2'
+    - tipo: scad
+      scad: disenos/conos-de-distancia-para-putt/cuerpo.scad
+      vars:
+        numero: '4'
+      pos:
+      - 55
+      - 52
+      - 0
+    - tipo: scad
+      scad: disenos/conos-de-distancia-para-putt/acento.scad
+      vars:
+        numero: '4'
+      pos:
+      - 55
+      - 52
+      - 0
+      color: '#F2F2F2'
+    - tipo: scad
+      scad: disenos/conos-de-distancia-para-putt/cuerpo.scad
+      vars:
+        numero: '5'
+      pos:
+      - 105
+      - 105
+      - 0
+    - tipo: scad
+      scad: disenos/conos-de-distancia-para-putt/acento.scad
+      vars:
+        numero: '5'
+      pos:
+      - 105
+      - 105
+      - 0
+      color: '#F2F2F2'
+    pelotas:
+    - - -40
+      - -125
+    fstop: 8
+    encuadrar:
+    - Cono
+- nombre: uso-3
+  escena: real
+  color: azul
+  angulo: 22
+  giro: 10
+  margen: 0.85
+  params:
+    hdri: limpopo_golf_course
+    hdri_giro: 0
+    exposicion: 0.1
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+      centro:
+      - -208
+      - 1182
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - -1001
+      - 5682
+    props:
+    - tipo: scad
+      scad: disenos/conos-de-distancia-para-putt/cuerpo.scad
+      vars:
+        numero: '1'
+      pos:
+      - 105
+      - -105
+      - 0
+    - tipo: scad
+      scad: disenos/conos-de-distancia-para-putt/acento.scad
+      vars:
+        numero: '1'
+      pos:
+      - 105
+      - -105
+      - 0
+      color: '#F2F2F2'
+    - tipo: scad
+      scad: disenos/conos-de-distancia-para-putt/cuerpo.scad
+      vars:
+        numero: '2'
+      pos:
+      - 55
+      - -52
+      - 0
+    - tipo: scad
+      scad: disenos/conos-de-distancia-para-putt/acento.scad
+      vars:
+        numero: '2'
+      pos:
+      - 55
+      - -52
+      - 0
+      color: '#F2F2F2'
+    - tipo: scad
+      scad: disenos/conos-de-distancia-para-putt/cuerpo.scad
+      vars:
+        numero: '4'
+      pos:
+      - -55
+      - 52
+      - 0
+    - tipo: scad
+      scad: disenos/conos-de-distancia-para-putt/acento.scad
+      vars:
+        numero: '4'
+      pos:
+      - -55
+      - 52
+      - 0
+      color: '#F2F2F2'
+    - tipo: scad
+      scad: disenos/conos-de-distancia-para-putt/cuerpo.scad
+      vars:
+        numero: '5'
+      pos:
+      - -105
+      - 105
+      - 0
+    - tipo: scad
+      scad: disenos/conos-de-distancia-para-putt/acento.scad
+      vars:
+        numero: '5'
+      pos:
+      - -105
+      - 105
+      - 0
+      color: '#F2F2F2'
+    pelotas:
+    - - -50
+      - -70
+    fstop: 11
+    encuadrar:
+    - Cono
+- nombre: colores
+  escena: real
+  colores:
+  - rojo
+  - amarillo
+  - azul
+  angulo: 20
+  giro: 0
+  margen: 1.96
+  tam:
+  - 1200
+  - 460
+  params:
+    hdri: limpopo_golf_course
+    hdri_giro: 15
+    exposicion: 0.1
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+      centro:
+      - 0
+      - 1200
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - 0
+      - 5700
+    props:
+    - tipo: scad
+      scad: disenos/conos-de-distancia-para-putt/cuerpo.scad
+      vars:
+        numero: '1'
+      pos:
+      - -150
+      - 0
+      - 0
+    - tipo: scad
+      scad: disenos/conos-de-distancia-para-putt/acento.scad
+      vars:
+        numero: '1'
+      pos:
+      - -150
+      - 0
+      - 0
+      color: '#F2F2F2'
+    - tipo: scad
+      scad: disenos/conos-de-distancia-para-putt/cuerpo.scad
+      vars:
+        numero: '2'
+      pos:
+      - -75
+      - 0
+      - 0
+    - tipo: scad
+      scad: disenos/conos-de-distancia-para-putt/acento.scad
+      vars:
+        numero: '2'
+      pos:
+      - -75
+      - 0
+      - 0
+      color: '#F2F2F2'
+    - tipo: scad
+      scad: disenos/conos-de-distancia-para-putt/cuerpo.scad
+      vars:
+        numero: '4'
+      pos:
+      - 75
+      - 0
+      - 0
+    - tipo: scad
+      scad: disenos/conos-de-distancia-para-putt/acento.scad
+      vars:
+        numero: '4'
+      pos:
+      - 75
+      - 0
+      - 0
+      color: '#F2F2F2'
+    - tipo: scad
+      scad: disenos/conos-de-distancia-para-putt/cuerpo.scad
+      vars:
+        numero: '5'
+      pos:
+      - 150
+      - 0
+      - 0
+    - tipo: scad
+      scad: disenos/conos-de-distancia-para-putt/acento.scad
+      vars:
+        numero: '5'
+      pos:
+      - 150
+      - 0
+      - 0
+      color: '#F2F2F2'
+    fstop: 8
+    encuadrar:
+    - Cono

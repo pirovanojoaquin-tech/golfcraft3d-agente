@@ -102,16 +102,26 @@ colores_png:
 - amarillo
 tomas:
 - nombre: uso-1
-  escena: mesa
+  escena: real
   modelo: disenos/capsula-roscada-para-tees/modelo-privado/vista-abierta.stl
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#E6B8A2'
-    luces: false
-    fstop: 3.5
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: reading_room
+    hdri_giro: 180
+    hdri_color: 0.8
+    exposicion: -0.45
+    madera: wood_table_worn
+    madera_mm: 1200
+    madera_brillo: 1.2
+    madera_color: 0.9
     props:
-    - &id001
-      tipo: tee
+    - tipo: tee
       desde:
       - -20
       - -60
@@ -120,8 +130,7 @@ tomas:
       - 30
       - -75
       - 5
-    - &id002
-      tipo: tee
+    - tipo: tee
       desde:
       - -40
       - -75
@@ -131,8 +140,7 @@ tomas:
       - -110
       - 5
       color: '#C62828'
-    - &id003
-      tipo: tee
+    - tipo: tee
       desde:
       - 10
       - -95
@@ -146,17 +154,26 @@ tomas:
       pos:
       - -130
       - -40
+    fstop: 5
   color: negro
   angulo: 42
   giro: -15
   margen: 1.2
 - nombre: uso-2
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/terrazo-claro.jpg
-    pared: '#EFE6D8'
-    luces: false
-    fstop: 3.0
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: wooden_lounge
+    hdri_color: 0.55
+    exposicion: -0.7
+    madera: walnut_veneer
+    madera_mm: 1500
     props:
     - tipo: tee
       desde:
@@ -181,17 +198,26 @@ tomas:
       pos:
       - -70
       - -30
+    fstop: 5
   color: rojo
   angulo: 26
   giro: -20
   margen: 1.6
 - nombre: uso-3
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-oscura.jpg
-    pared: '#1E3A2C'
-    luces: true
-    fstop: 2.4
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: photo_studio_loft_hall
+    hdri_color: 0.5
+    exposicion: -1.1
+    madera: oak_veneer_01
+    madera_mm: 1500
     props:
     - tipo: pelota
       pos:
@@ -206,22 +232,58 @@ tomas:
       - 40
       - -60
       - 5
+    fstop: 5
   color: blanco
   angulo: 14
   giro: 35
   margen: 1.5
 - nombre: colores
-  escena: mesa
+  escena: real
   modelo: disenos/capsula-roscada-para-tees/modelo-privado/vista-abierta.stl
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#E9DCC7'
-    luces: false
-    fstop: 3.5
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: comfy_cafe
+    hdri_color: 0.6
+    exposicion: -0.35
+    madera: terrazzo_tiles
+    madera_mm: 1200
     props:
-    - *id001
-    - *id002
-    - *id003
+    - tipo: tee
+      desde:
+      - -20
+      - -60
+      - 5
+      hacia:
+      - 30
+      - -75
+      - 5
+    - tipo: tee
+      desde:
+      - -40
+      - -75
+      - 5
+      hacia:
+      - -5
+      - -110
+      - 5
+      color: '#C62828'
+    - tipo: tee
+      desde:
+      - 10
+      - -95
+      - 5
+      hacia:
+      - 60
+      - -105
+      - 5
+      color: '#F2C200'
+    fstop: 5
   colores:
   - negro
   - rojo
@@ -229,6 +291,5 @@ tomas:
   angulo: 42
   giro: -15
   margen: 1.2
-
 ml_categoria: MLA1358  # Deportes y Fitness > Otros (Golf > Otros no tiene Mercado Envíos)
 fotos_aprobadas: '2026-12-22'

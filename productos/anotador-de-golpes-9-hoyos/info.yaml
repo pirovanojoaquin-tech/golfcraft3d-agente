@@ -177,19 +177,36 @@ colores_png:
 - amarillo
 tomas:
 - nombre: uso-1
-  escena: alfombra
+  escena: real
   params:
-    textura: fondos/green-cenital.jpg
-    ancho_alfombra_mm: 3000
-    putter: false
-    horizonte: true
-    cielo:
-    - 0.62
-    - 0.8
-    - 1.0
-    pelotas_sueltas:
-    - - 95
-      - -60
+    hdri: limpopo_golf_course
+    hdri_giro: 200
+    exposicion: -0.05
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+      centro:
+      - 105
+      - -1195
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - 499
+      - -5695
     props:
     - tipo: tee
       desde:
@@ -200,21 +217,50 @@ tomas:
       - -60
       - -110
       - 5
-    fstop: 4
+    pelotas:
+    - - 95
+      - -60
+    fstop: 5
   color: blanco
   angulo: 32
   giro: 185
   margen: 1.25
 - nombre: uso-2
-  escena: alfombra
+  escena: real
   params:
-    textura: fondos/green-cenital.jpg
-    ancho_alfombra_mm: 3000
-    putter: false
-    pelotas_sueltas:
+    hdri: limpopo_golf_course
+    hdri_giro: 172
+    exposicion: 0.1
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+      centro:
+      - 410
+      - -1128
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - 2048
+      - -5628
+    props: []
+    pelotas:
     - - 90
       - 30
-    fstop: 3.0
+    fstop: 5
     encuadre_mm:
     - 0
     - 0
@@ -227,12 +273,20 @@ tomas:
   giro: 200
   margen: 1.0
 - nombre: uso-3
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#E9DCC7'
-    luces: false
-    fstop: 3.5
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: comfy_cafe
+    hdri_color: 0.6
+    exposicion: -0.35
+    madera: terrazzo_tiles
+    madera_mm: 1200
     props:
     - tipo: pelota
       pos:
@@ -247,20 +301,47 @@ tomas:
       - 125
       - -40
       - 5
+    fstop: 5
   color: blanco
   angulo: 40
   giro: 175
   margen: 1.25
 - nombre: colores
-  escena: alfombra
+  escena: real
   params:
-    textura: fondos/green-cenital.jpg
-    ancho_alfombra_mm: 3000
-    putter: false
-    pelotas_sueltas:
+    hdri: limpopo_golf_course
+    hdri_giro: 200
+    exposicion: -0.05
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+      centro:
+      - 105
+      - -1195
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - 499
+      - -5695
+    props: []
+    pelotas:
     - - 95
       - -60
-    fstop: 4
+    fstop: 5
   colores:
   - blanco
   - amarillo

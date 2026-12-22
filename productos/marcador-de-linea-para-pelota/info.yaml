@@ -74,88 +74,174 @@ ficha:
   - 'En el pasto: se usa en la mesa antes de salir a jugar.'
   publico: Golfista que juega seguido y usa la línea para apuntar.
   ocasion: Uso antes de cada vuelta; regalo de Navidad y Día del Padre.
-tomas:  # 21/12/2026: no tenía fotos en uso (solo renders de estudio)
+tomas:
 - nombre: uso-1
-  escena: mesa
+  escena: real
   color: amarillo
   angulo: 16
   giro: -30
   margen: 1.2
   params:
-    textura: fondos/madera-oscura.jpg
-    pared: '#EFE6D8'
-    luces: false
-    fstop: 2.8
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: photo_studio_loft_hall
+    hdri_color: 0.5
+    exposicion: -0.95
+    madera: oak_veneer_01
+    madera_mm: 1500
     props:
     - tipo: pelota
-      pos: [0, 0, 4.9]
+      pos:
+      - 0
+      - 0
+      - 4.9
       linea: true
     - tipo: fibron
-      desde: [-70, 0, 140]
-      hacia: [0, 0, 53.2]
+      desde:
+      - -70
+      - 0
+      - 140
+      hacia:
+      - 0
+      - 0
+      - 53.2
     - tipo: pelota
-      pos: [95, 50]
+      pos:
+      - 95
+      - 50
       linea: true
       giro_linea: 70
-    encuadrar: [Fibron]
+    fstop: 5
+    encuadrar:
+    - Fibron
 - nombre: uso-2
-  escena: mesa
+  escena: real
   color: amarillo
   angulo: 28
   giro: 15
   margen: 1.2
   params:
-    textura: fondos/terrazo-claro.jpg
-    pared: '#EFE6D8'
-    luces: false
-    fstop: 4
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: comfy_cafe
+    hdri_color: 0.6
+    exposicion: -0.2
+    madera: terrazzo_tiles
+    madera_mm: 1200
     props:
     - tipo: pelota
-      pos: [0, 0, 4.9]
+      pos:
+      - 0
+      - 0
+      - 4.9
       linea: true
     - tipo: pelota
-      pos: [-85, -30]
+      pos:
+      - -85
+      - -30
       linea: true
       giro_linea: 75
     - tipo: pelota
-      pos: [-60, 45]
+      pos:
+      - -60
+      - 45
       linea: true
       giro_linea: 75
     - tipo: fibron
-      desde: [70, -60, 6.2]
-      hacia: [95, 70, 6.2]
+      desde:
+      - 70
+      - -60
+      - 6.2
+      hacia:
+      - 95
+      - 70
+      - 6.2
+    fstop: 5
 - nombre: uso-3
-  escena: mesa
+  escena: real
   color: amarillo
   angulo: 8
   giro: 85
   margen: 1.1
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#EFE6D8'
-    luces: false
-    fstop: 2.0
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: kiara_interior
+    hdri_color: 0.35
+    exposicion: -0.95
+    madera: marble_01
+    madera_mm: 1500
     props:
     - tipo: pelota
-      pos: [0, 0, 4.9]
+      pos:
+      - 0
+      - 0
+      - 4.9
       linea: true
     - tipo: fibron
-      desde: [-70, 0, 140]
-      hacia: [0, 0, 53.2]
-    encuadre_mm: [0, 0, 45, 90, 60, 90]
+      desde:
+      - -70
+      - 0
+      - 140
+      hacia:
+      - 0
+      - 0
+      - 53.2
+    fstop: 5
+    encuadre_mm:
+    - 0
+    - 0
+    - 45
+    - 90
+    - 60
+    - 90
 - nombre: colores
-  escena: mesa
-  colores: [amarillo, negro, azul]
+  escena: real
+  colores:
+  - amarillo
+  - negro
+  - azul
   angulo: 14
   giro: -25
-  margen: 2.0
-  tam: [1200, 460]
+  margen: 2.78
+  tam:
+  - 1200
+  - 460
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#E9DCC7'
-    luces: false
-    fstop: 3
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: lythwood_room
+    hdri_color: 0.5
+    exposicion: -0.25
+    madera: wood_table_001
+    madera_mm: 1100
+    madera_brillo: 1.1
+    madera_color: 0.6
     props:
     - tipo: pelota
-      pos: [0, 0, 4.9]
+      pos:
+      - 0
+      - 0
+      - 4.9
       linea: true
+    fstop: 5

@@ -89,38 +89,69 @@ modelo_vista: disenos/tees-de-aletas-x10/modelo-privado/vista.stl
 ml_categoria: MLA412580
 tomas:
 - nombre: uso-1
-  escena: mesa
+  escena: real
   color: blanco
   angulo: 52
   giro: 8
   margen: 1.08
   params:
-    textura: fondos/madera-oscura.jpg
-    pared: '#1E3A2C'
-    luces: false
-    fstop: 9.0
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: photo_studio_loft_hall
+    hdri_color: 0.5
+    exposicion: -1.1
+    madera: oak_veneer_01
+    madera_mm: 1500
     props:
     - tipo: pelota
       pos:
       - 0
       - 64
+    fstop: 9.0
 - nombre: uso-2
-  escena: alfombra
+  escena: real
   color: amarillo
   angulo: 46
   giro: -20
   margen: 1.08
   params:
-    textura: fondos/pasto-sintetico-cenital.jpg
-    ancho_alfombra_mm: 1500
-    putter: false
-    pelotas_sueltas:
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: photo_studio_loft_hall
+    hdri_color: 0.5
+    exposicion: -0.95
+    madera: herringbone_parquet
+    madera_mm: 1300
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 1500
+    props: []
+    pelotas:
     - - 6
       - 66
     fstop: 9.0
-    piso: fondos/madera-clara.jpg
 - nombre: uso-3
-  escena: alfombra
+  escena: real
   color: blanco
   modelo: disenos/tees-de-aletas-x10/modelo-privado/tee-cuerpo.stl
   acentos:
@@ -130,23 +161,44 @@ tomas:
   giro: 20
   margen: 1.0
   params:
-    textura: fondos/pasto-sintetico-cenital.jpg
-    ancho_alfombra_mm: 1500
-    putter: false
-    pelotas_sueltas: []
-    fstop: 4.0
-    piso: fondos/madera-clara.jpg
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: reading_room
+    hdri_giro: 180
+    hdri_color: 0.7
+    exposicion: -0.55
+    madera: laminate_floor_02
+    madera_mm: 1400
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 1500
     props:
     - tipo: pelota
       pos:
       - 0
       - 0
       - 48.4
-    horizonte: true
-    cielo:
-    - 0.35
-    - 0.55
-    - 0.85
+    fstop: 5
+    levantar_mm: -20
+    rotar_producto:
+    - 180
+    - 0
+    - 0
     encuadre_mm:
     - 0
     - 0
@@ -154,13 +206,8 @@ tomas:
     - 75
     - 75
     - 104
-    rotar_producto:
-    - 180
-    - 0
-    - 0
-    levantar_mm: -20
 - nombre: colores
-  escena: mesa
+  escena: real
   colores:
   - blanco
   - amarillo
@@ -169,11 +216,22 @@ tomas:
   giro: 8
   margen: 1.05
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#EFE6D8'
-    luces: false
-    fstop: 9.0
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: lythwood_room
+    hdri_color: 0.5
+    exposicion: -0.4
+    madera: wood_table_001
+    madera_mm: 1100
+    madera_brillo: 1.1
+    madera_color: 0.6
     props: []
+    fstop: 9.0
 piezas_nota: vista.stl = 10 tees acostados en abanico sin las franjas; franjas-vista.stl
   = 3 franjas rojas por tee (a 38-43, 47-52 y 56-61 mm de la copa). Gramos ya contados.
 medidas_unidad:

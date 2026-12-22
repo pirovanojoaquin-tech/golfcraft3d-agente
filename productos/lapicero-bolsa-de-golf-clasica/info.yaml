@@ -63,92 +63,273 @@ orden_estreno: 5
 giro_dir: productos/lapicero-bolsa-de-golf-clasica/fotos/giro
 tomas:
 - nombre: uso-1
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/hormigon-claro.jpg
-    pared: '#C9DCE5'
-    luces: false
-    fstop: 3.0
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: kiara_interior
+    hdri_color: 0.35
+    exposicion: -0.95
+    madera: marble_01
+    madera_mm: 1500
     props:
-    - &id001
-      tipo: lapiz
-      desde: [-7.3, -9.2, 19.5]
-      hacia: [-11, -14, 185]
+    - tipo: lapiz
+      desde:
+      - -7.3
+      - -9.2
+      - 19.5
+      hacia:
+      - -11
+      - -14
+      - 185
       color: '#E8B417'
-    - &id002
-      tipo: lapiz
-      desde: [11.4, 9.5, 19.5]
-      hacia: [15, 13, 192]
+    - tipo: lapiz
+      desde:
+      - 11.4
+      - 9.5
+      - 19.5
+      hacia:
+      - 15
+      - 13
+      - 192
       color: '#C62828'
-    - &id003
-      tipo: birome
-      desde: [-7.3, 9.5, 16]
-      hacia: [-11, 13, 168]
+    - tipo: birome
+      desde:
+      - -7.3
+      - 9.5
+      - 16
+      hacia:
+      - -11
+      - 13
+      - 168
       color: '#1E4FBF'
-    - &id004
-      tipo: birome
-      desde: [11.4, -9.2, 16]
-      hacia: [15, -12, 162]
+    - tipo: birome
+      desde:
+      - 11.4
+      - -9.2
+      - 16
+      hacia:
+      - 15
+      - -12
+      - 162
       color: '#1E1E1E'
     - tipo: pelota
-      pos: [130, -70]
-    encuadrar: [Lapiz, Birome]
-    luz: 0.6
+      pos:
+      - 130
+      - -70
+    fstop: 5
+    encuadrar:
+    - Lapiz
+    - Birome
   color: negro
   angulo: 14
   giro: -30
   margen: 1.15
 - nombre: uso-2
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-oscura.jpg
-    pared: '#2E4A62'
-    luces: false
-    fstop: 2.6
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: lythwood_room
+    hdri_color: 0.5
+    exposicion: -0.4
+    madera: wood_table_001
+    madera_mm: 1100
+    madera_brillo: 1.1
+    madera_color: 0.6
     props:
-    - *id001
-    - *id002
-    - *id003
-    - *id004
-    encuadrar: [Lapiz, Birome]
+    - tipo: lapiz
+      desde:
+      - -7.3
+      - -9.2
+      - 19.5
+      hacia:
+      - -11
+      - -14
+      - 185
+      color: '#E8B417'
+    - tipo: lapiz
+      desde:
+      - 11.4
+      - 9.5
+      - 19.5
+      hacia:
+      - 15
+      - 13
+      - 192
+      color: '#C62828'
+    - tipo: birome
+      desde:
+      - -7.3
+      - 9.5
+      - 16
+      hacia:
+      - -11
+      - 13
+      - 168
+      color: '#1E4FBF'
+    - tipo: birome
+      desde:
+      - 11.4
+      - -9.2
+      - 16
+      hacia:
+      - 15
+      - -12
+      - 162
+      color: '#1E1E1E'
+    fstop: 5
+    encuadrar:
+    - Lapiz
+    - Birome
   color: blanco
   angulo: 20
   giro: 35
   margen: 1.1
 - nombre: uso-3
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/mantel-lino.jpg
-    pared: '#EFE6D8'
-    luces: false
-    fstop: 4
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: cayley_interior
+    hdri_color: 0.6
+    exposicion: -0.2
+    madera: white_oak_veneer
+    madera_mm: 1500
     props:
-    - *id001
-    - *id002
-    - *id003
-    - *id004
+    - tipo: lapiz
+      desde:
+      - -7.3
+      - -9.2
+      - 19.5
+      hacia:
+      - -11
+      - -14
+      - 185
+      color: '#E8B417'
+    - tipo: lapiz
+      desde:
+      - 11.4
+      - 9.5
+      - 19.5
+      hacia:
+      - 15
+      - 13
+      - 192
+      color: '#C62828'
+    - tipo: birome
+      desde:
+      - -7.3
+      - 9.5
+      - 16
+      hacia:
+      - -11
+      - 13
+      - 168
+      color: '#1E4FBF'
+    - tipo: birome
+      desde:
+      - 11.4
+      - -9.2
+      - 16
+      hacia:
+      - 15
+      - -12
+      - 162
+      color: '#1E1E1E'
+    fstop: 5
   color: rojo
   angulo: 70
   giro: 0
   margen: 1.1
 - nombre: colores
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#E9DCC7'
-    luces: false
-    fstop: 2.4
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: reading_room
+    hdri_giro: 180
+    hdri_color: 0.8
+    exposicion: -0.45
+    madera: wood_table_worn
+    madera_mm: 1200
+    madera_brillo: 1.2
+    madera_color: 0.9
     props:
-    - *id001
-    - *id002
-    - *id003
-    - *id004
-    encuadrar: [Lapiz, Birome]
-  colores: [negro, blanco, rojo]
+    - tipo: lapiz
+      desde:
+      - -7.3
+      - -9.2
+      - 19.5
+      hacia:
+      - -11
+      - -14
+      - 185
+      color: '#E8B417'
+    - tipo: lapiz
+      desde:
+      - 11.4
+      - 9.5
+      - 19.5
+      hacia:
+      - 15
+      - 13
+      - 192
+      color: '#C62828'
+    - tipo: birome
+      desde:
+      - -7.3
+      - 9.5
+      - 16
+      hacia:
+      - -11
+      - 13
+      - 168
+      color: '#1E4FBF'
+    - tipo: birome
+      desde:
+      - 11.4
+      - -9.2
+      - 16
+      hacia:
+      - 15
+      - -12
+      - 162
+      color: '#1E1E1E'
+    fstop: 5
+    encuadrar:
+    - Lapiz
+    - Birome
+  colores:
+  - negro
+  - blanco
+  - rojo
   angulo: 15
   giro: -25
-  margen: 2.2
-  tam: [1200, 460]
+  margen: 2.75
+  tam:
+  - 1200
+  - 460
 medidas_mm:
   largo: 94
   ancho: 57

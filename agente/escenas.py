@@ -626,7 +626,8 @@ def caja_malla(obj):
 def pared(obj, textura="fondos/madera-clara.jpg", ancho_textura_mm=1100, palos=("putter", "hierro", "wedge"),
           largo_palo=900, color_grip="#1C1C1C", desplazar=(0.0, 0.0), luz_lateral=1.0, color_pared=None,
           piso=None, ancho_piso_mm=1400, altura_mm=1000, completo=False, solo=None, guirnalda=False,
-          scad="disenos/soporte-de-pared-para-3-palos/modelo.scad", varilla_mm=9.5):
+          scad="disenos/soporte-de-pared-para-3-palos/modelo.scad", varilla_mm=9.5, hdri=None, hdri_giro=0,
+          hdri_color=0.7, exposicion=0.0):
     """Soporte atornillado a una pared con palos de verdad colgados por la cabeza: la varilla pasa por el centro de
     la ranura de cada horquilla y la cabeza queda apoyada arriba (sobre el brazo y los topes), con la punta hacia
     afuera de la pared. La pared es una foto de fondos/ a escala real (`textura`) o pintura lisa (`color_pared`).
@@ -695,9 +696,14 @@ def pared(obj, textura="fondos/madera-clara.jpg", ancho_textura_mm=1100, palos=(
         visibles += _guirnalda(mm, 230)
     # luz de ventana de costado arriba (sombras largas sobre la pared, como en una foto) + relleno suave de frente
     f = (mm * 170) ** 2   # la energía va con la distancia al cuadrado (la escena está en unidades del modelo)
-    luz_area("Ventana", (-700 * mm, -650 * mm, 650 * mm), 1400 * luz_lateral * f, 350 * mm, (0, 0, -60 * mm))
-    luz_area("Relleno", (500 * mm, -1100 * mm, 0), 260 * f, 1200 * mm, (0, 0, 0))
-    mundo((0.95, 0.9, 0.84), 0.22)
+    if hdri:   # luz y reflejos de una habitación de verdad + la ventana de costado
+        obj["foto_real"], obj["exposicion"] = True, exposicion
+        luz_area("Ventana", (-700 * mm, -650 * mm, 650 * mm), 900 * luz_lateral * f, 500 * mm, (0, 0, -60 * mm))
+        cielo_hdri(hdri, hdri_giro, 1.0, hdri_color)
+    else:
+        luz_area("Ventana", (-700 * mm, -650 * mm, 650 * mm), 1400 * luz_lateral * f, 350 * mm, (0, 0, -60 * mm))
+        luz_area("Relleno", (500 * mm, -1100 * mm, 0), 260 * f, 1200 * mm, (0, 0, 0))
+        mundo((0.95, 0.9, 0.84), 0.22)
     obj["ancla"] = (0, 0, 0)
     if solo is not None:
         # primer plano de una horquilla: se encuadra esa sola (la placa queda cortada por el borde)
@@ -1283,9 +1289,9 @@ def guante(mm, centro, z=0.0, solo_dedos=False, color="#E9E7E1"):
     return piezas
 
 
-def gorra_puesta(obj, mm, color="#1F2A44", z=0.0):
+def gorra_puesta(obj, mm, color="#1F2A44", z=0.0, **ranura):
     """La gorra de la escena `gorra` (sin su tee) calzada en el clip, para usarla dentro de `mesa` o `alfombra`."""
-    piezas = [o for o in gorra(obj, color_gorra=color, agujero=None)[1] if o is not obj]
+    piezas = [o for o in gorra(obj, color_gorra=color, agujero=None, **ranura)[1] if o is not obj]
     for o in piezas:
         o.location.z += z * mm
     return piezas
@@ -1357,7 +1363,8 @@ def utileria(p, mm, k=0, obj=None):
             o["superficie"] = True   # envuelve al producto a propósito
         return piezas
     if t == "gorra":
-        return gorra_puesta(obj, mm, p.get("color", "#1F2A44"), p.get("z", 0.0))
+        return gorra_puesta(obj, mm, p.get("color", "#1F2A44"), p.get("z", 0.0),
+                            **{k_: p[k_] for k_ in ("ranura_z", "ranura_x") if k_ in p})
     if t == "tee":
         o = tee(Vector(p["desde"]) * mm, Vector(p["hacia"]) * mm, mm, p.get("color", "#E2C9A0"))
         if p.get("clavado"):   # va metido a propósito en el producto (ej: base de tee): no es un choque
@@ -1608,7 +1615,8 @@ def azulejos(color="#8FD3E8", junta="#E9F4F7", tam_mm=50, mm=1.0):
     return m
 
 
-def pileta(obj, nivel_mm=110, profundidad_mm=600, color_agua="#3FA7C9", fstop=5.0, borde=True):
+def pileta(obj, nivel_mm=110, profundidad_mm=600, color_agua="#3FA7C9", fstop=5.0, borde=True, hdri=None,
+           hdri_giro=0, exposicion=0.0):
     """Producto flotando en una pileta (18/12/2026, hoyo flotante): agua transparente con ondas a `nivel_mm` sobre la
     base del producto, fondo de azulejos celestes y, opcional, el borde de la pileta atrás. Luz de sol de verano."""
     mm = obj["escala"]
@@ -1635,7 +1643,12 @@ def pileta(obj, nivel_mm=110, profundidad_mm=600, color_agua="#3FA7C9", fstop=5.
     sol.data.energy = 4.5
     sol.data.angle = math.radians(2)
     sol.rotation_euler = (math.radians(35), 0, math.radians(-30))
-    mundo((0.62, 0.8, 0.98), 1.5)
+    if hdri:   # cielo y árboles de verdad reflejados en el agua
+        obj["foto_real"], obj["exposicion"] = True, exposicion
+        sol.data.energy = 1.5
+        cielo_hdri(hdri, hdri_giro)
+    else:
+        mundo((0.62, 0.8, 0.98), 1.5)
     obj["dof"] = fstop
     obj["ancla"] = (0, 0, 0)
     return [obj], visibles

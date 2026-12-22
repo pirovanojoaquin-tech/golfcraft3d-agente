@@ -72,69 +72,183 @@ ficha:
   - Anillo verde sobre pasto (desaparece).
   publico: Golfista que practica putt en casa o en el club; regalo para el que tiene alfombra de putt.
   ocasion: Uso diario; Navidad y Día del Padre.
-tomas:  # 21/12/2026: no tenía fotos en uso (solo renders de estudio)
+tomas:
 - nombre: uso-1
-  escena: alfombra
+  escena: real
   color: amarillo
   angulo: 30
   giro: -35
   margen: 1.5
   params:
-    textura: fondos/pasto-sintetico-cenital.jpg
-    ancho_textura_mm: 1200
-    ancho_alfombra_mm: 700
-    piso: fondos/madera-clara.jpg
-    putter: [-330, 40]
-    pelotas_sueltas:
-    - [0, 0]
-    fstop: 3.2
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: reading_room
+    hdri_giro: 180
+    hdri_color: 0.7
+    exposicion: -0.4
+    madera: laminate_floor_02
+    madera_mm: 1400
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 750
+    props:
+    - tipo: putter
+      talon:
+      - -330
+      - 40
+      - 0
+      direccion:
+      - 1
+      - 0.15
+    pelotas:
+    - - 0
+      - 0
+    fstop: 5
 - nombre: uso-2
-  escena: alfombra
+  escena: real
   color: amarillo
   angulo: 16
   giro: 15
   margen: 1.2
   params:
-    textura: fondos/green-cenital.jpg
-    ancho_textura_mm: 800
-    ancho_alfombra_mm: 3000
-    putter: false
-    pelotas_sueltas:
-    - [20, -125]
-    fstop: 2.4
-    encuadre_mm: [0, -40, 15, 200, 200, 30]
-    horizonte: true
-    cielo: [0.74, 0.83, 0.95]
+    hdri: limpopo_golf_course
+    hdri_giro: 5
+    exposicion: 0.1
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+      centro:
+      - -311
+      - 1159
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - -1517
+      - 5659
+    props: []
+    pelotas:
+    - - 20
+      - -125
+    fstop: 5
+    encuadre_mm:
+    - 0
+    - -40
+    - 15
+    - 200
+    - 200
+    - 30
 - nombre: uso-3
-  escena: alfombra
+  escena: real
   color: amarillo
   angulo: 62
   giro: -10
   margen: 1.6
   params:
-    textura: fondos/pasto-sintetico-cenital.jpg
-    ancho_textura_mm: 1200
-    ancho_alfombra_mm: 700
-    piso: fondos/madera-oscura.jpg
-    putter: false
-    pelotas_sueltas:
-    - [10, -5]
-    - [-140, 60]
-    - [130, 120]
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: photo_studio_loft_hall
+    hdri_color: 0.5
+    exposicion: -0.95
+    madera: herringbone_parquet
+    madera_mm: 1300
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 750
+    props: []
+    pelotas:
+    - - 10
+      - -5
+    - - -140
+      - 60
+    - - 130
+      - 120
     fstop: 5
 - nombre: colores
-  escena: alfombra
-  colores: [amarillo, blanco, negro]
+  escena: real
+  colores:
+  - amarillo
+  - blanco
+  - negro
   angulo: 35
   giro: -20
-  margen: 1.6
-  tam: [1200, 460]
+  margen: 2.15
+  tam:
+  - 1200
+  - 460
   params:
-    textura: fondos/pasto-sintetico-cenital.jpg
-    ancho_textura_mm: 1200
-    ancho_alfombra_mm: 3000
-    putter: false
-    pelotas_sueltas:
-    - [0, 0]
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: reading_room
+    hdri_giro: 180
+    hdri_color: 0.7
+    exposicion: -0.55
+    madera: laminate_floor_02
+    madera_mm: 1400
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 1000
+    props: []
+    pelotas:
+    - - 0
+      - 0
     fstop: 5
 ml_categoria: MLA1358  # Deportes y Fitness > Otros (tiene Mercado Envíos)

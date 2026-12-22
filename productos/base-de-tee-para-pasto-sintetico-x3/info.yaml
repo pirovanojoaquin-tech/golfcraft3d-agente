@@ -97,24 +97,51 @@ colores_png:
 - verde
 tomas:
 - nombre: uso-1
-  escena: alfombra
+  escena: real
   params:
-    textura: fondos/pasto-sintetico-cenital.jpg
-    piso: fondos/hormigon-claro.jpg
-    ancho_alfombra_mm: 1500
-    putter: false
-    pelotas_sueltas: []
-    fstop: 3.5
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: reading_room
+    hdri_giro: 180
+    hdri_color: 0.7
+    exposicion: -0.4
+    madera: laminate_floor_02
+    madera_mm: 1400
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 1500
     props:
     - tipo: tee
       clavado: true
-      desde: [-3, 24, 8.5]
-      hacia: [-3, 24, 62.5]
+      desde:
+      - -3
+      - 24
+      - 8.5
+      hacia:
+      - -3
+      - 24
+      - 62.5
     - tipo: pelota
       pos:
       - -3
       - 24
       - 58.5
+    fstop: 5
     encuadre_mm:
     - -3
     - 24
@@ -127,21 +154,46 @@ tomas:
   giro: 20
   margen: 1.15
 - nombre: uso-2
-  escena: alfombra
+  escena: real
   params:
-    textura: fondos/pasto-sintetico-cenital.jpg
-    piso: fondos/hormigon-claro.jpg
-    ancho_alfombra_mm: 1500
-    putter: false
-    pelotas_sueltas:
-    - - 160
-      - 60
-    fstop: 4.0
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: lythwood_room
+    hdri_color: 0.45
+    exposicion: -0.4
+    madera: wood_floor
+    madera_mm: 1000
+    madera_brillo: 1.1
+    madera_color: 0.8
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 1500
     props:
     - tipo: tee
       clavado: true
-      desde: [-3, 24, 8.5]
-      hacia: [-3, 24, 62.5]
+      desde:
+      - -3
+      - 24
+      - 8.5
+      hacia:
+      - -3
+      - 24
+      - 62.5
     - tipo: pelota
       pos:
       - -3
@@ -156,32 +208,59 @@ tomas:
       - 140
       - -60
       - 5
+    pelotas:
+    - - 160
+      - 60
+    fstop: 5
   color: amarillo
   angulo: 30
   giro: -25
   margen: 1.2
 - nombre: uso-3
-  escena: alfombra
+  escena: real
   params:
-    textura: fondos/pasto-sintetico-cenital.jpg
-    ancho_alfombra_mm: 1500
-    piso: fondos/deck-madera.jpg
-    putter: false
-    pelotas_sueltas: []
-    fstop: 6
-    desplazar:
-    - 0.2
-    - 0.15
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: photo_studio_loft_hall
+    hdri_color: 0.5
+    exposicion: -1.1
+    madera: herringbone_parquet
+    madera_mm: 1300
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 1500
     props:
     - tipo: tee
       clavado: true
-      desde: [-3, 24, 8.5]
-      hacia: [-3, 24, 62.5]
+      desde:
+      - -3
+      - 24
+      - 8.5
+      hacia:
+      - -3
+      - 24
+      - 62.5
     - tipo: pelota
       pos:
       - -3
       - 24
       - 58.5
+    fstop: 6
     encuadre_mm:
     - -3
     - 24
@@ -194,24 +273,51 @@ tomas:
   giro: 140
   margen: 1.1
 - nombre: colores
-  escena: alfombra
+  escena: real
   params:
-    textura: fondos/pasto-sintetico-cenital.jpg
-    piso: fondos/hormigon-claro.jpg
-    ancho_alfombra_mm: 1500
-    putter: false
-    pelotas_sueltas: []
-    fstop: 4.0
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: reading_room
+    hdri_giro: 180
+    hdri_color: 0.7
+    exposicion: -0.55
+    madera: laminate_floor_02
+    madera_mm: 1400
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 1500
     props:
     - tipo: tee
       clavado: true
-      desde: [-3, 24, 8.5]
-      hacia: [-3, 24, 62.5]
+      desde:
+      - -3
+      - 24
+      - 8.5
+      hacia:
+      - -3
+      - 24
+      - 62.5
     - tipo: pelota
       pos:
       - -3
       - 24
       - 58.5
+    fstop: 5
   colores:
   - rojo
   - amarillo
@@ -219,7 +325,6 @@ tomas:
   angulo: 20
   giro: 20
   margen: 1.15
-
 ml_categoria: MLA412580  # Golf > Tees
 fotos_aprobadas: '2026-12-22'
 medidas_unidad: {largo: 51, ancho: 51, alto: 28}

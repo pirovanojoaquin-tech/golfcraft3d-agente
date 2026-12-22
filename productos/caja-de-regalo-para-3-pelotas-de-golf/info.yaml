@@ -69,44 +69,82 @@ en_uso:
 palabra: "REGALO"
 tomas:
 - nombre: uso-1
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#EFE6D8'
-    fstop: 3.5
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: christmas_photo_studio_01
+    hdri_color: 0.55
+    exposicion: -0.4
+    madera: wood_planks
+    madera_mm: 1400
     props:
     - tipo: regalo
-      pos: [-260, 140, 0]
-      tam: [120, 110, 110]
+      pos:
+      - -260
+      - 140
+      - 0
+      tam:
+      - 120
+      - 110
+      - 110
       color: '#F1ECE3'
       cinta: '#B3121F'
       giro: -12
     - tipo: regalo
-      pos: [270, 150, 0]
-      tam: [100, 100, 80]
+      pos:
+      - 270
+      - 150
+      - 0
+      tam:
+      - 100
+      - 100
+      - 80
       color: '#D9A93A'
       cinta: '#B3121F'
       giro: 18
     - tipo: esfera
-      pos: [190, -120]
+      pos:
+      - 190
+      - -120
       r: 26
       color: '#D9A93A'
     - tipo: rama
-      desde: [-380, -40, 10]
-      hacia: [-150, -150, 14]
-    luces: true
+      desde:
+      - -380
+      - -40
+      - 10
+      hacia:
+      - -150
+      - -150
+      - 14
+    fstop: 5
   color: negro
   angulo: 22
   giro: -15
   margen: 1.45
   con_extras: true
 - nombre: uso-2
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/mesa-kraft-navidad-arriba.jpg
-    ancho_textura_mm: 800
-    desplazar: [0.0, 0.0]
-    luces: false
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: christmas_photo_studio_04
+    hdri_color: 0.7
+    exposicion: -0.2
+    madera: wood_table
+    madera_mm: 1200
+    props: []
     fstop: 8
   color: rojo
   angulo: 82
@@ -114,32 +152,71 @@ tomas:
   margen: 1.35
   con_extras: true
 - nombre: uso-3
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#7A1F22'
-    fstop: 1.6
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: christmas_photo_studio_01
+    hdri_color: 0.55
+    exposicion: -0.4
+    madera: wood_planks
+    madera_mm: 1400
     props:
     - tipo: pelota
-      pos: [160, -110]
+      pos:
+      - 160
+      - -110
     - tipo: esfera
-      pos: [-200, 60]
+      pos:
+      - -200
+      - 60
       r: 30
       color: '#B3121F'
-    encuadre_mm: [0, 0, 40, 180, 160, 60]
+    fstop: 5
+    encuadre_mm:
+    - 0
+    - 0
+    - 40
+    - 180
+    - 160
+    - 60
   color: azul
   angulo: 35
   giro: 30
   margen: 0.95
   con_extras: true
 - nombre: colores
-  escena: mesa
-  params: {textura: fondos/madera-clara.jpg, pared: '#EFE6D8', fstop: 2.0}
-  colores: [negro, rojo, azul]
+  escena: real
+  params:
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: christmas_photo_studio_04
+    hdri_color: 0.7
+    exposicion: -0.2
+    madera: wood_table
+    madera_mm: 1200
+    props: []
+    fstop: 5
+  colores:
+  - negro
+  - rojo
+  - azul
   angulo: 40
   giro: -10
-  margen: 1.05
-  tam: [1200, 460]
+  margen: 2.5
+  tam:
+  - 1200
+  - 460
   con_extras: true
 ficha:
   que_es: Una caja con tapa, cinta y moño en relieve para regalar 3 pelotas de golf.

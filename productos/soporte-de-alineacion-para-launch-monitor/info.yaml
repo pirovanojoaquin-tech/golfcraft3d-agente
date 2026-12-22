@@ -69,7 +69,361 @@ combinaciones:
 ficha:
   colores_motivo: "Negro primero: combina con el launch monitor y la alfombra; rojo para verlo de lejos."
 tomas:
-- {"nombre": "uso-1", "escena": "alfombra", "color": "negro", "angulo": 30, "giro": -38, "margen": 1.05, "params": {"textura": "fondos/pasto-sintetico-cenital.jpg", "ancho_textura_mm": 1200, "ancho_alfombra_mm": 700, "putter": false, "pelotas_sueltas": [], "fstop": 6, "levantar_mm": 14, "props": [{"tipo": "stl", "nombre": "Tornillo", "ruta": "descargas/91017/Adjustment Screw STL - Garmin R10 Approach Stand.stl", "pos": [0, 67.7, 0], "encajada": true}, {"tipo": "stl", "nombre": "Tornillo", "ruta": "descargas/91017/Adjustment Screw STL - Garmin R10 Approach Stand.stl", "pos": [-78, -67.6, 0], "encajada": true}, {"tipo": "stl", "nombre": "Tornillo", "ruta": "descargas/91017/Adjustment Screw STL - Garmin R10 Approach Stand.stl", "pos": [78, -67.6, 0], "encajada": true}, {"tipo": "caja", "pos": [0, -22.3, 68.3], "tam": [88, 26, 72], "radio": 9}, {"tipo": "varilla", "desde": [0, -700, 19.6], "hacia": [0, 18, 19.6], "diam": 6, "color": "#F2F2F2"}, {"tipo": "pelota", "pos": [38, -155]}], "encuadrar": ["Caja", "Tornillo", "P5"], "piso": "fondos/madera-clara.jpg"}}
-- {"nombre": "uso-2", "escena": "alfombra", "color": "rojo", "angulo": 24, "giro": 42, "margen": 1.05, "params": {"textura": "fondos/green-cenital.jpg", "ancho_textura_mm": 800, "ancho_alfombra_mm": 3000, "putter": false, "pelotas_sueltas": [], "fstop": 6, "levantar_mm": 14, "props": [{"tipo": "stl", "nombre": "Tornillo", "ruta": "descargas/91017/Adjustment Screw STL - Garmin R10 Approach Stand.stl", "pos": [0, 67.7, 0], "encajada": true}, {"tipo": "stl", "nombre": "Tornillo", "ruta": "descargas/91017/Adjustment Screw STL - Garmin R10 Approach Stand.stl", "pos": [-78, -67.6, 0], "encajada": true}, {"tipo": "stl", "nombre": "Tornillo", "ruta": "descargas/91017/Adjustment Screw STL - Garmin R10 Approach Stand.stl", "pos": [78, -67.6, 0], "encajada": true}, {"tipo": "caja", "pos": [0, -22.3, 68.3], "tam": [88, 26, 72], "radio": 9}, {"tipo": "varilla", "desde": [0, -700, 19.6], "hacia": [0, 18, 19.6], "diam": 6, "color": "#F2C200"}, {"tipo": "pelota", "pos": [-38, -150]}], "encuadrar": ["Caja", "Tornillo", "P5"], "horizonte": true, "cielo": [0.74, 0.83, 0.95]}}
-- {"nombre": "uso-3", "escena": "alfombra", "color": "gris", "angulo": 46, "giro": -145, "margen": 1.05, "params": {"textura": "fondos/pasto-sintetico-cenital.jpg", "ancho_textura_mm": 1200, "ancho_alfombra_mm": 700, "putter": false, "pelotas_sueltas": [], "fstop": 6, "levantar_mm": 14, "props": [{"tipo": "stl", "nombre": "Tornillo", "ruta": "descargas/91017/Adjustment Screw STL - Garmin R10 Approach Stand.stl", "pos": [0, 67.7, 0], "encajada": true}, {"tipo": "stl", "nombre": "Tornillo", "ruta": "descargas/91017/Adjustment Screw STL - Garmin R10 Approach Stand.stl", "pos": [-78, -67.6, 0], "encajada": true}, {"tipo": "stl", "nombre": "Tornillo", "ruta": "descargas/91017/Adjustment Screw STL - Garmin R10 Approach Stand.stl", "pos": [78, -67.6, 0], "encajada": true}, {"tipo": "caja", "pos": [0, -22.3, 68.3], "tam": [88, 26, 72], "radio": 9}, {"tipo": "varilla", "desde": [0, -700, 19.6], "hacia": [0, 18, 19.6], "diam": 6, "color": "#C62828"}, {"tipo": "pelota", "pos": [-38, -160]}], "encuadrar": ["Caja", "Tornillo", "P5"], "piso": "fondos/madera-oscura.jpg"}}
-- {"nombre": "colores", "escena": "alfombra", "colores": ["negro", "rojo", "gris"], "angulo": 30, "giro": -30, "margen": 1.85, "tam": [1200, 460], "params": {"textura": "fondos/pasto-sintetico-cenital.jpg", "ancho_textura_mm": 1200, "ancho_alfombra_mm": 3000, "putter": false, "pelotas_sueltas": [], "fstop": 6, "levantar_mm": 14, "props": [{"tipo": "stl", "nombre": "Tornillo", "ruta": "descargas/91017/Adjustment Screw STL - Garmin R10 Approach Stand.stl", "pos": [0, 67.7, 0], "encajada": true}, {"tipo": "stl", "nombre": "Tornillo", "ruta": "descargas/91017/Adjustment Screw STL - Garmin R10 Approach Stand.stl", "pos": [-78, -67.6, 0], "encajada": true}, {"tipo": "stl", "nombre": "Tornillo", "ruta": "descargas/91017/Adjustment Screw STL - Garmin R10 Approach Stand.stl", "pos": [78, -67.6, 0], "encajada": true}, {"tipo": "caja", "pos": [0, -22.3, 68.3], "tam": [88, 26, 72], "radio": 9}, {"tipo": "varilla", "desde": [0, -700, 19.6], "hacia": [0, 18, 19.6], "diam": 6, "color": "#F2F2F2"}], "encuadrar": ["Caja", "Tornillo"]}}
+- nombre: uso-1
+  escena: real
+  color: negro
+  angulo: 30
+  giro: -38
+  margen: 1.05
+  params:
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: photo_studio_loft_hall
+    hdri_color: 0.5
+    exposicion: -0.95
+    madera: herringbone_parquet
+    madera_mm: 1300
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 750
+    props:
+    - tipo: stl
+      nombre: Tornillo
+      ruta: descargas/91017/Adjustment Screw STL - Garmin R10 Approach Stand.stl
+      pos:
+      - 0
+      - 67.7
+      - 0
+      encajada: true
+    - tipo: stl
+      nombre: Tornillo
+      ruta: descargas/91017/Adjustment Screw STL - Garmin R10 Approach Stand.stl
+      pos:
+      - -78
+      - -67.6
+      - 0
+      encajada: true
+    - tipo: stl
+      nombre: Tornillo
+      ruta: descargas/91017/Adjustment Screw STL - Garmin R10 Approach Stand.stl
+      pos:
+      - 78
+      - -67.6
+      - 0
+      encajada: true
+    - tipo: caja
+      pos:
+      - 0
+      - -22.3
+      - 68.3
+      tam:
+      - 88
+      - 26
+      - 72
+      radio: 9
+    - tipo: varilla
+      desde:
+      - 0
+      - -700
+      - 19.6
+      hacia:
+      - 0
+      - 18
+      - 19.6
+      diam: 6
+      color: '#F2F2F2'
+    - tipo: pelota
+      pos:
+      - 38
+      - -155
+    fstop: 6
+    levantar_mm: 14
+    encuadrar:
+    - Caja
+    - Tornillo
+    - P5
+- nombre: uso-2
+  escena: real
+  color: rojo
+  angulo: 24
+  giro: 42
+  margen: 1.05
+  params:
+    hdri: limpopo_golf_course
+    hdri_giro: 14
+    exposicion: 0.1
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+      centro:
+      - -803
+      - 892
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - -4855
+      - 5392
+    props:
+    - tipo: stl
+      nombre: Tornillo
+      ruta: descargas/91017/Adjustment Screw STL - Garmin R10 Approach Stand.stl
+      pos:
+      - 0
+      - 67.7
+      - 0
+      encajada: true
+    - tipo: stl
+      nombre: Tornillo
+      ruta: descargas/91017/Adjustment Screw STL - Garmin R10 Approach Stand.stl
+      pos:
+      - -78
+      - -67.6
+      - 0
+      encajada: true
+    - tipo: stl
+      nombre: Tornillo
+      ruta: descargas/91017/Adjustment Screw STL - Garmin R10 Approach Stand.stl
+      pos:
+      - 78
+      - -67.6
+      - 0
+      encajada: true
+    - tipo: caja
+      pos:
+      - 0
+      - -22.3
+      - 68.3
+      tam:
+      - 88
+      - 26
+      - 72
+      radio: 9
+    - tipo: varilla
+      desde:
+      - 0
+      - -700
+      - 19.6
+      hacia:
+      - 0
+      - 18
+      - 19.6
+      diam: 6
+      color: '#F2C200'
+    - tipo: pelota
+      pos:
+      - -38
+      - -150
+    fstop: 6
+    levantar_mm: 14
+    encuadrar:
+    - Caja
+    - Tornillo
+    - P5
+- nombre: uso-3
+  escena: real
+  color: gris
+  angulo: 46
+  giro: -145
+  margen: 1.05
+  params:
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: lythwood_room
+    hdri_color: 0.45
+    exposicion: -0.4
+    madera: wood_floor
+    madera_mm: 1000
+    madera_brillo: 1.1
+    madera_color: 0.8
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 750
+    props:
+    - tipo: stl
+      nombre: Tornillo
+      ruta: descargas/91017/Adjustment Screw STL - Garmin R10 Approach Stand.stl
+      pos:
+      - 0
+      - 67.7
+      - 0
+      encajada: true
+    - tipo: stl
+      nombre: Tornillo
+      ruta: descargas/91017/Adjustment Screw STL - Garmin R10 Approach Stand.stl
+      pos:
+      - -78
+      - -67.6
+      - 0
+      encajada: true
+    - tipo: stl
+      nombre: Tornillo
+      ruta: descargas/91017/Adjustment Screw STL - Garmin R10 Approach Stand.stl
+      pos:
+      - 78
+      - -67.6
+      - 0
+      encajada: true
+    - tipo: caja
+      pos:
+      - 0
+      - -22.3
+      - 68.3
+      tam:
+      - 88
+      - 26
+      - 72
+      radio: 9
+    - tipo: varilla
+      desde:
+      - 0
+      - -700
+      - 19.6
+      hacia:
+      - 0
+      - 18
+      - 19.6
+      diam: 6
+      color: '#C62828'
+    - tipo: pelota
+      pos:
+      - -38
+      - -160
+    fstop: 6
+    levantar_mm: 14
+    encuadrar:
+    - Caja
+    - Tornillo
+    - P5
+- nombre: colores
+  escena: real
+  colores:
+  - negro
+  - rojo
+  - gris
+  angulo: 30
+  giro: -30
+  margen: 2.1
+  tam:
+  - 1200
+  - 460
+  params:
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: photo_studio_loft_hall
+    hdri_color: 0.5
+    exposicion: -0.95
+    madera: herringbone_parquet
+    madera_mm: 1300
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 1000
+    props:
+    - tipo: stl
+      nombre: Tornillo
+      ruta: descargas/91017/Adjustment Screw STL - Garmin R10 Approach Stand.stl
+      pos:
+      - 0
+      - 67.7
+      - 0
+      encajada: true
+    - tipo: stl
+      nombre: Tornillo
+      ruta: descargas/91017/Adjustment Screw STL - Garmin R10 Approach Stand.stl
+      pos:
+      - -78
+      - -67.6
+      - 0
+      encajada: true
+    - tipo: stl
+      nombre: Tornillo
+      ruta: descargas/91017/Adjustment Screw STL - Garmin R10 Approach Stand.stl
+      pos:
+      - 78
+      - -67.6
+      - 0
+      encajada: true
+    - tipo: caja
+      pos:
+      - 0
+      - -22.3
+      - 68.3
+      tam:
+      - 88
+      - 26
+      - 72
+      radio: 9
+    - tipo: varilla
+      desde:
+      - 0
+      - -700
+      - 19.6
+      hacia:
+      - 0
+      - 18
+      - 19.6
+      diam: 6
+      color: '#F2F2F2'
+    fstop: 6
+    levantar_mm: 14
+    encuadrar:
+    - Caja
+    - Tornillo

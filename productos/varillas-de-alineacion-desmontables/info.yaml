@@ -108,66 +108,162 @@ paquete_mm:
   alto: 20
 tomas:
 - nombre: uso-1
-  escena: alfombra
+  escena: real
   params:
-    textura: fondos/pasto-sintetico-cenital.jpg
-    ancho_alfombra_mm: 1500
-    putter:
-    - 25
-    - -175
-    pelotas_sueltas:
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: lythwood_room
+    hdri_color: 0.45
+    exposicion: -0.4
+    madera: wood_floor
+    madera_mm: 1000
+    madera_brillo: 1.1
+    madera_color: 0.8
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 1500
+    props:
+    - tipo: putter
+      talon:
+      - 25
+      - -175
+      - 0
+      direccion:
+      - 1
+      - 0.15
+    pelotas:
     - - 70
       - -75
     fstop: 10.0
-    piso: fondos/madera-clara.jpg
   color: amarillo
   angulo: 34
   giro: 62
   margen: 0.95
 - nombre: uso-2
-  escena: alfombra
+  escena: real
   params:
-    textura: fondos/pasto-sintetico-cenital.jpg
-    ancho_alfombra_mm: 1500
-    putter: false
-    pelotas_sueltas:
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: photo_studio_loft_hall
+    hdri_color: 0.5
+    exposicion: -0.95
+    madera: herringbone_parquet
+    madera_mm: 1300
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 1500
+    props: []
+    pelotas:
     - - 20
       - 48
     fstop: 10.0
-    piso: fondos/hormigon-claro.jpg
-    desplazar:
-    - 0.2
-    - 0.1
   color: rojo
   angulo: 46
   giro: -52
   margen: 0.92
 - nombre: uso-3
-  escena: alfombra
+  escena: real
   params:
-    textura: fondos/pasto-sintetico-cenital.jpg
-    ancho_alfombra_mm: 1500
-    putter: false
-    pelotas_sueltas:
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: reading_room
+    hdri_giro: 180
+    hdri_color: 0.7
+    exposicion: -0.55
+    madera: laminate_floor_02
+    madera_mm: 1400
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 1500
+    props: []
+    pelotas:
     - - -200
       - -62
     fstop: 11.0
-    piso: fondos/deck-madera.jpg
   color: blanco
   angulo: 24
   giro: 76
   margen: 0.92
 - nombre: colores
-  escena: alfombra
+  escena: real
   params:
-    textura: fondos/pasto-sintetico-cenital.jpg
-    ancho_alfombra_mm: 1500
-    putter: false
-    pelotas_sueltas:
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: lythwood_room
+    hdri_color: 0.45
+    exposicion: -0.55
+    madera: wood_floor
+    madera_mm: 1000
+    madera_brillo: 1.1
+    madera_color: 0.8
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 1500
+    props: []
+    pelotas:
     - - 70
       - -75
     fstop: 10.0
-    piso: fondos/madera-clara.jpg
   colores:
   - amarillo
   - rojo

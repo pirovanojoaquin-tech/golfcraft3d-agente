@@ -174,7 +174,7 @@ def render_toma(info, toma, color, destino, muestras=24, tam=(1080, 1350), solo_
     # giran con ella y van en otra malla), [{ruta, color}]
     if toma.get("fondo"):   # escenas sin escenario propio (ej: gorra): color del estudio; el crema por defecto se quema
         cmd += ["--fondo", toma["fondo"]]
-    if toma["escena"] == "real":
+    if toma["escena"] == "real" or toma.get("params", {}).get("hdri"):
         assets3d.preparar(toma.get("params", {}))
     Path(destino).parent.mkdir(parents=True, exist_ok=True)   # producto nuevo: todavía no tiene carpeta fotos/
     png = Path(str(destino) + ".png")
