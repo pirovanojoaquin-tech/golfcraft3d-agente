@@ -128,11 +128,11 @@ tomas:   # escena "real" (22/12/2026): suculenta escaneada, madera y luz de luga
   escena: real
   params:
     <<: *living
-    encuadre_mm: [0, 0, 80, 200, 120, 60]
+    encuadre_mm: [0, 0, 66, 200, 120, 60]
   colores: [blanco, amarillo, negro]
   angulo: 18
   giro: -20
-  margen: 1.75
+  margen: 1.95
   tam: [1200, 460]
 medidas_mm:
   largo: 128
@@ -160,3 +160,4 @@ portada_carpi:
   subtitulo: Maceta con hoyuelos de verdad
   etiqueta: Deco
   temporada: verano
+en_web: true   # aparece en el reel especial del 22/12: a la web sin esperar el estreno

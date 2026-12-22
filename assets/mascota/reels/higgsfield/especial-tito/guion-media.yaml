@@ -26,14 +26,14 @@ escenas:
   dur: 4.16
   mov: push_in
   texto: Rampa de putt con retorno
-- imagen: assets/mascota/reels/higgsfield/especial-tito/insertos/marcador-de-bola.jpg
+- imagen: assets/mascota/reels/higgsfield/especial-tito/insertos/marcadores-de-green-x5.jpg
   dur: 2.04
   mov: push_in
-  texto: Marcador de bola
-- imagen: assets/mascota/reels/higgsfield/especial-tito/insertos/pack-de-8-tees-de-golf.jpg
+  texto: Marcadores de green
+- imagen: assets/mascota/reels/higgsfield/especial-tito/insertos/tees-de-aletas-x10.jpg
   dur: 1.88
   mov: push_in
-  texto: Tees en pack de 8
+  texto: Tees con aletas
 - imagen: assets/mascota/reels/higgsfield/especial-tito/insertos/maceta-pelota-de-golf.jpg
   dur: 1.36
   mov: push_in
