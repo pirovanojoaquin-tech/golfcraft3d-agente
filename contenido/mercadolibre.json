@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 45,
+  "siguiente": 46,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -2592,6 +2592,58 @@
       "item_id": "MLA2424665503",
       "link": "http://articulo.mercadolibre.com.ar/MLA-2424665503-contador-de-golpes-golf-bolsillo-score-ruedas-numeradas-_JM",
       "status_ml": "paused"
+    },
+    "marcador-de-gorra-con-contador": {
+      "codigo": 45,
+      "estado": "propuesto",
+      "pack": 1,
+      "categoria": "MLA1358",
+      "categoria_nombre": "Otros",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 14000,
+          "comision": 4900,
+          "envio": 0,
+          "filamento": 330,
+          "ganancia": 8770
+        },
+        {
+          "pack": 2,
+          "precio": 28000,
+          "comision": 11120,
+          "envio": 0,
+          "filamento": 660,
+          "ganancia": 16220
+        },
+        {
+          "pack": 3,
+          "precio": 39900,
+          "comision": 6384,
+          "envio": 0,
+          "filamento": 989,
+          "ganancia": 32527
+        },
+        {
+          "pack": 5,
+          "precio": 63000,
+          "comision": 10080,
+          "envio": 0,
+          "filamento": 1649,
+          "ganancia": 51271
+        },
+        {
+          "pack": 10,
+          "precio": 119000,
+          "comision": 19040,
+          "envio": 0,
+          "filamento": 3298,
+          "ganancia": 96662
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2026-12-22"
     }
   }
 }
