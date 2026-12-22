@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 48,
+  "siguiente": 49,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -2759,6 +2759,58 @@
       "sha_fotos": "027b199d2e8ff21946954018b5c1f4a0f6c5023b",
       "intentos": 1,
       "desde": 1797918497
+    },
+    "cesto-pelota-de-golf-grande": {
+      "codigo": 48,
+      "estado": "propuesto",
+      "pack": 1,
+      "categoria": "MLA121951",
+      "categoria_nombre": "Bazar y Cocina > Almacenamiento y Organización > Cestos de Residuos",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 110400,
+          "comision": 14352,
+          "envio": 0,
+          "filamento": 15212,
+          "ganancia": 80836
+        },
+        {
+          "pack": 2,
+          "precio": 220800,
+          "comision": 28704,
+          "envio": 0,
+          "filamento": 30423,
+          "ganancia": 161673
+        },
+        {
+          "pack": 3,
+          "precio": 314700,
+          "comision": 40911,
+          "envio": 0,
+          "filamento": 45635,
+          "ganancia": 228154
+        },
+        {
+          "pack": 5,
+          "precio": 496800,
+          "comision": 64584,
+          "envio": 0,
+          "filamento": 76058,
+          "ganancia": 356158
+        },
+        {
+          "pack": 10,
+          "precio": 938400,
+          "comision": 121992,
+          "envio": 0,
+          "filamento": 152116,
+          "ganancia": 664292
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2026-12-22"
     }
   }
 }
