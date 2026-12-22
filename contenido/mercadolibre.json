@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 50,
+  "siguiente": 51,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -2870,6 +2870,60 @@
       "sha_fotos": "731ca4fec8bc2ce8dac9f6196a3d056767375c14",
       "intentos": 1,
       "desde": 1797918739
+    },
+    "portautiles-bolsa-de-golf-grande": {
+      "codigo": 50,
+      "estado": "propuesto",
+      "pack": 1,
+      "categoria": "MLA388338",
+      "categoria_nombre": "Librería > Comercial y Oficina > Organización de Escritorio > Organizadores de Escritorio",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 42200,
+          "comision": 6330,
+          "envio": 0,
+          "filamento": 5528,
+          "ganancia": 30342
+        },
+        {
+          "pack": 2,
+          "precio": 84400,
+          "comision": 12660,
+          "envio": 0,
+          "filamento": 11057,
+          "ganancia": 60683
+        },
+        {
+          "pack": 3,
+          "precio": 120300,
+          "comision": 18045,
+          "envio": 9000,
+          "filamento": 16585,
+          "ganancia": 76670
+        },
+        {
+          "pack": 5,
+          "precio": 189900,
+          "comision": 28485,
+          "envio": 0,
+          "filamento": 27642,
+          "ganancia": 133773
+        },
+        {
+          "pack": 10,
+          "precio": 358700,
+          "comision": 53805,
+          "envio": 0,
+          "filamento": 55284,
+          "ganancia": 249611
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [
+        3
+      ],
+      "fecha": "2026-12-22"
     }
   }
 }
