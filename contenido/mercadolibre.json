@@ -2315,7 +2315,7 @@
     },
     "soporte-para-guante-con-forma-de-mano": {
       "codigo": 40,
-      "estado": "propuesto",
+      "estado": "publicado",
       "pack": 1,
       "categoria": "MLA1358",
       "categoria_nombre": "Otros",
@@ -2363,7 +2363,11 @@
       ],
       "referencia": null,
       "envio_estimado": [],
-      "fecha": "2026-12-22"
+      "fecha": "2026-12-22",
+      "sha_fotos": "069e7b1f9a4085b123992f77344f67dd9c5e2699",
+      "item_id": "MLA2424624553",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-2424624553-soporte-guante-golf-mano-secado-colgante-bolsa-ordenador-_JM",
+      "status_ml": "paused"
     }
   }
 }
