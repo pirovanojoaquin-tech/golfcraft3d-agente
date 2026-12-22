@@ -39,6 +39,7 @@ permissions:
 jobs:
   ml:
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     env:
       ACCION: ${{ inputs.accion || (github.event.schedule == '7 11 * * 1' && 'reporte') || 'revisar' }}
       PRODUCTO: ${{ inputs.producto }}
@@ -68,8 +69,7 @@ jobs:
       - name: Instalar Blender (fotos de ML)
         if: env.ACCION == 'proponer'
         run: |
-          sudo apt-get update -qq
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends prusa-slicer blender python3-numpy
+          bash herramientas/apt.sh prusa-slicer blender python3-numpy
 
       - name: Proponer
         if: env.ACCION == 'proponer'

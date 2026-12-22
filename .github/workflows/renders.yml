@@ -34,8 +34,7 @@ jobs:
 
       - name: Instalar laminador y Blender
         run: |
-          sudo apt-get update -qq
-          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends prusa-slicer blender python3-numpy
+          bash herramientas/apt.sh prusa-slicer blender python3-numpy
           pip install -r requirements.txt
 
       - name: Renderizar
