@@ -2937,7 +2937,7 @@
     },
     "portalapices-pelota-con-agujeros": {
       "codigo": 51,
-      "estado": "propuesto",
+      "estado": "publicado",
       "pack": 1,
       "categoria": "MLA388338",
       "categoria_nombre": "Librería > Comercial y Oficina > Organización de Escritorio > Organizadores de Escritorio",
@@ -2986,9 +2986,12 @@
       "referencia": null,
       "envio_estimado": [],
       "fecha": "2026-12-22",
-      "sha_fotos": "e3587d5a6d42e3b2b99b129552a0cec6f77aadfe",
+      "sha_fotos": "f5f07a535eac939f1c910278b334ddc637fd91f8",
       "intentos": 1,
-      "desde": 1797918962
+      "desde": 1797918962,
+      "item_id": "MLA2424684025",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-2424684025-portalapices-pelota-de-golf-escritorio-organizador-regalo-go-_JM",
+      "status_ml": "paused"
     },
     "cartel-golf": {
       "codigo": 52,
