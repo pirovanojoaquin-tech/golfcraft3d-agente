@@ -3544,7 +3544,7 @@
     },
     "bandera-de-golf-para-el-jardin": {
       "codigo": 62,
-      "estado": "propuesto",
+      "estado": "publicado",
       "pack": 1,
       "categoria": "MLA1358",
       "categoria_nombre": "Otros",
@@ -3592,7 +3592,11 @@
       ],
       "referencia": null,
       "envio_estimado": [],
-      "fecha": "2026-12-22"
+      "fecha": "2026-12-22",
+      "sha_fotos": "8c4efe0c9d67f248f8d2aa90751c93ba828405c9",
+      "item_id": "MLA2424630747",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-2424630747-bandera-golf-jardin-practica-approach-mastil-desmontable-_JM",
+      "status_ml": "paused"
     }
   }
 }
