@@ -90,85 +90,100 @@ listo_para_planificar: true
 estreno_desde: '2026-12-24'
 orden_estreno: 10
 giro_dir: productos/exhibidor-modular-de-pelotas/fotos/giro
-tomas:
+tomas:   # escena "real" (22/12/2026)
 - nombre: uso-1
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-oscura.jpg
-    pared: '#7FA7B8'
-    luces: false
-    fstop: 3.5
-    fondo_mm: 120
-    props: &id001
-    - tipo: pelota
-      pos: [0, -75, 2.5]
-    - tipo: pelota
-      pos: [0, -25, 2.5]
-    - tipo: pelota
-      pos: [0, 25, 2.5]
-    - tipo: pelota
-      pos: [0, 75, 2.5]
-    - tipo: pelota
-      pos: [0, -75, 55.5]
-    - tipo: pelota
-      pos: [0, -25, 55.5]
-    - tipo: pelota
-      pos: [0, 25, 55.5]
-    - tipo: pelota
-      pos: [0, 75, 55.5]
-    - tipo: pelota
-      pos: [0, -75, 108.5]
-    - tipo: pelota
-      pos: [0, -25, 108.5]
-    - tipo: pelota
-      pos: [0, 25, 108.5]
-    - tipo: pelota
-      pos: [0, 75, 108.5]
+    hdri: lythwood_room
+    hdri_color: 0.5
+    exposicion: -0.15
+    madera: wood_table_001
+    madera_mm: 1100
+    madera_brillo: 1.1
+    madera_color: 0.6
+    mesa_mm: [2600, 1800]
+    mesa_centro: [0, -100]
+    fstop: 5
+    ventana: 0.4
+    props: &b
+    - {tipo: pelota, pos: [0, -75, 2.5]}
+    - {tipo: pelota, pos: [0, -25, 2.5]}
+    - {tipo: pelota, pos: [0, 25, 2.5]}
+    - {tipo: pelota, pos: [0, 75, 2.5]}
+    - {tipo: pelota, pos: [0, -75, 55.5]}
+    - {tipo: pelota, pos: [0, -25, 55.5]}
+    - {tipo: pelota, pos: [0, 25, 55.5]}
+    - {tipo: pelota, pos: [0, 75, 55.5]}
+    - {tipo: pelota, pos: [0, -75, 108.5]}
+    - {tipo: pelota, pos: [0, -25, 108.5]}
+    - {tipo: pelota, pos: [0, 25, 108.5]}
+    - {tipo: pelota, pos: [0, 75, 108.5]}
+    encuadre_mm: [0, 0, 82, 60, 215, 170]
   color: gris
-  angulo: 12
-  giro: -80
-  margen: 1.15
+  angulo: 11
+  giro: -68
+  margen: 1.12
 - nombre: uso-2
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#F4F1EA'
-    luces: false
-    fstop: 2.8
-    fondo_mm: 120
-    props: *id001
+    hdri: reading_room
+    hdri_giro: 180
+    hdri_color: 0.8
+    exposicion: -0.45
+    madera: wood_table_worn
+    madera_mm: 1200
+    madera_brillo: 1.2
+    madera_color: 0.9
+    mesa_mm: [2600, 1800]
+    fstop: 5
+    ventana: 0.35
+    props: *b
+    encuadre_mm: [0, 0, 82, 60, 215, 170]
   color: negro
-  angulo: 8
-  giro: -60
-  margen: 1.05
+  angulo: 9
+  giro: -112
+  margen: 1.12
 - nombre: uso-3
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/hormigon-claro.jpg
-    pared: '#2E4A62'
-    luces: false
-    fstop: 2.0
-    fondo_mm: 120
-    props: *id001
-    encuadre_mm: [0, -50, 60, 40, 120, 80]
-    luz: 0.6
+    hdri: reading_room
+    hdri_giro: 180
+    hdri_color: 0.8
+    exposicion: -0.6
+    madera: wood_table_worn
+    madera_mm: 1200
+    madera_brillo: 1.1
+    madera_color: 0.8
+    mesa_mm: [2600, 1800]
+    mesa_centro: [0, -100]
+    fstop: 5
+    ventana: 0.4
+    props: *b
+    encuadre_mm: [0, 0, 82, 60, 200, 165]
   color: blanco
-  angulo: 15
-  giro: -70
+  angulo: 14
+  giro: -118
   margen: 1.0
 - nombre: colores
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#C9DCE5'
-    luces: false
-    fstop: 2.4
-    fondo_mm: 120
-    props: *id001
+    hdri: lythwood_room
+    hdri_color: 0.5
+    exposicion: -0.15
+    madera: wood_table_001
+    madera_mm: 1100
+    madera_brillo: 1.1
+    madera_color: 0.6
+    mesa_mm: [2600, 1800]
+    mesa_centro: [0, -100]
+    fstop: 5
+    ventana: 0.4
+    props: *b
+    encuadre_mm: [0, 0, 80, 60, 215, 170]
   colores: [gris, negro, blanco]
-  angulo: 8
-  giro: -90
-  margen: 1.6
+  angulo: 9
+  giro: -75
+  margen: 2.0
   tam: [1200, 460]
 modelo_vista: disenos/exhibidor-modular-de-pelotas/modelo-privado/vista.stl
 medidas_mm:

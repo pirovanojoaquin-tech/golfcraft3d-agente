@@ -10,9 +10,8 @@ colores:
 - blanco
 - rojo
 destacado: false
-notas: 'El original trae el logo de TaylorMade al frente: se tapó con un emblema redondo
-  liso (unión booleana, malla estanca). El logo de GolfCraft3D ya está en relieve
-  atrás.'
+notas: 'El original trae el logo de TaylorMade en el bolsillo de abajo: se rebajó con un medallón liso de 0,4 mm
+  (22/12/2026, malla estanca). El logo de GolfCraft3D va en relieve atrás. Imprimir solo la versión SIN LOGO de la bóveda.'
 origen: tercero_con_permiso
 coleccion: golf-con-permiso
 diseno: lapicero-bolsa-de-golf-compacta
@@ -64,86 +63,92 @@ listo_para_planificar: true
 estreno_desde: '2026-12-24'
 orden_estreno: 11
 giro_dir: productos/lapicero-bolsa-de-golf-compacta/fotos/giro
-tomas:
+tomas:   # escena "real" (22/12/2026)
 - nombre: uso-1
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/terrazo-claro.jpg
-    pared: '#F2E3C6'
-    luces: false
-    fstop: 2.8
-    props:
-    - &id001
-      tipo: birome
-      desde: [-4, -11, 23]
-      hacia: [-7, -17, 160]
-      color: '#1E4FBF'
-    - &id002
-      tipo: lapiz
-      desde: [4, -5, 26]
-      hacia: [7, -6, 170]
-      color: '#E8B417'
-    - &id003
-      tipo: birome
-      desde: [-3, 4, 23]
-      hacia: [-5, 9, 150]
-      color: '#C62828'
-    - &id004
-      tipo: lapiz
-      desde: [4, 6, 26]
-      hacia: [5.5, 8, 165]
-      color: '#2E7D32'
-    - tipo: pelota
-      pos: [90, -40]
-    encuadrar: [Lapiz, Birome]
-    luz: 0.65
+    hdri: lythwood_room
+    hdri_color: 0.5
+    exposicion: -0.15
+    madera: wood_table_001
+    madera_mm: 1100
+    madera_brillo: 1.1
+    madera_color: 0.6
+    mesa_mm: [2600, 1800]
+    mesa_centro: [0, -100]
+    fstop: 5
+    ventana: 0.4
+    props: &l
+    - {tipo: birome, desde: [-4, -11, 23], hacia: [-7, -17, 160], color: '#1E4FBF'}
+    - {tipo: lapiz, desde: [4, -5, 26], hacia: [7, -6, 170], color: '#E8B417'}
+    - {tipo: birome, desde: [-3, 4, 23], hacia: [-5, 9, 150], color: '#C62828'}
+    - {tipo: lapiz, desde: [4, 6, 26], hacia: [5.5, 8, 165], color: '#2E7D32'}
+    pelotas: [[72, -35]]
+    encuadre_mm: [0, 0, 84, 75, 60, 172]
   color: azul
-  angulo: 14
+  angulo: 16
   giro: -10
-  margen: 1.25
+  margen: 1.15
 - nombre: uso-2
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-oscura.jpg
-    pared: '#1E3A2C'
-    luces: false
-    fstop: 2.4
-    props: &id005
-    - *id001
-    - *id002
-    - *id003
-    - *id004
-    encuadrar: [Lapiz, Birome]
+    hdri: reading_room
+    hdri_giro: 180
+    hdri_color: 0.8
+    exposicion: -0.45
+    madera: wood_table_worn
+    madera_mm: 1200
+    madera_brillo: 1.2
+    madera_color: 0.9
+    mesa_mm: [2600, 1800]
+    fstop: 5
+    ventana: 0.35
+    props: *l
+    encuadre_mm: [0, 0, 84, 75, 60, 172]
   color: blanco
   angulo: 18
   giro: 25
-  margen: 1.2
+  margen: 1.15
 - nombre: uso-3
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/hormigon-claro.jpg
-    pared: '#EFE6D8'
-    luces: false
-    fstop: 2.0
-    props: *id005
-    luz: 0.6
+    hdri: lythwood_room
+    hdri_color: 0.5
+    exposicion: -0.15
+    madera: wood_floor
+    madera_mm: 1000
+    madera_brillo: 1.1
+    madera_color: 0.8
+    mesa_mm: [2600, 1800]
+    mesa_centro: [0, -100]
+    fstop: 5
+    ventana: 0.4
+    props: *l
+    encuadre_mm: [0, 0, 55, 62, 50, 112]
   color: rojo
-  angulo: 10
-  giro: -40
-  margen: 1.1
+  angulo: 14
+  giro: -35
+  margen: 1.15
 - nombre: colores
-  escena: mesa
+  escena: real
   params:
-    textura: fondos/madera-clara.jpg
-    pared: '#E9DCC7'
-    luces: false
-    fstop: 2.4
-    props: *id005
-    encuadrar: [Lapiz, Birome]
+    hdri: lythwood_room
+    hdri_color: 0.5
+    exposicion: -0.15
+    madera: wood_table_001
+    madera_mm: 1100
+    madera_brillo: 1.1
+    madera_color: 0.6
+    mesa_mm: [2600, 1800]
+    mesa_centro: [0, -100]
+    fstop: 5
+    ventana: 0.4
+    props: *l
+    encuadre_mm: [0, 0, 84, 75, 60, 172]
   colores: [azul, blanco, rojo]
   angulo: 12
   giro: 0
-  margen: 2.4
+  margen: 2.3
   tam: [1200, 460]
 medidas_mm:
   largo: 55
