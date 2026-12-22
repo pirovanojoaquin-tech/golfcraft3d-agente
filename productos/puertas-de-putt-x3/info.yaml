@@ -84,13 +84,87 @@ portada_carpi:
   subtitulo: 3 puertas de putt
   etiqueta: Putt
   temporada: verano
-tomas_plantilla: alfombra
 listo_para_planificar: true
 espera_autor: true
 estreno_desde: '2027-01-04'
 orden_estreno: 12
 ig_permalink: https://www.instagram.com/p/DcH-zEIjZyU/
-giro_dir: null
+giro_dir: productos/puertas-de-putt-x3/fotos/giro
 modelo_vista: disenos/puertas-de-putt-x3/modelo-privado/vista.stl
 piezas_nota: vista.stl = las 3 puertas paradas en fila (mismas piezas).
 en_preparacion: true
+medidas_mm:
+  largo: 310
+  ancho: 100
+  alto: 70
+colores_png:
+- blanco
+- amarillo
+- rojo
+- negro
+- azul
+- verde
+tomas:
+- nombre: uso-1
+  escena: alfombra
+  params: &id001
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_alfombra_mm: 900
+    putter: false
+    pelotas_sueltas:
+    - - 200.0
+      - -25
+    fstop: 3.5
+    piso: fondos/madera-clara.jpg
+  color: blanco
+  angulo: 26
+  giro: 30
+  margen: 1.3
+- nombre: uso-2
+  escena: alfombra
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_alfombra_mm: 900
+    putter: false
+    pelotas_sueltas:
+    - - -200.0
+      - 15
+    fstop: 2.8
+    piso: fondos/madera-clara.jpg
+    desplazar:
+    - 0.2
+    - 0.1
+  color: amarillo
+  angulo: 40
+  giro: -35
+  margen: 1.3
+- nombre: uso-3
+  escena: alfombra
+  params:
+    textura: fondos/hoyo-cenital.jpg
+    ancho_alfombra_mm: 900
+    putter: false
+    pelotas_sueltas:
+    - - 200.0
+      - 30
+    - - -200.0
+      - -40
+    fstop: 3.5
+    piso: fondos/madera-clara.jpg
+    desplazar:
+    - 0.4
+    - 0.3
+  color: rojo
+  angulo: 18
+  giro: 150
+  margen: 1.3
+- nombre: colores
+  escena: alfombra
+  params: *id001
+  colores:
+  - blanco
+  - amarillo
+  - rojo
+  angulo: 26
+  giro: 30
+  margen: 1.3

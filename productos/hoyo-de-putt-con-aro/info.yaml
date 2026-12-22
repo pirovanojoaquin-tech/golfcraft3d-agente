@@ -78,12 +78,86 @@ portada_carpi:
   subtitulo: Aro con copa
   etiqueta: Putt
   temporada: verano
-tomas_plantilla: alfombra
 listo_para_planificar: true
 espera_autor: true
 estreno_desde: '2027-01-04'
 orden_estreno: 14
 ig_permalink: https://www.instagram.com/p/Db7AoEZjZ8W/
-giro_dir: null
+giro_dir: productos/hoyo-de-putt-con-aro/fotos/giro
 modelo_vista: disenos/hoyo-de-putt-con-aro/modelo-privado/vista.stl
 en_preparacion: true
+medidas_mm:
+  largo: 168
+  ancho: 168
+  alto: 10
+colores_png:
+- negro
+- verde
+- azul
+- blanco
+- rojo
+- amarillo
+tomas:
+- nombre: uso-1
+  escena: alfombra
+  params: &id001
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_alfombra_mm: 900
+    putter: false
+    pelotas_sueltas:
+    - - 129.0
+      - -25
+    fstop: 3.5
+    piso: fondos/madera-clara.jpg
+  color: negro
+  angulo: 26
+  giro: 30
+  margen: 1.3
+- nombre: uso-2
+  escena: alfombra
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_alfombra_mm: 900
+    putter: false
+    pelotas_sueltas:
+    - - -129.0
+      - 15
+    fstop: 2.8
+    piso: fondos/madera-clara.jpg
+    desplazar:
+    - 0.2
+    - 0.1
+  color: verde
+  angulo: 40
+  giro: -35
+  margen: 1.3
+- nombre: uso-3
+  escena: alfombra
+  params:
+    textura: fondos/hoyo-cenital.jpg
+    ancho_alfombra_mm: 900
+    putter: false
+    pelotas_sueltas:
+    - - 129.0
+      - 30
+    - - -129.0
+      - -40
+    fstop: 3.5
+    piso: fondos/madera-clara.jpg
+    desplazar:
+    - 0.4
+    - 0.3
+  color: azul
+  angulo: 18
+  giro: 150
+  margen: 1.3
+- nombre: colores
+  escena: alfombra
+  params: *id001
+  colores:
+  - negro
+  - verde
+  - azul
+  angulo: 26
+  giro: 30
+  margen: 1.3
