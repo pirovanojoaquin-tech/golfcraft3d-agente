@@ -1,0 +1,46 @@
+id: 2026-12-31-reel
+salida: contenido/media/2026-12-31/reel.mp4
+ambiente: club-house-navidad
+voz: assets/mascota/reels/higgsfield/portabebidas-pelota-con-asa/voz.mp3
+subtitulos: assets/mascota/reels/higgsfield/portabebidas-pelota-con-asa/palabras.json
+voz_desde: 0
+edicion:
+  transiciones:
+  - corte
+escenas:
+- video: assets/mascota/reels/higgsfield/portabebidas-pelota-con-asa/carpi-habla.mp4
+  desde: 1.2
+  dur: 2.44
+  texto: El brindis de fin de año, con una pelota
+- video: assets/mascota/reels/higgsfield/portabebidas-pelota-con-asa/carpi-habla.mp4
+  desde: 4.7
+  dur: 1.08
+- imagen: productos/portabebidas-pelota-con-asa/fotos/uso-1.jpg
+  dur: 1.56
+  mov: push_in
+  texto: Portalatas pelota de golf
+  texto_y: 1400
+- video: assets/mascota/reels/higgsfield/portabebidas-pelota-con-asa/carpi-habla.mp4
+  desde: 7.7
+  dur: 1.96
+- imagen: productos/portabebidas-pelota-con-asa/fotos/uso-2.jpg
+  dur: 1.64
+  mov: push_in
+  texto: En el color que quieras
+  texto_y: 1400
+- video: assets/mascota/reels/higgsfield/portabebidas-pelota-con-asa/carpi-habla.mp4
+  desde: 11.6
+  dur: 1.2
+- video: assets/mascota/reels/higgsfield/portabebidas-pelota-con-asa/carpi-habla.mp4
+  desde: 12.95
+  dur: 4.6
+cierre:
+  producto: portabebidas-pelota-con-asa
+  png: amarillo.png
+  titulo: Portalatas pelota de golf
+  sub: Diseño original de jgentry, con permiso
+  cta: Link en la bio
+  dur: 3.6
+fuente: Higgsfield, prueba de 3 días (Seedance 2.5, voz de Carpi como referencia),
+  reel 8 de contenido/reels-higgsfield/guiones.yaml. Pausas largas recortadas; sin
+  "la lata no se calienta" (no está probado).

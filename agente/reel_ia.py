@@ -536,6 +536,8 @@ def generar(ruta_guion, cuadros=False, sin_voz=False):
             lamina = tmp / "cierre.jpg"
             lamina_cierre(g["cierre"], paleta).save(lamina, quality=95)
             escenas.append({"_lamina": lamina, "dur": g["cierre"].get("dur", 3.5), "mov": "pull_out"})
+        # duraciones en cuadros enteros: si una escena mide menos de lo que pide xfade, el video queda cortado (22/12/2026)
+        escenas = [{**e, "dur": round(e["dur"] * FPS) / FPS} if e.get("dur") else e for e in escenas]
         segs = [segmento(e, tmp, i, paleta, ed) for i, e in enumerate(escenas)]
         # unión: cada transición sale de la edición (corte, fundido, flash, zoom, whip, deslizar, match)
         entradas, filtro, prev, acum, inicios = [], "", "[0:v]", segs[0][1], [0.0]

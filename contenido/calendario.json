@@ -3473,5 +3473,20 @@
     "mascota": "carpi",
     "fuente": "higgsfield",
     "ambiente": "verano-pileta"
+  },
+  {
+    "id": "2026-12-31-reel",
+    "fecha": "2026-12-31",
+    "hora": "19:00",
+    "tipo": "REEL",
+    "producto": "portabebidas-pelota-con-asa",
+    "imagenes": [
+      "contenido/media/2026-12-31/reel.mp4"
+    ],
+    "caption": "El brindis de fin de año, con una pelota 🏌️\n\nPara el brindis de fin de año... la lata va en la pelota. El asa es un tee. Feliz año, y ya sabés: el swing se hace con calma.\n\nPortalatas pelota de golf con asa de tee · Diseño original de jgentry, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf",
+    "estado": "pendiente",
+    "mascota": "carpi",
+    "fuente": "higgsfield",
+    "ambiente": "verano-pileta"
   }
 ]
