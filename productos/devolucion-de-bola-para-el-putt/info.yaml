@@ -68,7 +68,236 @@ combinaciones:
 ficha:
   colores_motivo: "Blanco primero: sobre la alfombra de putt se ve limpio y es el de la foto en uso; en verde se perdía en el pasto."
 tomas:
-- {"nombre": "uso-1", "escena": "alfombra", "color": "blanco", "angulo": 30, "giro": -62, "margen": 1.0, "params": {"textura": "fondos/pasto-sintetico-cenital.jpg", "ancho_textura_mm": 1200, "ancho_alfombra_mm": 700, "putter": false, "pelotas_sueltas": [], "fstop": 7, "levantar_mm": 0.5, "props": [{"tipo": "pelota", "pos": [0, 0, 6.6]}, {"tipo": "pelota", "pos": [-190, 0]}, {"tipo": "putter", "talon": [-225, 48, 0], "direccion": [0, -1]}], "encuadrar": ["P0", "P1"], "piso": "fondos/madera-clara.jpg"}}
-- {"nombre": "uso-2", "escena": "alfombra", "color": "negro", "angulo": 42, "giro": -38, "margen": 1.0, "params": {"textura": "fondos/pasto-sintetico-cenital.jpg", "ancho_textura_mm": 1200, "ancho_alfombra_mm": 700, "putter": false, "pelotas_sueltas": [], "fstop": 7, "levantar_mm": 0.5, "props": [{"tipo": "pelota", "pos": [-150, 81]}, {"tipo": "pelota", "pos": [-35, 81, 3]}], "encuadrar": ["P0", "P1"], "piso": "fondos/madera-oscura.jpg"}}
-- {"nombre": "uso-3", "escena": "alfombra", "color": "rojo", "angulo": 34, "giro": -118, "margen": 1.0, "params": {"textura": "fondos/green-cenital.jpg", "ancho_textura_mm": 800, "ancho_alfombra_mm": 3000, "putter": false, "pelotas_sueltas": [], "fstop": 7, "levantar_mm": 0.5, "props": [{"tipo": "pelota", "pos": [0, 0, 6.6]}, {"tipo": "pelota", "pos": [-175, 10]}], "encuadrar": ["P0", "P1"], "horizonte": true, "cielo": [0.74, 0.83, 0.95]}}
-- {"nombre": "colores", "escena": "alfombra", "colores": ["blanco", "negro", "rojo"], "angulo": 38, "giro": -65, "margen": 2.05, "tam": [1200, 460], "params": {"textura": "fondos/pasto-sintetico-cenital.jpg", "ancho_textura_mm": 1200, "ancho_alfombra_mm": 3000, "putter": false, "pelotas_sueltas": [], "fstop": 7, "levantar_mm": 0.5, "props": [{"tipo": "pelota", "pos": [0, 0, 6.6]}], "encuadrar": ["P0", "P1"]}}
+- nombre: uso-1
+  escena: real
+  color: blanco
+  angulo: 24
+  giro: -62
+  margen: 1.05
+  params:
+    hdri: lythwood_room
+    hdri_color: 0.5
+    exposicion: -0.6
+    madera: wood_floor
+    madera_mm: 1000
+    madera_brillo: 1.1
+    madera_color: 0.8
+    mesa_mm:
+    - 3200
+    - 2600
+    mesa_centro:
+    - -300
+    - 0
+    ventana: 0.25
+    fstop: 7
+    pasto:
+    - tam:
+      - 1500
+      - 500
+      centro:
+      - -480
+      - 0
+      alto: 5
+      por_cm2: 60
+      ancho: 0.8
+      inclina: 0.6
+      z: 0.3
+      oscuro: '#23491B'
+      claro: '#5E8F35'
+      despejar_producto: true
+    levantar_mm: 0.6
+    props:
+    - tipo: pelota
+      pos:
+      - 0
+      - 0
+      - 6.6
+    - tipo: pelota
+      pos:
+      - -190
+      - 0
+      - 3
+    - tipo: putter
+      talon:
+      - -225
+      - 48
+      - 2
+      direccion:
+      - 0
+      - -1
+    encuadre_mm:
+    - -50
+    - 0
+    - 30
+    - 360
+    - 240
+    - 70
+- nombre: uso-2
+  escena: real
+  color: negro
+  angulo: 32
+  giro: -38
+  margen: 1.1
+  params:
+    hdri: lythwood_room
+    hdri_color: 0.1
+    exposicion: -0.15
+    madera: wood_floor
+    madera_mm: 1000
+    madera_brillo: 1.1
+    madera_color: 0.8
+    mesa_mm:
+    - 3200
+    - 2600
+    mesa_centro:
+    - -300
+    - 0
+    ventana: 0.4
+    fstop: 7
+    pasto:
+    - tam:
+      - 1500
+      - 500
+      centro:
+      - -480
+      - 0
+      alto: 5
+      por_cm2: 60
+      ancho: 0.8
+      inclina: 0.6
+      z: 0.3
+      oscuro: '#23491B'
+      claro: '#5E8F35'
+      despejar_producto: true
+    levantar_mm: 0.6
+    props:
+    - tipo: pelota
+      pos:
+      - -150
+      - 81
+      - 3
+    - tipo: pelota
+      pos:
+      - -35
+      - 81
+      - 4
+    encuadre_mm:
+    - -25
+    - 0
+    - 30
+    - 300
+    - 240
+    - 70
+- nombre: uso-3
+  escena: real
+  color: rojo
+  angulo: 28
+  giro: -118
+  margen: 1.1
+  params:
+    hdri: lythwood_room
+    hdri_color: 0.5
+    exposicion: -0.15
+    madera: wood_floor
+    madera_mm: 1000
+    madera_brillo: 1.1
+    madera_color: 0.8
+    mesa_mm:
+    - 3200
+    - 2600
+    mesa_centro:
+    - -300
+    - 0
+    ventana: 0.4
+    fstop: 7
+    pasto:
+    - tam:
+      - 1500
+      - 500
+      centro:
+      - -480
+      - 0
+      alto: 5
+      por_cm2: 60
+      ancho: 0.8
+      inclina: 0.6
+      z: 0.3
+      oscuro: '#23491B'
+      claro: '#5E8F35'
+      despejar_producto: true
+    levantar_mm: 0.6
+    props:
+    - tipo: pelota
+      pos:
+      - 0
+      - 0
+      - 6.6
+    - tipo: pelota
+      pos:
+      - -175
+      - 10
+      - 3
+    encuadre_mm:
+    - -40
+    - 0
+    - 30
+    - 330
+    - 240
+    - 70
+- nombre: colores
+  escena: real
+  colores:
+  - blanco
+  - negro
+  - rojo
+  angulo: 30
+  giro: -65
+  margen: 1.7
+  tam:
+  - 1200
+  - 460
+  params:
+    hdri: lythwood_room
+    hdri_color: 0.5
+    exposicion: -0.45
+    madera: wood_floor
+    madera_mm: 1000
+    madera_brillo: 1.1
+    madera_color: 0.8
+    mesa_mm:
+    - 3200
+    - 2600
+    mesa_centro:
+    - -300
+    - 0
+    ventana: 0.25
+    fstop: 7
+    pasto:
+    - tam:
+      - 1500
+      - 500
+      centro:
+      - -480
+      - 0
+      alto: 5
+      por_cm2: 60
+      ancho: 0.8
+      inclina: 0.6
+      z: 0.3
+      oscuro: '#23491B'
+      claro: '#5E8F35'
+      despejar_producto: true
+    levantar_mm: 0.6
+    props:
+    - tipo: pelota
+      pos:
+      - 0
+      - 0
+      - 6.6
+    encuadre_mm:
+    - 0
+    - 0
+    - 26
+    - 230
+    - 222
+    - 52
