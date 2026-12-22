@@ -78,6 +78,7 @@ espera_autor: true
 estreno_desde: '2027-01-04'
 orden_estreno: 6
 ig_permalink: null
+en_web: true
 giro_dir: productos/posavasos-de-golf-x4/fotos/giro
 medidas_mm:
   largo: 330

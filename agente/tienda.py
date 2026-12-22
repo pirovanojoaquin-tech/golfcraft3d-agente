@@ -140,8 +140,10 @@ def productos(salida, previa=False):
             continue
         p = ml.get(slug, {})
         info = yaml.safe_load(info_yaml.read_text(encoding="utf-8"))
-        # ig_permalink: el dueño ya lo había publicado a mano en Instagram (Colección 40, jul-ago 2026)
-        if slug not in ya_salieron and p.get("estado") != "publicado" and not info.get("ig_permalink") and not previa:
+        # ig_permalink: el dueño ya lo había publicado a mano en Instagram (Colección 40, jul-ago 2026);
+        # en_web: true = va a la web sin esperar el estreno en Instagram
+        if slug not in ya_salieron and p.get("estado") != "publicado" and not (info.get("ig_permalink")
+                or info.get("en_web")) and not previa:
             continue  # todavía no se estrenó en Instagram
         if info.get("descartado"):
             continue  # el dueño lo dio de baja (info.yaml > descartado: {fecha, motivo})
