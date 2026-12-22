@@ -80,3 +80,8 @@ ig_permalink: https://www.instagram.com/p/DbMbyxljZEw/
 giro_dir: null
 en_preparacion: true
 ml_categoria: MLA455181  # Figuras Decorativas > Otros
+tomas:
+- {nombre: uso-1, escena: mesa, params: {textura: fondos/madera-clara.jpg, pared: '#3B5E4A', luces: false, fstop: 8.0, props: [{tipo: pelota, pos: [56, 52]}]}, color: blanco, angulo: 22, giro: 22, margen: 1.05}
+- {nombre: uso-2, escena: mesa, params: {textura: fondos/madera-oscura.jpg, pared: '#E6B8A2', luces: false, fstop: 8.0, props: [{tipo: pelota, pos: [-58, 52]}, {tipo: tee, desde: [60.0, -35.0, 5.0], hacia: [92.0, 10.0, 5.0]}]}, color: amarillo, angulo: 16, giro: -30, margen: 1.05}
+- {nombre: uso-3, escena: mesa, params: {textura: fondos/terrazo-claro.jpg, pared: '#1F2A44', luces: false, fstop: 9.0, props: [{tipo: pelota, pos: [55, 50]}, {tipo: tee, desde: [-92.0, -10.0, 5.0], hacia: [-68.0, -55.0, 5.0]}]}, color: rojo, angulo: 40, giro: 10, margen: 1.05}
+- {nombre: colores, escena: mesa, params: {textura: fondos/madera-clara.jpg, pared: '#1F2A44', luces: false, fstop: 8.0, props: [{tipo: pelota, pos: [56, 52]}]}, colores: [blanco, amarillo, rojo], angulo: 26, giro: 22, margen: 1.05}

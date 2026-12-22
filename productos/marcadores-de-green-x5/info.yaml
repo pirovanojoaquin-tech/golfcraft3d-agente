@@ -1,14 +1,14 @@
 nombre: Marcadores de green con dibujos x5
-descripcion: 'Juego de 5 marcadores de bola de 3 cm con dibujos de golf en relieve: palos cruzados, bandera, pelota,
-  golfista y bolsa. Cada uno con su dibujo, para repartir entre amigos o tener de repuesto. Diseño de un autor independiente,
-  con su permiso.'
-personalizable: Color a elección (10 colores de PLA)
+descripcion: 'Juego de 5 marcadores de bola de 3 cm con dibujos de golf en relieve: palos cruzados, bandera, pelota, golfista
+  y bolsa. Cada uno con su dibujo, para repartir entre amigos o tener de repuesto. Diseño de un autor independiente, con su
+  permiso.'
+personalizable: Color de base a elección (10 colores de PLA), con el dibujo en negro
 precio: 7000
 gramos: 8.8
 tiempo: 0 h 17 min
 colores:
 - blanco
-- negro
+- amarillo
 - rojo
 destacado: false
 notas: null
@@ -50,6 +50,10 @@ piezas:
   gramos: 1.7
   origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 31 - Marcadores de green/05 - Motivo
     5.stl
+- archivo: dibujos.stl
+  ruta: disenos/marcadores-de-green-x5/modelo-privado/dibujos-vista.stl
+  gramos: 0
+  color: negro
 armado: 5 marcadores (uno por dibujo).
 escala: null
 reel: false
@@ -74,15 +78,15 @@ ficha:
   uso_dificil_en_foto_motivo: Se entiende en una foto.
   publico: Golfista habitual; regalo chico.
   ocasion: Todo el año; amigo invisible.
-  colores_motivo: 'Blanco primero, como en el post del dueño: el relieve se lee y se ven en el green.'
+  colores_motivo: 'Dibujo siempre en negro: es lo que se lee de lejos en el green.'
 uso_dificil_en_foto: false
 combinaciones:
 - nombre: Blanco
   colores:
     producto: blanco
-- nombre: Negro
+- nombre: Amarillo
   colores:
-    producto: negro
+    producto: amarillo
 - nombre: Rojo
   colores:
     producto: rojo
@@ -100,4 +104,69 @@ ig_permalink: https://www.instagram.com/p/DbMaNPhDTe-/
 giro_dir: null
 modelo_vista: disenos/marcadores-de-green-x5/modelo-privado/vista.stl
 en_preparacion: true
-ml_categoria: MLA1358  # Deportes y Fitness > Otros (Golf > Otros no tiene Mercado Envíos)
+ml_categoria: MLA1358
+tomas:
+- nombre: uso-1
+  escena: alfombra
+  color: blanco
+  angulo: 48
+  giro: 10
+  margen: 1.12
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_alfombra_mm: 1500
+    putter: false
+    pelotas_sueltas:
+    - - 0
+      - 52
+    fstop: 9.0
+    piso: fondos/madera-clara.jpg
+- nombre: uso-2
+  escena: mesa
+  color: amarillo
+  angulo: 62
+  giro: -18
+  margen: 1.1
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#1F2A44'
+    luces: false
+    fstop: 10.0
+    props:
+    - tipo: pelota
+      pos:
+      - -6
+      - 56
+- nombre: uso-3
+  escena: mesa
+  color: rojo
+  angulo: 50
+  giro: 30
+  margen: 1.1
+  params:
+    textura: fondos/terrazo-claro.jpg
+    pared: '#2F5D50'
+    luces: false
+    fstop: 10.0
+    props:
+    - tipo: pelota
+      pos:
+      - 4
+      - 56
+- nombre: colores
+  escena: mesa
+  colores:
+  - blanco
+  - amarillo
+  - rojo
+  angulo: 56
+  giro: 10
+  margen: 1.1
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#EFE6D8'
+    luces: false
+    fstop: 10.0
+    props: []
+piezas_nota: 'vista.stl = las 5 bases (hasta 2,5 mm); dibujos-vista.stl = los relieves (0,4 mm) en negro: cambio de filamento
+  en la capa de 2,5 mm. Gramos ya contados en cada motivo.'

@@ -1,14 +1,14 @@
 nombre: Tees de aletas x10
-descripcion: Pack de 10 tees de 7 cm con punta para clavar y copa abierta de aletas para apoyar la bola; las franjas
-  ayudan a repetir la altura. Diseño de un autor independiente, con su permiso.
-personalizable: Color a elección (10 colores de PLA)
+descripcion: Pack de 10 tees de 7 cm con punta para clavar y copa abierta de aletas para apoyar la bola; las franjas ayudan
+  a repetir la altura. Diseño de un autor independiente, con su permiso.
+personalizable: Color a elección (10 colores de PLA), con franjas rojas
 precio: 7000
 gramos: 20.0
 tiempo: 4 h 36 min
 colores:
-- rojo
-- amarillo
 - blanco
+- amarillo
+- azul
 destacado: false
 notas: null
 origen: tercero_con_permiso
@@ -28,6 +28,10 @@ piezas:
   ruta: disenos/tees-de-aletas-x10/modelo-privado/vista.stl
   gramos: 20.0
   origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 26 - Tee de aletas.stl
+- archivo: franjas.stl
+  ruta: disenos/tees-de-aletas-x10/modelo-privado/franjas-vista.stl
+  gramos: 0
+  color: rojo
 armado: 10 tees iguales.
 escala: null
 reel: false
@@ -53,18 +57,18 @@ ficha:
   uso_dificil_en_foto_motivo: Se entiende en una foto.
   publico: Golfista habitual; regalo chico.
   ocasion: Todo el año.
-  colores_motivo: 'Rojo primero: se encuentran fácil en el pasto.'
+  colores_motivo: 'Franjas rojas: se encuentran fácil en el pasto y sirven para repetir la altura.'
 uso_dificil_en_foto: false
 combinaciones:
-- nombre: Rojo
-  colores:
-    producto: rojo
-- nombre: Amarillo
-  colores:
-    producto: amarillo
 - nombre: Blanco
   colores:
     producto: blanco
+- nombre: Amarillo
+  colores:
+    producto: amarillo
+- nombre: Azul
+  colores:
+    producto: azul
 portada_carpi:
   titulo: Diez tees, diez salidas
   subtitulo: Tees de aletas x10
@@ -79,4 +83,93 @@ ig_permalink: https://www.instagram.com/p/DbMtyTfDUFO/
 giro_dir: null
 modelo_vista: disenos/tees-de-aletas-x10/modelo-privado/vista.stl
 en_preparacion: true
-ml_categoria: MLA412580  # Golf > Tees
+ml_categoria: MLA412580
+tomas:
+- nombre: uso-1
+  escena: mesa
+  color: blanco
+  angulo: 52
+  giro: 8
+  margen: 1.08
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#1E3A2C'
+    luces: false
+    fstop: 9.0
+    props:
+    - tipo: pelota
+      pos:
+      - 0
+      - 64
+- nombre: uso-2
+  escena: alfombra
+  color: amarillo
+  angulo: 46
+  giro: -20
+  margen: 1.08
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_alfombra_mm: 1500
+    putter: false
+    pelotas_sueltas:
+    - - 6
+      - 66
+    fstop: 9.0
+    piso: fondos/madera-clara.jpg
+- nombre: uso-3
+  escena: alfombra
+  color: blanco
+  modelo: disenos/tees-de-aletas-x10/modelo-privado/tee-cuerpo.stl
+  acentos:
+  - ruta: disenos/tees-de-aletas-x10/modelo-privado/tee-franjas.stl
+    color: rojo
+  angulo: 12
+  giro: 20
+  margen: 1.0
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_alfombra_mm: 1500
+    putter: false
+    pelotas_sueltas: []
+    fstop: 4.0
+    piso: fondos/madera-clara.jpg
+    props:
+    - tipo: pelota
+      pos:
+      - 0
+      - 0
+      - 48.4
+    horizonte: true
+    cielo:
+    - 0.35
+    - 0.55
+    - 0.85
+    encuadre_mm:
+    - 0
+    - 0
+    - 48
+    - 75
+    - 75
+    - 104
+    rotar_producto:
+    - 180
+    - 0
+    - 0
+    levantar_mm: -20
+- nombre: colores
+  escena: mesa
+  colores:
+  - blanco
+  - amarillo
+  - azul
+  angulo: 56
+  giro: 8
+  margen: 1.05
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#EFE6D8'
+    luces: false
+    fstop: 9.0
+    props: []
+piezas_nota: vista.stl = 10 tees acostados en abanico sin las franjas; franjas-vista.stl = 3 franjas rojas por tee (a 38-43,
+  47-52 y 56-61 mm de la copa). Gramos ya contados.
