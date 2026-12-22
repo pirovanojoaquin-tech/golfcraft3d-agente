@@ -2985,7 +2985,7 @@
     },
     "cartel-golf": {
       "codigo": 52,
-      "estado": "propuesto",
+      "estado": "publicado",
       "pack": 1,
       "categoria": "MLA378160",
       "categoria_nombre": "Adornos y Decoración del Hogar > Cuadros, Carteles y Espejos > Carteles Decorativos",
@@ -3033,7 +3033,11 @@
       ],
       "referencia": null,
       "envio_estimado": [],
-      "fecha": "2026-12-22"
+      "fecha": "2026-12-22",
+      "sha_fotos": "a279ec9a10644f55ad12336c7655ec5529ddec14",
+      "item_id": "MLA2424667281",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-2424667281-cartel-golf-decorativo-escritorio-pared-quincho-regalo-golfi-_JM",
+      "status_ml": "paused"
     }
   }
 }
