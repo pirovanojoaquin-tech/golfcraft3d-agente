@@ -1,63 +1,13 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-21 17:18",
-   "hoy": "2026-12-21",
-   "commit": "bfa1599",
+   "actualizado": "2026-12-22 08:15",
+   "hoy": "2026-12-22",
+   "commit": "ca60cfd",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
    "publicados": [
-    {
-     "id": "2026-12-18-historia-1",
-     "fecha": "2026-12-18",
-     "hora": "10:00",
-     "tipo": "STORY",
-     "producto": "soporte-de-pared-para-3-palos",
-     "nombre": "Soporte de pared para 3 palos",
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-18-post",
-     "fecha": "2026-12-18",
-     "hora": "12:30",
-     "tipo": "CAROUSEL",
-     "producto": "soporte-de-pared-para-3-palos",
-     "nombre": "Soporte de pared para 3 palos",
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-18-historia-2",
-     "fecha": "2026-12-18",
-     "hora": "16:00",
-     "tipo": "STORY",
-     "producto": null,
-     "nombre": null,
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-18-reel",
-     "fecha": "2026-12-18",
-     "hora": "19:00",
-     "tipo": "REEL",
-     "producto": "soporte-de-pared-para-3-palos",
-     "nombre": "Soporte de pared para 3 palos",
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-18-historia-3",
-     "fecha": "2026-12-18",
-     "hora": "20:30",
-     "tipo": "STORY",
-     "producto": "soporte-de-pared-para-3-palos",
-     "nombre": "Soporte de pared para 3 palos",
-     "estado": "publicado",
-     "mascota": null
-    },
     {
      "id": "2026-12-19-historia-1",
      "fecha": "2026-12-19",
@@ -187,9 +137,7 @@
      "nombre": null,
      "estado": "publicado",
      "mascota": null
-    }
-   ],
-   "proximos": [
+    },
     {
      "id": "2026-12-21-historia-3",
      "fecha": "2026-12-21",
@@ -197,9 +145,11 @@
      "tipo": "STORY",
      "producto": "marcadores-de-bola-navidenos-x4",
      "nombre": "Marcadores de bola navideños x4",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
-    },
+    }
+   ],
+   "proximos": [
     {
      "id": "2026-12-22-historia-1",
      "fecha": "2026-12-22",
@@ -309,161 +259,206 @@
      "nombre": "Rampa de putt con retorno de bola",
      "estado": "pendiente",
      "mascota": "carpi"
+    },
+    {
+     "id": "2026-12-27-reel",
+     "fecha": "2026-12-27",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": "hoyo-flotante-con-bandera-para-pileta",
+     "nombre": "Hoyo flotante con bandera para la pileta",
+     "estado": "pendiente",
+     "mascota": "carpi"
+    },
+    {
+     "id": "2026-12-28-reel",
+     "fecha": "2026-12-28",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": "lapicero-bolsa-de-golf-clasica",
+     "nombre": "Lapicero bolsa de golf clásica",
+     "estado": "pendiente",
+     "mascota": "carpi"
     }
    ],
    "novedades": [
     {
-     "fecha": "2026-12-21 17:11",
-     "tipo": "reporte",
-     "texto": "Mercado Libre, últimos 7 días: 19 visitas, 1 preguntas, 0 vendidos en total. Más vistos: Marcador de línea para pelota x3 (5), Regulador de altura de tee x5 (2), Trofeo de golf x1 (2)"
+     "fecha": "2026-12-22 08:05",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Varilla de alineación desmontable (tramos de 28, 28 y 22 cm) (tomas en uso corregidas)"
     },
     {
-     "fecha": "2026-12-21 12:46",
+     "fecha": "2026-12-22 03:41",
      "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Marcadores de bola navideños x4 x1 a $14.000 (te quedan ~$8.913) · ver aviso"
+     "texto": "Publicado en Mercado Libre: Pelota de golf articulada x1 a $14.000 (te quedan ~$8.665) · ver aviso"
     },
     {
-     "fecha": "2026-12-21 12:44",
+     "fecha": "2026-12-22 03:39",
      "tipo": "producto",
-     "texto": "Estreno en Instagram y en la web: Marcadores de bola navideños x4 (Mercado Libre se publica solo enseguida)"
+     "texto": "Publicado en Mercado Libre: Portalápices pelota de golf con agujeros x1 a $37.000 (te quedan ~$26.636) · ver aviso"
     },
     {
-     "fecha": "2026-12-21 08:58",
+     "fecha": "2026-12-22 03:36",
      "tipo": "producto",
-     "texto": "Colores nuevos en todo el catálogo: cada producto con su color principal según dónde se usa (nada de verde sobre pasto), combinaciones AMS con nombre y sin dos colores seguidos en el feed ni en la web. Fotos en uso, portadas con Carpi y giro 360° rehechos para la Colección Golf y lo agendado del 21 al 23; 15 avisos de ML con fotos nuevas."
+     "texto": "Publicado en Mercado Libre: Portaútiles bolsa de golf grande x1 a $42.200 (te quedan ~$30.342) · ver aviso"
     },
     {
-     "fecha": "2026-12-21 08:15",
-     "tipo": "aprendizaje",
-     "texto": "🧠 Aprendí: En los posts, sin Carpi rinde -79% (41 piezas, provisoria). Todavía no alcanza para cambiar nada.\n• Prueba nueva de la semana: portada collage (foto en uso + 2 tomas) contra foto a sangre (alterno collage y sangre hasta el 30/12)."
+     "fecha": "2026-12-22 03:34",
+     "tipo": "producto",
+     "texto": "Publicado en Mercado Libre: Portaútiles pelota de golf abierto x1 a $29.400 (te quedan ~$14.613) · ver aviso"
     },
     {
-     "fecha": "2026-12-21 08:15",
-     "tipo": "reporte",
-     "texto": "Créditos de ElevenLabs (ciclo 30/11 al 29/12): gastados 32.206 de 25.000 · disponibles 0 (esta semana 0 de 6.000) · proyección del mes 43.917 · reels de Carpi con voz 1 de 2. Reserva intocable: 5.000. ⚠️ A este ritmo se pasa del tope: los próximos reels opcionales salen sin voz."
+     "fecha": "2026-12-22 03:32",
+     "tipo": "producto",
+     "texto": "Publicado en Mercado Libre: Cesto pelota de golf x1 a $32.800 (te quedan ~$17.024) · ver aviso"
     },
     {
-     "fecha": "2026-12-21 08:15",
-     "tipo": "instagram",
-     "texto": "Destacada nueva: Navidad (te mandé la portada y los pasos)"
+     "fecha": "2026-12-22 03:29",
+     "tipo": "producto",
+     "texto": "Publicado en Mercado Libre: Guía de salida para putt ajustable x1 a $32.200 (te quedan ~$16.284) · ver aviso"
     },
     {
-     "fecha": "2026-12-21 05:57",
+     "fecha": "2026-12-22 03:27",
+     "tipo": "producto",
+     "texto": "Publicado en Mercado Libre: Valija para 6 pelotas de golf x1 a $43.400 (te quedan ~$30.754) · ver aviso"
+    },
+    {
+     "fecha": "2026-12-22 03:24",
+     "tipo": "producto",
+     "texto": "Publicado en Mercado Libre: Anotador de golpes de 9 hoyos x1 a $14.800 (te quedan ~$8.103) · ver aviso"
+    },
+    {
+     "fecha": "2026-12-22 03:22",
+     "tipo": "producto",
+     "texto": "Publicado en Mercado Libre: Bandera de golf para el jardín x1 a $34.800 (te quedan ~$24.747) · ver aviso"
+    },
+    {
+     "fecha": "2026-12-22 03:19",
+     "tipo": "producto",
+     "texto": "Publicado en Mercado Libre: Varillas de alineación cortas (34 y 15 cm) x1 a $14.000 (te quedan ~$8.587) · ver aviso"
+    },
+    {
+     "fecha": "2026-12-22 03:17",
+     "tipo": "producto",
+     "texto": "Publicado en Mercado Libre: Varilla de alineación desmontable (tramos de 28, 28 y 22 cm) x1 a $14.000 (te quedan ~$8.202) · ver aviso"
+    },
+    {
+     "fecha": "2026-12-22 03:14",
+     "tipo": "producto",
+     "texto": "Publicado en Mercado Libre: Tees de aletas x10 x1 a $14.000 (te quedan ~$8.420) · ver aviso"
+    },
+    {
+     "fecha": "2026-12-22 03:12",
+     "tipo": "producto",
+     "texto": "Publicado en Mercado Libre: Marcadores de green con dibujos x5 x1 a $14.000 (te quedan ~$8.801) · ver aviso"
+    },
+    {
+     "fecha": "2026-12-22 03:09",
+     "tipo": "producto",
+     "texto": "Publicado en Mercado Libre: Tee calado para alfombra y simulador x3 x1 a $14.000 (te quedan ~$8.274) · ver aviso"
+    },
+    {
+     "fecha": "2026-12-22 03:06",
+     "tipo": "producto",
+     "texto": "Publicado en Mercado Libre: Portatees largo con argolla x1 a $14.000 (te quedan ~$8.529) · ver aviso"
+    },
+    {
+     "fecha": "2026-12-22 03:04",
+     "tipo": "producto",
+     "texto": "Publicado en Mercado Libre: Portatees colgante para la bolsa x1 a $14.000 (te quedan ~$8.808) · ver aviso"
+    },
+    {
+     "fecha": "2026-12-22 03:02",
      "tipo": "falla",
-     "texto": "Tu publicación cambió a «under_review»: Anillo De Precisión Para El Putt Golf Pack X2 Impreso 3d Verde\nMotivo: forbidden\nVer publicación"
+     "texto": "Mercado Libre no aceptó #54 Pelota de golf articulada\nPOST /items/validate -> 400: Validation error (El campo \"Fabricante\" es obligatorio y no está cargado. [warning item.attribute.missing_catalog_required]; MANUFACTURER is a required attribute for channel marketplace and cannot be not applicable [error field.constraint.violated]; User has not mode me1 [warning shipping.lost_me1_by_user]; Free shipping costs exceeds sale [warning shipping.free_shipping.cost_exceeded])\n\nNo se publicó nada. Lo reviso en la rutina de la semana."
     },
     {
-     "fecha": "2026-12-20 23:30",
-     "tipo": "ml",
-     "texto": "Fotos nuevas en Mercado Libre: Anillo de precisión para el putt (tomas en uso corregidas)"
+     "fecha": "2026-12-22 03:00",
+     "tipo": "producto",
+     "texto": "Publicado en Mercado Libre: Hoyo de putt con rampa y flecha x1 a $19.800 (te quedan ~$8.772) · ver aviso"
     },
     {
-     "fecha": "2026-12-20 23:08",
+     "fecha": "2026-12-22 02:58",
+     "tipo": "producto",
+     "texto": "Publicado en Mercado Libre: Cartel GOLF para el escritorio o la pared x1 a $18.800 (te quedan ~$8.418) · ver aviso"
+    },
+    {
+     "fecha": "2026-12-22 02:56",
      "tipo": "falla",
-     "texto": "Tu publicación cambió a «under_review»: Arreglapiques Golf Con Marcador De Bola Pack X10 Impreso 3d Negro\nMotivo: forbidden\nVer publicación"
+     "texto": "Mercado Libre no aceptó #51 Portalápices pelota de golf con agujeros\nPOST /items/validate -> 400: Couldn't obtain a valid item condition mapping from ITEM_CONDITION attribute. Please provide a valid value_id.\n\nNo se publicó nada. Lo reviso en la rutina de la semana."
     },
     {
-     "fecha": "2026-12-20 23:08",
+     "fecha": "2026-12-22 02:54",
      "tipo": "falla",
-     "texto": "Tu publicación cambió a «under_review»: Soporte De Plano De Swing Golf Pack X2 Impreso 3d Verde\nMotivo: forbidden\nVer publicación"
+     "texto": "Mercado Libre no aceptó #50 Portaútiles bolsa de golf grande\nPOST /items/validate -> 400: Couldn't obtain a valid item condition mapping from ITEM_CONDITION attribute. Please provide a valid value_id.\n\nNo se publicó nada. Lo reviso en la rutina de la semana."
     },
     {
-     "fecha": "2026-12-20 23:08",
+     "fecha": "2026-12-22 02:52",
      "tipo": "falla",
-     "texto": "Tu publicación cambió a «under_review»: Entrenador De Alineación Zwing Golf Impreso 3d Verde\nMotivo: forbidden\nVer publicación"
+     "texto": "Mercado Libre no aceptó #49 Portaútiles pelota de golf abierto\nPOST /items/validate -> 400: Couldn't obtain a valid item condition mapping from ITEM_CONDITION attribute. Please provide a valid value_id.\n\nNo se publicó nada. Lo reviso en la rutina de la semana."
     },
     {
-     "fecha": "2026-12-20 22:48",
-     "tipo": "ml",
-     "texto": "Fotos nuevas en Mercado Libre: Recogepelotas para el putter (tomas en uso corregidas)"
-    },
-    {
-     "fecha": "2026-12-20 22:48",
-     "tipo": "ml",
-     "texto": "Fotos nuevas en Mercado Libre: Soporte de plano de swing (tomas en uso corregidas)"
-    },
-    {
-     "fecha": "2026-12-20 22:47",
-     "tipo": "ml",
-     "texto": "Fotos nuevas en Mercado Libre: Riel de golpe para el putt (tomas en uso corregidas)"
-    },
-    {
-     "fecha": "2026-12-20 22:47",
-     "tipo": "ml",
-     "texto": "Fotos nuevas en Mercado Libre: Regulador de altura de tee (tomas en uso corregidas)"
-    },
-    {
-     "fecha": "2026-12-20 22:47",
-     "tipo": "ml",
-     "texto": "Fotos nuevas en Mercado Libre: Pack de 8 tees de golf (tomas en uso corregidas)"
-    },
-    {
-     "fecha": "2026-12-20 22:47",
-     "tipo": "ml",
-     "texto": "Fotos nuevas en Mercado Libre: Marcador de línea para pelota (tomas en uso corregidas)"
-    },
-    {
-     "fecha": "2026-12-20 22:46",
-     "tipo": "ml",
-     "texto": "Fotos nuevas en Mercado Libre: Exhibidor \"Hoyo en uno\" con tu nombre (tomas en uso corregidas)"
-    },
-    {
-     "fecha": "2026-12-20 22:46",
-     "tipo": "ml",
-     "texto": "Fotos nuevas en Mercado Libre: Exhibidor de pared para 12 pelotas (tomas en uso corregidas)"
-    },
-    {
-     "fecha": "2026-12-20 22:45",
-     "tipo": "ml",
-     "texto": "Fotos nuevas en Mercado Libre: Etiqueta de bolsa con tu nombre (tomas en uso corregidas)"
-    },
-    {
-     "fecha": "2026-12-20 22:45",
-     "tipo": "ml",
-     "texto": "Fotos nuevas en Mercado Libre: Entrenador de alineación Zwing (tomas en uso corregidas)"
-    },
-    {
-     "fecha": "2026-12-20 22:45",
-     "tipo": "ml",
-     "texto": "Fotos nuevas en Mercado Libre: Devolución de bola para el putt (tomas en uso corregidas)"
-    },
-    {
-     "fecha": "2026-12-20 22:44",
-     "tipo": "ml",
-     "texto": "Fotos nuevas en Mercado Libre: Clip de gorra para tee (tomas en uso corregidas)"
-    },
-    {
-     "fecha": "2026-12-20 22:44",
-     "tipo": "ml",
-     "texto": "Fotos nuevas en Mercado Libre: Arreglapiques con marcador (tomas en uso corregidas)"
-    },
-    {
-     "fecha": "2026-12-20 22:44",
-     "tipo": "ml",
-     "texto": "Fotos nuevas en Mercado Libre: Arco de putting (tomas en uso corregidas)"
-    },
-    {
-     "fecha": "2026-12-20 12:46",
+     "fecha": "2026-12-22 02:50",
      "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Árbol de Navidad de pelotas de golf x1 a $63.400 (te quedan ~$44.719) · ver aviso"
+     "texto": "Publicado en Mercado Libre: Cesto pelota de golf grande x1 a $110.400 (te quedan ~$80.836) · ver aviso"
     },
     {
-     "fecha": "2026-12-20 12:44",
-     "tipo": "producto",
-     "texto": "Estreno en Instagram y en la web: Árbol de Navidad de pelotas de golf (Mercado Libre se publica solo enseguida)"
+     "fecha": "2026-12-22 02:48",
+     "tipo": "falla",
+     "texto": "Mercado Libre no aceptó #47 Cesto pelota de golf\nPOST /items/validate -> 400: Couldn't obtain a valid item condition mapping from ITEM_CONDITION attribute. Please provide a valid value_id.\n\nNo se publicó nada. Lo reviso en la rutina de la semana."
     },
     {
-     "fecha": "2026-12-19 12:46",
+     "fecha": "2026-12-22 02:46",
      "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Dispensador de pelotas para practicar putt x1 a $30.000 (te quedan ~$14.749) · ver aviso"
+     "texto": "Publicado en Mercado Libre: Hoyo de práctica con bandera para el jardín x1 a $55.400 (te quedan ~$39.134) · ver aviso"
     },
     {
-     "fecha": "2026-12-19 12:44",
+     "fecha": "2026-12-22 02:44",
      "tipo": "producto",
-     "texto": "Estreno en Instagram y en la web: Dispensador de pelotas para practicar putt (Mercado Libre se publica solo enseguida)"
+     "texto": "Publicado en Mercado Libre: Marcador de gorra con contador de golpes x1 a $14.000 (te quedan ~$8.770) · ver aviso"
+    },
+    {
+     "fecha": "2026-12-22 02:41",
+     "tipo": "producto",
+     "texto": "Publicado en Mercado Libre: Contador de golpes de bolsillo x1 a $14.000 (te quedan ~$8.491) · ver aviso"
+    },
+    {
+     "fecha": "2026-12-22 02:39",
+     "tipo": "producto",
+     "texto": "Publicado en Mercado Libre: Hoyo de putt con banderín x1 a $28.200 (te quedan ~$13.485) · ver aviso"
+    },
+    {
+     "fecha": "2026-12-22 02:37",
+     "tipo": "producto",
+     "texto": "Publicado en Mercado Libre: Rampa de velocidad para putt x1 a $14.000 (te quedan ~$7.998) · ver aviso"
     }
    ],
    "fallas": [
+    {
+     "fecha": "2026-12-22 03:02",
+     "tipo": "falla",
+     "texto": "Mercado Libre no aceptó #54 Pelota de golf articulada\nPOST /items/validate -> 400: Validation error (El campo \"Fabricante\" es obligatorio y no está cargado. [warning item.attribute.missing_catalog_required]; MANUFACTURER is a required attribute for channel marketplace and cannot be not applicable [error field.constraint.violated]; User has not mode me1 [warning shipping.lost_me1_by_user]; Free shipping costs exceeds sale [warning shipping.free_shipping.cost_exceeded])\n\nNo se publicó nada. Lo reviso en la rutina de la semana."
+    },
+    {
+     "fecha": "2026-12-22 02:56",
+     "tipo": "falla",
+     "texto": "Mercado Libre no aceptó #51 Portalápices pelota de golf con agujeros\nPOST /items/validate -> 400: Couldn't obtain a valid item condition mapping from ITEM_CONDITION attribute. Please provide a valid value_id.\n\nNo se publicó nada. Lo reviso en la rutina de la semana."
+    },
+    {
+     "fecha": "2026-12-22 02:54",
+     "tipo": "falla",
+     "texto": "Mercado Libre no aceptó #50 Portaútiles bolsa de golf grande\nPOST /items/validate -> 400: Couldn't obtain a valid item condition mapping from ITEM_CONDITION attribute. Please provide a valid value_id.\n\nNo se publicó nada. Lo reviso en la rutina de la semana."
+    },
+    {
+     "fecha": "2026-12-22 02:52",
+     "tipo": "falla",
+     "texto": "Mercado Libre no aceptó #49 Portaútiles pelota de golf abierto\nPOST /items/validate -> 400: Couldn't obtain a valid item condition mapping from ITEM_CONDITION attribute. Please provide a valid value_id.\n\nNo se publicó nada. Lo reviso en la rutina de la semana."
+    },
+    {
+     "fecha": "2026-12-22 02:48",
+     "tipo": "falla",
+     "texto": "Mercado Libre no aceptó #47 Cesto pelota de golf\nPOST /items/validate -> 400: Couldn't obtain a valid item condition mapping from ITEM_CONDITION attribute. Please provide a valid value_id.\n\nNo se publicó nada. Lo reviso en la rutina de la semana."
+    },
     {
      "fecha": "2026-12-21 05:57",
      "tipo": "falla",
@@ -486,7 +481,7 @@
     }
    ],
    "errores": [],
-   "programado_hasta": "2026-12-26"
+   "programado_hasta": "2026-12-31"
   },
   "contenido": {
    "grilla": {
@@ -495,23 +490,6 @@
     "url": "/_blob/b480d9f11451310aaaa336d1216ade16"
    },
    "proximos": [
-    {
-     "id": "2026-12-21-historia-3",
-     "fecha": "2026-12-21",
-     "hora": "20:30",
-     "tipo": "STORY",
-     "producto": "marcadores-de-bola-navidenos-x4",
-     "nombre": "Marcadores de bola navideños x4",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-21/historia-3.jpg",
-       "url": "/_blob/9e80140cfbc390f19c2b17d942c0bd95"
-      }
-     ],
-     "caption": ""
-    },
     {
      "id": "2026-12-22-historia-1",
      "fecha": "2026-12-22",
@@ -730,6 +708,40 @@
       }
      ],
      "caption": "¿Practicás putt y te pasás la tarde buscando la bola? 🏌️\n\nPractico putt en el living... y me paso más tiempo buscando la bola debajo del sillón que pateando. Con la rampa de retorno, embocás... y la bola vuelve sola. Vos solo te preocupás por el putt. El swing se hace con calma.\n\nRampa de putt con retorno de bola · Diseño original de Max Perlov, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
+    },
+    {
+     "id": "2026-12-27-reel",
+     "fecha": "2026-12-27",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": "hoyo-flotante-con-bandera-para-pileta",
+     "nombre": "Hoyo flotante con bandera para la pileta",
+     "estado": "pendiente",
+     "mascota": "carpi",
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-27/reel.mp4",
+       "url": null
+      }
+     ],
+     "caption": "¿Un hoyo de golf en tu pileta? 🏌️\n\nEste verano no me alcanza con la cancha... así que puse un hoyo en la pileta. Es un flotador de cloro: le ponés la pastilla, le enroscás la bandera, y va clorando de a poco mientras flota. El swing se hace con calma.\n\nHoyo flotante con bandera para la pileta · Diseño original de thelightspd, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
+    },
+    {
+     "id": "2026-12-28-reel",
+     "fecha": "2026-12-28",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": "lapicero-bolsa-de-golf-clasica",
+     "nombre": "Lapicero bolsa de golf clásica",
+     "estado": "pendiente",
+     "mascota": "carpi",
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-28/reel.mp4",
+       "url": null
+      }
+     ],
+     "caption": "¿Tu escritorio es un caos de biromes? 🏌️\n\nEn la oficina las biromes desaparecen. Por eso tengo el lapicero bolsa de golf: cuatro compartimentos, como los separadores de una bolsa de verdad. Cada lápiz en su lugar, como cada palo. El swing se hace con calma.\n\nLapicero bolsa de golf clásica · Diseño original de BUZZ3D, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
     }
    ],
    "destacadas": [
@@ -864,7 +876,7 @@
     },
     {
      "producto": "entrenador-de-alineacion-zwing",
-     "nombre": "Entrenador de alineación Zwing",
+     "nombre": "Entrenador de alineación para el swing",
      "pack": "x1",
      "estado": "under_review",
      "precio": 73000,
@@ -1214,7 +1226,7 @@
      "productos": 24
     }
    ],
-   "ml_publicados": 30
+   "ml_publicados": 61
   },
   "precios": {
    "produccion": {
@@ -1262,6 +1274,20 @@
      }
     },
     {
+     "slug": "anotador-de-golpes-9-hoyos",
+     "nombre": "Anotador de golpes de 9 hoyos",
+     "precio": 7400,
+     "gramos": 49.1,
+     "tiempo": "2 h 07 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 14800,
+      "entrada": null,
+      "pack_entrada": null
+     }
+    },
+    {
      "slug": "arco-de-putting",
      "nombre": "Arco de putting",
      "precio": 7000,
@@ -1285,8 +1311,36 @@
      "ml": {
       "pack": 10,
       "precio": 21500,
-      "entrada": 11400,
-      "pack_entrada": 5
+      "entrada": 7300,
+      "pack_entrada": 3
+     }
+    },
+    {
+     "slug": "bandera-de-golf-para-el-jardin",
+     "nombre": "Bandera de golf para el jardín",
+     "precio": 17400,
+     "gramos": 131.9,
+     "tiempo": "4 h 20 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 34800,
+      "entrada": null,
+      "pack_entrada": null
+     }
+    },
+    {
+     "slug": "base-de-tee-para-pasto-sintetico-x3",
+     "nombre": "Base de tee para pasto sintético x3",
+     "precio": 7000,
+     "gramos": 30.3,
+     "tiempo": "1 h 22 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 14000,
+      "entrada": null,
+      "pack_entrada": null
      }
     },
     {
@@ -1297,6 +1351,48 @@
      "tiempo": "2 h 55 min",
      "origen": "propio",
      "ml": null
+    },
+    {
+     "slug": "cartel-golf",
+     "nombre": "Cartel GOLF para el escritorio o la pared",
+     "precio": 9400,
+     "gramos": 65.1,
+     "tiempo": "1 h 58 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 18800,
+      "entrada": null,
+      "pack_entrada": null
+     }
+    },
+    {
+     "slug": "cesto-pelota-de-golf",
+     "nombre": "Cesto pelota de golf",
+     "precio": 16400,
+     "gramos": 124.0,
+     "tiempo": "6 h 18 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 32800,
+      "entrada": null,
+      "pack_entrada": null
+     }
+    },
+    {
+     "slug": "cesto-pelota-de-golf-grande",
+     "nombre": "Cesto pelota de golf grande",
+     "precio": 55200,
+     "gramos": 447.4,
+     "tiempo": "16 h 33 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 110400,
+      "entrada": null,
+      "pack_entrada": null
+     }
     },
     {
      "slug": "clip-de-gorra-para-tee",
@@ -1327,6 +1423,20 @@
      }
     },
     {
+     "slug": "contador-de-golpes-de-bolsillo",
+     "nombre": "Contador de golpes de bolsillo",
+     "precio": 7000,
+     "gramos": 17.9,
+     "tiempo": "0 h 45 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 14000,
+      "entrada": null,
+      "pack_entrada": null
+     }
+    },
+    {
      "slug": "cuenco-green",
      "nombre": "Cuenco green para pelotas y llaves",
      "precio": 15300,
@@ -1334,6 +1444,20 @@
      "tiempo": "3 h 43 min",
      "origen": "tercero_con_permiso",
      "ml": null
+    },
+    {
+     "slug": "capsula-roscada-para-tees",
+     "nombre": "Cápsula roscada para tees y marcadores",
+     "precio": 12600,
+     "gramos": 92.5,
+     "tiempo": "4 h 09 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 25200,
+      "entrada": null,
+      "pack_entrada": null
+     }
     },
     {
      "slug": "devolucion-de-bola-para-el-putt",
@@ -1365,7 +1489,7 @@
     },
     {
      "slug": "entrenador-de-alineacion-zwing",
-     "nombre": "Entrenador de alineación Zwing",
+     "nombre": "Entrenador de alineación para el swing",
      "precio": 42100,
      "gramos": 338.2,
      "tiempo": "10 h 24 min",
@@ -1387,6 +1511,20 @@
      "ml": {
       "pack": 1,
       "precio": 19200,
+      "entrada": null,
+      "pack_entrada": null
+     }
+    },
+    {
+     "slug": "escultura-de-golfista",
+     "nombre": "Escultura de golfista low poly",
+     "precio": 8100,
+     "gramos": 54.4,
+     "tiempo": "2 h 28 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 16200,
       "entrada": null,
       "pack_entrada": null
      }
@@ -1475,6 +1613,90 @@
      }
     },
     {
+     "slug": "guia-de-salida-para-putt",
+     "nombre": "Guía de salida para putt ajustable",
+     "precio": 16100,
+     "gramos": 121.3,
+     "tiempo": "3 h 33 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 32200,
+      "entrada": null,
+      "pack_entrada": null
+     }
+    },
+    {
+     "slug": "herramienta-de-golf-5-en-1",
+     "nombre": "Herramienta de golf 5 en 1",
+     "precio": 7000,
+     "gramos": 5.1,
+     "tiempo": "0 h 13 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 14000,
+      "entrada": null,
+      "pack_entrada": null
+     }
+    },
+    {
+     "slug": "hoyo-de-practica-con-bandera",
+     "nombre": "Hoyo de práctica con bandera para el jardín",
+     "precio": 27700,
+     "gramos": 217.7,
+     "tiempo": "8 h 44 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 55400,
+      "entrada": null,
+      "pack_entrada": null
+     }
+    },
+    {
+     "slug": "hoyo-de-putt-con-aro",
+     "nombre": "Hoyo de putt con aro para alfombra",
+     "precio": 7100,
+     "gramos": 46.6,
+     "tiempo": "1 h 23 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 14200,
+      "entrada": null,
+      "pack_entrada": null
+     }
+    },
+    {
+     "slug": "hoyo-de-putt-con-banderin",
+     "nombre": "Hoyo de putt con banderín",
+     "precio": 14100,
+     "gramos": 104.8,
+     "tiempo": "3 h 51 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 28200,
+      "entrada": null,
+      "pack_entrada": null
+     }
+    },
+    {
+     "slug": "hoyo-de-putt-con-rampa-y-flecha",
+     "nombre": "Hoyo de putt con rampa y flecha",
+     "precio": 9900,
+     "gramos": 70.0,
+     "tiempo": "2 h 24 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 19800,
+      "entrada": null,
+      "pack_entrada": null
+     }
+    },
+    {
      "slug": "hoyo-flotante-con-bandera-para-pileta",
      "nombre": "Hoyo flotante con bandera para la pileta",
      "precio": 60300,
@@ -1534,6 +1756,20 @@
      "ml": null
     },
     {
+     "slug": "marcador-de-gorra-con-contador",
+     "nombre": "Marcador de gorra con contador de golpes",
+     "precio": 7000,
+     "gramos": 9.7,
+     "tiempo": "0 h 29 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 14000,
+      "entrada": null,
+      "pack_entrada": null
+     }
+    },
+    {
      "slug": "marcador-de-linea-para-pelota",
      "nombre": "Marcador de línea para pelota",
      "precio": 7000,
@@ -1576,6 +1812,20 @@
      }
     },
     {
+     "slug": "marcadores-de-green-x5",
+     "nombre": "Marcadores de green con dibujos x5",
+     "precio": 7000,
+     "gramos": 8.8,
+     "tiempo": "0 h 17 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 14000,
+      "entrada": null,
+      "pack_entrada": null
+     }
+    },
+    {
      "slug": "mini-hoyo-de-golf-de-escritorio",
      "nombre": "Mini hoyo de golf de escritorio",
      "precio": 9600,
@@ -1596,6 +1846,20 @@
       "precio": 18900,
       "entrada": 12100,
       "pack_entrada": 3
+     }
+    },
+    {
+     "slug": "pelota-de-golf-articulada",
+     "nombre": "Pelota de golf articulada",
+     "precio": 7000,
+     "gramos": 19.8,
+     "tiempo": "1 h 02 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 14000,
+      "entrada": null,
+      "pack_entrada": null
      }
     },
     {
@@ -1654,6 +1918,85 @@
      "ml": null
     },
     {
+     "slug": "portalapices-pelota-con-agujeros",
+     "nombre": "Portalápices pelota de golf con agujeros",
+     "precio": 18500,
+     "gramos": 141.6,
+     "tiempo": "6 h 12 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 37000,
+      "entrada": null,
+      "pack_entrada": null
+     }
+    },
+    {
+     "slug": "portatees-colgante",
+     "nombre": "Portatees colgante para la bolsa",
+     "precio": 7000,
+     "gramos": 8.6,
+     "tiempo": "0 h 17 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 14000,
+      "entrada": null,
+      "pack_entrada": null
+     }
+    },
+    {
+     "slug": "portatees-curvo-para-la-bolsa",
+     "nombre": "Portatees curvo para la bolsa",
+     "precio": 7000,
+     "gramos": 42.1,
+     "tiempo": "2 h 17 min",
+     "origen": "tercero_con_permiso",
+     "ml": null
+    },
+    {
+     "slug": "portatees-con-argolla",
+     "nombre": "Portatees largo con argolla",
+     "precio": 7000,
+     "gramos": 16.8,
+     "tiempo": "0 h 35 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 14000,
+      "entrada": null,
+      "pack_entrada": null
+     }
+    },
+    {
+     "slug": "portautiles-bolsa-de-golf-grande",
+     "nombre": "Portaútiles bolsa de golf grande",
+     "precio": 21100,
+     "gramos": 162.6,
+     "tiempo": "5 h 56 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 42200,
+      "entrada": null,
+      "pack_entrada": null
+     }
+    },
+    {
+     "slug": "portautiles-pelota-de-golf",
+     "nombre": "Portaútiles pelota de golf abierto",
+     "precio": 14700,
+     "gramos": 109.9,
+     "tiempo": "4 h 24 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 29400,
+      "entrada": null,
+      "pack_entrada": null
+     }
+    },
+    {
      "slug": "posa-palos-para-el-green",
      "nombre": "Posa palos para el green",
      "precio": 7000,
@@ -1668,6 +2011,34 @@
      }
     },
     {
+     "slug": "posavasos-de-golf-x4",
+     "nombre": "Posavasos de golf x4",
+     "precio": 11300,
+     "gramos": 81.6,
+     "tiempo": "2 h 08 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 22600,
+      "entrada": null,
+      "pack_entrada": null
+     }
+    },
+    {
+     "slug": "puertas-de-putt-x3",
+     "nombre": "Puertas de precisión para putt x3",
+     "precio": 7000,
+     "gramos": 18.0,
+     "tiempo": "0 h 38 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 14000,
+      "entrada": null,
+      "pack_entrada": null
+     }
+    },
+    {
      "slug": "rampa-de-putt-con-retorno",
      "nombre": "Rampa de putt con retorno de bola",
      "precio": 40500,
@@ -1675,6 +2046,20 @@
      "tiempo": "10 h 20 min",
      "origen": "tercero_con_permiso",
      "ml": null
+    },
+    {
+     "slug": "rampa-de-velocidad-para-putt",
+     "nombre": "Rampa de velocidad para putt",
+     "precio": 7000,
+     "gramos": 32.4,
+     "tiempo": "1 h 13 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 14000,
+      "entrada": null,
+      "pack_entrada": null
+     }
     },
     {
      "slug": "recogepelotas-para-el-putter",
@@ -1697,12 +2082,7 @@
      "gramos": 8.9,
      "tiempo": "19 min",
      "origen": null,
-     "ml": {
-      "pack": 10,
-      "precio": 26200,
-      "entrada": 13900,
-      "pack_entrada": 5
-     }
+     "ml": null
     },
     {
      "slug": "riel-de-golpe-para-el-putt",
@@ -1779,6 +2159,48 @@
      }
     },
     {
+     "slug": "soporte-para-guante-con-forma-de-mano",
+     "nombre": "Soporte para guante con forma de mano",
+     "precio": 7000,
+     "gramos": 34.0,
+     "tiempo": "1 h 03 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 14000,
+      "entrada": null,
+      "pack_entrada": null
+     }
+    },
+    {
+     "slug": "tee-calado-para-alfombra-x3",
+     "nombre": "Tee calado para alfombra y simulador x3",
+     "precio": 7000,
+     "gramos": 24.3,
+     "tiempo": "1 h 54 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 14000,
+      "entrada": null,
+      "pack_entrada": null
+     }
+    },
+    {
+     "slug": "tees-de-aletas-x10",
+     "nombre": "Tees de aletas x10",
+     "precio": 7000,
+     "gramos": 20.0,
+     "tiempo": "4 h 36 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 14000,
+      "entrada": null,
+      "pack_entrada": null
+     }
+    },
+    {
      "slug": "trofeo-de-golf",
      "nombre": "Trofeo de golf",
      "precio": 29100,
@@ -1802,8 +2224,50 @@
      "ml": {
       "pack": 3,
       "precio": 22400,
-      "entrada": 15700,
-      "pack_entrada": 2
+      "entrada": 7900,
+      "pack_entrada": 1
+     }
+    },
+    {
+     "slug": "valija-para-6-pelotas-de-golf",
+     "nombre": "Valija para 6 pelotas de golf",
+     "precio": 21700,
+     "gramos": 167.7,
+     "tiempo": "5 h 02 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 43400,
+      "entrada": null,
+      "pack_entrada": null
+     }
+    },
+    {
+     "slug": "varillas-de-alineacion-desmontables",
+     "nombre": "Varilla de alineación desmontable (tramos de 28, 28 y 22 cm)",
+     "precio": 7000,
+     "gramos": 26.4,
+     "tiempo": "0 h 54 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 14000,
+      "entrada": null,
+      "pack_entrada": null
+     }
+    },
+    {
+     "slug": "varillas-de-alineacion-hexagonales",
+     "nombre": "Varillas de alineación cortas (34 y 15 cm)",
+     "precio": 7000,
+     "gramos": 15.1,
+     "tiempo": "0 h 23 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 14000,
+      "entrada": null,
+      "pack_entrada": null
      }
     },
     {
@@ -1881,7 +2345,7 @@
    "disponible_mes": 0,
    "gastado_semana": 0,
    "disponible_semana": 0,
-   "proyeccion_mes": 43917,
+   "proyeccion_mes": 42008,
    "restante_pct": 0.0,
    "reels_con_voz": 1,
    "reels_registrados": 2,
@@ -1977,7 +2441,6 @@
  "medios_pedidos": [
   "contenido/grilla/2026-12-23.jpg",
   "contenido/media/destacadas/navidad.jpg",
-  "contenido/media/2026-12-21/historia-3.jpg",
   "contenido/media/2026-12-22/historia-1.jpg",
   "contenido/media/2026-12-22/post-1.jpg",
   "contenido/media/2026-12-22/post-2.jpg",
@@ -1996,6 +2459,8 @@
   "contenido/media/2026-12-23/historia-3.jpg",
   "contenido/media/2026-12-24/reel.mp4",
   "contenido/media/2026-12-25/reel.mp4",
-  "contenido/media/2026-12-26/reel.mp4"
+  "contenido/media/2026-12-26/reel.mp4",
+  "contenido/media/2026-12-27/reel.mp4",
+  "contenido/media/2026-12-28/reel.mp4"
  ]
 }
