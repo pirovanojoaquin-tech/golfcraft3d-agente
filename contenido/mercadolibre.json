@@ -3320,7 +3320,7 @@
     },
     "marcadores-de-green-x5": {
       "codigo": 58,
-      "estado": "propuesto",
+      "estado": "publicado",
       "pack": 1,
       "categoria": "MLA1358",
       "categoria_nombre": "Otros",
@@ -3368,7 +3368,11 @@
       ],
       "referencia": null,
       "envio_estimado": [],
-      "fecha": "2026-12-22"
+      "fecha": "2026-12-22",
+      "sha_fotos": "33d7a533ae5deed75e9b1ddcd956c6b232b3da93",
+      "item_id": "MLA2424681361",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-2424681361-marcadores-pelota-golf-x5-dibujos-green-regalo-golfista-_JM",
+      "status_ml": "paused"
     }
   }
 }
