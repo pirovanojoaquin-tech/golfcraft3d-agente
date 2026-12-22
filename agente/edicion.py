@@ -222,12 +222,12 @@ def filtro_ducking(musica, voz, salida, sfx=()):
     return f
 
 
-MUSICA_DB, VOZ_DB = -20.0, -16.5  # volumen medio al que se llevan la música y la voz antes de mezclar
+MUSICA_DB, VOZ_DB = -27.0, -16.5  # volumen medio antes de mezclar (música: -20 le pareció muy alta al dueño, 22/12/2026)
 
 
 def ganancia(archivo, objetivo):
     """dB a sumarle a `archivo` para que su volumen medio quede en `objetivo` (las pistas van de -16 a -35 dB).
-    Con música a -20 y voz a -16,5, el ducking deja la música ~13-14 dB debajo de la voz (medido el 17/12/2026)."""
+    Con el ducking la música baja más todavía mientras hablan."""
     r = subprocess.run(["ffmpeg", "-nostdin", "-hide_banner", "-i", str(archivo), "-af", "volumedetect", "-f", "null",
                         "-"], capture_output=True, text=True)
     m = re.search(r"mean_volume: (-?[\d.]+) dB", r.stderr)

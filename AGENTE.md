@@ -1076,8 +1076,8 @@ La combinación y la música quedan en la entrada del calendario (`edicion`, `mu
 reels en uso, `reel:` del plan acepta `atmosfera:` (si no, sale por la temporada). Los planos del producto llevan
 `mov: push_in` en el guion para que el paneo o el temblor nunca lo corten.
 
-**Audio:** la música y la voz se nivelan antes de mezclar (música -20 dB, voz -16,5 dB de volumen medio); cuando habla
-Carpi, la música baja sola (`sidechaincompress`, queda ~13-14 dB debajo de la voz, medido); fade-in y fade-out en los
+**Audio:** la música y la voz se nivelan antes de mezclar (música -27 dB, porque a -20 al dueño le pareció muy alta el 22/12/2026, voz -16,5 dB de volumen medio); cuando habla
+Carpi, la música baja sola (`sidechaincompress`, queda más de 15 dB debajo de la voz); fade-in y fade-out en los
 bordes; efectos de sonido (`sfx:` en el guion: `{archivo, en, vol}`) por debajo de la voz; y al final **loudnorm en
 2 pasadas** a **-14 LUFS integrado y -1 dBTP** (`python -m agente.edicion medir <mp4>` para comprobarlo).
 
