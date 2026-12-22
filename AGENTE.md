@@ -427,6 +427,11 @@ para conservar las que tiene: `db` con reglas de escritura solo para editores y 
    - **Modelos de terceros armados por nosotros (Colección 40):** compará siempre con la foto real del dueño
      (`python -m agente.control_fotos --comparar <slug> <foto> <salida.jpg>`): piezas en su lugar, medidas, colores.
      Recién ahí se anota `fotos_aprobadas: 'AAAA-MM-DD'` en `info.yaml`; sin eso no sale en la web.
+   - Los modelos con permiso se renderizan en el repo privado (`golfcraft3d-cerebro`, workflow `tomas-privadas.yml`:
+     `que=tomas` o `que=catalogo`), se revisan una por una y solo las imágenes pasan a este repo. Nunca el STL.
+   - `giro_estudio: 180` en `info.yaml` si las fotos de estudio salen de espaldas. `colores_cerrados: true` si las letras o
+     los dibujos son de un color fijo: solo se ofrecen los `colores` de la lista, porque en otros no se leen.
+   - Un reel usa las fotos de `productos/<slug>/fotos/`: si se rehacen las fotos, hay que rearmar el reel.
 7. **Las tomas salen de la ficha** (ver "Entender el producto antes de hacer nada"): cada toma de `info.yaml > tomas`
    es una de las `escenas` de la ficha y ninguna cae en sus `errores_a_evitar` (`en_uso.py` los muestra al renderizar
    y `planificar.py` avisa si falta la ficha o las tomas).
