@@ -1,9 +1,9 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-22 08:15",
+   "actualizado": "2026-12-22 15:01",
    "hoy": "2026-12-22",
-   "commit": "ca60cfd",
+   "commit": "623e4a4",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
@@ -147,9 +147,7 @@
      "nombre": "Marcadores de bola navideños x4",
      "estado": "publicado",
      "mascota": null
-    }
-   ],
-   "proximos": [
+    },
     {
      "id": "2026-12-22-historia-1",
      "fecha": "2026-12-22",
@@ -157,7 +155,7 @@
      "tipo": "STORY",
      "producto": "gorro-de-papa-noel-para-tu-pelota-de-golf",
      "nombre": "Gorro de Papá Noel para tu pelota de golf",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
     },
     {
@@ -167,9 +165,11 @@
      "tipo": "CAROUSEL",
      "producto": "gorro-de-papa-noel-para-tu-pelota-de-golf",
      "nombre": "Gorro de Papá Noel para tu pelota de golf",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
-    },
+    }
+   ],
+   "proximos": [
     {
      "id": "2026-12-22-historia-2",
      "fecha": "2026-12-22",
@@ -179,6 +179,16 @@
      "nombre": null,
      "estado": "pendiente",
      "mascota": null
+    },
+    {
+     "id": "2026-12-22-reel",
+     "fecha": "2026-12-22",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": null,
+     "nombre": null,
+     "estado": "pendiente",
+     "mascota": "carpi"
     },
     {
      "id": "2026-12-22-historia-3",
@@ -279,9 +289,34 @@
      "nombre": "Lapicero bolsa de golf clásica",
      "estado": "pendiente",
      "mascota": "carpi"
+    },
+    {
+     "id": "2026-12-29-reel",
+     "fecha": "2026-12-29",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": "maceta-pelota-de-golf",
+     "nombre": "Maceta pelota de golf",
+     "estado": "pendiente",
+     "mascota": "carpi"
     }
    ],
    "novedades": [
+    {
+     "fecha": "2026-12-22 13:01",
+     "tipo": "producto",
+     "texto": "Publicado en Mercado Libre: Gorro de Papá Noel para tu pelota de golf x1 a $14.000 (te quedan ~$8.454) · ver aviso"
+    },
+    {
+     "fecha": "2026-12-22 12:59",
+     "tipo": "producto",
+     "texto": "Estreno en Instagram y en la web: Gorro de Papá Noel para tu pelota de golf (Mercado Libre se publica solo enseguida)"
+    },
+    {
+     "fecha": "2026-12-22 12:38",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Varilla de alineación desmontable (tramos de 28, 28 y 22 cm) (tomas en uso corregidas)"
+    },
     {
      "fecha": "2026-12-22 08:05",
      "tipo": "ml",
@@ -416,21 +451,6 @@
      "fecha": "2026-12-22 02:44",
      "tipo": "producto",
      "texto": "Publicado en Mercado Libre: Marcador de gorra con contador de golpes x1 a $14.000 (te quedan ~$8.770) · ver aviso"
-    },
-    {
-     "fecha": "2026-12-22 02:41",
-     "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Contador de golpes de bolsillo x1 a $14.000 (te quedan ~$8.491) · ver aviso"
-    },
-    {
-     "fecha": "2026-12-22 02:39",
-     "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Hoyo de putt con banderín x1 a $28.200 (te quedan ~$13.485) · ver aviso"
-    },
-    {
-     "fecha": "2026-12-22 02:37",
-     "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Rampa de velocidad para putt x1 a $14.000 (te quedan ~$7.998) · ver aviso"
     }
    ],
    "fallas": [
@@ -481,7 +501,7 @@
     }
    ],
    "errores": [],
-   "programado_hasta": "2026-12-31"
+   "programado_hasta": "2027-01-01"
   },
   "contenido": {
    "grilla": {
@@ -490,56 +510,6 @@
     "url": "/_blob/b480d9f11451310aaaa336d1216ade16"
    },
    "proximos": [
-    {
-     "id": "2026-12-22-historia-1",
-     "fecha": "2026-12-22",
-     "hora": "10:00",
-     "tipo": "STORY",
-     "producto": "gorro-de-papa-noel-para-tu-pelota-de-golf",
-     "nombre": "Gorro de Papá Noel para tu pelota de golf",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-22/historia-1.jpg",
-       "url": "/_blob/203214b94eb858e9fb98e3333169aeee"
-      }
-     ],
-     "caption": ""
-    },
-    {
-     "id": "2026-12-22-post",
-     "fecha": "2026-12-22",
-     "hora": "12:30",
-     "tipo": "CAROUSEL",
-     "producto": "gorro-de-papa-noel-para-tu-pelota-de-golf",
-     "nombre": "Gorro de Papá Noel para tu pelota de golf",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-22/post-1.jpg",
-       "url": "/_blob/b7bd4d8b6921385a99db1b3b9ff18e4b"
-      },
-      {
-       "ruta": "contenido/media/2026-12-22/post-2.jpg",
-       "url": "/_blob/d69cb5469ecbc093ae6aa0ff8f8fbbd0"
-      },
-      {
-       "ruta": "contenido/media/2026-12-22/post-3.jpg",
-       "url": "/_blob/995458c94cc90a1be9a2ac4e331da1d4"
-      },
-      {
-       "ruta": "contenido/media/2026-12-22/post-4.jpg",
-       "url": "/_blob/ac9c7d6d65b09b55aff60263a22be66f"
-      },
-      {
-       "ruta": "contenido/media/2026-12-22/post-5.jpg",
-       "url": "/_blob/958815d7d9bdf9af5ff825a148c27903"
-      }
-     ],
-     "caption": "La pelota del hoyo en uno merece algo mejor que un cajón 🎅⛳\n\nGorrito de Papá Noel que se calza a presión en cualquier pelota de golf y la convierte en adorno para el árbol. Banda y pompón blancos, con argolla para colgar.\n\nIdeal para regalar con su pelota especial adentro. Diseño exclusivo GolfCraft3D.\n#navidad #regalogolf #hoyoenuno #diseñopropio\n#golf #golfargentina #impresion3d #golfcraft3d"
-    },
     {
      "id": "2026-12-22-historia-2",
      "fecha": "2026-12-22",
@@ -556,6 +526,23 @@
       }
      ],
      "caption": ""
+    },
+    {
+     "id": "2026-12-22-reel",
+     "fecha": "2026-12-22",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": null,
+     "nombre": null,
+     "estado": "pendiente",
+     "mascota": "carpi",
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-22/reel.mp4",
+       "url": null
+      }
+     ],
+     "caption": "¿Y el hándicap? Va bajando 🏌️\n\nTito le pega con todo y saca más pasto que pelotas. Carpi practica un rato todos los días, con calma: el plano del swing, el putt en el living, y el marcador y los tees siempre a mano.\n\n¿Vos sos más Tito o más Carpi? Contanos abajo 👇\n\nTodo lo que ves lo imprimimos en 3D en Argentina, en el color que quieras. Elegí el tuyo en la web: link en la bio.\n\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
     },
     {
      "id": "2026-12-22-historia-3",
@@ -742,6 +729,23 @@
       }
      ],
      "caption": "¿Tu escritorio es un caos de biromes? 🏌️\n\nEn la oficina las biromes desaparecen. Por eso tengo el lapicero bolsa de golf: cuatro compartimentos, como los separadores de una bolsa de verdad. Cada lápiz en su lugar, como cada palo. El swing se hace con calma.\n\nLapicero bolsa de golf clásica · Diseño original de BUZZ3D, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
+    },
+    {
+     "id": "2026-12-29-reel",
+     "fecha": "2026-12-29",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": "maceta-pelota-de-golf",
+     "nombre": "Maceta pelota de golf",
+     "estado": "pendiente",
+     "mascota": "carpi",
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-29/reel.mp4",
+       "url": null
+      }
+     ],
+     "caption": "Una pelota que no se pierde nunca 🏌️\n\nPerdí tantas pelotas en el lago... que a esta la puse a trabajar de maceta. Tiene los hoyuelos de verdad, una suculenta adentro, y no se me va a ningún lado. El swing se hace con calma.\n\nMaceta pelota de golf · Diseño original de Jake Bartlett, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
     }
    ],
    "destacadas": [
@@ -1226,7 +1230,7 @@
      "productos": 24
     }
    ],
-   "ml_publicados": 61
+   "ml_publicados": 62
   },
   "precios": {
    "produccion": {
@@ -1596,7 +1600,12 @@
      "gramos": 19.0,
      "tiempo": "53 min",
      "origen": "propio",
-     "ml": null
+     "ml": {
+      "pack": 1,
+      "precio": 14000,
+      "entrada": null,
+      "pack_entrada": null
+     }
     },
     {
      "slug": "guia-de-agarre-para-el-palo",
@@ -2441,13 +2450,8 @@
  "medios_pedidos": [
   "contenido/grilla/2026-12-23.jpg",
   "contenido/media/destacadas/navidad.jpg",
-  "contenido/media/2026-12-22/historia-1.jpg",
-  "contenido/media/2026-12-22/post-1.jpg",
-  "contenido/media/2026-12-22/post-2.jpg",
-  "contenido/media/2026-12-22/post-3.jpg",
-  "contenido/media/2026-12-22/post-4.jpg",
-  "contenido/media/2026-12-22/post-5.jpg",
   "contenido/media/2026-12-22/historia-2.jpg",
+  "contenido/media/2026-12-22/reel.mp4",
   "contenido/media/2026-12-22/historia-3.jpg",
   "contenido/media/2026-12-23/historia-1.jpg",
   "contenido/media/2026-12-23/post-1.jpg",
@@ -2461,6 +2465,7 @@
   "contenido/media/2026-12-25/reel.mp4",
   "contenido/media/2026-12-26/reel.mp4",
   "contenido/media/2026-12-27/reel.mp4",
-  "contenido/media/2026-12-28/reel.mp4"
+  "contenido/media/2026-12-28/reel.mp4",
+  "contenido/media/2026-12-29/reel.mp4"
  ]
 }
