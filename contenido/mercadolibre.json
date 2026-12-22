@@ -3488,7 +3488,7 @@
     },
     "varillas-de-alineacion-hexagonales": {
       "codigo": 61,
-      "estado": "propuesto",
+      "estado": "publicado",
       "pack": 1,
       "categoria": "MLA1358",
       "categoria_nombre": "Otros",
@@ -3536,7 +3536,11 @@
       ],
       "referencia": null,
       "envio_estimado": [],
-      "fecha": "2026-12-22"
+      "fecha": "2026-12-22",
+      "sha_fotos": "0802eeeb292a7b983c8338ba34fd392b8de6c2b3",
+      "item_id": "MLA2424708151",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-2424708151-varillas-alineacion-golf-cortas-34-y-15-cm-hexagonales-setup-_JM",
+      "status_ml": "paused"
     }
   }
 }
