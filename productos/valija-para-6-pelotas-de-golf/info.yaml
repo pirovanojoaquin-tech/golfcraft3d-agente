@@ -111,7 +111,7 @@ ig_permalink: https://www.instagram.com/p/DbKFVMhDbki/
 giro_dir: productos/valija-para-6-pelotas-de-golf/fotos/giro
 medidas_mm:
   largo: 160
-  ancho: 112
+  ancho: 118
   alto: 54
 colores_png:
 - negro
@@ -280,6 +280,6 @@ tomas:
   acentos:
   - ruta: disenos/valija-para-6-pelotas-de-golf/modelo-privado/broches-abierta.stl
     color: blanco
-en_preparacion: true
 ml_categoria: MLA1358
-giro_estudio: 180  # el modelo viene de espaldas a la cámara
+giro_estudio: 180
+fotos_aprobadas: '2026-12-22'
