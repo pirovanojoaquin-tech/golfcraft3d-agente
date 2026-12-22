@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 49,
+  "siguiente": 50,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -2815,6 +2815,58 @@
       "item_id": "MLA2424640233",
       "link": "http://articulo.mercadolibre.com.ar/MLA-2424640233-cesto-tacho-pelota-de-golf-grande-oficina-regalo-golfista-blanco-_JM",
       "status_ml": "paused"
+    },
+    "portautiles-pelota-de-golf": {
+      "codigo": 49,
+      "estado": "propuesto",
+      "pack": 1,
+      "categoria": "MLA388338",
+      "categoria_nombre": "Librería > Comercial y Oficina > Organización de Escritorio > Organizadores de Escritorio",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 29400,
+          "comision": 11050,
+          "envio": 0,
+          "filamento": 3737,
+          "ganancia": 14613
+        },
+        {
+          "pack": 2,
+          "precio": 58800,
+          "comision": 8820,
+          "envio": 0,
+          "filamento": 7473,
+          "ganancia": 42507
+        },
+        {
+          "pack": 3,
+          "precio": 83800,
+          "comision": 12570,
+          "envio": 0,
+          "filamento": 11210,
+          "ganancia": 60020
+        },
+        {
+          "pack": 5,
+          "precio": 132300,
+          "comision": 19845,
+          "envio": 0,
+          "filamento": 18683,
+          "ganancia": 93772
+        },
+        {
+          "pack": 10,
+          "precio": 249900,
+          "comision": 37485,
+          "envio": 0,
+          "filamento": 37366,
+          "ganancia": 175049
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2026-12-22"
     }
   }
 }
