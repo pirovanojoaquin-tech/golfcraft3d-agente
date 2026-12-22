@@ -56,7 +56,8 @@ def webp(origen, destino, ancho):
     im.putalpha(alfa)
     im.thumbnail((ancho, ancho), Image.LANCZOS)
     destino.parent.mkdir(parents=True, exist_ok=True)
-    im.save(destino, "WEBP", quality=82, method=6)
+    # method=5: misma calidad y peso que 6, unas 20 veces más rápido (con 6 la web tardaba 15 min en armarse)
+    im.save(destino, "WEBP", quality=82, method=5)
 
 
 def precio(plata):
@@ -159,7 +160,7 @@ def productos(salida, previa=False):
                               (foto.width + lado) // 2, (foto.height + lado) // 2))
             foto.thumbnail((720, 720), Image.LANCZOS)
             (salida / "img" / slug).mkdir(parents=True, exist_ok=True)
-            foto.save(salida / "img" / slug / "en-uso.webp", "WEBP", quality=80, method=6)
+            foto.save(salida / "img" / slug / "en-uso.webp", "WEBP", quality=80, method=5)
         en_ml = p.get("estado") == "publicado" and p.get("link")
         fila = next((x for x in p.get("calculo", []) if x["pack"] == p.get("pack")), None)
         nuevo = ultimo is not None and aprobados.get(slug) == ultimo
@@ -440,7 +441,7 @@ def extras(salida):
             im = Image.open(RAIZ / ruta)
             im.thumbnail((640, 640), Image.LANCZOS)
             (salida / "img" / "carpi").mkdir(parents=True, exist_ok=True)
-            im.save(salida / "img" / "carpi" / f"{nombre}.webp", "WEBP", quality=84, method=6)
+            im.save(salida / "img" / "carpi" / f"{nombre}.webp", "WEBP", quality=84, method=5)
     clave, t = temporada.actual()
     grande = next((p for p in promos_activas().get("activas", []) if p.get("tamanio") == "grande"), None)
     promo = None
