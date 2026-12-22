@@ -2035,7 +2035,7 @@
     },
     "puertas-de-putt-x3": {
       "codigo": 35,
-      "estado": "propuesto",
+      "estado": "publicado",
       "pack": 1,
       "categoria": "MLA1358",
       "categoria_nombre": "Otros",
@@ -2083,7 +2083,11 @@
       ],
       "referencia": null,
       "envio_estimado": [],
-      "fecha": "2026-12-22"
+      "fecha": "2026-12-22",
+      "sha_fotos": "5224b45dd309631202469b0b2ade253295b85134",
+      "item_id": "MLA4365280548",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-4365280548-puertas-putt-golf-x3-entrenamiento-precision-gate-alfombra-_JM",
+      "status_ml": "paused"
     }
   }
 }
