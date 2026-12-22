@@ -1,6 +1,7 @@
 nombre: Cesto pelota de golf grande
-descripcion: 'Cesto con textura de pelota de golf, en dos tamaños: compacto de 12 × 12 × 12 cm para el escritorio y grande
-  de 20 × 20 × 20 cm como tacho para la oficina o el cuarto. Diseño de un autor independiente, con su permiso.'
+descripcion: 'Cesto con textura de pelota de golf, en dos tamaños: compacto de 12
+  × 12 × 12 cm para el escritorio y grande de 20 × 20 × 20 cm como tacho para la oficina
+  o el cuarto. Diseño de un autor independiente, con su permiso.'
 personalizable: Color a elección (10 colores de PLA)
 precio: 55200
 gramos: 447.4
@@ -17,7 +18,8 @@ diseno: cesto-pelota-de-golf-grande
 autor: PENDIENTE
 autor_original: PENDIENTE
 titulo_original: PENDIENTE
-licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026;
+  autor y comprobante pendientes)
 mencion: Diseño de un autor independiente, con su permiso.
 sin_3d: true
 printables_id: null
@@ -27,7 +29,8 @@ piezas:
 - archivo: cesto.stl
   ruta: disenos/cesto-pelota-de-golf-grande/modelo-privado/cesto.stl
   gramos: 447.4
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 19 - Cesto de golf grande.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 19 - Cesto de golf grande.stl
 armado: Una sola pieza.
 escala: null
 reel: false
@@ -79,10 +82,326 @@ ig_permalink: https://www.instagram.com/p/DbUOVKZjRn9/
 giro_dir: null
 variante: Grande
 variante_de: cesto-pelota-de-golf
-en_preparacion: true
-ml_categoria: MLA121951  # Cestos de Residuos
+ml_categoria: MLA121951
 tomas:
-- {nombre: uso-1, escena: mesa, params: {textura: fondos/deck-madera.jpg, pared: '#1F2A44', luces: false, fstop: 4.0, props: [{tipo: pelota, pos: [70.0, 0.0, 150]}, {tipo: pelota, pos: [53.6, 45.0, 150]}, {tipo: pelota, pos: [12.2, 68.9, 150]}, {tipo: pelota, pos: [-35.0, 60.6, 150]}, {tipo: pelota, pos: [-65.8, 23.9, 150]}, {tipo: pelota, pos: [-65.8, -23.9, 150]}, {tipo: pelota, pos: [-35.0, -60.6, 150]}, {tipo: pelota, pos: [12.2, -68.9, 150]}, {tipo: pelota, pos: [53.6, -45.0, 150]}, {tipo: pelota, pos: [31, 0, 160]}, {tipo: pelota, pos: [-31, 0, 160]}, {tipo: pelota, pos: [0, 31, 160]}, {tipo: pelota, pos: [0, -31, 160]}, {tipo: pelota, pos: [0, 0, 188]}, {tipo: pelota, pos: [-160, -70]}, {tipo: pelota, pos: [150, -110]}], fondo_mm: 500}, color: blanco, angulo: 34, giro: 15, margen: 1.2}
-- {nombre: uso-2, escena: mesa, params: {textura: fondos/madera-clara.jpg, pared: '#3B5E4A', luces: false, fstop: 4.0, props: [{tipo: varilla, desde: [-60, 10, 6], hacia: [92, 30, 268], color: '#F2C200'}, {tipo: varilla, desde: [30, -40, 6], hacia: [-90, 14, 276], color: '#C62828'}, {tipo: pelota, pos: [150, -60]}, {tipo: pelota, pos: [175, 10]}], fondo_mm: 500}, color: negro, angulo: 16, giro: -20, margen: 1.25}
-- {nombre: uso-3, escena: mesa, params: {textura: fondos/hormigon-claro.jpg, pared: '#E6B8A2', luces: false, fstop: 4.0, props: [{tipo: pelota, pos: [70.0, 0.0, 155]}, {tipo: pelota, pos: [53.6, 45.0, 155]}, {tipo: pelota, pos: [12.2, 68.9, 155]}, {tipo: pelota, pos: [-35.0, 60.6, 155]}, {tipo: pelota, pos: [-65.8, 23.9, 155]}, {tipo: pelota, pos: [-65.8, -23.9, 155]}, {tipo: pelota, pos: [-35.0, -60.6, 155]}, {tipo: pelota, pos: [12.2, -68.9, 155]}, {tipo: pelota, pos: [53.6, -45.0, 155]}, {tipo: pelota, pos: [31, 0, 165]}, {tipo: pelota, pos: [-31, 0, 165]}, {tipo: pelota, pos: [0, 31, 165]}, {tipo: pelota, pos: [0, -31, 165]}, {tipo: pelota, pos: [0, 0, 193]}, {tipo: pelota, pos: [-150, -90]}], fondo_mm: 600}, color: rojo, angulo: 42, giro: 35, margen: 1.2}
-- {nombre: colores, escena: mesa, params: {textura: fondos/madera-oscura.jpg, pared: '#EFE6D8', luces: false, fstop: 4.0, props: [{tipo: pelota, pos: [70.0, 0.0, 150]}, {tipo: pelota, pos: [53.6, 45.0, 150]}, {tipo: pelota, pos: [12.2, 68.9, 150]}, {tipo: pelota, pos: [-35.0, 60.6, 150]}, {tipo: pelota, pos: [-65.8, 23.9, 150]}, {tipo: pelota, pos: [-65.8, -23.9, 150]}, {tipo: pelota, pos: [-35.0, -60.6, 150]}, {tipo: pelota, pos: [12.2, -68.9, 150]}, {tipo: pelota, pos: [53.6, -45.0, 150]}, {tipo: pelota, pos: [31, 0, 160]}, {tipo: pelota, pos: [-31, 0, 160]}, {tipo: pelota, pos: [0, 31, 160]}, {tipo: pelota, pos: [0, -31, 160]}, {tipo: pelota, pos: [0, 0, 188]}, {tipo: pelota, pos: [-160, -70]}], fondo_mm: 500}, colores: [blanco, negro, rojo], angulo: 32, giro: 15, margen: 1.2}
+- nombre: uso-1
+  escena: mesa
+  params:
+    textura: fondos/deck-madera.jpg
+    pared: '#1F2A44'
+    luces: false
+    fstop: 4.0
+    props:
+    - tipo: pelota
+      pos:
+      - 70.0
+      - 0.0
+      - 150
+    - tipo: pelota
+      pos:
+      - 53.6
+      - 45.0
+      - 150
+    - tipo: pelota
+      pos:
+      - 12.2
+      - 68.9
+      - 150
+    - tipo: pelota
+      pos:
+      - -35.0
+      - 60.6
+      - 150
+    - tipo: pelota
+      pos:
+      - -65.8
+      - 23.9
+      - 150
+    - tipo: pelota
+      pos:
+      - -65.8
+      - -23.9
+      - 150
+    - tipo: pelota
+      pos:
+      - -35.0
+      - -60.6
+      - 150
+    - tipo: pelota
+      pos:
+      - 12.2
+      - -68.9
+      - 150
+    - tipo: pelota
+      pos:
+      - 53.6
+      - -45.0
+      - 150
+    - tipo: pelota
+      pos:
+      - 31
+      - 0
+      - 160
+    - tipo: pelota
+      pos:
+      - -31
+      - 0
+      - 160
+    - tipo: pelota
+      pos:
+      - 0
+      - 31
+      - 160
+    - tipo: pelota
+      pos:
+      - 0
+      - -31
+      - 160
+    - tipo: pelota
+      pos:
+      - 0
+      - 0
+      - 188
+    - tipo: pelota
+      pos:
+      - -160
+      - -70
+    - tipo: pelota
+      pos:
+      - 150
+      - -110
+    fondo_mm: 500
+  color: blanco
+  angulo: 34
+  giro: 15
+  margen: 1.2
+- nombre: uso-2
+  escena: mesa
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#3B5E4A'
+    luces: false
+    fstop: 4.0
+    props:
+    - tipo: varilla
+      desde:
+      - -60
+      - 10
+      - 6
+      hacia:
+      - 92
+      - 30
+      - 268
+      color: '#F2C200'
+    - tipo: varilla
+      desde:
+      - 30
+      - -40
+      - 6
+      hacia:
+      - -90
+      - 14
+      - 276
+      color: '#C62828'
+    - tipo: pelota
+      pos:
+      - 150
+      - -60
+    - tipo: pelota
+      pos:
+      - 175
+      - 10
+    fondo_mm: 500
+  color: negro
+  angulo: 16
+  giro: -20
+  margen: 1.25
+- nombre: uso-3
+  escena: mesa
+  params:
+    textura: fondos/hormigon-claro.jpg
+    pared: '#E6B8A2'
+    luces: false
+    fstop: 4.0
+    props:
+    - tipo: pelota
+      pos:
+      - 70.0
+      - 0.0
+      - 155
+    - tipo: pelota
+      pos:
+      - 53.6
+      - 45.0
+      - 155
+    - tipo: pelota
+      pos:
+      - 12.2
+      - 68.9
+      - 155
+    - tipo: pelota
+      pos:
+      - -35.0
+      - 60.6
+      - 155
+    - tipo: pelota
+      pos:
+      - -65.8
+      - 23.9
+      - 155
+    - tipo: pelota
+      pos:
+      - -65.8
+      - -23.9
+      - 155
+    - tipo: pelota
+      pos:
+      - -35.0
+      - -60.6
+      - 155
+    - tipo: pelota
+      pos:
+      - 12.2
+      - -68.9
+      - 155
+    - tipo: pelota
+      pos:
+      - 53.6
+      - -45.0
+      - 155
+    - tipo: pelota
+      pos:
+      - 31
+      - 0
+      - 165
+    - tipo: pelota
+      pos:
+      - -31
+      - 0
+      - 165
+    - tipo: pelota
+      pos:
+      - 0
+      - 31
+      - 165
+    - tipo: pelota
+      pos:
+      - 0
+      - -31
+      - 165
+    - tipo: pelota
+      pos:
+      - 0
+      - 0
+      - 193
+    - tipo: pelota
+      pos:
+      - -150
+      - -90
+    fondo_mm: 600
+  color: rojo
+  angulo: 42
+  giro: 35
+  margen: 1.2
+- nombre: colores
+  escena: mesa
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#EFE6D8'
+    luces: false
+    fstop: 4.0
+    props:
+    - tipo: pelota
+      pos:
+      - 70.0
+      - 0.0
+      - 150
+    - tipo: pelota
+      pos:
+      - 53.6
+      - 45.0
+      - 150
+    - tipo: pelota
+      pos:
+      - 12.2
+      - 68.9
+      - 150
+    - tipo: pelota
+      pos:
+      - -35.0
+      - 60.6
+      - 150
+    - tipo: pelota
+      pos:
+      - -65.8
+      - 23.9
+      - 150
+    - tipo: pelota
+      pos:
+      - -65.8
+      - -23.9
+      - 150
+    - tipo: pelota
+      pos:
+      - -35.0
+      - -60.6
+      - 150
+    - tipo: pelota
+      pos:
+      - 12.2
+      - -68.9
+      - 150
+    - tipo: pelota
+      pos:
+      - 53.6
+      - -45.0
+      - 150
+    - tipo: pelota
+      pos:
+      - 31
+      - 0
+      - 160
+    - tipo: pelota
+      pos:
+      - -31
+      - 0
+      - 160
+    - tipo: pelota
+      pos:
+      - 0
+      - 31
+      - 160
+    - tipo: pelota
+      pos:
+      - 0
+      - -31
+      - 160
+    - tipo: pelota
+      pos:
+      - 0
+      - 0
+      - 188
+    - tipo: pelota
+      pos:
+      - -160
+      - -70
+    fondo_mm: 500
+  colores:
+  - blanco
+  - negro
+  - rojo
+  angulo: 32
+  giro: 15
+  margen: 1.2
+medidas_mm:
+  largo: 198
+  ancho: 198
+  alto: 197
+colores_png:
+- blanco
+- negro
+- rojo
+- azul
+- verde
+- amarillo
+fotos_aprobadas: '2026-12-22'

@@ -1,7 +1,8 @@
 nombre: Pelota de golf articulada
-descripcion: 'Figura de 10 cm: una pelota de golf con brazos y piernas articulados, que se sienta en el borde de un estante
-  o el escritorio. Se imprime en una sola pieza, con las articulaciones móviles. Diseño de un autor independiente, con
-  su permiso.'
+descripcion: 'Figura de 10 cm: una pelota de golf con brazos y piernas articulados,
+  que se sienta en el borde de un estante o el escritorio. Se imprime en una sola
+  pieza, con las articulaciones móviles. Diseño de un autor independiente, con su
+  permiso.'
 personalizable: Color a elección (10 colores de PLA)
 precio: 7000
 gramos: 19.8
@@ -18,7 +19,8 @@ diseno: pelota-de-golf-articulada
 autor: PENDIENTE
 autor_original: PENDIENTE
 titulo_original: PENDIENTE
-licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026;
+  autor y comprobante pendientes)
 mencion: Diseño de un autor independiente, con su permiso.
 sin_3d: true
 printables_id: null
@@ -28,7 +30,8 @@ piezas:
 - archivo: pelota.stl
   ruta: disenos/pelota-de-golf-articulada/modelo-privado/pelota.stl
   gramos: 19.8
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 40 - Pelota articulada.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 40 - Pelota articulada.stl
 armado: Una sola pieza.
 escala: null
 reel: false
@@ -78,10 +81,102 @@ estreno_desde: '2027-01-04'
 orden_estreno: 32
 ig_permalink: https://www.instagram.com/p/DbMbyxljZEw/
 giro_dir: null
-en_preparacion: true
-ml_categoria: MLA455181  # Figuras Decorativas > Otros
+ml_categoria: MLA455181
 tomas:
-- {nombre: uso-1, escena: mesa, params: {textura: fondos/madera-clara.jpg, pared: '#3B5E4A', luces: false, fstop: 8.0, props: [{tipo: pelota, pos: [56, 52]}]}, color: blanco, angulo: 22, giro: 22, margen: 1.05}
-- {nombre: uso-2, escena: mesa, params: {textura: fondos/madera-oscura.jpg, pared: '#E6B8A2', luces: false, fstop: 8.0, props: [{tipo: pelota, pos: [-58, 52]}, {tipo: tee, desde: [60.0, -35.0, 5.0], hacia: [92.0, 10.0, 5.0]}]}, color: amarillo, angulo: 16, giro: -30, margen: 1.05}
-- {nombre: uso-3, escena: mesa, params: {textura: fondos/terrazo-claro.jpg, pared: '#1F2A44', luces: false, fstop: 9.0, props: [{tipo: pelota, pos: [55, 50]}, {tipo: tee, desde: [-92.0, -10.0, 5.0], hacia: [-68.0, -55.0, 5.0]}]}, color: rojo, angulo: 40, giro: 10, margen: 1.05}
-- {nombre: colores, escena: mesa, params: {textura: fondos/madera-clara.jpg, pared: '#1F2A44', luces: false, fstop: 8.0, props: [{tipo: pelota, pos: [56, 52]}]}, colores: [blanco, amarillo, rojo], angulo: 26, giro: 22, margen: 1.05}
+- nombre: uso-1
+  escena: mesa
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#3B5E4A'
+    luces: false
+    fstop: 8.0
+    props:
+    - tipo: pelota
+      pos:
+      - 56
+      - 52
+  color: blanco
+  angulo: 22
+  giro: 22
+  margen: 1.05
+- nombre: uso-2
+  escena: mesa
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#E6B8A2'
+    luces: false
+    fstop: 8.0
+    props:
+    - tipo: pelota
+      pos:
+      - -58
+      - 52
+    - tipo: tee
+      desde:
+      - 60.0
+      - -35.0
+      - 5.0
+      hacia:
+      - 92.0
+      - 10.0
+      - 5.0
+  color: amarillo
+  angulo: 16
+  giro: -30
+  margen: 1.05
+- nombre: uso-3
+  escena: mesa
+  params:
+    textura: fondos/terrazo-claro.jpg
+    pared: '#1F2A44'
+    luces: false
+    fstop: 9.0
+    props:
+    - tipo: pelota
+      pos:
+      - 55
+      - 50
+    - tipo: tee
+      desde:
+      - -92.0
+      - -10.0
+      - 5.0
+      hacia:
+      - -68.0
+      - -55.0
+      - 5.0
+  color: rojo
+  angulo: 40
+  giro: 10
+  margen: 1.05
+- nombre: colores
+  escena: mesa
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#1F2A44'
+    luces: false
+    fstop: 8.0
+    props:
+    - tipo: pelota
+      pos:
+      - 56
+      - 52
+  colores:
+  - blanco
+  - amarillo
+  - rojo
+  angulo: 26
+  giro: 22
+  margen: 1.05
+medidas_mm:
+  largo: 81
+  ancho: 80
+  alto: 38
+colores_png:
+- blanco
+- amarillo
+- rojo
+- negro
+- azul
+- verde
+fotos_aprobadas: '2026-12-22'

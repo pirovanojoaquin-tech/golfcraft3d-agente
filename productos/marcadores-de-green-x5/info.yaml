@@ -1,7 +1,8 @@
 nombre: Marcadores de green con dibujos x5
-descripcion: 'Juego de 5 marcadores de bola de 3 cm con dibujos de golf en relieve: palos cruzados, bandera, pelota, golfista
-  y bolsa. Cada uno con su dibujo, para repartir entre amigos o tener de repuesto. Diseño de un autor independiente, con su
-  permiso.'
+descripcion: 'Juego de 5 marcadores de bola de 3 cm con dibujos de golf en relieve:
+  palos cruzados, bandera, pelota, golfista y bolsa. Cada uno con su dibujo, para
+  repartir entre amigos o tener de repuesto. Diseño de un autor independiente, con
+  su permiso.'
 personalizable: Color de base a elección (10 colores de PLA), con el dibujo en negro
 precio: 7000
 gramos: 8.8
@@ -18,7 +19,8 @@ diseno: marcadores-de-green-x5
 autor: PENDIENTE
 autor_original: PENDIENTE
 titulo_original: PENDIENTE
-licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026;
+  autor y comprobante pendientes)
 mencion: Diseño de un autor independiente, con su permiso.
 sin_3d: true
 printables_id: null
@@ -28,28 +30,28 @@ piezas:
 - archivo: motivo-1.stl
   ruta: disenos/marcadores-de-green-x5/modelo-privado/vista.stl
   gramos: 1.8
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 31 - Marcadores de green/01 - Motivo
-    1.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 31 - Marcadores de green/01 - Motivo 1.stl
 - archivo: motivo-2.stl
   ruta: disenos/marcadores-de-green-x5/modelo-privado/motivo-2.stl
   gramos: 1.7
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 31 - Marcadores de green/02 - Motivo
-    2.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 31 - Marcadores de green/02 - Motivo 2.stl
 - archivo: motivo-3.stl
   ruta: disenos/marcadores-de-green-x5/modelo-privado/motivo-3.stl
   gramos: 1.8
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 31 - Marcadores de green/03 - Motivo
-    3.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 31 - Marcadores de green/03 - Motivo 3.stl
 - archivo: motivo-4.stl
   ruta: disenos/marcadores-de-green-x5/modelo-privado/motivo-4.stl
   gramos: 1.8
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 31 - Marcadores de green/04 - Motivo
-    4.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 31 - Marcadores de green/04 - Motivo 4.stl
 - archivo: motivo-5.stl
   ruta: disenos/marcadores-de-green-x5/modelo-privado/motivo-5.stl
   gramos: 1.7
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 31 - Marcadores de green/05 - Motivo
-    5.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 31 - Marcadores de green/05 - Motivo 5.stl
 - archivo: dibujos.stl
   ruta: disenos/marcadores-de-green-x5/modelo-privado/dibujos-vista.stl
   gramos: 0
@@ -103,7 +105,6 @@ orden_estreno: 24
 ig_permalink: https://www.instagram.com/p/DbMaNPhDTe-/
 giro_dir: null
 modelo_vista: disenos/marcadores-de-green-x5/modelo-privado/vista.stl
-en_preparacion: true
 ml_categoria: MLA1358
 tomas:
 - nombre: uso-1
@@ -168,8 +169,24 @@ tomas:
     luces: false
     fstop: 10.0
     props: []
-piezas_nota: 'vista.stl = las 5 bases (hasta 2,5 mm); dibujos-vista.stl = los relieves (0,4 mm) en negro: cambio de filamento
-  en la capa de 2,5 mm. Gramos ya contados en cada motivo.'
-medidas_unidad: {largo: 30, ancho: 30, alto: 3}
-paquete_mm: {largo: 60, ancho: 35, alto: 10}  # como viaja: apilado o desarmado
-colores_cerrados: true  # letras o dibujos de color fijo: no ofrecer otros colores (no se leen)
+piezas_nota: 'vista.stl = las 5 bases (hasta 2,5 mm); dibujos-vista.stl = los relieves
+  (0,4 mm) en negro: cambio de filamento en la capa de 2,5 mm. Gramos ya contados
+  en cada motivo.'
+medidas_unidad:
+  largo: 30
+  ancho: 30
+  alto: 3
+paquete_mm:
+  largo: 60
+  ancho: 35
+  alto: 10
+colores_cerrados: true
+medidas_mm:
+  largo: 84
+  ancho: 70
+  alto: 3
+colores_png:
+- blanco
+- amarillo
+- rojo
+fotos_aprobadas: '2026-12-22'

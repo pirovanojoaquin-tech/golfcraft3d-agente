@@ -1,6 +1,7 @@
 nombre: Tee calado para alfombra y simulador x3
-descripcion: Pack de 3 tees de 4,5 cm, calados y sin punta, que se apoyan sobre el pasto sintético, la alfombra del driving
-  o el simulador para dejar la bola a la altura del drive. Diseño de un autor independiente, con su permiso.
+descripcion: Pack de 3 tees de 4,5 cm, calados y sin punta, que se apoyan sobre el
+  pasto sintético, la alfombra del driving o el simulador para dejar la bola a la
+  altura del drive. Diseño de un autor independiente, con su permiso.
 personalizable: Color a elección (10 colores de PLA)
 precio: 7000
 gramos: 24.3
@@ -17,7 +18,8 @@ diseno: tee-calado-para-alfombra-x3
 autor: PENDIENTE
 autor_original: PENDIENTE
 titulo_original: PENDIENTE
-licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026;
+  autor y comprobante pendientes)
 mencion: Diseño de un autor independiente, con su permiso.
 sin_3d: true
 printables_id: null
@@ -27,12 +29,14 @@ piezas:
 - archivo: tee.stl
   ruta: disenos/tee-calado-para-alfombra-x3/modelo-privado/vista.stl
   gramos: 24.3
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 29 - Tee calado para simulador.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 29 - Tee calado para simulador.stl
 armado: 3 tees iguales.
 escala: null
 reel: false
 ml_titulo: Tee Golf Simulador Alfombra Pasto Sintetico Base X3
-problema: En el simulador o la alfombra el tee común no se clava y no podés practicar con el driver.
+problema: En el simulador o la alfombra el tee común no se clava y no podés practicar
+  con el driver.
 palabra: SIMULADOR
 categoria: entrenamiento
 ficha:
@@ -79,12 +83,129 @@ orden_estreno: 23
 ig_permalink: https://www.instagram.com/p/DbMsqjUjW0i/
 giro_dir: null
 modelo_vista: disenos/tee-calado-para-alfombra-x3/modelo-privado/vista.stl
-en_preparacion: true
-ml_categoria: MLA412580  # Golf > Tees
+ml_categoria: MLA412580
 tomas:
-- {nombre: uso-1, escena: alfombra, modelo: disenos/tee-calado-para-alfombra-x3/modelo-privado/tee.stl, params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_alfombra_mm: 1500, putter: [-150, -25], pelotas_sueltas: [], fstop: 4.0, piso: fondos/hormigon-claro.jpg, props: [{tipo: pelota, pos: [0, 0, 44.1]}], encuadre_mm: [0, 0, 45, 95, 95, 105]}, color: rojo, angulo: 16, giro: 15, margen: 1.05}
-- {nombre: uso-2, escena: alfombra, params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_alfombra_mm: 1500, putter: false, pelotas_sueltas: [[55, 75]], fstop: 6.0, piso: fondos/madera-clara.jpg, props: [{tipo: pelota, pos: [-2.5, 22.5, 44.1]}]}, color: amarillo, angulo: 30, giro: -18, margen: 1.0}
-- {nombre: uso-3, escena: alfombra, modelo: disenos/tee-calado-para-alfombra-x3/modelo-privado/tee.stl, params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_alfombra_mm: 1500, putter: false, pelotas_sueltas: [[-85, 45]], fstop: 3.0, piso: fondos/deck-madera.jpg, props: [{tipo: pelota, pos: [0, 0, 44.1]}], encuadre_mm: [0, 0, 42, 80, 80, 90], desplazar: [0.2, 0.15]}, color: blanco, angulo: 26, giro: 35, margen: 1.1}
-- {nombre: colores, escena: alfombra, params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_alfombra_mm: 1500, putter: false, pelotas_sueltas: [], fstop: 6.0, piso: fondos/hormigon-claro.jpg, props: [{tipo: pelota, pos: [-2.5, 22.5, 44.1]}]}, colores: [rojo, amarillo, blanco], angulo: 26, giro: -10, margen: 1.0}
-medidas_unidad: {largo: 41, ancho: 41, alto: 45}
-paquete_mm: {largo: 90, ancho: 45, alto: 90}  # como viaja: apilado o desarmado
+- nombre: uso-1
+  escena: alfombra
+  modelo: disenos/tee-calado-para-alfombra-x3/modelo-privado/tee.stl
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_alfombra_mm: 1500
+    putter:
+    - -150
+    - -25
+    pelotas_sueltas: []
+    fstop: 4.0
+    piso: fondos/hormigon-claro.jpg
+    props:
+    - tipo: pelota
+      pos:
+      - 0
+      - 0
+      - 44.1
+    encuadre_mm:
+    - 0
+    - 0
+    - 45
+    - 95
+    - 95
+    - 105
+  color: rojo
+  angulo: 16
+  giro: 15
+  margen: 1.05
+- nombre: uso-2
+  escena: alfombra
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_alfombra_mm: 1500
+    putter: false
+    pelotas_sueltas:
+    - - 55
+      - 75
+    fstop: 6.0
+    piso: fondos/madera-clara.jpg
+    props:
+    - tipo: pelota
+      pos:
+      - -2.5
+      - 22.5
+      - 44.1
+  color: amarillo
+  angulo: 30
+  giro: -18
+  margen: 1.0
+- nombre: uso-3
+  escena: alfombra
+  modelo: disenos/tee-calado-para-alfombra-x3/modelo-privado/tee.stl
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_alfombra_mm: 1500
+    putter: false
+    pelotas_sueltas:
+    - - -85
+      - 45
+    fstop: 3.0
+    piso: fondos/deck-madera.jpg
+    props:
+    - tipo: pelota
+      pos:
+      - 0
+      - 0
+      - 44.1
+    encuadre_mm:
+    - 0
+    - 0
+    - 42
+    - 80
+    - 80
+    - 90
+    desplazar:
+    - 0.2
+    - 0.15
+  color: blanco
+  angulo: 26
+  giro: 35
+  margen: 1.1
+- nombre: colores
+  escena: alfombra
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_alfombra_mm: 1500
+    putter: false
+    pelotas_sueltas: []
+    fstop: 6.0
+    piso: fondos/hormigon-claro.jpg
+    props:
+    - tipo: pelota
+      pos:
+      - -2.5
+      - 22.5
+      - 44.1
+  colores:
+  - rojo
+  - amarillo
+  - blanco
+  angulo: 26
+  giro: -10
+  margen: 1.0
+medidas_unidad:
+  largo: 41
+  ancho: 41
+  alto: 45
+paquete_mm:
+  largo: 90
+  ancho: 45
+  alto: 90
+medidas_mm:
+  largo: 176
+  ancho: 86
+  alto: 45
+colores_png:
+- rojo
+- amarillo
+- blanco
+- negro
+- azul
+- verde
+fotos_aprobadas: '2026-12-22'

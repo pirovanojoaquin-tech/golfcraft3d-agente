@@ -1,6 +1,7 @@
 nombre: Portaútiles pelota de golf abierto
-descripcion: 'Portaútiles de 12,7 cm con textura de pelota de golf y la boca abierta: entran tijeras, reglas, resaltadores
-  y lápices. Alto y profundo, para que no se vuelque nada. Diseño de un autor independiente, con su permiso.'
+descripcion: 'Portaútiles de 12,7 cm con textura de pelota de golf y la boca abierta:
+  entran tijeras, reglas, resaltadores y lápices. Alto y profundo, para que no se
+  vuelque nada. Diseño de un autor independiente, con su permiso.'
 personalizable: Color a elección (10 colores de PLA)
 precio: 14700
 gramos: 109.9
@@ -17,7 +18,8 @@ diseno: portautiles-pelota-de-golf
 autor: PENDIENTE
 autor_original: PENDIENTE
 titulo_original: PENDIENTE
-licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026;
+  autor y comprobante pendientes)
 mencion: Diseño de un autor independiente, con su permiso.
 sin_3d: true
 printables_id: null
@@ -27,7 +29,8 @@ piezas:
 - archivo: portautiles.stl
   ruta: disenos/portautiles-pelota-de-golf/modelo-privado/portautiles.stl
   gramos: 109.9
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 39 - Cuenco portalápices de golf.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 39 - Cuenco portalápices de golf.stl
 armado: Una sola pieza.
 escala: null
 reel: false
@@ -77,10 +80,247 @@ estreno_desde: '2027-01-04'
 orden_estreno: 26
 ig_permalink: https://www.instagram.com/p/DbMctxSjZql/
 giro_dir: null
-en_preparacion: true
-ml_categoria: MLA388338  # Organizadores de Escritorio
+ml_categoria: MLA388338
 tomas:
-- {nombre: uso-1, escena: mesa, params: {textura: fondos/madera-oscura.jpg, pared: '#1E3A2C', luces: false, fstop: 3.5, props: [{tipo: lapiz, desde: [-22.0, 0.0, 10.0], hacia: [52.0, 8.0, 142.0], color: '#E8B417'}, {tipo: lapiz, desde: [18.0, -14.0, 10.0], hacia: [-36.0, 20.0, 140.0], color: '#C62828'}, {tipo: birome, desde: [-4.0, 22.0, 3.0], hacia: [16.0, -34.0, 138.0], color: '#1E4FBF'}, {tipo: lapiz, desde: [22.0, 14.0, 10.0], hacia: [-30.0, -32.0, 134.0], color: '#222222'}, {tipo: pelota, pos: [-105, -30]}]}, color: blanco, angulo: 26, giro: 15, margen: 1.25}
-- {nombre: uso-2, escena: mesa, params: {textura: fondos/madera-clara.jpg, pared: '#B5563C', luces: false, fstop: 3.5, props: [{tipo: lapiz, desde: [-22.0, 0.0, 10.0], hacia: [52.0, 8.0, 142.0], color: '#E8B417'}, {tipo: birome, desde: [-4.0, 22.0, 3.0], hacia: [16.0, -34.0, 138.0], color: '#1E4FBF'}, {tipo: fibron, desde: [18, -12, 4], hacia: [-32, 16, 132], color: '#C62828'}, {tipo: pelota, pos: [100, -35]}, {tipo: tee, desde: [-110.0, -60.0, 5.0], hacia: [-62.0, -78.0, 5.0]}]}, color: negro, angulo: 17, giro: -25, margen: 1.3}
-- {nombre: uso-3, escena: mesa, params: {textura: fondos/terrazo-claro.jpg, pared: '#1F2A44', luces: false, fstop: 3.5, props: [{tipo: lapiz, desde: [-22.0, 0.0, 10.0], hacia: [52.0, 8.0, 142.0], color: '#E8B417'}, {tipo: lapiz, desde: [18.0, -14.0, 10.0], hacia: [-36.0, 20.0, 140.0], color: '#C62828'}, {tipo: birome, desde: [-4.0, 22.0, 3.0], hacia: [16.0, -34.0, 138.0], color: '#1E4FBF'}, {tipo: lapiz, desde: [22.0, 14.0, 10.0], hacia: [-30.0, -32.0, 134.0], color: '#222222'}, {tipo: pelota, pos: [98, 30]}, {tipo: pelota, pos: [118, -22]}]}, color: rojo, angulo: 42, giro: 30, margen: 1.25}
-- {nombre: colores, escena: mesa, params: {textura: fondos/madera-oscura.jpg, pared: '#EFE6D8', luces: false, fstop: 3.5, props: [{tipo: lapiz, desde: [-22.0, 0.0, 10.0], hacia: [52.0, 8.0, 142.0], color: '#E8B417'}, {tipo: lapiz, desde: [18.0, -14.0, 10.0], hacia: [-36.0, 20.0, 140.0], color: '#C62828'}, {tipo: birome, desde: [-4.0, 22.0, 3.0], hacia: [16.0, -34.0, 138.0], color: '#1E4FBF'}, {tipo: lapiz, desde: [22.0, 14.0, 10.0], hacia: [-30.0, -32.0, 134.0], color: '#222222'}, {tipo: pelota, pos: [-105, -30]}]}, colores: [blanco, negro, rojo], angulo: 26, giro: 15, margen: 1.25}
+- nombre: uso-1
+  escena: mesa
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#1E3A2C'
+    luces: false
+    fstop: 3.5
+    props:
+    - tipo: lapiz
+      desde:
+      - -22.0
+      - 0.0
+      - 10.0
+      hacia:
+      - 52.0
+      - 8.0
+      - 142.0
+      color: '#E8B417'
+    - tipo: lapiz
+      desde:
+      - 18.0
+      - -14.0
+      - 10.0
+      hacia:
+      - -36.0
+      - 20.0
+      - 140.0
+      color: '#C62828'
+    - tipo: birome
+      desde:
+      - -4.0
+      - 22.0
+      - 3.0
+      hacia:
+      - 16.0
+      - -34.0
+      - 138.0
+      color: '#1E4FBF'
+    - tipo: lapiz
+      desde:
+      - 22.0
+      - 14.0
+      - 10.0
+      hacia:
+      - -30.0
+      - -32.0
+      - 134.0
+      color: '#222222'
+    - tipo: pelota
+      pos:
+      - -105
+      - -30
+  color: blanco
+  angulo: 26
+  giro: 15
+  margen: 1.25
+- nombre: uso-2
+  escena: mesa
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#B5563C'
+    luces: false
+    fstop: 3.5
+    props:
+    - tipo: lapiz
+      desde:
+      - -22.0
+      - 0.0
+      - 10.0
+      hacia:
+      - 52.0
+      - 8.0
+      - 142.0
+      color: '#E8B417'
+    - tipo: birome
+      desde:
+      - -4.0
+      - 22.0
+      - 3.0
+      hacia:
+      - 16.0
+      - -34.0
+      - 138.0
+      color: '#1E4FBF'
+    - tipo: fibron
+      desde:
+      - 18
+      - -12
+      - 4
+      hacia:
+      - -32
+      - 16
+      - 132
+      color: '#C62828'
+    - tipo: pelota
+      pos:
+      - 100
+      - -35
+    - tipo: tee
+      desde:
+      - -110.0
+      - -60.0
+      - 5.0
+      hacia:
+      - -62.0
+      - -78.0
+      - 5.0
+  color: negro
+  angulo: 17
+  giro: -25
+  margen: 1.3
+- nombre: uso-3
+  escena: mesa
+  params:
+    textura: fondos/terrazo-claro.jpg
+    pared: '#1F2A44'
+    luces: false
+    fstop: 3.5
+    props:
+    - tipo: lapiz
+      desde:
+      - -22.0
+      - 0.0
+      - 10.0
+      hacia:
+      - 52.0
+      - 8.0
+      - 142.0
+      color: '#E8B417'
+    - tipo: lapiz
+      desde:
+      - 18.0
+      - -14.0
+      - 10.0
+      hacia:
+      - -36.0
+      - 20.0
+      - 140.0
+      color: '#C62828'
+    - tipo: birome
+      desde:
+      - -4.0
+      - 22.0
+      - 3.0
+      hacia:
+      - 16.0
+      - -34.0
+      - 138.0
+      color: '#1E4FBF'
+    - tipo: lapiz
+      desde:
+      - 22.0
+      - 14.0
+      - 10.0
+      hacia:
+      - -30.0
+      - -32.0
+      - 134.0
+      color: '#222222'
+    - tipo: pelota
+      pos:
+      - 98
+      - 30
+    - tipo: pelota
+      pos:
+      - 118
+      - -22
+  color: rojo
+  angulo: 42
+  giro: 30
+  margen: 1.25
+- nombre: colores
+  escena: mesa
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#EFE6D8'
+    luces: false
+    fstop: 3.5
+    props:
+    - tipo: lapiz
+      desde:
+      - -22.0
+      - 0.0
+      - 10.0
+      hacia:
+      - 52.0
+      - 8.0
+      - 142.0
+      color: '#E8B417'
+    - tipo: lapiz
+      desde:
+      - 18.0
+      - -14.0
+      - 10.0
+      hacia:
+      - -36.0
+      - 20.0
+      - 140.0
+      color: '#C62828'
+    - tipo: birome
+      desde:
+      - -4.0
+      - 22.0
+      - 3.0
+      hacia:
+      - 16.0
+      - -34.0
+      - 138.0
+      color: '#1E4FBF'
+    - tipo: lapiz
+      desde:
+      - 22.0
+      - 14.0
+      - 10.0
+      hacia:
+      - -30.0
+      - -32.0
+      - 134.0
+      color: '#222222'
+    - tipo: pelota
+      pos:
+      - -105
+      - -30
+  colores:
+  - blanco
+  - negro
+  - rojo
+  angulo: 26
+  giro: 15
+  margen: 1.25
+medidas_mm:
+  largo: 128
+  ancho: 127
+  alto: 79
+colores_png:
+- blanco
+- negro
+- rojo
+- azul
+- verde
+- amarillo
+fotos_aprobadas: '2026-12-22'

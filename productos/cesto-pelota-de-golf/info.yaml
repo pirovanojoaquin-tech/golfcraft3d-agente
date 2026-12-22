@@ -1,6 +1,7 @@
 nombre: Cesto pelota de golf
-descripcion: 'Cesto con textura de pelota de golf, en dos tamaños: compacto de 12 × 12 × 12 cm para el escritorio y grande
-  de 20 × 20 × 20 cm como tacho para la oficina o el cuarto. Diseño de un autor independiente, con su permiso.'
+descripcion: 'Cesto con textura de pelota de golf, en dos tamaños: compacto de 12
+  × 12 × 12 cm para el escritorio y grande de 20 × 20 × 20 cm como tacho para la oficina
+  o el cuarto. Diseño de un autor independiente, con su permiso.'
 personalizable: Color a elección (10 colores de PLA)
 precio: 16400
 gramos: 124.0
@@ -17,7 +18,8 @@ diseno: cesto-pelota-de-golf
 autor: PENDIENTE
 autor_original: PENDIENTE
 titulo_original: PENDIENTE
-licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026;
+  autor y comprobante pendientes)
 mencion: Diseño de un autor independiente, con su permiso.
 sin_3d: true
 printables_id: null
@@ -27,7 +29,8 @@ piezas:
 - archivo: cesto.stl
   ruta: disenos/cesto-pelota-de-golf/modelo-privado/cesto.stl
   gramos: 124.0
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 18 - Cesto de golf compacto.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 18 - Cesto de golf compacto.stl
 armado: Una sola pieza.
 escala: null
 reel: false
@@ -37,7 +40,8 @@ palabra: CESTO
 categoria: decoracion
 ficha:
   que_es: Un cesto con forma de pelota de golf (hoyuelos), en dos tamaños.
-  para_que_sirve: Juntar papeles o cosas en el escritorio, la oficina o el cuarto, con un detalle golfero.
+  para_que_sirve: Juntar papeles o cosas en el escritorio, la oficina o el cuarto,
+    con un detalle golfero.
   como_se_usa:
   - Se apoya en el escritorio (compacto) o en el piso (grande).
   - Se usa como tacho o para guardar cosas.
@@ -78,10 +82,232 @@ orden_estreno: 27
 ig_permalink: https://www.instagram.com/p/DbUOVKZjRn9/
 giro_dir: null
 variante: Compacto
-en_preparacion: true
-ml_categoria: MLA388338  # Organizadores de Escritorio
+ml_categoria: MLA388338
 tomas:
-- {nombre: uso-1, escena: mesa, params: {textura: fondos/madera-oscura.jpg, pared: '#1E3A2C', luces: false, fstop: 3.5, props: [{tipo: lapiz, desde: [-22.0, 0.0, 10.0], hacia: [44.0, 12.0, 172.0], color: '#E8B417'}, {tipo: lapiz, desde: [15.0, -20.0, 10.0], hacia: [-34.0, 22.0, 168.0], color: '#C62828'}, {tipo: birome, desde: [-5.0, 28.0, 3.0], hacia: [12.0, -44.0, 166.0], color: '#1E4FBF'}, {tipo: lapiz, desde: [24.0, 10.0, 10.0], hacia: [-20.0, -36.0, 160.0], color: '#222222'}, {tipo: pelota, pos: [-105, -35]}, {tipo: pelota, pos: [98, -55]}]}, color: blanco, angulo: 24, giro: 18, margen: 1.3}
-- {nombre: uso-2, escena: mesa, params: {textura: fondos/madera-clara.jpg, pared: '#B5563C', luces: false, fstop: 3.5, props: [{tipo: pelota, pos: [31, 0, 80]}, {tipo: pelota, pos: [-31, 0, 80]}, {tipo: pelota, pos: [0, 31, 80]}, {tipo: pelota, pos: [0, -31, 80]}, {tipo: pelota, pos: [0, 0, 108]}, {tipo: pelota, pos: [108, -30]}, {tipo: tee, desde: [-120.0, -55.0, 5.0], hacia: [-75.0, -80.0, 5.0]}]}, color: negro, angulo: 36, giro: -22, margen: 1.25}
-- {nombre: uso-3, escena: mesa, params: {textura: fondos/terrazo-claro.jpg, pared: '#1F2A44', luces: false, fstop: 3.0, props: [{tipo: lapiz, desde: [-22.0, 0.0, 10.0], hacia: [44.0, 12.0, 172.0], color: '#E8B417'}, {tipo: lapiz, desde: [15.0, -20.0, 10.0], hacia: [-34.0, 22.0, 168.0], color: '#C62828'}, {tipo: birome, desde: [-5.0, 28.0, 3.0], hacia: [12.0, -44.0, 166.0], color: '#1E4FBF'}, {tipo: pelota, pos: [105, 20]}]}, color: rojo, angulo: 12, giro: 35, margen: 1.2}
-- {nombre: colores, escena: mesa, params: {textura: fondos/madera-oscura.jpg, pared: '#EFE6D8', luces: false, fstop: 3.5, props: [{tipo: lapiz, desde: [-22.0, 0.0, 10.0], hacia: [44.0, 12.0, 172.0], color: '#E8B417'}, {tipo: lapiz, desde: [15.0, -20.0, 10.0], hacia: [-34.0, 22.0, 168.0], color: '#C62828'}, {tipo: birome, desde: [-5.0, 28.0, 3.0], hacia: [12.0, -44.0, 166.0], color: '#1E4FBF'}, {tipo: lapiz, desde: [24.0, 10.0, 10.0], hacia: [-20.0, -36.0, 160.0], color: '#222222'}, {tipo: pelota, pos: [-105, -35]}]}, colores: [blanco, negro, rojo], angulo: 24, giro: 18, margen: 1.3}
+- nombre: uso-1
+  escena: mesa
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#1E3A2C'
+    luces: false
+    fstop: 3.5
+    props:
+    - tipo: lapiz
+      desde:
+      - -22.0
+      - 0.0
+      - 10.0
+      hacia:
+      - 44.0
+      - 12.0
+      - 172.0
+      color: '#E8B417'
+    - tipo: lapiz
+      desde:
+      - 15.0
+      - -20.0
+      - 10.0
+      hacia:
+      - -34.0
+      - 22.0
+      - 168.0
+      color: '#C62828'
+    - tipo: birome
+      desde:
+      - -5.0
+      - 28.0
+      - 3.0
+      hacia:
+      - 12.0
+      - -44.0
+      - 166.0
+      color: '#1E4FBF'
+    - tipo: lapiz
+      desde:
+      - 24.0
+      - 10.0
+      - 10.0
+      hacia:
+      - -20.0
+      - -36.0
+      - 160.0
+      color: '#222222'
+    - tipo: pelota
+      pos:
+      - -105
+      - -35
+    - tipo: pelota
+      pos:
+      - 98
+      - -55
+  color: blanco
+  angulo: 24
+  giro: 18
+  margen: 1.3
+- nombre: uso-2
+  escena: mesa
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#B5563C'
+    luces: false
+    fstop: 3.5
+    props:
+    - tipo: pelota
+      pos:
+      - 31
+      - 0
+      - 80
+    - tipo: pelota
+      pos:
+      - -31
+      - 0
+      - 80
+    - tipo: pelota
+      pos:
+      - 0
+      - 31
+      - 80
+    - tipo: pelota
+      pos:
+      - 0
+      - -31
+      - 80
+    - tipo: pelota
+      pos:
+      - 0
+      - 0
+      - 108
+    - tipo: pelota
+      pos:
+      - 108
+      - -30
+    - tipo: tee
+      desde:
+      - -120.0
+      - -55.0
+      - 5.0
+      hacia:
+      - -75.0
+      - -80.0
+      - 5.0
+  color: negro
+  angulo: 36
+  giro: -22
+  margen: 1.25
+- nombre: uso-3
+  escena: mesa
+  params:
+    textura: fondos/terrazo-claro.jpg
+    pared: '#1F2A44'
+    luces: false
+    fstop: 3.0
+    props:
+    - tipo: lapiz
+      desde:
+      - -22.0
+      - 0.0
+      - 10.0
+      hacia:
+      - 44.0
+      - 12.0
+      - 172.0
+      color: '#E8B417'
+    - tipo: lapiz
+      desde:
+      - 15.0
+      - -20.0
+      - 10.0
+      hacia:
+      - -34.0
+      - 22.0
+      - 168.0
+      color: '#C62828'
+    - tipo: birome
+      desde:
+      - -5.0
+      - 28.0
+      - 3.0
+      hacia:
+      - 12.0
+      - -44.0
+      - 166.0
+      color: '#1E4FBF'
+    - tipo: pelota
+      pos:
+      - 105
+      - 20
+  color: rojo
+  angulo: 12
+  giro: 35
+  margen: 1.2
+- nombre: colores
+  escena: mesa
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#EFE6D8'
+    luces: false
+    fstop: 3.5
+    props:
+    - tipo: lapiz
+      desde:
+      - -22.0
+      - 0.0
+      - 10.0
+      hacia:
+      - 44.0
+      - 12.0
+      - 172.0
+      color: '#E8B417'
+    - tipo: lapiz
+      desde:
+      - 15.0
+      - -20.0
+      - 10.0
+      hacia:
+      - -34.0
+      - 22.0
+      - 168.0
+      color: '#C62828'
+    - tipo: birome
+      desde:
+      - -5.0
+      - 28.0
+      - 3.0
+      hacia:
+      - 12.0
+      - -44.0
+      - 166.0
+      color: '#1E4FBF'
+    - tipo: lapiz
+      desde:
+      - 24.0
+      - 10.0
+      - 10.0
+      hacia:
+      - -20.0
+      - -36.0
+      - 160.0
+      color: '#222222'
+    - tipo: pelota
+      pos:
+      - -105
+      - -35
+  colores:
+  - blanco
+  - negro
+  - rojo
+  angulo: 24
+  giro: 18
+  margen: 1.3
+medidas_mm:
+  largo: 120
+  ancho: 120
+  alto: 120
+colores_png:
+- blanco
+- negro
+- rojo
+- azul
+- verde
+- amarillo
+fotos_aprobadas: '2026-12-22'

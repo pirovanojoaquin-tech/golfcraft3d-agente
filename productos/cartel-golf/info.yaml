@@ -1,6 +1,7 @@
 nombre: Cartel GOLF para el escritorio o la pared
-descripcion: Cartel en dos colores de 25 × 8 cm con la palabra GOLF en relieve y una pelota, para apoyar en una repisa o el
-  escritorio o colgar en la pared del quincho, la oficina o el cuarto. Diseño de un autor independiente, con su permiso.
+descripcion: Cartel en dos colores de 25 × 8 cm con la palabra GOLF en relieve y una
+  pelota, para apoyar en una repisa o el escritorio o colgar en la pared del quincho,
+  la oficina o el cuarto. Diseño de un autor independiente, con su permiso.
 personalizable: Color de base a elección (10 colores de PLA), con las letras en negro
 precio: 9400
 gramos: 65.1
@@ -17,7 +18,8 @@ diseno: cartel-golf
 autor: PENDIENTE
 autor_original: PENDIENTE
 titulo_original: PENDIENTE
-licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026;
+  autor y comprobante pendientes)
 mencion: Diseño de un autor independiente, con su permiso.
 sin_3d: true
 printables_id: null
@@ -27,7 +29,8 @@ piezas:
 - archivo: cartel.stl
   ruta: disenos/cartel-golf/modelo-privado/base-vista.stl
   gramos: 65.1
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 01 - Cartel de golf.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 01 - Cartel de golf.stl
 - archivo: letras.stl
   ruta: disenos/cartel-golf/modelo-privado/letras-vista.stl
   gramos: 0
@@ -57,7 +60,8 @@ ficha:
   uso_dificil_en_foto_motivo: Se entiende en una foto.
   publico: Regalo para golfistas.
   ocasion: Navidad, Día del Padre.
-  colores_motivo: 'Letras en negro sobre base clara o fuerte: el cartel se lee de lejos.'
+  colores_motivo: 'Letras en negro sobre base clara o fuerte: el cartel se lee de
+    lejos.'
 uso_dificil_en_foto: false
 combinaciones:
 - nombre: Blanco
@@ -81,7 +85,6 @@ estreno_desde: '2027-01-04'
 orden_estreno: 29
 ig_permalink: https://www.instagram.com/p/DbZmIHLjdUC/
 giro_dir: null
-en_preparacion: true
 ml_categoria: MLA378160
 tomas:
 - nombre: uso-1
@@ -186,6 +189,16 @@ tomas:
   giro: 16
   margen: 0.98
 modelo_vista: disenos/cartel-golf/modelo-privado/base-vista.stl
-piezas_nota: 'Mismo cartel separado en la capa de 7,44 mm: base-vista.stl y letras-vista.stl (letras, marco y dibujo en negro,
-  cambio de filamento). Gramos ya contados. Escalado a 25 cm (el original de 35 cm no entra en la cama de 256 mm).'
-colores_cerrados: true  # letras o dibujos de color fijo: no ofrecer otros colores (no se leen)
+piezas_nota: 'Mismo cartel separado en la capa de 7,44 mm: base-vista.stl y letras-vista.stl
+  (letras, marco y dibujo en negro, cambio de filamento). Gramos ya contados. Escalado
+  a 25 cm (el original de 35 cm no entra en la cama de 256 mm).'
+colores_cerrados: true
+medidas_mm:
+  largo: 250
+  ancho: 81
+  alto: 8
+colores_png:
+- blanco
+- amarillo
+- rojo
+fotos_aprobadas: '2026-12-22'

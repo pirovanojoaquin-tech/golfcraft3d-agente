@@ -1,6 +1,7 @@
 nombre: Portatees largo con argolla
-descripcion: Portatees de 15 cm con argolla, que se cuelga de la bolsa y lleva una fila de tees para sacar uno rápido
-  antes de cada salida. Diseño de un autor independiente, con su permiso.
+descripcion: Portatees de 15 cm con argolla, que se cuelga de la bolsa y lleva una
+  fila de tees para sacar uno rápido antes de cada salida. Diseño de un autor independiente,
+  con su permiso.
 personalizable: Color a elección (10 colores de PLA)
 precio: 7000
 gramos: 16.8
@@ -17,7 +18,8 @@ diseno: portatees-con-argolla
 autor: PENDIENTE
 autor_original: PENDIENTE
 titulo_original: PENDIENTE
-licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026;
+  autor y comprobante pendientes)
 mencion: Diseño de un autor independiente, con su permiso.
 sin_3d: true
 printables_id: null
@@ -27,7 +29,8 @@ piezas:
 - archivo: portatees.stl
   ruta: disenos/portatees-con-argolla/modelo-privado/portatees.stl
   gramos: 16.8
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 27 - Portatees para bolsa.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 27 - Portatees para bolsa.stl
 armado: Una sola pieza.
 escala: null
 reel: false
@@ -78,10 +81,348 @@ estreno_desde: '2027-01-04'
 orden_estreno: 19
 ig_permalink: https://www.instagram.com/p/DbMdm_9jTAk/
 giro_dir: null
-en_preparacion: true
-ml_categoria: MLA1358  # Deportes y Fitness > Otros (Golf > Otros no tiene Mercado Envíos)
+ml_categoria: MLA1358
 tomas:
-- {nombre: uso-1, escena: mesa, params: {textura: fondos/madera-oscura.jpg, pared: '#1E3A2C', luces: false, fstop: 8.0, props: [{tipo: tee, desde: [-33.0, -67.0, 6.0], hacia: [21.0, -67.0, 6.0], color: '#C62828'}, {tipo: tee, desde: [-33.0, -40.0, 6.0], hacia: [21.0, -40.0, 6.0], color: '#E2C9A0'}, {tipo: tee, desde: [-33.0, -14.0, 6.0], hacia: [21.0, -14.0, 6.0], color: '#C62828'}, {tipo: tee, desde: [-33.0, 13.0, 6.0], hacia: [21.0, 13.0, 6.0], color: '#E2C9A0'}, {tipo: tee, desde: [-33.0, 40.0, 6.0], hacia: [21.0, 40.0, 6.0], color: '#C62828'}, {tipo: pelota, pos: [-55, 62]}], encuadre_mm: [3, -2, 8, 56, 158, 18]}, color: blanco, angulo: 40, giro: 52, margen: 1.0}
-- {nombre: uso-2, escena: alfombra, params: {textura: fondos/pasto-sintetico-cenital.jpg, ancho_alfombra_mm: 1500, putter: false, pelotas_sueltas: [], fstop: 8.0, piso: fondos/madera-clara.jpg, props: [{tipo: tee, desde: [-33.0, -54.0, 6.0], hacia: [21.0, -54.0, 6.0], color: '#F2C200'}, {tipo: tee, desde: [-33.0, -40.0, 6.0], hacia: [21.0, -40.0, 6.0], color: '#F2F2F2'}, {tipo: tee, desde: [-33.0, -27.0, 6.0], hacia: [21.0, -27.0, 6.0], color: '#C62828'}, {tipo: tee, desde: [-33.0, -14.0, 6.0], hacia: [21.0, -14.0, 6.0], color: '#F2C200'}, {tipo: tee, desde: [-33.0, 0.0, 6.0], hacia: [21.0, 0.0, 6.0], color: '#F2F2F2'}, {tipo: tee, desde: [-33.0, 13.0, 6.0], hacia: [21.0, 13.0, 6.0], color: '#C62828'}, {tipo: pelota, pos: [48, 62]}, {tipo: tee, desde: [45.0, -75.0, 5.0], hacia: [75.0, -30.0, 5.0], color: '#E2C9A0'}], encuadre_mm: [3, -2, 8, 56, 158, 18]}, color: negro, angulo: 48, giro: 70, margen: 1.0}
-- {nombre: uso-3, escena: mesa, params: {textura: fondos/madera-clara.jpg, pared: '#1F2A44', luces: false, fstop: 7.0, props: [{tipo: tee, desde: [-33.0, -67.0, 6.0], hacia: [21.0, -67.0, 6.0], color: '#E2C9A0'}, {tipo: tee, desde: [-33.0, -54.0, 6.0], hacia: [21.0, -54.0, 6.0], color: '#1E4FBF'}, {tipo: tee, desde: [-33.0, -27.0, 6.0], hacia: [21.0, -27.0, 6.0], color: '#E2C9A0'}, {tipo: tee, desde: [-33.0, 0.0, 6.0], hacia: [21.0, 0.0, 6.0], color: '#1E4FBF'}, {tipo: tee, desde: [-33.0, 26.0, 6.0], hacia: [21.0, 26.0, 6.0], color: '#E2C9A0'}, {tipo: tee, desde: [-33.0, 40.0, 6.0], hacia: [21.0, 40.0, 6.0], color: '#1E4FBF'}, {tipo: pelota, pos: [-55, 30]}, {tipo: pelota, pos: [-48, -22]}], encuadre_mm: [3, -2, 8, 56, 158, 18]}, color: rojo, angulo: 34, giro: 38, margen: 1.0}
-- {nombre: colores, escena: mesa, params: {textura: fondos/madera-oscura.jpg, pared: '#EFE6D8', luces: false, fstop: 8.0, props: [{tipo: tee, desde: [-33.0, -67.0, 6.0], hacia: [21.0, -67.0, 6.0], color: '#F2C200'}, {tipo: tee, desde: [-33.0, -40.0, 6.0], hacia: [21.0, -40.0, 6.0], color: '#E2C9A0'}, {tipo: tee, desde: [-33.0, -14.0, 6.0], hacia: [21.0, -14.0, 6.0], color: '#F2C200'}, {tipo: tee, desde: [-33.0, 13.0, 6.0], hacia: [21.0, 13.0, 6.0], color: '#E2C9A0'}, {tipo: tee, desde: [-33.0, 40.0, 6.0], hacia: [21.0, 40.0, 6.0], color: '#F2C200'}, {tipo: pelota, pos: [-55, 62]}], encuadre_mm: [3, -2, 8, 56, 158, 18]}, colores: [blanco, negro, rojo], angulo: 40, giro: 52, margen: 1.0}
+- nombre: uso-1
+  escena: mesa
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#1E3A2C'
+    luces: false
+    fstop: 8.0
+    props:
+    - tipo: tee
+      desde:
+      - -33.0
+      - -67.0
+      - 6.0
+      hacia:
+      - 21.0
+      - -67.0
+      - 6.0
+      color: '#C62828'
+    - tipo: tee
+      desde:
+      - -33.0
+      - -40.0
+      - 6.0
+      hacia:
+      - 21.0
+      - -40.0
+      - 6.0
+      color: '#E2C9A0'
+    - tipo: tee
+      desde:
+      - -33.0
+      - -14.0
+      - 6.0
+      hacia:
+      - 21.0
+      - -14.0
+      - 6.0
+      color: '#C62828'
+    - tipo: tee
+      desde:
+      - -33.0
+      - 13.0
+      - 6.0
+      hacia:
+      - 21.0
+      - 13.0
+      - 6.0
+      color: '#E2C9A0'
+    - tipo: tee
+      desde:
+      - -33.0
+      - 40.0
+      - 6.0
+      hacia:
+      - 21.0
+      - 40.0
+      - 6.0
+      color: '#C62828'
+    - tipo: pelota
+      pos:
+      - -55
+      - 62
+    encuadre_mm:
+    - 3
+    - -2
+    - 8
+    - 56
+    - 158
+    - 18
+  color: blanco
+  angulo: 40
+  giro: 52
+  margen: 1.0
+- nombre: uso-2
+  escena: alfombra
+  params:
+    textura: fondos/pasto-sintetico-cenital.jpg
+    ancho_alfombra_mm: 1500
+    putter: false
+    pelotas_sueltas: []
+    fstop: 8.0
+    piso: fondos/madera-clara.jpg
+    props:
+    - tipo: tee
+      desde:
+      - -33.0
+      - -54.0
+      - 6.0
+      hacia:
+      - 21.0
+      - -54.0
+      - 6.0
+      color: '#F2C200'
+    - tipo: tee
+      desde:
+      - -33.0
+      - -40.0
+      - 6.0
+      hacia:
+      - 21.0
+      - -40.0
+      - 6.0
+      color: '#F2F2F2'
+    - tipo: tee
+      desde:
+      - -33.0
+      - -27.0
+      - 6.0
+      hacia:
+      - 21.0
+      - -27.0
+      - 6.0
+      color: '#C62828'
+    - tipo: tee
+      desde:
+      - -33.0
+      - -14.0
+      - 6.0
+      hacia:
+      - 21.0
+      - -14.0
+      - 6.0
+      color: '#F2C200'
+    - tipo: tee
+      desde:
+      - -33.0
+      - 0.0
+      - 6.0
+      hacia:
+      - 21.0
+      - 0.0
+      - 6.0
+      color: '#F2F2F2'
+    - tipo: tee
+      desde:
+      - -33.0
+      - 13.0
+      - 6.0
+      hacia:
+      - 21.0
+      - 13.0
+      - 6.0
+      color: '#C62828'
+    - tipo: pelota
+      pos:
+      - 48
+      - 62
+    - tipo: tee
+      desde:
+      - 45.0
+      - -75.0
+      - 5.0
+      hacia:
+      - 75.0
+      - -30.0
+      - 5.0
+      color: '#E2C9A0'
+    encuadre_mm:
+    - 3
+    - -2
+    - 8
+    - 56
+    - 158
+    - 18
+  color: negro
+  angulo: 48
+  giro: 70
+  margen: 1.0
+- nombre: uso-3
+  escena: mesa
+  params:
+    textura: fondos/madera-clara.jpg
+    pared: '#1F2A44'
+    luces: false
+    fstop: 7.0
+    props:
+    - tipo: tee
+      desde:
+      - -33.0
+      - -67.0
+      - 6.0
+      hacia:
+      - 21.0
+      - -67.0
+      - 6.0
+      color: '#E2C9A0'
+    - tipo: tee
+      desde:
+      - -33.0
+      - -54.0
+      - 6.0
+      hacia:
+      - 21.0
+      - -54.0
+      - 6.0
+      color: '#1E4FBF'
+    - tipo: tee
+      desde:
+      - -33.0
+      - -27.0
+      - 6.0
+      hacia:
+      - 21.0
+      - -27.0
+      - 6.0
+      color: '#E2C9A0'
+    - tipo: tee
+      desde:
+      - -33.0
+      - 0.0
+      - 6.0
+      hacia:
+      - 21.0
+      - 0.0
+      - 6.0
+      color: '#1E4FBF'
+    - tipo: tee
+      desde:
+      - -33.0
+      - 26.0
+      - 6.0
+      hacia:
+      - 21.0
+      - 26.0
+      - 6.0
+      color: '#E2C9A0'
+    - tipo: tee
+      desde:
+      - -33.0
+      - 40.0
+      - 6.0
+      hacia:
+      - 21.0
+      - 40.0
+      - 6.0
+      color: '#1E4FBF'
+    - tipo: pelota
+      pos:
+      - -55
+      - 30
+    - tipo: pelota
+      pos:
+      - -48
+      - -22
+    encuadre_mm:
+    - 3
+    - -2
+    - 8
+    - 56
+    - 158
+    - 18
+  color: rojo
+  angulo: 34
+  giro: 38
+  margen: 1.0
+- nombre: colores
+  escena: mesa
+  params:
+    textura: fondos/madera-oscura.jpg
+    pared: '#EFE6D8'
+    luces: false
+    fstop: 8.0
+    props:
+    - tipo: tee
+      desde:
+      - -33.0
+      - -67.0
+      - 6.0
+      hacia:
+      - 21.0
+      - -67.0
+      - 6.0
+      color: '#F2C200'
+    - tipo: tee
+      desde:
+      - -33.0
+      - -40.0
+      - 6.0
+      hacia:
+      - 21.0
+      - -40.0
+      - 6.0
+      color: '#E2C9A0'
+    - tipo: tee
+      desde:
+      - -33.0
+      - -14.0
+      - 6.0
+      hacia:
+      - 21.0
+      - -14.0
+      - 6.0
+      color: '#F2C200'
+    - tipo: tee
+      desde:
+      - -33.0
+      - 13.0
+      - 6.0
+      hacia:
+      - 21.0
+      - 13.0
+      - 6.0
+      color: '#E2C9A0'
+    - tipo: tee
+      desde:
+      - -33.0
+      - 40.0
+      - 6.0
+      hacia:
+      - 21.0
+      - 40.0
+      - 6.0
+      color: '#F2C200'
+    - tipo: pelota
+      pos:
+      - -55
+      - 62
+    encuadre_mm:
+    - 3
+    - -2
+    - 8
+    - 56
+    - 158
+    - 18
+  colores:
+  - blanco
+  - negro
+  - rojo
+  angulo: 40
+  giro: 52
+  margen: 1.0
+medidas_mm:
+  largo: 149
+  ancho: 32
+  alto: 12
+colores_png:
+- blanco
+- negro
+- rojo
+- azul
+- verde
+- amarillo
+fotos_aprobadas: '2026-12-22'

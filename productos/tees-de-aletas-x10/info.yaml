@@ -1,6 +1,7 @@
 nombre: Tees de aletas x10
-descripcion: Pack de 10 tees de 7 cm con punta para clavar y copa abierta de aletas para apoyar la bola; las franjas ayudan
-  a repetir la altura. Diseño de un autor independiente, con su permiso.
+descripcion: Pack de 10 tees de 7 cm con punta para clavar y copa abierta de aletas
+  para apoyar la bola; las franjas ayudan a repetir la altura. Diseño de un autor
+  independiente, con su permiso.
 personalizable: Color a elección (10 colores de PLA), con franjas rojas
 precio: 7000
 gramos: 20.0
@@ -17,7 +18,8 @@ diseno: tees-de-aletas-x10
 autor: PENDIENTE
 autor_original: PENDIENTE
 titulo_original: PENDIENTE
-licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026;
+  autor y comprobante pendientes)
 mencion: Diseño de un autor independiente, con su permiso.
 sin_3d: true
 printables_id: null
@@ -27,7 +29,8 @@ piezas:
 - archivo: tee.stl
   ruta: disenos/tees-de-aletas-x10/modelo-privado/vista.stl
   gramos: 20.0
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 26 - Tee de aletas.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 26 - Tee de aletas.stl
 - archivo: franjas.stl
   ruta: disenos/tees-de-aletas-x10/modelo-privado/franjas-vista.stl
   gramos: 0
@@ -57,7 +60,8 @@ ficha:
   uso_dificil_en_foto_motivo: Se entiende en una foto.
   publico: Golfista habitual; regalo chico.
   ocasion: Todo el año.
-  colores_motivo: 'Franjas rojas: se encuentran fácil en el pasto y sirven para repetir la altura.'
+  colores_motivo: 'Franjas rojas: se encuentran fácil en el pasto y sirven para repetir
+    la altura.'
 uso_dificil_en_foto: false
 combinaciones:
 - nombre: Blanco
@@ -82,7 +86,6 @@ orden_estreno: 21
 ig_permalink: https://www.instagram.com/p/DbMtyTfDUFO/
 giro_dir: null
 modelo_vista: disenos/tees-de-aletas-x10/modelo-privado/vista.stl
-en_preparacion: true
 ml_categoria: MLA412580
 tomas:
 - nombre: uso-1
@@ -171,8 +174,23 @@ tomas:
     luces: false
     fstop: 9.0
     props: []
-piezas_nota: vista.stl = 10 tees acostados en abanico sin las franjas; franjas-vista.stl = 3 franjas rojas por tee (a 38-43,
-  47-52 y 56-61 mm de la copa). Gramos ya contados.
-medidas_unidad: {largo: 69, ancho: 14, alto: 14}
-paquete_mm: {largo: 75, ancho: 70, alto: 28}  # como viaja: apilado o desarmado
-colores_cerrados: true  # letras o dibujos de color fijo: no ofrecer otros colores (no se leen)
+piezas_nota: vista.stl = 10 tees acostados en abanico sin las franjas; franjas-vista.stl
+  = 3 franjas rojas por tee (a 38-43, 47-52 y 56-61 mm de la copa). Gramos ya contados.
+medidas_unidad:
+  largo: 69
+  ancho: 14
+  alto: 14
+paquete_mm:
+  largo: 75
+  ancho: 70
+  alto: 28
+colores_cerrados: true
+medidas_mm:
+  largo: 131
+  ancho: 76
+  alto: 15
+colores_png:
+- blanco
+- amarillo
+- azul
+fotos_aprobadas: '2026-12-22'
