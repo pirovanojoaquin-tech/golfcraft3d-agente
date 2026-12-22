@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 47,
+  "siguiente": 48,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -2704,6 +2704,58 @@
       "item_id": "MLA2424627035",
       "link": "http://articulo.mercadolibre.com.ar/MLA-2424627035-hoyo-de-golf-para-jardin-con-bandera-copa-practica-chipping-_JM",
       "status_ml": "paused"
+    },
+    "cesto-pelota-de-golf": {
+      "codigo": 47,
+      "estado": "propuesto",
+      "pack": 1,
+      "categoria": "MLA388338",
+      "categoria_nombre": "Librería > Comercial y Oficina > Organización de Escritorio > Organizadores de Escritorio",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 32800,
+          "comision": 11560,
+          "envio": 0,
+          "filamento": 4216,
+          "ganancia": 17024
+        },
+        {
+          "pack": 2,
+          "precio": 65600,
+          "comision": 9840,
+          "envio": 0,
+          "filamento": 8432,
+          "ganancia": 47328
+        },
+        {
+          "pack": 3,
+          "precio": 93500,
+          "comision": 14025,
+          "envio": 0,
+          "filamento": 12648,
+          "ganancia": 66827
+        },
+        {
+          "pack": 5,
+          "precio": 147600,
+          "comision": 22140,
+          "envio": 0,
+          "filamento": 21080,
+          "ganancia": 104380
+        },
+        {
+          "pack": 10,
+          "precio": 278800,
+          "comision": 41820,
+          "envio": 0,
+          "filamento": 42160,
+          "ganancia": 194820
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2026-12-22"
     }
   }
 }
