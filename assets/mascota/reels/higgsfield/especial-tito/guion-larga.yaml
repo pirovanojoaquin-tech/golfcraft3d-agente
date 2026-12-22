@@ -1,0 +1,65 @@
+id: null
+salida: assets/mascota/reels/higgsfield/especial-tito/reel-larga.mp4
+ambiente: green-atardecer
+voz: assets/mascota/reels/higgsfield/especial-tito/voz-larga.mp3
+subtitulos: assets/mascota/reels/higgsfield/especial-tito/palabras-larga.json
+voz_desde: 0
+edicion:
+  transiciones:
+  - corte
+escenas:
+- video: assets/mascota/reels/higgsfield/especial-tito/A.mp4
+  desde: 0.7
+  dur: 4.44
+  texto: Cuando querés pegarle fuerte...
+- video: assets/mascota/reels/higgsfield/especial-tito/A.mp4
+  desde: 5.72
+  dur: 2.88
+- video: assets/mascota/reels/higgsfield/especial-tito/A.mp4
+  desde: 9.1
+  dur: 3.92
+- video: assets/mascota/reels/higgsfield/especial-tito/B.mp4
+  desde: 0.95
+  dur: 1.04
+- imagen: assets/mascota/reels/higgsfield/especial-tito/insertos/entrenador-de-alineacion-zwing.jpg
+  dur: 2.64
+  mov: push_in
+  texto: Entrenador de swing
+- imagen: assets/mascota/reels/higgsfield/especial-tito/insertos/rampa-de-putt-con-retorno.jpg
+  dur: 3.24
+  mov: push_in
+  texto: Rampa de putt con retorno
+- video: assets/mascota/reels/higgsfield/especial-tito/B.mp4
+  desde: 8.05
+  dur: 1.16
+- imagen: assets/mascota/reels/higgsfield/especial-tito/insertos/marcador-de-bola.jpg
+  dur: 1.12
+  mov: push_in
+  texto: Marcador de bola
+- imagen: assets/mascota/reels/higgsfield/especial-tito/insertos/pack-de-8-tees-de-golf.jpg
+  dur: 1.56
+  mov: push_in
+  texto: Tees en pack de 8
+- video: assets/mascota/reels/higgsfield/especial-tito/B.mp4
+  desde: 12.05
+  dur: 0.72
+- imagen: assets/mascota/reels/higgsfield/especial-tito/insertos/maceta-pelota-de-golf.jpg
+  dur: 0.96
+  mov: push_in
+  texto: Maceta pelota
+- imagen: assets/mascota/reels/higgsfield/especial-tito/insertos/exhibidor-modular-de-pelotas.jpg
+  dur: 0.96
+  mov: push_in
+  texto: Exhibidor de pelotas
+- video: assets/mascota/reels/higgsfield/especial-tito/B.mp4
+  desde: 14.68
+  dur: 1.76
+- video: assets/mascota/reels/higgsfield/especial-tito/B.mp4
+  desde: 17.0
+  dur: 4.0
+cierre:
+  fondo: assets/mascota/reels/higgsfield/especial-tito/cierre-fondo.jpg
+  titulo: Elegí el tuyo en la web
+  cta: Link en la bio
+  dur: 2.8
+fuente: Higgsfield (Seedance 2.5) + renders propios. Reel especial para promocionar.

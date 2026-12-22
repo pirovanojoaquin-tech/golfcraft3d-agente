@@ -1,0 +1,392 @@
+[
+ {
+  "text": "¡Otra",
+  "start": 4.4,
+  "end": 4.72,
+  "type": "word"
+ },
+ {
+  "text": "vez!",
+  "start": 4.72,
+  "end": 4.84,
+  "type": "word"
+ },
+ {
+  "text": "Carpi,",
+  "start": 4.96,
+  "end": 5.28,
+  "type": "word"
+ },
+ {
+  "text": "¿cómo",
+  "start": 5.74,
+  "end": 5.88,
+  "type": "word"
+ },
+ {
+  "text": "hacés",
+  "start": 5.88,
+  "end": 6.1,
+  "type": "word"
+ },
+ {
+  "text": "para",
+  "start": 6.1,
+  "end": 6.28,
+  "type": "word"
+ },
+ {
+  "text": "jugar",
+  "start": 6.28,
+  "end": 6.48,
+  "type": "word"
+ },
+ {
+  "text": "así?",
+  "start": 6.48,
+  "end": 6.78,
+  "type": "word"
+ },
+ {
+  "text": "Con",
+  "start": 7.23,
+  "end": 7.41,
+  "type": "word"
+ },
+ {
+  "text": "calma...",
+  "start": 7.41,
+  "end": 8.37,
+  "type": "word"
+ },
+ {
+  "text": "y",
+  "start": 8.37,
+  "end": 8.55,
+  "type": "word"
+ },
+ {
+  "text": "con",
+  "start": 8.55,
+  "end": 8.73,
+  "type": "word"
+ },
+ {
+  "text": "GolfCraft3D.",
+  "start": 8.73,
+  "end": 9.79,
+  "type": "word"
+ },
+ {
+  "text": "Vení,",
+  "start": 10.19,
+  "end": 10.51,
+  "type": "word"
+ },
+ {
+  "text": "te",
+  "start": 10.51,
+  "end": 10.69,
+  "type": "word"
+ },
+ {
+  "text": "muestro.",
+  "start": 10.69,
+  "end": 11.07,
+  "type": "word"
+ },
+ {
+  "text": "Con",
+  "start": 11.13,
+  "end": 11.35,
+  "type": "word"
+ },
+ {
+  "text": "esto",
+  "start": 11.35,
+  "end": 11.55,
+  "type": "word"
+ },
+ {
+  "text": "practico",
+  "start": 11.55,
+  "end": 12.11,
+  "type": "word"
+ },
+ {
+  "text": "el",
+  "start": 12.11,
+  "end": 12.21,
+  "type": "word"
+ },
+ {
+  "text": "plano",
+  "start": 12.21,
+  "end": 12.47,
+  "type": "word"
+ },
+ {
+  "text": "del",
+  "start": 12.47,
+  "end": 12.67,
+  "type": "word"
+ },
+ {
+  "text": "swing.",
+  "start": 12.67,
+  "end": 13.01,
+  "type": "word"
+ },
+ {
+  "text": "Y",
+  "start": 13.63,
+  "end": 13.89,
+  "type": "word"
+ },
+ {
+  "text": "con",
+  "start": 13.89,
+  "end": 14.07,
+  "type": "word"
+ },
+ {
+  "text": "la",
+  "start": 14.07,
+  "end": 14.21,
+  "type": "word"
+ },
+ {
+  "text": "rampa,",
+  "start": 14.21,
+  "end": 14.87,
+  "type": "word"
+ },
+ {
+  "text": "el",
+  "start": 15.05,
+  "end": 15.13,
+  "type": "word"
+ },
+ {
+  "text": "putt",
+  "start": 15.13,
+  "end": 15.49,
+  "type": "word"
+ },
+ {
+  "text": "en",
+  "start": 15.49,
+  "end": 15.57,
+  "type": "word"
+ },
+ {
+  "text": "el",
+  "start": 15.57,
+  "end": 15.69,
+  "type": "word"
+ },
+ {
+  "text": "living:",
+  "start": 15.69,
+  "end": 15.93,
+  "type": "word"
+ },
+ {
+  "text": "la",
+  "start": 16.51,
+  "end": 16.59,
+  "type": "word"
+ },
+ {
+  "text": "bola",
+  "start": 16.59,
+  "end": 16.79,
+  "type": "word"
+ },
+ {
+  "text": "vuelve",
+  "start": 16.79,
+  "end": 17.15,
+  "type": "word"
+ },
+ {
+  "text": "sola.",
+  "start": 17.15,
+  "end": 17.37,
+  "type": "word"
+ },
+ {
+  "text": "Para",
+  "start": 17.93,
+  "end": 18.13,
+  "type": "word"
+ },
+ {
+  "text": "la",
+  "start": 18.13,
+  "end": 18.29,
+  "type": "word"
+ },
+ {
+  "text": "cancha,",
+  "start": 18.29,
+  "end": 18.75,
+  "type": "word"
+ },
+ {
+  "text": "mi",
+  "start": 18.97,
+  "end": 19.11,
+  "type": "word"
+ },
+ {
+  "text": "marcador",
+  "start": 19.11,
+  "end": 19.61,
+  "type": "word"
+ },
+ {
+  "text": "y",
+  "start": 19.61,
+  "end": 19.73,
+  "type": "word"
+ },
+ {
+  "text": "los",
+  "start": 19.73,
+  "end": 19.87,
+  "type": "word"
+ },
+ {
+  "text": "tees,",
+  "start": 19.87,
+  "end": 20.21,
+  "type": "word"
+ },
+ {
+  "text": "siempre",
+  "start": 20.21,
+  "end": 20.73,
+  "type": "word"
+ },
+ {
+  "text": "a",
+  "start": 20.73,
+  "end": 21.01,
+  "type": "word"
+ },
+ {
+  "text": "mano.",
+  "start": 21.01,
+  "end": 21.23,
+  "type": "word"
+ },
+ {
+  "text": "Y",
+  "start": 21.63,
+  "end": 21.83,
+  "type": "word"
+ },
+ {
+  "text": "en",
+  "start": 21.83,
+  "end": 21.95,
+  "type": "word"
+ },
+ {
+  "text": "casa...",
+  "start": 21.95,
+  "end": 22.29,
+  "type": "word"
+ },
+ {
+  "text": "se",
+  "start": 22.29,
+  "end": 22.93,
+  "type": "word"
+ },
+ {
+  "text": "respira",
+  "start": 22.93,
+  "end": 23.43,
+  "type": "word"
+ },
+ {
+  "text": "golf.",
+  "start": 23.43,
+  "end": 23.67,
+  "type": "word"
+ },
+ {
+  "text": "¿Y",
+  "start": 24.78,
+  "end": 25.08,
+  "type": "word"
+ },
+ {
+  "text": "el",
+  "start": 25.08,
+  "end": 25.16,
+  "type": "word"
+ },
+ {
+  "text": "hándicap?",
+  "start": 25.16,
+  "end": 25.72,
+  "type": "word"
+ },
+ {
+  "text": "Practico",
+  "start": 25.88,
+  "end": 26.64,
+  "type": "word"
+ },
+ {
+  "text": "un",
+  "start": 26.64,
+  "end": 26.82,
+  "type": "word"
+ },
+ {
+  "text": "rato",
+  "start": 26.82,
+  "end": 27.14,
+  "type": "word"
+ },
+ {
+  "text": "todos",
+  "start": 27.14,
+  "end": 27.36,
+  "type": "word"
+ },
+ {
+  "text": "los",
+  "start": 27.36,
+  "end": 27.62,
+  "type": "word"
+ },
+ {
+  "text": "días...",
+  "start": 27.62,
+  "end": 27.88,
+  "type": "word"
+ },
+ {
+  "text": "y",
+  "start": 27.88,
+  "end": 29.02,
+  "type": "word"
+ },
+ {
+  "text": "va",
+  "start": 29.02,
+  "end": 29.14,
+  "type": "word"
+ },
+ {
+  "text": "bajando.",
+  "start": 29.14,
+  "end": 29.64,
+  "type": "word"
+ }
+]
