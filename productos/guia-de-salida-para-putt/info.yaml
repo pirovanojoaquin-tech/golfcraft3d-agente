@@ -219,3 +219,5 @@ tomas:
   angulo: 30
   giro: 150
   margen: 1.25
+
+en_preparacion: true  # 22/12: fotos deformadas y quemadas; vuelve a la web con las fotos rehechas

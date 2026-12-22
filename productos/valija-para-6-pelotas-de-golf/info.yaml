@@ -263,3 +263,5 @@ tomas:
   giro: 200
   margen: 1.15
   modelo: disenos/valija-para-6-pelotas-de-golf/modelo-privado/vista-abierta.stl
+
+en_preparacion: true  # 22/12: fotos deformadas y quemadas; vuelve a la web con las fotos rehechas
