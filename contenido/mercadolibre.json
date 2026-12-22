@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 43,
+  "siguiente": 44,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -2480,6 +2480,58 @@
       "item_id": "MLA2424626091",
       "link": "http://articulo.mercadolibre.com.ar/MLA-2424626091-entrenador-putt-golf-rampa-velocidad-control-distancia-alfom-_JM",
       "status_ml": "paused"
+    },
+    "hoyo-de-putt-con-banderin": {
+      "codigo": 43,
+      "estado": "propuesto",
+      "pack": 1,
+      "categoria": "MLA1358",
+      "categoria_nombre": "Otros",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 28200,
+          "comision": 11152,
+          "envio": 0,
+          "filamento": 3563,
+          "ganancia": 13485
+        },
+        {
+          "pack": 2,
+          "precio": 56400,
+          "comision": 9024,
+          "envio": 0,
+          "filamento": 7126,
+          "ganancia": 40250
+        },
+        {
+          "pack": 3,
+          "precio": 80400,
+          "comision": 12864,
+          "envio": 0,
+          "filamento": 10690,
+          "ganancia": 56846
+        },
+        {
+          "pack": 5,
+          "precio": 126900,
+          "comision": 20304,
+          "envio": 0,
+          "filamento": 17816,
+          "ganancia": 88780
+        },
+        {
+          "pack": 10,
+          "precio": 239700,
+          "comision": 38352,
+          "envio": 0,
+          "filamento": 35632,
+          "ganancia": 165716
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2026-12-22"
     }
   }
 }
