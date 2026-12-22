@@ -3442,7 +3442,16 @@
     "estado": "pendiente",
     "mascota": "carpi",
     "fuente": "higgsfield",
-    "ambiente": "patio-navidad-verano"
+    "ambiente": "patio-navidad-verano",
+    "edicion": {
+      "atmosfera": "navideno",
+      "transicion": "fundido",
+      "movimiento": "push_in",
+      "textos": "caja",
+      "ritmo": "lento"
+    },
+    "musica": "fluffing-a-duck",
+    "voz": true
   },
   {
     "id": "2026-12-26-reel",
