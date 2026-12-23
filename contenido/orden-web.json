@@ -1,7 +1,7 @@
 {
- "modo": "dueño",
+ "modo": "agente",
  "guardado": "2026-12-21 19:01",
- "nota": "Orden que guardó el dueño en la página 'Orden de la tienda' (https://claude.ai/artifact/A2hjHoLKtucBc6KFTPuiPZ). 23/12/2026: los nombres provisorios 'nuevo-*' ya tienen su producto real, en el mismo lugar. Catálogo evaluado el 23/12; pasar modo a 'agente' solo con el OK del dueño a la lista de los 10 primeros.",
+ "nota": "Orden que guardó el dueño en la página 'Orden de la tienda' (https://claude.ai/artifact/A2hjHoLKtucBc6KFTPuiPZ). 23/12/2026: los nombres provisorios 'nuevo-*' ya tienen su producto real, en el mismo lugar. Catálogo evaluado el 23/12; modo 'agente' desde el 23/12/2026 con el OK del dueño a la lista de los 10 primeros.",
  "slugs": [
   "hoyo-flotante-con-bandera-para-pileta",
   "cesto-pelota-de-golf-grande",

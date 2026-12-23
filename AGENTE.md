@@ -625,7 +625,7 @@ evaluacion:          # notas de 1 a 10, con una línea de por qué
   de verdad se destacan. Productos de chiste, muy de nicho, frágiles o que no se entienden en la foto: nota baja.
 - `agente/tienda.py > ordenar()` en modo `"agente"` (contenido/orden-web.json) mezcla: 45 % esta evaluación,
   35 % el rendimiento real (Instagram, ventas y visitas de ML, toques de WhatsApp) y 20 % el lugar que le dio el
-  dueño en su página de orden. Mientras el modo sea `"dueño"`, manda el orden que guardó él.
+  dueño en su página de orden. Está en modo `"agente"` desde el 23/12/2026 (OK del dueño); en `"dueño"` manda el orden que guardó él.
 - Cada lunes, la rutina revisa la evaluación con los datos nuevos: si un producto vende o rinde mucho más (o mucho
   menos) de lo que dice su nota de `compra`, ajustala y anotá el cambio en `porque`.
 - Antes de pasar a modo `"agente"` por primera vez, mandale al dueño la lista de los 10 primeros con el motivo
