@@ -399,7 +399,9 @@ def ajustar_titulo(draw, texto, ancho_max, alto_max, inicial, minimo=44, interli
     tam = inicial
     while tam > minimo:
         f = fuente_titulo(tam, texto)
-        if alto_texto(draw, texto, f, ancho_max, interlineado) <= alto_max:
+        # también de ancho: una palabra larga no se parte, así que tiene que entrar entera
+        if (alto_texto(draw, texto, f, ancho_max, interlineado) <= alto_max
+                and all(draw.textlength(p, font=f) <= ancho_max for p in limpiar(texto).split())):
             return f
         tam -= 4
     return fuente_titulo(minimo, texto)
@@ -685,7 +687,7 @@ def _portada_sangre(foto, titulo, subtitulo, etiqueta, extras):
     d = ImageDraw.Draw(im)
     f_sub = fuente(38, 500)
     titulo = _titulo_txt(titulo)
-    W = _ancho_txt(960, 620)
+    W = _ancho_txt(960, 540)  # con Carpi: la mano llega a x≈610 y no puede tocar el título
     f_tit = ajustar_titulo(d, titulo, W, 330, 104)
     if arriba:
         _marca_chica(im, 60, 1350 - 110, BLANCO)
@@ -724,7 +726,7 @@ def _portada_tarjeta(foto, titulo, subtitulo, etiqueta, extras):
     if etiqueta:
         _etiqueta(d, (540 if not CARPI_PORTADA["pose"] else 360, caja[3] - 30), etiqueta, centro=True, tam=32)
     titulo = _titulo_txt(titulo)
-    W, cen = (940, True) if not CARPI_PORTADA["pose"] else (640, False)
+    W, cen = (940, True) if not CARPI_PORTADA["pose"] else (540, False)  # con Carpi: la mano llega a x≈625
     f_tit = ajustar_titulo(d, titulo, W, 230, 92)
     y = texto_bloque(d, (70, 960), titulo, f_tit, c["texto"], W, 1.08, centrado=cen)
     if subtitulo:
