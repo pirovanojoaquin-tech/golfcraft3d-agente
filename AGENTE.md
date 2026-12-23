@@ -160,7 +160,7 @@ producto **real en 3D**; la arma sola `tienda.yml` como siempre (datos de `produ
   grande, Carpi presentando + personalizados, promos/reseñas (`contenido/resenas.json`) y el botón flotante de
   WhatsApp con Carpi. Fuentes web livianas en `assets/fonts/web/` (woff2).
 - **Revisar:** `python -m agente.tienda --salida /tmp/sitio --previa` incluye los productos que todavía no salieron
-  en IG (solo para mirar: la web real sigue la regla del estreno). Capturas y video de referencia en
+  en IG (solo para mirar: la web real espera el estreno salvo que info.yaml tenga `en_web: true`; desde el 23/12/2026 el dueño quiere todo producto terminado en la web, así que ponéselo al terminarlo junto con `fotos_aprobadas`). Capturas y video de referencia en
   `contenido/web-3d/2026-12-17/`. Siempre: sin scroll horizontal, que el hero entre en 1440x900 y 390x844, y que el 3D
   cargue sin errores de consola.
 
