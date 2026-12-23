@@ -9,3 +9,4 @@ sitio/
 # impresiones, no para redistribuir los archivos. Los STL quedan solo en local y en la bóveda privada.
 disenos/*/modelo-privado/
 productos/*/fotos/*.png.json
+*.jpg.png.json
