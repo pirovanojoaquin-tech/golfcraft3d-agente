@@ -1,0 +1,176 @@
+[
+ {
+  "text": "Mi",
+  "start": 0.0,
+  "end": 0.32,
+  "type": "word"
+ },
+ {
+  "text": "guante",
+  "start": 0.32,
+  "end": 0.78,
+  "type": "word"
+ },
+ {
+  "text": "vivía",
+  "start": 0.78,
+  "end": 1.58,
+  "type": "word"
+ },
+ {
+  "text": "hecho",
+  "start": 1.58,
+  "end": 1.78,
+  "type": "word"
+ },
+ {
+  "text": "un",
+  "start": 1.78,
+  "end": 1.96,
+  "type": "word"
+ },
+ {
+  "text": "bollo",
+  "start": 1.96,
+  "end": 2.26,
+  "type": "word"
+ },
+ {
+  "text": "en",
+  "start": 2.26,
+  "end": 2.38,
+  "type": "word"
+ },
+ {
+  "text": "el",
+  "start": 2.38,
+  "end": 2.46,
+  "type": "word"
+ },
+ {
+  "text": "bolsillo...",
+  "start": 2.46,
+  "end": 2.96,
+  "type": "word"
+ },
+ {
+  "text": "Con",
+  "start": 3.2,
+  "end": 3.46,
+  "type": "word"
+ },
+ {
+  "text": "el",
+  "start": 3.46,
+  "end": 3.6,
+  "type": "word"
+ },
+ {
+  "text": "porta",
+  "start": 3.6,
+  "end": 3.92,
+  "type": "word"
+ },
+ {
+  "text": "guante",
+  "start": 3.92,
+  "end": 4.3,
+  "type": "word"
+ },
+ {
+  "text": "queda",
+  "start": 4.3,
+  "end": 4.92,
+  "type": "word"
+ },
+ {
+  "text": "estirado,",
+  "start": 4.92,
+  "end": 5.6,
+  "type": "word"
+ },
+ {
+  "text": "se",
+  "start": 5.8,
+  "end": 6.02,
+  "type": "word"
+ },
+ {
+  "text": "seca,",
+  "start": 6.02,
+  "end": 6.4,
+  "type": "word"
+ },
+ {
+  "text": "y",
+  "start": 6.4,
+  "end": 6.66,
+  "type": "word"
+ },
+ {
+  "text": "va",
+  "start": 7.04,
+  "end": 7.16,
+  "type": "word"
+ },
+ {
+  "text": "colgado",
+  "start": 7.16,
+  "end": 7.66,
+  "type": "word"
+ },
+ {
+  "text": "de",
+  "start": 7.66,
+  "end": 7.86,
+  "type": "word"
+ },
+ {
+  "text": "la",
+  "start": 7.86,
+  "end": 7.98,
+  "type": "word"
+ },
+ {
+  "text": "bolsa.",
+  "start": 7.98,
+  "end": 8.4,
+  "type": "word"
+ },
+ {
+  "text": "El",
+  "start": 8.56,
+  "end": 8.76,
+  "type": "word"
+ },
+ {
+  "text": "swing",
+  "start": 8.76,
+  "end": 9.06,
+  "type": "word"
+ },
+ {
+  "text": "se",
+  "start": 9.06,
+  "end": 9.56,
+  "type": "word"
+ },
+ {
+  "text": "hace",
+  "start": 9.56,
+  "end": 9.78,
+  "type": "word"
+ },
+ {
+  "text": "con",
+  "start": 9.78,
+  "end": 10.02,
+  "type": "word"
+ },
+ {
+  "text": "calma.",
+  "start": 10.02,
+  "end": 10.48,
+  "type": "word"
+ }
+]

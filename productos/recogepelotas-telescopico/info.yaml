@@ -1,0 +1,304 @@
+nombre: Recogepelotas telescópico
+descripcion: Recogepelotas con mango de 8 tramos que se estiran y aro portapelota en la punta.
+  Según el modelo mide unos 29 cm plegado y hasta unos 1,5 m estirado. Diseño de un autor independiente,
+  con su permiso.
+personalizable: Color a elección
+precio: 27700
+gramos: 218.3
+tiempo: 8 h 46 min
+colores:
+- negro
+- azul
+- rojo
+destacado: false
+notas: 'Gramos y tiempo: PrusaSlicer con agente/perfiles/bambu_pla.ini (agente.preparar.laminar),
+  pieza por pieza. PENDIENTE probar una impresión: que los tramos deslicen y traben, y que el
+  aro retenga la pelota.'
+origen: tercero_con_permiso
+coleccion: golf-con-permiso-40
+diseno: recogepelotas-telescopico
+autor: PENDIENTE
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor
+  y comprobante pendientes)
+mencion: Diseño de un autor independiente, con su permiso.
+sin_3d: true
+en_preparacion: true
+printables_id: null
+url: null
+carpeta_zip: 13 - Recogepelotas telescópico
+piezas:
+- archivo: mango.stl
+  ruta: disenos/recogepelotas-telescopico/modelo-privado/vista.stl
+  gramos: 194.9
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 13 - Recogepelotas
+    telescópico > 01 - Mango extensible.stl
+- archivo: aro-roscado.stl
+  ruta: disenos/recogepelotas-telescopico/modelo-privado/vista.stl
+  gramos: 10.5
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 13 - Recogepelotas
+    telescópico > 02 - Aro roscado.stl
+- archivo: aro-sujecion.stl
+  ruta: disenos/recogepelotas-telescopico/modelo-privado/vista.stl
+  gramos: 7.7
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 13 - Recogepelotas
+    telescópico > 03 - Aro de sujeción.stl
+- archivo: tapa.stl
+  ruta: disenos/recogepelotas-telescopico/modelo-privado/vista.stl
+  gramos: 5.3
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 13 - Recogepelotas
+    telescópico > 04 - Tapa.stl
+modelo_vista: disenos/recogepelotas-telescopico/modelo-privado/vista.stl
+piezas_nota: vista.stl = armado con 2 tramos estirados (posición posible), aro roscado en el
+  tramo más fino, aro de sujeción en los agujeros del aro (perpendicular) y tapa en el puño;
+  vista-plegado.stl = plegado con el cabezal puesto. El mango se imprime de una con los 8 tramos;
+  los puentes de la base se cortan.
+armado: '4 piezas: mango de 8 tramos (se imprime de una), aro roscado, aro de sujeción y tapa.'
+escala: null
+reel: false
+ml_titulo: Recogepelotas De Golf Telescopico Hasta 1,5 M Sacapelotas
+problema: Agacharte o estirarte para sacar la pelota de un lugar incómodo.
+palabra: ALCANZÁ
+categoria: accesorio
+ficha:
+  que_es: Un recogepelotas de golf con mango telescópico de 8 tramos y un aro portapelota en
+    la punta.
+  para_que_sirve: Alcanzar y levantar la pelota sin agacharte ni meterte donde está, y guardarlo
+    corto en la bolsa.
+  como_se_usa:
+  - Se enrosca el aro en la punta del tramo más fino.
+  - Se estiran los tramos que hagan falta.
+  - Se apoya el aro sobre la pelota para juntarla.
+  - Se vuelven a meter los tramos para guardarlo.
+  donde_y_cuando: En la cancha o en la práctica, cuando la pelota queda lejos o en un lugar
+    incómodo; guardado en la bolsa.
+  escenas:
+  - Acostado sobre el pasto con la pelota dentro del aro.
+  - Entero sobre el green, con los tramos estirados.
+  - Plegado sobre el pasto, para mostrar lo corto que queda.
+  errores_a_evitar:
+  - Prometer que llega al fondo de una laguna o que no se rompe.
+  - Mostrarlo verde sobre el pasto.
+  - Pelota atravesando los aros.
+  uso_dificil_en_foto: true
+  uso_dificil_en_foto_motivo: 'Se estira y junta la pelota: se entiende mejor en movimiento.'
+  publico: Golfista habitual; regalo.
+  ocasion: Todo el año; regalo y Día del Padre.
+  colores_motivo: 'Negro primero: contrasta con el pasto y la pelota blanca resalta dentro del
+    aro.'
+uso_dificil_en_foto: true
+combinaciones:
+- nombre: Clásico
+  colores:
+    mango: negro
+    cabezal: negro
+- nombre: Alta visibilidad
+  colores:
+    mango: negro
+    cabezal: amarillo
+- nombre: Rojo y blanco
+  colores:
+    mango: rojo
+    cabezal: blanco
+portada_carpi:
+  titulo: Alcanzá tu pelota
+  subtitulo: Recogepelotas telescópico
+  etiqueta: Cancha
+  temporada: verano
+listo_para_planificar: false
+espera_autor: true
+ig_permalink: https://www.instagram.com/p/Dbo-BeyjTgX/
+medidas_mm:
+  largo: 286
+  ancho: 75
+  alto: 51
+colores_png:
+- negro
+- rojo
+- blanco
+- azul
+- verde
+- amarillo
+tomas:
+- nombre: uso-1
+  escena: real
+  params:
+    hdri: limpopo_golf_course
+    hdri_giro: 350
+    exposicion: 0.1
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - -2048
+      - 5628
+    props: []
+    fstop: 22
+    pelotas:
+    - - -2.0
+      - -283.3
+      - 11.6
+    rotar_producto:
+    - 90
+    - 0
+    - 0
+    encuadre_mm:
+    - 0
+    - -285
+    - 35
+    - 90
+    - 150
+    - 70
+  color: negro
+  angulo: 38
+  giro: 30
+  margen: 1.1
+- nombre: uso-2
+  escena: real
+  params:
+    hdri: limpopo_golf_course
+    hdri_giro: 325
+    exposicion: 0.1
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - -2048
+      - 5628
+    props: []
+    fstop: 18
+    pelotas:
+    - - -2.0
+      - -283.3
+      - 11.6
+    rotar_producto:
+    - 90
+    - 0
+    - 0
+  color: negro
+  angulo: 48
+  giro: 55
+  margen: 1.05
+- nombre: uso-3
+  escena: real
+  modelo: disenos/recogepelotas-telescopico/modelo-privado/vista-plegado.stl
+  params:
+    hdri: limpopo_golf_course
+    hdri_giro: 340
+    exposicion: 0.1
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - -2048
+      - 5628
+    props: []
+    fstop: 18
+    pelotas:
+    - - -2.0
+      - -105.3
+      - 11.6
+    rotar_producto:
+    - 90
+    - 0
+    - 0
+  color: negro
+  angulo: 42
+  giro: 40
+  margen: 1.0
+- nombre: colores
+  escena: real
+  modelo: disenos/recogepelotas-telescopico/modelo-privado/vista-plegado.stl
+  params:
+    hdri: limpopo_golf_course
+    hdri_giro: 340
+    exposicion: 0.1
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - -2048
+      - 5628
+    props: []
+    fstop: 18
+    pelotas:
+    - - -2.0
+      - -105.3
+      - 11.6
+    rotar_producto:
+    - 90
+    - 0
+    - 0
+  angulo: 42
+  giro: 40
+  margen: 1.0
+  colores:
+  - negro
+  - azul
+  - rojo
+ml_categoria: MLA1358

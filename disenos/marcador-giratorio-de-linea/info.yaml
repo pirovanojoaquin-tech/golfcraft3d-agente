@@ -1,0 +1,14 @@
+nombre: Marcador giratorio de línea
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor
+  y comprobante pendientes)
+estado: listo
+producto: productos/marcador-giratorio-de-linea
+carpeta_zip: 16 - Marcador giratorio de línea
+archivos: 'Privados: en la bóveda (Modelos con permiso/Colección 40/) y en modelo-privado/ solo
+  en local (no se suben al repo público).'
+piezas:
+- base.stl
+- puntero.stl
+- tapa.stl

@@ -1,0 +1,255 @@
+nombre: Portapelotas para carro
+descripcion: 'Tubo para llevar 4 pelotas a la vista en el carro de golf, con traba y un anclaje
+  que se engancha en un borde o perfil plano de hasta 6,4 mm de espesor. El tubo mide 20 cm
+  de alto y 5 cm de diámetro. Antes de comprar, medí tu carro: en perfiles más gruesos o redondos
+  no entra. Diseño de un autor independiente, con su permiso.'
+personalizable: Color del tubo y el anclaje a elección; traba en rojo
+precio: 13000
+gramos: 95.2
+tiempo: 2 h 50 min
+colores:
+- negro
+- blanco
+- azul
+destacado: false
+notas: 'Gramos y tiempo: PrusaSlicer con agente/perfiles/bambu_pla.ini (agente.preparar.laminar):
+  tubo B + anclaje + traba. El zip trae además el tubo A (igual, sin tope arriba del taco) y
+  un segundo anclaje idéntico: no se incluyen.'
+origen: tercero_con_permiso
+coleccion: golf-con-permiso-40
+diseno: portapelotas-para-carro
+autor: PENDIENTE
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor
+  y comprobante pendientes)
+mencion: Diseño de un autor independiente, con su permiso.
+sin_3d: true
+en_preparacion: true
+printables_id: null
+url: null
+carpeta_zip: 30 - Portapelotas para carro
+piezas:
+- archivo: tubo.stl
+  ruta: disenos/portapelotas-para-carro/modelo-privado/vista.stl
+  gramos: 76.7
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 30 - Portapelotas
+    para carro > 03 - Tubo B.stl
+- archivo: anclaje.stl
+  ruta: disenos/portapelotas-para-carro/modelo-privado/vista.stl
+  gramos: 11.2
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 30 - Portapelotas
+    para carro > 01 - Anclaje A.stl
+- archivo: traba.stl
+  ruta: disenos/portapelotas-para-carro/modelo-privado/traba-vista.stl
+  gramos: 7.3
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 30 - Portapelotas
+    para carro > 05 - Traba.stl
+  color: rojo
+modelo_vista: disenos/portapelotas-para-carro/modelo-privado/vista.stl
+piezas_nota: vista.stl = tubo B + anclaje deslizado en la cola de milano del taco, contra el
+  tope, con el canal hacia abajo; traba-vista.stl = traba atravesando las dos ventanas, abajo.
+  La traba entra de canto por la ventana y se gira para que las muescas tomen los parantes.
+armado: '3 piezas: tubo, anclaje (se desliza en la espalda del tubo) y traba.'
+escala: null
+reel: false
+ml_titulo: Porta Pelotas De Golf Para Carro Tubo Para 4 Pelotas
+problema: Buscar la pelota de repuesto en el fondo de la bolsa en el medio de la vuelta.
+palabra: CARRO
+categoria: accesorio
+ficha:
+  que_es: Un tubo con ventanas para 4 pelotas, con traba y un anclaje para el carro de golf.
+  para_que_sirve: Tener las pelotas de repuesto a mano y a la vista en el carro.
+  como_se_usa:
+  - Se engancha el anclaje en un borde plano del carro (hasta 6,4 mm).
+  - Se desliza el tubo en el anclaje desde arriba.
+  - Se pasa la traba por las ventanas y se gira.
+  - Se cargan 4 pelotas por arriba.
+  donde_y_cuando: En el carro de golf, durante la vuelta.
+  escenas:
+  - Cargado con 4 pelotas, visto por la ventana, parado sobre una mesa.
+  - Desde atrás en diagonal, con el anclaje a la vista.
+  - De frente a la otra ventana, sobre una mesa del club.
+  errores_a_evitar:
+  - Mostrar un carro inventado o de una marca.
+  - Decir que entra en cualquier carro.
+  - Pelotas atravesando el tubo o la traba.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Con las 4 pelotas adentro se entiende enseguida.
+  publico: Golfista que usa carro; regalo.
+  ocasion: Todo el año; Día del Padre.
+  colores_motivo: 'Negro primero: se integra al carro y las pelotas blancas resaltan; traba
+    roja de contraste.'
+uso_dificil_en_foto: false
+combinaciones:
+- nombre: Clásico
+  colores:
+    tubo: negro
+    traba: rojo
+- nombre: Claro
+  colores:
+    tubo: blanco
+    traba: rojo
+- nombre: Azul
+  colores:
+    tubo: azul
+    traba: blanco
+portada_carpi:
+  titulo: Tus pelotas a mano
+  subtitulo: Portapelotas para carro
+  etiqueta: Cancha
+  temporada: verano
+listo_para_planificar: false
+espera_autor: true
+ig_permalink: https://www.instagram.com/p/DbMiCJWDUwr/
+medidas_mm:
+  largo: 75
+  ancho: 72
+  alto: 200
+colores_png:
+- negro
+- rojo
+- blanco
+- azul
+- verde
+- amarillo
+tomas:
+- nombre: uso-1
+  escena: real
+  params:
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: cayley_interior
+    hdri_color: 0.6
+    exposicion: -0.2
+    madera: white_oak_veneer
+    madera_mm: 1500
+    pelotas:
+    - - 0
+      - 11.93
+      - 18.1
+    - - 0
+      - 11.93
+      - 60.8
+    - - 0
+      - 11.93
+      - 103.5
+    - - 0
+      - 11.93
+      - 146.2
+    fstop: 8
+  color: negro
+  angulo: 14
+  giro: 68
+  margen: 1.15
+- nombre: uso-2
+  escena: real
+  params:
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: wooden_lounge
+    hdri_color: 0.55
+    exposicion: -0.7
+    madera: walnut_veneer
+    madera_mm: 1500
+    pelotas:
+    - - 0
+      - 11.93
+      - 18.1
+    - - 0
+      - 11.93
+      - 60.8
+    - - 0
+      - 11.93
+      - 103.5
+    - - 0
+      - 11.93
+      - 146.2
+    fstop: 8
+  color: negro
+  angulo: 22
+  giro: 30
+  margen: 1.15
+- nombre: uso-3
+  escena: real
+  params:
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: reading_room
+    hdri_giro: 180
+    hdri_color: 0.8
+    exposicion: -0.45
+    madera: wood_table_worn
+    madera_mm: 1200
+    madera_brillo: 1.2
+    madera_color: 0.9
+    pelotas:
+    - - 0
+      - 11.93
+      - 18.1
+    - - 0
+      - 11.93
+      - 60.8
+    - - 0
+      - 11.93
+      - 103.5
+    - - 0
+      - 11.93
+      - 146.2
+    fstop: 8
+  color: negro
+  angulo: 18
+  giro: -75
+  margen: 1.15
+- nombre: colores
+  escena: real
+  params:
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: cayley_interior
+    hdri_color: 0.6
+    exposicion: -0.2
+    madera: white_oak_veneer
+    madera_mm: 1500
+    pelotas:
+    - - 0
+      - 11.93
+      - 18.1
+    - - 0
+      - 11.93
+      - 60.8
+    - - 0
+      - 11.93
+      - 103.5
+    - - 0
+      - 11.93
+      - 146.2
+    fstop: 8
+  angulo: 14
+  giro: 68
+  margen: 1.15
+  colores:
+  - negro
+  - blanco
+  - azul
+ml_categoria: MLA1358

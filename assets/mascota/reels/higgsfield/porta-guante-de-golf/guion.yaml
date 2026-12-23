@@ -1,0 +1,45 @@
+id: 2027-01-05-reel
+salida: contenido/media/2027-01-05/reel.mp4
+ambiente: green-atardecer
+voz: assets/mascota/reels/higgsfield/porta-guante-de-golf/voz.mp3
+subtitulos: assets/mascota/reels/higgsfield/porta-guante-de-golf/palabras.json
+voz_desde: 0
+edicion:
+  transiciones:
+  - corte
+escenas:
+- video: assets/mascota/reels/higgsfield/porta-guante-de-golf/carpi-habla.mp4
+  desde: 0.0
+  dur: 1.64
+  texto: Guante hecho un bollo
+- video: assets/mascota/reels/higgsfield/porta-guante-de-golf/carpi-habla.mp4
+  desde: 4.0
+  dur: 1.64
+- imagen: assets/mascota/reels/higgsfield/porta-guante-de-golf/insertos/uso-2.jpg
+  dur: 1.16
+  mov: push_in
+  texto: Porta guante
+- imagen: assets/mascota/reels/higgsfield/porta-guante-de-golf/insertos/uso-1.jpg
+  dur: 1.52
+  mov: push_in
+  texto: El guante queda estirado
+- imagen: assets/mascota/reels/higgsfield/porta-guante-de-golf/insertos/uso-3.jpg
+  dur: 0.88
+  mov: push_in
+- video: assets/mascota/reels/higgsfield/porta-guante-de-golf/carpi-habla.mp4
+  desde: 9.56
+  dur: 1.96
+- video: assets/mascota/reels/higgsfield/porta-guante-de-golf/carpi-habla.mp4
+  desde: 12.0
+  dur: 2.04
+cierre:
+  producto: porta-guante-de-golf
+  png: negro.png
+  titulo: Porta guante de golf
+  sub: Diseño propio GolfCraft3D
+  cta: Link en la bio
+  dur: 3.6
+fuente: Higgsfield, prueba de 3 días (Seedance 2.5, voz de Carpi como referencia),
+  reel 13 de contenido/reels-higgsfield/guiones.yaml. Sin la toma en que la IA colgó
+  el guante por debajo del soporte (va calzado encima) y sin "duraba dos rondas" (no
+  hay dato).

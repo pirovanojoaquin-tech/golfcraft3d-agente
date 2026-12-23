@@ -3719,5 +3719,29 @@
     "musica": "bossa-antigua",
     "ambiente": "club-house",
     "voz": true
+  },
+  {
+    "id": "2027-01-05-reel",
+    "fecha": "2027-01-05",
+    "hora": "19:00",
+    "tipo": "REEL",
+    "producto": "porta-guante-de-golf",
+    "imagenes": [
+      "contenido/media/2027-01-05/reel.mp4"
+    ],
+    "caption": "¿El guante siempre arrugado en el bolsillo? 🏌️\n\nMi guante vivía hecho un bollo en el bolsillo... Con el porta guante queda estirado, se seca, y va colgado de la bolsa. El swing se hace con calma.\n\nPorta guante de golf · Diseño exclusivo GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf",
+    "estado": "pendiente",
+    "mascota": "carpi",
+    "fuente": "higgsfield",
+    "edicion": {
+      "atmosfera": "tranquilo",
+      "transicion": "deslizar",
+      "movimiento": "paneo",
+      "textos": "caja",
+      "ritmo": "medio"
+    },
+    "musica": "carefree",
+    "ambiente": "green-atardecer",
+    "voz": true
   }
 ]

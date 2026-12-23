@@ -1,0 +1,320 @@
+nombre: Marcador giratorio de línea
+descripcion: Marcador de bola con dos púas para clavar en el green y un puntero que gira para
+  apuntar la dirección del putt, con tapa para llevarlo en el bolsillo. Mide unos 4,5 × 2,7
+  cm. Diseño de un autor independiente, con su permiso.
+personalizable: Color de la base y la tapa a elección; puntero en blanco
+precio: 7000
+gramos: 6.8
+tiempo: 0 h 22 min
+colores:
+- negro
+- rojo
+- azul
+destacado: false
+notas: 'Gramos y tiempo: PrusaSlicer con agente/perfiles/bambu_pla.ini (agente.preparar.laminar),
+  pieza por pieza. El puntero es liso (sin líneas pintadas).'
+origen: tercero_con_permiso
+coleccion: golf-con-permiso-40
+diseno: marcador-giratorio-de-linea
+autor: PENDIENTE
+autor_original: PENDIENTE
+titulo_original: PENDIENTE
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor
+  y comprobante pendientes)
+mencion: Diseño de un autor independiente, con su permiso.
+sin_3d: true
+en_preparacion: true
+printables_id: null
+url: null
+carpeta_zip: 16 - Marcador giratorio de línea
+piezas:
+- archivo: base.stl
+  ruta: disenos/marcador-giratorio-de-linea/modelo-privado/vista.stl
+  gramos: 1.7
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 16 - Marcador
+    giratorio de línea > 02 - Base.stl
+- archivo: puntero.stl
+  ruta: disenos/marcador-giratorio-de-linea/modelo-privado/puntero-vista.stl
+  gramos: 2.1
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 16 - Marcador
+    giratorio de línea > 01 - Puntero.stl
+  color: blanco
+- archivo: tapa.stl
+  ruta: disenos/marcador-giratorio-de-linea/modelo-privado/vista-con-tapa.stl
+  gramos: 3.0
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 16 - Marcador
+    giratorio de línea > 03 - Tapa.stl
+modelo_vista: disenos/marcador-giratorio-de-linea/modelo-privado/vista.stl
+piezas_nota: vista.stl = base con las púas hacia abajo; puntero-vista.stl = puntero encajado
+  a presión en el agujero central (otro color); vista-con-tapa.stl = base + tapa apoyada al
+  lado. La tapa cubre las púas para llevarlo.
+armado: '3 piezas: base con púas, puntero giratorio y tapa de las púas.'
+escala: null
+reel: false
+ml_titulo: Marcador Pelota Golf Con Puntero Giratorio De Linea Y Tapa
+problema: Levantar la pelota en el green y perder la dirección que habías elegido.
+palabra: APUNTÁ
+categoria: accesorio
+ficha:
+  que_es: Un marcador de bola que se clava en el green y tiene un puntero que gira.
+  para_que_sirve: Marcar la bola y dejar señalada la dirección del putt antes de volver a apoyarla.
+  como_se_usa:
+  - Se saca la tapa de las púas.
+  - Se clava la base en el green, detrás de la pelota.
+  - Se gira el puntero hacia donde querés patear.
+  - Se vuelve a poner la pelota, se alinea y se saca el marcador antes de pegar.
+  donde_y_cuando: En el green, al marcar la pelota; en el bolsillo con la tapa puesta.
+  escenas:
+  - Clavado en el green con la pelota detrás, línea de la pelota alineada con el puntero.
+  - Visto desde arriba, puntero y pelota.
+  - Con la tapa al lado, sobre el green.
+  errores_a_evitar:
+  - Dibujarle o prometer líneas pintadas en el puntero.
+  - Base verde sobre el pasto.
+  - Puntero flotando fuera de la base.
+  uso_dificil_en_foto: true
+  uso_dificil_en_foto_motivo: El giro del puntero se entiende mejor en movimiento.
+  publico: Golfista habitual; regalo chico.
+  ocasion: Todo el año.
+  colores_motivo: 'Base negra con puntero blanco: el puntero se ve claro sobre el pasto.'
+uso_dificil_en_foto: true
+combinaciones:
+- nombre: Clásico
+  colores:
+    base: negro
+    puntero: blanco
+- nombre: Rojo
+  colores:
+    base: rojo
+    puntero: blanco
+- nombre: Azul
+  colores:
+    base: azul
+    puntero: blanco
+portada_carpi:
+  titulo: Apuntá tu putt
+  subtitulo: Marcador con puntero giratorio
+  etiqueta: Green
+  temporada: verano
+listo_para_planificar: false
+espera_autor: true
+ig_permalink: https://www.instagram.com/p/DbZl95vDaTE/
+medidas_mm:
+  largo: 45
+  ancho: 27
+  alto: 16
+colores_png:
+- negro
+- rojo
+- blanco
+- azul
+- verde
+- amarillo
+tomas:
+- nombre: uso-1
+  escena: real
+  acentos: &id001
+  - ruta: disenos/marcador-giratorio-de-linea/modelo-privado/puntero-vista.stl
+    color: blanco
+  params:
+    hdri: limpopo_golf_course
+    hdri_giro: 210
+    exposicion: 0.1
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - -2048
+      - 5628
+    props:
+    - tipo: pelota
+      pos:
+      - 0
+      - -45
+      - 0
+      linea: true
+      giro_linea: 90
+    fstop: 6
+    levantar_mm: -8.5
+    encuadre_mm:
+    - 0
+    - -18
+    - 18
+    - 75
+    - 100
+    - 35
+  color: negro
+  angulo: 35
+  giro: 170
+  margen: 1.1
+- nombre: uso-2
+  escena: real
+  acentos: *id001
+  params:
+    hdri: limpopo_golf_course
+    hdri_giro: 165
+    exposicion: 0.1
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - -2048
+      - 5628
+    props:
+    - tipo: pelota
+      pos:
+      - 0
+      - -45
+      - 0
+      linea: true
+      giro_linea: 90
+    fstop: 6
+    levantar_mm: -8.5
+    encuadre_mm:
+    - 0
+    - -18
+    - 18
+    - 75
+    - 100
+    - 35
+  color: negro
+  angulo: 55
+  giro: 215
+  margen: 1.1
+- nombre: uso-3
+  escena: real
+  modelo: disenos/marcador-giratorio-de-linea/modelo-privado/vista-con-tapa.stl
+  acentos: *id001
+  params:
+    hdri: limpopo_golf_course
+    hdri_giro: 230
+    exposicion: 0.1
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - -2048
+      - 5628
+    props:
+    - tipo: pelota
+      pos:
+      - -19.6
+      - -45
+      - 0
+      linea: true
+      giro_linea: 90
+    fstop: 7
+    levantar_mm: -8.5
+    encuadre_mm:
+    - 0
+    - -12
+    - 18
+    - 90
+    - 95
+    - 35
+  color: negro
+  angulo: 32
+  giro: 150
+  margen: 1.15
+- nombre: colores
+  escena: real
+  acentos: *id001
+  params:
+    hdri: limpopo_golf_course
+    hdri_giro: 210
+    exposicion: 0.1
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - -2048
+      - 5628
+    props:
+    - tipo: pelota
+      pos:
+      - 0
+      - -45
+      - 0
+      linea: true
+      giro_linea: 90
+    fstop: 6
+    levantar_mm: -8.5
+    encuadre_mm:
+    - 0
+    - -18
+    - 18
+    - 75
+    - 100
+    - 35
+  angulo: 35
+  giro: 170
+  margen: 1.1
+  colores:
+  - negro
+  - rojo
+  - azul
+ml_categoria: MLA1358
