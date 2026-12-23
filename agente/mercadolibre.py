@@ -1456,6 +1456,8 @@ def pedido(nombre, publicar_=False):
     }
     item["attributes"] += atributos_principales({"nombre": d["modelo"], "colores": [d["color"].lower()], "gramos": int(peso)},
                                                 1, atributos, {a["id"] for a in item["attributes"]})
+    item["attributes"] += [{"id": k, "value_name": v} for k, v in (("VALUE_ADDED_TAX", CFG.get("iva")),
+                           ("IMPORT_DUTY", CFG.get("impuesto_interno"))) if k in atributos and v]
     try:
         for aviso in validar(item):
             print(f"PEDIDO aviso de ML: {aviso}")
