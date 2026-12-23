@@ -3433,6 +3433,115 @@
     }
   },
   {
+    "id": "2026-12-24-historia-1",
+    "fecha": "2026-12-24",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": "soporte-de-celular-caddie",
+    "imagenes": [
+      "contenido/media/2026-12-24/historia-1.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "collage·marca-nieve-rojo·luces·condensada",
+      "temporada": "fiestas",
+      "portada": "collage",
+      "fondo": "luces",
+      "titulo": "condensada",
+      "cierre": "cinta",
+      "combo": 4,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "soporte-de-celular-caddie",
+      "categoria": "regalo",
+      "hora": "10:00",
+      "franja": "manana",
+      "dia": "jueves",
+      "temporada": "navidad",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
+    "id": "2026-12-24-post",
+    "fecha": "2026-12-24",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": "soporte-de-celular-caddie",
+    "imagenes": [
+      "contenido/media/2026-12-24/post-1.jpg",
+      "contenido/media/2026-12-24/post-2.jpg",
+      "contenido/media/2026-12-24/post-3.jpg",
+      "contenido/media/2026-12-24/post-4.jpg",
+      "contenido/media/2026-12-24/post-5.jpg"
+    ],
+    "caption": "Nochebuena, sobremesa larga y alguien pide ver tu swing 🎄\nEl Caddie es una bolsa de golf de escritorio que sostiene el celular, parado o acostado, con funda o sin ella. Para videos, el score o una videollamada con los que están lejos.\n¡Feliz Navidad! Pedilo en tu color por DM 📩\nDiseño original de Jabz94, con permiso.\n#regalogolf #navidad #swingdegolf #soportecelular\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "collage·marca-nieve-rojo·luces·condensada",
+      "temporada": "fiestas",
+      "portada": "collage",
+      "fondo": "luces",
+      "titulo": "condensada",
+      "cierre": "cinta",
+      "combo": 4,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "post",
+      "producto": "soporte-de-celular-caddie",
+      "categoria": "regalo",
+      "hora": "12:30",
+      "franja": "mediodia",
+      "dia": "jueves",
+      "temporada": "navidad",
+      "gancho": "situacion",
+      "plantilla": "collage",
+      "fondo": "luces",
+      "titulo": "condensada",
+      "colores": "marca-nieve-rojo",
+      "carpi": true,
+      "atmosfera": "navideno",
+      "prueba": "portada-collage-vs-sangre:a"
+    }
+  },
+  {
+    "id": "2026-12-24-historia-2",
+    "fecha": "2026-12-24",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2026-12-24/historia-2.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "collage·marca-nieve-rojo·luces·condensada",
+      "temporada": "fiestas",
+      "portada": "collage",
+      "fondo": "luces",
+      "titulo": "condensada",
+      "cierre": "cinta",
+      "combo": 4,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "general",
+      "categoria": "general",
+      "hora": "16:00",
+      "franja": "tarde",
+      "dia": "jueves",
+      "temporada": "navidad",
+      "plantilla": "texto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
     "id": "2026-12-24-reel",
     "fecha": "2026-12-24",
     "hora": "19:00",
@@ -3455,6 +3564,148 @@
     },
     "musica": "local-forecast",
     "voz": true
+  },
+  {
+    "id": "2026-12-24-historia-3",
+    "fecha": "2026-12-24",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": "soporte-de-celular-caddie",
+    "imagenes": [
+      "contenido/media/2026-12-24/historia-3.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "collage·marca-nieve-rojo·luces·condensada",
+      "temporada": "fiestas",
+      "portada": "collage",
+      "fondo": "luces",
+      "titulo": "condensada",
+      "cierre": "cinta",
+      "combo": 4,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "soporte-de-celular-caddie",
+      "categoria": "regalo",
+      "hora": "20:30",
+      "franja": "noche",
+      "dia": "jueves",
+      "temporada": "navidad",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
+    "id": "2026-12-25-historia-1",
+    "fecha": "2026-12-25",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": "portabebidas-bolsa-de-golf",
+    "imagenes": [
+      "contenido/media/2026-12-25/historia-1.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·noche-nieve-dorado·liso·impacto",
+      "temporada": "fiestas",
+      "portada": "sangre",
+      "fondo": "liso",
+      "titulo": "impacto",
+      "cierre": "dividido",
+      "combo": 2,
+      "claro": 6
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "portabebidas-bolsa-de-golf",
+      "categoria": "regalo",
+      "hora": "10:00",
+      "franja": "manana",
+      "dia": "viernes",
+      "temporada": "navidad",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
+    "id": "2026-12-25-post",
+    "fecha": "2026-12-25",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": "portabebidas-bolsa-de-golf",
+    "imagenes": [
+      "contenido/media/2026-12-25/post-1.jpg",
+      "contenido/media/2026-12-25/post-2.jpg",
+      "contenido/media/2026-12-25/post-3.jpg",
+      "contenido/media/2026-12-25/post-4.jpg",
+      "contenido/media/2026-12-25/post-5.jpg"
+    ],
+    "caption": "Feliz Navidad desde el quincho ⛳🎄\nCuarenta grados, la mesa llena y la lata transpirando. Este portalatas con forma de bolsa de golf tiene asa y bolsillos en relieve: entra una lata estándar de 354 ml y la mesa queda seca.\nDespués queda de adorno en el bar. Pedilo en tu color por DM.\nDiseño original de CHurc, con permiso.\n#19hoyo #regalogolf #navidad #portalatas\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·noche-nieve-dorado·liso·impacto",
+      "temporada": "fiestas",
+      "portada": "sangre",
+      "fondo": "liso",
+      "titulo": "impacto",
+      "cierre": "dividido",
+      "combo": 2,
+      "claro": 6
+    },
+    "etiquetas": {
+      "formato": "post",
+      "producto": "portabebidas-bolsa-de-golf",
+      "categoria": "regalo",
+      "hora": "12:30",
+      "franja": "mediodia",
+      "dia": "viernes",
+      "temporada": "navidad",
+      "gancho": "situacion",
+      "plantilla": "sangre",
+      "fondo": "liso",
+      "titulo": "impacto",
+      "colores": "noche-nieve-dorado",
+      "carpi": true,
+      "atmosfera": "navideno",
+      "prueba": "portada-collage-vs-sangre:b"
+    }
+  },
+  {
+    "id": "2026-12-25-historia-2",
+    "fecha": "2026-12-25",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2026-12-25/historia-2.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·noche-nieve-dorado·liso·impacto",
+      "temporada": "fiestas",
+      "portada": "sangre",
+      "fondo": "liso",
+      "titulo": "impacto",
+      "cierre": "dividido",
+      "combo": 2,
+      "claro": 6
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "general",
+      "categoria": "general",
+      "hora": "16:00",
+      "franja": "tarde",
+      "dia": "viernes",
+      "temporada": "navidad",
+      "plantilla": "texto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
   },
   {
     "id": "2026-12-25-reel",
@@ -3481,6 +3732,148 @@
     "voz": true
   },
   {
+    "id": "2026-12-25-historia-3",
+    "fecha": "2026-12-25",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": "portabebidas-bolsa-de-golf",
+    "imagenes": [
+      "contenido/media/2026-12-25/historia-3.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·noche-nieve-dorado·liso·impacto",
+      "temporada": "fiestas",
+      "portada": "sangre",
+      "fondo": "liso",
+      "titulo": "impacto",
+      "cierre": "dividido",
+      "combo": 2,
+      "claro": 6
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "portabebidas-bolsa-de-golf",
+      "categoria": "regalo",
+      "hora": "20:30",
+      "franja": "noche",
+      "dia": "viernes",
+      "temporada": "navidad",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
+    "id": "2026-12-26-historia-1",
+    "fecha": "2026-12-26",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": "rampa-de-putt-con-retorno",
+    "imagenes": [
+      "contenido/media/2026-12-26/historia-1.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "collage·marca-nieve-rojo·rayas·serif2",
+      "temporada": "fiestas",
+      "portada": "collage",
+      "fondo": "rayas",
+      "titulo": "serif2",
+      "cierre": "cinta",
+      "combo": 4,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "rampa-de-putt-con-retorno",
+      "categoria": "entrenamiento",
+      "hora": "10:00",
+      "franja": "manana",
+      "dia": "sabado",
+      "temporada": "navidad",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
+    "id": "2026-12-26-post",
+    "fecha": "2026-12-26",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": "rampa-de-putt-con-retorno",
+    "imagenes": [
+      "contenido/media/2026-12-26/post-1.jpg",
+      "contenido/media/2026-12-26/post-2.jpg",
+      "contenido/media/2026-12-26/post-3.jpg",
+      "contenido/media/2026-12-26/post-4.jpg",
+      "contenido/media/2026-12-26/post-5.jpg"
+    ],
+    "caption": "El día después de Navidad no hay cancha, pero sí alfombra 🏌️\nLa bola sube la rampa, cae en el hoyo y vuelve rodando por el canal hacia vos. Sin pilas ni piezas extra: la apoyás en el piso y pateás una tras otra.\nIdeal para bajar el pan dulce. Pedila en tu color 📩\nDiseño original de Max Perlov, con permiso.\n#putting #practicadegolf #golfencasa #entrenamientogolf\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "collage·marca-nieve-rojo·rayas·serif2",
+      "temporada": "fiestas",
+      "portada": "collage",
+      "fondo": "rayas",
+      "titulo": "serif2",
+      "cierre": "cinta",
+      "combo": 4,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "post",
+      "producto": "rampa-de-putt-con-retorno",
+      "categoria": "entrenamiento",
+      "hora": "12:30",
+      "franja": "mediodia",
+      "dia": "sabado",
+      "temporada": "navidad",
+      "gancho": "situacion",
+      "plantilla": "collage",
+      "fondo": "rayas",
+      "titulo": "serif2",
+      "colores": "marca-nieve-rojo",
+      "carpi": true,
+      "atmosfera": "navideno",
+      "prueba": "portada-collage-vs-sangre:a"
+    }
+  },
+  {
+    "id": "2026-12-26-historia-2",
+    "fecha": "2026-12-26",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2026-12-26/historia-2.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "collage·marca-nieve-rojo·rayas·serif2",
+      "temporada": "fiestas",
+      "portada": "collage",
+      "fondo": "rayas",
+      "titulo": "serif2",
+      "cierre": "cinta",
+      "combo": 4,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "general",
+      "categoria": "general",
+      "hora": "16:00",
+      "franja": "tarde",
+      "dia": "sabado",
+      "temporada": "navidad",
+      "plantilla": "texto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
     "id": "2026-12-26-reel",
     "fecha": "2026-12-26",
     "hora": "19:00",
@@ -3503,6 +3896,148 @@
     },
     "musica": "local-forecast",
     "voz": true
+  },
+  {
+    "id": "2026-12-26-historia-3",
+    "fecha": "2026-12-26",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": "rampa-de-putt-con-retorno",
+    "imagenes": [
+      "contenido/media/2026-12-26/historia-3.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "collage·marca-nieve-rojo·rayas·serif2",
+      "temporada": "fiestas",
+      "portada": "collage",
+      "fondo": "rayas",
+      "titulo": "serif2",
+      "cierre": "cinta",
+      "combo": 4,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "rampa-de-putt-con-retorno",
+      "categoria": "entrenamiento",
+      "hora": "20:30",
+      "franja": "noche",
+      "dia": "sabado",
+      "temporada": "navidad",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
+    "id": "2026-12-27-historia-1",
+    "fecha": "2026-12-27",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": "hoyo-flotante-con-bandera-para-pileta",
+    "imagenes": [
+      "contenido/media/2026-12-27/historia-1.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·noche-nieve-dorado·liso·sans",
+      "temporada": "fiestas",
+      "portada": "sangre",
+      "fondo": "liso",
+      "titulo": "sans",
+      "cierre": "centro",
+      "combo": 2,
+      "claro": 6
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "hoyo-flotante-con-bandera-para-pileta",
+      "categoria": "decoracion",
+      "hora": "10:00",
+      "franja": "manana",
+      "dia": "domingo",
+      "temporada": "navidad",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
+    "id": "2026-12-27-post",
+    "fecha": "2026-12-27",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": "hoyo-flotante-con-bandera-para-pileta",
+    "imagenes": [
+      "contenido/media/2026-12-27/post-1.jpg",
+      "contenido/media/2026-12-27/post-2.jpg",
+      "contenido/media/2026-12-27/post-3.jpg",
+      "contenido/media/2026-12-27/post-4.jpg",
+      "contenido/media/2026-12-27/post-5.jpg"
+    ],
+    "caption": "Domingo de pileta con la cancha lejos ☀️\nEste green flota de verdad: es un dosificador de cloro con hoyo y bandera. Ponés la pastilla, cerrás a rosca y lo dejás flotando mientras se disuelve de a poco. La pastilla no viene incluida.\nPedilo en tu combinación de colores por DM.\nDiseño original de thelightspd, con permiso.\n#pileta #veranoargentino #regalogolf #golfista\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·noche-nieve-dorado·liso·sans",
+      "temporada": "fiestas",
+      "portada": "sangre",
+      "fondo": "liso",
+      "titulo": "sans",
+      "cierre": "centro",
+      "combo": 2,
+      "claro": 6
+    },
+    "etiquetas": {
+      "formato": "post",
+      "producto": "hoyo-flotante-con-bandera-para-pileta",
+      "categoria": "decoracion",
+      "hora": "12:30",
+      "franja": "mediodia",
+      "dia": "domingo",
+      "temporada": "navidad",
+      "gancho": "situacion",
+      "plantilla": "sangre",
+      "fondo": "liso",
+      "titulo": "sans",
+      "colores": "noche-nieve-dorado",
+      "carpi": true,
+      "atmosfera": "navideno",
+      "prueba": "portada-collage-vs-sangre:b"
+    }
+  },
+  {
+    "id": "2026-12-27-historia-2",
+    "fecha": "2026-12-27",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2026-12-27/historia-2.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·noche-nieve-dorado·liso·sans",
+      "temporada": "fiestas",
+      "portada": "sangre",
+      "fondo": "liso",
+      "titulo": "sans",
+      "cierre": "centro",
+      "combo": 2,
+      "claro": 6
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "general",
+      "categoria": "general",
+      "hora": "16:00",
+      "franja": "tarde",
+      "dia": "domingo",
+      "temporada": "navidad",
+      "plantilla": "texto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
   },
   {
     "id": "2026-12-27-reel",
@@ -3529,6 +4064,148 @@
     "voz": true
   },
   {
+    "id": "2026-12-27-historia-3",
+    "fecha": "2026-12-27",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": "hoyo-flotante-con-bandera-para-pileta",
+    "imagenes": [
+      "contenido/media/2026-12-27/historia-3.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·noche-nieve-dorado·liso·sans",
+      "temporada": "fiestas",
+      "portada": "sangre",
+      "fondo": "liso",
+      "titulo": "sans",
+      "cierre": "centro",
+      "combo": 2,
+      "claro": 6
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "hoyo-flotante-con-bandera-para-pileta",
+      "categoria": "decoracion",
+      "hora": "20:30",
+      "franja": "noche",
+      "dia": "domingo",
+      "temporada": "navidad",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
+    "id": "2026-12-28-historia-1",
+    "fecha": "2026-12-28",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": "lapicero-bolsa-de-golf-clasica",
+    "imagenes": [
+      "contenido/media/2026-12-28/historia-1.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "collage·marca-nieve-rojo·puntos·serif",
+      "temporada": "fiestas",
+      "portada": "collage",
+      "fondo": "puntos",
+      "titulo": "serif",
+      "cierre": "dividido",
+      "combo": 4,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "lapicero-bolsa-de-golf-clasica",
+      "categoria": "regalo",
+      "hora": "10:00",
+      "franja": "manana",
+      "dia": "lunes",
+      "temporada": "navidad",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
+    "id": "2026-12-28-post",
+    "fecha": "2026-12-28",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": "lapicero-bolsa-de-golf-clasica",
+    "imagenes": [
+      "contenido/media/2026-12-28/post-1.jpg",
+      "contenido/media/2026-12-28/post-2.jpg",
+      "contenido/media/2026-12-28/post-3.jpg",
+      "contenido/media/2026-12-28/post-4.jpg",
+      "contenido/media/2026-12-28/post-5.jpg"
+    ],
+    "caption": "Lunes en la oficina y la única birome que anda la tiene otro 🖊️\nEsta bolsa de golf de escritorio tiene 4 compartimentos, como los separadores de una bolsa de verdad: lápices, biromes, tijera y resaltadores, cada uno en su lugar.\nPedila en tu color 📩\nDiseño original de BUZZ3D, con permiso.\n#oficina #escritorio #regalogolf #portalapices\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "collage·marca-nieve-rojo·puntos·serif",
+      "temporada": "fiestas",
+      "portada": "collage",
+      "fondo": "puntos",
+      "titulo": "serif",
+      "cierre": "dividido",
+      "combo": 4,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "post",
+      "producto": "lapicero-bolsa-de-golf-clasica",
+      "categoria": "regalo",
+      "hora": "12:30",
+      "franja": "mediodia",
+      "dia": "lunes",
+      "temporada": "navidad",
+      "gancho": "situacion",
+      "plantilla": "collage",
+      "fondo": "puntos",
+      "titulo": "serif",
+      "colores": "marca-nieve-rojo",
+      "carpi": true,
+      "atmosfera": "navideno",
+      "prueba": "portada-collage-vs-sangre:a"
+    }
+  },
+  {
+    "id": "2026-12-28-historia-2",
+    "fecha": "2026-12-28",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2026-12-28/historia-2.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "collage·marca-nieve-rojo·puntos·serif",
+      "temporada": "fiestas",
+      "portada": "collage",
+      "fondo": "puntos",
+      "titulo": "serif",
+      "cierre": "dividido",
+      "combo": 4,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "general",
+      "categoria": "general",
+      "hora": "16:00",
+      "franja": "tarde",
+      "dia": "lunes",
+      "temporada": "navidad",
+      "plantilla": "texto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
     "id": "2026-12-28-reel",
     "fecha": "2026-12-28",
     "hora": "19:00",
@@ -3551,6 +4228,148 @@
     "musica": "bossa-antigua",
     "ambiente": "club-house",
     "voz": true
+  },
+  {
+    "id": "2026-12-28-historia-3",
+    "fecha": "2026-12-28",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": "lapicero-bolsa-de-golf-clasica",
+    "imagenes": [
+      "contenido/media/2026-12-28/historia-3.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "collage·marca-nieve-rojo·puntos·serif",
+      "temporada": "fiestas",
+      "portada": "collage",
+      "fondo": "puntos",
+      "titulo": "serif",
+      "cierre": "dividido",
+      "combo": 4,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "lapicero-bolsa-de-golf-clasica",
+      "categoria": "regalo",
+      "hora": "20:30",
+      "franja": "noche",
+      "dia": "lunes",
+      "temporada": "navidad",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
+    "id": "2026-12-29-historia-1",
+    "fecha": "2026-12-29",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": "maceta-pelota-de-golf",
+    "imagenes": [
+      "contenido/media/2026-12-29/historia-1.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·noche-nieve-dorado·luces·condensada",
+      "temporada": "fiestas",
+      "portada": "sangre",
+      "fondo": "luces",
+      "titulo": "condensada",
+      "cierre": "centro",
+      "combo": 2,
+      "claro": 6
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "maceta-pelota-de-golf",
+      "categoria": "decoracion",
+      "hora": "10:00",
+      "franja": "manana",
+      "dia": "martes",
+      "temporada": "navidad",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
+    "id": "2026-12-29-post",
+    "fecha": "2026-12-29",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": "maceta-pelota-de-golf",
+    "imagenes": [
+      "contenido/media/2026-12-29/post-1.jpg",
+      "contenido/media/2026-12-29/post-2.jpg",
+      "contenido/media/2026-12-29/post-3.jpg",
+      "contenido/media/2026-12-29/post-4.jpg",
+      "contenido/media/2026-12-29/post-5.jpg"
+    ],
+    "caption": "La pelota más grande de tu colección no se pierde nunca 🌵\nMaceta con hoyuelos en toda la superficie y boca de 9 cm para una suculenta o un cactus chico. Queda bien en el escritorio, la repisa o el club house. No tiene agujero de drenaje, así que regá poco.\nElegí tu color por DM.\nDiseño original de Jake Bartlett, con permiso.\n#decoracion #suculentas #regalogolf #decogolf\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·noche-nieve-dorado·luces·condensada",
+      "temporada": "fiestas",
+      "portada": "sangre",
+      "fondo": "luces",
+      "titulo": "condensada",
+      "cierre": "centro",
+      "combo": 2,
+      "claro": 6
+    },
+    "etiquetas": {
+      "formato": "post",
+      "producto": "maceta-pelota-de-golf",
+      "categoria": "decoracion",
+      "hora": "12:30",
+      "franja": "mediodia",
+      "dia": "martes",
+      "temporada": "navidad",
+      "gancho": "situacion",
+      "plantilla": "sangre",
+      "fondo": "luces",
+      "titulo": "condensada",
+      "colores": "noche-nieve-dorado",
+      "carpi": true,
+      "atmosfera": "navideno",
+      "prueba": "portada-collage-vs-sangre:b"
+    }
+  },
+  {
+    "id": "2026-12-29-historia-2",
+    "fecha": "2026-12-29",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2026-12-29/historia-2.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·noche-nieve-dorado·luces·condensada",
+      "temporada": "fiestas",
+      "portada": "sangre",
+      "fondo": "luces",
+      "titulo": "condensada",
+      "cierre": "centro",
+      "combo": 2,
+      "claro": 6
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "general",
+      "categoria": "general",
+      "hora": "16:00",
+      "franja": "tarde",
+      "dia": "martes",
+      "temporada": "navidad",
+      "plantilla": "texto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
   },
   {
     "id": "2026-12-29-reel",
@@ -3577,6 +4396,148 @@
     "voz": true
   },
   {
+    "id": "2026-12-29-historia-3",
+    "fecha": "2026-12-29",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": "maceta-pelota-de-golf",
+    "imagenes": [
+      "contenido/media/2026-12-29/historia-3.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·noche-nieve-dorado·luces·condensada",
+      "temporada": "fiestas",
+      "portada": "sangre",
+      "fondo": "luces",
+      "titulo": "condensada",
+      "cierre": "centro",
+      "combo": 2,
+      "claro": 6
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "maceta-pelota-de-golf",
+      "categoria": "decoracion",
+      "hora": "20:30",
+      "franja": "noche",
+      "dia": "martes",
+      "temporada": "navidad",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
+    "id": "2026-12-30-historia-1",
+    "fecha": "2026-12-30",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": "cuenco-green",
+    "imagenes": [
+      "contenido/media/2026-12-30/historia-1.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "collage·marca-nieve-rojo·radial·impacto",
+      "temporada": "fiestas",
+      "portada": "collage",
+      "fondo": "radial",
+      "titulo": "impacto",
+      "cierre": "cinta",
+      "combo": 4,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "cuenco-green",
+      "categoria": "accesorio",
+      "hora": "10:00",
+      "franja": "manana",
+      "dia": "miercoles",
+      "temporada": "navidad",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
+    "id": "2026-12-30-post",
+    "fecha": "2026-12-30",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": "cuenco-green",
+    "imagenes": [
+      "contenido/media/2026-12-30/post-1.jpg",
+      "contenido/media/2026-12-30/post-2.jpg",
+      "contenido/media/2026-12-30/post-3.jpg",
+      "contenido/media/2026-12-30/post-4.jpg",
+      "contenido/media/2026-12-30/post-5.jpg"
+    ],
+    "caption": "Último repaso del año: las llaves, el marcador y los tees, todos desaparecidos 🔑\nEl cuenco green, con hoyuelos de pelota y 17 cm de diámetro, junta todo en la entrada o el escritorio. Llegás, vaciás los bolsillos y la próxima salida ya está armada.\nPedilo en tu color 📩\nDiseño original de Dominik´s 3D druck, con permiso.\n#orden #regalogolf #accesoriosdegolf #decogolf\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "collage·marca-nieve-rojo·radial·impacto",
+      "temporada": "fiestas",
+      "portada": "collage",
+      "fondo": "radial",
+      "titulo": "impacto",
+      "cierre": "cinta",
+      "combo": 4,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "post",
+      "producto": "cuenco-green",
+      "categoria": "accesorio",
+      "hora": "12:30",
+      "franja": "mediodia",
+      "dia": "miercoles",
+      "temporada": "navidad",
+      "gancho": "situacion",
+      "plantilla": "collage",
+      "fondo": "radial",
+      "titulo": "impacto",
+      "colores": "marca-nieve-rojo",
+      "carpi": true,
+      "atmosfera": "navideno",
+      "prueba": "portada-collage-vs-sangre:a"
+    }
+  },
+  {
+    "id": "2026-12-30-historia-2",
+    "fecha": "2026-12-30",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2026-12-30/historia-2.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "collage·marca-nieve-rojo·radial·impacto",
+      "temporada": "fiestas",
+      "portada": "collage",
+      "fondo": "radial",
+      "titulo": "impacto",
+      "cierre": "cinta",
+      "combo": 4,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "general",
+      "categoria": "general",
+      "hora": "16:00",
+      "franja": "tarde",
+      "dia": "miercoles",
+      "temporada": "navidad",
+      "plantilla": "texto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
     "id": "2026-12-30-reel",
     "fecha": "2026-12-30",
     "hora": "19:00",
@@ -3599,6 +4560,147 @@
     "musica": "lobby-time",
     "ambiente": "living",
     "voz": true
+  },
+  {
+    "id": "2026-12-30-historia-3",
+    "fecha": "2026-12-30",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": "cuenco-green",
+    "imagenes": [
+      "contenido/media/2026-12-30/historia-3.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "collage·marca-nieve-rojo·radial·impacto",
+      "temporada": "fiestas",
+      "portada": "collage",
+      "fondo": "radial",
+      "titulo": "impacto",
+      "cierre": "cinta",
+      "combo": 4,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "cuenco-green",
+      "categoria": "accesorio",
+      "hora": "20:30",
+      "franja": "noche",
+      "dia": "miercoles",
+      "temporada": "navidad",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
+    "id": "2026-12-31-historia-1",
+    "fecha": "2026-12-31",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": "portabebidas-pelota-con-asa",
+    "imagenes": [
+      "contenido/media/2026-12-31/historia-1.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "arco·vino-nieve-dorado·rayas·sans",
+      "temporada": "fiestas",
+      "portada": "arco",
+      "fondo": "rayas",
+      "titulo": "sans",
+      "cierre": "dividido",
+      "combo": 3,
+      "claro": 6
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "portabebidas-pelota-con-asa",
+      "categoria": "regalo",
+      "hora": "10:00",
+      "franja": "manana",
+      "dia": "jueves",
+      "temporada": "navidad",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
+    "id": "2026-12-31-post",
+    "fecha": "2026-12-31",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": "portabebidas-pelota-con-asa",
+    "imagenes": [
+      "contenido/media/2026-12-31/post-1.jpg",
+      "contenido/media/2026-12-31/post-2.jpg",
+      "contenido/media/2026-12-31/post-3.jpg",
+      "contenido/media/2026-12-31/post-4.jpg",
+      "contenido/media/2026-12-31/post-5.jpg"
+    ],
+    "caption": "Último drive del año: levantar la lata por el tee 🥂\nPortalatas con forma de pelota de golf gigante y un tee como asa. Entra una lata estándar de 354 ml y la agarrás sin calentarla con la mano.\nGracias por este 2026. ¡Feliz año! Para pedirlo, escribinos por DM.\nDiseño original de jgentry, con permiso.\n#findeaño #19hoyo #regalogolf #portalatas\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "arco·vino-nieve-dorado·rayas·sans",
+      "temporada": "fiestas",
+      "portada": "arco",
+      "fondo": "rayas",
+      "titulo": "sans",
+      "cierre": "dividido",
+      "combo": 3,
+      "claro": 6
+    },
+    "etiquetas": {
+      "formato": "post",
+      "producto": "portabebidas-pelota-con-asa",
+      "categoria": "regalo",
+      "hora": "12:30",
+      "franja": "mediodia",
+      "dia": "jueves",
+      "temporada": "navidad",
+      "gancho": "situacion",
+      "plantilla": "arco",
+      "fondo": "rayas",
+      "titulo": "sans",
+      "colores": "vino-nieve-dorado",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
+    "id": "2026-12-31-historia-2",
+    "fecha": "2026-12-31",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2026-12-31/historia-2.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "arco·vino-nieve-dorado·rayas·sans",
+      "temporada": "fiestas",
+      "portada": "arco",
+      "fondo": "rayas",
+      "titulo": "sans",
+      "cierre": "dividido",
+      "combo": 3,
+      "claro": 6
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "general",
+      "categoria": "general",
+      "hora": "16:00",
+      "franja": "tarde",
+      "dia": "jueves",
+      "temporada": "navidad",
+      "plantilla": "texto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
   },
   {
     "id": "2026-12-31-reel",
@@ -3625,6 +4727,147 @@
     "voz": true
   },
   {
+    "id": "2026-12-31-historia-3",
+    "fecha": "2026-12-31",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": "portabebidas-pelota-con-asa",
+    "imagenes": [
+      "contenido/media/2026-12-31/historia-3.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "arco·vino-nieve-dorado·rayas·sans",
+      "temporada": "fiestas",
+      "portada": "arco",
+      "fondo": "rayas",
+      "titulo": "sans",
+      "cierre": "dividido",
+      "combo": 3,
+      "claro": 6
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "portabebidas-pelota-con-asa",
+      "categoria": "regalo",
+      "hora": "20:30",
+      "franja": "noche",
+      "dia": "jueves",
+      "temporada": "navidad",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
+    "id": "2027-01-01-historia-1",
+    "fecha": "2027-01-01",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": "estuche-de-cartas-con-cierre",
+    "imagenes": [
+      "contenido/media/2027-01-01/historia-1.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "revista·verde-nieve-dorado·luces·serif",
+      "temporada": "fiestas",
+      "portada": "revista",
+      "fondo": "luces",
+      "titulo": "serif",
+      "cierre": "cinta",
+      "combo": 1,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "estuche-de-cartas-con-cierre",
+      "categoria": "accesorio",
+      "hora": "10:00",
+      "franja": "manana",
+      "dia": "viernes",
+      "temporada": "navidad",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
+    "id": "2027-01-01-post",
+    "fecha": "2027-01-01",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": "estuche-de-cartas-con-cierre",
+    "imagenes": [
+      "contenido/media/2027-01-01/post-1.jpg",
+      "contenido/media/2027-01-01/post-2.jpg",
+      "contenido/media/2027-01-01/post-3.jpg",
+      "contenido/media/2027-01-01/post-4.jpg",
+      "contenido/media/2027-01-01/post-5.jpg"
+    ],
+    "caption": "Primer día del año, resaca de brindis y truco en la mesa ♠️\nEstuche rígido con tapa, separador interno y dos trabas a presión para que los mazos no se abran ni se doblen en el bolso. Sirve para juegos de cartas de golf, truco o póker.\n¡Feliz 2027! Pedilo por DM en tu color.\nDiseño original de mteomarch, con permiso.\n#añonuevo #cartas #regalogolf #vacaciones\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "revista·verde-nieve-dorado·luces·serif",
+      "temporada": "fiestas",
+      "portada": "revista",
+      "fondo": "luces",
+      "titulo": "serif",
+      "cierre": "cinta",
+      "combo": 1,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "post",
+      "producto": "estuche-de-cartas-con-cierre",
+      "categoria": "accesorio",
+      "hora": "12:30",
+      "franja": "mediodia",
+      "dia": "viernes",
+      "temporada": "navidad",
+      "gancho": "situacion",
+      "plantilla": "revista",
+      "fondo": "luces",
+      "titulo": "serif",
+      "colores": "verde-nieve-dorado",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
+    "id": "2027-01-01-historia-2",
+    "fecha": "2027-01-01",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2027-01-01/historia-2.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "revista·verde-nieve-dorado·luces·serif",
+      "temporada": "fiestas",
+      "portada": "revista",
+      "fondo": "luces",
+      "titulo": "serif",
+      "cierre": "cinta",
+      "combo": 1,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "general",
+      "categoria": "general",
+      "hora": "16:00",
+      "franja": "tarde",
+      "dia": "viernes",
+      "temporada": "navidad",
+      "plantilla": "texto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
     "id": "2027-01-01-reel",
     "fecha": "2027-01-01",
     "hora": "19:00",
@@ -3647,6 +4890,147 @@
     "musica": "bossa-antigua",
     "ambiente": "club-house",
     "voz": true
+  },
+  {
+    "id": "2027-01-01-historia-3",
+    "fecha": "2027-01-01",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": "estuche-de-cartas-con-cierre",
+    "imagenes": [
+      "contenido/media/2027-01-01/historia-3.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "revista·verde-nieve-dorado·luces·serif",
+      "temporada": "fiestas",
+      "portada": "revista",
+      "fondo": "luces",
+      "titulo": "serif",
+      "cierre": "cinta",
+      "combo": 1,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "estuche-de-cartas-con-cierre",
+      "categoria": "accesorio",
+      "hora": "20:30",
+      "franja": "noche",
+      "dia": "viernes",
+      "temporada": "navidad",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
+    "id": "2027-01-02-historia-1",
+    "fecha": "2027-01-02",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": "exhibidor-modular-de-pelotas",
+    "imagenes": [
+      "contenido/media/2027-01-02/historia-1.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "tarjeta·rojo-nieve-dorado·radial·sans",
+      "temporada": "fiestas",
+      "portada": "tarjeta",
+      "fondo": "radial",
+      "titulo": "sans",
+      "cierre": "dividido",
+      "combo": 0,
+      "claro": 6
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "exhibidor-modular-de-pelotas",
+      "categoria": "decoracion",
+      "hora": "10:00",
+      "franja": "manana",
+      "dia": "sabado",
+      "temporada": "navidad",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
+    "id": "2027-01-02-post",
+    "fecha": "2027-01-02",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": "exhibidor-modular-de-pelotas",
+    "imagenes": [
+      "contenido/media/2027-01-02/post-1.jpg",
+      "contenido/media/2027-01-02/post-2.jpg",
+      "contenido/media/2027-01-02/post-3.jpg",
+      "contenido/media/2027-01-02/post-4.jpg",
+      "contenido/media/2027-01-02/post-5.jpg"
+    ],
+    "caption": "Esa pelota del primer par merece algo mejor que el fondo de un cajón ⛳\nExhibidor apilable: con 3 estantes llenos y la tapa entran 12 pelotas. Se encastra, se apoya en un mueble o va a la pared con sus dos anclajes (tornillos no incluidos), y podés sumar módulos.\nPedilo en tu color 📩\nDiseño original de dusti, con permiso.\n#coleccionismo #pelotasdegolf #decogolf #regalogolf\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "tarjeta·rojo-nieve-dorado·radial·sans",
+      "temporada": "fiestas",
+      "portada": "tarjeta",
+      "fondo": "radial",
+      "titulo": "sans",
+      "cierre": "dividido",
+      "combo": 0,
+      "claro": 6
+    },
+    "etiquetas": {
+      "formato": "post",
+      "producto": "exhibidor-modular-de-pelotas",
+      "categoria": "decoracion",
+      "hora": "12:30",
+      "franja": "mediodia",
+      "dia": "sabado",
+      "temporada": "navidad",
+      "gancho": "situacion",
+      "plantilla": "tarjeta",
+      "fondo": "radial",
+      "titulo": "sans",
+      "colores": "rojo-nieve-dorado",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
+    "id": "2027-01-02-historia-2",
+    "fecha": "2027-01-02",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2027-01-02/historia-2.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "tarjeta·rojo-nieve-dorado·radial·sans",
+      "temporada": "fiestas",
+      "portada": "tarjeta",
+      "fondo": "radial",
+      "titulo": "sans",
+      "cierre": "dividido",
+      "combo": 0,
+      "claro": 6
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "general",
+      "categoria": "general",
+      "hora": "16:00",
+      "franja": "tarde",
+      "dia": "sabado",
+      "temporada": "navidad",
+      "plantilla": "texto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
   },
   {
     "id": "2027-01-02-reel",
@@ -3673,6 +5057,147 @@
     "voz": true
   },
   {
+    "id": "2027-01-02-historia-3",
+    "fecha": "2027-01-02",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": "exhibidor-modular-de-pelotas",
+    "imagenes": [
+      "contenido/media/2027-01-02/historia-3.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "tarjeta·rojo-nieve-dorado·radial·sans",
+      "temporada": "fiestas",
+      "portada": "tarjeta",
+      "fondo": "radial",
+      "titulo": "sans",
+      "cierre": "dividido",
+      "combo": 0,
+      "claro": 6
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "exhibidor-modular-de-pelotas",
+      "categoria": "decoracion",
+      "hora": "20:30",
+      "franja": "noche",
+      "dia": "sabado",
+      "temporada": "navidad",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
+    "id": "2027-01-03-historia-1",
+    "fecha": "2027-01-03",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": "lapicero-bolsa-de-golf-compacta",
+    "imagenes": [
+      "contenido/media/2027-01-03/historia-1.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "polaroid·marca-nieve-rojo·liso·serif",
+      "temporada": "fiestas",
+      "portada": "polaroid",
+      "fondo": "liso",
+      "titulo": "serif",
+      "cierre": "cinta",
+      "combo": 4,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "lapicero-bolsa-de-golf-compacta",
+      "categoria": "regalo",
+      "hora": "10:00",
+      "franja": "manana",
+      "dia": "domingo",
+      "temporada": "navidad",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
+    "id": "2027-01-03-post",
+    "fecha": "2027-01-03",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": "lapicero-bolsa-de-golf-compacta",
+    "imagenes": [
+      "contenido/media/2027-01-03/post-1.jpg",
+      "contenido/media/2027-01-03/post-2.jpg",
+      "contenido/media/2027-01-03/post-3.jpg",
+      "contenido/media/2027-01-03/post-4.jpg",
+      "contenido/media/2027-01-03/post-5.jpg"
+    ],
+    "caption": "Entran cuatro o cinco biromes y ni un palo de más 🏌️\nUna bolsa de golf de 10 cm para el escritorio: las biromes quedan paradas como palos y ocupa muy poco lugar. Un detalle chico para quien juega y trabaja sentado.\nPedila en tu color por DM.\nDiseño original de BourneToPrint3D, con permiso.\n#escritorio #regalogolf #portalapices #golfista\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "polaroid·marca-nieve-rojo·liso·serif",
+      "temporada": "fiestas",
+      "portada": "polaroid",
+      "fondo": "liso",
+      "titulo": "serif",
+      "cierre": "cinta",
+      "combo": 4,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "post",
+      "producto": "lapicero-bolsa-de-golf-compacta",
+      "categoria": "regalo",
+      "hora": "12:30",
+      "franja": "mediodia",
+      "dia": "domingo",
+      "temporada": "navidad",
+      "gancho": "situacion",
+      "plantilla": "polaroid",
+      "fondo": "liso",
+      "titulo": "serif",
+      "colores": "marca-nieve-rojo",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
+    "id": "2027-01-03-historia-2",
+    "fecha": "2027-01-03",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2027-01-03/historia-2.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "polaroid·marca-nieve-rojo·liso·serif",
+      "temporada": "fiestas",
+      "portada": "polaroid",
+      "fondo": "liso",
+      "titulo": "serif",
+      "cierre": "cinta",
+      "combo": 4,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "general",
+      "categoria": "general",
+      "hora": "16:00",
+      "franja": "tarde",
+      "dia": "domingo",
+      "temporada": "navidad",
+      "plantilla": "texto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
     "id": "2027-01-03-reel",
     "fecha": "2027-01-03",
     "hora": "19:00",
@@ -3695,6 +5220,147 @@
     "musica": "local-forecast",
     "ambiente": "living",
     "voz": true
+  },
+  {
+    "id": "2027-01-03-historia-3",
+    "fecha": "2027-01-03",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": "lapicero-bolsa-de-golf-compacta",
+    "imagenes": [
+      "contenido/media/2027-01-03/historia-3.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "polaroid·marca-nieve-rojo·liso·serif",
+      "temporada": "fiestas",
+      "portada": "polaroid",
+      "fondo": "liso",
+      "titulo": "serif",
+      "cierre": "cinta",
+      "combo": 4,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "lapicero-bolsa-de-golf-compacta",
+      "categoria": "regalo",
+      "hora": "20:30",
+      "franja": "noche",
+      "dia": "domingo",
+      "temporada": "navidad",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
+    "id": "2027-01-04-historia-1",
+    "fecha": "2027-01-04",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": "hoyo-de-practica-con-bandera",
+    "imagenes": [
+      "contenido/media/2027-01-04/historia-1.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·vino-nieve-dorado·luces·impacto",
+      "temporada": "fiestas",
+      "portada": "tarjeta",
+      "fondo": "luces",
+      "titulo": "impacto",
+      "cierre": "centro",
+      "combo": 3,
+      "claro": 6
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "hoyo-de-practica-con-bandera",
+      "categoria": "entrenamiento",
+      "hora": "10:00",
+      "franja": "manana",
+      "dia": "lunes",
+      "temporada": "navidad",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
+    "id": "2027-01-04-post",
+    "fecha": "2027-01-04",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": "hoyo-de-practica-con-bandera",
+    "imagenes": [
+      "contenido/media/2027-01-04/post-1.jpg",
+      "contenido/media/2027-01-04/post-2.jpg",
+      "contenido/media/2027-01-04/post-3.jpg",
+      "contenido/media/2027-01-04/post-4.jpg",
+      "contenido/media/2027-01-04/post-5.jpg"
+    ],
+    "caption": "Vacaciones, pasto corto y ganas de embocar algo en serio ⛳\nCopa de 11 cm que se entierra al ras, mástil de dos tramos (45 cm sobre el pasto) y banderín. Para practicar chips y putts en el jardín, y se desarma para guardarlo.\nElegí el color del banderín por DM.\nDiseño de un autor independiente, con su permiso.\n#chipping #golfencasa #vacaciones #practicadegolf\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·vino-nieve-dorado·luces·impacto",
+      "temporada": "fiestas",
+      "portada": "tarjeta",
+      "fondo": "luces",
+      "titulo": "impacto",
+      "cierre": "centro",
+      "combo": 3,
+      "claro": 6
+    },
+    "etiquetas": {
+      "formato": "post",
+      "producto": "hoyo-de-practica-con-bandera",
+      "categoria": "entrenamiento",
+      "hora": "12:30",
+      "franja": "mediodia",
+      "dia": "lunes",
+      "temporada": "navidad",
+      "gancho": "situacion",
+      "plantilla": "tarjeta",
+      "fondo": "luces",
+      "titulo": "impacto",
+      "colores": "vino-nieve-dorado",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
+    "id": "2027-01-04-historia-2",
+    "fecha": "2027-01-04",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2027-01-04/historia-2.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·vino-nieve-dorado·luces·impacto",
+      "temporada": "fiestas",
+      "portada": "tarjeta",
+      "fondo": "luces",
+      "titulo": "impacto",
+      "cierre": "centro",
+      "combo": 3,
+      "claro": 6
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "general",
+      "categoria": "general",
+      "hora": "16:00",
+      "franja": "tarde",
+      "dia": "lunes",
+      "temporada": "navidad",
+      "plantilla": "texto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
   },
   {
     "id": "2027-01-04-reel",
@@ -3721,6 +5387,147 @@
     "voz": true
   },
   {
+    "id": "2027-01-04-historia-3",
+    "fecha": "2027-01-04",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": "hoyo-de-practica-con-bandera",
+    "imagenes": [
+      "contenido/media/2027-01-04/historia-3.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·vino-nieve-dorado·luces·impacto",
+      "temporada": "fiestas",
+      "portada": "tarjeta",
+      "fondo": "luces",
+      "titulo": "impacto",
+      "cierre": "centro",
+      "combo": 3,
+      "claro": 6
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "hoyo-de-practica-con-bandera",
+      "categoria": "entrenamiento",
+      "hora": "20:30",
+      "franja": "noche",
+      "dia": "lunes",
+      "temporada": "navidad",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
+    "id": "2027-01-05-historia-1",
+    "fecha": "2027-01-05",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": "herramienta-de-golf-5-en-1",
+    "imagenes": [
+      "contenido/media/2027-01-05/historia-1.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "arco·noche-nieve-dorado·liso·serif2",
+      "temporada": "fiestas",
+      "portada": "arco",
+      "fondo": "liso",
+      "titulo": "serif2",
+      "cierre": "cinta",
+      "combo": 2,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "herramienta-de-golf-5-en-1",
+      "categoria": "accesorio",
+      "hora": "10:00",
+      "franja": "manana",
+      "dia": "martes",
+      "temporada": "navidad",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
+    "id": "2027-01-05-post",
+    "fecha": "2027-01-05",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": "herramienta-de-golf-5-en-1",
+    "imagenes": [
+      "contenido/media/2027-01-05/post-1.jpg",
+      "contenido/media/2027-01-05/post-2.jpg",
+      "contenido/media/2027-01-05/post-3.jpg",
+      "contenido/media/2027-01-05/post-4.jpg",
+      "contenido/media/2027-01-05/post-5.jpg"
+    ],
+    "caption": "El pique en el green, el tee en el otro bolsillo y las ranuras llenas de tierra 😅\nEsta herramienta de 6,6 cm junta cinco cosas en una pieza: arregla piques, lleva un tee, limpia las ranuras del palo, alinea la bola y sirve de apoyo para el palo.\nPedila en tu color 📩\nDiseño de un autor independiente, con su permiso.\n#arreglapiques #green #accesoriosdegolf #regalogolf\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "arco·noche-nieve-dorado·liso·serif2",
+      "temporada": "fiestas",
+      "portada": "arco",
+      "fondo": "liso",
+      "titulo": "serif2",
+      "cierre": "cinta",
+      "combo": 2,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "post",
+      "producto": "herramienta-de-golf-5-en-1",
+      "categoria": "accesorio",
+      "hora": "12:30",
+      "franja": "mediodia",
+      "dia": "martes",
+      "temporada": "navidad",
+      "gancho": "situacion",
+      "plantilla": "arco",
+      "fondo": "liso",
+      "titulo": "serif2",
+      "colores": "noche-nieve-dorado",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
+    "id": "2027-01-05-historia-2",
+    "fecha": "2027-01-05",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2027-01-05/historia-2.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "arco·noche-nieve-dorado·liso·serif2",
+      "temporada": "fiestas",
+      "portada": "arco",
+      "fondo": "liso",
+      "titulo": "serif2",
+      "cierre": "cinta",
+      "combo": 2,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "general",
+      "categoria": "general",
+      "hora": "16:00",
+      "franja": "tarde",
+      "dia": "martes",
+      "temporada": "navidad",
+      "plantilla": "texto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
     "id": "2027-01-05-reel",
     "fecha": "2027-01-05",
     "hora": "19:00",
@@ -3743,5 +5550,38 @@
     "musica": "carefree",
     "ambiente": "green-atardecer",
     "voz": true
+  },
+  {
+    "id": "2027-01-05-historia-3",
+    "fecha": "2027-01-05",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": "herramienta-de-golf-5-en-1",
+    "imagenes": [
+      "contenido/media/2027-01-05/historia-3.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "arco·noche-nieve-dorado·liso·serif2",
+      "temporada": "fiestas",
+      "portada": "arco",
+      "fondo": "liso",
+      "titulo": "serif2",
+      "cierre": "cinta",
+      "combo": 2,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "herramienta-de-golf-5-en-1",
+      "categoria": "accesorio",
+      "hora": "20:30",
+      "franja": "noche",
+      "dia": "martes",
+      "temporada": "navidad",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
   }
 ]

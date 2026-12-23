@@ -1,0 +1,264 @@
+# Del 24/12/2026 al 5/1/2027: carrusel 12:30 y 3 historias por día (los reels de las 19:00 ya están en el
+# calendario: no se tocan). Estreno de la Colección Golf (mismo producto que el reel del día) y, el 4 y 5/1,
+# Colección 40. Sin promesas de llegada para las fiestas.
+dias:
+  - fecha: 2026-12-24
+    post:
+      producto: soporte-de-celular-caddie
+      caption: |
+        Nochebuena, sobremesa larga y alguien pide ver tu swing 🎄
+        El Caddie es una bolsa de golf de escritorio que sostiene el celular, parado o acostado, con funda o sin ella. Para videos, el score o una videollamada con los que están lejos.
+        ¡Feliz Navidad! Pedilo en tu color por DM 📩
+        Diseño original de Jabz94, con permiso.
+        #regalogolf #navidad #swingdegolf #soportecelular
+      slides:
+        - {tipo: "portada", foto: "uso-1.jpg", titulo: "Tu swing, sin sostener el celu", subtitulo: "Soporte de celular Caddie", etiqueta: "Nochebuena"}
+        - {tipo: "uso", foto: "uso-2.jpg", titulo: "Parado y a la vista", texto: "Con funda o sin funda, se apoya en el borde de abajo", carpi: "Yo lo miro tranqui, con el mate en la otra mano.", expresion: "contento"}
+        - {tipo: "pasos", foto: "uso-1.jpg", titulo: "Cómo se usa", pasos: ["Apoyalo en el escritorio o la mesa", "Calzá el celular en el frente", "Queda inclinado para verlo cómodo"], foco: [0.5, 0.7]}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-1.jpg", nombre_corto: "el soporte Caddie", estilo: "dividido"}
+    historias:
+      - {tipo: "foto", producto: "soporte-de-celular-caddie", foto: "uso-1.jpg", etiqueta: "Nochebuena", titulo: "Feliz Nochebuena", subtitulo: "El celu en su bolsa de golf"}
+      - {tipo: "texto", etiqueta: "Regla de golf", titulo: "La bandera puede quedarse", texto: "Desde 2019 podés patear desde el green con la bandera puesta en el hoyo, sin penalidad.", mascota: "tranquilo"}
+      - {tipo: "foto", producto: "soporte-de-celular-caddie", foto: "uso-2.jpg", etiqueta: "Pedilo por DM", titulo: "En el color que quieras", subtitulo: "Por DM o en el link de la bio", pose: "presenta"}
+
+  - fecha: 2026-12-25
+    post:
+      producto: portabebidas-bolsa-de-golf
+      caption: |
+        Feliz Navidad desde el quincho ⛳🎄
+        Cuarenta grados, la mesa llena y la lata transpirando. Este portalatas con forma de bolsa de golf tiene asa y bolsillos en relieve: entra una lata estándar de 354 ml y la mesa queda seca.
+        Después queda de adorno en el bar. Pedilo en tu color por DM.
+        Diseño original de CHurc, con permiso.
+        #19hoyo #regalogolf #navidad #portalatas
+      slides:
+        - {tipo: "portada", foto: "uso-1.jpg", titulo: "Brindis con bolsa de golf", subtitulo: "Portalatas con asa para latas de 354 ml", etiqueta: "Navidad"}
+        - {tipo: "uso", foto: "uso-2.jpg", titulo: "La mano fresca, la mesa seca", texto: "Con asa y bolsillos en relieve", carpi: "Feliz Navidad. Primero el brindis, después el putt.", expresion: "contento"}
+        - {tipo: "pasos", foto: "uso-3.jpg", titulo: "Cómo se usa", pasos: ["Meté la lata desde arriba", "Agarralo del asa", "Después queda de adorno en el bar"], foco: [0.5, 0.15]}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-1.jpg", nombre_corto: "el portalatas bolsa"}
+    historias:
+      - {tipo: "foto", producto: "portabebidas-bolsa-de-golf", foto: "uso-1.jpg", etiqueta: "Feliz Navidad", titulo: "Salud, golfistas", subtitulo: "Portalatas bolsa de golf"}
+      - {tipo: "texto", etiqueta: "Pregunta", titulo: "¿Con quién brindás hoy?", texto: "Contanos por DM quién es tu compañero de salida de todo el año. Feliz Navidad.", mascota: "contento"}
+      - {tipo: "foto", producto: "portabebidas-bolsa-de-golf", foto: "uso-3.jpg", etiqueta: "Para el quincho", titulo: "Armá el tuyo", subtitulo: "Elegí el color por DM o en el link de la bio", pose: "presenta"}
+
+  - fecha: 2026-12-26
+    post:
+      producto: rampa-de-putt-con-retorno
+      caption: |
+        El día después de Navidad no hay cancha, pero sí alfombra 🏌️
+        La bola sube la rampa, cae en el hoyo y vuelve rodando por el canal hacia vos. Sin pilas ni piezas extra: la apoyás en el piso y pateás una tras otra.
+        Ideal para bajar el pan dulce. Pedila en tu color 📩
+        Diseño original de Max Perlov, con permiso.
+        #putting #practicadegolf #golfencasa #entrenamientogolf
+      slides:
+        - {tipo: "portada", foto: "uso-1.jpg", titulo: "Embocás y la bola vuelve", subtitulo: "Rampa de putt con retorno de bola", etiqueta: "Entrená"}
+        - {tipo: "uso", foto: "uso-2.jpg", titulo: "Sin pilas, solo la pendiente", texto: "La bola baja por el canal y vuelve hacia vos", carpi: "Practicar sin levantarme. Eso es calidad de vida.", expresion: "contento"}
+        - {tipo: "pasos", foto: "uso-3.jpg", titulo: "Cómo se usa", pasos: ["Apoyala en la alfombra o el piso", "Pateá el putt hacia la rampa", "Si entra, la bola vuelve sola"], foco: [0.5, 0.4]}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-1.jpg", nombre_corto: "la rampa de putt", estilo: "dividido"}
+    historias:
+      - {tipo: "foto", producto: "rampa-de-putt-con-retorno", foto: "uso-1.jpg", etiqueta: "Entrená en casa", titulo: "Tu hoyo en el living", subtitulo: "La bola vuelve sola"}
+      - {tipo: "texto", etiqueta: "Tip de putt", titulo: "Ojos quietos", texto: "Mantené la cabeza quieta hasta después del impacto. Escuchá caer la bola antes de mirar.", mascota: "tranquilo"}
+      - {tipo: "foto", producto: "rampa-de-putt-con-retorno", foto: "uso-2.jpg", etiqueta: "Pedila por DM", titulo: "Rampa con retorno", subtitulo: "Te la enviamos por correo", pose: "presenta"}
+
+  - fecha: 2026-12-27
+    post:
+      producto: hoyo-flotante-con-bandera-para-pileta
+      caption: |
+        Domingo de pileta con la cancha lejos ☀️
+        Este green flota de verdad: es un dosificador de cloro con hoyo y bandera. Ponés la pastilla, cerrás a rosca y lo dejás flotando mientras se disuelve de a poco. La pastilla no viene incluida.
+        Pedilo en tu combinación de colores por DM.
+        Diseño original de thelightspd, con permiso.
+        #pileta #veranoargentino #regalogolf #golfista
+      slides:
+        - {tipo: "portada", foto: "uso-1.jpg", titulo: "Un green en tu pileta", subtitulo: "Flotador de cloro con hoyo y bandera", etiqueta: "Verano", extras: ["uso-2.jpg", "colores-blanco.jpg"]}
+        - {tipo: "uso", foto: "uso-2.jpg", titulo: "Clora mientras flota", texto: "La pastilla va adentro del flotador y sale de a poco", carpi: "Hoyo en el agua. Por fin una pelota al agua que no duele.", expresion: "contento"}
+        - {tipo: "pasos", foto: "uso-1.jpg", titulo: "Cómo se usa", pasos: ["Poné la pastilla en el flotador", "Cerralo a rosca y colocá la bandera", "Dejalo flotando en la pileta"], foco: [0.5, 0.2]}
+        - {tipo: "colores", titulo: "Elegí tu color", foco: [0.5, 0.45]}
+        - {tipo: "cta_producto", foto: "uso-2.jpg", nombre_corto: "el hoyo flotante"}
+    historias:
+      - {tipo: "foto", producto: "hoyo-flotante-con-bandera-para-pileta", foto: "uso-2.jpg", etiqueta: "Verano", titulo: "Golf en el agua", subtitulo: "Dosificador de cloro con bandera"}
+      - {tipo: "texto", etiqueta: "Regla de golf", titulo: "¿Al agua?", texto: "En una zona de penalización podés jugarla como está, si se puede, o dropear fuera con un golpe de penalidad.", mascota: "sorprendido"}
+      - {tipo: "foto", producto: "hoyo-flotante-con-bandera-para-pileta", foto: "uso-1.jpg", etiqueta: "Personalizable", titulo: "Tus colores", subtitulo: "Pedilo por DM o en el link de la bio", pose: "presenta"}
+
+  - fecha: 2026-12-28
+    post:
+      producto: lapicero-bolsa-de-golf-clasica
+      caption: |
+        Lunes en la oficina y la única birome que anda la tiene otro 🖊️
+        Esta bolsa de golf de escritorio tiene 4 compartimentos, como los separadores de una bolsa de verdad: lápices, biromes, tijera y resaltadores, cada uno en su lugar.
+        Pedila en tu color 📩
+        Diseño original de BUZZ3D, con permiso.
+        #oficina #escritorio #regalogolf #portalapices
+      slides:
+        - {tipo: "portada", foto: "uso-1.jpg", titulo: "Tu escritorio, con handicap bajo", subtitulo: "Lapicero bolsa de golf clásica", etiqueta: "Oficina"}
+        - {tipo: "uso", foto: "uso-3.jpg", titulo: "4 compartimentos", texto: "Como los separadores de una bolsa de verdad", carpi: "El resaltador es mi driver.", expresion: "contento"}
+        - {tipo: "pasos", foto: "uso-2.jpg", titulo: "Cómo se usa", pasos: ["Apoyalo en el escritorio", "Repartí biromes y lápices en los 4 huecos", "Sacá cada uno sin revolver"], foco: [0.5, 0.2]}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-1.jpg", nombre_corto: "el lapicero bolsa"}
+    historias:
+      - {tipo: "foto", producto: "lapicero-bolsa-de-golf-clasica", foto: "uso-1.jpg", etiqueta: "Para la oficina", titulo: "Cada birome en su lugar", subtitulo: "Lapicero bolsa de golf"}
+      - {tipo: "texto", etiqueta: "Regla de golf", titulo: "14 palos como máximo", texto: "En la bolsa podés llevar hasta 14 palos. Antes de salir, contalos.", mascota: "tranquilo"}
+      - {tipo: "foto", producto: "lapicero-bolsa-de-golf-clasica", foto: "uso-2.jpg", etiqueta: "Pedilo por DM", titulo: "Elegí tu color", subtitulo: "Por DM o en el link de la bio", pose: "presenta"}
+
+  - fecha: 2026-12-29
+    post:
+      producto: maceta-pelota-de-golf
+      caption: |
+        La pelota más grande de tu colección no se pierde nunca 🌵
+        Maceta con hoyuelos en toda la superficie y boca de 9 cm para una suculenta o un cactus chico. Queda bien en el escritorio, la repisa o el club house. No tiene agujero de drenaje, así que regá poco.
+        Elegí tu color por DM.
+        Diseño original de Jake Bartlett, con permiso.
+        #decoracion #suculentas #regalogolf #decogolf
+      slides:
+        - {tipo: "portada", foto: "uso-1.jpg", titulo: "Una pelota con vida propia", subtitulo: "Maceta para suculentas y cactus", etiqueta: "Deco"}
+        - {tipo: "uso", foto: "uso-2.jpg", titulo: "Hoyuelos de verdad", texto: "En toda la superficie, con boca de 9 cm", carpi: "Esta no se va al rough.", expresion: "contento"}
+        - {tipo: "pasos", foto: "uso-3.jpg", titulo: "Cómo se usa", pasos: ["Poné tierra y una suculenta chica", "Dejala en la repisa o el escritorio", "Regá poco: no tiene drenaje"], foco: [0.5, 0.25]}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-1.jpg", nombre_corto: "la maceta pelota"}
+    historias:
+      - {tipo: "foto", producto: "maceta-pelota-de-golf", foto: "uso-1.jpg", etiqueta: "Deco", titulo: "Verde en tu escritorio", subtitulo: "Maceta pelota de golf"}
+      - {tipo: "texto", etiqueta: "Dato de golf", titulo: "Cuánto mide una pelota", texto: "Por reglamento, la pelota de golf mide como mínimo 42,67 mm de diámetro y pesa hasta 45,93 g.", mascota: "sorprendido"}
+      - {tipo: "foto", producto: "maceta-pelota-de-golf", foto: "uso-2.jpg", etiqueta: "Pedila por DM", titulo: "En tu color", subtitulo: "Enviamos por correo", pose: "presenta"}
+
+  - fecha: 2026-12-30
+    post:
+      producto: cuenco-green
+      caption: |
+        Último repaso del año: las llaves, el marcador y los tees, todos desaparecidos 🔑
+        El cuenco green, con hoyuelos de pelota y 17 cm de diámetro, junta todo en la entrada o el escritorio. Llegás, vaciás los bolsillos y la próxima salida ya está armada.
+        Pedilo en tu color 📩
+        Diseño original de Dominik´s 3D druck, con permiso.
+        #orden #regalogolf #accesoriosdegolf #decogolf
+      slides:
+        - {tipo: "portada", foto: "uso-1.jpg", titulo: "Vaciá los bolsillos acá", subtitulo: "Cuenco para pelotas, tees y llaves", etiqueta: "Orden"}
+        - {tipo: "uso", foto: "uso-2.jpg", titulo: "17 cm para todo", texto: "Pelotas, tees, marcadores y llaves en un solo lugar", carpi: "Mis llaves ahora tienen green propio.", expresion: "contento"}
+        - {tipo: "pasos", foto: "uso-3.jpg", titulo: "Cómo se usa", pasos: ["Ponelo en la entrada o el escritorio", "Dejá ahí pelotas, tees y llaves", "Antes de salir, agarrá y listo"], foco: [0.5, 0.25]}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-1.jpg", nombre_corto: "el cuenco green"}
+    historias:
+      - {tipo: "foto", producto: "cuenco-green", foto: "uso-1.jpg", etiqueta: "Orden", titulo: "Todo en un lugar", subtitulo: "Cuenco con hoyuelos"}
+      - {tipo: "texto", etiqueta: "Personalizados", titulo: "¿Tenés una idea?", texto: "La diseñamos e imprimimos: recreamos productos, cambiamos medidas o sumamos nombres. Escribinos por DM.", mascota: "contento"}
+      - {tipo: "foto", producto: "cuenco-green", foto: "uso-3.jpg", etiqueta: "Pedilo por DM", titulo: "Elegí tu color", subtitulo: "Por DM o en el link de la bio", pose: "presenta"}
+
+  - fecha: 2026-12-31
+    post:
+      producto: portabebidas-pelota-con-asa
+      caption: |
+        Último drive del año: levantar la lata por el tee 🥂
+        Portalatas con forma de pelota de golf gigante y un tee como asa. Entra una lata estándar de 354 ml y la agarrás sin calentarla con la mano.
+        Gracias por este 2026. ¡Feliz año! Para pedirlo, escribinos por DM.
+        Diseño original de jgentry, con permiso.
+        #findeaño #19hoyo #regalogolf #portalatas
+      slides:
+        - {tipo: "portada", foto: "uso-1.jpg", titulo: "Chin chin desde el 19° hoyo", subtitulo: "Portalatas pelota de golf con asa de tee", etiqueta: "Fin de año"}
+        - {tipo: "uso", foto: "uso-2.jpg", titulo: "El tee es el asa", texto: "Agarrás la lata sin calentarla con la mano", carpi: "Brindo por menos slices en 2027.", expresion: "contento"}
+        - {tipo: "uso", foto: "uso-3.jpg", titulo: "Para latas de 354 ml", texto: "La metés, la agarrás del tee y brindás", pose: "senala"}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-1.jpg", nombre_corto: "el portalatas pelota"}
+    historias:
+      - {tipo: "foto", producto: "portabebidas-pelota-con-asa", foto: "uso-1.jpg", etiqueta: "Fin de año", titulo: "Se brinda con golf", subtitulo: "Portalatas con tee de asa"}
+      - {tipo: "texto", etiqueta: "Pregunta", titulo: "Tu golpe del año", texto: "¿Cuál fue tu mejor golpe de 2026? Contanos por DM antes de las doce.", mascota: "sorprendido"}
+      - {tipo: "foto", producto: "portabebidas-pelota-con-asa", foto: "uso-3.jpg", etiqueta: "Feliz año", titulo: "¡Por un 2027 con birdies!", subtitulo: "Gracias por acompañarnos", pose: "presenta"}
+
+  - fecha: 2027-01-01
+    post:
+      producto: estuche-de-cartas-con-cierre
+      caption: |
+        Primer día del año, resaca de brindis y truco en la mesa ♠️
+        Estuche rígido con tapa, separador interno y dos trabas a presión para que los mazos no se abran ni se doblen en el bolso. Sirve para juegos de cartas de golf, truco o póker.
+        ¡Feliz 2027! Pedilo por DM en tu color.
+        Diseño original de mteomarch, con permiso.
+        #añonuevo #cartas #regalogolf #vacaciones
+      slides:
+        - {tipo: "portada", foto: "uso-1.jpg", titulo: "Arrancá el año con buena mano", subtitulo: "Estuche para cartas con separador y trabas", etiqueta: "Año nuevo"}
+        - {tipo: "uso", foto: "uso-2.jpg", titulo: "Cerrado y con dos trabas", texto: "Para que el mazo no se abra en el bolso", carpi: "Feliz 2027. ¿Quién reparte?", expresion: "contento"}
+        - {tipo: "pasos", foto: "uso-3.jpg", titulo: "Cómo se usa", pasos: ["Poné los mazos en la base", "Colocá la tapa", "Cerrá las dos trabas a presión"], foco: [0.5, 0.4]}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-1.jpg", nombre_corto: "el estuche de cartas", estilo: "dividido"}
+    historias:
+      - {tipo: "foto", producto: "estuche-de-cartas-con-cierre", foto: "uso-1.jpg", etiqueta: "Feliz 2027", titulo: "Año nuevo, mazo ordenado", subtitulo: "Estuche para cartas"}
+      - {tipo: "texto", etiqueta: "Propósito 2027", titulo: "Uno solo y cumplible", texto: "Diez minutos de putt por semana en casa. Poco, pero todas las semanas.", mascota: "tranquilo"}
+      - {tipo: "foto", producto: "estuche-de-cartas-con-cierre", foto: "uso-2.jpg", etiqueta: "Para las vacaciones", titulo: "Va en el bolso", subtitulo: "Pedilo por DM o en el link de la bio", pose: "presenta"}
+
+  - fecha: 2027-01-02
+    post:
+      producto: exhibidor-modular-de-pelotas
+      caption: |
+        Esa pelota del primer par merece algo mejor que el fondo de un cajón ⛳
+        Exhibidor apilable: con 3 estantes llenos y la tapa entran 12 pelotas. Se encastra, se apoya en un mueble o va a la pared con sus dos anclajes (tornillos no incluidos), y podés sumar módulos.
+        Pedilo en tu color 📩
+        Diseño original de dusti, con permiso.
+        #coleccionismo #pelotasdegolf #decogolf #regalogolf
+      slides:
+        - {tipo: "portada", foto: "uso-1.jpg", titulo: "Cada pelota, una historia", subtitulo: "Exhibidor apilable para pelotas de colección", etiqueta: "Colección"}
+        - {tipo: "uso", foto: "uso-2.jpg", titulo: "12 pelotas a la vista", texto: "3 estantes de 4, y se pueden sumar módulos", carpi: "La del hoyo 7 va en el medio. Larga historia.", expresion: "tranquilo"}
+        - {tipo: "pasos", foto: "uso-3.jpg", titulo: "Cómo se usa", pasos: ["Encastrá los estantes uno sobre otro", "Apoyalo o colgalo con los dos anclajes", "Poné una pelota en cada hueco"], foco: [0.5, 0.25]}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-1.jpg", nombre_corto: "el exhibidor"}
+    historias:
+      - {tipo: "foto", producto: "exhibidor-modular-de-pelotas", foto: "uso-2.jpg", etiqueta: "Colección", titulo: "Tus recuerdos a la vista", subtitulo: "Exhibidor para 12 pelotas"}
+      - {tipo: "texto", etiqueta: "Pregunta", titulo: "¿De qué cancha es?", texto: "¿Qué pelota guardás y de qué cancha la trajiste? Contanos por DM.", mascota: "sorprendido"}
+      - {tipo: "foto", producto: "exhibidor-modular-de-pelotas", foto: "uso-3.jpg", etiqueta: "Pedilo por DM", titulo: "Armá tu colección", subtitulo: "Enviamos por correo", pose: "presenta"}
+
+  - fecha: 2027-01-03
+    post:
+      producto: lapicero-bolsa-de-golf-compacta
+      caption: |
+        Entran cuatro o cinco biromes y ni un palo de más 🏌️
+        Una bolsa de golf de 10 cm para el escritorio: las biromes quedan paradas como palos y ocupa muy poco lugar. Un detalle chico para quien juega y trabaja sentado.
+        Pedila en tu color por DM.
+        Diseño original de BourneToPrint3D, con permiso.
+        #escritorio #regalogolf #portalapices #golfista
+      slides:
+        - {tipo: "portada", foto: "uso-1.jpg", titulo: "10 cm de puro golf", subtitulo: "Mini lapicero", etiqueta: "Regalo chico"}
+        - {tipo: "uso", foto: "uso-2.jpg", titulo: "Biromes paradas como palos", texto: "Entran 4 o 5, en muy poco lugar", carpi: "Mi bolsa de oficina. Pesa mucho menos.", expresion: "contento"}
+        - {tipo: "uso", foto: "uso-3.jpg", titulo: "Un regalo que se usa", texto: "Para el golfista que trabaja sentado", pose: "senala"}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-1.jpg", nombre_corto: "el mini lapicero", estilo: "dividido"}
+    historias:
+      - {tipo: "foto", producto: "lapicero-bolsa-de-golf-compacta", foto: "uso-1.jpg", etiqueta: "Regalo chico", titulo: "Mini bolsa de golf", subtitulo: "Para 4 o 5 biromes"}
+      - {tipo: "texto", etiqueta: "Regla de golf", titulo: "Tres minutos para buscarla", texto: "Tenés 3 minutos para buscar tu pelota. Si no aparece, se considera perdida.", mascota: "tranquilo"}
+      - {tipo: "foto", producto: "lapicero-bolsa-de-golf-compacta", foto: "uso-3.jpg", etiqueta: "Pedila por DM", titulo: "Elegí tu color", subtitulo: "Por DM o en el link de la bio", pose: "presenta"}
+
+  - fecha: 2027-01-04
+    estilo: {portada: tarjeta}
+    post:
+      producto: hoyo-de-practica-con-bandera
+      caption: |
+        Vacaciones, pasto corto y ganas de embocar algo en serio ⛳
+        Copa de 11 cm que se entierra al ras, mástil de dos tramos (45 cm sobre el pasto) y banderín. Para practicar chips y putts en el jardín, y se desarma para guardarlo.
+        Elegí el color del banderín por DM.
+        Diseño de un autor independiente, con su permiso.
+        #chipping #golfencasa #vacaciones #practicadegolf
+      slides:
+        - {tipo: "portada", foto: "uso-1.jpg", titulo: "Tu jardín ya tiene hoyo 1", subtitulo: "Hoyo de práctica con bandera", etiqueta: "Entrená"}
+        - {tipo: "uso", foto: "uso-3.jpg", titulo: "Se ve de lejos", texto: "45 cm de mástil sobre el pasto, con su banderín", pose: "senala"}
+        - {tipo: "pasos", foto: "uso-2.jpg", titulo: "Cómo se usa", pasos: ["Hacé un pozo y enterrá la copa al ras", "Encastrá los dos tramos del mástil", "Poné el banderín y a practicar"], foco: [0.5, 0.3]}
+        - {tipo: "colores", titulo: "Elegí tu banderín"}
+        - {tipo: "cta_producto", foto: "uso-1.jpg", nombre_corto: "el hoyo para el jardín"}
+    historias:
+      - {tipo: "foto", producto: "hoyo-de-practica-con-bandera", foto: "uso-1.jpg", etiqueta: "Nuevo", titulo: "Practicá en tu jardín", subtitulo: "Copa, mástil y bandera"}
+      - {tipo: "texto", etiqueta: "Tip de approach", titulo: "Elegí el pique", texto: "Antes del chip, elegí el punto donde querés que pique la pelota y mirá ese punto, no la bandera.", mascota: "tranquilo"}
+      - {tipo: "foto", producto: "hoyo-de-practica-con-bandera", foto: "uso-3.jpg", etiqueta: "Pedilo por DM", titulo: "Tu banderín, tu color", subtitulo: "Enviamos por correo", pose: "presenta"}
+
+  - fecha: 2027-01-05
+    post:
+      producto: herramienta-de-golf-5-en-1
+      caption: |
+        El pique en el green, el tee en el otro bolsillo y las ranuras llenas de tierra 😅
+        Esta herramienta de 6,6 cm junta cinco cosas en una pieza: arregla piques, lleva un tee, limpia las ranuras del palo, alinea la bola y sirve de apoyo para el palo.
+        Pedila en tu color 📩
+        Diseño de un autor independiente, con su permiso.
+        #arreglapiques #green #accesoriosdegolf #regalogolf
+      slides:
+        - {tipo: "portada", foto: "uso-1.jpg", titulo: "Cinco cosas en un bolsillo", subtitulo: "Herramienta de golf 5 en 1", etiqueta: "Green"}
+        - {tipo: "uso", foto: "uso-2.jpg", titulo: "Arreglá tu pique", texto: "Y el palo no queda tirado en el pasto", carpi: "El green te lo agradece.", expresion: "contento"}
+        - {tipo: "pasos", foto: "uso-3.jpg", titulo: "En la cancha", pasos: ["Levantá el pique con las puntas", "Limpiá las ranuras con el borde", "Apoyá el palo mientras pateás"]}
+        - {tipo: "uso", foto: "colores-amarillo.jpg", titulo: "Elegí tu color", texto: "Blanco, negro, amarillo y más: 10 colores de PLA"}
+        - {tipo: "cta_producto", foto: "uso-1.jpg", nombre_corto: "la herramienta 5 en 1", estilo: "dividido"}
+    historias:
+      - {tipo: "foto", producto: "herramienta-de-golf-5-en-1", foto: "uso-1.jpg", etiqueta: "En la cancha", titulo: "5 en 1", subtitulo: "Todo lo del green en una pieza"}
+      - {tipo: "texto", etiqueta: "Regla de golf", titulo: "El green se puede reparar", texto: "En el putting green podés reparar piques y marcas de clavos sin penalidad, aunque estén en tu línea.", mascota: "contento"}
+      - {tipo: "foto", producto: "herramienta-de-golf-5-en-1", foto: "uso-3.jpg", etiqueta: "Pedila por DM", titulo: "En tu color", subtitulo: "Por DM o en el link de la bio", pose: "presenta"}
