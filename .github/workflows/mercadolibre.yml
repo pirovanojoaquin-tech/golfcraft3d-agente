@@ -5,6 +5,7 @@ name: Mercado Libre
 # - publicar: publica lo aprobado con "ML SI <código>" (lo lanza telegram.yml).
 # - evento: venta, pregunta o cambio en un aviso (lo lanza el Apps Script al instante).
 # - revisar: cada hora, renueva el permiso y repasa ventas y preguntas por si se perdió un aviso.
+# - avisos: cada 15 minutos (lo lanza publicar.yml), manda al Telegram las preguntas, mensajes y ventas nuevas.
 # - fotos: rehace las fotos de ML de un aviso ya publicado con las tomas en uso actuales y las cambia en el aviso.
 # - autorizar: la primera vez, cuando el dueño autoriza la app (lo lanza el Apps Script).
 # El repo es público: los datos de compradores nunca se imprimen ni se guardan acá.
@@ -16,7 +17,7 @@ on:
   workflow_dispatch:
     inputs:
       accion:
-        description: "proponer | publicar | rechazar | evento | revisar | autorizar | link | diagnostico | calidad | titulos | entrada | reporte | fotos | pausar | reactivar | activar_envios | cambiar_categoria | republicar | moderaciones | probar_categorias | envios (solo lectura)"
+        description: "proponer | publicar | rechazar | evento | revisar | autorizar | link | diagnostico | calidad | titulos | entrada | reporte | fotos | pausar | reactivar | activar_envios | cambiar_categoria | republicar | moderaciones | probar_categorias | envios | notificaciones (solo lectura) | avisos"
         required: true
         default: revisar
       producto:
@@ -127,11 +128,11 @@ jobs:
         run: python -m agente.mercadolibre evento "$TOPIC" "$RECURSO"
 
       - name: Revisar
-        if: env.ACCION == 'revisar'
-        run: python -m agente.mercadolibre revisar
+        if: env.ACCION == 'revisar' || env.ACCION == 'avisos'
+        run: python -m agente.mercadolibre "$ACCION"
 
       - name: Diagnóstico
-        if: env.ACCION == 'diagnostico' || env.ACCION == 'moderaciones' || env.ACCION == 'probar_categorias' || env.ACCION == 'envios'
+        if: env.ACCION == 'diagnostico' || env.ACCION == 'moderaciones' || env.ACCION == 'probar_categorias' || env.ACCION == 'envios' || env.ACCION == 'notificaciones'
         run: python -m agente.mercadolibre "$ACCION"
 
       - name: Calidad, títulos, pack de entrada, mayoristas y reporte

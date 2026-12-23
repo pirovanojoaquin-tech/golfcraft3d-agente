@@ -123,7 +123,7 @@ def revisar(simular=False):
         nuevos = [m for m in de_cliente if fecha(m["created_time"]) > desde]
         if nuevos and not primera:
             textos = "\n".join(f"• {html.escape(m.get('message') or '(foto, audio o sticker)')}" for m in nuevos)
-            avisos.append(f"📩 <b>{MARCA}</b> — mensaje nuevo en Instagram de <b>@{html.escape(usuario)}</b>:\n"
+            avisos.append(f"🟣 <b>MENSAJE DE IG</b> de <b>@{html.escape(usuario)}</b>:\n"
                           f"{textos}\n\nRespondé desde la app de Instagram.")
 
         # 2) conversación sin respuesta (el último mensaje es del cliente)

@@ -19,6 +19,7 @@ los logs ni se guarda en el repo: van solo a la planilla privada de Drive y a Te
 """
 import argparse
 import hashlib
+import html
 import json
 import math
 import os
@@ -1155,26 +1156,97 @@ def toca_recordar(previo, ahora=None):
 
 
 def procesar_pregunta(pregunta_id):
+    previo = avisado("pregunta", pregunta_id)
+    if previo and not toca_recordar(previo):
+        return
     q = api("GET", f"/questions/{pregunta_id}")
     if q.get("status") != "UNANSWERED":
         return
-    item = api("GET", f"/items/{q['item_id']}")
-    planilla("Preguntas", q["id"], {"Id": q["id"], "Fecha": q.get("date_created", "")[:16].replace("T", " "),
-                                           "Producto": item.get("title", ""), "Pregunta": q.get("text", ""),
-                                           "Estado": "sin responder"})
-    previo = avisado("pregunta", q["id"])
+    titulo_ = api("GET", f"/items/{q['item_id']}").get("title", "")
+    # la primera línea es lo que se lee en la notificación del celular (pedido del dueño, 23/12/2026)
     if not previo:
-        telegram.enviar(f"❓ <b>Pregunta en Mercado Libre</b> sobre <i>{item.get('title', '')}</i>:\n"
-                        f"«{q.get('text', '')}»\n\nRespondela desde la app de Mercado Libre > Preguntas "
-                        "(responder rápido mejora tu reputación).")
-        novedades.anotar("pregunta", f"Pregunta en ML sobre {item.get('title', '')}", ya_avisado=True)
-        marcar_avisado("pregunta", q["id"])
-    elif toca_recordar(previo):
-        telegram.enviar(f"⏰ <b>Sigue sin responder en Mercado Libre</b> · <i>{item.get('title', '')}</i>:\n"
-                        f"«{q.get('text', '')}»\n\nApp de Mercado Libre > Preguntas. Si querés, pasame la captura y te "
-                        "armo la respuesta.")
-        marcar_avisado("pregunta", q["id"])
+        telegram.enviar(f"🟡 <b>MENSAJE DE ML</b>: «{html.escape(q.get('text', ''))}»\n"
+                        f"Pregunta sobre <i>{html.escape(titulo_)}</i>\n\nRespondela en la app de Mercado Libre > "
+                        "Preguntas. Si querés, pasame la captura y te armo la respuesta.")
+        novedades.anotar("pregunta", f"Pregunta en ML sobre {titulo_}", ya_avisado=True)
+    else:
+        telegram.enviar(f"⏰ <b>MENSAJE DE ML sin responder</b>: «{html.escape(q.get('text', ''))}»\n"
+                        f"Pregunta sobre <i>{html.escape(titulo_)}</i>\n\nApp de Mercado Libre > Preguntas.")
+    marcar_avisado("pregunta", q["id"])
+    planilla("Preguntas", q["id"], {"Id": q["id"], "Fecha": q.get("date_created", "")[:16].replace("T", " "),
+                                    "Producto": titulo_, "Pregunta": q.get("text", ""), "Estado": "sin responder"})
     print("pregunta procesada")
+
+
+def procesar_mensajes():
+    """Mensajes sin leer de compradores (chat de una venta). mark_as_read=false: siguen sin leer para el dueño."""
+    sin_leer = api("GET", "/messages/unread", params={"role": "seller", "tag": "post_sale"}).get("results") or []
+    for m in sin_leer:
+        ruta = m.get("resource") or ""
+        if not re.fullmatch(r"/packs/\d+/sellers/\d+", ruta):
+            continue
+        texto, clave = "", f"{ruta}:{m.get('count')}"
+        try:
+            chat = api("GET", f"/messages{ruta}", params={"tag": "post_sale", "mark_as_read": "false"})
+            yo = str(cargar().get("user_id"))
+            suyos = [x for x in chat.get("messages") or [] if str((x.get("from") or {}).get("user_id")) != yo]
+            if suyos:
+                ultimo = max(suyos, key=lambda x: (x.get("message_date") or {}).get("created") or "")
+                clave = ultimo.get("id") or clave
+                t = ultimo.get("text")
+                texto = t if isinstance(t, str) else (t or {}).get("plain", "")
+        except ErrorML as e:
+            print(f"mensaje sin texto: {str(e)[:120]}")
+        if avisado("mensaje", clave):
+            continue
+        telegram.enviar(f"🟡 <b>MENSAJE DE ML</b> (chat de una venta): «{html.escape(texto or 'abrilo para leerlo')}»\n\n"
+                        "Respondelo en la app de Mercado Libre > Ventas.")
+        marcar_avisado("mensaje", clave)
+    print(f"chats de ventas con mensajes sin leer: {len(sin_leer)}")
+
+
+def avisos():
+    """Cada 15 minutos (lo lanza publicar.yml): preguntas, mensajes de compradores y ventas nuevas al Telegram."""
+    if not CFG["activo"] or not cargar().get("user_id"):
+        return
+    estado = cargar()
+    preguntas = api("GET", "/questions/search", params={"seller_id": estado["user_id"], "status": "UNANSWERED",
+                                                         "api_version": 4}).get("questions") or []
+    print(f"preguntas sin responder: {len(preguntas)}")
+    errores = []
+    for nombre, tarea in [("pregunta", lambda i=q["id"]: procesar_pregunta(i)) for q in preguntas] + \
+                         [("mensajes", procesar_mensajes), ("ventas", ventas_nuevas)]:
+        try:  # que una falla no deje sin avisar lo demás
+            tarea()
+        except (ErrorML, requests.RequestException) as e:
+            errores.append(f"{nombre}: {str(e)[:200]}")
+    if errores:
+        raise SystemExit("; ".join(errores))
+
+
+def ventas_nuevas():
+    desde = (datetime.now(ARG) - timedelta(days=2)).strftime("%Y-%m-%dT%H:%M:%S.000-03:00")
+    ordenes = api("GET", "/orders/search", params={"seller": cargar()["user_id"], "order.status": "paid",
+                                                   "order.date_created.from": desde, "sort": "date_desc"})
+    for o in ordenes.get("results") or []:
+        if not avisado("orden", o["id"]):
+            procesar_orden(o["id"])
+
+
+def notificaciones():
+    """Solo lectura: cómo está configurado en la app de ML el aviso instantáneo (sin mostrar la dirección)."""
+    app = os.environ["ML_APP_ID"]
+    d = api("GET", f"/applications/{app}")
+    url, mia = d.get("notifications_callback_url") or "", os.environ.get("DRIVE_WEBAPP_URL") or ""
+    print("aviso instantáneo:", "sin dirección" if not url else "dirección correcta" if url == mia else
+          "dirección DISTINTA a la del Apps Script actual", "| temas:", d.get("notifications_topics"),
+          "| permisos:", d.get("scopes"))
+    try:
+        perdidas = api("GET", "/missed_feeds", params={"app_id": app}).get("messages") or []
+        print("avisos que ML no pudo entregar:", len(perdidas),
+              sorted({(x.get("topic"), (x.get("response") or {}).get("http_code")) for x in perdidas}, key=str)[:12])
+    except ErrorML as e:
+        print("missed_feeds:", str(e)[:200])
 
 
 def procesar_aviso(item_id):
@@ -1206,7 +1278,7 @@ def evento(topic, recurso):
         telegram.enviar("🚨 <b>Se abrió un reclamo en una venta de Mercado Libre.</b>\n"
                         "Revisalo hoy en la app (Ventas > Reclamos): responder rápido evita que afecte tu reputación.")
     elif topic == "messages":
-        telegram.enviar("💬 <b>Un comprador te escribió en Mercado Libre.</b> Respondelo desde la app > Ventas.")
+        procesar_mensajes()
     print(f"evento {topic} ok")
 
 
@@ -1216,16 +1288,8 @@ def revisar():
         print("Mercado Libre no está activo")
         return
     token(margen=3 * 3600)
+    avisos()
     estado = cargar()
-    desde = (datetime.now(ARG) - timedelta(days=2)).strftime("%Y-%m-%dT%H:%M:%S.000-03:00")
-    ordenes = api("GET", "/orders/search", params={"seller": estado["user_id"], "order.status": "paid",
-                                                   "order.date_created.from": desde, "sort": "date_desc"})
-    for o in ordenes.get("results", []):
-        procesar_orden(o["id"])
-    preguntas = api("GET", "/questions/search", params={"seller_id": estado["user_id"], "status": "UNANSWERED",
-                                                         "api_version": 4})
-    for q in preguntas.get("questions", []):
-        procesar_pregunta(q["id"])
     for p in estado["productos"].values():
         if p.get("item_id"):
             procesar_aviso(p["item_id"])
@@ -1455,7 +1519,7 @@ def probar_categorias():
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for c in ("pendientes", "aprobaciones", "revisar", "link", "diagnostico", "titulos", "reporte", "calidad", "mejorar_calidad", "mayoristas_todos", "moderaciones", "probar_categorias", "envios"):
+    for c in ("pendientes", "aprobaciones", "revisar", "link", "diagnostico", "titulos", "reporte", "calidad", "mejorar_calidad", "mayoristas_todos", "moderaciones", "probar_categorias", "envios", "avisos", "notificaciones"):
         sub.add_parser(c)
     for c in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada", "fotos", "pausar"):
         sub.add_parser(c).add_argument("slug")
@@ -1484,7 +1548,7 @@ def main():
     elif a.cmd == "diagnostico":
         diagnostico()
     elif a.cmd in ("pendientes", "aprobaciones", "revisar", "titulos", "reporte", "calidad", "mejorar_calidad",
-                   "mayoristas_todos", "moderaciones", "probar_categorias", "envios"):
+                   "mayoristas_todos", "moderaciones", "probar_categorias", "envios", "avisos", "notificaciones"):
         globals()[a.cmd]()
     elif a.cmd == "entrada" and a.slug == "todos":
         for slug in [s for s, p in cargar()["productos"].items() if p.get("estado") == "publicado"]:
