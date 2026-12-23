@@ -1234,8 +1234,9 @@ def ventas_nuevas():
 
 
 def notificaciones():
-    """Solo lectura: cómo está configurado en la app de ML el aviso instantáneo (sin mostrar la dirección)."""
-    app = os.environ["ML_APP_ID"]
+    """Manda un aviso de prueba al Telegram y muestra cómo está configurado en la app de ML el aviso instantáneo (sin mostrar la dirección)."""
+    app = app_id()
+    telegram.enviar("🟡 <b>MENSAJE DE ML</b> · 🟣 <b>MENSAJE DE IG</b>\nPrueba: así te van a llegar los avisos al celular.")
     d = api("GET", f"/applications/{app}")
     url, mia = d.get("notifications_callback_url") or "", os.environ.get("DRIVE_WEBAPP_URL") or ""
     print("aviso instantáneo:", "sin dirección" if not url else "dirección correcta" if url == mia else
