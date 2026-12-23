@@ -1397,6 +1397,16 @@ def envios():
     print(f"con Mercado Envíos: {con}")
 
 
+def cotizar(paquete, precio, cat):
+    """Solo lectura: envío a cargo nuestro y comisión de un pedido a medida. `paquete`: 'LxAxH,gramos'. No imprime datos de la cuenta."""
+    precio, yo = int(precio), api("GET", "/users/me")["id"]
+    envio = api("GET", f"/users/{yo}/shipping_options/free", params={"dimensions": paquete, "item_price": precio}).get("coverage", {}).get("all_country", {}).get("list_cost", 0)
+    com = comision(precio, cat)
+    final = redondear(precio + envio / (1 - com / precio))
+    print(f"PEDIDO {paquete} {plata(precio)}: envío {plata(envio)} | comisión {plata(com)} | precio con el envío sumado {plata(final)} "
+          f"(comisión {plata(comision(final, cat))})")
+
+
 def cambiar_categoria(slug, nueva):
     """Pasa el aviso de un producto a otra categoría y le pide Mercado Envíos (el mismo aviso: no crea ni cierra
     ninguno). Si ML no acepta el cambio, queda todo como estaba."""
@@ -1529,6 +1539,9 @@ def main():
     cc = sub.add_parser("cambiar_categoria")
     cc.add_argument("slug")
     cc.add_argument("nueva")
+    co = sub.add_parser("cotizar")
+    for c in ("paquete", "precio", "cat"):
+        co.add_argument(c)
     r_ = sub.add_parser("reactivar")
     r_.add_argument("slug")
     r_.add_argument("pack", type=int)
@@ -1564,6 +1577,8 @@ def main():
             republicar(slug)
     elif a.cmd == "cambiar_categoria":
         cambiar_categoria(a.slug, a.nueva)
+    elif a.cmd == "cotizar":
+        cotizar(a.paquete, a.precio, a.cat)
     elif a.cmd == "activar_envios":
         activar_envios(a.slugs)
     elif a.cmd == "reactivar":
