@@ -1,0 +1,284 @@
+[
+ {
+  "text": "En",
+  "start": 0.0,
+  "end": 0.12,
+  "type": "word"
+ },
+ {
+  "text": "la",
+  "start": 0.12,
+  "end": 0.24,
+  "type": "word"
+ },
+ {
+  "text": "pausa",
+  "start": 0.24,
+  "end": 0.62,
+  "type": "word"
+ },
+ {
+  "text": "de",
+  "start": 0.62,
+  "end": 0.8,
+  "type": "word"
+ },
+ {
+  "text": "la",
+  "start": 0.8,
+  "end": 0.9,
+  "type": "word"
+ },
+ {
+  "text": "oficina",
+  "start": 0.9,
+  "end": 1.38,
+  "type": "word"
+ },
+ {
+  "text": "practico",
+  "start": 1.38,
+  "end": 1.96,
+  "type": "word"
+ },
+ {
+  "text": "putt...",
+  "start": 1.96,
+  "end": 2.28,
+  "type": "word"
+ },
+ {
+  "text": "pero",
+  "start": 2.3,
+  "end": 2.54,
+  "type": "word"
+ },
+ {
+  "text": "levantarme",
+  "start": 2.54,
+  "end": 3.14,
+  "type": "word"
+ },
+ {
+  "text": "a",
+  "start": 3.14,
+  "end": 3.22,
+  "type": "word"
+ },
+ {
+  "text": "buscar",
+  "start": 3.22,
+  "end": 3.44,
+  "type": "word"
+ },
+ {
+  "text": "la",
+  "start": 3.44,
+  "end": 3.68,
+  "type": "word"
+ },
+ {
+  "text": "bola",
+  "start": 3.68,
+  "end": 3.94,
+  "type": "word"
+ },
+ {
+  "text": "cada",
+  "start": 3.94,
+  "end": 4.44,
+  "type": "word"
+ },
+ {
+  "text": "vez",
+  "start": 4.44,
+  "end": 4.82,
+  "type": "word"
+ },
+ {
+  "text": "me",
+  "start": 4.82,
+  "end": 5.1,
+  "type": "word"
+ },
+ {
+  "text": "sacaba",
+  "start": 5.1,
+  "end": 5.54,
+  "type": "word"
+ },
+ {
+  "text": "las",
+  "start": 5.54,
+  "end": 5.72,
+  "type": "word"
+ },
+ {
+  "text": "ganas.",
+  "start": 5.72,
+  "end": 6.18,
+  "type": "word"
+ },
+ {
+  "text": "Con",
+  "start": 6.3,
+  "end": 6.54,
+  "type": "word"
+ },
+ {
+  "text": "la",
+  "start": 6.54,
+  "end": 6.68,
+  "type": "word"
+ },
+ {
+  "text": "devolución",
+  "start": 6.68,
+  "end": 7.22,
+  "type": "word"
+ },
+ {
+  "text": "de",
+  "start": 7.22,
+  "end": 7.4,
+  "type": "word"
+ },
+ {
+  "text": "bola,",
+  "start": 7.4,
+  "end": 7.58,
+  "type": "word"
+ },
+ {
+  "text": "la",
+  "start": 7.75,
+  "end": 7.91,
+  "type": "word"
+ },
+ {
+  "text": "bola",
+  "start": 7.91,
+  "end": 8.13,
+  "type": "word"
+ },
+ {
+  "text": "vuelve",
+  "start": 8.13,
+  "end": 8.63,
+  "type": "word"
+ },
+ {
+  "text": "sola",
+  "start": 8.63,
+  "end": 8.99,
+  "type": "word"
+ },
+ {
+  "text": "a",
+  "start": 8.99,
+  "end": 9.25,
+  "type": "word"
+ },
+ {
+  "text": "tus",
+  "start": 9.25,
+  "end": 9.39,
+  "type": "word"
+ },
+ {
+  "text": "pies.",
+  "start": 9.39,
+  "end": 9.63,
+  "type": "word"
+ },
+ {
+  "text": "Diez",
+  "start": 9.8,
+  "end": 10.08,
+  "type": "word"
+ },
+ {
+  "text": "minutos",
+  "start": 10.08,
+  "end": 10.48,
+  "type": "word"
+ },
+ {
+  "text": "y",
+  "start": 10.85,
+  "end": 11.03,
+  "type": "word"
+ },
+ {
+  "text": "volvés",
+  "start": 11.03,
+  "end": 11.41,
+  "type": "word"
+ },
+ {
+  "text": "al",
+  "start": 11.41,
+  "end": 11.57,
+  "type": "word"
+ },
+ {
+  "text": "trabajo",
+  "start": 11.57,
+  "end": 11.97,
+  "type": "word"
+ },
+ {
+  "text": "con",
+  "start": 11.97,
+  "end": 12.27,
+  "type": "word"
+ },
+ {
+  "text": "otra",
+  "start": 12.27,
+  "end": 12.47,
+  "type": "word"
+ },
+ {
+  "text": "cabeza.",
+  "start": 12.47,
+  "end": 12.83,
+  "type": "word"
+ },
+ {
+  "text": "El",
+  "start": 13.05,
+  "end": 13.23,
+  "type": "word"
+ },
+ {
+  "text": "swing",
+  "start": 13.23,
+  "end": 13.53,
+  "type": "word"
+ },
+ {
+  "text": "se",
+  "start": 13.53,
+  "end": 13.71,
+  "type": "word"
+ },
+ {
+  "text": "hace",
+  "start": 13.71,
+  "end": 13.85,
+  "type": "word"
+ },
+ {
+  "text": "con",
+  "start": 13.85,
+  "end": 14.17,
+  "type": "word"
+ },
+ {
+  "text": "calma.",
+  "start": 14.17,
+  "end": 14.61,
+  "type": "word"
+ }
+]

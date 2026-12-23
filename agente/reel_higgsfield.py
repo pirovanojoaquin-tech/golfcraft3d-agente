@@ -156,22 +156,28 @@ def escenas(r, total):
     return out
 
 
+def es_propio(info):
+    """Un modelo CC0 no obliga a nombrar al autor, pero tampoco es diseño nuestro: no se dice "propio"."""
+    return info.get("origen") == "propio"
+
+
 def cierre(slug):
     info = yaml.safe_load((RAIZ / "productos" / slug / "info.yaml").read_text(encoding="utf-8"))
     pngs = RAIZ / "productos" / slug / "fotos" / "png"
     color = (info.get("colores") or ["blanco"])[0]
     png = f"{color}.png" if (pngs / f"{color}.png").exists() else "blanco.png"
     return info, {"producto": slug, "png": png, "titulo": info["nombre"],
-                  "sub": credito.linea(info) or "Diseño propio GolfCraft3D",
+                  "sub": credito.linea(info) or ("Diseño propio GolfCraft3D" if es_propio(info) else "Impreso por GolfCraft3D"),
                   "cta": "Link en la bio", "dur": 3.6}
 
 
 def caption(r, info):
     autor = credito.linea(info)
     tags = "#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
+    firma = (autor + ". Impreso por GolfCraft3D" if autor
+             else "Diseño exclusivo GolfCraft3D" if es_propio(info) else "Impreso por GolfCraft3D")
     return (f"{r['gancho']} 🏌️\n\n{texto_limpio(r['narracion'])}\n\n{info['nombre']} · "
-            f"{autor + '. Impreso por GolfCraft3D' if autor else 'Diseño exclusivo GolfCraft3D'}"
-            f", en el color que quieras.\n{tags}")
+            f"{firma}, en el color que quieras.\n{tags}")
 
 
 def armar(clave, video, voz=None, fecha=None, agendar=False, salida=None):

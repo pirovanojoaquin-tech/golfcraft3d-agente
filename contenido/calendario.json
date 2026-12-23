@@ -3695,5 +3695,29 @@
     "musica": "local-forecast",
     "ambiente": "living",
     "voz": true
+  },
+  {
+    "id": "2027-01-04-reel",
+    "fecha": "2027-01-04",
+    "hora": "19:00",
+    "tipo": "REEL",
+    "producto": "devolucion-de-bola-para-el-putt",
+    "imagenes": [
+      "contenido/media/2027-01-04/reel.mp4"
+    ],
+    "caption": "Practicá putt en la oficina sin levantarte 🏌️\n\nEn la pausa de la oficina practico putt... pero levantarme a buscar la bola cada vez me sacaba las ganas. Con la devolución de bola, la bola vuelve sola a tus pies. Diez minutos y volvés al trabajo con otra cabeza. El swing se hace con calma.\n\nDevolución de bola para el putt · Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf",
+    "estado": "pendiente",
+    "mascota": "carpi",
+    "fuente": "higgsfield",
+    "edicion": {
+      "atmosfera": "tranquilo",
+      "transicion": "fundido",
+      "movimiento": "pull_out",
+      "textos": "etiqueta",
+      "ritmo": "lento"
+    },
+    "musica": "bossa-antigua",
+    "ambiente": "club-house",
+    "voz": true
   }
 ]

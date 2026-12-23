@@ -1,0 +1,50 @@
+id: 2027-01-04-reel
+salida: contenido/media/2027-01-04/reel.mp4
+ambiente: club-house
+voz: assets/mascota/reels/higgsfield/devolucion-de-bola-para-el-putt/voz.mp3
+subtitulos: assets/mascota/reels/higgsfield/devolucion-de-bola-para-el-putt/palabras.json
+voz_desde: 0
+edicion:
+  transiciones:
+  - corte
+escenas:
+- video: assets/mascota/reels/higgsfield/devolucion-de-bola-para-el-putt/carpi-habla.mp4
+  desde: 1.15
+  dur: 2.0
+  texto: Putt en la oficina
+- video: assets/mascota/reels/higgsfield/devolucion-de-bola-para-el-putt/carpi-habla.mp4
+  desde: 10.4
+  dur: 0.36
+- video: assets/mascota/reels/higgsfield/devolucion-de-bola-para-el-putt/carpi-habla.mp4
+  desde: 10.75
+  dur: 2.08
+- video: assets/mascota/reels/higgsfield/devolucion-de-bola-para-el-putt/carpi-habla.mp4
+  desde: 7.3
+  dur: 2.04
+- imagen: assets/mascota/reels/higgsfield/devolucion-de-bola-para-el-putt/insertos/uso-1.jpg
+  dur: 1.48
+  mov: push_in
+  texto: Devolución de bola
+- imagen: assets/mascota/reels/higgsfield/devolucion-de-bola-para-el-putt/insertos/uso-3.jpg
+  dur: 2.08
+  mov: push_in
+  texto: Si errás, la bola vuelve
+- imagen: assets/mascota/reels/higgsfield/devolucion-de-bola-para-el-putt/insertos/uso-2.jpg
+  dur: 1.08
+  mov: push_in
+- video: assets/mascota/reels/higgsfield/devolucion-de-bola-para-el-putt/carpi-habla.mp4
+  desde: 18.7
+  dur: 2.24
+- video: assets/mascota/reels/higgsfield/devolucion-de-bola-para-el-putt/carpi-habla.mp4
+  desde: 22.08
+  dur: 1.68
+cierre:
+  producto: devolucion-de-bola-para-el-putt
+  png: blanco.png
+  titulo: Devolución de bola para el putt
+  sub: Impreso por GolfCraft3D
+  cta: Link en la bio
+  dur: 3.6
+fuente: Higgsfield, prueba de 3 días (Seedance 2.5, voz de Carpi como referencia),
+  reel 12 de contenido/reels-higgsfield/guiones.yaml. Sin los planos donde la IA inventó
+  una marca en la madera, una computadora con logo y una segunda placa con hoyo.
