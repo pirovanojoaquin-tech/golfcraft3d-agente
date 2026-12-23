@@ -1,9 +1,9 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-23 08:17",
+   "actualizado": "2026-12-23 14:57",
    "hoy": "2026-12-23",
-   "commit": "b842fec",
+   "commit": "66c292c",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
@@ -147,9 +147,7 @@
      "nombre": "Gorro de Papá Noel para tu pelota de golf",
      "estado": "publicado",
      "mascota": null
-    }
-   ],
-   "proximos": [
+    },
     {
      "id": "2026-12-23-historia-1",
      "fecha": "2026-12-23",
@@ -157,7 +155,7 @@
      "tipo": "STORY",
      "producto": "caja-de-regalo-para-3-pelotas-de-golf",
      "nombre": "Caja de regalo para 3 pelotas de golf",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
     },
     {
@@ -167,9 +165,11 @@
      "tipo": "CAROUSEL",
      "producto": "caja-de-regalo-para-3-pelotas-de-golf",
      "nombre": "Caja de regalo para 3 pelotas de golf",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
-    },
+    }
+   ],
+   "proximos": [
     {
      "id": "2026-12-23-historia-2",
      "fecha": "2026-12-23",
@@ -543,6 +543,26 @@
    ],
    "novedades": [
     {
+     "fecha": "2026-12-23 14:22",
+     "tipo": "ml",
+     "texto": "Aviso x5 de nuevo a la venta en Mercado Libre: Regulador de altura de tee (lo pidió un cliente)"
+    },
+    {
+     "fecha": "2026-12-23 12:58",
+     "tipo": "producto",
+     "texto": "Publicado en Mercado Libre: Caja de regalo para 3 pelotas de golf x1 a $30.800 (te quedan ~$15.319) · ver aviso"
+    },
+    {
+     "fecha": "2026-12-23 12:45",
+     "tipo": "producto",
+     "texto": "Estreno en Instagram y en la web: Caja de regalo para 3 pelotas de golf (Mercado Libre se publica solo enseguida)"
+    },
+    {
+     "fecha": "2026-12-23 11:17",
+     "tipo": "reporte",
+     "texto": "Mercado Libre, últimos 7 días: 36 visitas, 3 preguntas, 0 vendidos en total. Más vistos: Marcador de línea para pelota x3 (5), Marcador de línea para pelota x2 (4), Porta pelota y tees para la bolsa x2 (3)"
+    },
+    {
      "fecha": "2026-12-22 13:01",
      "tipo": "producto",
      "texto": "Publicado en Mercado Libre: Gorro de Papá Noel para tu pelota de golf x1 a $14.000 (te quedan ~$8.454) · ver aviso"
@@ -671,26 +691,6 @@
      "fecha": "2026-12-22 02:52",
      "tipo": "falla",
      "texto": "Mercado Libre no aceptó #49 Portaútiles pelota de golf abierto\nPOST /items/validate -> 400: Couldn't obtain a valid item condition mapping from ITEM_CONDITION attribute. Please provide a valid value_id.\n\nNo se publicó nada. Lo reviso en la rutina de la semana."
-    },
-    {
-     "fecha": "2026-12-22 02:50",
-     "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Cesto pelota de golf grande x1 a $110.400 (te quedan ~$80.836) · ver aviso"
-    },
-    {
-     "fecha": "2026-12-22 02:48",
-     "tipo": "falla",
-     "texto": "Mercado Libre no aceptó #47 Cesto pelota de golf\nPOST /items/validate -> 400: Couldn't obtain a valid item condition mapping from ITEM_CONDITION attribute. Please provide a valid value_id.\n\nNo se publicó nada. Lo reviso en la rutina de la semana."
-    },
-    {
-     "fecha": "2026-12-22 02:46",
-     "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Hoyo de práctica con bandera para el jardín x1 a $55.400 (te quedan ~$39.134) · ver aviso"
-    },
-    {
-     "fecha": "2026-12-22 02:44",
-     "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Marcador de gorra con contador de golpes x1 a $14.000 (te quedan ~$8.770) · ver aviso"
     }
    ],
    "fallas": [
@@ -750,56 +750,6 @@
     "url": null
    },
    "proximos": [
-    {
-     "id": "2026-12-23-historia-1",
-     "fecha": "2026-12-23",
-     "hora": "10:00",
-     "tipo": "STORY",
-     "producto": "caja-de-regalo-para-3-pelotas-de-golf",
-     "nombre": "Caja de regalo para 3 pelotas de golf",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-23/historia-1.jpg",
-       "url": "/_blob/81d0cf531ca3a1e56703a6d6a45e139a"
-      }
-     ],
-     "caption": ""
-    },
-    {
-     "id": "2026-12-23-post",
-     "fecha": "2026-12-23",
-     "hora": "12:30",
-     "tipo": "CAROUSEL",
-     "producto": "caja-de-regalo-para-3-pelotas-de-golf",
-     "nombre": "Caja de regalo para 3 pelotas de golf",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-23/post-1.jpg",
-       "url": "/_blob/47428fb4d004add7f321120e1265fc28"
-      },
-      {
-       "ruta": "contenido/media/2026-12-23/post-2.jpg",
-       "url": "/_blob/3c00ed3c7ad31360eaa01a1da0eb2928"
-      },
-      {
-       "ruta": "contenido/media/2026-12-23/post-3.jpg",
-       "url": "/_blob/125bc2467ce8c5ab0ad6d56a5635b7af"
-      },
-      {
-       "ruta": "contenido/media/2026-12-23/post-4.jpg",
-       "url": "/_blob/5761f43c62727784d7f9f1761c53b61e"
-      },
-      {
-       "ruta": "contenido/media/2026-12-23/post-5.jpg",
-       "url": "/_blob/aa8fafdcc51a181e545c95657dead0a8"
-      }
-     ],
-     "caption": "Regalar pelotas sueltas queda pobre. Envolverlas, un lío 🎁\n\nCaja para 3 pelotas con tapa, cinta y moño en relieve: ya es el envoltorio. Y después del 24 queda para guardar pelotas, tees y marcador en la bolsa o el auto.\n\n¡Felices fiestas de parte de GolfCraft3D! 🎄 Diseño exclusivo, en tus colores.\n#regalogolf #navidad #pelotasdegolf #diseñopropio\n#golf #golfargentina #impresion3d #golfcraft3d"
-    },
     {
      "id": "2026-12-23-historia-2",
      "fecha": "2026-12-23",
@@ -1355,6 +1305,56 @@
       }
      ],
      "caption": ""
+    },
+    {
+     "id": "2026-12-29-post",
+     "fecha": "2026-12-29",
+     "hora": "12:30",
+     "tipo": "CAROUSEL",
+     "producto": "maceta-pelota-de-golf",
+     "nombre": "Maceta pelota de golf",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-29/post-1.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2026-12-29/post-2.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2026-12-29/post-3.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2026-12-29/post-4.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2026-12-29/post-5.jpg",
+       "url": null
+      }
+     ],
+     "caption": "La pelota más grande de tu colección no se pierde nunca 🌵\nMaceta con hoyuelos en toda la superficie y boca de 9 cm para una suculenta o un cactus chico. Queda bien en el escritorio, la repisa o el club house. No tiene agujero de drenaje, así que regá poco.\nElegí tu color por DM.\nDiseño original de Jake Bartlett, con permiso.\n#decoracion #suculentas #regalogolf #decogolf\n#golf #golfargentina #impresion3d #golfcraft3d"
+    },
+    {
+     "id": "2026-12-29-historia-2",
+     "fecha": "2026-12-29",
+     "hora": "16:00",
+     "tipo": "STORY",
+     "producto": null,
+     "nombre": null,
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-29/historia-2.jpg",
+       "url": null
+      }
+     ],
+     "caption": ""
     }
    ],
    "destacadas": [
@@ -1368,13 +1368,13 @@
    ]
   },
   "ventas": {
-   "fecha": "2026-12-21",
+   "fecha": "2026-12-23",
    "totales": {
     "vendidos": 0,
-    "visitas_7d": 19,
-    "preguntas": 1,
-    "avisos": 45,
-    "activos": 36
+    "visitas_7d": 36,
+    "preguntas": 3,
+    "avisos": 76,
+    "activos": 76
    },
    "avisos": [
     {
@@ -1396,26 +1396,6 @@
      "vendidos": 0,
      "visitas_7d": 0,
      "preguntas": 0
-    },
-    {
-     "producto": "regulador-de-altura-de-tee",
-     "nombre": "Regulador de altura de tee",
-     "pack": "x10",
-     "estado": "active",
-     "precio": 16800,
-     "vendidos": 0,
-     "visitas_7d": 0,
-     "preguntas": 0
-    },
-    {
-     "producto": "regulador-de-altura-de-tee",
-     "nombre": "Regulador de altura de tee",
-     "pack": "x5",
-     "estado": "active",
-     "precio": 8900,
-     "vendidos": 0,
-     "visitas_7d": 2,
-     "preguntas": 1
     },
     {
      "producto": "clip-de-gorra-para-tee",
@@ -1491,8 +1471,8 @@
      "producto": "entrenador-de-alineacion-zwing",
      "nombre": "Entrenador de alineación para el swing",
      "pack": "x1",
-     "estado": "under_review",
-     "precio": 73000,
+     "estado": "active",
+     "precio": 84200,
      "vendidos": 0,
      "visitas_7d": 0,
      "preguntas": 0
@@ -1534,15 +1514,15 @@
      "estado": "active",
      "precio": 8200,
      "vendidos": 0,
-     "visitas_7d": 1,
-     "preguntas": 0
+     "visitas_7d": 4,
+     "preguntas": 2
     },
     {
      "producto": "soporte-de-plano-de-swing",
      "nombre": "Soporte de plano de swing",
      "pack": "x2",
-     "estado": "under_review",
-     "precio": 16200,
+     "estado": "active",
+     "precio": 25200,
      "vendidos": 0,
      "visitas_7d": 0,
      "preguntas": 0
@@ -1551,18 +1531,18 @@
      "producto": "soporte-de-plano-de-swing",
      "nombre": "Soporte de plano de swing",
      "pack": "x1",
-     "estado": "under_review",
-     "precio": 8100,
+     "estado": "active",
+     "precio": 12600,
      "vendidos": 0,
-     "visitas_7d": 1,
+     "visitas_7d": 0,
      "preguntas": 0
     },
     {
      "producto": "anillo-de-precision-para-el-putt",
      "nombre": "Anillo de precisión para el putt",
      "pack": "x2",
-     "estado": "under_review",
-     "precio": 12900,
+     "estado": "active",
+     "precio": 20200,
      "vendidos": 0,
      "visitas_7d": 0,
      "preguntas": 0
@@ -1571,8 +1551,8 @@
      "producto": "anillo-de-precision-para-el-putt",
      "nombre": "Anillo de precisión para el putt",
      "pack": "x1",
-     "estado": "under_review",
-     "precio": 6500,
+     "estado": "active",
+     "precio": 10100,
      "vendidos": 0,
      "visitas_7d": 0,
      "preguntas": 0
@@ -1581,8 +1561,8 @@
      "producto": "union-en-t-para-varillas-de-alineacion",
      "nombre": "Unión en T para varillas de alineación",
      "pack": "x3",
-     "estado": "under_review",
-     "precio": 16000,
+     "estado": "active",
+     "precio": 22400,
      "vendidos": 0,
      "visitas_7d": 0,
      "preguntas": 0
@@ -1590,9 +1570,9 @@
     {
      "producto": "union-en-t-para-varillas-de-alineacion",
      "nombre": "Unión en T para varillas de alineación",
-     "pack": "x2",
-     "estado": "under_review",
-     "precio": 11200,
+     "pack": "x1",
+     "estado": "active",
+     "precio": 7900,
      "vendidos": 0,
      "visitas_7d": 0,
      "preguntas": 0
@@ -1641,18 +1621,18 @@
      "producto": "arreglapiques-con-marcador",
      "nombre": "Arreglapiques con marcador",
      "pack": "x10",
-     "estado": "under_review",
-     "precio": 13900,
+     "estado": "active",
+     "precio": 21500,
      "vendidos": 0,
-     "visitas_7d": 1,
+     "visitas_7d": 0,
      "preguntas": 0
     },
     {
      "producto": "arreglapiques-con-marcador",
      "nombre": "Arreglapiques con marcador",
-     "pack": "x5",
-     "estado": "under_review",
-     "precio": 7200,
+     "pack": "x3",
+     "estado": "active",
+     "precio": 7300,
      "vendidos": 0,
      "visitas_7d": 0,
      "preguntas": 0
@@ -1704,7 +1684,7 @@
      "estado": "active",
      "precio": 12800,
      "vendidos": 0,
-     "visitas_7d": 2,
+     "visitas_7d": 3,
      "preguntas": 0
     },
     {
@@ -1714,7 +1694,7 @@
      "estado": "active",
      "precio": 15500,
      "vendidos": 0,
-     "visitas_7d": 0,
+     "visitas_7d": 1,
      "preguntas": 0
     },
     {
@@ -1744,7 +1724,7 @@
      "estado": "active",
      "precio": 12900,
      "vendidos": 0,
-     "visitas_7d": 0,
+     "visitas_7d": 1,
      "preguntas": 0
     },
     {
@@ -1784,7 +1764,7 @@
      "estado": "active",
      "precio": 14000,
      "vendidos": 0,
-     "visitas_7d": 0,
+     "visitas_7d": 1,
      "preguntas": 0
     },
     {
@@ -1794,8 +1774,8 @@
      "estado": "active",
      "precio": 15400,
      "vendidos": 0,
-     "visitas_7d": 0,
-     "preguntas": 0
+     "visitas_7d": 1,
+     "preguntas": 1
     },
     {
      "producto": "dispensador-de-pelotas-para-practicar-putt",
@@ -1814,12 +1794,342 @@
      "estado": "active",
      "precio": 63400,
      "vendidos": 0,
-     "visitas_7d": 0,
+     "visitas_7d": 1,
      "preguntas": 0
     },
     {
      "producto": "marcadores-de-bola-navidenos-x4",
      "nombre": "Marcadores de bola navideños x4",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 14000,
+     "vendidos": 0,
+     "visitas_7d": 1,
+     "preguntas": 0
+    },
+    {
+     "producto": "herramienta-de-golf-5-en-1",
+     "nombre": "Herramienta de golf 5 en 1",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 14000,
+     "vendidos": 0,
+     "visitas_7d": 0,
+     "preguntas": 0
+    },
+    {
+     "producto": "puertas-de-putt-x3",
+     "nombre": "Puertas de precisión para putt x3",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 14000,
+     "vendidos": 0,
+     "visitas_7d": 0,
+     "preguntas": 0
+    },
+    {
+     "producto": "capsula-roscada-para-tees",
+     "nombre": "Cápsula roscada para tees y marcadores",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 25200,
+     "vendidos": 0,
+     "visitas_7d": 1,
+     "preguntas": 0
+    },
+    {
+     "producto": "escultura-de-golfista",
+     "nombre": "Escultura de golfista low poly",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 16200,
+     "vendidos": 0,
+     "visitas_7d": 0,
+     "preguntas": 0
+    },
+    {
+     "producto": "hoyo-de-putt-con-aro",
+     "nombre": "Hoyo de putt con aro para alfombra",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 14200,
+     "vendidos": 0,
+     "visitas_7d": 1,
+     "preguntas": 0
+    },
+    {
+     "producto": "posavasos-de-golf-x4",
+     "nombre": "Posavasos de golf x4",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 22600,
+     "vendidos": 0,
+     "visitas_7d": 1,
+     "preguntas": 0
+    },
+    {
+     "producto": "soporte-para-guante-con-forma-de-mano",
+     "nombre": "Soporte para guante con forma de mano",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 14000,
+     "vendidos": 0,
+     "visitas_7d": 0,
+     "preguntas": 0
+    },
+    {
+     "producto": "base-de-tee-para-pasto-sintetico-x3",
+     "nombre": "Base de tee para pasto sintético x3",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 14000,
+     "vendidos": 0,
+     "visitas_7d": 0,
+     "preguntas": 0
+    },
+    {
+     "producto": "rampa-de-velocidad-para-putt",
+     "nombre": "Rampa de velocidad para putt",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 14000,
+     "vendidos": 0,
+     "visitas_7d": 0,
+     "preguntas": 0
+    },
+    {
+     "producto": "hoyo-de-putt-con-banderin",
+     "nombre": "Hoyo de putt con banderín",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 28200,
+     "vendidos": 0,
+     "visitas_7d": 0,
+     "preguntas": 0
+    },
+    {
+     "producto": "contador-de-golpes-de-bolsillo",
+     "nombre": "Contador de golpes de bolsillo",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 14000,
+     "vendidos": 0,
+     "visitas_7d": 1,
+     "preguntas": 0
+    },
+    {
+     "producto": "marcador-de-gorra-con-contador",
+     "nombre": "Marcador de gorra con contador de golpes",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 14000,
+     "vendidos": 0,
+     "visitas_7d": 1,
+     "preguntas": 0
+    },
+    {
+     "producto": "hoyo-de-practica-con-bandera",
+     "nombre": "Hoyo de práctica con bandera para el jardín",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 55400,
+     "vendidos": 0,
+     "visitas_7d": 0,
+     "preguntas": 0
+    },
+    {
+     "producto": "cesto-pelota-de-golf",
+     "nombre": "Cesto pelota de golf",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 32800,
+     "vendidos": 0,
+     "visitas_7d": 0,
+     "preguntas": 0
+    },
+    {
+     "producto": "cesto-pelota-de-golf-grande",
+     "nombre": "Cesto pelota de golf grande",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 110400,
+     "vendidos": 0,
+     "visitas_7d": 1,
+     "preguntas": 0
+    },
+    {
+     "producto": "portautiles-pelota-de-golf",
+     "nombre": "Portaútiles pelota de golf abierto",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 29400,
+     "vendidos": 0,
+     "visitas_7d": 0,
+     "preguntas": 0
+    },
+    {
+     "producto": "portautiles-bolsa-de-golf-grande",
+     "nombre": "Portaútiles bolsa de golf grande",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 42200,
+     "vendidos": 0,
+     "visitas_7d": 0,
+     "preguntas": 0
+    },
+    {
+     "producto": "portalapices-pelota-con-agujeros",
+     "nombre": "Portalápices pelota de golf con agujeros",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 37000,
+     "vendidos": 0,
+     "visitas_7d": 0,
+     "preguntas": 0
+    },
+    {
+     "producto": "cartel-golf",
+     "nombre": "Cartel GOLF para el escritorio o la pared",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 18800,
+     "vendidos": 0,
+     "visitas_7d": 0,
+     "preguntas": 0
+    },
+    {
+     "producto": "hoyo-de-putt-con-rampa-y-flecha",
+     "nombre": "Hoyo de putt con rampa y flecha",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 19800,
+     "vendidos": 0,
+     "visitas_7d": 0,
+     "preguntas": 0
+    },
+    {
+     "producto": "pelota-de-golf-articulada",
+     "nombre": "Pelota de golf articulada",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 14000,
+     "vendidos": 0,
+     "visitas_7d": 1,
+     "preguntas": 0
+    },
+    {
+     "producto": "portatees-colgante",
+     "nombre": "Portatees colgante para la bolsa",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 14000,
+     "vendidos": 0,
+     "visitas_7d": 0,
+     "preguntas": 0
+    },
+    {
+     "producto": "portatees-con-argolla",
+     "nombre": "Portatees largo con argolla",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 14000,
+     "vendidos": 0,
+     "visitas_7d": 2,
+     "preguntas": 0
+    },
+    {
+     "producto": "tee-calado-para-alfombra-x3",
+     "nombre": "Tee calado para alfombra y simulador x3",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 14000,
+     "vendidos": 0,
+     "visitas_7d": 0,
+     "preguntas": 0
+    },
+    {
+     "producto": "marcadores-de-green-x5",
+     "nombre": "Marcadores de green con dibujos x5",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 14000,
+     "vendidos": 0,
+     "visitas_7d": 1,
+     "preguntas": 0
+    },
+    {
+     "producto": "tees-de-aletas-x10",
+     "nombre": "Tees de aletas x10",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 14000,
+     "vendidos": 0,
+     "visitas_7d": 0,
+     "preguntas": 0
+    },
+    {
+     "producto": "varillas-de-alineacion-desmontables",
+     "nombre": "Varilla de alineación desmontable (tramos de 28, 28 y 22 cm)",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 14000,
+     "vendidos": 0,
+     "visitas_7d": 0,
+     "preguntas": 0
+    },
+    {
+     "producto": "varillas-de-alineacion-hexagonales",
+     "nombre": "Varillas de alineación cortas (34 y 15 cm)",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 14000,
+     "vendidos": 0,
+     "visitas_7d": 0,
+     "preguntas": 0
+    },
+    {
+     "producto": "bandera-de-golf-para-el-jardin",
+     "nombre": "Bandera de golf para el jardín",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 34800,
+     "vendidos": 0,
+     "visitas_7d": 0,
+     "preguntas": 0
+    },
+    {
+     "producto": "anotador-de-golpes-9-hoyos",
+     "nombre": "Anotador de golpes de 9 hoyos",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 14800,
+     "vendidos": 0,
+     "visitas_7d": 1,
+     "preguntas": 0
+    },
+    {
+     "producto": "valija-para-6-pelotas-de-golf",
+     "nombre": "Valija para 6 pelotas de golf",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 43400,
+     "vendidos": 0,
+     "visitas_7d": 0,
+     "preguntas": 0
+    },
+    {
+     "producto": "guia-de-salida-para-putt",
+     "nombre": "Guía de salida para putt ajustable",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 32200,
+     "vendidos": 0,
+     "visitas_7d": 0,
+     "preguntas": 0
+    },
+    {
+     "producto": "gorro-de-papa-noel-para-tu-pelota-de-golf",
+     "nombre": "Gorro de Papá Noel para tu pelota de golf",
      "pack": "x1",
      "estado": "active",
      "precio": 14000,
@@ -3104,12 +3414,6 @@
  "medios_pedidos": [
   "contenido/grilla/2027-01-05.jpg",
   "contenido/media/destacadas/navidad.jpg",
-  "contenido/media/2026-12-23/historia-1.jpg",
-  "contenido/media/2026-12-23/post-1.jpg",
-  "contenido/media/2026-12-23/post-2.jpg",
-  "contenido/media/2026-12-23/post-3.jpg",
-  "contenido/media/2026-12-23/post-4.jpg",
-  "contenido/media/2026-12-23/post-5.jpg",
   "contenido/media/2026-12-23/historia-2.jpg",
   "contenido/media/2026-12-23/historia-3.jpg",
   "contenido/media/2026-12-24/historia-1.jpg",
