@@ -885,6 +885,9 @@ hero.addEventListener("mouseleave", () => { if (!pausado) { hero.classList.remov
 new IntersectionObserver(([e]) => { document.body.classList.toggle("en-hero", e.intersectionRatio > .35); if (!e.isIntersecting) clearTimeout(reloj); else programar(); },
   { threshold: [0, .35] }).observe(hero);
 
+// un link con ?p=slug abre directo ese producto (app, historias, anuncios)
+const pedido = new URLSearchParams(location.search).get("p"), primero = pedido && Object.hasOwn(porSlug, pedido) ? porSlug[pedido] : null;
+if (primero) { slides = [primero, ...slides.filter(p => p !== primero)]; pausar(); }
 puntos();
 ir(0);
 programar();
