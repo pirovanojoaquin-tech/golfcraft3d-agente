@@ -1,7 +1,7 @@
 nombre: Marcador giratorio de línea
-descripcion: Marcador de bola con dos púas para clavar en el green y un puntero que gira para
-  apuntar la dirección del putt, con tapa para llevarlo en el bolsillo. Mide unos 4,5 × 2,7
-  cm. Diseño de un autor independiente, con su permiso.
+descripcion: Marcador de bola con dos púas para clavar en el green y un puntero que
+  gira para apuntar la dirección del putt, con tapa para llevarlo en el bolsillo.
+  Mide unos 4,5 × 2,7 cm. Diseño de un autor independiente, con su permiso.
 personalizable: Color del puntero a elección; base y tapa en blanco
 precio: 7000
 gramos: 6.8
@@ -19,34 +19,34 @@ diseno: marcador-giratorio-de-linea
 autor: PENDIENTE
 autor_original: PENDIENTE
 titulo_original: PENDIENTE
-licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor
-  y comprobante pendientes)
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026;
+  autor y comprobante pendientes)
 mencion: Diseño de un autor independiente, con su permiso.
 sin_3d: true
 printables_id: null
 url: null
 carpeta_zip: 16 - Marcador giratorio de línea
 piezas:
-- archivo: base.stl
-  ruta: disenos/marcador-giratorio-de-linea/modelo-privado/vista.stl
-  gramos: 1.7
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 16 - Marcador
-    giratorio de línea > 02 - Base.stl
 - archivo: puntero.stl
   ruta: disenos/marcador-giratorio-de-linea/modelo-privado/puntero-vista.stl
   gramos: 2.1
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 16 - Marcador
-    giratorio de línea > 01 - Puntero.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 16 - Marcador giratorio de línea > 01 - Puntero.stl
+- archivo: base.stl
+  ruta: disenos/marcador-giratorio-de-linea/modelo-privado/vista.stl
+  gramos: 1.7
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 16 - Marcador giratorio de línea > 02 - Base.stl
   color: blanco
 - archivo: tapa.stl
   ruta: disenos/marcador-giratorio-de-linea/modelo-privado/vista-con-tapa.stl
   gramos: 3.0
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 16 - Marcador
-    giratorio de línea > 03 - Tapa.stl
-modelo_vista: disenos/marcador-giratorio-de-linea/modelo-privado/vista.stl
-piezas_nota: vista.stl = base con las púas hacia abajo; puntero-vista.stl = puntero encajado
-  a presión en el agujero central (otro color); vista-con-tapa.stl = base + tapa apoyada al
-  lado. La tapa cubre las púas para llevarlo.
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 16 - Marcador giratorio de línea > 03 - Tapa.stl
+modelo_vista: disenos/marcador-giratorio-de-linea/modelo-privado/puntero-vista.stl
+piezas_nota: puntero-vista.stl = puntero encajado a presión en el agujero central
+  (color a elección); vista.stl = base con las púas hacia abajo (blanca); vista-con-tapa.stl
+  = base + tapa apoyada al lado (blancas). La tapa cubre las púas para llevarlo.
 armado: '3 piezas: base con púas, puntero giratorio y tapa de las púas.'
 escala: null
 reel: false
@@ -56,7 +56,8 @@ palabra: APUNTÁ
 categoria: accesorio
 ficha:
   que_es: Un marcador de bola que se clava en el green y tiene un puntero que gira.
-  para_que_sirve: Marcar la bola y dejar señalada la dirección del putt antes de volver a apoyarla.
+  para_que_sirve: Marcar la bola y dejar señalada la dirección del putt antes de volver
+    a apoyarla.
   como_se_usa:
   - Se saca la tapa de las púas.
   - Se clava la base en el green, detrás de la pelota.
@@ -75,7 +76,8 @@ ficha:
   uso_dificil_en_foto_motivo: El giro del puntero se entiende mejor en movimiento.
   publico: Golfista habitual; regalo chico.
   ocasion: Todo el año.
-  colores_motivo: 'Base negra con puntero blanco: el puntero se ve claro sobre el pasto.'
+  colores_motivo: 'Base negra con puntero blanco: el puntero se ve claro sobre el
+    pasto.'
 uso_dificil_en_foto: true
 combinaciones:
 - nombre: Clásico
@@ -103,10 +105,10 @@ medidas_mm:
   ancho: 27
   alto: 16
 colores_png:
-- negro
 - rojo
-- blanco
 - azul
+- negro
+- blanco
 - verde
 - amarillo
 tomas:
@@ -333,7 +335,7 @@ evaluacion:
   innovador: 8
   publico: 7
   regalo: 6
-  porque: "Idea original para no perder la línea; hay que explicarla."
+  porque: Idea original para no perder la línea; hay que explicarla.
   fecha: 2026-12-23
 en_web: true
 fotos_aprobadas: '2026-12-23'

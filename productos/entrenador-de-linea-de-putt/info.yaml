@@ -1,7 +1,8 @@
 nombre: Entrenador de línea de putt con 3 niveles
-descripcion: 'Placa de 22,6 cm para practicar la línea de salida: la bola sale del aro y tiene que pasar entre dos
-  topes sin tocarlos. Tiene tres niveles, cada uno más angosto. En el green van tees en los agujeros; en la alfombra,
-  los dos topes que vienen incluidos. Diseño propio.'
+descripcion: 'Placa de 22,6 cm para practicar la línea de salida: la bola sale del
+  aro y tiene que pasar entre dos topes sin tocarlos. Tiene tres niveles, cada uno
+  más angosto. En el green van tees en los agujeros; en la alfombra, los dos topes
+  que vienen incluidos. Diseño propio.'
 personalizable: Color de la placa, de las líneas y de los topes a elección
 precio: 7200
 gramos: 47.4
@@ -14,7 +15,8 @@ destacado: false
 notas: null
 origen: propio
 diseno: entrenador-de-linea-de-putt
-inspiracion: Las placas de putt con puertas de tees que se usan para entrenar la línea de salida. Diseño propio.
+inspiracion: Las placas de putt con puertas de tees que se usan para entrenar la línea
+  de salida. Diseño propio.
 printables_id: null
 url: null
 autor: GolfCraft3D
@@ -31,8 +33,8 @@ piezas:
   ruta: disenos/entrenador-de-linea-de-putt/topes-vista.stl
   gramos: 2.9
   color: amarillo
-piezas_nota: topes-vista.stl = los dos topes puestos en el nivel 2; para imprimir se usa topes.stl, que está cabeza
-  abajo.
+piezas_nota: topes-vista.stl = los dos topes puestos en el nivel 2; para imprimir
+  se usa topes.stl, que está cabeza abajo.
 escala: null
 reel: false
 listo_para_planificar: false
@@ -41,13 +43,15 @@ problema: Errás putts cortos y no sabés si apuntaste mal o si la bola salió t
 palabra: PRECISIÓN
 categoria: entrenamiento
 ficha:
-  que_es: Una placa fina con un asiento para la bola, una línea que marca hacia dónde apuntar y tres pares de agujeros
-    para poner topes.
-  para_que_sirve: 'Ver al instante si la bola sale por la línea: si toca un tope, salió torcida.'
+  que_es: Una placa fina con un asiento para la bola, una línea que marca hacia dónde
+    apuntar y tres pares de agujeros para poner topes.
+  para_que_sirve: 'Ver al instante si la bola sale por la línea: si toca un tope,
+    salió torcida.'
   como_se_usa:
   - Se apoya la placa apuntando al hoyo y se pone la bola en el aro.
   - Se ponen dos tees en el green, o los dos topes en la alfombra, en el nivel elegido.
-  - 'Se patea: la bola tiene que pasar entre los topes sin tocarlos. Cuando sale seguido, se pasa al nivel siguiente.'
+  - 'Se patea: la bola tiene que pasar entre los topes sin tocarlos. Cuando sale seguido,
+    se pasa al nivel siguiente.'
   donde_y_cuando: En el putting green o en una alfombra en casa.
   escenas:
   - En la alfombra, con los topes en el nivel 2 y el putter detrás de la bola.
@@ -61,8 +65,8 @@ ficha:
   uso_dificil_en_foto_motivo: La bola en el aro y los dos topes adelante lo explican.
   publico: Golfista que practica putt en casa o en el club.
   ocasion: Todo el año.
-  colores_motivo: 'Azul primero: contrasta con el pasto y las líneas blancas se leen bien; topes amarillos para
-    que se vean al apuntar.'
+  colores_motivo: 'Azul primero: contrasta con el pasto y las líneas blancas se leen
+    bien; topes amarillos para que se vean al apuntar.'
 uso_dificil_en_foto: false
 combinaciones:
 - nombre: Azul
@@ -80,14 +84,13 @@ combinaciones:
     placa: rojo
     lineas: blanco
     topes: amarillo
-medidas_unidad: placa de 226 × 92 × 3 mm; paso libre de 60, 54,5 y 49,5 mm (la bola mide 42,7)
 medidas_mm:
   largo: 226
   ancho: 92
-  alto: 39
+  alto: 38
 colores_png:
-- negro
 - azul
+- negro
 - rojo
 - blanco
 - verde
@@ -309,5 +312,5 @@ evaluacion:
   innovador: 6
   publico: 8
   regalo: 6
-  porque: "Se entiende en un segundo, corrige lo más común y cuesta $7.200."
+  porque: Se entiende en un segundo, corrige lo más común y cuesta $7.200.
   fecha: 2026-12-23

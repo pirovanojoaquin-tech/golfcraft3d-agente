@@ -191,6 +191,9 @@ def productos(salida, previa=False):
                 giro, giro_color = len(cuadros), sub.name
         muestra = any(isinstance(x, dict) and x.get("foto") for x in info.get("piezas") or [])
         medidas = info.get("medidas_unidad") or info.get("medidas_mm") or {}   # packs: lo que mide cada unidad
+        if not isinstance(medidas, dict):   # un texto suelto en una ficha no puede frenar toda la web
+            print(f"AVISO {slug}: medidas_unidad tiene que ser largo/ancho/alto")
+            medidas = {}
         base = precio_unidad(float(info.get("precio") or 0))
         lista.append({
             "slug": slug, "nombre": info["nombre"], "descripcion": (info.get("descripcion") or "").strip(),
