@@ -164,6 +164,7 @@ colores:
 - azul
 - negro
 - rojo
+partes_sueltas: [separador]  # pieza aparte, se puede imprimir de otro color (selector de la web)
 combinaciones:
 - nombre: Club
   colores:

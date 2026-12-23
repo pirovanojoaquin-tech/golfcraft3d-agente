@@ -143,6 +143,14 @@ nav a.link:hover { opacity: 1; background: rgba(255, 255, 255, .12); }
 .opciones button { border: 1.5px solid rgba(255, 255, 255, .35); background: transparent; border-radius: 999px; padding: 9px 14px;
   font-size: 13px; font-weight: 700; cursor: pointer; transition: background .25s, color .25s, border-color .25s, transform .25s; }
 .opciones button small { font-weight: 600; opacity: .75; margin-left: 4px; }
+#p-color-parte, .parte h2 b { font: inherit; } #p-color-parte::first-letter, .parte h2 b::first-letter { text-transform: uppercase; }
+.combos { display: flex; flex-wrap: wrap; gap: 8px; }
+.combos button { display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid rgba(255, 255, 255, .4); background: transparent; border-radius: 999px;
+  padding: 7px 13px 7px 8px; font-size: 13px; font-weight: 700; cursor: pointer; transition: background .25s, color .25s, border-color .25s; }
+.combos button:hover { border-color: #fff; } .combos button.activo { background: #fff; color: var(--fondo); border-color: #fff; }
+.combos i { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid rgba(127, 127, 127, .55); } .combos i + i { margin-left: -14px; }
+.parte .puntos-color button { width: 26px; height: 26px; }
+.panel .puntos-color { padding: 5px 0 9px 5px; } .panel .parte { margin-top: 12px; }
 .opciones button:hover { border-color: #fff; transform: translateY(-1px); }
 .opciones button.activo { background: #fff; color: var(--fondo); border-color: #fff; }
 .total { display: flex; align-items: end; justify-content: space-between; margin: 16px 0 12px; padding-top: 14px;
@@ -446,7 +454,9 @@ body.en-hero .flotante { opacity: 0; pointer-events: none; transform: translateY
       </div>
       <aside class="panel anim" style="--i:2" aria-label="Opciones de compra">
         <div class="grupo" id="g-tamano" hidden><h2>Tamaño</h2><div class="opciones" id="p-tamano" role="radiogroup" aria-label="Tamaño"></div></div>
-        <div class="grupo"><h2>Color <span id="p-color-nombre"></span></h2><div class="puntos-color" id="p-colores" role="radiogroup" aria-label="Color"></div></div>
+        <div class="grupo" id="g-combos" hidden><h2>Armalo a tu gusto</h2><div class="combos" id="p-combos" role="group" aria-label="Combinaciones de colores"></div></div>
+        <div class="grupo"><h2><b id="p-color-parte">Color</b> <span id="p-color-nombre"></span></h2><div class="puntos-color" id="p-colores" role="radiogroup" aria-label="Color"></div></div>
+        <div id="p-partes"></div>
         <div class="grupo"><h2>Cantidad</h2><div class="opciones" id="p-cantidad" role="radiogroup" aria-label="Cantidad"></div></div>
         <div class="total"><div><small id="p-unidad"></small><s id="p-antes"></s><strong id="p-total"></strong></div></div>
         <a class="boton wa" id="p-wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg><span>Pedir por WhatsApp</span></a>
@@ -587,7 +597,7 @@ const porSlug = Object.fromEntries(PRODUCTOS.map(p => [p.slug, p]));
 let slides = EXTRA.heroe.map(s => porSlug[s]).filter(Boolean);
 if (!slides.length) slides = PRODUCTOS.filter(p => !p.oculto).slice(0, 6);
 const fondoDe = i => FONDOS[i % FONDOS.length];
-let actual = -1, estado = { color: null, cant: 1 };
+let actual = -1, estado = { color: null, cant: 1, partes: [] };
 
 // ---------- elementos flotantes de golf ----------
 const SVG = {
@@ -666,6 +676,38 @@ function activarGiro(p) {
   g.addEventListener("pointerup", () => { x = null; });
   g.addEventListener("contextmenu", e => e.preventDefault());
 }
+// ---------- color por parte (piezas separadas) ----------
+const COLOR_PARTE = EXTRA.colores_parte;   // {nombre: hex}
+const basePartes = p => (p.armar?.partes || []).map(x => x.base || p.colores[0]?.nombre);
+// lo que muestra la foto: el cuerpo en el color elegido y las demás partes en el color con que se fotografió
+const fotoIgual = p => !p.armar || p.modelo || p.armar.partes.every((x, i) => estado.partes[i] === (x.base || estado.color));
+function acomodarPartes(p) {   // letras y marcas nunca del mismo color que el cuerpo: no se leerían
+  p.armar?.partes.forEach((x, i) => {
+    if (x.contraste && estado.partes[i] === estado.color) estado.partes[i] = [x.base, "blanco", "negro"].find(c => c && c !== estado.color);
+  });
+}
+function pintarPartes(p) {
+  const mv = $("#capa model-viewer"); if (!p.armar || !mv) return;
+  const aplicar = () => p.armar.partes.forEach((x, i) => {
+    const m = mv.model?.materials.find(y => y.name === "fijo-" + x.base), hex = COLOR_PARTE[estado.partes[i]];
+    if (m && hex) m.pbrMetallicRoughness.setBaseColorFactor(hex);
+  });
+  if (mv.loaded) aplicar(); else mv.addEventListener("load", aplicar, { once: true });
+}
+function armarPartes(p) {
+  const a = p.armar, cap = estado.color;
+  $("#p-color-parte").textContent = a ? a.cuerpo : "Color";
+  $("#g-combos").hidden = !a?.combos.length;
+  $("#p-combos").innerHTML = (a?.combos || []).map((c, i) => {
+    const on = c.colores[0] === cap && c.colores.slice(1).every((x, k) => x === estado.partes[k]);
+    return `<button type="button" aria-pressed="${on}" class="${on ? "activo" : ""}" data-combo="${i}"><span aria-hidden="true" style="display:inline-flex">${c.colores.map(x => `<i style="background:${COLOR_PARTE[x]}"></i>`).join("")}</span>${esc(c.nombre)}</button>`;
+  }).join("");
+  $("#p-partes").innerHTML = (a?.partes || []).map((x, i) => `<div class="grupo parte"><h2><b>${esc(x.nombre)}</b> <span>${esc(estado.partes[i])}</span></h2><div class="puntos-color" role="radiogroup" aria-label="Color de ${esc(x.nombre)}">${
+    Object.entries(COLOR_PARTE).filter(([n]) => !(x.contraste && n === cap)).map(([n, hex]) => `<button type="button" role="radio" aria-checked="${n === estado.partes[i]}" class="${n === estado.partes[i] ? "activo" : ""}" style="background:${hex}" data-parte="${i}" data-color="${n}" aria-label="${n}" title="${n}"></button>`).join("")}</div></div>`).join("");
+}
+function marcarColor() {
+  document.querySelectorAll("#p-colores button").forEach(x => { const on = x.dataset.color === estado.color; x.classList.toggle("activo", on); x.setAttribute("aria-checked", on); });
+}
 function pintar(p, nombreColor) {
   const hex = p.colores.find(c => c.nombre === nombreColor)?.hex;
   const mv = $("#capa model-viewer");
@@ -691,9 +733,18 @@ function actualizarPanel() {
   $("#p-antes").textContent = unidad < lista ? plata(lista * estado.cant) : "";
   $("#p-unidad").textContent = estado.cant > 1 ? `${estado.cant} unidades · ${plata(unidad)} c/u` : "Precio por unidad";
   $("#p-color-nombre").textContent = estado.color || "";
-  const texto = `¡Hola! Vi en la web de GolfCraft3D el ${p.nombre} y lo quiero pedir 🙂\n• Color: ${estado.color || "a elección"}\n• Cantidad: ${estado.cant}\n• Precio: ${plata(total)}${estado.cant > 1 ? ` (${plata(unidad)} c/u)` : ""}`;
+  const colores = p.armar ? `Colores → ${[[p.armar.cuerpo, estado.color], ...p.armar.partes.map((x, i) => [x.nombre, estado.partes[i]])].map(([n, c]) => `${n}: ${c}`).join(" · ")}` : `Color: ${estado.color || "a elección"}`;
+  const texto = `¡Hola! Vi en la web de GolfCraft3D el ${p.nombre} y lo quiero pedir 🙂\n• ${colores}\n• Cantidad: ${estado.cant}\n• Precio: ${plata(total)}${estado.cant > 1 ? ` (${plata(unidad)} c/u)` : ""}`;
   $("#p-wa").href = wa(texto);
   $("#p-wa span").textContent = `Pedir por ${POR}`;
+}
+function notaPanel(p) {
+  const notas = [];
+  if (!fotoIgual(p)) notas.push("La foto no muestra todos los colores que elegiste: te lo imprimimos con los que marcaste acá.");
+  if (p.promo?.descuento && precioUnidad(p, 1).unidad < p.precio_web) notas.push(`${p.promo.nombre}: -${Math.round(p.promo.descuento * 100)}% hasta el ${p.promo.hasta}.`);
+  if (MAYOR.length) notas.push("Llevando más, pagás menos por unidad.");
+  notas.push("Impreso a pedido en 24-48 h.");
+  $("#p-nota").textContent = notas.join(" ");
 }
 function armarPanel(p) {
   $("#g-tamano").hidden = !p.variantes;
@@ -707,18 +758,28 @@ function armarPanel(p) {
   }).join("");
   const ml = $("#p-ml"); ml.hidden = !p.ml; if (p.ml) { ml.href = p.ml; ml.textContent = p.precio ? `Comprar en Mercado Libre (${p.pack > 1 ? "pack x" + p.pack + " · " : ""}${p.precio})` : "Comprar en Mercado Libre"; }
   $("#p-ar").hidden = !p.modelo;
-  const notas = [];
-  if (p.promo?.descuento && precioUnidad(p, 1).unidad < p.precio_web) notas.push(`${esc(p.promo.nombre)}: -${Math.round(p.promo.descuento * 100)}% hasta el ${p.promo.hasta}.`);
-  notas.push(MAYOR.length ? "Llevando más, pagás menos por unidad." : "");
-  notas.push("Impreso a pedido en 24-48 h.");
-  $("#p-nota").textContent = notas.filter(Boolean).join(" ");
+  armarPartes(p); notaPanel(p);
   actualizarPanel();
 }
 $("#p-colores").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
+  const p = slides[actual], antes = estado.color;
   estado.color = b.dataset.color;
-  document.querySelectorAll("#p-colores button").forEach(x => { x.classList.toggle("activo", x === b); x.setAttribute("aria-checked", x === b); });
-  pintar(slides[actual], estado.color); actualizarPanel(); pausar();
+  // piezas sueltas sin color propio: si seguían al cuerpo, lo siguen siguiendo
+  p.armar?.partes.forEach((x, i) => { if (!x.base && estado.partes[i] === antes) estado.partes[i] = estado.color; });
+  acomodarPartes(p); marcarColor(); pintar(p, estado.color); pintarPartes(p); armarPartes(p); notaPanel(p); actualizarPanel(); pausar();
+});
+$("#p-combos").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const p = slides[actual], i = b.dataset.combo; [estado.color, ...estado.partes] = p.armar.combos[i].colores;
+  marcarColor(); pintar(p, estado.color); pintarPartes(p); armarPartes(p); notaPanel(p); actualizarPanel(); pausar();
+  $(`#p-combos [data-combo="${i}"]`).focus({ preventScroll: true });
+});
+$("#p-partes").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  const p = slides[actual], { parte, color } = b.dataset; estado.partes[+parte] = color;
+  pintarPartes(p); armarPartes(p); notaPanel(p); actualizarPanel(); pausar();
+  $(`#p-partes [data-parte="${parte}"][data-color="${color}"]`).focus({ preventScroll: true });
 });
 $("#p-tamano").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b || !porSlug[b.dataset.slug] || b.dataset.slug === slides[actual].slug) return;
@@ -755,7 +816,7 @@ function ir(i, dir = 1) {
   if (i === actual) return;
   const p = slides[i], f = fondoDe(i), primera = actual < 0;
   actual = i;
-  estado = { color: p.colores[0]?.nombre || null, cant: 1 };
+  estado = { color: p.colores[0]?.nombre || null, cant: 1, partes: basePartes(p) }; acomodarPartes(p);
   document.querySelectorAll("#puntos button").forEach((b, j) => { b.classList.toggle("activo", j === i); b.setAttribute("aria-selected", j === i); });
   hero.style.setProperty("--fondo", f.fondo); hero.style.setProperty("--sombra-fondo", f.sombra);
   document.documentElement.style.setProperty("--fondo", f.fondo);
@@ -778,7 +839,7 @@ function ir(i, dir = 1) {
     $("#capa").innerHTML = capaPara(p); activarGiro(p);
     $("#ayuda-3d").hidden = $("#zoom").hidden = !p.modelo;
     armarPanel(p);
-    if (p.modelo) cargarVisor().then(() => { const mv = $("#capa model-viewer"); if (mv) { pintar(p, estado.color); mv.addEventListener("load", () => $("#ayuda-3d").style.opacity = 1, { once: true }); } });
+    if (p.modelo) cargarVisor().then(() => { const mv = $("#capa model-viewer"); if (mv) { pintar(p, estado.color); pintarPartes(p); mv.addEventListener("load", () => $("#ayuda-3d").style.opacity = 1, { once: true }); } });
     // precarga el siguiente
     const sig = slides[(i + 1) % slides.length]; if (sig?.modelo) fetch(sig.modelo).catch(() => {});
   };

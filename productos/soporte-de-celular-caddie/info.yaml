@@ -244,6 +244,7 @@ colores:
 - rojo
 - blanco
 - negro
+partes_sueltas: [patas]  # pieza aparte, se puede imprimir de otro color (selector de la web)
 combinaciones:
 - nombre: Regalo
   colores:

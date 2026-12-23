@@ -65,15 +65,15 @@ combinaciones:
 - nombre: Clásico
   colores:
     cuerpo: negro
-    acento: blanco
+    aro: blanco
 - nombre: Club
   colores:
     cuerpo: azul
-    acento: blanco
+    aro: blanco
 - nombre: Rojo
   colores:
     cuerpo: rojo
-    acento: blanco
+    aro: blanco
 ficha:
   colores_motivo: "Negro primero: va colgado de la bolsa y queda prolijo; con la pelota y los tees blancos se lee bien."
 tomas:

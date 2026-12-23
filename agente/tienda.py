@@ -115,6 +115,38 @@ def precio_unidad(base, descuento=0.0):
     return int(max(prod.get("precio_minimo", 5000), valor))
 
 
+# partes que se leen o se ven solo si contrastan con el cuerpo: la web no deja elegirlas del mismo color
+CONTRASTE = ("letra", "logo", "nombre", "inicial", "marca", "motivo", "linea", "línea", "raya", "acento", "número", "cinta")
+COLORES_PARTE = ("blanco", "negro", "rojo", "azul", "amarillo", "verde", "gris")
+
+
+def partes_color(slug, info, colores):
+    """Selector de color por parte (23/12/2026, pedido del dueño): solo partes que son piezas separadas de verdad.
+
+    Un relieve de la misma pieza (el logo del arco) no se ofrece: no se puede imprimir de otro color. La primera parte
+    de `combinaciones` es el cuerpo (los `colores_png`); las demás son, en orden, las `piezas` con `color:` propio, que
+    es el color que se ve en la foto y en el 3D (material `fijo-<color>`). Si una pieza suelta no tiene `color:`, se
+    declara en info.yaml > partes_sueltas: [nombre de la parte] (en la foto sale del color del cuerpo).
+    """
+    combos = [c for c in info.get("combinaciones") or [] if isinstance(c.get("colores"), dict)]
+    if not combos or not colores or info.get("colores_cerrados"):
+        return None
+    nombres = list(combos[0]["colores"])
+    fijos = []
+    for p in (info.get("piezas") or [])[1:]:
+        if isinstance(p, dict) and p.get("color") and not p.get("foto") and p["color"] not in fijos:
+            fijos.append(p["color"])
+    sueltas = info.get("partes_sueltas") or []
+    if len(nombres) < 2 or len(nombres) - 1 != (len(fijos) or len(sueltas)):
+        return None
+    partes = [{"nombre": n, "base": base, "contraste": any(k in n for k in CONTRASTE)}
+              for n, base in zip(nombres[1:], fijos or [None] * len(sueltas))]
+    armadas = [{"nombre": c["nombre"], "colores": list(c["colores"].values())} for c in combos
+               if list(c["colores"]) == nombres and c["colores"][nombres[0]] in colores
+               and all(x in CONFIG["colores"] for x in c["colores"].values())]
+    return {"cuerpo": nombres[0], "partes": partes, "combos": armadas}
+
+
 def en_instagram():
     return sorted({i["producto"] for i in calendario.cargar()
                    if i["estado"] == "publicado" and i["tipo"] != "STORY" and i.get("producto")})
@@ -199,6 +231,7 @@ def productos(salida, previa=False):
             "slug": slug, "nombre": info["nombre"], "descripcion": (info.get("descripcion") or "").strip(),
             "categoria": categoria(slug, info),
             "colores": [{"nombre": c, "hex": CONFIG["colores"][c]} for c in colores],
+            "armar": partes_color(slug, info, colores),
             "propio": info.get("origen") == "propio", "nuevo": nuevo, "en_uso": not motivo,
             "ml": p.get("link") if en_ml else None,
             "pack": p.get("pack") if en_ml else None,
@@ -492,6 +525,7 @@ def generar(salida, previa=False):
     html = PLANTILLA.read_text(encoding="utf-8")
     extra = extras(salida)
     t = extra["temporada"]
+    extra["colores_parte"] = {c: CONFIG["colores"][c] for c in COLORES_PARTE}
     extra["heroe"] = heroe(datos, t["clave"])
     html = (html.replace("{{PRODUCTOS}}", json.dumps(datos, ensure_ascii=False).replace("</", "<\\/"))
                 .replace("{{EXTRA}}", json.dumps(extra, ensure_ascii=False).replace("</", "<\\/"))

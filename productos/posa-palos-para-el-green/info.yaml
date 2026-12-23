@@ -65,11 +65,11 @@ combinaciones:
 - nombre: Clásico
   colores:
     cuerpo: negro
-    acento: blanco
+    letras: blanco
 - nombre: Alta visibilidad
   colores:
     cuerpo: rojo
-    acento: blanco
+    letras: blanco
 ficha:
   colores_motivo: "Negro primero: sobre el pasto contrasta y combina con los palos; rojo y amarillo para no olvidarlo en el green."
 tomas:

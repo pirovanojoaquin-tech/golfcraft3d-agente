@@ -82,16 +82,16 @@ uso_dificil_en_foto: true
 combinaciones:
 - nombre: Clásico
   colores:
-    base: negro
-    puntero: blanco
+    puntero: negro
+    base: blanco
 - nombre: Rojo
   colores:
-    base: rojo
-    puntero: blanco
+    puntero: rojo
+    base: blanco
 - nombre: Azul
   colores:
-    base: azul
-    puntero: blanco
+    puntero: azul
+    base: blanco
 portada_carpi:
   titulo: Apuntá tu putt
   subtitulo: Marcador con puntero giratorio

@@ -72,17 +72,17 @@ combinaciones:
 - nombre: Azul
   colores:
     placa: azul
-    lineas: blanco
+    líneas: blanco
     topes: amarillo
 - nombre: Clásico
   colores:
     placa: negro
-    lineas: blanco
+    líneas: blanco
     topes: amarillo
 - nombre: Rojo
   colores:
     placa: rojo
-    lineas: blanco
+    líneas: blanco
     topes: amarillo
 medidas_mm:
   largo: 226

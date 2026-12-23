@@ -61,16 +61,16 @@ categoria: decoracion  # entrenamiento | accesorio | regalo | decoracion (aprend
 combinaciones:
 - nombre: Club
   colores:
-    marco: azul
-    placa: blanco
+    exhibidor: azul
+    borde y letras: blanco
 - nombre: Elegante
   colores:
-    marco: negro
-    placa: blanco
+    exhibidor: negro
+    borde y letras: blanco
 - nombre: Blanco
   colores:
-    marco: blanco
-    placa: negro
+    exhibidor: blanco
+    borde y letras: negro
 ficha:
   colores_motivo: "Azul primero: las 12 pelotas blancas resaltan sobre el azul y en la pared clara del escritorio se ve como un cuadro."
 tomas:

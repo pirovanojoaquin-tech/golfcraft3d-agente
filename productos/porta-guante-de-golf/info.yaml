@@ -63,15 +63,15 @@ combinaciones:
 - nombre: Clásico
   colores:
     cuerpo: negro
-    acento: verde
+    marco y logo: verde
 - nombre: Rojo
   colores:
     cuerpo: rojo
-    acento: blanco
+    marco y logo: blanco
 - nombre: Club
   colores:
     cuerpo: azul
-    acento: blanco
+    marco y logo: blanco
 ficha:
   colores_motivo: "Negro primero: cuelga de la bolsa y combina con todo; el acento verde de la marca se ve sobre el negro."
 tomas:

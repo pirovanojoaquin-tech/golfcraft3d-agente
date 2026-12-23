@@ -595,9 +595,12 @@ para lo que se haga desde ahora (lo ya publicado no se rehace por esto):
   uso en combinación de 2 o 3 colores** y una lámina de "elegí tus colores" con 3 o 4 combinaciones lado a lado.
 - **Instagram:** en los carruseles, una slide con las combinaciones ("Armalo a tu gusto") y en el caption "Elegí
   el color de cada parte". En historias, encuestas de "¿cuál combinación te gusta más?" para aprender qué piden.
-- **Web (próximo cambio, todavía no hecho):** en el panel del producto, un selector **por parte** (cuerpo, detalle,
-  letras) que pinta el 3D o la foto en vivo, más las combinaciones armadas como atajos. El pedido por WhatsApp
-  lleva el color de cada parte.
+- **Web (hecho el 23/12/2026):** el panel tiene combinaciones armadas y un selector por parte (`tienda.py > partes_color`).
+  Solo se ofrecen partes que son **piezas separadas de verdad**: la primera parte de `combinaciones` es el cuerpo y las
+  demás van, en orden, con las `piezas` que tienen `color:` propio; si la pieza no tiene `color:`, declarala en
+  `partes_sueltas: [nombre]`. Un relieve de la misma pieza (logo del arco) no se ofrece. Todas las `combinaciones` de un
+  producto usan los mismos nombres de partes, y claros para un cliente ("cinta", "letras"; nunca "acento"). Con 3D se
+  pinta en vivo; sin 3D la web avisa cuando la foto no muestra lo elegido. WhatsApp lleva el color de cada parte.
 - **Mercado Libre:** las combinaciones más pedidas como variantes del aviso, cuando la categoría lo permita.
 - **Precio:** un producto de 2 o más colores gasta algo más de filamento en las purgas del AMS. Sumá los gramos de
   purga que da el laminador al calcular el precio.

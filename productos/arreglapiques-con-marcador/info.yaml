@@ -57,6 +57,7 @@ en_uso:
   - 1680
   - 1600
 categoria: accesorio  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+partes_sueltas: [marcador]  # pieza aparte, se puede imprimir de otro color (selector de la web)
 combinaciones:
 - nombre: Alta visibilidad
   colores:

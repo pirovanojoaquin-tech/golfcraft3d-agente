@@ -64,15 +64,15 @@ combinaciones:
 - nombre: Clásico
   colores:
     cuerpo: blanco
-    acento: rojo
+    marcas: rojo
 - nombre: Negro
   colores:
     cuerpo: negro
-    acento: amarillo
+    marcas: amarillo
 - nombre: Alta visibilidad
   colores:
     cuerpo: amarillo
-    acento: negro
+    marcas: negro
 ficha:
   colores_motivo: "Blanco primero: sobre la alfombra con el acento rojo se ve como un objeto de golf y es el de la foto en uso."
 tomas:
