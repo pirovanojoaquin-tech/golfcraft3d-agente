@@ -8,7 +8,7 @@ gramos: 46.6
 tiempo: 1 h 23 min
 colores:
 - negro
-- verde
+- rojo
 - azul
 destacado: false
 notas: null
@@ -248,7 +248,7 @@ tomas:
     fstop: 5
   colores:
   - negro
-  - verde
+  - rojo
   - azul
   angulo: 26
   giro: 30
