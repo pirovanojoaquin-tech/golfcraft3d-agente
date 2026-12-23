@@ -257,3 +257,12 @@ portada_carpi:
   etiqueta: Entrená
   temporada: verano
 en_web: true   # aparece en el reel especial del 22/12: a la web sin esperar el estreno
+evaluacion:
+  compra: 6
+  funcion: 8
+  lindo: 7
+  innovador: 7
+  publico: 7
+  regalo: 7
+  porque: "Practicás sin levantarte; el precio frena."
+  fecha: 2026-12-23

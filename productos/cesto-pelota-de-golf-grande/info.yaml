@@ -442,3 +442,12 @@ colores_png:
 - verde
 - amarillo
 fotos_aprobadas: '2026-12-22'
+evaluacion:
+  compra: 3
+  funcion: 5
+  lindo: 8
+  innovador: 6
+  publico: 6
+  regalo: 7
+  porque: "Impacta, pero $55.200 es mucho para un tacho."
+  fecha: 2026-12-23

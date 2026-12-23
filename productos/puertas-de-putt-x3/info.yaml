@@ -264,3 +264,12 @@ tomas:
 ml_categoria: MLA1358  # Deportes y Fitness > Otros (Golf > Otros no tiene Mercado Envíos)
 fotos_aprobadas: '2026-12-22'
 paquete_mm: {largo: 110, ancho: 75, alto: 35}  # como viaja: apilado o desarmado
+evaluacion:
+  compra: 7
+  funcion: 8
+  lindo: 6
+  innovador: 5
+  publico: 7
+  regalo: 5
+  porque: "Tres anchos para medir el desvío; muy claro."
+  fecha: 2026-12-23

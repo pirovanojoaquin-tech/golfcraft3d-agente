@@ -427,3 +427,12 @@ tomas:
     encuadrar:
     - Caja
     - Tornillo
+evaluacion:
+  compra: 4
+  funcion: 7
+  lindo: 5
+  innovador: 6
+  publico: 2
+  regalo: 3
+  porque: "Muy útil para muy pocos."
+  fecha: 2026-12-23

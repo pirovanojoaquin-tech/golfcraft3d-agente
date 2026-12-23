@@ -252,3 +252,12 @@ colores_png:
 - amarillo
 - azul
 fotos_aprobadas: '2026-12-22'
+evaluacion:
+  compra: 5
+  funcion: 6
+  lindo: 6
+  innovador: 6
+  publico: 8
+  regalo: 4
+  porque: "Altura repetible, pero compite con tees muy baratos."
+  fecha: 2026-12-23

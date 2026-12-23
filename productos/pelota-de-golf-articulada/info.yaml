@@ -221,3 +221,12 @@ colores_png:
 - azul
 - verde
 fotos_aprobadas: '2026-12-22'
+evaluacion:
+  compra: 6
+  funcion: 2
+  lindo: 8
+  innovador: 8
+  publico: 7
+  regalo: 8
+  porque: "Hace reír y es buen regalo; no mejora el juego."
+  fecha: 2026-12-23

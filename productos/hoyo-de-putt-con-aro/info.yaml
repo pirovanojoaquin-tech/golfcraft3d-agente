@@ -168,7 +168,7 @@ tomas:
     - - -129.0
       - 15
     fstop: 5
-  color: verde
+  color: rojo
   angulo: 40
   giro: -35
   margen: 1.3
@@ -255,3 +255,12 @@ tomas:
   margen: 1.3
 ml_categoria: MLA1358  # Deportes y Fitness > Otros (Golf > Otros no tiene Mercado Envíos)
 fotos_aprobadas: '2026-12-22'
+evaluacion:
+  compra: 7
+  funcion: 7
+  lindo: 6
+  innovador: 5
+  publico: 8
+  regalo: 6
+  porque: "Un hoyo para el living por $7.100."
+  fecha: 2026-12-23

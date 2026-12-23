@@ -248,3 +248,12 @@ colores_png:
 - amarillo
 - rojo
 fotos_aprobadas: '2026-12-22'
+evaluacion:
+  compra: 4
+  funcion: 3
+  lindo: 6
+  innovador: 3
+  publico: 7
+  regalo: 6
+  porque: "Solo decora y no tiene nada único."
+  fecha: 2026-12-23

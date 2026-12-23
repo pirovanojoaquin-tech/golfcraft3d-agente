@@ -181,3 +181,12 @@ portada_carpi:
   temporada: verano
 en_web: true   # 23/12: el dueño pidió todos los productos en la web; en Instagram se estrena según el plan
 fotos_aprobadas: '2026-12-23'
+evaluacion:
+  compra: 7
+  funcion: 5
+  lindo: 7
+  innovador: 6
+  publico: 8
+  regalo: 8
+  porque: "La misma idea por $7.000: regalo fácil."
+  fecha: 2026-12-23

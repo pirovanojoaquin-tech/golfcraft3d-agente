@@ -288,3 +288,12 @@ tomas:
   margen: 1.3
 paquete_mm: {largo: 160, ancho: 130, alto: 40}  # como viaja: apilado o desarmado
 fotos_aprobadas: '2026-12-22'
+evaluacion:
+  compra: 6
+  funcion: 6
+  lindo: 7
+  innovador: 6
+  publico: 6
+  regalo: 7
+  porque: "Decora y da un objetivo; pide tener jardín."
+  fecha: 2026-12-23

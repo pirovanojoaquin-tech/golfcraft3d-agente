@@ -217,3 +217,12 @@ portada_carpi:
   etiqueta: Colección
   temporada: verano
 en_web: true   # aparece en el reel especial del 22/12: a la web sin esperar el estreno
+evaluacion:
+  compra: 7
+  funcion: 6
+  lindo: 8
+  innovador: 7
+  publico: 6
+  regalo: 8
+  porque: "Crece con la colección y se ve muy prolijo."
+  fecha: 2026-12-23

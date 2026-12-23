@@ -482,3 +482,12 @@ colores_png:
 - azul
 - verde
 fotos_aprobadas: '2026-12-22'
+evaluacion:
+  compra: 7
+  funcion: 7
+  lindo: 6
+  innovador: 4
+  publico: 9
+  regalo: 5
+  porque: "Simple y útil en cada hoyo."
+  fecha: 2026-12-23

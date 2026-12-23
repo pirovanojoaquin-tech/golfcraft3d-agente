@@ -329,3 +329,12 @@ ml_categoria: MLA412580  # Golf > Tees
 fotos_aprobadas: '2026-12-22'
 medidas_unidad: {largo: 51, ancho: 51, alto: 28}
 paquete_mm: {largo: 110, ancho: 55, alto: 56}  # como viaja: apilado o desarmado
+evaluacion:
+  compra: 6
+  funcion: 7
+  lindo: 5
+  innovador: 6
+  publico: 5
+  regalo: 3
+  porque: "Resuelve un problema real, solo para quien practica en alfombra."
+  fecha: 2026-12-23

@@ -184,3 +184,12 @@ portada_carpi:
   temporada: fiestas
 en_web: true   # 23/12: el dueño pidió todos los productos en la web; en Instagram se estrena según el plan
 fotos_aprobadas: '2026-12-23'
+evaluacion:
+  compra: 3
+  funcion: 5
+  lindo: 6
+  innovador: 4
+  publico: 4
+  regalo: 5
+  porque: "Tiene poco que ver con el golf."
+  fecha: 2026-12-23

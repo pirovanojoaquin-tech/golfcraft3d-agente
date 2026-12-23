@@ -302,3 +302,12 @@ tomas:
     giro_producto: -90
 en_web: true
 fotos_aprobadas: '2026-12-23'
+evaluacion:
+  compra: 8
+  funcion: 8
+  lindo: 7
+  innovador: 6
+  publico: 8
+  regalo: 6
+  porque: "Se entiende en un segundo, corrige lo más común y cuesta $7.200."
+  fecha: 2026-12-23

@@ -234,3 +234,12 @@ ml_categoria: MLA413965  # Posavasos
 fotos_aprobadas: '2026-12-22'
 medidas_unidad: {largo: 100, ancho: 100, alto: 4}
 paquete_mm: {largo: 100, ancho: 100, alto: 16}  # como viaja: apilado o desarmado
+evaluacion:
+  compra: 7
+  funcion: 6
+  lindo: 8
+  innovador: 5
+  publico: 9
+  regalo: 9
+  porque: "Regalo seguro para cualquier casa."
+  fecha: 2026-12-23

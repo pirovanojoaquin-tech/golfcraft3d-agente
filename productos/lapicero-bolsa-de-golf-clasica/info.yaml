@@ -361,3 +361,12 @@ portada_carpi:
   temporada: verano
 en_web: true   # 23/12: el dueño pidió todos los productos en la web; en Instagram se estrena según el plan
 fotos_aprobadas: '2026-12-23'
+evaluacion:
+  compra: 7
+  funcion: 6
+  lindo: 8
+  innovador: 6
+  publico: 8
+  regalo: 9
+  porque: "Regalo de oficina que se entiende solo."
+  fecha: 2026-12-23

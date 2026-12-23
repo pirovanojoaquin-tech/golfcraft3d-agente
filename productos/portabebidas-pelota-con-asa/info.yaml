@@ -219,3 +219,12 @@ portada_carpi:
   temporada: fiestas
 en_web: true   # 23/12: el dueño pidió todos los productos en la web; en Instagram se estrena según el plan
 fotos_aprobadas: '2026-12-23'
+evaluacion:
+  compra: 5
+  funcion: 6
+  lindo: 9
+  innovador: 8
+  publico: 7
+  regalo: 9
+  porque: "Muy original, pero $34.100 por un portalatas es alto."
+  fecha: 2026-12-23

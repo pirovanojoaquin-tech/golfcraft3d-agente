@@ -179,3 +179,12 @@ portada_carpi:
   temporada: verano
 en_web: true   # 23/12: el dueño pidió todos los productos en la web; en Instagram se estrena según el plan
 fotos_aprobadas: '2026-12-23'
+evaluacion:
+  compra: 5
+  funcion: 6
+  lindo: 9
+  innovador: 10
+  publico: 5
+  regalo: 9
+  porque: "Nadie tiene algo así y es verano, pero cuesta $60.300 y pide pileta."
+  fecha: 2026-12-23

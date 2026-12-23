@@ -252,3 +252,12 @@ tomas:
       - 0
     fstop: 5
 ml_categoria: MLA1358  # Deportes y Fitness > Otros (tiene Mercado Envíos)
+evaluacion:
+  compra: 6
+  funcion: 7
+  lindo: 5
+  innovador: 5
+  publico: 7
+  regalo: 4
+  porque: "Entrena puntería en casa por poca plata; se ve simple."
+  fecha: 2026-12-23

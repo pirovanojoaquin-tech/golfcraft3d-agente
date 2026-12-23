@@ -271,3 +271,12 @@ colores_png:
 - azul
 - verde
 fotos_aprobadas: '2026-12-22'
+evaluacion:
+  compra: 4
+  funcion: 5
+  lindo: 5
+  innovador: 4
+  publico: 5
+  regalo: 3
+  porque: "Cortas y muy básicas."
+  fecha: 2026-12-23

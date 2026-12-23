@@ -243,3 +243,12 @@ colores_png:
 - amarillo
 - rojo
 fotos_aprobadas: '2026-12-22'
+evaluacion:
+  compra: 6
+  funcion: 6
+  lindo: 7
+  innovador: 5
+  publico: 8
+  regalo: 7
+  porque: "Cinco dibujos para no confundirse; compiten con los de inicial."
+  fecha: 2026-12-23

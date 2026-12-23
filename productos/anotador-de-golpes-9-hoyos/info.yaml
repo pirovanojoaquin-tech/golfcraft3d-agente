@@ -352,3 +352,12 @@ ml_categoria: MLA1358
 colores_cerrados: true  # letras o dibujos de color fijo: no ofrecer otros colores (no se leen)
 giro_estudio: 180  # el modelo viene de espaldas a la cámara
 fotos_aprobadas: '2026-12-22'
+evaluacion:
+  compra: 6
+  funcion: 6
+  lindo: 6
+  innovador: 7
+  publico: 6
+  regalo: 6
+  porque: "Anota sin lápiz, pero muchos ya usan el celular."
+  fecha: 2026-12-23

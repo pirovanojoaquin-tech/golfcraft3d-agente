@@ -354,13 +354,14 @@ def ordenar(lista):
     for p in visibles:
         p["puntaje"] = round(pts.get(p["slug"], medio), 3)
     if modo == "agente":
-        maxr = max([p["puntaje"] for p in visibles] + [1])
         n = max(len(del_duenio), 1)
         def total(p):
             ev = evaluacion(p["slug"])
             ev = 5.0 if ev is None else ev
             lugar = 1 - del_duenio.index(p["slug"]) / n if p["slug"] in del_duenio else 0.3
-            return 0.45 * ev / 10 + 0.35 * p["puntaje"] / maxr + 0.20 * lugar
+            # relativo al producto medio y con techo: con pocos datos, dos "me gusta" no mandan un producto arriba
+            rinde = p["puntaje"] / ((p["puntaje"] + medio) or 1)
+            return 0.45 * ev / 10 + 0.35 * rinde + 0.20 * lugar
         for p in visibles:
             p["puntaje_agente"] = round(total(p), 4)
         visibles.sort(key=lambda p: -p["puntaje_agente"])

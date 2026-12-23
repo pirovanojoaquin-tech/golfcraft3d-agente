@@ -250,3 +250,12 @@ tomas:
     - 220
     - 200
 ml_categoria: MLA1358  # Deportes y Fitness > Otros (tiene Mercado Envíos)
+evaluacion:
+  compra: 4
+  funcion: 7
+  lindo: 6
+  innovador: 7
+  publico: 5
+  regalo: 5
+  porque: "Muy completo, pero caro y hay que explicarlo."
+  fecha: 2026-12-23

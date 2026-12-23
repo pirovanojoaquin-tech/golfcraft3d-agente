@@ -261,3 +261,12 @@ colores_png:
 - azul
 - verde
 fotos_aprobadas: '2026-12-22'
+evaluacion:
+  compra: 7
+  funcion: 7
+  lindo: 6
+  innovador: 6
+  publico: 8
+  regalo: 6
+  porque: "Hoyo con guía visual a un precio cómodo."
+  fecha: 2026-12-23

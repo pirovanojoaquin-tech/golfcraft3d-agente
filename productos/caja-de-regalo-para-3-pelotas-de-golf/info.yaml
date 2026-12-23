@@ -255,3 +255,12 @@ combinaciones:
     cinta: blanco
 en_web: true   # 23/12: el dueño pidió todos los productos en la web; en Instagram se estrena según el plan
 fotos_aprobadas: '2026-12-23'
+evaluacion:
+  compra: 7
+  funcion: 6
+  lindo: 8
+  innovador: 7
+  publico: 8
+  regalo: 9
+  porque: "Convierte tres pelotas en un regalo de verdad."
+  fecha: 2026-12-23

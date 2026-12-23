@@ -445,3 +445,12 @@ colores_png:
 - azul
 - verde
 fotos_aprobadas: '2026-12-22'
+evaluacion:
+  compra: 6
+  funcion: 5
+  lindo: 8
+  innovador: 6
+  publico: 7
+  regalo: 8
+  porque: "Foto muy atractiva para regalar; hay lapiceros más baratos."
+  fecha: 2026-12-23
