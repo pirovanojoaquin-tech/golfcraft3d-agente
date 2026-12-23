@@ -1,63 +1,13 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-22 15:01",
-   "hoy": "2026-12-22",
-   "commit": "623e4a4",
+   "actualizado": "2026-12-23 08:17",
+   "hoy": "2026-12-23",
+   "commit": "b842fec",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
    "publicados": [
-    {
-     "id": "2026-12-19-historia-1",
-     "fecha": "2026-12-19",
-     "hora": "10:00",
-     "tipo": "STORY",
-     "producto": "dispensador-de-pelotas-para-practicar-putt",
-     "nombre": "Dispensador de pelotas para practicar putt",
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-19-post",
-     "fecha": "2026-12-19",
-     "hora": "12:30",
-     "tipo": "CAROUSEL",
-     "producto": "dispensador-de-pelotas-para-practicar-putt",
-     "nombre": "Dispensador de pelotas para practicar putt",
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-19-historia-2",
-     "fecha": "2026-12-19",
-     "hora": "16:00",
-     "tipo": "STORY",
-     "producto": null,
-     "nombre": null,
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-19-reel",
-     "fecha": "2026-12-19",
-     "hora": "19:00",
-     "tipo": "REEL",
-     "producto": "recogepelotas-para-el-putter",
-     "nombre": "Recogepelotas para el putter",
-     "estado": "publicado",
-     "mascota": "carpi"
-    },
-    {
-     "id": "2026-12-19-historia-3",
-     "fecha": "2026-12-19",
-     "hora": "20:30",
-     "tipo": "STORY",
-     "producto": "dispensador-de-pelotas-para-practicar-putt",
-     "nombre": "Dispensador de pelotas para practicar putt",
-     "estado": "publicado",
-     "mascota": null
-    },
     {
      "id": "2026-12-20-historia-1",
      "fecha": "2026-12-20",
@@ -167,9 +117,7 @@
      "nombre": "Gorro de Papá Noel para tu pelota de golf",
      "estado": "publicado",
      "mascota": null
-    }
-   ],
-   "proximos": [
+    },
     {
      "id": "2026-12-22-historia-2",
      "fecha": "2026-12-22",
@@ -177,7 +125,7 @@
      "tipo": "STORY",
      "producto": null,
      "nombre": null,
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
     },
     {
@@ -187,7 +135,7 @@
      "tipo": "REEL",
      "producto": null,
      "nombre": null,
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": "carpi"
     },
     {
@@ -197,9 +145,11 @@
      "tipo": "STORY",
      "producto": "gorro-de-papa-noel-para-tu-pelota-de-golf",
      "nombre": "Gorro de Papá Noel para tu pelota de golf",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
-    },
+    }
+   ],
+   "proximos": [
     {
      "id": "2026-12-23-historia-1",
      "fecha": "2026-12-23",
@@ -241,6 +191,36 @@
      "mascota": null
     },
     {
+     "id": "2026-12-24-historia-1",
+     "fecha": "2026-12-24",
+     "hora": "10:00",
+     "tipo": "STORY",
+     "producto": "soporte-de-celular-caddie",
+     "nombre": "Soporte de celular Caddie",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2026-12-24-post",
+     "fecha": "2026-12-24",
+     "hora": "12:30",
+     "tipo": "CAROUSEL",
+     "producto": "soporte-de-celular-caddie",
+     "nombre": "Soporte de celular Caddie",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2026-12-24-historia-2",
+     "fecha": "2026-12-24",
+     "hora": "16:00",
+     "tipo": "STORY",
+     "producto": null,
+     "nombre": null,
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
      "id": "2026-12-24-reel",
      "fecha": "2026-12-24",
      "hora": "19:00",
@@ -249,6 +229,46 @@
      "nombre": "Soporte de celular Caddie",
      "estado": "pendiente",
      "mascota": "carpi"
+    },
+    {
+     "id": "2026-12-24-historia-3",
+     "fecha": "2026-12-24",
+     "hora": "20:30",
+     "tipo": "STORY",
+     "producto": "soporte-de-celular-caddie",
+     "nombre": "Soporte de celular Caddie",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2026-12-25-historia-1",
+     "fecha": "2026-12-25",
+     "hora": "10:00",
+     "tipo": "STORY",
+     "producto": "portabebidas-bolsa-de-golf",
+     "nombre": "Portalatas bolsa de golf",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2026-12-25-post",
+     "fecha": "2026-12-25",
+     "hora": "12:30",
+     "tipo": "CAROUSEL",
+     "producto": "portabebidas-bolsa-de-golf",
+     "nombre": "Portalatas bolsa de golf",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2026-12-25-historia-2",
+     "fecha": "2026-12-25",
+     "hora": "16:00",
+     "tipo": "STORY",
+     "producto": null,
+     "nombre": null,
+     "estado": "pendiente",
+     "mascota": null
     },
     {
      "id": "2026-12-25-reel",
@@ -261,6 +281,46 @@
      "mascota": "carpi"
     },
     {
+     "id": "2026-12-25-historia-3",
+     "fecha": "2026-12-25",
+     "hora": "20:30",
+     "tipo": "STORY",
+     "producto": "portabebidas-bolsa-de-golf",
+     "nombre": "Portalatas bolsa de golf",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2026-12-26-historia-1",
+     "fecha": "2026-12-26",
+     "hora": "10:00",
+     "tipo": "STORY",
+     "producto": "rampa-de-putt-con-retorno",
+     "nombre": "Rampa de putt con retorno de bola",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2026-12-26-post",
+     "fecha": "2026-12-26",
+     "hora": "12:30",
+     "tipo": "CAROUSEL",
+     "producto": "rampa-de-putt-con-retorno",
+     "nombre": "Rampa de putt con retorno de bola",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2026-12-26-historia-2",
+     "fecha": "2026-12-26",
+     "hora": "16:00",
+     "tipo": "STORY",
+     "producto": null,
+     "nombre": null,
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
      "id": "2026-12-26-reel",
      "fecha": "2026-12-26",
      "hora": "19:00",
@@ -269,6 +329,46 @@
      "nombre": "Rampa de putt con retorno de bola",
      "estado": "pendiente",
      "mascota": "carpi"
+    },
+    {
+     "id": "2026-12-26-historia-3",
+     "fecha": "2026-12-26",
+     "hora": "20:30",
+     "tipo": "STORY",
+     "producto": "rampa-de-putt-con-retorno",
+     "nombre": "Rampa de putt con retorno de bola",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2026-12-27-historia-1",
+     "fecha": "2026-12-27",
+     "hora": "10:00",
+     "tipo": "STORY",
+     "producto": "hoyo-flotante-con-bandera-para-pileta",
+     "nombre": "Hoyo flotante con bandera para la pileta",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2026-12-27-post",
+     "fecha": "2026-12-27",
+     "hora": "12:30",
+     "tipo": "CAROUSEL",
+     "producto": "hoyo-flotante-con-bandera-para-pileta",
+     "nombre": "Hoyo flotante con bandera para la pileta",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2026-12-27-historia-2",
+     "fecha": "2026-12-27",
+     "hora": "16:00",
+     "tipo": "STORY",
+     "producto": null,
+     "nombre": null,
+     "estado": "pendiente",
+     "mascota": null
     },
     {
      "id": "2026-12-27-reel",
@@ -281,6 +381,46 @@
      "mascota": "carpi"
     },
     {
+     "id": "2026-12-27-historia-3",
+     "fecha": "2026-12-27",
+     "hora": "20:30",
+     "tipo": "STORY",
+     "producto": "hoyo-flotante-con-bandera-para-pileta",
+     "nombre": "Hoyo flotante con bandera para la pileta",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2026-12-28-historia-1",
+     "fecha": "2026-12-28",
+     "hora": "10:00",
+     "tipo": "STORY",
+     "producto": "lapicero-bolsa-de-golf-clasica",
+     "nombre": "Lapicero bolsa de golf clásica",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2026-12-28-post",
+     "fecha": "2026-12-28",
+     "hora": "12:30",
+     "tipo": "CAROUSEL",
+     "producto": "lapicero-bolsa-de-golf-clasica",
+     "nombre": "Lapicero bolsa de golf clásica",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2026-12-28-historia-2",
+     "fecha": "2026-12-28",
+     "hora": "16:00",
+     "tipo": "STORY",
+     "producto": null,
+     "nombre": null,
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
      "id": "2026-12-28-reel",
      "fecha": "2026-12-28",
      "hora": "19:00",
@@ -291,6 +431,46 @@
      "mascota": "carpi"
     },
     {
+     "id": "2026-12-28-historia-3",
+     "fecha": "2026-12-28",
+     "hora": "20:30",
+     "tipo": "STORY",
+     "producto": "lapicero-bolsa-de-golf-clasica",
+     "nombre": "Lapicero bolsa de golf clásica",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2026-12-29-historia-1",
+     "fecha": "2026-12-29",
+     "hora": "10:00",
+     "tipo": "STORY",
+     "producto": "maceta-pelota-de-golf",
+     "nombre": "Maceta pelota de golf",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2026-12-29-post",
+     "fecha": "2026-12-29",
+     "hora": "12:30",
+     "tipo": "CAROUSEL",
+     "producto": "maceta-pelota-de-golf",
+     "nombre": "Maceta pelota de golf",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2026-12-29-historia-2",
+     "fecha": "2026-12-29",
+     "hora": "16:00",
+     "tipo": "STORY",
+     "producto": null,
+     "nombre": null,
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
      "id": "2026-12-29-reel",
      "fecha": "2026-12-29",
      "hora": "19:00",
@@ -299,6 +479,66 @@
      "nombre": "Maceta pelota de golf",
      "estado": "pendiente",
      "mascota": "carpi"
+    },
+    {
+     "id": "2026-12-29-historia-3",
+     "fecha": "2026-12-29",
+     "hora": "20:30",
+     "tipo": "STORY",
+     "producto": "maceta-pelota-de-golf",
+     "nombre": "Maceta pelota de golf",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2026-12-30-historia-1",
+     "fecha": "2026-12-30",
+     "hora": "10:00",
+     "tipo": "STORY",
+     "producto": "cuenco-green",
+     "nombre": "Cuenco green para pelotas y llaves",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2026-12-30-post",
+     "fecha": "2026-12-30",
+     "hora": "12:30",
+     "tipo": "CAROUSEL",
+     "producto": "cuenco-green",
+     "nombre": "Cuenco green para pelotas y llaves",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2026-12-30-historia-2",
+     "fecha": "2026-12-30",
+     "hora": "16:00",
+     "tipo": "STORY",
+     "producto": null,
+     "nombre": null,
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2026-12-30-reel",
+     "fecha": "2026-12-30",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": "cuenco-green",
+     "nombre": "Cuenco green para pelotas y llaves",
+     "estado": "pendiente",
+     "mascota": "carpi"
+    },
+    {
+     "id": "2026-12-30-historia-3",
+     "fecha": "2026-12-30",
+     "hora": "20:30",
+     "tipo": "STORY",
+     "producto": "cuenco-green",
+     "nombre": "Cuenco green para pelotas y llaves",
+     "estado": "pendiente",
+     "mascota": null
     }
    ],
    "novedades": [
@@ -501,66 +741,15 @@
     }
    ],
    "errores": [],
-   "programado_hasta": "2027-01-01"
+   "programado_hasta": "2027-01-05"
   },
   "contenido": {
    "grilla": {
-    "fecha": "2026-12-23",
-    "ruta": "contenido/grilla/2026-12-23.jpg",
-    "url": "/_blob/b480d9f11451310aaaa336d1216ade16"
+    "fecha": "2027-01-05",
+    "ruta": "contenido/grilla/2027-01-05.jpg",
+    "url": null
    },
    "proximos": [
-    {
-     "id": "2026-12-22-historia-2",
-     "fecha": "2026-12-22",
-     "hora": "16:00",
-     "tipo": "STORY",
-     "producto": null,
-     "nombre": null,
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-22/historia-2.jpg",
-       "url": "/_blob/62283202affffd78ee691a214f97cc0e"
-      }
-     ],
-     "caption": ""
-    },
-    {
-     "id": "2026-12-22-reel",
-     "fecha": "2026-12-22",
-     "hora": "19:00",
-     "tipo": "REEL",
-     "producto": null,
-     "nombre": null,
-     "estado": "pendiente",
-     "mascota": "carpi",
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-22/reel.mp4",
-       "url": null
-      }
-     ],
-     "caption": "¿Y el hándicap? Va bajando 🏌️\n\nTito le pega con todo y saca más pasto que pelotas. Carpi practica un rato todos los días, con calma: el plano del swing, el putt en el living, y el marcador y los tees siempre a mano.\n\n¿Vos sos más Tito o más Carpi? Contanos abajo 👇\n\nTodo lo que ves lo imprimimos en 3D en Argentina, en el color que quieras. Elegí el tuyo en la web: link en la bio.\n\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
-    },
-    {
-     "id": "2026-12-22-historia-3",
-     "fecha": "2026-12-22",
-     "hora": "20:30",
-     "tipo": "STORY",
-     "producto": "gorro-de-papa-noel-para-tu-pelota-de-golf",
-     "nombre": "Gorro de Papá Noel para tu pelota de golf",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-22/historia-3.jpg",
-       "url": "/_blob/bc63540db2a9957a42cb392a2350df18"
-      }
-     ],
-     "caption": ""
-    },
     {
      "id": "2026-12-23-historia-1",
      "fecha": "2026-12-23",
@@ -646,6 +835,73 @@
      "caption": ""
     },
     {
+     "id": "2026-12-24-historia-1",
+     "fecha": "2026-12-24",
+     "hora": "10:00",
+     "tipo": "STORY",
+     "producto": "soporte-de-celular-caddie",
+     "nombre": "Soporte de celular Caddie",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-24/historia-1.jpg",
+       "url": null
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "id": "2026-12-24-post",
+     "fecha": "2026-12-24",
+     "hora": "12:30",
+     "tipo": "CAROUSEL",
+     "producto": "soporte-de-celular-caddie",
+     "nombre": "Soporte de celular Caddie",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-24/post-1.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2026-12-24/post-2.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2026-12-24/post-3.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2026-12-24/post-4.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2026-12-24/post-5.jpg",
+       "url": null
+      }
+     ],
+     "caption": "Nochebuena, sobremesa larga y alguien pide ver tu swing 🎄\nEl Caddie es una bolsa de golf de escritorio que sostiene el celular, parado o acostado, con funda o sin ella. Para videos, el score o una videollamada con los que están lejos.\n¡Feliz Navidad! Pedilo en tu color por DM 📩\nDiseño original de Jabz94, con permiso.\n#regalogolf #navidad #swingdegolf #soportecelular\n#golf #golfargentina #impresion3d #golfcraft3d"
+    },
+    {
+     "id": "2026-12-24-historia-2",
+     "fecha": "2026-12-24",
+     "hora": "16:00",
+     "tipo": "STORY",
+     "producto": null,
+     "nombre": null,
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-24/historia-2.jpg",
+       "url": null
+      }
+     ],
+     "caption": ""
+    },
+    {
      "id": "2026-12-24-reel",
      "fecha": "2026-12-24",
      "hora": "19:00",
@@ -661,6 +917,90 @@
       }
      ],
      "caption": "¿Mirás tu swing con el celu en la mano? 🏌️\n\nGrabé mi swing... y para verlo tenía que sostener el celu con una mano y el mate con la otra. No da. Así que ahora lo apoyo en el Caddie: queda parado, inclinado, y lo miro tranqui. El swing se hace con calma.\n\nSoporte de celular Caddie · Diseño original de Jabz94, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
+    },
+    {
+     "id": "2026-12-24-historia-3",
+     "fecha": "2026-12-24",
+     "hora": "20:30",
+     "tipo": "STORY",
+     "producto": "soporte-de-celular-caddie",
+     "nombre": "Soporte de celular Caddie",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-24/historia-3.jpg",
+       "url": null
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "id": "2026-12-25-historia-1",
+     "fecha": "2026-12-25",
+     "hora": "10:00",
+     "tipo": "STORY",
+     "producto": "portabebidas-bolsa-de-golf",
+     "nombre": "Portalatas bolsa de golf",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-25/historia-1.jpg",
+       "url": null
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "id": "2026-12-25-post",
+     "fecha": "2026-12-25",
+     "hora": "12:30",
+     "tipo": "CAROUSEL",
+     "producto": "portabebidas-bolsa-de-golf",
+     "nombre": "Portalatas bolsa de golf",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-25/post-1.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2026-12-25/post-2.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2026-12-25/post-3.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2026-12-25/post-4.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2026-12-25/post-5.jpg",
+       "url": null
+      }
+     ],
+     "caption": "Feliz Navidad desde el quincho ⛳🎄\nCuarenta grados, la mesa llena y la lata transpirando. Este portalatas con forma de bolsa de golf tiene asa y bolsillos en relieve: entra una lata estándar de 354 ml y la mesa queda seca.\nDespués queda de adorno en el bar. Pedilo en tu color por DM.\nDiseño original de CHurc, con permiso.\n#19hoyo #regalogolf #navidad #portalatas\n#golf #golfargentina #impresion3d #golfcraft3d"
+    },
+    {
+     "id": "2026-12-25-historia-2",
+     "fecha": "2026-12-25",
+     "hora": "16:00",
+     "tipo": "STORY",
+     "producto": null,
+     "nombre": null,
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-25/historia-2.jpg",
+       "url": null
+      }
+     ],
+     "caption": ""
     },
     {
      "id": "2026-12-25-reel",
@@ -680,6 +1020,90 @@
      "caption": "¿La lata se te calienta en la mano? 🏌️\n\nNavidad, cuarenta grados... y la lata se me calienta en la mano antes del brindis. Por eso uso el portalatas con forma de bolsa de golf. La agarrás del asa, no moja la mesa, y queda divino en el quincho. El swing se hace con calma.\n\nPortalatas bolsa de golf · Diseño original de CHurc, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
     },
     {
+     "id": "2026-12-25-historia-3",
+     "fecha": "2026-12-25",
+     "hora": "20:30",
+     "tipo": "STORY",
+     "producto": "portabebidas-bolsa-de-golf",
+     "nombre": "Portalatas bolsa de golf",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-25/historia-3.jpg",
+       "url": null
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "id": "2026-12-26-historia-1",
+     "fecha": "2026-12-26",
+     "hora": "10:00",
+     "tipo": "STORY",
+     "producto": "rampa-de-putt-con-retorno",
+     "nombre": "Rampa de putt con retorno de bola",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-26/historia-1.jpg",
+       "url": null
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "id": "2026-12-26-post",
+     "fecha": "2026-12-26",
+     "hora": "12:30",
+     "tipo": "CAROUSEL",
+     "producto": "rampa-de-putt-con-retorno",
+     "nombre": "Rampa de putt con retorno de bola",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-26/post-1.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2026-12-26/post-2.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2026-12-26/post-3.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2026-12-26/post-4.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2026-12-26/post-5.jpg",
+       "url": null
+      }
+     ],
+     "caption": "El día después de Navidad no hay cancha, pero sí alfombra 🏌️\nLa bola sube la rampa, cae en el hoyo y vuelve rodando por el canal hacia vos. Sin pilas ni piezas extra: la apoyás en el piso y pateás una tras otra.\nIdeal para bajar el pan dulce. Pedila en tu color 📩\nDiseño original de Max Perlov, con permiso.\n#putting #practicadegolf #golfencasa #entrenamientogolf\n#golf #golfargentina #impresion3d #golfcraft3d"
+    },
+    {
+     "id": "2026-12-26-historia-2",
+     "fecha": "2026-12-26",
+     "hora": "16:00",
+     "tipo": "STORY",
+     "producto": null,
+     "nombre": null,
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-26/historia-2.jpg",
+       "url": null
+      }
+     ],
+     "caption": ""
+    },
+    {
      "id": "2026-12-26-reel",
      "fecha": "2026-12-26",
      "hora": "19:00",
@@ -695,6 +1119,90 @@
       }
      ],
      "caption": "¿Practicás putt y te pasás la tarde buscando la bola? 🏌️\n\nPractico putt en el living... y me paso más tiempo buscando la bola debajo del sillón que pateando. Con la rampa de retorno, embocás... y la bola vuelve sola. Vos solo te preocupás por el putt. El swing se hace con calma.\n\nRampa de putt con retorno de bola · Diseño original de Max Perlov, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
+    },
+    {
+     "id": "2026-12-26-historia-3",
+     "fecha": "2026-12-26",
+     "hora": "20:30",
+     "tipo": "STORY",
+     "producto": "rampa-de-putt-con-retorno",
+     "nombre": "Rampa de putt con retorno de bola",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-26/historia-3.jpg",
+       "url": null
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "id": "2026-12-27-historia-1",
+     "fecha": "2026-12-27",
+     "hora": "10:00",
+     "tipo": "STORY",
+     "producto": "hoyo-flotante-con-bandera-para-pileta",
+     "nombre": "Hoyo flotante con bandera para la pileta",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-27/historia-1.jpg",
+       "url": null
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "id": "2026-12-27-post",
+     "fecha": "2026-12-27",
+     "hora": "12:30",
+     "tipo": "CAROUSEL",
+     "producto": "hoyo-flotante-con-bandera-para-pileta",
+     "nombre": "Hoyo flotante con bandera para la pileta",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-27/post-1.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2026-12-27/post-2.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2026-12-27/post-3.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2026-12-27/post-4.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2026-12-27/post-5.jpg",
+       "url": null
+      }
+     ],
+     "caption": "Domingo de pileta con la cancha lejos ☀️\nEste green flota de verdad: es un dosificador de cloro con hoyo y bandera. Ponés la pastilla, cerrás a rosca y lo dejás flotando mientras se disuelve de a poco. La pastilla no viene incluida.\nPedilo en tu combinación de colores por DM.\nDiseño original de thelightspd, con permiso.\n#pileta #veranoargentino #regalogolf #golfista\n#golf #golfargentina #impresion3d #golfcraft3d"
+    },
+    {
+     "id": "2026-12-27-historia-2",
+     "fecha": "2026-12-27",
+     "hora": "16:00",
+     "tipo": "STORY",
+     "producto": null,
+     "nombre": null,
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-27/historia-2.jpg",
+       "url": null
+      }
+     ],
+     "caption": ""
     },
     {
      "id": "2026-12-27-reel",
@@ -714,6 +1222,90 @@
      "caption": "¿Un hoyo de golf en tu pileta? 🏌️\n\nEste verano no me alcanza con la cancha... así que puse un hoyo en la pileta. Es un flotador de cloro: le ponés la pastilla, le enroscás la bandera, y va clorando de a poco mientras flota. El swing se hace con calma.\n\nHoyo flotante con bandera para la pileta · Diseño original de thelightspd, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
     },
     {
+     "id": "2026-12-27-historia-3",
+     "fecha": "2026-12-27",
+     "hora": "20:30",
+     "tipo": "STORY",
+     "producto": "hoyo-flotante-con-bandera-para-pileta",
+     "nombre": "Hoyo flotante con bandera para la pileta",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-27/historia-3.jpg",
+       "url": null
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "id": "2026-12-28-historia-1",
+     "fecha": "2026-12-28",
+     "hora": "10:00",
+     "tipo": "STORY",
+     "producto": "lapicero-bolsa-de-golf-clasica",
+     "nombre": "Lapicero bolsa de golf clásica",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-28/historia-1.jpg",
+       "url": null
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "id": "2026-12-28-post",
+     "fecha": "2026-12-28",
+     "hora": "12:30",
+     "tipo": "CAROUSEL",
+     "producto": "lapicero-bolsa-de-golf-clasica",
+     "nombre": "Lapicero bolsa de golf clásica",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-28/post-1.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2026-12-28/post-2.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2026-12-28/post-3.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2026-12-28/post-4.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2026-12-28/post-5.jpg",
+       "url": null
+      }
+     ],
+     "caption": "Lunes en la oficina y la única birome que anda la tiene otro 🖊️\nEsta bolsa de golf de escritorio tiene 4 compartimentos, como los separadores de una bolsa de verdad: lápices, biromes, tijera y resaltadores, cada uno en su lugar.\nPedila en tu color 📩\nDiseño original de BUZZ3D, con permiso.\n#oficina #escritorio #regalogolf #portalapices\n#golf #golfargentina #impresion3d #golfcraft3d"
+    },
+    {
+     "id": "2026-12-28-historia-2",
+     "fecha": "2026-12-28",
+     "hora": "16:00",
+     "tipo": "STORY",
+     "producto": null,
+     "nombre": null,
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-28/historia-2.jpg",
+       "url": null
+      }
+     ],
+     "caption": ""
+    },
+    {
      "id": "2026-12-28-reel",
      "fecha": "2026-12-28",
      "hora": "19:00",
@@ -731,21 +1323,38 @@
      "caption": "¿Tu escritorio es un caos de biromes? 🏌️\n\nEn la oficina las biromes desaparecen. Por eso tengo el lapicero bolsa de golf: cuatro compartimentos, como los separadores de una bolsa de verdad. Cada lápiz en su lugar, como cada palo. El swing se hace con calma.\n\nLapicero bolsa de golf clásica · Diseño original de BUZZ3D, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
     },
     {
-     "id": "2026-12-29-reel",
-     "fecha": "2026-12-29",
-     "hora": "19:00",
-     "tipo": "REEL",
-     "producto": "maceta-pelota-de-golf",
-     "nombre": "Maceta pelota de golf",
+     "id": "2026-12-28-historia-3",
+     "fecha": "2026-12-28",
+     "hora": "20:30",
+     "tipo": "STORY",
+     "producto": "lapicero-bolsa-de-golf-clasica",
+     "nombre": "Lapicero bolsa de golf clásica",
      "estado": "pendiente",
-     "mascota": "carpi",
+     "mascota": null,
      "medios": [
       {
-       "ruta": "contenido/media/2026-12-29/reel.mp4",
+       "ruta": "contenido/media/2026-12-28/historia-3.jpg",
        "url": null
       }
      ],
-     "caption": "Una pelota que no se pierde nunca 🏌️\n\nPerdí tantas pelotas en el lago... que a esta la puse a trabajar de maceta. Tiene los hoyuelos de verdad, una suculenta adentro, y no se me va a ningún lado. El swing se hace con calma.\n\nMaceta pelota de golf · Diseño original de Jake Bartlett, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
+     "caption": ""
+    },
+    {
+     "id": "2026-12-29-historia-1",
+     "fecha": "2026-12-29",
+     "hora": "10:00",
+     "tipo": "STORY",
+     "producto": "maceta-pelota-de-golf",
+     "nombre": "Maceta pelota de golf",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-29/historia-1.jpg",
+       "url": null
+      }
+     ],
+     "caption": ""
     }
    ],
    "destacadas": [
@@ -1306,6 +1915,15 @@
      }
     },
     {
+     "slug": "arreglapiques-3-en-1",
+     "nombre": "Arreglapiques 3 en 1 con contador y marcador",
+     "precio": 7000,
+     "gramos": 14.1,
+     "tiempo": "36 min",
+     "origen": "propio",
+     "ml": null
+    },
+    {
      "slug": "arreglapiques-con-marcador",
      "nombre": "Arreglapiques con marcador",
      "precio": 7000,
@@ -1504,6 +2122,15 @@
       "entrada": null,
       "pack_entrada": null
      }
+    },
+    {
+     "slug": "entrenador-de-linea-de-putt",
+     "nombre": "Entrenador de línea de putt con 3 niveles",
+     "precio": 7200,
+     "gramos": 47.4,
+     "tiempo": "1 h 35 min",
+     "origen": "propio",
+     "ml": null
     },
     {
      "slug": "entrenador-de-presion-para-el-putt",
@@ -1793,6 +2420,15 @@
      }
     },
     {
+     "slug": "marcador-giratorio-de-linea",
+     "nombre": "Marcador giratorio de línea",
+     "precio": 7000,
+     "gramos": 6.8,
+     "tiempo": "0 h 22 min",
+     "origen": "tercero_con_permiso",
+     "ml": null
+    },
+    {
      "slug": "marcadores-de-bola-con-tu-inicial-x4",
      "nombre": "Marcadores de bola con tu inicial (x4)",
      "precio": 7000,
@@ -1941,6 +2577,15 @@
      }
     },
     {
+     "slug": "portapelotas-para-carro",
+     "nombre": "Portapelotas para carro",
+     "precio": 13000,
+     "gramos": 95.2,
+     "tiempo": "2 h 50 min",
+     "origen": "tercero_con_permiso",
+     "ml": null
+    },
+    {
      "slug": "portatees-colgante",
      "nombre": "Portatees colgante para la bolsa",
      "precio": 7000,
@@ -2083,6 +2728,15 @@
       "entrada": 14000,
       "pack_entrada": 1
      }
+    },
+    {
+     "slug": "recogepelotas-telescopico",
+     "nombre": "Recogepelotas telescópico",
+     "precio": 27700,
+     "gramos": 218.3,
+     "tiempo": "8 h 46 min",
+     "origen": "tercero_con_permiso",
+     "ml": null
     },
     {
      "slug": "regulador-de-altura-de-tee",
@@ -2354,7 +3008,7 @@
    "disponible_mes": 0,
    "gastado_semana": 0,
    "disponible_semana": 0,
-   "proyeccion_mes": 42008,
+   "proyeccion_mes": 40258,
    "restante_pct": 0.0,
    "reels_con_voz": 1,
    "reels_registrados": 2,
@@ -2448,11 +3102,8 @@
   }
  },
  "medios_pedidos": [
-  "contenido/grilla/2026-12-23.jpg",
+  "contenido/grilla/2027-01-05.jpg",
   "contenido/media/destacadas/navidad.jpg",
-  "contenido/media/2026-12-22/historia-2.jpg",
-  "contenido/media/2026-12-22/reel.mp4",
-  "contenido/media/2026-12-22/historia-3.jpg",
   "contenido/media/2026-12-23/historia-1.jpg",
   "contenido/media/2026-12-23/post-1.jpg",
   "contenido/media/2026-12-23/post-2.jpg",
@@ -2461,11 +3112,68 @@
   "contenido/media/2026-12-23/post-5.jpg",
   "contenido/media/2026-12-23/historia-2.jpg",
   "contenido/media/2026-12-23/historia-3.jpg",
+  "contenido/media/2026-12-24/historia-1.jpg",
+  "contenido/media/2026-12-24/post-1.jpg",
+  "contenido/media/2026-12-24/post-2.jpg",
+  "contenido/media/2026-12-24/post-3.jpg",
+  "contenido/media/2026-12-24/post-4.jpg",
+  "contenido/media/2026-12-24/post-5.jpg",
+  "contenido/media/2026-12-24/historia-2.jpg",
   "contenido/media/2026-12-24/reel.mp4",
+  "contenido/media/2026-12-24/historia-3.jpg",
+  "contenido/media/2026-12-25/historia-1.jpg",
+  "contenido/media/2026-12-25/post-1.jpg",
+  "contenido/media/2026-12-25/post-2.jpg",
+  "contenido/media/2026-12-25/post-3.jpg",
+  "contenido/media/2026-12-25/post-4.jpg",
+  "contenido/media/2026-12-25/post-5.jpg",
+  "contenido/media/2026-12-25/historia-2.jpg",
   "contenido/media/2026-12-25/reel.mp4",
+  "contenido/media/2026-12-25/historia-3.jpg",
+  "contenido/media/2026-12-26/historia-1.jpg",
+  "contenido/media/2026-12-26/post-1.jpg",
+  "contenido/media/2026-12-26/post-2.jpg",
+  "contenido/media/2026-12-26/post-3.jpg",
+  "contenido/media/2026-12-26/post-4.jpg",
+  "contenido/media/2026-12-26/post-5.jpg",
+  "contenido/media/2026-12-26/historia-2.jpg",
   "contenido/media/2026-12-26/reel.mp4",
+  "contenido/media/2026-12-26/historia-3.jpg",
+  "contenido/media/2026-12-27/historia-1.jpg",
+  "contenido/media/2026-12-27/post-1.jpg",
+  "contenido/media/2026-12-27/post-2.jpg",
+  "contenido/media/2026-12-27/post-3.jpg",
+  "contenido/media/2026-12-27/post-4.jpg",
+  "contenido/media/2026-12-27/post-5.jpg",
+  "contenido/media/2026-12-27/historia-2.jpg",
   "contenido/media/2026-12-27/reel.mp4",
+  "contenido/media/2026-12-27/historia-3.jpg",
+  "contenido/media/2026-12-28/historia-1.jpg",
+  "contenido/media/2026-12-28/post-1.jpg",
+  "contenido/media/2026-12-28/post-2.jpg",
+  "contenido/media/2026-12-28/post-3.jpg",
+  "contenido/media/2026-12-28/post-4.jpg",
+  "contenido/media/2026-12-28/post-5.jpg",
+  "contenido/media/2026-12-28/historia-2.jpg",
   "contenido/media/2026-12-28/reel.mp4",
-  "contenido/media/2026-12-29/reel.mp4"
+  "contenido/media/2026-12-28/historia-3.jpg",
+  "contenido/media/2026-12-29/historia-1.jpg",
+  "contenido/media/2026-12-29/post-1.jpg",
+  "contenido/media/2026-12-29/post-2.jpg",
+  "contenido/media/2026-12-29/post-3.jpg",
+  "contenido/media/2026-12-29/post-4.jpg",
+  "contenido/media/2026-12-29/post-5.jpg",
+  "contenido/media/2026-12-29/historia-2.jpg",
+  "contenido/media/2026-12-29/reel.mp4",
+  "contenido/media/2026-12-29/historia-3.jpg",
+  "contenido/media/2026-12-30/historia-1.jpg",
+  "contenido/media/2026-12-30/post-1.jpg",
+  "contenido/media/2026-12-30/post-2.jpg",
+  "contenido/media/2026-12-30/post-3.jpg",
+  "contenido/media/2026-12-30/post-4.jpg",
+  "contenido/media/2026-12-30/post-5.jpg",
+  "contenido/media/2026-12-30/historia-2.jpg",
+  "contenido/media/2026-12-30/reel.mp4",
+  "contenido/media/2026-12-30/historia-3.jpg"
  ]
 }
