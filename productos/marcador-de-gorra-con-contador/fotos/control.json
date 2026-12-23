@@ -1,30 +1,30 @@
 {
  "colores-azul.jpg": {
-  "huella": "c0cef3220128ff02",
+  "huella": "b13fa0281dc965e9",
   "motor": 2
  },
  "colores-negro.jpg": {
-  "huella": "c8920197128ee374",
+  "huella": "d630755cd9aad72c",
   "motor": 2
  },
  "colores-rojo.jpg": {
-  "huella": "df623c13ac610067",
+  "huella": "31c798d7491cd0e9",
   "motor": 2
  },
  "en-uso.jpg": {
-  "huella": "adb64c68e8420260",
+  "huella": "1b822a8adc525512",
   "motor": 2
  },
  "uso-1.jpg": {
-  "huella": "adb64c68e8420260",
+  "huella": "1b822a8adc525512",
   "motor": 2
  },
  "uso-2.jpg": {
-  "huella": "7c5bc4212e24c0fa",
+  "huella": "5d53383c67f5bd3c",
   "motor": 2
  },
  "uso-3.jpg": {
-  "huella": "c2aa37274ef10e2d",
+  "huella": "2b8fa550ff13c958",
   "motor": 2
  }
 }
