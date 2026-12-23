@@ -253,3 +253,5 @@ combinaciones:
   colores:
     caja: azul
     cinta: blanco
+en_web: true   # 23/12: el dueño pidió todos los productos en la web; en Instagram se estrena según el plan
+fotos_aprobadas: '2026-12-23'
