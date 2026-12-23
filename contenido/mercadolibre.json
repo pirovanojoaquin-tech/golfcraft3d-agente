@@ -3837,7 +3837,7 @@
     },
     "caja-de-regalo-para-3-pelotas-de-golf": {
       "codigo": 67,
-      "estado": "propuesto",
+      "estado": "publicado",
       "pack": 1,
       "categoria": "MLA1345",
       "categoria_nombre": "Golf > Pelotas",
@@ -3885,7 +3885,11 @@
       ],
       "referencia": null,
       "envio_estimado": [],
-      "fecha": "2026-12-23"
+      "fecha": "2026-12-23",
+      "sha_fotos": "81de8f39bbfde8ec9d34b8ef81935d65d45496bd",
+      "item_id": "MLA4373698708",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-4373698708-caja-regalo-pelotas-golf-3-pelotas-tees-navidad-golfista-negro-_JM",
+      "status_ml": "paused"
     }
   }
 }
