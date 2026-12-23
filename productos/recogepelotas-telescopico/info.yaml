@@ -1,7 +1,7 @@
 nombre: Recogepelotas telescópico
-descripcion: Recogepelotas con mango de 8 tramos que se estiran y aro portapelota en la punta.
-  Según el modelo mide unos 29 cm plegado y hasta unos 1,5 m estirado. Diseño de un autor independiente,
-  con su permiso.
+descripcion: Recogepelotas con mango de 8 tramos que se estiran y aro portapelota
+  en la punta. Según el modelo mide unos 29 cm plegado y hasta unos 1,5 m estirado.
+  Diseño de un autor independiente, con su permiso.
 personalizable: Color a elección
 precio: 27700
 gramos: 218.3
@@ -12,16 +12,17 @@ colores:
 - rojo
 destacado: false
 notas: 'Gramos y tiempo: PrusaSlicer con agente/perfiles/bambu_pla.ini (agente.preparar.laminar),
-  pieza por pieza. PENDIENTE probar una impresión: que los tramos deslicen y traben, y que el
-  aro retenga la pelota.'
+  pieza por pieza. PENDIENTE probar una impresión: que los tramos deslicen y traben,
+  y que el aro retenga la pelota. medidas_mm = plegado (los renders de catálogo lo
+  muestran estirado a medias, 64 cm).'
 origen: tercero_con_permiso
 coleccion: golf-con-permiso-40
 diseno: recogepelotas-telescopico
 autor: PENDIENTE
 autor_original: PENDIENTE
 titulo_original: PENDIENTE
-licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor
-  y comprobante pendientes)
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026;
+  autor y comprobante pendientes)
 mencion: Diseño de un autor independiente, con su permiso.
 sin_3d: true
 en_preparacion: true
@@ -32,29 +33,30 @@ piezas:
 - archivo: mango.stl
   ruta: disenos/recogepelotas-telescopico/modelo-privado/vista.stl
   gramos: 194.9
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 13 - Recogepelotas
-    telescópico > 01 - Mango extensible.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 13 - Recogepelotas telescópico > 01 - Mango extensible.stl
 - archivo: aro-roscado.stl
   ruta: disenos/recogepelotas-telescopico/modelo-privado/vista.stl
   gramos: 10.5
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 13 - Recogepelotas
-    telescópico > 02 - Aro roscado.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 13 - Recogepelotas telescópico > 02 - Aro roscado.stl
 - archivo: aro-sujecion.stl
   ruta: disenos/recogepelotas-telescopico/modelo-privado/vista.stl
   gramos: 7.7
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 13 - Recogepelotas
-    telescópico > 03 - Aro de sujeción.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 13 - Recogepelotas telescópico > 03 - Aro de sujeción.stl
 - archivo: tapa.stl
   ruta: disenos/recogepelotas-telescopico/modelo-privado/vista.stl
   gramos: 5.3
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 13 - Recogepelotas
-    telescópico > 04 - Tapa.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 13 - Recogepelotas telescópico > 04 - Tapa.stl
 modelo_vista: disenos/recogepelotas-telescopico/modelo-privado/vista.stl
-piezas_nota: vista.stl = armado con 2 tramos estirados (posición posible), aro roscado en el
-  tramo más fino, aro de sujeción en los agujeros del aro (perpendicular) y tapa en el puño;
-  vista-plegado.stl = plegado con el cabezal puesto. El mango se imprime de una con los 8 tramos;
-  los puentes de la base se cortan.
-armado: '4 piezas: mango de 8 tramos (se imprime de una), aro roscado, aro de sujeción y tapa.'
+piezas_nota: vista.stl = armado con 2 tramos estirados (posición posible), aro roscado
+  en el tramo más fino, aro de sujeción en los agujeros del aro (perpendicular) y
+  tapa en el puño; vista-plegado.stl = plegado con el cabezal puesto. El mango se
+  imprime de una con los 8 tramos; los puentes de la base se cortan.
+armado: '4 piezas: mango de 8 tramos (se imprime de una), aro roscado, aro de sujeción
+  y tapa.'
 escala: null
 reel: false
 ml_titulo: Recogepelotas De Golf Telescopico Hasta 1,5 M Sacapelotas
@@ -62,17 +64,17 @@ problema: Agacharte o estirarte para sacar la pelota de un lugar incómodo.
 palabra: ALCANZÁ
 categoria: accesorio
 ficha:
-  que_es: Un recogepelotas de golf con mango telescópico de 8 tramos y un aro portapelota en
-    la punta.
-  para_que_sirve: Alcanzar y levantar la pelota sin agacharte ni meterte donde está, y guardarlo
-    corto en la bolsa.
+  que_es: Un recogepelotas de golf con mango telescópico de 8 tramos y un aro portapelota
+    en la punta.
+  para_que_sirve: Alcanzar y levantar la pelota sin agacharte ni meterte donde está,
+    y guardarlo corto en la bolsa.
   como_se_usa:
   - Se enrosca el aro en la punta del tramo más fino.
   - Se estiran los tramos que hagan falta.
   - Se apoya el aro sobre la pelota para juntarla.
   - Se vuelven a meter los tramos para guardarlo.
-  donde_y_cuando: En la cancha o en la práctica, cuando la pelota queda lejos o en un lugar
-    incómodo; guardado en la bolsa.
+  donde_y_cuando: En la cancha o en la práctica, cuando la pelota queda lejos o en
+    un lugar incómodo; guardado en la bolsa.
   escenas:
   - Acostado sobre el pasto con la pelota dentro del aro.
   - Entero sobre el green, con los tramos estirados.
@@ -85,8 +87,8 @@ ficha:
   uso_dificil_en_foto_motivo: 'Se estira y junta la pelota: se entiende mejor en movimiento.'
   publico: Golfista habitual; regalo.
   ocasion: Todo el año; regalo y Día del Padre.
-  colores_motivo: 'Negro primero: contrasta con el pasto y la pelota blanca resalta dentro del
-    aro.'
+  colores_motivo: 'Negro primero: contrasta con el pasto y la pelota blanca resalta
+    dentro del aro.'
 uso_dificil_en_foto: true
 combinaciones:
 - nombre: Clásico
@@ -110,14 +112,14 @@ listo_para_planificar: false
 espera_autor: true
 ig_permalink: https://www.instagram.com/p/Dbo-BeyjTgX/
 medidas_mm:
-  largo: 286
-  ancho: 75
-  alto: 51
+  largo: 62
+  ancho: 62
+  alto: 286
 colores_png:
 - negro
+- azul
 - rojo
 - blanco
-- azul
 - verde
 - amarillo
 tomas:
@@ -309,5 +311,5 @@ evaluacion:
   innovador: 7
   publico: 7
   regalo: 6
-  porque: "Muy útil, falta probarlo impreso."
+  porque: Muy útil, falta probarlo impreso.
   fecha: 2026-12-23

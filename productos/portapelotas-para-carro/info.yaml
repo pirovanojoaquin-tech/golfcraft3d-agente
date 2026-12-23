@@ -1,8 +1,9 @@
 nombre: Portapelotas para carro
-descripcion: 'Tubo para llevar 4 pelotas a la vista en el carro de golf, con traba y un anclaje
-  que se engancha en un borde o perfil plano de hasta 6,4 mm de espesor. El tubo mide 20 cm
-  de alto y 5 cm de diámetro. Antes de comprar, medí tu carro: en perfiles más gruesos o redondos
-  no entra. Diseño de un autor independiente, con su permiso.'
+descripcion: 'Tubo para llevar 4 pelotas a la vista en el carro de golf, con traba
+  y un anclaje que se engancha en un borde o perfil plano de hasta 6,4 mm de espesor.
+  El tubo mide 20 cm de alto y 5 cm de diámetro. Antes de comprar, medí tu carro:
+  en perfiles más gruesos o redondos no entra. Diseño de un autor independiente, con
+  su permiso.'
 personalizable: Color del tubo y el anclaje a elección; traba en rojo
 precio: 13000
 gramos: 95.2
@@ -13,16 +14,16 @@ colores:
 - azul
 destacado: false
 notas: 'Gramos y tiempo: PrusaSlicer con agente/perfiles/bambu_pla.ini (agente.preparar.laminar):
-  tubo B + anclaje + traba. El zip trae además el tubo A (igual, sin tope arriba del taco) y
-  un segundo anclaje idéntico: no se incluyen.'
+  tubo B + anclaje + traba. El zip trae además el tubo A (igual, sin tope arriba del
+  taco) y un segundo anclaje idéntico: no se incluyen.'
 origen: tercero_con_permiso
 coleccion: golf-con-permiso-40
 diseno: portapelotas-para-carro
 autor: PENDIENTE
 autor_original: PENDIENTE
 titulo_original: PENDIENTE
-licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor
-  y comprobante pendientes)
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026;
+  autor y comprobante pendientes)
 mencion: Diseño de un autor independiente, con su permiso.
 sin_3d: true
 en_preparacion: true
@@ -33,23 +34,24 @@ piezas:
 - archivo: tubo.stl
   ruta: disenos/portapelotas-para-carro/modelo-privado/vista.stl
   gramos: 76.7
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 30 - Portapelotas
-    para carro > 03 - Tubo B.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 30 - Portapelotas para carro > 03 - Tubo B.stl
 - archivo: anclaje.stl
   ruta: disenos/portapelotas-para-carro/modelo-privado/vista.stl
   gramos: 11.2
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 30 - Portapelotas
-    para carro > 01 - Anclaje A.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 30 - Portapelotas para carro > 01 - Anclaje A.stl
 - archivo: traba.stl
   ruta: disenos/portapelotas-para-carro/modelo-privado/traba-vista.stl
   gramos: 7.3
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 30 - Portapelotas
-    para carro > 05 - Traba.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 30 - Portapelotas para carro > 05 - Traba.stl
   color: rojo
 modelo_vista: disenos/portapelotas-para-carro/modelo-privado/vista.stl
-piezas_nota: vista.stl = tubo B + anclaje deslizado en la cola de milano del taco, contra el
-  tope, con el canal hacia abajo; traba-vista.stl = traba atravesando las dos ventanas, abajo.
-  La traba entra de canto por la ventana y se gira para que las muescas tomen los parantes.
+piezas_nota: vista.stl = tubo B + anclaje deslizado en la cola de milano del taco,
+  contra el tope, con el canal hacia abajo; traba-vista.stl = traba atravesando las
+  dos ventanas, abajo. La traba entra de canto por la ventana y se gira para que las
+  muescas tomen los parantes.
 armado: '3 piezas: tubo, anclaje (se desliza en la espalda del tubo) y traba.'
 escala: null
 reel: false
@@ -58,7 +60,8 @@ problema: Buscar la pelota de repuesto en el fondo de la bolsa en el medio de la
 palabra: CARRO
 categoria: accesorio
 ficha:
-  que_es: Un tubo con ventanas para 4 pelotas, con traba y un anclaje para el carro de golf.
+  que_es: Un tubo con ventanas para 4 pelotas, con traba y un anclaje para el carro
+    de golf.
   para_que_sirve: Tener las pelotas de repuesto a mano y a la vista en el carro.
   como_se_usa:
   - Se engancha el anclaje en un borde plano del carro (hasta 6,4 mm).
@@ -78,8 +81,8 @@ ficha:
   uso_dificil_en_foto_motivo: Con las 4 pelotas adentro se entiende enseguida.
   publico: Golfista que usa carro; regalo.
   ocasion: Todo el año; Día del Padre.
-  colores_motivo: 'Negro primero: se integra al carro y las pelotas blancas resaltan; traba
-    roja de contraste.'
+  colores_motivo: 'Negro primero: se integra al carro y las pelotas blancas resaltan;
+    traba roja de contraste.'
 uso_dificil_en_foto: false
 combinaciones:
 - nombre: Clásico
@@ -108,9 +111,9 @@ medidas_mm:
   alto: 200
 colores_png:
 - negro
-- rojo
 - blanco
 - azul
+- rojo
 - verde
 - amarillo
 tomas:
@@ -260,5 +263,5 @@ evaluacion:
   innovador: 6
   publico: 6
   regalo: 6
-  porque: "Pelotas a mano; hay que confirmar que calce en el carro."
+  porque: Pelotas a mano; hay que confirmar que calce en el carro.
   fecha: 2026-12-23

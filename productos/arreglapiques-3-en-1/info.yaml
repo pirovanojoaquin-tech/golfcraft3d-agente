@@ -1,7 +1,9 @@
 nombre: Arreglapiques 3 en 1 con contador y marcador
-descripcion: 'Una sola herramienta para el green: dos puntas para arreglar piques, un marcador de bola con tus iniciales
-  que se saca de la tapa y una rueda que cuenta los golpes del hoyo. Diseño propio.'
-personalizable: Color de la herramienta y del marcador a elección; el marcador va con tus iniciales
+descripcion: 'Una sola herramienta para el green: dos puntas para arreglar piques,
+  un marcador de bola con tus iniciales que se saca de la tapa y una rueda que cuenta
+  los golpes del hoyo. Diseño propio.'
+personalizable: Color de la herramienta y del marcador a elección; el marcador va
+  con tus iniciales
 precio: 7000
 gramos: 14.1
 tiempo: 36 min
@@ -13,7 +15,8 @@ destacado: false
 notas: null
 origen: propio
 diseno: arreglapiques-3-en-1
-inspiracion: Las herramientas de green que juntan arreglapiques y marcador. Diseño propio.
+inspiracion: Las herramientas de green que juntan arreglapiques y marcador. Diseño
+  propio.
 printables_id: null
 url: null
 autor: GolfCraft3D
@@ -38,8 +41,9 @@ piezas:
   ruta: disenos/arreglapiques-3-en-1/iniciales-vista.stl
   gramos: 0.0
   color: blanco
-piezas_nota: 'Las rutas son las piezas en su lugar (para fotos y vista 3D). Para imprimir: base, tapa, rueda + numeros
-  y marcador + iniciales, que están acostadas en la misma carpeta. Los gramos de la base incluyen la tapa.'
+piezas_nota: 'Las rutas son las piezas en su lugar (para fotos y vista 3D). Para imprimir:
+  base, tapa, rueda + numeros y marcador + iniciales, que están acostadas en la misma
+  carpeta. Los gramos de la base incluyen la tapa.'
 armado: '4 piezas que se entregan armadas: base con las puntas, rueda, tapa y marcador.'
 escala: null
 reel: false
@@ -47,17 +51,19 @@ en_preparacion: true
 listo_para_planificar: false
 espera_prueba_de_impresion: true
 ml_titulo: Arreglapiques Golf 3 En 1 Marcador Contador De Golpes
-problema: Llegás al green y tenés el arreglapiques en un bolsillo, el marcador en otro y ya no sabés si ibas en
-  cuatro o en cinco.
+problema: Llegás al green y tenés el arreglapiques en un bolsillo, el marcador en
+  otro y ya no sabés si ibas en cuatro o en cinco.
 palabra: GREEN
 categoria: accesorio
 ficha:
-  que_es: Una herramienta de bolsillo con dos puntas, un marcador de bola que se saca y una rueda numerada del 0
-    al 9.
-  para_que_sirve: Arreglar el pique en el green, marcar la bola y llevar la cuenta de los golpes del hoyo.
+  que_es: Una herramienta de bolsillo con dos puntas, un marcador de bola que se saca
+    y una rueda numerada del 0 al 9.
+  para_que_sirve: Arreglar el pique en el green, marcar la bola y llevar la cuenta
+    de los golpes del hoyo.
   como_se_usa:
   - Se clavan las puntas al lado del pique y se empuja el pasto hacia el centro.
-  - Se empuja el marcador desde la muesca, se apoya detrás de la bola y después vuelve a su lugar.
+  - Se empuja el marcador desde la muesca, se apoya detrás de la bola y después vuelve
+    a su lugar.
   - 'En cada golpe se gira la rueda con el pulgar: el número aparece en la ventana.'
   donde_y_cuando: En la cancha, en el bolsillo; se usa en el green.
   escenas:
@@ -72,8 +78,8 @@ ficha:
   uso_dificil_en_foto_motivo: Clavada al lado de la bola se entiende sola.
   publico: Golfista habitual; regalo personalizado.
   ocasion: Todo el año.
-  colores_motivo: 'Negro primero: con la rueda blanca y el marcador rojo se distingue cada parte y contrasta con
-    el pasto.'
+  colores_motivo: 'Negro primero: con la rueda blanca y el marcador rojo se distingue
+    cada parte y contrasta con el pasto.'
 uso_dificil_en_foto: false
 combinaciones:
 - nombre: Clásico
@@ -271,5 +277,5 @@ evaluacion:
   innovador: 6
   publico: 9
   regalo: 6
-  porque: "Tres usos de cada green en una pieza chica."
+  porque: Tres usos de cada green en una pieza chica.
   fecha: 2026-12-23
