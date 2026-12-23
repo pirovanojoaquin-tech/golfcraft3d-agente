@@ -476,7 +476,7 @@ def _marca_chica(im, x, y, color, ancho_logo=70, derecha=False):
 
 def _adornos(im, intensidad=1.0, zona=None):
     """Nieve (fiestas), destellos o sol, según la temporada. `zona`: caja donde dibujar (por defecto todo)."""
-    tipo = (_TEMP or {}).get("adorno")
+    tipo = TEMA.get("adorno") or (_TEMP or {}).get("adorno")   # el plan puede cambiarlo: `estilo: {adorno: sol}`
     if not tipo:
         return im
     w, h = im.size

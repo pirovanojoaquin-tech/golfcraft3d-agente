@@ -63,6 +63,7 @@ dias:
       - {tipo: "foto", producto: "rampa-de-putt-con-retorno", foto: "uso-2.jpg", etiqueta: "Pedila por DM", titulo: "Rampa con retorno", subtitulo: "Te la enviamos por correo", pose: "presenta"}
 
   - fecha: 2026-12-27
+    estilo: {adorno: "sol"}   # producto de pileta: sin nieve
     post:
       producto: hoyo-flotante-con-bandera-para-pileta
       caption: |
