@@ -36,7 +36,7 @@ def datos(html):
     for p in variable(html, "PRODUCTOS"):
         info = yaml.safe_load((RAIZ / "productos" / p["slug"] / "info.yaml").read_text(encoding="utf-8"))
         promo = p.get("promo") or {}
-        nombre = p["nombre"] + (f" ({p['variante']})" if p.get("variante") and p["variante"].lower() not in p["nombre"].lower() else "")
+        nombre = info["nombre"]  # igual que en la hoja Productos de la planilla: con eso calcula las horas
         filas.append([nombre, p["precio_web"], horas(info.get("tiempo")), promo.get("descuento") or 0, promo.get("hasta") or "",
                       p.get("ml") or ""])
     return {"min": extra["precio_minimo"], "mayor": sorted([int(k), v] for k, v in extra["mayorista"].items()),

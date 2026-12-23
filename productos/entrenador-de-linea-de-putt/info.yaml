@@ -35,7 +35,6 @@ piezas_nota: topes-vista.stl = los dos topes puestos en el nivel 2; para imprimi
   abajo.
 escala: null
 reel: false
-en_preparacion: true
 listo_para_planificar: false
 ml_titulo: Entrenador Putt Golf Alineacion Linea 3 Niveles Tees
 problema: Errás putts cortos y no sabés si apuntaste mal o si la bola salió torcida.
@@ -301,3 +300,5 @@ tomas:
     pelotas: []
     fstop: 5
     giro_producto: -90
+en_web: true
+fotos_aprobadas: '2026-12-23'

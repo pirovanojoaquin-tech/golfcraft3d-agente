@@ -119,8 +119,8 @@ nav a.link:hover { opacity: 1; background: rgba(255, 255, 255, .12); }
   letter-spacing: .03em; padding: 7px 13px; border-radius: 999px; background: rgba(0, 0, 0, .22); backdrop-filter: blur(8px);
   white-space: nowrap; display: flex; gap: 7px; align-items: center; transition: opacity .4s; }
 .ayuda-3d svg { width: 16px; height: 16px; }
-.muestra { position: absolute; left: 50%; transform: translateX(-50%); top: 0; white-space: nowrap; width: max-content; max-width: 92vw; font-size: 11px; font-weight: 700; padding: 6px 11px; border-radius: 999px;
-  background: rgba(255, 255, 255, .16); backdrop-filter: blur(6px); max-width: 52%; line-height: 1.3; }
+.muestra { position: absolute; left: 50%; transform: translateX(-50%); top: 0; white-space: nowrap; width: max-content; font-size: 11px; font-weight: 700; padding: 6px 11px; border-radius: 999px;
+  background: rgba(255, 255, 255, .16); backdrop-filter: blur(6px); max-width: 94%; line-height: 1.3; }
 .zoom { position: absolute; right: 2%; bottom: 14%; display: flex; flex-direction: column; gap: 6px; }
 .zoom button { width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255, 255, 255, .16); cursor: pointer;
   font-size: 18px; font-weight: 700; transition: background .25s, transform .25s; backdrop-filter: blur(6px); }
@@ -558,6 +558,7 @@ body.en-hero .flotante { opacity: 0; pointer-events: none; transform: translateY
 
 <script>
 const PRODUCTOS = {{PRODUCTOS}};
+const CAT = c => c === "decoracion" ? "decoración" : c;
 const EXTRA = {{EXTRA}};
 const DM = "{{DM}}";
 const $ = s => document.querySelector(s);
@@ -764,7 +765,7 @@ function ir(i, dir = 1) {
     $("#palabra").textContent = pal;
     $("#n-actual").textContent = String(i + 1).padStart(2, "0");
     $("#palabra").style.setProperty("--tam", `${Math.min(34, 150 / Math.max(pal.length, 3))}vw`);
-    $("#h-linea").textContent = [p.categoria, p.propio ? "Diseño propio" : "", p.nuevo ? "Nuevo" : ""].filter(Boolean).join(" · ");
+    $("#h-linea").textContent = [CAT(p.categoria), p.propio ? "Diseño propio" : "", p.nuevo ? "Nuevo" : ""].filter(Boolean).join(" · ");
     $("#h-nombre").textContent = p.nombre;
     $("#h-problema").innerHTML = p.problema ? `<b>Problema</b><span>${esc(p.problema)}</span>` : "";
     $("#h-desc").textContent = p.descripcion.length > 190 ? p.descripcion.slice(0, 185).replace(/\s\S*$/, "") + "…" : p.descripcion;
@@ -834,7 +835,7 @@ $("#cinta").innerHTML = [...frases, ...frases].map(f => `<span>${esc(f)}</span>`
 
 // ---------- catálogo (tarjetas de colores) ----------
 const categorias = ["Todos", ...new Set(PRODUCTOS.filter(p => !p.oculto).map(p => p.categoria))];
-$("#filtros").innerHTML = categorias.map((c, i) => `<button type="button" class="${i ? "" : "activo"}" data-c="${esc(c)}">${esc(c)}</button>`).join("");
+$("#filtros").innerHTML = categorias.map((c, i) => `<button type="button" class="${i ? "" : "activo"}" data-c="${esc(c)}">${esc(CAT(c))}</button>`).join("");
 $("#filtros").addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   document.querySelectorAll("#filtros button").forEach(x => x.classList.toggle("activo", x === b));
