@@ -1,0 +1,19 @@
+nombre: Arreglapiques 3 en 1 con contador y marcador
+descripcion: Arregla piques, lleva un marcador de bola con tus iniciales y cuenta los golpes del hoyo con una rueda
+  numerada.
+inspiracion: Las herramientas de green que juntan arreglapiques y marcador. Diseño propio en 4 piezas (base, rueda,
+  tapa y marcador), con las medidas y la forma nuestras.
+piezas:
+- base.scad
+- tapa.scad
+- rueda.scad
+- archivo: numeros.scad
+  color: negro
+- archivo: marcador.scad
+  color: rojo
+- archivo: iniciales.scad
+  color: blanco
+armado: La rueda va en el eje de la base (números hacia arriba), la tapa entra a presión en los 4 pernos con una
+  gota de pegamento y el marcador se encastra en la tapa.
+prueba_de_impresion: 'PENDIENTE (23/12/2026): probar el giro de la rueda, el clic de la lengüeta y que el marcador
+  quede firme antes de venderlo.'

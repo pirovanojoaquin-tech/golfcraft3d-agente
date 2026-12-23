@@ -1,0 +1,11 @@
+nombre: Entrenador de línea de putt con 3 niveles
+descripcion: Placa con asiento para la bola, línea de apunte y tres pares de agujeros para tees. Cada nivel es más
+  angosto.
+inspiracion: 'Las placas de putt con puertas de tees que se usan para entrenar la línea de salida. Diseño propio:
+  forma, medidas, gráfica y los topes para usarla en alfombra.'
+piezas:
+- cuerpo.scad
+- archivo: acento.scad
+  color: blanco
+- archivo: topes.scad
+  color: amarillo

@@ -1,0 +1,303 @@
+nombre: Entrenador de línea de putt con 3 niveles
+descripcion: 'Placa de 22,6 cm para practicar la línea de salida: la bola sale del aro y tiene que pasar entre dos
+  topes sin tocarlos. Tiene tres niveles, cada uno más angosto. En el green van tees en los agujeros; en la alfombra,
+  los dos topes que vienen incluidos. Diseño propio.'
+personalizable: Color de la placa, de las líneas y de los topes a elección
+precio: 7200
+gramos: 47.4
+tiempo: 1 h 35 min
+colores:
+- azul
+- negro
+- rojo
+destacado: false
+notas: null
+origen: propio
+diseno: entrenador-de-linea-de-putt
+inspiracion: Las placas de putt con puertas de tees que se usan para entrenar la línea de salida. Diseño propio.
+printables_id: null
+url: null
+autor: GolfCraft3D
+licencia: Diseño propio
+piezas:
+- archivo: cuerpo.stl
+  ruta: disenos/entrenador-de-linea-de-putt/cuerpo.stl
+  gramos: 43.8
+- archivo: acento.stl
+  ruta: disenos/entrenador-de-linea-de-putt/acento.stl
+  gramos: 0.7
+  color: blanco
+- archivo: topes.stl
+  ruta: disenos/entrenador-de-linea-de-putt/topes-vista.stl
+  gramos: 2.9
+  color: amarillo
+piezas_nota: topes-vista.stl = los dos topes puestos en el nivel 2; para imprimir se usa topes.stl, que está cabeza
+  abajo.
+escala: null
+reel: false
+en_preparacion: true
+listo_para_planificar: false
+ml_titulo: Entrenador Putt Golf Alineacion Linea 3 Niveles Tees
+problema: Errás putts cortos y no sabés si apuntaste mal o si la bola salió torcida.
+palabra: PRECISIÓN
+categoria: entrenamiento
+ficha:
+  que_es: Una placa fina con un asiento para la bola, una línea que marca hacia dónde apuntar y tres pares de agujeros
+    para poner topes.
+  para_que_sirve: 'Ver al instante si la bola sale por la línea: si toca un tope, salió torcida.'
+  como_se_usa:
+  - Se apoya la placa apuntando al hoyo y se pone la bola en el aro.
+  - Se ponen dos tees en el green, o los dos topes en la alfombra, en el nivel elegido.
+  - 'Se patea: la bola tiene que pasar entre los topes sin tocarlos. Cuando sale seguido, se pasa al nivel siguiente.'
+  donde_y_cuando: En el putting green o en una alfombra en casa.
+  escenas:
+  - En la alfombra, con los topes en el nivel 2 y el putter detrás de la bola.
+  - En el green, con dos tees de madera en los agujeros.
+  - Desde arriba, para ver los tres niveles.
+  errores_a_evitar:
+  - Bola fuera del aro.
+  - Topes en niveles distintos.
+  - Placa verde sobre el pasto.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: La bola en el aro y los dos topes adelante lo explican.
+  publico: Golfista que practica putt en casa o en el club.
+  ocasion: Todo el año.
+  colores_motivo: 'Azul primero: contrasta con el pasto y las líneas blancas se leen bien; topes amarillos para
+    que se vean al apuntar.'
+uso_dificil_en_foto: false
+combinaciones:
+- nombre: Azul
+  colores:
+    placa: azul
+    lineas: blanco
+    topes: amarillo
+- nombre: Clásico
+  colores:
+    placa: negro
+    lineas: blanco
+    topes: amarillo
+- nombre: Rojo
+  colores:
+    placa: rojo
+    lineas: blanco
+    topes: amarillo
+medidas_unidad: placa de 226 × 92 × 3 mm; paso libre de 60, 54,5 y 49,5 mm (la bola mide 42,7)
+medidas_mm:
+  largo: 226
+  ancho: 92
+  alto: 39
+colores_png:
+- negro
+- azul
+- rojo
+- blanco
+- verde
+- amarillo
+tomas:
+- nombre: uso-1
+  escena: real
+  color: azul
+  angulo: 30
+  giro: -40
+  margen: 1.3
+  params:
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: reading_room
+    hdri_giro: 180
+    hdri_color: 0.7
+    exposicion: -0.4
+    madera: laminate_floor_02
+    madera_mm: 1400
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 750
+    props:
+    - tipo: pelota
+      pos: &id001
+      - -86
+      - 0
+      - 1.7
+      encajada: true
+    - tipo: putter
+      talon: &id002
+      - -166
+      - -48
+      - 0
+      direccion: &id003
+      - 0
+      - 1
+    pelotas: []
+    fstop: 5
+    giro_producto: -90
+- nombre: uso-2
+  escena: real
+  color: rojo
+  angulo: 20
+  giro: -60
+  margen: 1.3
+  params:
+    hdri: limpopo_golf_course
+    hdri_giro: 130
+    exposicion: 0.1
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+      centro:
+      - 1200
+      - 0
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - 5700
+      - 0
+    props:
+    - tipo: pelota
+      pos: *id001
+      encajada: true
+    - tipo: putter
+      talon: *id002
+      direccion: *id003
+    - tipo: tee
+      desde:
+      - 59
+      - -29.9
+      - -28
+      hacia:
+      - 59
+      - -29.9
+      - 38
+      clavado: true
+    - tipo: tee
+      desde:
+      - 59
+      - 29.9
+      - -28
+      hacia:
+      - 59
+      - 29.9
+      - 38
+      clavado: true
+    pelotas: []
+    fstop: 5
+    giro_producto: -90
+  acentos:
+  - ruta: disenos/entrenador-de-linea-de-putt/acento.stl
+    color: blanco
+- nombre: uso-3
+  escena: real
+  color: negro
+  angulo: 60
+  giro: 30
+  margen: 1.3
+  params:
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: photo_studio_loft_hall
+    hdri_color: 0.5
+    exposicion: -0.95
+    madera: herringbone_parquet
+    madera_mm: 1300
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 750
+    props:
+    - tipo: pelota
+      pos: *id001
+      encajada: true
+    - tipo: putter
+      talon: *id002
+      direccion: *id003
+    pelotas: []
+    fstop: 5
+    giro_producto: -90
+- nombre: colores
+  escena: real
+  colores:
+  - azul
+  - negro
+  - rojo
+  angulo: 40
+  giro: -30
+  margen: 1.6
+  tam:
+  - 1200
+  - 460
+  params:
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: reading_room
+    hdri_giro: 180
+    hdri_color: 0.7
+    exposicion: -0.55
+    madera: laminate_floor_02
+    madera_mm: 1400
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 1000
+    props:
+    - tipo: pelota
+      pos: *id001
+      encajada: true
+    pelotas: []
+    fstop: 5
+    giro_producto: -90

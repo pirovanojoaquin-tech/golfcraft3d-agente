@@ -1,0 +1,266 @@
+nombre: Arreglapiques 3 en 1 con contador y marcador
+descripcion: 'Una sola herramienta para el green: dos puntas para arreglar piques, un marcador de bola con tus iniciales
+  que se saca de la tapa y una rueda que cuenta los golpes del hoyo. Diseño propio.'
+personalizable: Color de la herramienta y del marcador a elección; el marcador va con tus iniciales
+precio: 7000
+gramos: 14.1
+tiempo: 36 min
+colores:
+- negro
+- azul
+- rojo
+destacado: false
+notas: null
+origen: propio
+diseno: arreglapiques-3-en-1
+inspiracion: Las herramientas de green que juntan arreglapiques y marcador. Diseño propio.
+printables_id: null
+url: null
+autor: GolfCraft3D
+licencia: Diseño propio
+piezas:
+- archivo: base.stl
+  ruta: disenos/arreglapiques-3-en-1/vista.stl
+  gramos: 9.6
+- archivo: rueda.stl
+  ruta: disenos/arreglapiques-3-en-1/rueda-vista.stl
+  gramos: 3.4
+  color: blanco
+- archivo: numeros.stl
+  ruta: disenos/arreglapiques-3-en-1/numeros-vista.stl
+  gramos: 0.1
+  color: negro
+- archivo: marcador.stl
+  ruta: disenos/arreglapiques-3-en-1/marcador-vista.stl
+  gramos: 1.0
+  color: rojo
+- archivo: iniciales.stl
+  ruta: disenos/arreglapiques-3-en-1/iniciales-vista.stl
+  gramos: 0.0
+  color: blanco
+piezas_nota: 'Las rutas son las piezas en su lugar (para fotos y vista 3D). Para imprimir: base, tapa, rueda + numeros
+  y marcador + iniciales, que están acostadas en la misma carpeta. Los gramos de la base incluyen la tapa.'
+armado: '4 piezas que se entregan armadas: base con las puntas, rueda, tapa y marcador.'
+escala: null
+reel: false
+en_preparacion: true
+listo_para_planificar: false
+espera_prueba_de_impresion: true
+ml_titulo: Arreglapiques Golf 3 En 1 Marcador Contador De Golpes
+problema: Llegás al green y tenés el arreglapiques en un bolsillo, el marcador en otro y ya no sabés si ibas en
+  cuatro o en cinco.
+palabra: GREEN
+categoria: accesorio
+ficha:
+  que_es: Una herramienta de bolsillo con dos puntas, un marcador de bola que se saca y una rueda numerada del 0
+    al 9.
+  para_que_sirve: Arreglar el pique en el green, marcar la bola y llevar la cuenta de los golpes del hoyo.
+  como_se_usa:
+  - Se clavan las puntas al lado del pique y se empuja el pasto hacia el centro.
+  - Se empuja el marcador desde la muesca, se apoya detrás de la bola y después vuelve a su lugar.
+  - 'En cada golpe se gira la rueda con el pulgar: el número aparece en la ventana.'
+  donde_y_cuando: En la cancha, en el bolsillo; se usa en el green.
+  escenas:
+  - Apoyada en el green al lado de la bola.
+  - Clavada en el green, con el número a la vista.
+  - Sobre una mesa con un tee y una bola.
+  errores_a_evitar:
+  - Puntas hacia arriba cuando está clavada.
+  - Número torcido en la ventana.
+  - Herramienta verde sobre el pasto.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Clavada al lado de la bola se entiende sola.
+  publico: Golfista habitual; regalo personalizado.
+  ocasion: Todo el año.
+  colores_motivo: 'Negro primero: con la rueda blanca y el marcador rojo se distingue cada parte y contrasta con
+    el pasto.'
+uso_dificil_en_foto: false
+combinaciones:
+- nombre: Clásico
+  colores:
+    herramienta: negro
+    rueda: blanco
+    marcador: rojo
+- nombre: Azul
+  colores:
+    herramienta: azul
+    rueda: blanco
+    marcador: rojo
+medidas_mm:
+  largo: 90
+  ancho: 42
+  alto: 8
+colores_png:
+- negro
+- azul
+- rojo
+- blanco
+- verde
+- amarillo
+tomas:
+- nombre: uso-1
+  escena: real
+  color: negro
+  angulo: 50
+  giro: -24
+  margen: 1.3
+  params:
+    hdri: limpopo_golf_course
+    hdri_giro: 44
+    exposicion: 0.1
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+      centro:
+      - 488
+      - 1096
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - 2492
+      - 5596
+    props:
+    - tipo: pelota
+      pos:
+      - 48
+      - 6
+    fstop: 6
+- nombre: uso-2
+  escena: real
+  color: negro
+  angulo: 22
+  giro: 20
+  margen: 1.3
+  params:
+    hdri: limpopo_golf_course
+    hdri_giro: 37
+    exposicion: 0.1
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+      centro:
+      - -450
+      - 1113
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - -2268
+      - 5613
+    props:
+    - tipo: pelota
+      pos:
+      - -58
+      - 34
+    fstop: 6
+    levantar_mm: -24
+    rotar_producto:
+    - 90
+    - 0
+    - 0
+- nombre: uso-3
+  escena: real
+  color: azul
+  angulo: 55
+  giro: 24
+  margen: 1.3
+  params:
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: lythwood_room
+    hdri_color: 0.5
+    exposicion: -0.25
+    madera: wood_table_001
+    madera_mm: 1100
+    madera_brillo: 1.1
+    madera_color: 0.6
+    props:
+    - tipo: pelota
+      pos:
+      - -50
+      - 20
+    - tipo: tee
+      desde:
+      - 34
+      - -38
+      - 5.6
+      hacia:
+      - 52
+      - 14
+      - 2.5
+    fstop: 6
+- nombre: colores
+  escena: real
+  colores:
+  - negro
+  - azul
+  - rojo
+  angulo: 55
+  giro: 0
+  margen: 1.3
+  tam:
+  - 1200
+  - 460
+  params:
+    hdri: limpopo_golf_course
+    hdri_giro: 110
+    exposicion: 0.1
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+      centro:
+      - 1200
+      - 0
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - 5700
+      - 0
+    props: []
+    fstop: 8
