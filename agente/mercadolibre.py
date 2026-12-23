@@ -898,6 +898,29 @@ def pausar(slug):
     novedades.anotar("ml", f"Aviso pausado en Mercado Libre: {info_producto(slug)['nombre']} (lo descartó el dueño)")
 
 
+def reactivar(slug, pack, precio):
+    """Vuelve a poner a la venta UN solo pack de un producto descartado, a un precio fijo, porque lo pidió un cliente y
+    el dueño lo aprobó. El producto sigue "pausado": no vuelve a la web, a Instagram ni a las promos."""
+    p = cargar()["productos"].get(slug) or {}
+    avisos = {p.get("pack"): p.get("item_id"), (p.get("entrada") or {}).get("pack"): (p.get("entrada") or {}).get("item_id")}
+    item_id = avisos.get(pack)
+    if not item_id:
+        raise SystemExit(f"{slug}: no hay aviso del pack x{pack}")
+    from .precios import subir_a_ml
+    subir_a_ml(item_id, precio)
+    api("PUT", f"/items/{item_id}", json={"status": "active"})
+    it = api("GET", f"/items/{item_id}")
+    colores = [a.get("value_name") for v in it.get("variations") or [] for a in v.get("attribute_combinations") or []]
+    print(f"{slug}: {item_id} x{pack} -> {it.get('status')} {it.get('sub_status')} ${it.get('price')} stock {it.get('available_quantity')} colores {colores}")
+    if it.get("status") != "active" or it.get("price") != precio:
+        raise SystemExit(f"{slug}: el aviso no quedó activo a ${precio}")
+    estado = cargar()
+    estado["productos"][slug]["reactivado"] = {"pack": pack, "item_id": item_id, "precio": precio,
+                                               "fecha": datetime.now(novedades.ARG).date().isoformat(), "motivo": "pedido de un cliente"}
+    guardar(estado)
+    novedades.anotar("ml", f"Aviso x{pack} de nuevo a la venta en Mercado Libre: {info_producto(slug)['nombre']} (lo pidió un cliente)")
+
+
 def avisos_publicados(estado):
     """(slug, etiqueta, item_id) de todos los avisos: el principal y el pack de entrada."""
     for slug, p in estado["productos"].items():
@@ -1314,6 +1337,10 @@ def main():
     for c in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada", "fotos", "pausar"):
         sub.add_parser(c).add_argument("slug")
     sub.add_parser("republicar").add_argument("slugs", nargs="+")
+    r_ = sub.add_parser("reactivar")
+    r_.add_argument("slug")
+    r_.add_argument("pack", type=int)
+    r_.add_argument("precio", type=int)
     sb = sub.add_parser("subir")
     sb.add_argument("mensaje")
     sb.add_argument("rutas", nargs="*")
@@ -1343,6 +1370,8 @@ def main():
     elif a.cmd == "republicar":
         for slug in a.slugs:  # de a uno: si el primero falla, no se toca ninguno de los siguientes
             republicar(slug)
+    elif a.cmd == "reactivar":
+        reactivar(a.slug, a.pack, a.precio)
     elif a.cmd == "subir":
         print(subir(a.mensaje, a.rutas))
     elif a.cmd == "avisar":

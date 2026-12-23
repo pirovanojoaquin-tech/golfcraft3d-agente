@@ -16,7 +16,7 @@ on:
   workflow_dispatch:
     inputs:
       accion:
-        description: "proponer | publicar | rechazar | evento | revisar | autorizar | link | diagnostico | calidad | titulos | entrada | reporte | fotos | pausar | republicar | moderaciones | probar_categorias"
+        description: "proponer | publicar | rechazar | evento | revisar | autorizar | link | diagnostico | calidad | titulos | entrada | reporte | fotos | pausar | reactivar | republicar | moderaciones | probar_categorias"
         required: true
         default: revisar
       producto:
@@ -90,6 +90,12 @@ jobs:
       - name: Pausar el aviso de un producto descartado
         if: env.ACCION == 'pausar'
         run: python -m agente.mercadolibre pausar "$PRODUCTO"
+
+      - name: Reactivar un solo pack de un producto descartado (producto = "carpeta pack precio")
+        if: env.ACCION == 'reactivar'
+        run: |
+          read -ra DATOS <<< "$PRODUCTO"
+          python -m agente.mercadolibre reactivar "${DATOS[@]}"
 
       - name: Republicar avisos dados de baja por la categoría (uno o varios productos, separados por espacio)
         if: env.ACCION == 'republicar'
