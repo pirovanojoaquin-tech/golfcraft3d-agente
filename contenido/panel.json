@@ -1,9 +1,9 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-23 14:57",
+   "actualizado": "2026-12-23 18:53",
    "hoy": "2026-12-23",
-   "commit": "66c292c",
+   "commit": "52333e6",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
@@ -167,9 +167,7 @@
      "nombre": "Caja de regalo para 3 pelotas de golf",
      "estado": "publicado",
      "mascota": null
-    }
-   ],
-   "proximos": [
+    },
     {
      "id": "2026-12-23-historia-2",
      "fecha": "2026-12-23",
@@ -177,9 +175,11 @@
      "tipo": "STORY",
      "producto": null,
      "nombre": null,
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
-    },
+    }
+   ],
+   "proximos": [
     {
      "id": "2026-12-23-historia-3",
      "fecha": "2026-12-23",
@@ -543,6 +543,11 @@
    ],
    "novedades": [
     {
+     "fecha": "2026-12-23 15:15",
+     "tipo": "pregunta",
+     "texto": "Pregunta en ML sobre Marcador De Línea Para Pelota Golf Pack X2 Impreso 3d Verde"
+    },
+    {
      "fecha": "2026-12-23 14:22",
      "tipo": "ml",
      "texto": "Aviso x5 de nuevo a la venta en Mercado Libre: Regulador de altura de tee (lo pidió un cliente)"
@@ -686,11 +691,6 @@
      "fecha": "2026-12-22 02:54",
      "tipo": "falla",
      "texto": "Mercado Libre no aceptó #50 Portaútiles bolsa de golf grande\nPOST /items/validate -> 400: Couldn't obtain a valid item condition mapping from ITEM_CONDITION attribute. Please provide a valid value_id.\n\nNo se publicó nada. Lo reviso en la rutina de la semana."
-    },
-    {
-     "fecha": "2026-12-22 02:52",
-     "tipo": "falla",
-     "texto": "Mercado Libre no aceptó #49 Portaútiles pelota de golf abierto\nPOST /items/validate -> 400: Couldn't obtain a valid item condition mapping from ITEM_CONDITION attribute. Please provide a valid value_id.\n\nNo se publicó nada. Lo reviso en la rutina de la semana."
     }
    ],
    "fallas": [
@@ -747,26 +747,9 @@
    "grilla": {
     "fecha": "2027-01-05",
     "ruta": "contenido/grilla/2027-01-05.jpg",
-    "url": null
+    "url": "/_blob/6863a74cd3ad2fee6dd8d5de3377deb4"
    },
    "proximos": [
-    {
-     "id": "2026-12-23-historia-2",
-     "fecha": "2026-12-23",
-     "hora": "16:00",
-     "tipo": "STORY",
-     "producto": null,
-     "nombre": null,
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-23/historia-2.jpg",
-       "url": "/_blob/e7a3b803fc4c702a25ea5098cf2248c4"
-      }
-     ],
-     "caption": ""
-    },
     {
      "id": "2026-12-23-historia-3",
      "fecha": "2026-12-23",
@@ -796,7 +779,7 @@
      "medios": [
       {
        "ruta": "contenido/media/2026-12-24/historia-1.jpg",
-       "url": null
+       "url": "/_blob/eed9a6243868da44cdaaaae6aa569a72"
       }
      ],
      "caption": ""
@@ -813,23 +796,23 @@
      "medios": [
       {
        "ruta": "contenido/media/2026-12-24/post-1.jpg",
-       "url": null
+       "url": "/_blob/8ad961f40da597ac1866b3bcc54deaf2"
       },
       {
        "ruta": "contenido/media/2026-12-24/post-2.jpg",
-       "url": null
+       "url": "/_blob/c719dc8cb1c59a1bc7955354a700720b"
       },
       {
        "ruta": "contenido/media/2026-12-24/post-3.jpg",
-       "url": null
+       "url": "/_blob/7151b2ae36101edcf3070c56969944c6"
       },
       {
        "ruta": "contenido/media/2026-12-24/post-4.jpg",
-       "url": null
+       "url": "/_blob/d4dae059a0f4bf1b9e4b2b47b843c00f"
       },
       {
        "ruta": "contenido/media/2026-12-24/post-5.jpg",
-       "url": null
+       "url": "/_blob/4e90767961960a3f2c68d8d9dd136d19"
       }
      ],
      "caption": "Nochebuena, sobremesa larga y alguien pide ver tu swing 🎄\nEl Caddie es una bolsa de golf de escritorio que sostiene el celular, parado o acostado, con funda o sin ella. Para videos, el score o una videollamada con los que están lejos.\n¡Feliz Navidad! Pedilo en tu color por DM 📩\nDiseño original de Jabz94, con permiso.\n#regalogolf #navidad #swingdegolf #soportecelular\n#golf #golfargentina #impresion3d #golfcraft3d"
@@ -846,7 +829,7 @@
      "medios": [
       {
        "ruta": "contenido/media/2026-12-24/historia-2.jpg",
-       "url": null
+       "url": "/_blob/e30d2bf5a37e2483e7a46f6ff04afb1b"
       }
      ],
      "caption": ""
@@ -863,7 +846,7 @@
      "medios": [
       {
        "ruta": "contenido/media/2026-12-24/reel.mp4",
-       "url": null
+       "url": "/_blob/0a1a037e238f6619907db8bba5a478dd"
       }
      ],
      "caption": "¿Mirás tu swing con el celu en la mano? 🏌️\n\nGrabé mi swing... y para verlo tenía que sostener el celu con una mano y el mate con la otra. No da. Así que ahora lo apoyo en el Caddie: queda parado, inclinado, y lo miro tranqui. El swing se hace con calma.\n\nSoporte de celular Caddie · Diseño original de Jabz94, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
@@ -880,7 +863,7 @@
      "medios": [
       {
        "ruta": "contenido/media/2026-12-24/historia-3.jpg",
-       "url": null
+       "url": "/_blob/217f2969ffc4727b0dfcf99a42d7c4c2"
       }
      ],
      "caption": ""
@@ -897,7 +880,7 @@
      "medios": [
       {
        "ruta": "contenido/media/2026-12-25/historia-1.jpg",
-       "url": null
+       "url": "/_blob/b1eedcca121101ff7a1b9e9425c471ce"
       }
      ],
      "caption": ""
@@ -914,23 +897,23 @@
      "medios": [
       {
        "ruta": "contenido/media/2026-12-25/post-1.jpg",
-       "url": null
+       "url": "/_blob/356e990dd60529eefd1f1d53f00c974c"
       },
       {
        "ruta": "contenido/media/2026-12-25/post-2.jpg",
-       "url": null
+       "url": "/_blob/9c0100125740d119556fd59d55874265"
       },
       {
        "ruta": "contenido/media/2026-12-25/post-3.jpg",
-       "url": null
+       "url": "/_blob/d5c901b777a709bad280229e76f64da1"
       },
       {
        "ruta": "contenido/media/2026-12-25/post-4.jpg",
-       "url": null
+       "url": "/_blob/9e73da6efca6d80e3653a4887be45d6f"
       },
       {
        "ruta": "contenido/media/2026-12-25/post-5.jpg",
-       "url": null
+       "url": "/_blob/00eeefad67ae7086fedf54b694b753a5"
       }
      ],
      "caption": "Feliz Navidad desde el quincho ⛳🎄\nCuarenta grados, la mesa llena y la lata transpirando. Este portalatas con forma de bolsa de golf tiene asa y bolsillos en relieve: entra una lata estándar de 354 ml y la mesa queda seca.\nDespués queda de adorno en el bar. Pedilo en tu color por DM.\nDiseño original de CHurc, con permiso.\n#19hoyo #regalogolf #navidad #portalatas\n#golf #golfargentina #impresion3d #golfcraft3d"
@@ -947,7 +930,7 @@
      "medios": [
       {
        "ruta": "contenido/media/2026-12-25/historia-2.jpg",
-       "url": null
+       "url": "/_blob/6205755646ce72ead28a128d99314ef1"
       }
      ],
      "caption": ""
@@ -964,7 +947,7 @@
      "medios": [
       {
        "ruta": "contenido/media/2026-12-25/reel.mp4",
-       "url": null
+       "url": "/_blob/1e299411b386ed86544547c4f866d6f3"
       }
      ],
      "caption": "¿La lata se te calienta en la mano? 🏌️\n\nNavidad, cuarenta grados... y la lata se me calienta en la mano antes del brindis. Por eso uso el portalatas con forma de bolsa de golf. La agarrás del asa, no moja la mesa, y queda divino en el quincho. El swing se hace con calma.\n\nPortalatas bolsa de golf · Diseño original de CHurc, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
@@ -981,7 +964,7 @@
      "medios": [
       {
        "ruta": "contenido/media/2026-12-25/historia-3.jpg",
-       "url": null
+       "url": "/_blob/7d24e780407560055a55d311a3e316eb"
       }
      ],
      "caption": ""
@@ -998,7 +981,7 @@
      "medios": [
       {
        "ruta": "contenido/media/2026-12-26/historia-1.jpg",
-       "url": null
+       "url": "/_blob/5f39469fc5fb2dc0aab3ebc163346272"
       }
      ],
      "caption": ""
@@ -1015,23 +998,23 @@
      "medios": [
       {
        "ruta": "contenido/media/2026-12-26/post-1.jpg",
-       "url": null
+       "url": "/_blob/e3718824c241500c4b45ed3ee5cf09bd"
       },
       {
        "ruta": "contenido/media/2026-12-26/post-2.jpg",
-       "url": null
+       "url": "/_blob/13f5e7704769173886d5b4752b61a8c5"
       },
       {
        "ruta": "contenido/media/2026-12-26/post-3.jpg",
-       "url": null
+       "url": "/_blob/e3182dd0e8769f2e3e23d8dfcefe95b4"
       },
       {
        "ruta": "contenido/media/2026-12-26/post-4.jpg",
-       "url": null
+       "url": "/_blob/a24c5f8d7d70eebb90da19f4da1d4c29"
       },
       {
        "ruta": "contenido/media/2026-12-26/post-5.jpg",
-       "url": null
+       "url": "/_blob/cf69f1bd896d13bf2a785a89e3595fe8"
       }
      ],
      "caption": "El día después de Navidad no hay cancha, pero sí alfombra 🏌️\nLa bola sube la rampa, cae en el hoyo y vuelve rodando por el canal hacia vos. Sin pilas ni piezas extra: la apoyás en el piso y pateás una tras otra.\nIdeal para bajar el pan dulce. Pedila en tu color 📩\nDiseño original de Max Perlov, con permiso.\n#putting #practicadegolf #golfencasa #entrenamientogolf\n#golf #golfargentina #impresion3d #golfcraft3d"
@@ -1048,7 +1031,7 @@
      "medios": [
       {
        "ruta": "contenido/media/2026-12-26/historia-2.jpg",
-       "url": null
+       "url": "/_blob/4ab5969e3ba9be685cd63d7c818a2466"
       }
      ],
      "caption": ""
@@ -1065,7 +1048,7 @@
      "medios": [
       {
        "ruta": "contenido/media/2026-12-26/reel.mp4",
-       "url": null
+       "url": "/_blob/5217917bfab0d7e3c14e15b4d8ff314b"
       }
      ],
      "caption": "¿Practicás putt y te pasás la tarde buscando la bola? 🏌️\n\nPractico putt en el living... y me paso más tiempo buscando la bola debajo del sillón que pateando. Con la rampa de retorno, embocás... y la bola vuelve sola. Vos solo te preocupás por el putt. El swing se hace con calma.\n\nRampa de putt con retorno de bola · Diseño original de Max Perlov, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
@@ -1082,7 +1065,7 @@
      "medios": [
       {
        "ruta": "contenido/media/2026-12-26/historia-3.jpg",
-       "url": null
+       "url": "/_blob/24d1a634c801a209f78039b2488023a9"
       }
      ],
      "caption": ""
@@ -1099,7 +1082,7 @@
      "medios": [
       {
        "ruta": "contenido/media/2026-12-27/historia-1.jpg",
-       "url": null
+       "url": "/_blob/7a810f60b70b8fa2c4987c1b0b4e551e"
       }
      ],
      "caption": ""
@@ -1116,23 +1099,23 @@
      "medios": [
       {
        "ruta": "contenido/media/2026-12-27/post-1.jpg",
-       "url": null
+       "url": "/_blob/57604f52e99475fca63b115474b9e155"
       },
       {
        "ruta": "contenido/media/2026-12-27/post-2.jpg",
-       "url": null
+       "url": "/_blob/bbbb10099d71470d0ecda15e8a76d540"
       },
       {
        "ruta": "contenido/media/2026-12-27/post-3.jpg",
-       "url": null
+       "url": "/_blob/8b22e37f28a08192cdd626c583e31575"
       },
       {
        "ruta": "contenido/media/2026-12-27/post-4.jpg",
-       "url": null
+       "url": "/_blob/199dc8807f2a74cd71fa4ed7c0c78946"
       },
       {
        "ruta": "contenido/media/2026-12-27/post-5.jpg",
-       "url": null
+       "url": "/_blob/d33cf9f6626b13c0b9914f13a0d5ca1d"
       }
      ],
      "caption": "Domingo de pileta con la cancha lejos ☀️\nEste green flota de verdad: es un dosificador de cloro con hoyo y bandera. Ponés la pastilla, cerrás a rosca y lo dejás flotando mientras se disuelve de a poco. La pastilla no viene incluida.\nPedilo en tu combinación de colores por DM.\nDiseño original de thelightspd, con permiso.\n#pileta #veranoargentino #regalogolf #golfista\n#golf #golfargentina #impresion3d #golfcraft3d"
@@ -1149,7 +1132,7 @@
      "medios": [
       {
        "ruta": "contenido/media/2026-12-27/historia-2.jpg",
-       "url": null
+       "url": "/_blob/3f30a3e54602abe2f63d80c80526e654"
       }
      ],
      "caption": ""
@@ -1166,7 +1149,7 @@
      "medios": [
       {
        "ruta": "contenido/media/2026-12-27/reel.mp4",
-       "url": null
+       "url": "/_blob/420b46765e8e302da197b6270bbfe939"
       }
      ],
      "caption": "¿Un hoyo de golf en tu pileta? 🏌️\n\nEste verano no me alcanza con la cancha... así que puse un hoyo en la pileta. Es un flotador de cloro: le ponés la pastilla, le enroscás la bandera, y va clorando de a poco mientras flota. El swing se hace con calma.\n\nHoyo flotante con bandera para la pileta · Diseño original de thelightspd, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
@@ -1183,7 +1166,7 @@
      "medios": [
       {
        "ruta": "contenido/media/2026-12-27/historia-3.jpg",
-       "url": null
+       "url": "/_blob/b6fe54da9d27b64ed5b96189044ca084"
       }
      ],
      "caption": ""
@@ -1200,7 +1183,7 @@
      "medios": [
       {
        "ruta": "contenido/media/2026-12-28/historia-1.jpg",
-       "url": null
+       "url": "/_blob/7f8cffc16563e2302888c7d279368139"
       }
      ],
      "caption": ""
@@ -1217,23 +1200,23 @@
      "medios": [
       {
        "ruta": "contenido/media/2026-12-28/post-1.jpg",
-       "url": null
+       "url": "/_blob/0a47a6c3c1ec5a394964fc36b7af43f6"
       },
       {
        "ruta": "contenido/media/2026-12-28/post-2.jpg",
-       "url": null
+       "url": "/_blob/00d01a0d29e474eae7bc313805da4932"
       },
       {
        "ruta": "contenido/media/2026-12-28/post-3.jpg",
-       "url": null
+       "url": "/_blob/bef06d58b141d28b5dcd435b53686261"
       },
       {
        "ruta": "contenido/media/2026-12-28/post-4.jpg",
-       "url": null
+       "url": "/_blob/8b2c5e6d04150274e9b5fef429974bd7"
       },
       {
        "ruta": "contenido/media/2026-12-28/post-5.jpg",
-       "url": null
+       "url": "/_blob/f233674e68c6394c00183d9dbeba5dd8"
       }
      ],
      "caption": "Lunes en la oficina y la única birome que anda la tiene otro 🖊️\nEsta bolsa de golf de escritorio tiene 4 compartimentos, como los separadores de una bolsa de verdad: lápices, biromes, tijera y resaltadores, cada uno en su lugar.\nPedila en tu color 📩\nDiseño original de BUZZ3D, con permiso.\n#oficina #escritorio #regalogolf #portalapices\n#golf #golfargentina #impresion3d #golfcraft3d"
@@ -1250,7 +1233,7 @@
      "medios": [
       {
        "ruta": "contenido/media/2026-12-28/historia-2.jpg",
-       "url": null
+       "url": "/_blob/220ecc7bac2610b70920b7abe5ff4006"
       }
      ],
      "caption": ""
@@ -1267,7 +1250,7 @@
      "medios": [
       {
        "ruta": "contenido/media/2026-12-28/reel.mp4",
-       "url": null
+       "url": "/_blob/ae933c4bedc704339e0bca272bd063fb"
       }
      ],
      "caption": "¿Tu escritorio es un caos de biromes? 🏌️\n\nEn la oficina las biromes desaparecen. Por eso tengo el lapicero bolsa de golf: cuatro compartimentos, como los separadores de una bolsa de verdad. Cada lápiz en su lugar, como cada palo. El swing se hace con calma.\n\nLapicero bolsa de golf clásica · Diseño original de BUZZ3D, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
@@ -1284,7 +1267,7 @@
      "medios": [
       {
        "ruta": "contenido/media/2026-12-28/historia-3.jpg",
-       "url": null
+       "url": "/_blob/017d909425e0488db571407c0aef17b6"
       }
      ],
      "caption": ""
@@ -1301,7 +1284,7 @@
      "medios": [
       {
        "ruta": "contenido/media/2026-12-29/historia-1.jpg",
-       "url": null
+       "url": "/_blob/5db771b70064511f5113dbcc7797bcab"
       }
      ],
      "caption": ""
@@ -1318,23 +1301,23 @@
      "medios": [
       {
        "ruta": "contenido/media/2026-12-29/post-1.jpg",
-       "url": null
+       "url": "/_blob/ee4f2f810f2b4568dafd5f75ff4854b4"
       },
       {
        "ruta": "contenido/media/2026-12-29/post-2.jpg",
-       "url": null
+       "url": "/_blob/04ff5ddfc4f473b5b14001dc977f974a"
       },
       {
        "ruta": "contenido/media/2026-12-29/post-3.jpg",
-       "url": null
+       "url": "/_blob/7b4505927088caefb7b57867439f5be1"
       },
       {
        "ruta": "contenido/media/2026-12-29/post-4.jpg",
-       "url": null
+       "url": "/_blob/de9d88656caeba405ebf08725fc7acc5"
       },
       {
        "ruta": "contenido/media/2026-12-29/post-5.jpg",
-       "url": null
+       "url": "/_blob/a76e6c349ab8865ab6c7f234a667bb0b"
       }
      ],
      "caption": "La pelota más grande de tu colección no se pierde nunca 🌵\nMaceta con hoyuelos en toda la superficie y boca de 9 cm para una suculenta o un cactus chico. Queda bien en el escritorio, la repisa o el club house. No tiene agujero de drenaje, así que regá poco.\nElegí tu color por DM.\nDiseño original de Jake Bartlett, con permiso.\n#decoracion #suculentas #regalogolf #decogolf\n#golf #golfargentina #impresion3d #golfcraft3d"
@@ -1351,10 +1334,27 @@
      "medios": [
       {
        "ruta": "contenido/media/2026-12-29/historia-2.jpg",
-       "url": null
+       "url": "/_blob/fa6468bdccf20edca2132bfbd2d66647"
       }
      ],
      "caption": ""
+    },
+    {
+     "id": "2026-12-29-reel",
+     "fecha": "2026-12-29",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": "maceta-pelota-de-golf",
+     "nombre": "Maceta pelota de golf",
+     "estado": "pendiente",
+     "mascota": "carpi",
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-29/reel.mp4",
+       "url": "/_blob/e759382e24ecfb322eaf1559a05c6e04"
+      }
+     ],
+     "caption": "Una pelota que no se pierde nunca 🏌️\n\nPerdí tantas pelotas en el lago... que a esta la puse a trabajar de maceta. Tiene los hoyuelos de verdad, una suculenta adentro, y no se me va a ningún lado. El swing se hace con calma.\n\nMaceta pelota de golf · Diseño original de Jake Bartlett, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
     }
    ],
    "destacadas": [
@@ -3414,7 +3414,6 @@
  "medios_pedidos": [
   "contenido/grilla/2027-01-05.jpg",
   "contenido/media/destacadas/navidad.jpg",
-  "contenido/media/2026-12-23/historia-2.jpg",
   "contenido/media/2026-12-23/historia-3.jpg",
   "contenido/media/2026-12-24/historia-1.jpg",
   "contenido/media/2026-12-24/post-1.jpg",
