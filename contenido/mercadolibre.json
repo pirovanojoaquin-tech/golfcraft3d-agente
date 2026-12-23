@@ -179,6 +179,13 @@
         "link": "http://articulo.mercadolibre.com.ar/MLA-4128844830-guia-altura-tee-golf-regulador-drive-pack-x5-impreso-3d-verde-_JM",
         "precio": 13900,
         "ganancia": 6161
+      },
+      "reactivado": {
+        "pack": 5,
+        "item_id": "MLA4128844830",
+        "precio": 8900,
+        "fecha": "2026-12-23",
+        "motivo": "pedido de un cliente"
       }
     },
     "clip-de-gorra-para-tee": {
