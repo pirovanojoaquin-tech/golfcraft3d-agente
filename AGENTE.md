@@ -357,6 +357,26 @@ para conservar las que tiene: `db` con reglas de escritura solo para editores y 
    historias de producto** (regla del 18/12/2026). Revisá las imágenes con una hoja de contacto por día y la grilla,
    como un cliente. Commit + push.
 
+## Cuando llegan clientes: promoción paga (23/12/2026, pedido del dueño)
+
+El dueño promociona reels de Instagram (hasta USD 30 en total) y atiende él. El plan vivo está en la bóveda:
+`Negocio/Plan de lanzamiento con publicidad.md`. Mientras haya un anuncio prendido:
+
+- **La marca se ve viva:** nunca un día sin post, y las historias al día. Es lo primero que mira quien llega del anuncio.
+- **El `vigilador` corre en cada rutina** y ahora también controla la web (que abra y que se siga actualizando). Una
+  falla de la web, de los mensajes o de Mercado Libre va antes que cualquier contenido nuevo y se avisa enseguida.
+- **Precios quietos:** no se cambian precios, promos ni nombres de los productos promocionados sin avisarle al dueño.
+  Si igual cambian, el mismo día: `python -m agente.cotizador <pagina.html>` y volver a publicar "Respuestas para clientes".
+  Los lunes se corre siempre.
+- **Capacidad:** 2 impresoras, unas 40 h de impresión por día entre las dos, unas 3 h por producto en promedio. La cola y la fecha
+  prometida salen de la hoja Resumen de la planilla. Con más de un día de cola: proponerle al dueño pausar en
+  Mercado Libre los productos largos (ahí se prometen 24 h de despacho).
+- **Medir:** los lunes, anotar en la bóveda gasto, consultas y ventas de cada anuncio (hoja Publicidad). Manda el costo
+  por consulta y después las ventas, no los me gusta. El dinero que queda va al mejor.
+- **Lo que preguntan se arregla en la web:** si la misma duda aparece 3 veces, sumarla a la ficha y a las respuestas rápidas.
+- **No:** prometer una fecha sin mirar la cola, contestar por el dueño, dar contacto dentro de Mercado Libre, ni gastar
+  o prender un anuncio. Eso lo hace el dueño.
+
 ## Producto en uso y Carpi en todas las piezas (18/12/2026, pedido del dueño, OBLIGATORIO)
 
 > "Los productos no se ven en estado de uso, ni tampoco aparece Carpi. Carpi tiene que estar más presente hasta

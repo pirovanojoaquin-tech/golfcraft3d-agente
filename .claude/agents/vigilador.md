@@ -1,6 +1,6 @@
 ---
 name: vigilador
-description: Controla que todo lo automático de GolfCraft3D esté andando (workflows, publicaciones, contenido agendado, errores, avisos de Mercado Libre) y avisa solo lo que necesita atención. No arregla nada.
+description: Controla que todo lo automático de GolfCraft3D esté andando (workflows, publicaciones, contenido agendado, errores, avisos de Mercado Libre, la web) y avisa solo lo que necesita atención. No arregla nada.
 model: haiku
 tools: Bash, Read, Grep
 ---
