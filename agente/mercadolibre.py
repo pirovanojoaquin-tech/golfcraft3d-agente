@@ -1428,6 +1428,53 @@ def cotizar(paquete, precio, cat):
           f"(comisión {plata(comision(final, cat))})")
 
 
+def pedido(nombre, publicar_=False):
+    """Publicación única para un pedido a medida (pedidos/<nombre>/pedido.yaml). Sin `publicar_` solo la valida en ML.
+    No toca el catálogo: queda anotada aparte en el estado para no publicarla dos veces."""
+    estado, dir_ = cargar(), RAIZ / "pedidos" / nombre
+    ya = estado.get("pedidos", {}).get(nombre)
+    if ya:
+        print(f"PEDIDO {nombre}: ya está publicado ({ya['item_id']})")
+        return
+    d = yaml.safe_load((dir_ / "pedido.yaml").read_text(encoding="utf-8"))
+    sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
+    medidas, peso = d["paquete"].split(",")
+    largo, ancho, alto = medidas.split("x")
+    datos = {"BRAND": "GolfCraft3D", "MODEL": d["modelo"], "COLOR": d["color"], "MATERIAL": "Plástico",
+             "SELLER_PACKAGE_LENGTH": f"{largo} cm", "SELLER_PACKAGE_WIDTH": f"{ancho} cm",
+             "SELLER_PACKAGE_HEIGHT": f"{alto} cm", "SELLER_PACKAGE_WEIGHT": f"{peso} g"}
+    atributos = {a["id"]: a for a in api("GET", f"/categories/{d['categoria']}/attributes", auth=False)}
+    item = {
+        "family_name": d["titulo"], "category_id": d["categoria"], "price": d["precio"], "currency_id": "ARS",
+        "available_quantity": d["stock"], "buying_mode": "buy_it_now", "condition": "new",
+        "listing_type_id": CFG["tipo_publicacion"],
+        "sale_terms": [{"id": "MANUFACTURING_TIME", "value_name": f"{d['dias']} días"}],
+        "shipping": {"mode": "me2", "local_pick_up": False, "free_shipping": d["precio"] >= CFG["umbral_envio_gratis"]},
+        "pictures": [{"source": f"https://raw.githubusercontent.com/{REPO}/{sha}/pedidos/{nombre}/{x.name}"}
+                     for x in sorted(dir_.glob("[0-9]*.jpg"))],
+        "attributes": [{"id": k, "value_name": v} for k, v in datos.items()] + [{"id": "EMPTY_GTIN_REASON", "value_id": GTIN_SIN_CODIGO}],
+    }
+    item["attributes"] += atributos_principales({"nombre": d["modelo"], "colores": [d["color"].lower()], "gramos": int(peso)},
+                                                1, atributos, {a["id"] for a in item["attributes"]})
+    try:
+        for aviso in validar(item):
+            print(f"PEDIDO aviso de ML: {aviso}")
+    except ErrorML as e:
+        raise SystemExit(f"PEDIDO {nombre}: ML no lo acepta: {str(e)[:900]}")
+    com = comision(d["precio"], d["categoria"])
+    print(f"PEDIDO {nombre}: ML lo acepta. {plata(d['precio'])}, comisión {plata(com)}, fotos {len(item['pictures'])}")
+    if not publicar_:
+        return
+    nuevo = api("POST", "/items", json=item)
+    estado.setdefault("pedidos", {})[nombre] = {"item_id": nuevo["id"], "link": nuevo.get("permalink", "")}
+    guardar(estado)
+    api("POST", f"/items/{nuevo['id']}/description", json={"plain_text": d["descripcion"]})
+    it = api("GET", f"/items/{nuevo['id']}")
+    sh = it.get("shipping") or {}
+    print(f"PEDIDO PUBLICADO {it['id']} [{it.get('status')} {it.get('sub_status')}] {it.get('title')} ${it.get('price')} "
+          f"stock={it.get('available_quantity')} envío={sh.get('mode')} gratis={sh.get('free_shipping')} {it.get('permalink')}")
+
+
 def cambiar_categoria(slug, nueva):
     """Pasa el aviso de un producto a otra categoría y le pide Mercado Envíos (el mismo aviso: no crea ni cierra
     ninguno). Si ML no acepta el cambio, queda todo como estaba."""
@@ -1553,7 +1600,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     for c in ("pendientes", "aprobaciones", "revisar", "link", "diagnostico", "titulos", "reporte", "calidad", "mejorar_calidad", "mayoristas_todos", "moderaciones", "probar_categorias", "envios", "preguntas", "avisos", "notificaciones"):
         sub.add_parser(c)
-    for c in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada", "fotos", "pausar"):
+    for c in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada", "fotos", "pausar", "pedido_probar", "pedido_publicar"):
         sub.add_parser(c).add_argument("slug")
     sub.add_parser("republicar").add_argument("slugs", nargs="+")
     sub.add_parser("activar_envios").add_argument("slugs", nargs="+")
@@ -1593,6 +1640,8 @@ def main():
                 print(f"{slug}: {e}")
     elif a.cmd in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada", "fotos", "pausar"):
         globals()[a.cmd](a.slug)
+    elif a.cmd in ("pedido_probar", "pedido_publicar"):
+        pedido(a.slug, a.cmd == "pedido_publicar")
     elif a.cmd == "republicar":
         for slug in a.slugs:  # de a uno: si el primero falla, no se toca ninguno de los siguientes
             republicar(slug)
