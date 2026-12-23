@@ -1317,6 +1317,21 @@ def diagnostico():
         print("  atributos:", [(a["id"], a.get("value_name")) for a in it.get("attributes") or []])
 
 
+def envios():
+    """Solo lectura: qué avisos a la venta no tienen Mercado Envíos (al comprador le sale "coordinar con el vendedor")."""
+    con = 0
+    for slug, p in cargar()["productos"].items():
+        for item_id in [i for i in (p.get("item_id"), (p.get("entrada") or {}).get("item_id")) if i]:
+            it = api("GET", f"/items/{item_id}")
+            sh = it.get("shipping") or {}
+            if sh.get("mode") == "me2":
+                con += 1
+                continue
+            print(f"SIN MERCADO ENVÍOS: {slug} {item_id} [{it.get('status')}] {it.get('category_id')} ${it.get('price')} "
+                  f"| {sh.get('mode')} retiro={sh.get('local_pick_up')} {sh.get('tags')}")
+    print(f"con Mercado Envíos: {con}")
+
+
 def moderaciones():
     """Por qué están frenados los avisos que no están activos (solo lee). Prueba las rutas de moderación de ML y
     muestra estado, categoría, atributos y la categoría que sugiere ML hoy, para compararlas."""
@@ -1383,7 +1398,7 @@ def probar_categorias():
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for c in ("pendientes", "aprobaciones", "revisar", "link", "diagnostico", "titulos", "reporte", "calidad", "mejorar_calidad", "mayoristas_todos", "moderaciones", "probar_categorias"):
+    for c in ("pendientes", "aprobaciones", "revisar", "link", "diagnostico", "titulos", "reporte", "calidad", "mejorar_calidad", "mayoristas_todos", "moderaciones", "probar_categorias", "envios"):
         sub.add_parser(c)
     for c in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada", "fotos", "pausar"):
         sub.add_parser(c).add_argument("slug")
@@ -1408,7 +1423,7 @@ def main():
     elif a.cmd == "diagnostico":
         diagnostico()
     elif a.cmd in ("pendientes", "aprobaciones", "revisar", "titulos", "reporte", "calidad", "mejorar_calidad",
-                   "mayoristas_todos", "moderaciones", "probar_categorias"):
+                   "mayoristas_todos", "moderaciones", "probar_categorias", "envios"):
         globals()[a.cmd]()
     elif a.cmd == "entrada" and a.slug == "todos":
         for slug in [s for s, p in cargar()["productos"].items() if p.get("estado") == "publicado"]:
