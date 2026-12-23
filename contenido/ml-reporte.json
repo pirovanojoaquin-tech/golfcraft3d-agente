@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-12-21",
+  "fecha": "2026-12-23",
   "avisos": [
     {
       "producto": "guia-de-agarre-para-el-palo",
@@ -20,26 +20,6 @@
       "vendidos": 0,
       "visitas_7d": 0,
       "preguntas": 0
-    },
-    {
-      "producto": "regulador-de-altura-de-tee",
-      "pack": "x10",
-      "item_id": "MLA4123281394",
-      "estado_ml": "active",
-      "precio": 16800,
-      "vendidos": 0,
-      "visitas_7d": 0,
-      "preguntas": 0
-    },
-    {
-      "producto": "regulador-de-altura-de-tee",
-      "pack": "x5",
-      "item_id": "MLA4128844830",
-      "estado_ml": "active",
-      "precio": 8900,
-      "vendidos": 0,
-      "visitas_7d": 2,
-      "preguntas": 1
     },
     {
       "producto": "clip-de-gorra-para-tee",
@@ -114,9 +94,9 @@
     {
       "producto": "entrenador-de-alineacion-zwing",
       "pack": "x1",
-      "item_id": "MLA4139817578",
-      "estado_ml": "under_review",
-      "precio": 73000,
+      "item_id": "MLA2423206971",
+      "estado_ml": "active",
+      "precio": 84200,
       "vendidos": 0,
       "visitas_7d": 0,
       "preguntas": 0
@@ -158,15 +138,15 @@
       "estado_ml": "active",
       "precio": 8200,
       "vendidos": 0,
-      "visitas_7d": 1,
-      "preguntas": 0
+      "visitas_7d": 4,
+      "preguntas": 2
     },
     {
       "producto": "soporte-de-plano-de-swing",
       "pack": "x2",
-      "item_id": "MLA2274894393",
-      "estado_ml": "under_review",
-      "precio": 16200,
+      "item_id": "MLA2423292907",
+      "estado_ml": "active",
+      "precio": 25200,
       "vendidos": 0,
       "visitas_7d": 0,
       "preguntas": 0
@@ -174,19 +154,19 @@
     {
       "producto": "soporte-de-plano-de-swing",
       "pack": "x1",
-      "item_id": "MLA4178264356",
-      "estado_ml": "under_review",
-      "precio": 8100,
+      "item_id": "MLA2423191309",
+      "estado_ml": "active",
+      "precio": 12600,
       "vendidos": 0,
-      "visitas_7d": 1,
+      "visitas_7d": 0,
       "preguntas": 0
     },
     {
       "producto": "anillo-de-precision-para-el-putt",
       "pack": "x2",
-      "item_id": "MLA2268444869",
-      "estado_ml": "under_review",
-      "precio": 12900,
+      "item_id": "MLA2423242779",
+      "estado_ml": "active",
+      "precio": 20200,
       "vendidos": 0,
       "visitas_7d": 0,
       "preguntas": 0
@@ -194,9 +174,9 @@
     {
       "producto": "anillo-de-precision-para-el-putt",
       "pack": "x1",
-      "item_id": "MLA2268431899",
-      "estado_ml": "under_review",
-      "precio": 6500,
+      "item_id": "MLA2423292935",
+      "estado_ml": "active",
+      "precio": 10100,
       "vendidos": 0,
       "visitas_7d": 0,
       "preguntas": 0
@@ -204,19 +184,19 @@
     {
       "producto": "union-en-t-para-varillas-de-alineacion",
       "pack": "x3",
-      "item_id": "MLA2274498207",
-      "estado_ml": "under_review",
-      "precio": 16000,
+      "item_id": "MLA2423141379",
+      "estado_ml": "active",
+      "precio": 22400,
       "vendidos": 0,
       "visitas_7d": 0,
       "preguntas": 0
     },
     {
       "producto": "union-en-t-para-varillas-de-alineacion",
-      "pack": "x2",
-      "item_id": "MLA4178264458",
-      "estado_ml": "under_review",
-      "precio": 11200,
+      "pack": "x1",
+      "item_id": "MLA2423204187",
+      "estado_ml": "active",
+      "precio": 7900,
       "vendidos": 0,
       "visitas_7d": 0,
       "preguntas": 0
@@ -264,19 +244,19 @@
     {
       "producto": "arreglapiques-con-marcador",
       "pack": "x10",
-      "item_id": "MLA4206051028",
-      "estado_ml": "under_review",
-      "precio": 13900,
+      "item_id": "MLA2423242735",
+      "estado_ml": "active",
+      "precio": 21500,
       "vendidos": 0,
-      "visitas_7d": 1,
+      "visitas_7d": 0,
       "preguntas": 0
     },
     {
       "producto": "arreglapiques-con-marcador",
-      "pack": "x5",
-      "item_id": "MLA2295703885",
-      "estado_ml": "under_review",
-      "precio": 7200,
+      "pack": "x3",
+      "item_id": "MLA2423242741",
+      "estado_ml": "active",
+      "precio": 7300,
       "vendidos": 0,
       "visitas_7d": 0,
       "preguntas": 0
@@ -328,7 +308,7 @@
       "estado_ml": "active",
       "precio": 12800,
       "vendidos": 0,
-      "visitas_7d": 2,
+      "visitas_7d": 3,
       "preguntas": 0
     },
     {
@@ -338,7 +318,7 @@
       "estado_ml": "active",
       "precio": 15500,
       "vendidos": 0,
-      "visitas_7d": 0,
+      "visitas_7d": 1,
       "preguntas": 0
     },
     {
@@ -368,7 +348,7 @@
       "estado_ml": "active",
       "precio": 12900,
       "vendidos": 0,
-      "visitas_7d": 0,
+      "visitas_7d": 1,
       "preguntas": 0
     },
     {
@@ -408,7 +388,7 @@
       "estado_ml": "active",
       "precio": 14000,
       "vendidos": 0,
-      "visitas_7d": 0,
+      "visitas_7d": 1,
       "preguntas": 0
     },
     {
@@ -418,8 +398,8 @@
       "estado_ml": "active",
       "precio": 15400,
       "vendidos": 0,
-      "visitas_7d": 0,
-      "preguntas": 0
+      "visitas_7d": 1,
+      "preguntas": 1
     },
     {
       "producto": "dispensador-de-pelotas-para-practicar-putt",
@@ -438,13 +418,343 @@
       "estado_ml": "active",
       "precio": 63400,
       "vendidos": 0,
-      "visitas_7d": 0,
+      "visitas_7d": 1,
       "preguntas": 0
     },
     {
       "producto": "marcadores-de-bola-navidenos-x4",
       "pack": "x1",
       "item_id": "MLA2422017449",
+      "estado_ml": "active",
+      "precio": 14000,
+      "vendidos": 0,
+      "visitas_7d": 1,
+      "preguntas": 0
+    },
+    {
+      "producto": "herramienta-de-golf-5-en-1",
+      "pack": "x1",
+      "item_id": "MLA4365241480",
+      "estado_ml": "active",
+      "precio": 14000,
+      "vendidos": 0,
+      "visitas_7d": 0,
+      "preguntas": 0
+    },
+    {
+      "producto": "puertas-de-putt-x3",
+      "pack": "x1",
+      "item_id": "MLA4365280548",
+      "estado_ml": "active",
+      "precio": 14000,
+      "vendidos": 0,
+      "visitas_7d": 0,
+      "preguntas": 0
+    },
+    {
+      "producto": "capsula-roscada-para-tees",
+      "pack": "x1",
+      "item_id": "MLA4365288594",
+      "estado_ml": "active",
+      "precio": 25200,
+      "vendidos": 0,
+      "visitas_7d": 1,
+      "preguntas": 0
+    },
+    {
+      "producto": "escultura-de-golfista",
+      "pack": "x1",
+      "item_id": "MLA4365366792",
+      "estado_ml": "active",
+      "precio": 16200,
+      "vendidos": 0,
+      "visitas_7d": 0,
+      "preguntas": 0
+    },
+    {
+      "producto": "hoyo-de-putt-con-aro",
+      "pack": "x1",
+      "item_id": "MLA4365289910",
+      "estado_ml": "active",
+      "precio": 14200,
+      "vendidos": 0,
+      "visitas_7d": 1,
+      "preguntas": 0
+    },
+    {
+      "producto": "posavasos-de-golf-x4",
+      "pack": "x1",
+      "item_id": "MLA4365251028",
+      "estado_ml": "active",
+      "precio": 22600,
+      "vendidos": 0,
+      "visitas_7d": 1,
+      "preguntas": 0
+    },
+    {
+      "producto": "soporte-para-guante-con-forma-de-mano",
+      "pack": "x1",
+      "item_id": "MLA2424624553",
+      "estado_ml": "active",
+      "precio": 14000,
+      "vendidos": 0,
+      "visitas_7d": 0,
+      "preguntas": 0
+    },
+    {
+      "producto": "base-de-tee-para-pasto-sintetico-x3",
+      "pack": "x1",
+      "item_id": "MLA2424637703",
+      "estado_ml": "active",
+      "precio": 14000,
+      "vendidos": 0,
+      "visitas_7d": 0,
+      "preguntas": 0
+    },
+    {
+      "producto": "rampa-de-velocidad-para-putt",
+      "pack": "x1",
+      "item_id": "MLA2424626091",
+      "estado_ml": "active",
+      "precio": 14000,
+      "vendidos": 0,
+      "visitas_7d": 0,
+      "preguntas": 0
+    },
+    {
+      "producto": "hoyo-de-putt-con-banderin",
+      "pack": "x1",
+      "item_id": "MLA2424600529",
+      "estado_ml": "active",
+      "precio": 28200,
+      "vendidos": 0,
+      "visitas_7d": 0,
+      "preguntas": 0
+    },
+    {
+      "producto": "contador-de-golpes-de-bolsillo",
+      "pack": "x1",
+      "item_id": "MLA2424665503",
+      "estado_ml": "active",
+      "precio": 14000,
+      "vendidos": 0,
+      "visitas_7d": 1,
+      "preguntas": 0
+    },
+    {
+      "producto": "marcador-de-gorra-con-contador",
+      "pack": "x1",
+      "item_id": "MLA2424600993",
+      "estado_ml": "active",
+      "precio": 14000,
+      "vendidos": 0,
+      "visitas_7d": 1,
+      "preguntas": 0
+    },
+    {
+      "producto": "hoyo-de-practica-con-bandera",
+      "pack": "x1",
+      "item_id": "MLA2424627035",
+      "estado_ml": "active",
+      "precio": 55400,
+      "vendidos": 0,
+      "visitas_7d": 0,
+      "preguntas": 0
+    },
+    {
+      "producto": "cesto-pelota-de-golf",
+      "pack": "x1",
+      "item_id": "MLA2424683355",
+      "estado_ml": "active",
+      "precio": 32800,
+      "vendidos": 0,
+      "visitas_7d": 0,
+      "preguntas": 0
+    },
+    {
+      "producto": "cesto-pelota-de-golf-grande",
+      "pack": "x1",
+      "item_id": "MLA2424640233",
+      "estado_ml": "active",
+      "precio": 110400,
+      "vendidos": 0,
+      "visitas_7d": 1,
+      "preguntas": 0
+    },
+    {
+      "producto": "portautiles-pelota-de-golf",
+      "pack": "x1",
+      "item_id": "MLA2424670825",
+      "estado_ml": "active",
+      "precio": 29400,
+      "vendidos": 0,
+      "visitas_7d": 0,
+      "preguntas": 0
+    },
+    {
+      "producto": "portautiles-bolsa-de-golf-grande",
+      "pack": "x1",
+      "item_id": "MLA2424658167",
+      "estado_ml": "active",
+      "precio": 42200,
+      "vendidos": 0,
+      "visitas_7d": 0,
+      "preguntas": 0
+    },
+    {
+      "producto": "portalapices-pelota-con-agujeros",
+      "pack": "x1",
+      "item_id": "MLA2424684025",
+      "estado_ml": "active",
+      "precio": 37000,
+      "vendidos": 0,
+      "visitas_7d": 0,
+      "preguntas": 0
+    },
+    {
+      "producto": "cartel-golf",
+      "pack": "x1",
+      "item_id": "MLA2424667281",
+      "estado_ml": "active",
+      "precio": 18800,
+      "vendidos": 0,
+      "visitas_7d": 0,
+      "preguntas": 0
+    },
+    {
+      "producto": "hoyo-de-putt-con-rampa-y-flecha",
+      "pack": "x1",
+      "item_id": "MLA2424602575",
+      "estado_ml": "active",
+      "precio": 19800,
+      "vendidos": 0,
+      "visitas_7d": 0,
+      "preguntas": 0
+    },
+    {
+      "producto": "pelota-de-golf-articulada",
+      "pack": "x1",
+      "item_id": "MLA2424632665",
+      "estado_ml": "active",
+      "precio": 14000,
+      "vendidos": 0,
+      "visitas_7d": 1,
+      "preguntas": 0
+    },
+    {
+      "producto": "portatees-colgante",
+      "pack": "x1",
+      "item_id": "MLA2424641663",
+      "estado_ml": "active",
+      "precio": 14000,
+      "vendidos": 0,
+      "visitas_7d": 0,
+      "preguntas": 0
+    },
+    {
+      "producto": "portatees-con-argolla",
+      "pack": "x1",
+      "item_id": "MLA2424655165",
+      "estado_ml": "active",
+      "precio": 14000,
+      "vendidos": 0,
+      "visitas_7d": 2,
+      "preguntas": 0
+    },
+    {
+      "producto": "tee-calado-para-alfombra-x3",
+      "pack": "x1",
+      "item_id": "MLA2424694021",
+      "estado_ml": "active",
+      "precio": 14000,
+      "vendidos": 0,
+      "visitas_7d": 0,
+      "preguntas": 0
+    },
+    {
+      "producto": "marcadores-de-green-x5",
+      "pack": "x1",
+      "item_id": "MLA2424681361",
+      "estado_ml": "active",
+      "precio": 14000,
+      "vendidos": 0,
+      "visitas_7d": 1,
+      "preguntas": 0
+    },
+    {
+      "producto": "tees-de-aletas-x10",
+      "pack": "x1",
+      "item_id": "MLA2424668845",
+      "estado_ml": "active",
+      "precio": 14000,
+      "vendidos": 0,
+      "visitas_7d": 0,
+      "preguntas": 0
+    },
+    {
+      "producto": "varillas-de-alineacion-desmontables",
+      "pack": "x1",
+      "item_id": "MLA2424694885",
+      "estado_ml": "active",
+      "precio": 14000,
+      "vendidos": 0,
+      "visitas_7d": 0,
+      "preguntas": 0
+    },
+    {
+      "producto": "varillas-de-alineacion-hexagonales",
+      "pack": "x1",
+      "item_id": "MLA2424708151",
+      "estado_ml": "active",
+      "precio": 14000,
+      "vendidos": 0,
+      "visitas_7d": 0,
+      "preguntas": 0
+    },
+    {
+      "producto": "bandera-de-golf-para-el-jardin",
+      "pack": "x1",
+      "item_id": "MLA2424630747",
+      "estado_ml": "active",
+      "precio": 34800,
+      "vendidos": 0,
+      "visitas_7d": 0,
+      "preguntas": 0
+    },
+    {
+      "producto": "anotador-de-golpes-9-hoyos",
+      "pack": "x1",
+      "item_id": "MLA2424695623",
+      "estado_ml": "active",
+      "precio": 14800,
+      "vendidos": 0,
+      "visitas_7d": 1,
+      "preguntas": 0
+    },
+    {
+      "producto": "valija-para-6-pelotas-de-golf",
+      "pack": "x1",
+      "item_id": "MLA2424643969",
+      "estado_ml": "active",
+      "precio": 43400,
+      "vendidos": 0,
+      "visitas_7d": 0,
+      "preguntas": 0
+    },
+    {
+      "producto": "guia-de-salida-para-putt",
+      "pack": "x1",
+      "item_id": "MLA2424683087",
+      "estado_ml": "active",
+      "precio": 32200,
+      "vendidos": 0,
+      "visitas_7d": 0,
+      "preguntas": 0
+    },
+    {
+      "producto": "gorro-de-papa-noel-para-tu-pelota-de-golf",
+      "pack": "x1",
+      "item_id": "MLA2427038625",
       "estado_ml": "active",
       "precio": 14000,
       "vendidos": 0,
