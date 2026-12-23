@@ -1332,6 +1332,39 @@ def envios():
     print(f"con Mercado Envíos: {con}")
 
 
+def cambiar_categoria(slug, nueva):
+    """Pasa el aviso de un producto a otra categoría y le pide Mercado Envíos (el mismo aviso: no crea ni cierra
+    ninguno). Si ML no acepta el cambio, queda todo como estaba."""
+    estado = cargar()
+    p = estado["productos"][slug]
+    item_id = p["item_id"]
+
+    def ver(momento):
+        it = api("GET", f"/items/{item_id}")
+        sh = it.get("shipping") or {}
+        print(f"CATEGORÍA {momento}: {item_id} [{it.get('status')} {it.get('sub_status')}] {it.get('category_id')} "
+              f"${it.get('price')} envío={sh.get('mode')} gratis={sh.get('free_shipping')} variantes={len(it.get('variations') or [])}")
+        return it
+
+    antes = ver("antes")
+    try:
+        api("PUT", f"/items/{item_id}", json={"category_id": nueva})
+    except ErrorML as e:
+        print(f"CATEGORÍA: ML no aceptó el cambio: {str(e)[:700]}")
+    it = ver("después del cambio")
+    if it.get("category_id") != nueva:
+        return
+    p["categoria"], p["categoria_nombre"] = nueva, categoria({"ml_categoria": nueva})[1]
+    guardar(estado)
+    if (it.get("shipping") or {}).get("mode") != "me2":
+        try:
+            api("PUT", f"/items/{item_id}", json={"shipping": {
+                "mode": "me2", "local_pick_up": False, "free_shipping": antes["price"] >= CFG["umbral_envio_gratis"]}})
+        except ErrorML as e:
+            print(f"CATEGORÍA: ML no aceptó el envío: {str(e)[:700]}")
+        ver("final")
+
+
 def activar_envios(slugs):
     """Pide a ML que active Mercado Envíos en los avisos de esos productos que no lo tienen (OK del dueño 23/12/2026).
     No toca los que van a convenir a propósito ni los pausados."""
@@ -1428,6 +1461,9 @@ def main():
         sub.add_parser(c).add_argument("slug")
     sub.add_parser("republicar").add_argument("slugs", nargs="+")
     sub.add_parser("activar_envios").add_argument("slugs", nargs="+")
+    cc = sub.add_parser("cambiar_categoria")
+    cc.add_argument("slug")
+    cc.add_argument("nueva")
     r_ = sub.add_parser("reactivar")
     r_.add_argument("slug")
     r_.add_argument("pack", type=int)
@@ -1461,6 +1497,8 @@ def main():
     elif a.cmd == "republicar":
         for slug in a.slugs:  # de a uno: si el primero falla, no se toca ninguno de los siguientes
             republicar(slug)
+    elif a.cmd == "cambiar_categoria":
+        cambiar_categoria(a.slug, a.nueva)
     elif a.cmd == "activar_envios":
         activar_envios(a.slugs)
     elif a.cmd == "reactivar":
