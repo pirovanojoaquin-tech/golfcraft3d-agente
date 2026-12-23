@@ -18,6 +18,7 @@ IMPORTANTE: el repo es público. Nada de datos de compradores (nombres, direccio
 los logs ni se guarda en el repo: van solo a la planilla privada de Drive y a Telegram.
 """
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -62,6 +63,28 @@ def guardar(estado):
     ESTADO.write_text(json.dumps(estado, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+# ---------- avisos por Telegram ya mandados ----------
+# Antes "ya avisé" lo decía la planilla de Google. Si la planilla fallaba, la revisión de cada hora se callaba y una
+# pregunta quedó 2 días sin respuesta (23/12/2026). Ahora la memoria está acá, con el número resumido (repo público).
+
+def _clave_aviso(tipo, numero):
+    return hashlib.sha256(f"{tipo}:{numero}".encode()).hexdigest()[:14]
+
+
+def avisado(tipo, numero):
+    """{"ts": último aviso, "n": cuántos} o None si nunca se avisó."""
+    return (cargar().get("avisados") or {}).get(_clave_aviso(tipo, numero))
+
+
+def marcar_avisado(tipo, numero):
+    estado = cargar()
+    lista = estado.setdefault("avisados", {})
+    clave = _clave_aviso(tipo, numero)
+    lista[clave] = {"ts": int(time.time()), "n": (lista.get(clave) or {}).get("n", 0) + 1}
+    estado["avisados"] = dict(sorted(lista.items(), key=lambda x: -x[1]["ts"])[:300])
+    guardar(estado)
+
+
 def _git(*args, check=True):
     return subprocess.run(["git", *args], capture_output=True, text=True, check=check).stdout
 
@@ -94,6 +117,10 @@ def subir(mensaje, rutas=()):
                 suyo["productos"].pop(s, None)
         if mio.get("user_id") != base.get("user_id"):
             suyo["user_id"] = mio.get("user_id")
+        for clave, v in (mio.get("avisados") or {}).items():  # se suman los avisos de las dos corridas
+            otro = suyo.setdefault("avisados", {}).get(clave)
+            if not otro or otro["ts"] < v["ts"]:
+                suyo["avisados"][clave] = v
         suyo["siguiente"] = max(suyo.get("siguiente", 1), mio.get("siguiente", 1))
         _git("reset", "-q", "--mixed", "origin/main")
         novedades.fusionar("origin/main")  # no pisar las novedades que anotaron otros workflows
@@ -1072,7 +1099,17 @@ def slug_de_item(estado, item_id):
     return next((s for s, p in estado["productos"].items() if p.get("item_id") == item_id), None)
 
 
-def procesar_orden(orden_id, avisar_nueva=True):
+def pack_de_item(estado, item_id):
+    """(slug, unidades por pack) de un aviso, sea el principal o el pack de entrada."""
+    for s, p in estado["productos"].items():
+        if p.get("item_id") == item_id:
+            return s, p.get("pack") or 1
+        if (p.get("entrada") or {}).get("item_id") == item_id:
+            return s, p["entrada"].get("pack") or 1
+    return None, 1
+
+
+def procesar_orden(orden_id):
     estado = cargar()
     o = api("GET", f"/orders/{orden_id}")
     if o.get("status") not in ("paid", "confirmed"):
@@ -1082,11 +1119,10 @@ def procesar_orden(orden_id, avisar_nueva=True):
     lineas, productos, colores = [], [], []
     comision_total = filamento = 0
     for it in o.get("order_items", []):
-        slug = slug_de_item(estado, it["item"]["id"])
-        p = estado["productos"].get(slug, {})
+        slug, pack = pack_de_item(estado, it["item"]["id"])
         color = ", ".join(v.get("value_name", "") for v in it["item"].get("variation_attributes", [])
                           if v.get("id") == "COLOR") or "a confirmar por mensaje"
-        unidades = it["quantity"] * p.get("pack", 1)
+        unidades = it["quantity"] * pack
         comision_total += (it.get("sale_fee") or 0) * it["quantity"]
         if slug:
             filamento += costo_filamento(info_producto(slug)) * unidades
@@ -1094,35 +1130,50 @@ def procesar_orden(orden_id, avisar_nueva=True):
         colores.append(color)
         lineas.append(f"• {it['item']['title']} · {it['quantity']} × pack = <b>{unidades} unidades</b> · Color: <b>{color}</b>")
     ganancia = o["total_amount"] - comision_total - filamento
-    nueva = planilla("Ventas", o["id"], {
+    planilla("Ventas", o["id"], {
         "Orden": o["id"], "Fecha": fecha.strftime("%Y-%m-%d %H:%M"), "Producto": " + ".join(productos),
         "Unidades": sum(it["quantity"] for it in o.get("order_items", [])), "Color": " / ".join(colores),
         "Cobrado": o["total_amount"], "Comisión ML": round(comision_total), "Ganancia aprox.": round(ganancia),
         "Comprador": (o.get("buyer") or {}).get("nickname", ""), "Despachar antes de": limite.strftime("%Y-%m-%d"),
         "Estado": o["status"]})
-    if nueva or (nueva is None and avisar_nueva):
+    if not avisado("orden", o["id"]):
         telegram.enviar("🛒 <b>¡Venta en Mercado Libre!</b>\n" + "\n".join(lineas) +
                         f"\nCobrado: {plata(o['total_amount'])} · te quedan aprox. {plata(ganancia)}\n\n"
                         f"<b>Imprimí y despachá antes del {limite.strftime('%d/%m')}</b>.\n"
                         "La etiqueta está en la app de Mercado Libre > Ventas.")
         # al resumen va solo el producto (nada del comprador: el repo es público)
         novedades.anotar("venta", "Venta en ML: " + " + ".join(productos), ya_avisado=True)
+        marcar_avisado("orden", o["id"])
     print("orden procesada")
 
 
-def procesar_pregunta(pregunta_id, avisar_nueva=True):
+def toca_recordar(previo, ahora=None):
+    """Una pregunta sin responder se recuerda a las 3 horas y después cada 12, de 8 a 22 h."""
+    ahora = ahora or datetime.now(ARG)
+    horas = (ahora.timestamp() - previo["ts"]) / 3600
+    return 8 <= ahora.hour < 22 and horas >= (3 if previo["n"] == 1 else 12)
+
+
+def procesar_pregunta(pregunta_id):
     q = api("GET", f"/questions/{pregunta_id}")
     if q.get("status") != "UNANSWERED":
         return
     item = api("GET", f"/items/{q['item_id']}")
-    nueva = planilla("Preguntas", q["id"], {"Id": q["id"], "Fecha": q.get("date_created", "")[:16].replace("T", " "),
+    planilla("Preguntas", q["id"], {"Id": q["id"], "Fecha": q.get("date_created", "")[:16].replace("T", " "),
                                            "Producto": item.get("title", ""), "Pregunta": q.get("text", ""),
                                            "Estado": "sin responder"})
-    if nueva or (nueva is None and avisar_nueva):
+    previo = avisado("pregunta", q["id"])
+    if not previo:
         telegram.enviar(f"❓ <b>Pregunta en Mercado Libre</b> sobre <i>{item.get('title', '')}</i>:\n"
                         f"«{q.get('text', '')}»\n\nRespondela desde la app de Mercado Libre > Preguntas "
                         "(responder rápido mejora tu reputación).")
         novedades.anotar("pregunta", f"Pregunta en ML sobre {item.get('title', '')}", ya_avisado=True)
+        marcar_avisado("pregunta", q["id"])
+    elif toca_recordar(previo):
+        telegram.enviar(f"⏰ <b>Sigue sin responder en Mercado Libre</b> · <i>{item.get('title', '')}</i>:\n"
+                        f"«{q.get('text', '')}»\n\nApp de Mercado Libre > Preguntas. Si querés, pasame la captura y te "
+                        "armo la respuesta.")
+        marcar_avisado("pregunta", q["id"])
     print("pregunta procesada")
 
 
@@ -1170,11 +1221,11 @@ def revisar():
     ordenes = api("GET", "/orders/search", params={"seller": estado["user_id"], "order.status": "paid",
                                                    "order.date_created.from": desde, "sort": "date_desc"})
     for o in ordenes.get("results", []):
-        procesar_orden(o["id"], avisar_nueva=False)
+        procesar_orden(o["id"])
     preguntas = api("GET", "/questions/search", params={"seller_id": estado["user_id"], "status": "UNANSWERED",
                                                          "api_version": 4})
     for q in preguntas.get("questions", []):
-        procesar_pregunta(q["id"], avisar_nueva=False)
+        procesar_pregunta(q["id"])
     for p in estado["productos"].values():
         if p.get("item_id"):
             procesar_aviso(p["item_id"])
