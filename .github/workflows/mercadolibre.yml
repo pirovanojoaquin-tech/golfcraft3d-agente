@@ -17,7 +17,7 @@ on:
   workflow_dispatch:
     inputs:
       accion:
-        description: "proponer | publicar | rechazar | evento | revisar | autorizar | link | diagnostico | calidad | titulos | entrada | reporte | fotos | pausar | reactivar | activar_envios | cambiar_categoria | republicar | moderaciones | probar_categorias | envios | cotizar | notificaciones (solo lectura) | avisos"
+        description: "proponer | publicar | rechazar | evento | revisar | autorizar | link | diagnostico | calidad | titulos | entrada | reporte | fotos | pausar | reactivar | activar_envios | cambiar_categoria | republicar | moderaciones | probar_categorias | envios | preguntas | cotizar | notificaciones (solo lectura) | avisos"
         required: true
         default: revisar
       producto:
@@ -132,7 +132,7 @@ jobs:
         run: python -m agente.mercadolibre "$ACCION"
 
       - name: Diagnóstico
-        if: env.ACCION == 'diagnostico' || env.ACCION == 'moderaciones' || env.ACCION == 'probar_categorias' || env.ACCION == 'envios' || env.ACCION == 'notificaciones'
+        if: env.ACCION == 'diagnostico' || env.ACCION == 'moderaciones' || env.ACCION == 'probar_categorias' || env.ACCION == 'envios' || env.ACCION == 'preguntas' || env.ACCION == 'notificaciones'
         run: python -m agente.mercadolibre "$ACCION"
 
       - name: Cotizar un pedido (paquete, precio y categoría en "producto")

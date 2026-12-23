@@ -1397,6 +1397,19 @@ def envios():
     print(f"con Mercado Envíos: {con}")
 
 
+def preguntas():
+    """Solo lectura: en qué avisos preguntaron últimamente y cómo tienen el envío. No imprime el texto ni quién preguntó."""
+    estado = cargar()
+    qs = api("GET", "/questions/search", params={"seller_id": estado["user_id"], "api_version": 4, "limit": 12,
+                                                 "sort_fields": "date_created", "sort_types": "DESC"}).get("questions") or []
+    for q in qs:
+        it = api("GET", f"/items/{q['item_id']}")
+        sh = it.get("shipping") or {}
+        print(f"PREGUNTA {q.get('date_created', '')[:16]} {q.get('status')} | {q['item_id']} [{it.get('status')}] {it.get('title')} | "
+              f"{it.get('category_id')} ${it.get('price')} stock={it.get('available_quantity')} | envío={sh.get('mode')} "
+              f"gratis={sh.get('free_shipping')} | carpeta={slug_de_item(estado, q['item_id'])}")
+
+
 def cotizar(paquete, precio, cat):
     """Solo lectura: envío a cargo nuestro y comisión de un pedido a medida. `paquete`: 'LxAxH,gramos'. No imprime datos de la cuenta."""
     precio, yo = int(precio), api("GET", "/users/me")["id"]
@@ -1530,7 +1543,7 @@ def probar_categorias():
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for c in ("pendientes", "aprobaciones", "revisar", "link", "diagnostico", "titulos", "reporte", "calidad", "mejorar_calidad", "mayoristas_todos", "moderaciones", "probar_categorias", "envios", "avisos", "notificaciones"):
+    for c in ("pendientes", "aprobaciones", "revisar", "link", "diagnostico", "titulos", "reporte", "calidad", "mejorar_calidad", "mayoristas_todos", "moderaciones", "probar_categorias", "envios", "preguntas", "avisos", "notificaciones"):
         sub.add_parser(c)
     for c in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada", "fotos", "pausar"):
         sub.add_parser(c).add_argument("slug")
@@ -1562,7 +1575,7 @@ def main():
     elif a.cmd == "diagnostico":
         diagnostico()
     elif a.cmd in ("pendientes", "aprobaciones", "revisar", "titulos", "reporte", "calidad", "mejorar_calidad",
-                   "mayoristas_todos", "moderaciones", "probar_categorias", "envios", "avisos", "notificaciones"):
+                   "mayoristas_todos", "moderaciones", "probar_categorias", "envios", "preguntas", "avisos", "notificaciones"):
         globals()[a.cmd]()
     elif a.cmd == "entrada" and a.slug == "todos":
         for slug in [s for s, p in cargar()["productos"].items() if p.get("estado") == "publicado"]:
