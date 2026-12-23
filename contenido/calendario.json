@@ -3340,7 +3340,7 @@
       "contenido/media/2026-12-23/post-5.jpg"
     ],
     "caption": "Regalar pelotas sueltas queda pobre. Envolverlas, un lío 🎁\n\nCaja para 3 pelotas con tapa, cinta y moño en relieve: ya es el envoltorio. Y después del 24 queda para guardar pelotas, tees y marcador en la bolsa o el auto.\n\n¡Felices fiestas de parte de GolfCraft3D! 🎄 Diseño exclusivo, en tus colores.\n#regalogolf #navidad #pelotasdegolf #diseñopropio\n#golf #golfargentina #impresion3d #golfcraft3d",
-    "estado": "pendiente",
+    "estado": "publicado",
     "estilo": {
       "nombre": "revista·vino-nieve-dorado·puntos·impacto",
       "temporada": "fiestas",
@@ -3366,7 +3366,9 @@
       "colores": "vino-nieve-dorado",
       "carpi": true,
       "atmosfera": "navideno"
-    }
+    },
+    "ig_media_id": "17960345832309411",
+    "publicado_en": "2026-12-23T12:45:27-03:00"
   },
   {
     "id": "2026-12-23-historia-2",
