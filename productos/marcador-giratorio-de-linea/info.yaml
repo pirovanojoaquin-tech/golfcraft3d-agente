@@ -2,14 +2,14 @@ nombre: Marcador giratorio de línea
 descripcion: Marcador de bola con dos púas para clavar en el green y un puntero que gira para
   apuntar la dirección del putt, con tapa para llevarlo en el bolsillo. Mide unos 4,5 × 2,7
   cm. Diseño de un autor independiente, con su permiso.
-personalizable: Color de la base y la tapa a elección; puntero en blanco
+personalizable: Color del puntero a elección; base y tapa en blanco
 precio: 7000
 gramos: 6.8
 tiempo: 0 h 22 min
 colores:
-- negro
 - rojo
 - azul
+- negro
 destacado: false
 notas: 'Gramos y tiempo: PrusaSlicer con agente/perfiles/bambu_pla.ini (agente.preparar.laminar),
   pieza por pieza. El puntero es liso (sin líneas pintadas).'
@@ -23,7 +23,6 @@ licencia: Permiso del autor para vender impresiones (informado por el dueño el 
   y comprobante pendientes)
 mencion: Diseño de un autor independiente, con su permiso.
 sin_3d: true
-en_preparacion: true
 printables_id: null
 url: null
 carpeta_zip: 16 - Marcador giratorio de línea
@@ -113,8 +112,8 @@ colores_png:
 tomas:
 - nombre: uso-1
   escena: real
-  acentos: &id001
-  - ruta: disenos/marcador-giratorio-de-linea/modelo-privado/puntero-vista.stl
+  acentos:
+  - ruta: disenos/marcador-giratorio-de-linea/modelo-privado/vista.stl
     color: blanco
   params:
     hdri: limpopo_golf_course
@@ -154,18 +153,21 @@ tomas:
     levantar_mm: -8.5
     encuadre_mm:
     - 0
-    - -18
-    - 18
-    - 75
-    - 100
-    - 35
-  color: negro
-  angulo: 35
-  giro: 170
+    - -12
+    - 14
+    - 62
+    - 80
+    - 30
+  color: rojo
+  angulo: 38
+  giro: 180
   margen: 1.1
+  modelo: disenos/marcador-giratorio-de-linea/modelo-privado/puntero-vista.stl
 - nombre: uso-2
   escena: real
-  acentos: *id001
+  acentos:
+  - ruta: disenos/marcador-giratorio-de-linea/modelo-privado/vista.stl
+    color: blanco
   params:
     hdri: limpopo_golf_course
     hdri_giro: 165
@@ -204,19 +206,22 @@ tomas:
     levantar_mm: -8.5
     encuadre_mm:
     - 0
-    - -18
-    - 18
-    - 75
-    - 100
-    - 35
-  color: negro
-  angulo: 55
-  giro: 215
+    - -12
+    - 14
+    - 62
+    - 80
+    - 30
+  color: azul
+  angulo: 62
+  giro: 205
   margen: 1.1
+  modelo: disenos/marcador-giratorio-de-linea/modelo-privado/puntero-vista.stl
 - nombre: uso-3
   escena: real
-  modelo: disenos/marcador-giratorio-de-linea/modelo-privado/vista-con-tapa.stl
-  acentos: *id001
+  modelo: disenos/marcador-giratorio-de-linea/modelo-privado/puntero-vista.stl
+  acentos:
+  - ruta: disenos/marcador-giratorio-de-linea/modelo-privado/vista-con-tapa.stl
+    color: blanco
   params:
     hdri: limpopo_golf_course
     hdri_giro: 230
@@ -261,12 +266,14 @@ tomas:
     - 95
     - 35
   color: negro
-  angulo: 32
-  giro: 150
+  angulo: 40
+  giro: 165
   margen: 1.15
 - nombre: colores
   escena: real
-  acentos: *id001
+  acentos:
+  - ruta: disenos/marcador-giratorio-de-linea/modelo-privado/vista.stl
+    color: blanco
   params:
     hdri: limpopo_golf_course
     hdri_giro: 210
@@ -305,18 +312,19 @@ tomas:
     levantar_mm: -8.5
     encuadre_mm:
     - 0
-    - -18
-    - 18
-    - 75
-    - 100
-    - 35
-  angulo: 35
-  giro: 170
+    - -12
+    - 14
+    - 62
+    - 80
+    - 30
+  angulo: 38
+  giro: 180
   margen: 1.1
   colores:
   - negro
   - rojo
   - azul
+  modelo: disenos/marcador-giratorio-de-linea/modelo-privado/puntero-vista.stl
 ml_categoria: MLA1358
 evaluacion:
   compra: 6
@@ -327,3 +335,5 @@ evaluacion:
   regalo: 6
   porque: "Idea original para no perder la línea; hay que explicarla."
   fecha: 2026-12-23
+en_web: true
+fotos_aprobadas: '2026-12-23'
