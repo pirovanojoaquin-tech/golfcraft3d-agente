@@ -1332,6 +1332,30 @@ def envios():
     print(f"con Mercado Envíos: {con}")
 
 
+def activar_envios(slugs):
+    """Pide a ML que active Mercado Envíos en los avisos de esos productos que no lo tienen (OK del dueño 23/12/2026).
+    No toca los que van a convenir a propósito ni los pausados."""
+    estado, bien, mal = cargar(), [], []
+    for slug in slugs:
+        p = estado["productos"][slug]
+        if a_convenir(info_producto(slug)):
+            print(f"{slug}: va a convenir a propósito, no se toca")
+            continue
+        for item_id in [i for i in (p.get("item_id"), (p.get("entrada") or {}).get("item_id")) if i]:
+            it = api("GET", f"/items/{item_id}")
+            if it.get("status") != "active" or (it.get("shipping") or {}).get("mode") == "me2":
+                continue
+            try:
+                api("PUT", f"/items/{item_id}", json={"shipping": {
+                    "mode": "me2", "local_pick_up": False, "free_shipping": it["price"] >= CFG["umbral_envio_gratis"]}})
+            except ErrorML as e:
+                print(f"{slug} {item_id}: ML no lo aceptó: {str(e)[:500]}")
+            sh = api("GET", f"/items/{item_id}").get("shipping") or {}
+            print(f"ENVÍO {slug} {item_id} ${it['price']}: {sh.get('mode')} gratis={sh.get('free_shipping')} {sh.get('tags')}")
+            (bien if sh.get("mode") == "me2" else mal).append(item_id)
+    print(f"ENVÍO resultado: activados {len(bien)}, siguen sin envío {len(mal)}")
+
+
 def moderaciones():
     """Por qué están frenados los avisos que no están activos (solo lee). Prueba las rutas de moderación de ML y
     muestra estado, categoría, atributos y la categoría que sugiere ML hoy, para compararlas."""
@@ -1403,6 +1427,7 @@ def main():
     for c in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada", "fotos", "pausar"):
         sub.add_parser(c).add_argument("slug")
     sub.add_parser("republicar").add_argument("slugs", nargs="+")
+    sub.add_parser("activar_envios").add_argument("slugs", nargs="+")
     r_ = sub.add_parser("reactivar")
     r_.add_argument("slug")
     r_.add_argument("pack", type=int)
@@ -1436,6 +1461,8 @@ def main():
     elif a.cmd == "republicar":
         for slug in a.slugs:  # de a uno: si el primero falla, no se toca ninguno de los siguientes
             republicar(slug)
+    elif a.cmd == "activar_envios":
+        activar_envios(a.slugs)
     elif a.cmd == "reactivar":
         reactivar(a.slug, a.pack, a.precio)
     elif a.cmd == "subir":
