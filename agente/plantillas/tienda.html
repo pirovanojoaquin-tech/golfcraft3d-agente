@@ -570,6 +570,14 @@ body.en-hero .flotante { opacity: 0; pointer-events: none; transform: translateY
 const PRODUCTOS = {{PRODUCTOS}};
 const CAT = c => c === "decoracion" ? "decoración" : c;
 const EXTRA = {{EXTRA}};
+// Promos vencidas: se apagan solas con la fecha de Argentina, aunque la página no se haya vuelto a armar (24/12/2026).
+const HOY = new Date().toLocaleDateString("en-CA", { timeZone: "America/Argentina/Buenos_Aires" });
+if (EXTRA.promo && EXTRA.promo.vence < HOY) EXTRA.promo = null;
+PRODUCTOS.forEach(p => {
+  if (!p.promo || !(p.promo.vence < HOY)) return;
+  if (p.precio_antes) { p.precio = p.precio_antes; delete p.precio_antes; }
+  delete p.promo;
+});
 const DM = "{{DM}}";
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));

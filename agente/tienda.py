@@ -428,7 +428,8 @@ def con_promo(producto, p, fila):
     if not pr:
         return
     producto["promo"] = {"nombre": pr["nombre"], "frase": pr.get("frase", ""), "tipo": pr["tipo"],
-                         "hasta": time.strftime("%d/%m", time.strptime(pr["hasta"], "%Y-%m-%d"))}
+                         "hasta": time.strftime("%d/%m", time.strptime(pr["hasta"], "%Y-%m-%d")),
+                         "vence": pr["hasta"]}  # la página la apaga sola pasado ese día, aunque no se haya rearmado
     if pr["tipo"] == "descuento" and pr.get("descuento"):
         producto["promo"]["descuento"] = float(pr["descuento"])  # la web lo aplica sin bajar del precio mínimo
     aviso = next((a for a in pr.get("avisos", []) if a["slug"] == producto["slug"] and a.get("precio_promo")
@@ -492,7 +493,7 @@ def extras(salida):
     promo = None
     if grande:
         promo = {"nombre": grande["nombre"], "frase": grande.get("frase", ""),
-                 "hasta": time.strftime("%d/%m", time.strptime(grande["hasta"], "%Y-%m-%d")),
+                 "hasta": time.strftime("%d/%m", time.strptime(grande["hasta"], "%Y-%m-%d")), "vence": grande["hasta"],
                  "combo": [s for s in grande.get("combo", []) if s]}
     resenas = []
     archivo = RAIZ / "contenido" / "resenas.json"  # [{"texto", "producto", "estrellas"}], sin nombres de compradores
