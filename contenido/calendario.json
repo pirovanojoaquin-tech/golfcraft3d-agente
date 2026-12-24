@@ -3449,7 +3449,7 @@
     "imagenes": [
       "contenido/media/2026-12-24/historia-1.jpg"
     ],
-    "estado": "pendiente",
+    "estado": "publicado",
     "estilo": {
       "nombre": "collage·marca-nieve-rojo·luces·condensada",
       "temporada": "fiestas",
@@ -3471,7 +3471,9 @@
       "plantilla": "producto",
       "carpi": true,
       "atmosfera": "navideno"
-    }
+    },
+    "ig_media_id": "18383089948245781",
+    "publicado_en": "2026-12-24T10:14:20-03:00"
   },
   {
     "id": "2026-12-24-post",
