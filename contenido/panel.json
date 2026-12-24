@@ -1,9 +1,9 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-24 08:16",
+   "actualizado": "2026-12-24 14:50",
    "hoy": "2026-12-24",
-   "commit": "27af762",
+   "commit": "c071a3a",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
@@ -147,9 +147,7 @@
      "nombre": "Caja de regalo para 3 pelotas de golf",
      "estado": "publicado",
      "mascota": null
-    }
-   ],
-   "proximos": [
+    },
     {
      "id": "2026-12-24-historia-1",
      "fecha": "2026-12-24",
@@ -157,7 +155,7 @@
      "tipo": "STORY",
      "producto": "soporte-de-celular-caddie",
      "nombre": "Soporte de celular Caddie",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
     },
     {
@@ -167,9 +165,11 @@
      "tipo": "CAROUSEL",
      "producto": "soporte-de-celular-caddie",
      "nombre": "Soporte de celular Caddie",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
-    },
+    }
+   ],
+   "proximos": [
     {
      "id": "2026-12-24-historia-2",
      "fecha": "2026-12-24",
@@ -553,6 +553,16 @@
    ],
    "novedades": [
     {
+     "fecha": "2026-12-24 12:44",
+     "tipo": "producto",
+     "texto": "Estreno en Instagram y en la web: Soporte de celular Caddie (Mercado Libre se publica solo enseguida)"
+    },
+    {
+     "fecha": "2026-12-24 08:54",
+     "tipo": "precios",
+     "texto": "Exhibidor de pared para 12 pelotas: $19.800 → $23.100 en la web y $39.600 → $46.200 en Mercado Libre (vale al terminar la promo de Navidad). Por qué: el diseño corregido lleva más plástico (180 g)."
+    },
+    {
      "fecha": "2026-12-24 07:49",
      "tipo": "ml",
      "texto": "Aviso pausado en Mercado Libre: Regulador de altura de tee (lo descartó el dueño)"
@@ -691,16 +701,6 @@
      "fecha": "2026-12-22 03:06",
      "tipo": "producto",
      "texto": "Publicado en Mercado Libre: Portatees largo con argolla x1 a $14.000 (te quedan ~$8.529) · ver aviso"
-    },
-    {
-     "fecha": "2026-12-22 03:04",
-     "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Portatees colgante para la bolsa x1 a $14.000 (te quedan ~$8.808) · ver aviso"
-    },
-    {
-     "fecha": "2026-12-22 03:02",
-     "tipo": "falla",
-     "texto": "Mercado Libre no aceptó #54 Pelota de golf articulada\nPOST /items/validate -> 400: Validation error (El campo \"Fabricante\" es obligatorio y no está cargado. [warning item.attribute.missing_catalog_required]; MANUFACTURER is a required attribute for channel marketplace and cannot be not applicable [error field.constraint.violated]; User has not mode me1 [warning shipping.lost_me1_by_user]; Free shipping costs exceeds sale [warning shipping.free_shipping.cost_exceeded])\n\nNo se publicó nada. Lo reviso en la rutina de la semana."
     }
    ],
    "fallas": [
@@ -751,7 +751,7 @@
     }
    ],
    "errores": [],
-   "programado_hasta": "2027-01-05"
+   "programado_hasta": "2027-01-12"
   },
   "contenido": {
    "grilla": {
@@ -760,56 +760,6 @@
     "url": "/_blob/6863a74cd3ad2fee6dd8d5de3377deb4"
    },
    "proximos": [
-    {
-     "id": "2026-12-24-historia-1",
-     "fecha": "2026-12-24",
-     "hora": "10:00",
-     "tipo": "STORY",
-     "producto": "soporte-de-celular-caddie",
-     "nombre": "Soporte de celular Caddie",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-24/historia-1.jpg",
-       "url": "/_blob/eed9a6243868da44cdaaaae6aa569a72"
-      }
-     ],
-     "caption": ""
-    },
-    {
-     "id": "2026-12-24-post",
-     "fecha": "2026-12-24",
-     "hora": "12:30",
-     "tipo": "CAROUSEL",
-     "producto": "soporte-de-celular-caddie",
-     "nombre": "Soporte de celular Caddie",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-24/post-1.jpg",
-       "url": "/_blob/8ad961f40da597ac1866b3bcc54deaf2"
-      },
-      {
-       "ruta": "contenido/media/2026-12-24/post-2.jpg",
-       "url": "/_blob/c719dc8cb1c59a1bc7955354a700720b"
-      },
-      {
-       "ruta": "contenido/media/2026-12-24/post-3.jpg",
-       "url": "/_blob/7151b2ae36101edcf3070c56969944c6"
-      },
-      {
-       "ruta": "contenido/media/2026-12-24/post-4.jpg",
-       "url": "/_blob/d4dae059a0f4bf1b9e4b2b47b843c00f"
-      },
-      {
-       "ruta": "contenido/media/2026-12-24/post-5.jpg",
-       "url": "/_blob/4e90767961960a3f2c68d8d9dd136d19"
-      }
-     ],
-     "caption": "Nochebuena, sobremesa larga y alguien pide ver tu swing 🎄\nEl Caddie es una bolsa de golf de escritorio que sostiene el celular, parado o acostado, con funda o sin ella. Para videos, el score o una videollamada con los que están lejos.\n¡Feliz Navidad! Pedilo en tu color por DM 📩\nDiseño original de Jabz94, con permiso.\n#regalogolf #navidad #swingdegolf #soportecelular\n#golf #golfargentina #impresion3d #golfcraft3d"
-    },
     {
      "id": "2026-12-24-historia-2",
      "fecha": "2026-12-24",
@@ -1365,6 +1315,56 @@
       }
      ],
      "caption": ""
+    },
+    {
+     "id": "2026-12-30-historia-1",
+     "fecha": "2026-12-30",
+     "hora": "10:00",
+     "tipo": "STORY",
+     "producto": "cuenco-green",
+     "nombre": "Cuenco green para pelotas y llaves",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-30/historia-1.jpg",
+       "url": "/_blob/4fcedd0f527b2efd5c75cbef1c4f6372"
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "id": "2026-12-30-post",
+     "fecha": "2026-12-30",
+     "hora": "12:30",
+     "tipo": "CAROUSEL",
+     "producto": "cuenco-green",
+     "nombre": "Cuenco green para pelotas y llaves",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-30/post-1.jpg",
+       "url": "/_blob/821452c4720413b5f8831c5330025f34"
+      },
+      {
+       "ruta": "contenido/media/2026-12-30/post-2.jpg",
+       "url": "/_blob/f0c124f2dcc07098e840ac4b936a9071"
+      },
+      {
+       "ruta": "contenido/media/2026-12-30/post-3.jpg",
+       "url": "/_blob/45b028a24c38fd651408fe6c343230e9"
+      },
+      {
+       "ruta": "contenido/media/2026-12-30/post-4.jpg",
+       "url": "/_blob/b90445c0f858f37d39da1e2f35d3c5c5"
+      },
+      {
+       "ruta": "contenido/media/2026-12-30/post-5.jpg",
+       "url": "/_blob/4eeb60759a16c1411136aa745a61f77f"
+      }
+     ],
+     "caption": "Último repaso del año: las llaves, el marcador y los tees, todos desaparecidos 🔑\nEl cuenco green, con hoyuelos de pelota y 17 cm de diámetro, junta todo en la entrada o el escritorio. Llegás, vaciás los bolsillos y la próxima salida ya está armada.\nPedilo en tu color 📩\nDiseño original de Dominik´s 3D druck, con permiso.\n#orden #regalogolf #accesoriosdegolf #decogolf\n#golf #golfargentina #impresion3d #golfcraft3d"
     }
    ],
    "destacadas": [
@@ -2520,13 +2520,13 @@
     {
      "slug": "exhibidor-de-pared-para-12-pelotas",
      "nombre": "Exhibidor de pared para 12 pelotas",
-     "precio": 19800,
-     "gramos": 152.1,
-     "tiempo": "4 h 31 min",
+     "precio": 23100,
+     "gramos": 179.8,
+     "tiempo": "5 h 26 min",
      "origen": "propio",
      "ml": {
       "pack": 1,
-      "precio": 39600,
+      "precio": 46200,
       "entrada": null,
       "pack_entrada": null
      }
@@ -3424,12 +3424,6 @@
  "medios_pedidos": [
   "contenido/grilla/2027-01-05.jpg",
   "contenido/media/destacadas/navidad.jpg",
-  "contenido/media/2026-12-24/historia-1.jpg",
-  "contenido/media/2026-12-24/post-1.jpg",
-  "contenido/media/2026-12-24/post-2.jpg",
-  "contenido/media/2026-12-24/post-3.jpg",
-  "contenido/media/2026-12-24/post-4.jpg",
-  "contenido/media/2026-12-24/post-5.jpg",
   "contenido/media/2026-12-24/historia-2.jpg",
   "contenido/media/2026-12-24/reel.mp4",
   "contenido/media/2026-12-24/historia-3.jpg",
