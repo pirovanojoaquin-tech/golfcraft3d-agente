@@ -1,53 +1,13 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-23 18:53",
-   "hoy": "2026-12-23",
-   "commit": "52333e6",
+   "actualizado": "2026-12-24 08:16",
+   "hoy": "2026-12-24",
+   "commit": "27af762",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
    "publicados": [
-    {
-     "id": "2026-12-20-historia-1",
-     "fecha": "2026-12-20",
-     "hora": "10:00",
-     "tipo": "STORY",
-     "producto": "arbol-de-navidad-de-pelotas-de-golf",
-     "nombre": "Árbol de Navidad de pelotas de golf",
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-20-post",
-     "fecha": "2026-12-20",
-     "hora": "12:30",
-     "tipo": "CAROUSEL",
-     "producto": "arbol-de-navidad-de-pelotas-de-golf",
-     "nombre": "Árbol de Navidad de pelotas de golf",
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-20-historia-2",
-     "fecha": "2026-12-20",
-     "hora": "16:00",
-     "tipo": "STORY",
-     "producto": null,
-     "nombre": null,
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-20-historia-3",
-     "fecha": "2026-12-20",
-     "hora": "20:30",
-     "tipo": "STORY",
-     "producto": "arbol-de-navidad-de-pelotas-de-golf",
-     "nombre": "Árbol de Navidad de pelotas de golf",
-     "estado": "publicado",
-     "mascota": null
-    },
     {
      "id": "2026-12-21-reel",
      "fecha": "2026-12-21",
@@ -177,9 +137,7 @@
      "nombre": null,
      "estado": "publicado",
      "mascota": null
-    }
-   ],
-   "proximos": [
+    },
     {
      "id": "2026-12-23-historia-3",
      "fecha": "2026-12-23",
@@ -187,9 +145,11 @@
      "tipo": "STORY",
      "producto": "caja-de-regalo-para-3-pelotas-de-golf",
      "nombre": "Caja de regalo para 3 pelotas de golf",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
-    },
+    }
+   ],
+   "proximos": [
     {
      "id": "2026-12-24-historia-1",
      "fecha": "2026-12-24",
@@ -539,9 +499,79 @@
      "nombre": "Cuenco green para pelotas y llaves",
      "estado": "pendiente",
      "mascota": null
+    },
+    {
+     "id": "2026-12-31-historia-1",
+     "fecha": "2026-12-31",
+     "hora": "10:00",
+     "tipo": "STORY",
+     "producto": "portabebidas-pelota-con-asa",
+     "nombre": "Portalatas pelota de golf con asa de tee",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2026-12-31-post",
+     "fecha": "2026-12-31",
+     "hora": "12:30",
+     "tipo": "CAROUSEL",
+     "producto": "portabebidas-pelota-con-asa",
+     "nombre": "Portalatas pelota de golf con asa de tee",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2026-12-31-historia-2",
+     "fecha": "2026-12-31",
+     "hora": "16:00",
+     "tipo": "STORY",
+     "producto": null,
+     "nombre": null,
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2026-12-31-reel",
+     "fecha": "2026-12-31",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": "portabebidas-pelota-con-asa",
+     "nombre": "Portalatas pelota de golf con asa de tee",
+     "estado": "pendiente",
+     "mascota": "carpi"
+    },
+    {
+     "id": "2026-12-31-historia-3",
+     "fecha": "2026-12-31",
+     "hora": "20:30",
+     "tipo": "STORY",
+     "producto": "portabebidas-pelota-con-asa",
+     "nombre": "Portalatas pelota de golf con asa de tee",
+     "estado": "pendiente",
+     "mascota": null
     }
    ],
    "novedades": [
+    {
+     "fecha": "2026-12-24 07:49",
+     "tipo": "ml",
+     "texto": "Aviso pausado en Mercado Libre: Regulador de altura de tee (lo descartó el dueño)"
+    },
+    {
+     "fecha": "2026-12-24 00:56",
+     "tipo": "venta",
+     "texto": "Venta en ML: Set Golf Negro Porta Pelotas Bolso Y Guía Altura Tee X5 Negro"
+    },
+    {
+     "fecha": "2026-12-24 00:56",
+     "tipo": "venta",
+     "texto": "Venta en ML: Set Golf Negro Porta Tees Con Argolla Y Marcador De Pelota Negro"
+    },
+    {
+     "fecha": "2026-12-23 21:00",
+     "tipo": "pregunta",
+     "texto": "Pregunta en ML sobre Marcador De Línea Para Pelota Golf Pack X2 Impreso 3d Verde"
+    },
     {
      "fecha": "2026-12-23 15:15",
      "tipo": "pregunta",
@@ -671,26 +701,6 @@
      "fecha": "2026-12-22 03:02",
      "tipo": "falla",
      "texto": "Mercado Libre no aceptó #54 Pelota de golf articulada\nPOST /items/validate -> 400: Validation error (El campo \"Fabricante\" es obligatorio y no está cargado. [warning item.attribute.missing_catalog_required]; MANUFACTURER is a required attribute for channel marketplace and cannot be not applicable [error field.constraint.violated]; User has not mode me1 [warning shipping.lost_me1_by_user]; Free shipping costs exceeds sale [warning shipping.free_shipping.cost_exceeded])\n\nNo se publicó nada. Lo reviso en la rutina de la semana."
-    },
-    {
-     "fecha": "2026-12-22 03:00",
-     "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Hoyo de putt con rampa y flecha x1 a $19.800 (te quedan ~$8.772) · ver aviso"
-    },
-    {
-     "fecha": "2026-12-22 02:58",
-     "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Cartel GOLF para el escritorio o la pared x1 a $18.800 (te quedan ~$8.418) · ver aviso"
-    },
-    {
-     "fecha": "2026-12-22 02:56",
-     "tipo": "falla",
-     "texto": "Mercado Libre no aceptó #51 Portalápices pelota de golf con agujeros\nPOST /items/validate -> 400: Couldn't obtain a valid item condition mapping from ITEM_CONDITION attribute. Please provide a valid value_id.\n\nNo se publicó nada. Lo reviso en la rutina de la semana."
-    },
-    {
-     "fecha": "2026-12-22 02:54",
-     "tipo": "falla",
-     "texto": "Mercado Libre no aceptó #50 Portaútiles bolsa de golf grande\nPOST /items/validate -> 400: Couldn't obtain a valid item condition mapping from ITEM_CONDITION attribute. Please provide a valid value_id.\n\nNo se publicó nada. Lo reviso en la rutina de la semana."
     }
    ],
    "fallas": [
@@ -750,23 +760,6 @@
     "url": "/_blob/6863a74cd3ad2fee6dd8d5de3377deb4"
    },
    "proximos": [
-    {
-     "id": "2026-12-23-historia-3",
-     "fecha": "2026-12-23",
-     "hora": "20:30",
-     "tipo": "STORY",
-     "producto": "caja-de-regalo-para-3-pelotas-de-golf",
-     "nombre": "Caja de regalo para 3 pelotas de golf",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-23/historia-3.jpg",
-       "url": "/_blob/0c83643ebe2605504e3850d6b493e370"
-      }
-     ],
-     "caption": ""
-    },
     {
      "id": "2026-12-24-historia-1",
      "fecha": "2026-12-24",
@@ -1355,6 +1348,23 @@
       }
      ],
      "caption": "Una pelota que no se pierde nunca 🏌️\n\nPerdí tantas pelotas en el lago... que a esta la puse a trabajar de maceta. Tiene los hoyuelos de verdad, una suculenta adentro, y no se me va a ningún lado. El swing se hace con calma.\n\nMaceta pelota de golf · Diseño original de Jake Bartlett, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
+    },
+    {
+     "id": "2026-12-29-historia-3",
+     "fecha": "2026-12-29",
+     "hora": "20:30",
+     "tipo": "STORY",
+     "producto": "maceta-pelota-de-golf",
+     "nombre": "Maceta pelota de golf",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-29/historia-3.jpg",
+       "url": "/_blob/970e12c2bed42c240b430229de8f5ec8"
+      }
+     ],
+     "caption": ""
     }
    ],
    "destacadas": [
@@ -3318,7 +3328,7 @@
    "disponible_mes": 0,
    "gastado_semana": 0,
    "disponible_semana": 0,
-   "proyeccion_mes": 40258,
+   "proyeccion_mes": 38647,
    "restante_pct": 0.0,
    "reels_con_voz": 1,
    "reels_registrados": 2,
@@ -3414,7 +3424,6 @@
  "medios_pedidos": [
   "contenido/grilla/2027-01-05.jpg",
   "contenido/media/destacadas/navidad.jpg",
-  "contenido/media/2026-12-23/historia-3.jpg",
   "contenido/media/2026-12-24/historia-1.jpg",
   "contenido/media/2026-12-24/post-1.jpg",
   "contenido/media/2026-12-24/post-2.jpg",
@@ -3477,6 +3486,15 @@
   "contenido/media/2026-12-30/post-5.jpg",
   "contenido/media/2026-12-30/historia-2.jpg",
   "contenido/media/2026-12-30/reel.mp4",
-  "contenido/media/2026-12-30/historia-3.jpg"
+  "contenido/media/2026-12-30/historia-3.jpg",
+  "contenido/media/2026-12-31/historia-1.jpg",
+  "contenido/media/2026-12-31/post-1.jpg",
+  "contenido/media/2026-12-31/post-2.jpg",
+  "contenido/media/2026-12-31/post-3.jpg",
+  "contenido/media/2026-12-31/post-4.jpg",
+  "contenido/media/2026-12-31/post-5.jpg",
+  "contenido/media/2026-12-31/historia-2.jpg",
+  "contenido/media/2026-12-31/reel.mp4",
+  "contenido/media/2026-12-31/historia-3.jpg"
  ]
 }
