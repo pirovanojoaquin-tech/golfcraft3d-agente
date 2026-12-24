@@ -2,10 +2,10 @@
 # No es un producto del catálogo: no va a la web ni a Instagram.
 titulo: Set Golf Negro Porta Tees Porta Pelotas Guía Marcador
 modelo: Set de accesorios negro
-precio: 91100          # $71.300 del pedido + envío (cotizado en ML el 23/12/2026)
+precio: 73900          # plan B (una sola publicación): $54.100 + envío, cotizado en ML el 24/12/2026
 stock: 1
 categoria: MLA412580   # Tees: tiene Mercado Envíos
-paquete: 25x15x8,300
+paquete: 25x15x8,250
 dias: 3
 color: Negro
 descripcion: |
@@ -13,7 +13,7 @@ descripcion: |
 
   Incluye:
   - 1 porta tees largo con argolla para la bolsa.
-  - 2 porta pelotas para la bolsa (3 pelotas y 6 tees cada uno).
+  - 1 porta pelotas para la bolsa (3 pelotas y 6 tees).
   - 5 guías de altura de tee.
   - 4 mitades de molde para marcar la pelota con fibra.
 
