@@ -140,7 +140,7 @@ jobs:
         run: python -m agente.mercadolibre cotizar $PRODUCTO
 
       - name: Publicación única de un pedido a medida (producto = carpeta de pedidos/)
-        if: env.ACCION == 'pedido_probar' || env.ACCION == 'pedido_publicar'
+        if: env.ACCION == 'pedido_probar' || env.ACCION == 'pedido_publicar' || env.ACCION == 'pedido_corregir'
         run: python -m agente.mercadolibre "$ACCION" "$PRODUCTO"
 
       - name: Calidad, títulos, pack de entrada, mayoristas y reporte

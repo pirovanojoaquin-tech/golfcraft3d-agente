@@ -1430,7 +1430,7 @@ def cotizar(paquete, precio, cat):
           f"(comisión {plata(comision(final, cat))})")
 
 
-def pedido(nombre, publicar_=False):
+def pedido(nombre, publicar_=False, corregir=False):
     """Publicación única para un pedido a medida (pedidos/<nombre>/pedido.yaml). Sin `publicar_` solo la valida en ML.
     No toca el catálogo: queda anotada aparte en el estado para no publicarla dos veces."""
     estado, dir_ = cargar(), RAIZ / "pedidos" / nombre
@@ -1449,11 +1449,20 @@ def pedido(nombre, publicar_=False):
             print(f"  link público: no se pudo abrir ({type(e).__name__})")
         if it.get("status") != "active":
             motivos(estado["user_id"], ya["item_id"])
+        if corregir:  # ML frenó el aviso o cambió el armado: fotos y descripción nuevas en el mismo aviso
+            d = yaml.safe_load((dir_ / "pedido.yaml").read_text(encoding="utf-8"))
+            api("PUT", f"/items/{ya['item_id']}", json={"pictures": [{"id": subir_foto(x)} for x in sorted(dir_.glob("[0-9]*.jpg"))]})
+            api("PUT", f"/items/{ya['item_id']}/description", json={"plain_text": d["descripcion"]})
+            it = api("GET", f"/items/{ya['item_id']}")
+            print(f"PEDIDO {nombre}: corregido, {len(it.get('pictures') or [])} fotos [{it.get('status')} {it.get('sub_status')}]")
+            return
         if publicar_ and "picture_download_pending" in (it.get("sub_status") or []):  # ML no bajó las fotos: van directo
             api("PUT", f"/items/{ya['item_id']}", json={"pictures": [{"id": subir_foto(x)} for x in sorted(dir_.glob("[0-9]*.jpg"))]})
             it = api("GET", f"/items/{ya['item_id']}")
             print(f"PEDIDO {nombre}: fotos subidas directo [{it.get('status')} {it.get('sub_status')}]")
         return
+    if corregir:
+        raise SystemExit(f"PEDIDO {nombre}: todavía no está publicado, no hay nada que corregir")
     d = yaml.safe_load((dir_ / "pedido.yaml").read_text(encoding="utf-8"))
     sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
     medidas, peso = d["paquete"].split(",")
@@ -1626,7 +1635,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     for c in ("pendientes", "aprobaciones", "revisar", "link", "diagnostico", "titulos", "reporte", "calidad", "mejorar_calidad", "mayoristas_todos", "moderaciones", "probar_categorias", "envios", "preguntas", "avisos", "notificaciones"):
         sub.add_parser(c)
-    for c in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada", "fotos", "pausar", "pedido_probar", "pedido_publicar"):
+    for c in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada", "fotos", "pausar", "pedido_probar", "pedido_publicar", "pedido_corregir"):
         sub.add_parser(c).add_argument("slug")
     sub.add_parser("republicar").add_argument("slugs", nargs="+")
     sub.add_parser("activar_envios").add_argument("slugs", nargs="+")
@@ -1666,8 +1675,8 @@ def main():
                 print(f"{slug}: {e}")
     elif a.cmd in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada", "fotos", "pausar"):
         globals()[a.cmd](a.slug)
-    elif a.cmd in ("pedido_probar", "pedido_publicar"):
-        pedido(a.slug, a.cmd == "pedido_publicar")
+    elif a.cmd in ("pedido_probar", "pedido_publicar", "pedido_corregir"):
+        pedido(a.slug, a.cmd == "pedido_publicar", a.cmd == "pedido_corregir")
     elif a.cmd == "republicar":
         for slug in a.slugs:  # de a uno: si el primero falla, no se toca ninguno de los siguientes
             republicar(slug)
