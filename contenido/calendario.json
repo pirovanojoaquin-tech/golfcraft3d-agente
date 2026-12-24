@@ -3565,7 +3565,7 @@
       "contenido/media/2026-12-24/reel.mp4"
     ],
     "caption": "¿Mirás tu swing con el celu en la mano? 🏌️\n\nGrabé mi swing... y para verlo tenía que sostener el celu con una mano y el mate con la otra. No da. Así que ahora lo apoyo en el Caddie: queda parado, inclinado, y lo miro tranqui. El swing se hace con calma.\n\nSoporte de celular Caddie · Diseño original de Jabz94, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf",
-    "estado": "pendiente",
+    "estado": "publicado",
     "mascota": "carpi",
     "fuente": "higgsfield",
     "ambiente": "living",
@@ -3577,7 +3577,9 @@
       "ritmo": "medio"
     },
     "musica": "local-forecast",
-    "voz": true
+    "voz": true,
+    "ig_media_id": "18080013497772816",
+    "publicado_en": "2026-12-24T19:14:33-03:00"
   },
   {
     "id": "2026-12-24-historia-3",
