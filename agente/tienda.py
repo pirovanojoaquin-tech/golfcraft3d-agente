@@ -511,6 +511,23 @@ def extras(salida):
             "contacto_tipo": "WhatsApp" if whatsapp else "Instagram"}
 
 
+def precios_publicos(datos):
+    """precios.json: el precio de hoy de cada producto, el mismo que muestra la web. Lo lee la app del Club cada
+    algunas horas (24/12/2026), así nunca muestra un precio distinto. Solo precios que ya son públicos."""
+    from .promos import activa_para
+    r = {}
+    for p in datos:
+        base = int(p.get("precio_web") or 0)
+        if base <= 0:
+            continue
+        desc = (p.get("promo") or {}).get("descuento")
+        final = precio_unidad(base, desc) if desc else base
+        r[p["slug"]] = {"precio": final}
+        if final < base:
+            r[p["slug"]].update(antes=base, hasta=activa_para(p["slug"])["hasta"])
+    return {"version": 1, "actualizado": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "precios": r}
+
+
 def generar(salida, previa=False):
     salida = Path(salida)
     if salida.exists():
@@ -538,6 +555,7 @@ def generar(salida, previa=False):
                 .replace("{{USUARIO}}", escape(CONFIG["marca"]["usuario"]))
                 .replace("{{ANIO}}", time.strftime("%Y")))
     (salida / "index.html").write_text(html, encoding="utf-8")
+    (salida / "precios.json").write_text(json.dumps(precios_publicos(datos), ensure_ascii=False), encoding="utf-8")
     (salida / ".nojekyll").write_text("")
     from . import web_basicos  # privacidad, términos, arrepentimiento, 404, robots, sitemap, íconos, imagen para compartir
     web_basicos.generar(salida)
