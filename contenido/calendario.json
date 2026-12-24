@@ -5591,5 +5591,992 @@
       "carpi": true,
       "atmosfera": "navideno"
     }
+  },
+  {
+    "id": "2027-01-06-historia-1",
+    "fecha": "2027-01-06",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": "posavasos-de-golf-x4",
+    "imagenes": [
+      "contenido/media/2027-01-06/historia-1.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "revista·vino-nieve-dorado·puntos·impacto",
+      "temporada": "fiestas",
+      "portada": "revista",
+      "fondo": "puntos",
+      "titulo": "impacto",
+      "cierre": "centro",
+      "combo": 3,
+      "claro": 6
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "posavasos-de-golf-x4",
+      "categoria": "regalo",
+      "hora": "10:00",
+      "franja": "manana",
+      "dia": "miercoles",
+      "temporada": "navidad",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
+    "id": "2027-01-06-post",
+    "fecha": "2027-01-06",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": "posavasos-de-golf-x4",
+    "imagenes": [
+      "contenido/media/2027-01-06/post-1.jpg",
+      "contenido/media/2027-01-06/post-2.jpg",
+      "contenido/media/2027-01-06/post-3.jpg",
+      "contenido/media/2027-01-06/post-4.jpg",
+      "contenido/media/2027-01-06/post-5.jpg"
+    ],
+    "caption": "La ronda termina en el 18. El 19 lo ponés vos 🍺⛳\nJuego de 4 posavasos de 10 cm con una pelota de golf en relieve. Para la mesa del quincho, el bar de casa o la oficina: la lata transpira y la mesa queda seca.\nPedilos en tu color 📩\nDiseño de un autor independiente, con su permiso.\n#19hoyo #posavasos #quincho #regalogolf\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "revista·vino-nieve-dorado·puntos·impacto",
+      "temporada": "fiestas",
+      "portada": "revista",
+      "fondo": "puntos",
+      "titulo": "impacto",
+      "cierre": "centro",
+      "combo": 3,
+      "claro": 6
+    },
+    "etiquetas": {
+      "formato": "post",
+      "producto": "posavasos-de-golf-x4",
+      "categoria": "regalo",
+      "hora": "12:30",
+      "franja": "mediodia",
+      "dia": "miercoles",
+      "temporada": "navidad",
+      "gancho": "dato",
+      "plantilla": "revista",
+      "fondo": "puntos",
+      "titulo": "impacto",
+      "colores": "vino-nieve-dorado",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
+    "id": "2027-01-06-historia-2",
+    "fecha": "2027-01-06",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2027-01-06/historia-2.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "revista·vino-nieve-dorado·puntos·impacto",
+      "temporada": "fiestas",
+      "portada": "revista",
+      "fondo": "puntos",
+      "titulo": "impacto",
+      "cierre": "centro",
+      "combo": 3,
+      "claro": 6
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "general",
+      "categoria": "general",
+      "hora": "16:00",
+      "franja": "tarde",
+      "dia": "miercoles",
+      "temporada": "navidad",
+      "plantilla": "texto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
+    "id": "2027-01-06-historia-3",
+    "fecha": "2027-01-06",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": "posavasos-de-golf-x4",
+    "imagenes": [
+      "contenido/media/2027-01-06/historia-3.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "revista·vino-nieve-dorado·puntos·impacto",
+      "temporada": "fiestas",
+      "portada": "revista",
+      "fondo": "puntos",
+      "titulo": "impacto",
+      "cierre": "centro",
+      "combo": 3,
+      "claro": 6
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "posavasos-de-golf-x4",
+      "categoria": "regalo",
+      "hora": "20:30",
+      "franja": "noche",
+      "dia": "miercoles",
+      "temporada": "navidad",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "navideno"
+    }
+  },
+  {
+    "id": "2027-01-07-historia-1",
+    "fecha": "2027-01-07",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": "hoyo-de-putt-con-rampa-y-flecha",
+    "imagenes": [
+      "contenido/media/2027-01-07/historia-1.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·coral-blanco-arena·rayas·sans",
+      "temporada": "verano",
+      "portada": "collage",
+      "fondo": "rayas",
+      "titulo": "sans",
+      "cierre": "dividido",
+      "combo": 2,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "hoyo-de-putt-con-rampa-y-flecha",
+      "categoria": "entrenamiento",
+      "hora": "10:00",
+      "franja": "manana",
+      "dia": "jueves",
+      "temporada": "verano",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-07-post",
+    "fecha": "2027-01-07",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": "hoyo-de-putt-con-rampa-y-flecha",
+    "imagenes": [
+      "contenido/media/2027-01-07/post-1.jpg",
+      "contenido/media/2027-01-07/post-2.jpg",
+      "contenido/media/2027-01-07/post-3.jpg",
+      "contenido/media/2027-01-07/post-4.jpg",
+      "contenido/media/2027-01-07/post-5.jpg"
+    ],
+    "caption": "¿Embocás el de un metro en la cancha o rezás un poquito? 😅\nEste hoyo de práctica de 18 × 13 cm se apoya en la alfombra o el pasto sintético. La flecha te marca por dónde entrar y la rampa te pide pegarle con la fuerza justa.\nDiez putts por día y contanos. Pedilo en tu color 📩\nDiseño de un autor independiente, con su permiso.\n#putt #golfencasa #practicadegolf #puttinggreen\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·coral-blanco-arena·rayas·sans",
+      "temporada": "verano",
+      "portada": "collage",
+      "fondo": "rayas",
+      "titulo": "sans",
+      "cierre": "dividido",
+      "combo": 2,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "post",
+      "producto": "hoyo-de-putt-con-rampa-y-flecha",
+      "categoria": "entrenamiento",
+      "hora": "12:30",
+      "franja": "mediodia",
+      "dia": "jueves",
+      "temporada": "verano",
+      "gancho": "pregunta",
+      "plantilla": "collage",
+      "fondo": "rayas",
+      "titulo": "sans",
+      "colores": "coral-blanco-arena",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-07-historia-2",
+    "fecha": "2027-01-07",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2027-01-07/historia-2.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·coral-blanco-arena·rayas·sans",
+      "temporada": "verano",
+      "portada": "collage",
+      "fondo": "rayas",
+      "titulo": "sans",
+      "cierre": "dividido",
+      "combo": 2,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "general",
+      "categoria": "general",
+      "hora": "16:00",
+      "franja": "tarde",
+      "dia": "jueves",
+      "temporada": "verano",
+      "plantilla": "texto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-07-historia-3",
+    "fecha": "2027-01-07",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": "hoyo-de-putt-con-rampa-y-flecha",
+    "imagenes": [
+      "contenido/media/2027-01-07/historia-3.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·coral-blanco-arena·rayas·sans",
+      "temporada": "verano",
+      "portada": "collage",
+      "fondo": "rayas",
+      "titulo": "sans",
+      "cierre": "dividido",
+      "combo": 2,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "hoyo-de-putt-con-rampa-y-flecha",
+      "categoria": "entrenamiento",
+      "hora": "20:30",
+      "franja": "noche",
+      "dia": "jueves",
+      "temporada": "verano",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-08-historia-1",
+    "fecha": "2027-01-08",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": "marcador-giratorio-de-linea",
+    "imagenes": [
+      "contenido/media/2027-01-08/historia-1.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "polaroid·noche-arena-sol·puntos·condensada",
+      "temporada": "verano",
+      "portada": "polaroid",
+      "fondo": "puntos",
+      "titulo": "condensada",
+      "cierre": "cinta",
+      "combo": 3,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "marcador-giratorio-de-linea",
+      "categoria": "accesorio",
+      "hora": "10:00",
+      "franja": "manana",
+      "dia": "viernes",
+      "temporada": "verano",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-08-post",
+    "fecha": "2027-01-08",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": "marcador-giratorio-de-linea",
+    "imagenes": [
+      "contenido/media/2027-01-08/post-1.jpg",
+      "contenido/media/2027-01-08/post-2.jpg",
+      "contenido/media/2027-01-08/post-3.jpg",
+      "contenido/media/2027-01-08/post-4.jpg",
+      "contenido/media/2027-01-08/post-5.jpg"
+    ],
+    "caption": "Marcás la bola, leés la caída... y cuando volvés ya no te acordás para dónde era 🤔\nEste marcador se clava con dos púas y tiene un puntero que gira: lo dejás apuntando a tu línea y alineás la pelota tranquilo. Antes de pegar, lo sacás. Mide 4,5 × 2,7 cm y trae tapa para el bolsillo.\nElegí el color del puntero 📩\nDiseño de un autor independiente, con su permiso.\n#marcadordebola #putt #green #accesoriosdegolf\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "polaroid·noche-arena-sol·puntos·condensada",
+      "temporada": "verano",
+      "portada": "polaroid",
+      "fondo": "puntos",
+      "titulo": "condensada",
+      "cierre": "cinta",
+      "combo": 3,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "post",
+      "producto": "marcador-giratorio-de-linea",
+      "categoria": "accesorio",
+      "hora": "12:30",
+      "franja": "mediodia",
+      "dia": "viernes",
+      "temporada": "verano",
+      "gancho": "situacion",
+      "plantilla": "polaroid",
+      "fondo": "puntos",
+      "titulo": "condensada",
+      "colores": "noche-arena-sol",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-08-historia-2",
+    "fecha": "2027-01-08",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2027-01-08/historia-2.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "polaroid·noche-arena-sol·puntos·condensada",
+      "temporada": "verano",
+      "portada": "polaroid",
+      "fondo": "puntos",
+      "titulo": "condensada",
+      "cierre": "cinta",
+      "combo": 3,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "general",
+      "categoria": "general",
+      "hora": "16:00",
+      "franja": "tarde",
+      "dia": "viernes",
+      "temporada": "verano",
+      "plantilla": "texto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-08-historia-3",
+    "fecha": "2027-01-08",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": "marcador-giratorio-de-linea",
+    "imagenes": [
+      "contenido/media/2027-01-08/historia-3.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "polaroid·noche-arena-sol·puntos·condensada",
+      "temporada": "verano",
+      "portada": "polaroid",
+      "fondo": "puntos",
+      "titulo": "condensada",
+      "cierre": "cinta",
+      "combo": 3,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "marcador-giratorio-de-linea",
+      "categoria": "accesorio",
+      "hora": "20:30",
+      "franja": "noche",
+      "dia": "viernes",
+      "temporada": "verano",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-09-historia-1",
+    "fecha": "2027-01-09",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": "base-de-tee-para-pasto-sintetico-x3",
+    "imagenes": [
+      "contenido/media/2027-01-09/historia-1.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·marca-blanco-sol·luces·impacto",
+      "temporada": "verano",
+      "portada": "tarjeta",
+      "fondo": "luces",
+      "titulo": "impacto",
+      "cierre": "centro",
+      "combo": 4,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "base-de-tee-para-pasto-sintetico-x3",
+      "categoria": "entrenamiento",
+      "hora": "10:00",
+      "franja": "manana",
+      "dia": "sabado",
+      "temporada": "verano",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-09-post",
+    "fecha": "2027-01-09",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": "base-de-tee-para-pasto-sintetico-x3",
+    "imagenes": [
+      "contenido/media/2027-01-09/post-1.jpg",
+      "contenido/media/2027-01-09/post-2.jpg",
+      "contenido/media/2027-01-09/post-3.jpg",
+      "contenido/media/2027-01-09/post-4.jpg",
+      "contenido/media/2027-01-09/post-5.jpg"
+    ],
+    "caption": "Llegás al driving, sacás el driver... y el tee no se clava en la alfombra 🙃\nSon 3 bases de 5 cm: encastrás un tee de madera común en el centro y lo ponés a la altura que quieras. Para la alfombra, el pasto sintético o el simulador.\nLos tees de madera no vienen incluidos. Pedilas en un color que se vea de lejos 📩\nDiseño de un autor independiente, con su permiso.\n#driver #drivingrange #tee #practicadegolf\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·marca-blanco-sol·luces·impacto",
+      "temporada": "verano",
+      "portada": "tarjeta",
+      "fondo": "luces",
+      "titulo": "impacto",
+      "cierre": "centro",
+      "combo": 4,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "post",
+      "producto": "base-de-tee-para-pasto-sintetico-x3",
+      "categoria": "entrenamiento",
+      "hora": "12:30",
+      "franja": "mediodia",
+      "dia": "sabado",
+      "temporada": "verano",
+      "gancho": "situacion",
+      "plantilla": "tarjeta",
+      "fondo": "luces",
+      "titulo": "impacto",
+      "colores": "marca-blanco-sol",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-09-historia-2",
+    "fecha": "2027-01-09",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2027-01-09/historia-2.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·marca-blanco-sol·luces·impacto",
+      "temporada": "verano",
+      "portada": "tarjeta",
+      "fondo": "luces",
+      "titulo": "impacto",
+      "cierre": "centro",
+      "combo": 4,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "general",
+      "categoria": "general",
+      "hora": "16:00",
+      "franja": "tarde",
+      "dia": "sabado",
+      "temporada": "verano",
+      "plantilla": "texto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-09-historia-3",
+    "fecha": "2027-01-09",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": "base-de-tee-para-pasto-sintetico-x3",
+    "imagenes": [
+      "contenido/media/2027-01-09/historia-3.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·marca-blanco-sol·luces·impacto",
+      "temporada": "verano",
+      "portada": "tarjeta",
+      "fondo": "luces",
+      "titulo": "impacto",
+      "cierre": "centro",
+      "combo": 4,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "base-de-tee-para-pasto-sintetico-x3",
+      "categoria": "entrenamiento",
+      "hora": "20:30",
+      "franja": "noche",
+      "dia": "sabado",
+      "temporada": "verano",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-10-historia-1",
+    "fecha": "2027-01-10",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": "cartel-golf",
+    "imagenes": [
+      "contenido/media/2027-01-10/historia-1.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "arco·agua-blanco-sol·puntos·condensada",
+      "temporada": "verano",
+      "portada": "arco",
+      "fondo": "puntos",
+      "titulo": "condensada",
+      "cierre": "cinta",
+      "combo": 1,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "cartel-golf",
+      "categoria": "decoracion",
+      "hora": "10:00",
+      "franja": "manana",
+      "dia": "domingo",
+      "temporada": "verano",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-10-post",
+    "fecha": "2027-01-10",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": "cartel-golf",
+    "imagenes": [
+      "contenido/media/2027-01-10/post-1.jpg",
+      "contenido/media/2027-01-10/post-2.jpg",
+      "contenido/media/2027-01-10/post-3.jpg",
+      "contenido/media/2027-01-10/post-4.jpg",
+      "contenido/media/2027-01-10/post-5.jpg"
+    ],
+    "caption": "Hay cuartos con cuadros. Y hay cuartos donde vive un golfista ⛳\nCartel de 25 × 8 cm en dos colores, con las letras y la pelota en relieve. Se apoya en una repisa o el escritorio, o se cuelga en el quincho.\nVos elegís el color de la base 📩\nDiseño de un autor independiente, con su permiso.\n#decogolf #quincho #escritorio #regalogolf\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "arco·agua-blanco-sol·puntos·condensada",
+      "temporada": "verano",
+      "portada": "arco",
+      "fondo": "puntos",
+      "titulo": "condensada",
+      "cierre": "cinta",
+      "combo": 1,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "post",
+      "producto": "cartel-golf",
+      "categoria": "decoracion",
+      "hora": "12:30",
+      "franja": "mediodia",
+      "dia": "domingo",
+      "temporada": "verano",
+      "gancho": "situacion",
+      "plantilla": "arco",
+      "fondo": "puntos",
+      "titulo": "condensada",
+      "colores": "agua-blanco-sol",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-10-historia-2",
+    "fecha": "2027-01-10",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2027-01-10/historia-2.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "arco·agua-blanco-sol·puntos·condensada",
+      "temporada": "verano",
+      "portada": "arco",
+      "fondo": "puntos",
+      "titulo": "condensada",
+      "cierre": "cinta",
+      "combo": 1,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "general",
+      "categoria": "general",
+      "hora": "16:00",
+      "franja": "tarde",
+      "dia": "domingo",
+      "temporada": "verano",
+      "plantilla": "texto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-10-historia-3",
+    "fecha": "2027-01-10",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": "cartel-golf",
+    "imagenes": [
+      "contenido/media/2027-01-10/historia-3.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "arco·agua-blanco-sol·puntos·condensada",
+      "temporada": "verano",
+      "portada": "arco",
+      "fondo": "puntos",
+      "titulo": "condensada",
+      "cierre": "cinta",
+      "combo": 1,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "cartel-golf",
+      "categoria": "decoracion",
+      "hora": "20:30",
+      "franja": "noche",
+      "dia": "domingo",
+      "temporada": "verano",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-11-historia-1",
+    "fecha": "2027-01-11",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": "puertas-de-putt-x3",
+    "imagenes": [
+      "contenido/media/2027-01-11/historia-1.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·cielo-blanco-sol·luces·serif2",
+      "temporada": "verano",
+      "portada": "collage",
+      "fondo": "luces",
+      "titulo": "serif2",
+      "cierre": "centro",
+      "combo": 0,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "puertas-de-putt-x3",
+      "categoria": "entrenamiento",
+      "hora": "10:00",
+      "franja": "manana",
+      "dia": "lunes",
+      "temporada": "verano",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-11-post",
+    "fecha": "2027-01-11",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": "puertas-de-putt-x3",
+    "imagenes": [
+      "contenido/media/2027-01-11/post-1.jpg",
+      "contenido/media/2027-01-11/post-2.jpg",
+      "contenido/media/2027-01-11/post-3.jpg",
+      "contenido/media/2027-01-11/post-4.jpg",
+      "contenido/media/2027-01-11/post-5.jpg"
+    ],
+    "caption": "Si el putt sale torcido, no hay caída que lo salve 😬\nTres puertas de distinto ancho: arrancás por la grande y vas achicando. Se fijan al green con tees por los agujeros de las patas, y también van en la alfombra.\nLa bola pasa sin tocar o no vale. Pedilas en tu color 📩\nDiseño de un autor independiente, con su permiso.\n#putt #puttinggreen #practicadegolf #bajarelhandicap\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·cielo-blanco-sol·luces·serif2",
+      "temporada": "verano",
+      "portada": "collage",
+      "fondo": "luces",
+      "titulo": "serif2",
+      "cierre": "centro",
+      "combo": 0,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "post",
+      "producto": "puertas-de-putt-x3",
+      "categoria": "entrenamiento",
+      "hora": "12:30",
+      "franja": "mediodia",
+      "dia": "lunes",
+      "temporada": "verano",
+      "gancho": "situacion",
+      "plantilla": "collage",
+      "fondo": "luces",
+      "titulo": "serif2",
+      "colores": "cielo-blanco-sol",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-11-historia-2",
+    "fecha": "2027-01-11",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2027-01-11/historia-2.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·cielo-blanco-sol·luces·serif2",
+      "temporada": "verano",
+      "portada": "collage",
+      "fondo": "luces",
+      "titulo": "serif2",
+      "cierre": "centro",
+      "combo": 0,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "general",
+      "categoria": "general",
+      "hora": "16:00",
+      "franja": "tarde",
+      "dia": "lunes",
+      "temporada": "verano",
+      "plantilla": "texto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-11-historia-3",
+    "fecha": "2027-01-11",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": "puertas-de-putt-x3",
+    "imagenes": [
+      "contenido/media/2027-01-11/historia-3.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·cielo-blanco-sol·luces·serif2",
+      "temporada": "verano",
+      "portada": "collage",
+      "fondo": "luces",
+      "titulo": "serif2",
+      "cierre": "centro",
+      "combo": 0,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "puertas-de-putt-x3",
+      "categoria": "entrenamiento",
+      "hora": "20:30",
+      "franja": "noche",
+      "dia": "lunes",
+      "temporada": "verano",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-12-historia-1",
+    "fecha": "2027-01-12",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": "anotador-de-golpes-9-hoyos",
+    "imagenes": [
+      "contenido/media/2027-01-12/historia-1.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "revista·coral-blanco-arena·rayas·sans",
+      "temporada": "verano",
+      "portada": "revista",
+      "fondo": "rayas",
+      "titulo": "sans",
+      "cierre": "cinta",
+      "combo": 2,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "anotador-de-golpes-9-hoyos",
+      "categoria": "accesorio",
+      "hora": "10:00",
+      "franja": "manana",
+      "dia": "martes",
+      "temporada": "verano",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-12-post",
+    "fecha": "2027-01-12",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": "anotador-de-golpes-9-hoyos",
+    "imagenes": [
+      "contenido/media/2027-01-12/post-1.jpg",
+      "contenido/media/2027-01-12/post-2.jpg",
+      "contenido/media/2027-01-12/post-3.jpg",
+      "contenido/media/2027-01-12/post-4.jpg",
+      "contenido/media/2027-01-12/post-5.jpg"
+    ],
+    "caption": "¿Fueron seis o siete en el 4? El compañero dice siete 😂\nTablero de 11 × 15 cm con un riel por hoyo: terminás, corrés el cursor hasta tu número y listo. Nueve hoyos sin lápiz ni papel, y con agujero para colgarlo de la bolsa.\nPedilo en tu color 📩\nDiseño de un autor independiente, con su permiso.\n#scoregolf #tarjetadegolf #nuevehoyos #accesoriosdegolf\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "revista·coral-blanco-arena·rayas·sans",
+      "temporada": "verano",
+      "portada": "revista",
+      "fondo": "rayas",
+      "titulo": "sans",
+      "cierre": "cinta",
+      "combo": 2,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "post",
+      "producto": "anotador-de-golpes-9-hoyos",
+      "categoria": "accesorio",
+      "hora": "12:30",
+      "franja": "mediodia",
+      "dia": "martes",
+      "temporada": "verano",
+      "gancho": "pregunta",
+      "plantilla": "revista",
+      "fondo": "rayas",
+      "titulo": "sans",
+      "colores": "coral-blanco-arena",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-12-historia-2",
+    "fecha": "2027-01-12",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2027-01-12/historia-2.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "revista·coral-blanco-arena·rayas·sans",
+      "temporada": "verano",
+      "portada": "revista",
+      "fondo": "rayas",
+      "titulo": "sans",
+      "cierre": "cinta",
+      "combo": 2,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "general",
+      "categoria": "general",
+      "hora": "16:00",
+      "franja": "tarde",
+      "dia": "martes",
+      "temporada": "verano",
+      "plantilla": "texto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-12-historia-3",
+    "fecha": "2027-01-12",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": "anotador-de-golpes-9-hoyos",
+    "imagenes": [
+      "contenido/media/2027-01-12/historia-3.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "revista·coral-blanco-arena·rayas·sans",
+      "temporada": "verano",
+      "portada": "revista",
+      "fondo": "rayas",
+      "titulo": "sans",
+      "cierre": "cinta",
+      "combo": 2,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "anotador-de-golpes-9-hoyos",
+      "categoria": "accesorio",
+      "hora": "20:30",
+      "franja": "noche",
+      "dia": "martes",
+      "temporada": "verano",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
   }
 ]

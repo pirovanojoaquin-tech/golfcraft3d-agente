@@ -1,0 +1,146 @@
+# Del 6 al 12/1/2027: carrusel 12:30 y 3 historias por día, sin reels (faltan videos nuevos de Carpi).
+# Colección 40: productos que solo habían salido a mano en jul-ago 2026 con fotos viejas, o que nunca salieron.
+# Quedan más de 20 para las semanas siguientes (ver Pendientes de la bóveda, "Instagram después del 5/1").
+dias:
+  - fecha: 2027-01-06
+    post:
+      producto: posavasos-de-golf-x4
+      caption: |
+        La ronda termina en el 18. El 19 lo ponés vos 🍺⛳
+        Juego de 4 posavasos de 10 cm con una pelota de golf en relieve. Para la mesa del quincho, el bar de casa o la oficina: la lata transpira y la mesa queda seca.
+        Pedilos en tu color 📩
+        Diseño de un autor independiente, con su permiso.
+        #19hoyo #posavasos #quincho #regalogolf
+      slides:
+        - {tipo: "portada", foto: "uso-1.jpg", titulo: "El hoyo 19 se juega en casa", subtitulo: "Posavasos de golf x4", etiqueta: "Quincho"}
+        - {tipo: "uso", foto: "uso-3.jpg", titulo: "10 cm cada uno", texto: "Entra la lata o el vaso"}
+        - {tipo: "uso", foto: "uso-2.jpg", titulo: "Vienen cuatro", texto: "Con la pelota en relieve", carpi: "Uno para cada uno de la línea.", expresion: "contento"}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-1.jpg", nombre_corto: "los posavasos x4"}
+    historias:
+      - {tipo: "foto", producto: "posavasos-de-golf-x4", foto: "uso-3.jpg", etiqueta: "Hoyo 19", titulo: "La mesa, seca", subtitulo: "4 posavasos de golf", carpi_alto: 420}
+      - {tipo: "texto", etiqueta: "Regla de golf", titulo: "En el bunker, sin apoyar", texto: "Antes del golpe no podés apoyar el palo en la arena justo detrás ni delante de la pelota.", mascota: "sorprendido"}
+      - {tipo: "foto", producto: "posavasos-de-golf-x4", foto: "uso-1.jpg", etiqueta: "Pedilos por DM", titulo: "En tu color", subtitulo: "Por DM o en el link de la bio", pose: "presenta", carpi_alto: 420, carpi_lado: "izquierda"}
+
+  - fecha: 2027-01-07
+    estilo: {portada: collage}
+    post:
+      producto: hoyo-de-putt-con-rampa-y-flecha
+      caption: |
+        ¿Embocás el de un metro en la cancha o rezás un poquito? 😅
+        Este hoyo de práctica de 18 × 13 cm se apoya en la alfombra o el pasto sintético. La flecha te marca por dónde entrar y la rampa te pide pegarle con la fuerza justa.
+        Diez putts por día y contanos. Pedilo en tu color 📩
+        Diseño de un autor independiente, con su permiso.
+        #putt #golfencasa #practicadegolf #puttinggreen
+      slides:
+        - {tipo: "portada", foto: "uso-3.jpg", titulo: "Practicá el putt en el living", subtitulo: "Hoyo con rampa y flecha", etiqueta: "Entrená"}
+        - {tipo: "uso", foto: "uso-1.jpg", titulo: "Seguí la flecha", texto: "Marca el centro de la entrada", pose: "senala"}
+        - {tipo: "pasos", foto: "uso-2.jpg", titulo: "Cómo se usa", pasos: ["Apoyalo en la alfombra", "Apuntá siguiendo la flecha", "Pateá: tiene que subir la rampa y caer"], foco: [0.5, 0.4]}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-3.jpg", nombre_corto: "el hoyo con rampa", estilo: "dividido"}
+    historias:
+      - {tipo: "foto", producto: "hoyo-de-putt-con-rampa-y-flecha", foto: "uso-3.jpg", etiqueta: "Golf en casa", titulo: "Diez putts por día", subtitulo: "En la alfombra, sin salir", carpi_alto: 380}
+      - {tipo: "texto", etiqueta: "Tip de putt", titulo: "Apuntá cerca", texto: "Elegí una marca del green a un palmo de la bola y hacela pasar por ahí. Es más fácil que apuntar al hoyo.", mascota: "tranquilo"}
+      - {tipo: "foto", producto: "hoyo-de-putt-con-rampa-y-flecha", foto: "uso-1.jpg", etiqueta: "Pedilo por DM", titulo: "Elegí tu color", subtitulo: "Enviamos por correo", pose: "presenta", carpi_alto: 380}
+
+  - fecha: 2027-01-08
+    post:
+      producto: marcador-giratorio-de-linea
+      caption: |
+        Marcás la bola, leés la caída... y cuando volvés ya no te acordás para dónde era 🤔
+        Este marcador se clava con dos púas y tiene un puntero que gira: lo dejás apuntando a tu línea y alineás la pelota tranquilo. Antes de pegar, lo sacás. Mide 4,5 × 2,7 cm y trae tapa para el bolsillo.
+        Elegí el color del puntero 📩
+        Diseño de un autor independiente, con su permiso.
+        #marcadordebola #putt #green #accesoriosdegolf
+      slides:
+        - {tipo: "portada", foto: "uso-1.jpg", titulo: "Que no se te olvide la línea", subtitulo: "Marcador giratorio", etiqueta: "Green"}
+        - {tipo: "uso", foto: "uso-2.jpg", titulo: "El puntero gira", texto: "Lo dejás mirando hacia donde querés patear", pose: "senala"}
+        - {tipo: "pasos", foto: "uso-3.jpg", titulo: "Cómo se usa", pasos: ["Sacá la tapa y clavalo detrás de la bola", "Girá el puntero hacia tu línea", "Alineá la pelota y sacalo antes de pegar"], foco: [0.5, 0.5]}
+        - {tipo: "colores", titulo: "Elegí tu puntero"}
+        - {tipo: "cta_producto", foto: "uso-1.jpg", nombre_corto: "el marcador"}
+    historias:
+      - {tipo: "foto", producto: "marcador-giratorio-de-linea", foto: "uso-1.jpg", etiqueta: "En el green", titulo: "Girá y apuntá", subtitulo: "Marcador con puntero", carpi_alto: 440}
+      - {tipo: "texto", etiqueta: "Buen compañero", titulo: "Cuidá la línea ajena", texto: "En el green, no pises el camino entre la pelota de tu compañero y el hoyo. Rodealo.", mascota: "contento"}
+      - {tipo: "foto", producto: "marcador-giratorio-de-linea", foto: "uso-3.jpg", etiqueta: "Pedilo por DM", titulo: "Con tapa, al bolsillo", subtitulo: "Por DM o en el link de la bio", pose: "presenta", carpi_alto: 440}
+
+  - fecha: 2027-01-09
+    estilo: {portada: tarjeta}
+    post:
+      producto: base-de-tee-para-pasto-sintetico-x3
+      caption: |
+        Llegás al driving, sacás el driver... y el tee no se clava en la alfombra 🙃
+        Son 3 bases de 5 cm: encastrás un tee de madera común en el centro y lo ponés a la altura que quieras. Para la alfombra, el pasto sintético o el simulador.
+        Los tees de madera no vienen incluidos. Pedilas en un color que se vea de lejos 📩
+        Diseño de un autor independiente, con su permiso.
+        #driver #drivingrange #tee #practicadegolf
+      slides:
+        - {tipo: "portada", foto: "uso-1.jpg", titulo: "El tee que no se clava, resuelto", subtitulo: "Bases de tee x3", etiqueta: "Driving"}
+        - {tipo: "uso", foto: "uso-3.jpg", titulo: "Usá tu tee de siempre", texto: "De madera común, a la altura que quieras", pose: "senala"}
+        - {tipo: "pasos", foto: "uso-2.jpg", titulo: "Cómo se usa", pasos: ["Apoyá la base en la alfombra", "Encastrá el tee en el centro", "Poné la pelota y dale"], foco: [0.45, 0.32]}
+        - {tipo: "colores", titulo: "Que se vea de lejos"}
+        - {tipo: "cta_producto", foto: "uso-1.jpg", nombre_corto: "las bases de tee x3", estilo: "dividido"}
+    historias:
+      - {tipo: "foto", producto: "base-de-tee-para-pasto-sintetico-x3", foto: "uso-3.jpg", etiqueta: "Al driving", titulo: "Tee en la alfombra", subtitulo: "3 bases para tu tee de madera", carpi_alto: 440}
+      - {tipo: "texto", etiqueta: "Regla de golf", titulo: "Podés salir más atrás", texto: "En el tee de salida tenés hasta dos palos de largo por detrás de las marcas para elegir dónde pegar.", mascota: "pulgar"}
+      - {tipo: "foto", producto: "base-de-tee-para-pasto-sintetico-x3", foto: "uso-2.jpg", etiqueta: "Pedilas por DM", titulo: "Vienen tres", subtitulo: "Tee de madera no incluido", pose: "presenta", carpi_alto: 440}
+
+  - fecha: 2027-01-10
+    post:
+      producto: cartel-golf
+      caption: |
+        Hay cuartos con cuadros. Y hay cuartos donde vive un golfista ⛳
+        Cartel de 25 × 8 cm en dos colores, con las letras y la pelota en relieve. Se apoya en una repisa o el escritorio, o se cuelga en el quincho.
+        Vos elegís el color de la base 📩
+        Diseño de un autor independiente, con su permiso.
+        #decogolf #quincho #escritorio #regalogolf
+      slides:
+        - {tipo: "portada", foto: "uso-1.jpg", titulo: "Acá vive un golfista", subtitulo: "Cartel de 25 × 8 cm", etiqueta: "Deco"}
+        - {tipo: "uso", foto: "uso-2.jpg", titulo: "Letras en relieve", texto: "Dos colores, impreso de una sola pieza", carpi: "Queda lindo arriba de la parrilla... bueno, lejos del fuego.", expresion: "contento"}
+        - {tipo: "uso", foto: "uso-3.jpg", titulo: "Repisa, escritorio o pared", texto: "25 cm de largo: se lee de lejos"}
+        - {tipo: "colores", titulo: "Elegí la base"}
+        - {tipo: "cta_producto", foto: "uso-1.jpg", nombre_corto: "el cartel"}
+    historias:
+      - {tipo: "foto", producto: "cartel-golf", foto: "uso-2.jpg", etiqueta: "Para tu rincón", titulo: "Que se note", subtitulo: "Cartel GOLF en relieve", carpi_alto: 420}
+      - {tipo: "texto", etiqueta: "Domingo de golf", titulo: "¿Con quién jugás hoy?", texto: "Etiquetá al que siempre llega con lo justo al tee del 1.", mascota: "bostezo"}
+      - {tipo: "foto", producto: "cartel-golf", foto: "uso-3.jpg", etiqueta: "Pedilo por DM", titulo: "El color lo elegís vos", subtitulo: "Por DM o en el link de la bio", pose: "presenta", carpi_alto: 400, carpi_lado: "izquierda"}
+
+  - fecha: 2027-01-11
+    estilo: {portada: collage}
+    post:
+      producto: puertas-de-putt-x3
+      caption: |
+        Si el putt sale torcido, no hay caída que lo salve 😬
+        Tres puertas de distinto ancho: arrancás por la grande y vas achicando. Se fijan al green con tees por los agujeros de las patas, y también van en la alfombra.
+        La bola pasa sin tocar o no vale. Pedilas en tu color 📩
+        Diseño de un autor independiente, con su permiso.
+        #putt #puttinggreen #practicadegolf #bajarelhandicap
+      slides:
+        - {tipo: "portada", foto: "uso-3.jpg", titulo: "Pasá las tres sin tocar", subtitulo: "Puertas de putt x3", etiqueta: "Entrená"}
+        - {tipo: "uso", foto: "uso-1.jpg", titulo: "Grande, mediana y chica", texto: "Empezá fácil y andá achicando", carpi: "La chica todavía me debe una.", expresion: "sorprendido"}
+        - {tipo: "pasos", foto: "uso-2.jpg", titulo: "Cómo se usa", pasos: ["Ponelas en la línea del putt", "Fijalas con tees por las patas", "Pateá: tiene que pasar sin tocar"], foco: [0.5, 0.42]}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-3.jpg", nombre_corto: "las puertas"}
+    historias:
+      - {tipo: "foto", producto: "puertas-de-putt-x3", foto: "uso-3.jpg", etiqueta: "Entrená el putt", titulo: "Tres puertas, tres niveles", subtitulo: "De la más fácil a la más fina", carpi_alto: 420}
+      - {tipo: "texto", etiqueta: "Ejercicio", titulo: "Cinco seguidos", texto: "Embocá cinco putts de un metro seguidos. Si errás uno, volvés a empezar.", mascota: "contento"}
+      - {tipo: "foto", producto: "puertas-de-putt-x3", foto: "uso-1.jpg", etiqueta: "Pedilas por DM", titulo: "Vienen las tres", subtitulo: "Enviamos por correo", pose: "presenta", carpi_alto: 380, carpi_lado: "izquierda"}
+
+  - fecha: 2027-01-12
+    post:
+      producto: anotador-de-golpes-9-hoyos
+      caption: |
+        ¿Fueron seis o siete en el 4? El compañero dice siete 😂
+        Tablero de 11 × 15 cm con un riel por hoyo: terminás, corrés el cursor hasta tu número y listo. Nueve hoyos sin lápiz ni papel, y con agujero para colgarlo de la bolsa.
+        Pedilo en tu color 📩
+        Diseño de un autor independiente, con su permiso.
+        #scoregolf #tarjetadegolf #nuevehoyos #accesoriosdegolf
+      slides:
+        - {tipo: "portada", foto: "uso-1.jpg", titulo: "La tarjeta que no se vuela", subtitulo: "Anotador de 9 hoyos", etiqueta: "En la cancha"}
+        - {tipo: "uso", foto: "uso-2.jpg", titulo: "Un riel por hoyo", texto: "Del 1 al 9, hasta 10 golpes"}
+        - {tipo: "pasos", foto: "uso-3.jpg", titulo: "Cómo se usa", pasos: ["Terminás el hoyo", "Corrés el cursor hasta tus golpes", "Al final sumás los nueve"], foco: [0.5, 0.5]}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-1.jpg", nombre_corto: "el anotador", estilo: "dividido"}
+    historias:
+      - {tipo: "foto", producto: "anotador-de-golpes-9-hoyos", foto: "uso-1.jpg", etiqueta: "En la cancha", titulo: "Sin lápiz ni papel", subtitulo: "Anotador de 9 hoyos", carpi_alto: 420}
+      - {tipo: "texto", etiqueta: "Bajá el handicap", titulo: "Anotá los putts", texto: "Sumá aparte cuántos putts hacés por hoyo. Ahí se esconden los golpes más fáciles de bajar.", mascota: "pulgar"}
+      - {tipo: "foto", producto: "anotador-de-golpes-9-hoyos", foto: "uso-3.jpg", etiqueta: "Pedilo por DM", titulo: "Colgalo de la bolsa", subtitulo: "Por DM o en el link de la bio", pose: "presenta", carpi_alto: 400}

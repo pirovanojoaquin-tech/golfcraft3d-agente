@@ -10,5 +10,11 @@
     "desde": "2026-12-26",
     "motivo": "El retorno de la bola es un movimiento: en un reel se entiende mucho mejor.",
     "estado": "pendiente de reel con IA"
+  },
+  {
+    "producto": "marcador-giratorio-de-linea",
+    "desde": "2027-01-08",
+    "motivo": "El giro del puntero se entiende mejor en movimiento.",
+    "estado": "pendiente de reel con IA"
   }
 ]

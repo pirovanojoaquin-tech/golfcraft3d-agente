@@ -1185,8 +1185,10 @@ def slide_colores_fotos(items, titulo="Elegí tu color", subtitulo="10 colores d
 # ---------- Historias (1080x1920) ----------
 # Zonas seguras: Instagram tapa ~250px arriba y ~300px abajo.
 
-def historia_foto(foto, titulo, subtitulo=None, etiqueta=None, carpi_pose="senala", carpi_dice=None):
-    """Historia con el producto en uso y Carpi señalándolo (o diciendo algo, con `carpi_dice`)."""
+def historia_foto(foto, titulo, subtitulo=None, etiqueta=None, carpi_pose="senala", carpi_dice=None,
+                  carpi_alto=520, carpi_lado="derecha"):
+    """Historia con el producto en uso y Carpi señalándolo (o diciendo algo, con `carpi_dice`).
+    `carpi_alto` y `carpi_lado`: para achicarlo o pasarlo a la izquierda cuando taparía el producto."""
     c = combo("verde")
     im = Image.new("RGBA", HISTORIA, c["fondo"] + (255,))
     im.paste(llenar(foto, (1080, 1250)), (0, 0))
@@ -1197,7 +1199,9 @@ def historia_foto(foto, titulo, subtitulo=None, etiqueta=None, carpi_pose="senal
         if caja:
             globo(im, (330, 320, 1010, 470), carpi_dice, (caja[0] + 160, caja[1] + 20), 40)
     elif carpi_pose:
-        pegar_carpi(im, carpi_pose, 520, 1080 - carpi(carpi_pose, 520).width + 40, 1240, espejo=True)
+        izq = carpi_lado == "izquierda"
+        x = -40 if izq else 1080 - carpi(carpi_pose, carpi_alto).width + 40
+        pegar_carpi(im, carpi_pose, carpi_alto, x, 1240, espejo=not izq)
     d = ImageDraw.Draw(im)
     _marca_chica(im, 70, 260, BLANCO, 80)
     if etiqueta:

@@ -981,6 +981,9 @@ Las plantillas ya no son "siempre lo mismo": `python -m agente.planificar` elige
   más, en el cierre (presentando el producto, con su lema) y en las historias, de producto y de texto (con un globo de
   diálogo). Elegí la expresión con `mascota:` en la historia (contento, tranquilo, pulgar,
   sorprendido, bostezo). Recortes: `assets/mascota/recortes/` (`python -m agente.mascota` los rehace).
+- **Carpi tapa el producto en una historia** (24/12/2026): `carpi_alto: 400` lo achica (normal: 520) y `carpi_lado: "izquierda"`
+  lo cambia de lado. Mirá siempre las 56 imágenes de la semana en una hoja antes de subirlas. En los cierres, `nombre_corto`
+  de 2 palabras o `estilo: "dividido"`, así Carpi no tapa el título.
 - Para fijar algo a mano: `estilo: {portada: collage, titulo: serif}` en el día del plan (no puede repetir portada
   y colores del día anterior).
 - **Validaciones** (el plan no se genera si fallan): cada post tiene `producto` y su slide 1 es
@@ -988,6 +991,9 @@ Las plantillas ya no son "siempre lo mismo": `python -m agente.planificar` elige
   saludos y recordatorios van en historias. `info` sigue sirviendo en el medio del carrusel (lista numerada con el
   producto al costado).
 - `--desde AAAA-MM-DD` rehace solo desde esa fecha (ej: el día de hoy ya generado queda igual).
+- **Todo lo que sostiene una pelota se mide antes de vender** (24/12/2026): la pelota tiene 42,67 mm; en el modelo tiene que
+  haber una esfera libre de 21,3 mm de radio en cada asiento y su centro tiene que caer arriba del apoyo. El exhibidor de pared
+  para 12 salió con el centro a 14 mm de la placa: en la foto parecía bien y en la mano la pelota se caía.
 - **Piezas solo para la foto** en diseños propios: `{archivo: pelotas.scad, color: blanco, foto: true}` (pelotas,
   tees): salen en renders e imágenes en uso pero no suman gramos ni precio. `hoyuelos.scad` trae la pelota con hoyuelos.
 - La web (`agente/tienda.py`) muestra en el catálogo la foto en uso de cada producto, y en el hero el modelo 3D real (ver "Web 3D").

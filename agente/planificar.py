@@ -189,7 +189,8 @@ def render_historia(h):
     if tipo == "foto":
         pose = h.get("pose", "senala")
         return disenio.historia_foto(foto(h["producto"], h["foto"]), h["titulo"], h.get("subtitulo"), h.get("etiqueta"),
-                                     None if pose in (False, "no") else pose, h.get("carpi"))
+                                     None if pose in (False, "no") else pose, h.get("carpi"),
+                                     int(h.get("carpi_alto", 520)), h.get("carpi_lado", "derecha"))
     if tipo == "texto":
         return disenio.historia_texto(h["titulo"], h["texto"], h.get("etiqueta"), h.get("mascota"))
     if tipo == "hero":
