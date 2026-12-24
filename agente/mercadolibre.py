@@ -1447,6 +1447,8 @@ def pedido(nombre, publicar_=False):
             print(f"  link público: {[x.status_code for x in r.history] + [r.status_code]} -> {r.url[:160]}")
         except requests.RequestException as e:
             print(f"  link público: no se pudo abrir ({type(e).__name__})")
+        if it.get("status") != "active":
+            motivos(estado["user_id"], ya["item_id"])
         if publicar_ and "picture_download_pending" in (it.get("sub_status") or []):  # ML no bajó las fotos: van directo
             api("PUT", f"/items/{ya['item_id']}", json={"pictures": [{"id": subir_foto(x)} for x in sorted(dir_.glob("[0-9]*.jpg"))]})
             it = api("GET", f"/items/{ya['item_id']}")
@@ -1551,6 +1553,17 @@ def activar_envios(slugs):
     print(f"ENVÍO resultado: activados {len(bien)}, siguen sin envío {len(mal)}")
 
 
+def motivos(uid, item_id):
+    """Imprime lo que dice ML sobre por qué frenó un aviso (solo lee)."""
+    for ruta, params in ((f"/moderations/last_moderation/{item_id}-ITM", None),
+                         (f"/moderations/last_moderation/{item_id}", None),
+                         (f"/moderations/infractions/{uid}", {"related_item_id": item_id})):
+        try:
+            print(f"   {ruta.split('/')[2]}:", json.dumps(api("GET", ruta, params=params), ensure_ascii=False)[:1800])
+        except ErrorML as e:
+            print(f"   {ruta.split('/')[2]}: {e}")
+
+
 def moderaciones():
     """Por qué están frenados los avisos que no están activos (solo lee). Prueba las rutas de moderación de ML y
     muestra estado, categoría, atributos y la categoría que sugiere ML hoy, para compararlas."""
@@ -1570,13 +1583,7 @@ def moderaciones():
         print("   tags:", it.get("tags"), "| fotos:", len(it.get("pictures") or []),
               "| variantes:", len(it.get("variations") or []))
         print("   atributos:", [(a["id"], a.get("value_name")) for a in it.get("attributes") or [] if a.get("value_name")])
-        for ruta, params in ((f"/moderations/last_moderation/{item_id}-ITM", None),
-                             (f"/moderations/last_moderation/{item_id}", None),
-                             (f"/moderations/infractions/{uid}", {"related_item_id": item_id})):
-            try:
-                print(f"   {ruta.split('/')[2]}:", json.dumps(api("GET", ruta, params=params), ensure_ascii=False)[:1800])
-            except ErrorML as e:
-                print(f"   {ruta.split('/')[2]}: {e}")
+        motivos(uid, item_id)
         try:
             sug = api("GET", f"/sites/{CFG['sitio']}/domain_discovery/search", auth=False,
                       params={"q": it.get("title"), "limit": 4})
