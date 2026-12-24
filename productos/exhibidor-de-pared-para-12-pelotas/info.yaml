@@ -35,8 +35,8 @@ colores_png:
 - azul
 - negro
 - blanco
-- verde
 - rojo
+- verde
 - amarillo
 en_uso:
   foto:
@@ -56,8 +56,8 @@ en_uso:
   - 200
   - 2400
   - 3200
-palabra: "COLECCIÓN"
-categoria: decoracion  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+palabra: COLECCIÓN
+categoria: decoracion
 combinaciones:
 - nombre: Club
   colores:
@@ -72,7 +72,8 @@ combinaciones:
     exhibidor: blanco
     borde y letras: negro
 ficha:
-  colores_motivo: "Azul primero: las 12 pelotas blancas resaltan sobre el azul y en la pared clara del escritorio se ve como un cuadro."
+  colores_motivo: 'Azul primero: las 12 pelotas blancas resaltan sobre el azul y en
+    la pared clara del escritorio se ve como un cuadro.'
 tomas:
 - nombre: uso-1
   escena: real
@@ -446,5 +447,5 @@ evaluacion:
   innovador: 6
   publico: 6
   regalo: 8
-  porque: "El coleccionista lo entiende enseguida; falta probar cómo calza la pelota."
+  porque: El coleccionista lo entiende enseguida; falta probar cómo calza la pelota.
   fecha: 2026-12-23
