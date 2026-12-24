@@ -1089,11 +1089,15 @@ def reporte():
 
 # ---------- ventas, preguntas y avisos ----------
 
+# Feriados argentinos de fecha fija (mes-día). Los que se corren cambian cada año y no están.
+FERIADOS = {"01-01", "03-24", "04-02", "05-01", "05-25", "06-20", "07-09", "12-08", "12-25"}
+
+
 def dias_habiles(desde, n):
     d = desde
     while n > 0:
         d += timedelta(days=1)
-        if d.weekday() < 5:
+        if d.weekday() < 5 and d.strftime("%m-%d") not in FERIADOS:
             n -= 1
     return d
 
@@ -1112,19 +1116,30 @@ def pack_de_item(estado, item_id):
     return None, 1
 
 
+def pedido_de_item(estado, item_id):
+    """(datos guardados, pedido.yaml) si el aviso es de un pedido a medida; si no, (None, {})."""
+    for nombre, p in (estado.get("pedidos") or {}).items():
+        if p.get("item_id") == item_id:
+            f = RAIZ / "pedidos" / nombre / "pedido.yaml"
+            return p, (yaml.safe_load(f.read_text(encoding="utf-8")) if f.exists() else {})
+    return None, {}
+
+
 def procesar_orden(orden_id):
     estado = cargar()
     o = api("GET", f"/orders/{orden_id}")
     if o.get("status") not in ("paid", "confirmed"):
         return
     fecha = datetime.fromisoformat(o["date_created"]).astimezone(ARG)
-    limite = dias_habiles(fecha, max(CFG["dias_preparacion"], 1))
+    dias = max(CFG["dias_preparacion"], 1)
     lineas, productos, colores = [], [], []
     comision_total = filamento = 0
     for it in o.get("order_items", []):
         slug, pack = pack_de_item(estado, it["item"]["id"])
+        medida = pedido_de_item(estado, it["item"]["id"])[1] if not slug else {}
+        dias = max(dias, medida.get("dias") or 0)
         color = ", ".join(v.get("value_name", "") for v in it["item"].get("variation_attributes", [])
-                          if v.get("id") == "COLOR") or "a confirmar por mensaje"
+                          if v.get("id") == "COLOR") or medida.get("color") or "a confirmar por mensaje"
         unidades = it["quantity"] * pack
         comision_total += (it.get("sale_fee") or 0) * it["quantity"]
         if slug:
@@ -1132,6 +1147,7 @@ def procesar_orden(orden_id):
         productos.append(it["item"]["title"])
         colores.append(color)
         lineas.append(f"• {it['item']['title']} · {it['quantity']} × pack = <b>{unidades} unidades</b> · Color: <b>{color}</b>")
+    limite = dias_habiles(fecha, dias)
     ganancia = o["total_amount"] - comision_total - filamento
     planilla("Ventas", o["id"], {
         "Orden": o["id"], "Fecha": fecha.strftime("%Y-%m-%d %H:%M"), "Producto": " + ".join(productos),
@@ -1255,12 +1271,13 @@ def notificaciones():
 def procesar_aviso(item_id):
     estado = cargar()
     slug = slug_de_item(estado, item_id)
-    if not slug:
+    p = estado["productos"][slug] if slug else pedido_de_item(estado, item_id)[0]
+    if not p:
         return
     item = api("GET", f"/items/{item_id}")
-    p = estado["productos"][slug]
     if item.get("status") != p.get("status_ml"):
-        if item.get("status") in ("paused", "closed", "under_review", "inactive"):
+        vendido = not slug and "out_of_stock" in (item.get("sub_status") or [])  # un pedido tiene una sola unidad
+        if item.get("status") in ("paused", "closed", "under_review", "inactive") and not vendido:
             motivo = ", ".join(item.get("sub_status") or []) or "sin detalle"
             novedades.anotar("falla", f"<b>Tu publicación cambió a «{item['status']}»</b>: {item.get('title', '')}\n"
                              f"Motivo: {motivo}\n<a href=\"{item.get('permalink', '')}\">Ver publicación</a>")
@@ -1293,7 +1310,7 @@ def revisar():
     token(margen=3 * 3600)
     avisos()
     estado = cargar()
-    for p in estado["productos"].values():
+    for p in [*estado["productos"].values(), *(estado.get("pedidos") or {}).values()]:
         if p.get("item_id"):
             procesar_aviso(p["item_id"])
     print("revisión ok")
@@ -1578,7 +1595,8 @@ def moderaciones():
     muestra estado, categoría, atributos y la categoría que sugiere ML hoy, para compararlas."""
     estado = cargar()
     uid = estado["user_id"]
-    for slug, etiqueta, item_id, n in avisos_publicados(estado):
+    pedidos = [(n, "pedido", p["item_id"], 1) for n, p in (estado.get("pedidos") or {}).items()]
+    for slug, etiqueta, item_id, n in [*avisos_publicados(estado), *pedidos]:
         try:
             it = api("GET", f"/items/{item_id}")
         except ErrorML as e:
