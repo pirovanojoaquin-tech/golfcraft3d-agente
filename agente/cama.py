@@ -1,0 +1,265 @@
+"""Arma un pedido entero en una sola cama de impresión, como proyecto de Bambu Studio (pedido del dueño, 24/12/2026).
+
+Uso: python -m agente.cama salida.3mf "molde.3mf*4@0.16" "portapelotas.stl*1@0.20/3" regulador-de-altura-de-tee*5
+
+Cada pieza: archivo .stl/.3mf (o el slug de un producto) * cantidad @ altura de capa / paredes. Sin nada: 1 unidad, 0,20 y 2
+paredes. De un 3MF con varias piezas se toma la primera; `archivo.3mf#2` toma la segunda. Los ajustes van por pieza, así
+no se pierden al elegir otra impresora. Si no entra todo, arma `salida-2.3mf`, `salida-3.3mf`...
+
+La cama es de 256 x 256 (P2S). Las piezas se apoyan como vienen en el archivo: mirar siempre la imagen `salida.png` y la
+vista previa de Bambu Studio antes de imprimir. OJO: los modelos con permiso no se pueden publicar; la salida va a la
+bóveda privada (`Modelos con permiso/Pedidos/`) o a una carpeta fuera de este repo."""
+import argparse
+import io
+import re
+import sys
+import uuid
+import zipfile
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+import numpy as np
+
+RAIZ = Path(__file__).resolve().parent.parent
+CAMA, MARGEN, AIRE = 256, 7, 7           # mm; AIRE: lugar entre piezas (entra el borde automático)
+ESQUINA = (20, 30)                       # adelante a la izquierda no se imprime: ahí purga la boquilla
+ITEM = re.compile(r"^(?P<que>.+?)(?:#(?P<n>\d+))?(?:\*(?P<cant>\d+))?(?:@(?P<capa>0?\.\d+)(?:/(?P<paredes>\d))?)?$")
+CONTENIDO = ('<?xml version="1.0" encoding="UTF-8"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
+             '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
+             '<Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/>'
+             '<Default Extension="png" ContentType="image/png"/></Types>')
+RELS = '<?xml version="1.0" encoding="UTF-8"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">{}</Relationships>'
+NS = ('xmlns="http://schemas.microsoft.com/3dmanufacturing/core/2015/02" '
+      'xmlns:p="http://schemas.microsoft.com/3dmanufacturing/production/2015/06" '
+      'xmlns:BambuStudio="http://schemas.bambulab.com/package/2021" unit="millimeter" xml:lang="en-US" requiredextensions="p"')
+MODELO_3D = "http://schemas.microsoft.com/3dmanufacturing/2013/01/3dmodel"
+
+
+def leer(texto):
+    m = ITEM.match(texto)
+    cant = int(m["cant"] or 1)
+    if cant < 1:
+        raise SystemExit(f"Cantidad inválida en {texto}")
+    return m["que"], int(m["n"] or 1), cant, float(m["capa"] or 0.2), int(m["paredes"] or 2)
+
+
+def mallas(que, n):
+    """[(nombre, malla)] apoyadas en z = 0 y centradas."""
+    import trimesh
+    ruta = Path(que)
+    if ruta.suffix.lower() in (".stl", ".3mf"):
+        rutas = [(ruta.stem, ruta)]
+    else:
+        import yaml
+        from . import renders
+        info = yaml.safe_load((RAIZ / "productos" / que / "info.yaml").read_text(encoding="utf-8"))
+        if len(info["piezas"]) == 1:
+            rutas = [(info["nombre"], renders.stl_del_producto(info))]
+        else:
+            rutas = [(f"{info['nombre']} - {Path(p['archivo']).stem}", RAIZ / p["ruta"]) for p in info["piezas"]]
+    salida = []
+    for nombre, r in rutas:
+        m = trimesh.load(str(r))
+        if isinstance(m, trimesh.Scene):
+            nodo = sorted(m.graph.nodes_geometry, key=str)[n - 1]
+            giro, geo = m.graph[nodo]
+            m = m.geometry[geo].copy()
+            m.apply_transform(giro)
+        m.merge_vertices()
+        c = m.bounds.mean(axis=0)
+        m.apply_translation([-c[0], -c[1], -m.bounds[0][2]])
+        if not m.is_watertight:
+            print(f"AVISO: {nombre} tiene la malla abierta; revisala en Bambu Studio", file=sys.stderr)
+        salida.append((nombre, m))
+    return salida
+
+
+def huella(m, giro=0):
+    """Sombra de la pieza sobre la cama (matriz de 1 mm) y la esquina de abajo a la izquierda."""
+    from PIL import Image, ImageDraw
+    a = np.radians(giro)
+    v = m.vertices[:, :2] @ np.array([[np.cos(a), np.sin(a)], [-np.sin(a), np.cos(a)]])
+    mn = v.min(axis=0)
+    ancho, alto = np.ceil(v.max(axis=0) - mn).astype(int) + 1
+    im = Image.new("1", (int(ancho), int(alto)))
+    d = ImageDraw.Draw(im)
+    for t in (v - mn)[m.faces]:
+        d.polygon([tuple(p) for p in t], fill=1, outline=1)
+    return np.array(im), mn
+
+
+def engordar(h, r):
+    y, x = np.ogrid[-r:r + 1, -r:r + 1]
+    bola = x * x + y * y <= r * r
+    g = np.pad(h, r)
+    salida = np.zeros_like(g)
+    for dy, dx in zip(*np.nonzero(bola)):
+        salida |= np.roll(np.roll(g, dy - r, 0), dx - r, 1)
+    return salida
+
+
+def lugar(ocupado, h):
+    """Primer lugar libre, de atrás hacia adelante y de izquierda a derecha. None si no entra."""
+    H, W = ocupado.shape
+    if h.shape[0] > H or h.shape[1] > W:
+        return None
+    choque = np.fft.irfft2(np.fft.rfft2(ocupado, (H, W)) * np.conj(np.fft.rfft2(h, (H, W))), (H, W))
+    libre = choque[:H - h.shape[0] + 1, :W - h.shape[1] + 1] < 0.5
+    ys, xs = np.nonzero(libre)
+    if not len(ys):
+        return None
+    k = np.lexsort((xs, -(ys + h.shape[0])))[0]
+    return int(xs[k]), int(ys[k])
+
+
+def cama_vacia():
+    o = np.ones((CAMA, CAMA), bool)
+    o[MARGEN:CAMA - MARGEN, MARGEN:CAMA - MARGEN] = False
+    o[:ESQUINA[1], :ESQUINA[0]] = True
+    return o
+
+
+def acomodar(piezas):
+    """piezas: [(id, malla)], una por unidad. Devuelve una lista de camas: [(id, x, y, giro)]."""
+    formas = {}
+    for k, m in piezas:
+        if k not in formas:
+            formas[k] = [(g, *huella(m, g)) for g in (0, 90)]
+    orden = sorted(piezas, key=lambda p: -max(formas[p[0]][0][1].shape) * 1000 - formas[p[0]][0][1].sum())
+    camas = []
+    for k, _ in orden:
+        for vuelta in range(2):
+            puesto = None
+            for ocupado, puestos in camas:
+                opciones = []
+                for g, h, mn in formas[k]:
+                    if (p := lugar(ocupado, h)):
+                        opciones.append((-(p[1]), p[0], g, h, mn, p))   # la que deja más lugar adelante
+                if opciones:
+                    _, _, g, h, mn, (x, y) = min(opciones, key=lambda o: o[:3])
+                    gorda = engordar(h, AIRE)
+                    y0, x0 = y - AIRE, x - AIRE
+                    ys, xs = np.nonzero(gorda)
+                    ys, xs = ys + y0, xs + x0
+                    ok = (ys >= 0) & (xs >= 0) & (ys < CAMA) & (xs < CAMA)
+                    ocupado[ys[ok], xs[ok]] = True
+                    puesto = (k, x - mn[0], y - mn[1], g)
+                    puestos.append(puesto)
+                    break
+            if puesto:
+                break
+            if vuelta:
+                raise SystemExit(f"La pieza {k} no entra en una cama de {CAMA} x {CAMA} mm")
+            camas.append((cama_vacia(), []))
+    return [p for _, p in camas]
+
+
+def dibujo(puestos, datos):
+    from PIL import Image, ImageDraw
+    e = 4
+    im = Image.new("RGB", (CAMA * e, CAMA * e), "white")
+    d = ImageDraw.Draw(im)
+    for k, x, y, g in puestos:
+        h, mn = huella(datos[k]["malla"], g)
+        capa = Image.fromarray(np.flipud(h)).resize((h.shape[1] * e, h.shape[0] * e))
+        im.paste("#333333", (round((x + mn[0]) * e), round((CAMA - y - mn[1] - h.shape[0]) * e)), capa.convert("L"))
+    d.rectangle((0, 0, CAMA * e - 1, CAMA * e - 1), outline="black", width=3)
+    return im
+
+
+def guardar(salida, puestos, datos):
+    """Proyecto de Bambu Studio con los ajustes de cada pieza."""
+    def u():
+        return str(uuid.uuid4())
+    objetos, armado, ajustes, copias, montaje, rels, ident = [], [], [], [], [], [], 100
+    im = dibujo(puestos, datos)
+    with zipfile.ZipFile(salida, "w", zipfile.ZIP_DEFLATED) as z:
+        for i, k in enumerate(dict.fromkeys(p[0] for p in puestos)):
+            dato, malla_id, obj_id = datos[k], 2 * i + 1, 2 * i + 2
+            m, medio, nombre = dato["malla"], dato["malla"].extents[2] / 2, escape(dato["nombre"], {'"': "&quot;"})
+            ruta = f"/3D/Objects/object_{i + 1}.model"
+            v = "".join('<vertex x="%.5f" y="%.5f" z="%.5f"/>' % (a, b, c - medio) for a, b, c in m.vertices)
+            t = "".join('<triangle v1="%d" v2="%d" v3="%d"/>' % tuple(f) for f in m.faces)
+            z.writestr(ruta[1:], f'<?xml version="1.0" encoding="UTF-8"?>\n<model {NS}><metadata name="BambuStudio:3mfVersion">1'
+                                 f'</metadata><resources><object id="{malla_id}" p:UUID="{u()}" type="model"><mesh><vertices>{v}'
+                                 f'</vertices><triangles>{t}</triangles></mesh></object></resources><build/></model>')
+            rels.append(f'<Relationship Target="{ruta}" Id="rel-{i + 1}" Type="{MODELO_3D}"/>')
+            objetos.append(f'<object id="{obj_id}" p:UUID="{u()}" type="model"><components><component p:path="{ruta}" '
+                           f'objectid="{malla_id}" p:UUID="{u()}" transform="1 0 0 0 1 0 0 0 1 0 0 0"/></components></object>')
+            claves = dict(name=nombre, extruder=1, layer_height=dato["capa"], wall_loops=dato["paredes"],
+                          sparse_infill_density="15%", sparse_infill_pattern="gyroid", enable_support=0)
+            ajustes.append(f'<object id="{obj_id}">' + "".join(f'<metadata key="{a}" value="{b}"/>' for a, b in claves.items())
+                           + f'<metadata face_count="{len(m.faces)}"/><part id="{malla_id}" subtype="normal_part"><metadata key="name" '
+                           f'value="{nombre}"/><metadata key="matrix" value="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1"/><mesh_stat face_count='
+                           f'"{len(m.faces)}" edges_fixed="0" degenerate_facets="0" facets_removed="0" facets_reversed="0" '
+                           'backwards_edges="0"/></part></object>')
+            for j, (_, x, y, g) in enumerate(p for p in puestos if p[0] == k):
+                ident += 20
+                giro = "0 1 0 -1 0 0" if g else "1 0 0 0 1 0"
+                donde = f"{giro} 0 0 1 {x:.3f} {y:.3f} {medio:.5f}"
+                armado.append(f'<item objectid="{obj_id}" p:UUID="{u()}" transform="{donde}" printable="1"/>')
+                copias.append(f'<model_instance><metadata key="object_id" value="{obj_id}"/><metadata key="instance_id" value="{j}"/>'
+                              f'<metadata key="identify_id" value="{ident}"/></model_instance>')
+                montaje.append(f'<assemble_item object_id="{obj_id}" instance_id="{j}" transform="{donde}" offset="0 0 0"/>')
+        z.writestr("3D/3dmodel.model", f'<?xml version="1.0" encoding="UTF-8"?>\n<model {NS}><metadata name="Application">'
+                   'BambuStudio-02.00.00.95</metadata><metadata name="BambuStudio:3mfVersion">1</metadata><metadata name="Title">'
+                   f'Pedido</metadata><resources>{"".join(objetos)}</resources><build p:UUID="{u()}">{"".join(armado)}</build></model>')
+        z.writestr("3D/_rels/3dmodel.model.rels", RELS.format("".join(rels)))
+        z.writestr("Metadata/model_settings.config", '<?xml version="1.0" encoding="UTF-8"?>\n<config>' + "".join(ajustes)
+                   + '<plate><metadata key="plater_id" value="1"/><metadata key="plater_name" value="Pedido"/><metadata key="locked" '
+                   'value="false"/><metadata key="thumbnail_file" value="Metadata/plate_1.png"/>' + "".join(copias) + "</plate><assemble>"
+                   + "".join(montaje) + "</assemble></config>")
+        z.writestr("Metadata/project_settings.config", (RAIZ / "agente/plantillas/bambu-x1c-0.16.json").read_text(encoding="utf-8"))
+        z.writestr("[Content_Types].xml", CONTENIDO)
+        chica = io.BytesIO()
+        im.resize((512, 512)).save(chica, "PNG")
+        z.writestr("Metadata/plate_1.png", chica.getvalue())
+        z.writestr("_rels/.rels", RELS.format(
+            f'<Relationship Target="/3D/3dmodel.model" Id="rel-1" Type="{MODELO_3D}"/><Relationship Target="/Metadata/plate_1.png" '
+            'Id="rel-2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/thumbnail"/>'))
+    im.save(Path(salida).with_suffix(".png"))
+
+
+def controlar(salida, cantidad):
+    """Relee el 3MF: todas las piezas, dentro de la cama, apoyadas y sin tocarse."""
+    import trimesh
+    s = trimesh.load(str(salida))
+    ocupado = np.zeros((CAMA + 2, CAMA + 2), int)
+    nodos = list(s.graph.nodes_geometry)
+    assert len(nodos) == cantidad, f"quedaron {len(nodos)} piezas de {cantidad}"
+    for n in nodos:
+        T, g = s.graph[n]
+        m = s.geometry[g].copy()
+        m.apply_transform(T)
+        assert abs(m.bounds[0][2]) < 0.01, "una pieza no apoya en la cama"
+        assert (m.bounds[0][:2] >= MARGEN - 1).all() and (m.bounds[1][:2] <= CAMA - MARGEN + 1).all(), "una pieza se sale de la cama"
+        h, mn = huella(m)
+        x, y = np.floor(mn).astype(int)
+        ocupado[y:y + h.shape[0], x:x + h.shape[1]] += h
+    assert ocupado.max() <= 1, "hay piezas encimadas"
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("salida", type=Path)
+    ap.add_argument("piezas", nargs="+")
+    a = ap.parse_args()
+    datos, unidades = {}, []
+    for texto in a.piezas:
+        que, n, cant, capa, paredes = leer(texto)
+        for nombre, m in mallas(que, n):
+            k = f"{len(datos) + 1}. {nombre}"
+            datos[k] = dict(nombre=nombre, malla=m, capa=capa, paredes=paredes)
+            unidades += [(k, m)] * cant
+    camas = acomodar(unidades)
+    for i, puestos in enumerate(camas):
+        s = a.salida if not i else a.salida.with_stem(f"{a.salida.stem}-{i + 1}")
+        guardar(s, puestos, datos)
+        controlar(s, len(puestos))
+        print(f"{s}: {len(puestos)} piezas")
+        for k in dict.fromkeys(p[0] for p in puestos):
+            print(f"   {sum(p[0] == k for p in puestos)} x {datos[k]['nombre']} (capa {datos[k]['capa']}, {datos[k]['paredes']} paredes)")
+
+
+if __name__ == "__main__":
+    main()

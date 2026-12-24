@@ -377,6 +377,20 @@ El dueño promociona reels de Instagram (hasta USD 30 en total) y atiende él. E
 - **No:** prometer una fecha sin mirar la cola, contestar por el dueño, dar contacto dentro de Mercado Libre, ni gastar
   o prender un anuncio. Eso lo hace el dueño.
 
+## Pedido vendido: todo en una cama y vista previa (24/12/2026, pedido del dueño)
+
+Cuando el dueño pide el archivo para imprimir un pedido:
+
+1. Confirmá las **cantidades** contra lo que se vendió (la publicación o la bóveda), no contra una imagen o mensaje viejo:
+   en el primer pedido una imagen anterior decía 2 portapelotas y el cliente ya lo había bajado a 1.
+2. `python -m agente.cama salida.3mf "molde.3mf*4@0.16" "soporte.stl*1@0.20/3" un-slug*5` acomoda todo en 256 x 256, con capa y
+   paredes por pieza, y controla que nada se encime ni se salga. Si no entra, arma más camas. Mirá siempre el `.png`. Bambu Studio
+   no corre acá: decíselo al dueño y pedile que mire la vista previa antes de imprimir.
+3. Medí lo que tiene que encajar (la pelota mide 42,7 mm) y avisá si entra justo.
+4. Los archivos con permiso y el 3MF van a la bóveda privada (`Modelos con permiso/Pedidos/`), **nunca a este repo**.
+5. Vista previa para el cliente: un render de la escena `real` con los modelos y cantidades del pedido juntos, en su color, más la
+   lista. Aclará qué es de muestra. Sin datos de contacto si va por Mercado Libre.
+
 ## Producto en uso y Carpi en todas las piezas (18/12/2026, pedido del dueño, OBLIGATORIO)
 
 > "Los productos no se ven en estado de uso, ni tampoco aparece Carpi. Carpi tiene que estar más presente hasta
