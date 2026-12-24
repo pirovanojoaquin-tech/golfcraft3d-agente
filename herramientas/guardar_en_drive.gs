@@ -33,7 +33,7 @@ function doPost(e) {
     const pedido = JSON.parse(e.postData.contents);
     if (pedido.topic && pedido.resource) return notificacionML_(pedido);
     const secreto = prop_('SECRETO');
-    if (secreto && pedido.secreto !== secreto) return json_({ ok: false, error: 'No autorizado' });
+    if (!secreto || pedido.secreto !== secreto) return json_({ ok: false, error: 'No autorizado' });
     if (pedido.accion === 'planilla') return json_(planilla_(pedido));
     const raiz = DriveApp.getFolderById(CARPETA_ID);
     const carpeta = subcarpeta_(raiz, pedido.carpeta);

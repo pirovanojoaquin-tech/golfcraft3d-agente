@@ -1,8 +1,15 @@
-Pillow>=10.0
-PyYAML>=6.0
-requests>=2.31
-numpy
-opencv-python-headless  # control cuadro por cuadro de los clips de IA (agente/clip_ia.py)
-trimesh  # control de choques de las piezas extra en las tomas en uso (agente/en_uso.py)
-scipy  # la usa trimesh para muestrear las piezas extra (sample_surface_even)
-rtree
+# Versiones exactas a propósito (24/12/2026): si alguien sube una versión maliciosa de una librería, los robots no la toman solos.
+# Para actualizar: cambiar el número, correr `pip-audit -r requirements.txt` y probar un workflow antes de seguir.
+Pillow==13.0.0
+PyYAML==6.0.5
+requests==2.34.2
+numpy==2.5.5
+opencv-python-headless==5.1.0.95  # control cuadro por cuadro de los clips de IA (agente/clip_ia.py)
+trimesh==5.2.6  # control de choques de las piezas extra en las tomas en uso (agente/en_uso.py)
+scipy==1.18.1  # la usa trimesh para muestrear las piezas extra (sample_surface_even)
+rtree==1.4.1
+# Las que traen las de arriba
+certifi==2026.11.20
+charset-normalizer==3.5.3
+idna==3.22
+urllib3==2.8.1
