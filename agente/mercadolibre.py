@@ -1440,6 +1440,13 @@ def pedido(nombre, publicar_=False):
         sh = it.get("shipping") or {}
         print(f"PEDIDO {nombre}: ya está publicado: {ya['item_id']} [{it.get('status')} {it.get('sub_status')}] ${it.get('price')} "
               f"stock={it.get('available_quantity')} fotos={len(it.get('pictures') or [])} envío={sh.get('mode')} gratis={sh.get('free_shipping')}")
+        print(f"  creado {it.get('date_created')} | cambiado {it.get('last_updated')} | tags {it.get('tags')} | canales {it.get('channels')} "
+              f"| catálogo {it.get('catalog_listing')} | producto {it.get('user_product_id')} | link {it.get('permalink')}")
+        try:  # el link como lo ve alguien sin entrar a su cuenta
+            r = requests.get(it["permalink"], timeout=20, headers={"User-Agent": "Mozilla/5.0"})
+            print(f"  link público: {[x.status_code for x in r.history] + [r.status_code]} -> {r.url[:160]}")
+        except requests.RequestException as e:
+            print(f"  link público: no se pudo abrir ({type(e).__name__})")
         if publicar_ and "picture_download_pending" in (it.get("sub_status") or []):  # ML no bajó las fotos: van directo
             api("PUT", f"/items/{ya['item_id']}", json={"pictures": [{"id": subir_foto(x)} for x in sorted(dir_.glob("[0-9]*.jpg"))]})
             it = api("GET", f"/items/{ya['item_id']}")
