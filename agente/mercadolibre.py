@@ -122,6 +122,8 @@ def subir(mensaje, rutas=()):
             otro = suyo.setdefault("avisados", {}).get(clave)
             if not otro or otro["ts"] < v["ts"]:
                 suyo["avisados"][clave] = v
+        if mio.get("pedidos"):  # sin esto, un pedido a medida ya publicado se podría publicar dos veces
+            suyo["pedidos"] = {**(suyo.get("pedidos") or {}), **mio["pedidos"]}
         suyo["siguiente"] = max(suyo.get("siguiente", 1), mio.get("siguiente", 1))
         _git("reset", "-q", "--mixed", "origin/main")
         novedades.fusionar("origin/main")  # no pisar las novedades que anotaron otros workflows
@@ -1438,6 +1440,10 @@ def pedido(nombre, publicar_=False):
         sh = it.get("shipping") or {}
         print(f"PEDIDO {nombre}: ya está publicado: {ya['item_id']} [{it.get('status')} {it.get('sub_status')}] ${it.get('price')} "
               f"stock={it.get('available_quantity')} fotos={len(it.get('pictures') or [])} envío={sh.get('mode')} gratis={sh.get('free_shipping')}")
+        if publicar_ and "picture_download_pending" in (it.get("sub_status") or []):  # ML no bajó las fotos: van directo
+            api("PUT", f"/items/{ya['item_id']}", json={"pictures": [{"id": subir_foto(x)} for x in sorted(dir_.glob("[0-9]*.jpg"))]})
+            it = api("GET", f"/items/{ya['item_id']}")
+            print(f"PEDIDO {nombre}: fotos subidas directo [{it.get('status')} {it.get('sub_status')}]")
         return
     d = yaml.safe_load((dir_ / "pedido.yaml").read_text(encoding="utf-8"))
     sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
@@ -1470,6 +1476,7 @@ def pedido(nombre, publicar_=False):
     print(f"PEDIDO {nombre}: ML lo acepta. {plata(d['precio'])}, comisión {plata(com)}, fotos {len(item['pictures'])}")
     if not publicar_:
         return
+    item["pictures"] = [{"id": subir_foto(x)} for x in sorted(dir_.glob("[0-9]*.jpg"))]
     nuevo = api("POST", "/items", json=item)
     estado.setdefault("pedidos", {})[nombre] = {"item_id": nuevo["id"], "link": nuevo.get("permalink", "")}
     guardar(estado)
