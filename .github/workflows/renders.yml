@@ -34,7 +34,7 @@ jobs:
 
       - name: Instalar laminador y Blender
         run: |
-          bash herramientas/apt.sh prusa-slicer blender python3-numpy
+          bash herramientas/apt.sh prusa-slicer openscad blender python3-numpy
           pip install -r requirements.txt
 
       - name: Renderizar

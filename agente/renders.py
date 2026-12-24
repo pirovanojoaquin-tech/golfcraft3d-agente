@@ -26,6 +26,17 @@ VISTAS_ML = {"frente": (10, 0), "angulo": (45, -40), "arriba": (89, 0), "atras":
 ORDEN_COLORES = ["negro", "blanco", "rojo", "azul", "verde", "amarillo", "cian", "gris", "piel", "marroncito"]
 
 
+def compilar(info):
+    """Los STL de los diseños propios no van al repo: se compilan del .scad si faltan (24/12/2026)."""
+    for p in info["piezas"]:
+        ruta = RAIZ / p["ruta"] if p.get("ruta") else None
+        if ruta and not ruta.exists():
+            scad = ruta.with_suffix(".scad")
+            if not scad.exists():
+                raise SystemExit(f"Falta el modelo {p['ruta']}")
+            subprocess.run(["openscad", "-q", "-o", str(ruta), str(scad)], check=True)
+
+
 def stl_del_producto(info):
     # productos de varias piezas sueltas (Colección Golf, 18/12/2026): STL armado solo para las fotos
     if info.get("modelo_vista"):
@@ -72,6 +83,7 @@ def render(stl, destino, color, angulo, giro, muestras, pelota=False):
            "--tam", "1080", "--muestras", str(muestras), "--transparente", "--acentos", acentos_arg(ACENTOS)]
     if pelota:
         cmd.append("--pelota")
+    destino.unlink(missing_ok=True)   # si falla, que se note: antes quedaba la imagen vieja como si fuera nueva
     r = subprocess.run(cmd, capture_output=True, text=True)
     if not destino.exists():
         raise RuntimeError(f"Falló el render {destino.name}: {r.stdout[-500:]}")
@@ -85,6 +97,7 @@ def main():
     a = ap.parse_args()
     carpeta = RAIZ / "productos" / a.slug
     info = yaml.safe_load((carpeta / "info.yaml").read_text(encoding="utf-8"))
+    compilar(info)
     stl = stl_del_producto(info)
     ACENTOS[:] = [(RAIZ / p["ruta"], p["color"]) for p in info["piezas"][1:] if p.get("color") and p.get("ruta")]
     GIRO_BASE[0] = info.get("giro_estudio") or 0
@@ -117,7 +130,10 @@ def main():
             pieza["gramos"] = round(g, 1)
             gramos, minutos = gramos + g, minutos + m
         info.update(gramos=round(gramos, 1), tiempo=formato_tiempo(minutos), gramos_verificados=True)
-    info["medidas_mm"] = medidas(stl, [ruta for ruta, _ in ACENTOS], info.get("escala") or 1.0)
+    nuevas = medidas(stl, [ruta for ruta, _ in ACENTOS], info.get("escala") or 1.0)
+    if not all(nuevas.values()):
+        raise SystemExit(f"Medidas en cero para {a.slug}: no se pudo leer {stl}")
+    info["medidas_mm"] = nuevas
     info["colores_png"] = colores
     (carpeta / "info.yaml").write_text(yaml.safe_dump(info, allow_unicode=True, sort_keys=False), encoding="utf-8")
     print(f"{a.slug}: {len(colores) + 2 + len(VISTAS_ML)} renders, medidas {info['medidas_mm']}")
