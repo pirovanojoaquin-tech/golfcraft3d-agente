@@ -4,8 +4,8 @@ descripcion: Para lucir la colección de pelotas con logos de canchas y torneos.
   quieras.
 personalizable: Color a elección (10 colores de PLA)
 precio: 19800
-gramos: 152.1
-tiempo: 4 h 31 min
+gramos: 179.8
+tiempo: 5 h 26 min
 colores:
 - azul
 - negro
@@ -22,7 +22,7 @@ licencia: Diseño propio
 piezas:
 - archivo: cuerpo.stl
   ruta: disenos/exhibidor-de-pelotas-de-pared/cuerpo.stl
-  gramos: 146.7
+  gramos: 174.4
 - archivo: acento.stl
   ruta: disenos/exhibidor-de-pelotas-de-pared/acento.stl
   gramos: 5.3
@@ -30,7 +30,7 @@ piezas:
 medidas_mm:
   largo: 224
   ancho: 206
-  alto: 26
+  alto: 41
 colores_png:
 - azul
 - negro
@@ -94,69 +94,69 @@ tomas:
     madera: marble_01
     madera_mm: 1500
     muro:
-      y: 13.3
+      y: 21.0
       color: '#E9DCC7'
     props:
     - tipo: pelota
       pos:
       - -78
-      - -12.6
-      - 87.1
+      - -5.6
+      - 85.0
     - tipo: pelota
       pos:
       - -26
-      - -12.6
-      - 87.1
+      - -5.6
+      - 85.0
     - tipo: pelota
       pos:
       - 26
-      - -12.6
-      - 87.1
+      - -5.6
+      - 85.0
     - tipo: pelota
       pos:
       - 78
-      - -12.6
-      - 87.1
+      - -5.6
+      - 85.0
     - tipo: pelota
       pos:
       - -78
-      - -12.6
-      - 139.1
+      - -5.6
+      - 137.0
     - tipo: pelota
       pos:
       - -26
-      - -12.6
-      - 139.1
+      - -5.6
+      - 137.0
     - tipo: pelota
       pos:
       - 26
-      - -12.6
-      - 139.1
+      - -5.6
+      - 137.0
     - tipo: pelota
       pos:
       - 78
-      - -12.6
-      - 139.1
+      - -5.6
+      - 137.0
     - tipo: pelota
       pos:
       - -78
-      - -12.6
-      - 191.1
+      - -5.6
+      - 189.0
     - tipo: pelota
       pos:
       - -26
-      - -12.6
-      - 191.1
+      - -5.6
+      - 189.0
     - tipo: pelota
       pos:
       - 26
-      - -12.6
-      - 191.1
+      - -5.6
+      - 189.0
     - tipo: pelota
       pos:
       - 78
-      - -12.6
-      - 191.1
+      - -5.6
+      - 189.0
     fstop: 8
     levantar_mm: 75
     rotar_producto:
@@ -185,69 +185,69 @@ tomas:
     madera_brillo: 1.1
     madera_color: 0.6
     muro:
-      y: 13.3
+      y: 21.0
       color: '#1E3A2C'
     props:
     - tipo: pelota
       pos:
       - -78
-      - -12.6
-      - 12.1
+      - -5.6
+      - 10.0
     - tipo: pelota
       pos:
       - -26
-      - -12.6
-      - 12.1
+      - -5.6
+      - 10.0
     - tipo: pelota
       pos:
       - 26
-      - -12.6
-      - 12.1
+      - -5.6
+      - 10.0
     - tipo: pelota
       pos:
       - 78
-      - -12.6
-      - 12.1
+      - -5.6
+      - 10.0
     - tipo: pelota
       pos:
       - -78
-      - -12.6
-      - 64.1
+      - -5.6
+      - 62.0
     - tipo: pelota
       pos:
       - -26
-      - -12.6
-      - 64.1
+      - -5.6
+      - 62.0
     - tipo: pelota
       pos:
       - 26
-      - -12.6
-      - 64.1
+      - -5.6
+      - 62.0
     - tipo: pelota
       pos:
       - 78
-      - -12.6
-      - 64.1
+      - -5.6
+      - 62.0
     - tipo: pelota
       pos:
       - -78
-      - -12.6
-      - 116.1
+      - -5.6
+      - 114.0
     - tipo: pelota
       pos:
       - -26
-      - -12.6
-      - 116.1
+      - -5.6
+      - 114.0
     - tipo: pelota
       pos:
       - 26
-      - -12.6
-      - 116.1
+      - -5.6
+      - 114.0
     - tipo: pelota
       pos:
       - 78
-      - -12.6
-      - 116.1
+      - -5.6
+      - 114.0
     fstop: 8
     rotar_producto:
     - 90
@@ -273,69 +273,69 @@ tomas:
     madera: white_oak_veneer
     madera_mm: 1500
     muro:
-      y: 13.3
+      y: 21.0
       color: '#7A8187'
     props:
     - tipo: pelota
       pos:
       - -78
-      - -12.6
-      - 72.1
+      - -5.6
+      - 70.0
     - tipo: pelota
       pos:
       - -26
-      - -12.6
-      - 72.1
+      - -5.6
+      - 70.0
     - tipo: pelota
       pos:
       - 26
-      - -12.6
-      - 72.1
+      - -5.6
+      - 70.0
     - tipo: pelota
       pos:
       - 78
-      - -12.6
-      - 72.1
+      - -5.6
+      - 70.0
     - tipo: pelota
       pos:
       - -78
-      - -12.6
-      - 124.1
+      - -5.6
+      - 122.0
     - tipo: pelota
       pos:
       - -26
-      - -12.6
-      - 124.1
+      - -5.6
+      - 122.0
     - tipo: pelota
       pos:
       - 26
-      - -12.6
-      - 124.1
+      - -5.6
+      - 122.0
     - tipo: pelota
       pos:
       - 78
-      - -12.6
-      - 124.1
+      - -5.6
+      - 122.0
     - tipo: pelota
       pos:
       - -78
-      - -12.6
-      - 176.1
+      - -5.6
+      - 174.0
     - tipo: pelota
       pos:
       - -26
-      - -12.6
-      - 176.1
+      - -5.6
+      - 174.0
     - tipo: pelota
       pos:
       - 26
-      - -12.6
-      - 176.1
+      - -5.6
+      - 174.0
     - tipo: pelota
       pos:
       - 78
-      - -12.6
-      - 176.1
+      - -5.6
+      - 174.0
     fstop: 8
     levantar_mm: 60
     rotar_producto:
@@ -371,69 +371,69 @@ tomas:
     madera_brillo: 1.2
     madera_color: 0.9
     muro:
-      y: 13.3
+      y: 21.0
       color: '#E9DCC7'
     props:
     - tipo: pelota
       pos:
       - -78
-      - -12.6
-      - 12.1
+      - -5.6
+      - 10.0
     - tipo: pelota
       pos:
       - -26
-      - -12.6
-      - 12.1
+      - -5.6
+      - 10.0
     - tipo: pelota
       pos:
       - 26
-      - -12.6
-      - 12.1
+      - -5.6
+      - 10.0
     - tipo: pelota
       pos:
       - 78
-      - -12.6
-      - 12.1
+      - -5.6
+      - 10.0
     - tipo: pelota
       pos:
       - -78
-      - -12.6
-      - 64.1
+      - -5.6
+      - 62.0
     - tipo: pelota
       pos:
       - -26
-      - -12.6
-      - 64.1
+      - -5.6
+      - 62.0
     - tipo: pelota
       pos:
       - 26
-      - -12.6
-      - 64.1
+      - -5.6
+      - 62.0
     - tipo: pelota
       pos:
       - 78
-      - -12.6
-      - 64.1
+      - -5.6
+      - 62.0
     - tipo: pelota
       pos:
       - -78
-      - -12.6
-      - 116.1
+      - -5.6
+      - 114.0
     - tipo: pelota
       pos:
       - -26
-      - -12.6
-      - 116.1
+      - -5.6
+      - 114.0
     - tipo: pelota
       pos:
       - 26
-      - -12.6
-      - 116.1
+      - -5.6
+      - 114.0
     - tipo: pelota
       pos:
       - 78
-      - -12.6
-      - 116.1
+      - -5.6
+      - 114.0
     fstop: 8
     rotar_producto:
     - 90
