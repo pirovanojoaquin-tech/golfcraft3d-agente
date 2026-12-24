@@ -1434,7 +1434,10 @@ def pedido(nombre, publicar_=False):
     estado, dir_ = cargar(), RAIZ / "pedidos" / nombre
     ya = estado.get("pedidos", {}).get(nombre)
     if ya:
-        print(f"PEDIDO {nombre}: ya está publicado ({ya['item_id']})")
+        it = api("GET", f"/items/{ya['item_id']}")
+        sh = it.get("shipping") or {}
+        print(f"PEDIDO {nombre}: ya está publicado: {ya['item_id']} [{it.get('status')} {it.get('sub_status')}] ${it.get('price')} "
+              f"stock={it.get('available_quantity')} fotos={len(it.get('pictures') or [])} envío={sh.get('mode')} gratis={sh.get('free_shipping')}")
         return
     d = yaml.safe_load((dir_ / "pedido.yaml").read_text(encoding="utf-8"))
     sha = subprocess.run(["git", "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()
