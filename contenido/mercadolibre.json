@@ -1290,43 +1290,43 @@
       "calculo": [
         {
           "pack": 1,
-          "precio": 39600,
-          "comision": 6336,
+          "precio": 46200,
+          "comision": 7392,
           "envio": 0,
-          "filamento": 6084,
-          "ganancia": 27180
+          "filamento": 7192,
+          "ganancia": 31616
         },
         {
           "pack": 2,
-          "precio": 79200,
-          "comision": 12672,
+          "precio": 92400,
+          "comision": 14784,
           "envio": 0,
-          "filamento": 12168,
-          "ganancia": 54360
+          "filamento": 14384,
+          "ganancia": 63232
         },
         {
           "pack": 3,
-          "precio": 113000,
-          "comision": 18080,
+          "precio": 131700,
+          "comision": 21072,
           "envio": 0,
-          "filamento": 18252,
-          "ganancia": 76668
+          "filamento": 21576,
+          "ganancia": 89052
         },
         {
           "pack": 5,
-          "precio": 178300,
-          "comision": 28528,
+          "precio": 207900,
+          "comision": 33264,
           "envio": 0,
-          "filamento": 30420,
-          "ganancia": 119352
+          "filamento": 35960,
+          "ganancia": 138676
         },
         {
           "pack": 10,
-          "precio": 336600,
-          "comision": 53856,
+          "precio": 392700,
+          "comision": 62832,
           "envio": 0,
-          "filamento": 60840,
-          "ganancia": 221904
+          "filamento": 71920,
+          "ganancia": 257948
         }
       ],
       "referencia": null,
