@@ -3920,11 +3920,13 @@
   "pedidos": {
     "set-negro-tees": {
       "item_id": "MLA2432271295",
-      "link": "https://articulo.mercadolibre.com.ar/MLA-2432271295-set-golf-negro-porta-tees-con-argolla-y-marcador-de-pelota-negro-_JM"
+      "link": "https://articulo.mercadolibre.com.ar/MLA-2432271295-set-golf-negro-porta-tees-con-argolla-y-marcador-de-pelota-negro-_JM",
+      "status_ml": "paused"
     },
     "set-negro-pelotas": {
       "item_id": "MLA2432142679",
-      "link": "https://articulo.mercadolibre.com.ar/MLA-2432142679-set-golf-negro-porta-pelotas-bolso-y-guia-altura-tee-x5-negro-_JM"
+      "link": "https://articulo.mercadolibre.com.ar/MLA-2432142679-set-golf-negro-porta-pelotas-bolso-y-guia-altura-tee-x5-negro-_JM",
+      "status_ml": "paused"
     }
   }
 }
