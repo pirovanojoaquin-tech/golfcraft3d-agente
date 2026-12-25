@@ -100,6 +100,15 @@ def falta_aprobar(info):
     return info.get("coleccion") == "golf-con-permiso-40" and not info.get("fotos_aprobadas")
 
 
+def piezas_sin_mostrar(info):
+    """Piezas que se venden y no aparecen en las fotos (25/12/2026: el soporte de celular salió sin sus dos patas).
+    Se resuelve con `modelo_vista` (el producto armado), con `color` en cada pieza ya ubicada, o anotando por qué no se
+    ven en `piezas_no_visibles`."""
+    if info.get("modelo_vista") or info.get("piezas_no_visibles"):
+        return []
+    return [p.get("archivo") for p in (info.get("piezas") or [])[1:] if not p.get("color") and not p.get("foto")]
+
+
 def comparar(slug, referencia, salida):
     """Hoja con la foto real del producto a la izquierda y las tomas al lado, para revisar forma y medidas."""
     fotos = [Path(referencia), *sorted((RAIZ / "productos" / slug / "fotos").glob("uso-*.jpg"))]

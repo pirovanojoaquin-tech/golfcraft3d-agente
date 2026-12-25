@@ -991,6 +991,9 @@ Las plantillas ya no son "siempre lo mismo": `python -m agente.planificar` elige
   saludos y recordatorios van en historias. `info` sigue sirviendo en el medio del carrusel (lista numerada con el
   producto al costado).
 - `--desde AAAA-MM-DD` rehace solo desde esa fecha (ej: el día de hoy ya generado queda igual).
+- **El producto se muestra completo y armado** (25/12/2026, lo marcó el dueño): el soporte de celular Caddie salió en fotos
+  sin sus dos patas. `renders.py` corta si hay piezas que no se verían (`control_fotos.piezas_sin_mostrar`). Al armar, medir
+  el encastre y comprobar que todo apoya parejo en la mesa.
 - **Todo lo que sostiene una pelota se mide antes de vender** (24/12/2026): la pelota tiene 42,67 mm; en el modelo tiene que
   haber una esfera libre de 21,3 mm de radio en cada asiento y su centro tiene que caer arriba del apoyo. El exhibidor de pared
   para 12 salió con el centro a 14 mm de la placa: en la foto parecía bien y en la mano la pelota se caía.

@@ -100,6 +100,10 @@ def main():
     if a.solo_ml and info.get("medidas_mm") and all((carpeta / "fotos" / "png" / f"ml-{v}.png").exists() for v in VISTAS_ML):
         print("Las vistas de Mercado Libre ya están")   # no hace falta el modelo (los privados no están en GitHub)
         return
+    faltan = control_fotos.piezas_sin_mostrar(info)
+    if faltan:
+        raise SystemExit(f"{a.slug}: las fotos saldrían sin estas piezas: {', '.join(faltan)}. Armá el producto en "
+                         "`modelo_vista` o ubicá cada pieza con su `color` (o anotá el motivo en `piezas_no_visibles`)")
     compilar(info)
     stl = stl_del_producto(info)
     ACENTOS[:] = [(RAIZ / p["ruta"], p["color"]) for p in info["piezas"][1:] if p.get("color") and p.get("ruta")]
