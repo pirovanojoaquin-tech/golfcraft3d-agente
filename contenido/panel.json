@@ -1,9 +1,9 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-25 08:18",
+   "actualizado": "2026-12-25 14:51",
    "hoy": "2026-12-25",
-   "commit": "b8d12c4",
+   "commit": "91e5535",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
@@ -147,9 +147,7 @@
      "nombre": "Soporte de celular Caddie",
      "estado": "publicado",
      "mascota": null
-    }
-   ],
-   "proximos": [
+    },
     {
      "id": "2026-12-25-historia-1",
      "fecha": "2026-12-25",
@@ -157,7 +155,7 @@
      "tipo": "STORY",
      "producto": "portabebidas-bolsa-de-golf",
      "nombre": "Portalatas bolsa de golf",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
     },
     {
@@ -167,9 +165,11 @@
      "tipo": "CAROUSEL",
      "producto": "portabebidas-bolsa-de-golf",
      "nombre": "Portalatas bolsa de golf",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
-    },
+    }
+   ],
+   "proximos": [
     {
      "id": "2026-12-25-historia-2",
      "fecha": "2026-12-25",
@@ -553,6 +553,11 @@
    ],
    "novedades": [
     {
+     "fecha": "2026-12-25 12:38",
+     "tipo": "producto",
+     "texto": "Estreno en Instagram y en la web: Portalatas bolsa de golf (Mercado Libre se publica solo enseguida)"
+    },
+    {
      "fecha": "2026-12-25 08:17",
      "tipo": "promo",
      "texto": "Terminó Navidad: los precios volvieron a la normalidad en ML y en la web."
@@ -696,11 +701,6 @@
      "fecha": "2026-12-22 03:29",
      "tipo": "producto",
      "texto": "Publicado en Mercado Libre: Guía de salida para putt ajustable x1 a $32.200 (te quedan ~$16.284) · ver aviso"
-    },
-    {
-     "fecha": "2026-12-22 03:27",
-     "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Valija para 6 pelotas de golf x1 a $43.400 (te quedan ~$30.754) · ver aviso"
     }
    ],
    "fallas": [
@@ -765,56 +765,6 @@
     "url": "/_blob/6863a74cd3ad2fee6dd8d5de3377deb4"
    },
    "proximos": [
-    {
-     "id": "2026-12-25-historia-1",
-     "fecha": "2026-12-25",
-     "hora": "10:00",
-     "tipo": "STORY",
-     "producto": "portabebidas-bolsa-de-golf",
-     "nombre": "Portalatas bolsa de golf",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-25/historia-1.jpg",
-       "url": "/_blob/b1eedcca121101ff7a1b9e9425c471ce"
-      }
-     ],
-     "caption": ""
-    },
-    {
-     "id": "2026-12-25-post",
-     "fecha": "2026-12-25",
-     "hora": "12:30",
-     "tipo": "CAROUSEL",
-     "producto": "portabebidas-bolsa-de-golf",
-     "nombre": "Portalatas bolsa de golf",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-25/post-1.jpg",
-       "url": "/_blob/356e990dd60529eefd1f1d53f00c974c"
-      },
-      {
-       "ruta": "contenido/media/2026-12-25/post-2.jpg",
-       "url": "/_blob/9c0100125740d119556fd59d55874265"
-      },
-      {
-       "ruta": "contenido/media/2026-12-25/post-3.jpg",
-       "url": "/_blob/d5c901b777a709bad280229e76f64da1"
-      },
-      {
-       "ruta": "contenido/media/2026-12-25/post-4.jpg",
-       "url": "/_blob/9e73da6efca6d80e3653a4887be45d6f"
-      },
-      {
-       "ruta": "contenido/media/2026-12-25/post-5.jpg",
-       "url": "/_blob/00eeefad67ae7086fedf54b694b753a5"
-      }
-     ],
-     "caption": "Feliz Navidad desde el quincho ⛳🎄\nCuarenta grados, la mesa llena y la lata transpirando. Este portalatas con forma de bolsa de golf tiene asa y bolsillos en relieve: entra una lata estándar de 354 ml y la mesa queda seca.\nDespués queda de adorno en el bar. Pedilo en tu color por DM.\nDiseño original de CHurc, con permiso.\n#19hoyo #regalogolf #navidad #portalatas\n#golf #golfargentina #impresion3d #golfcraft3d"
-    },
     {
      "id": "2026-12-25-historia-2",
      "fecha": "2026-12-25",
@@ -1370,6 +1320,56 @@
       }
      ],
      "caption": ""
+    },
+    {
+     "id": "2026-12-31-historia-1",
+     "fecha": "2026-12-31",
+     "hora": "10:00",
+     "tipo": "STORY",
+     "producto": "portabebidas-pelota-con-asa",
+     "nombre": "Portalatas pelota de golf con asa de tee",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-31/historia-1.jpg",
+       "url": null
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "id": "2026-12-31-post",
+     "fecha": "2026-12-31",
+     "hora": "12:30",
+     "tipo": "CAROUSEL",
+     "producto": "portabebidas-pelota-con-asa",
+     "nombre": "Portalatas pelota de golf con asa de tee",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-31/post-1.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2026-12-31/post-2.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2026-12-31/post-3.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2026-12-31/post-4.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2026-12-31/post-5.jpg",
+       "url": null
+      }
+     ],
+     "caption": "Último drive del año: levantar la lata por el tee 🥂\nPortalatas con forma de pelota de golf gigante y un tee como asa. Entra una lata estándar de 354 ml y la agarrás sin calentarla con la mano.\nGracias por este 2026. ¡Feliz año! Para pedirlo, escribinos por DM.\nDiseño original de jgentry, con permiso.\n#findeaño #19hoyo #regalogolf #portalatas\n#golf #golfargentina #impresion3d #golfcraft3d"
     }
    ],
    "destacadas": [
@@ -3419,12 +3419,6 @@
  "medios_pedidos": [
   "contenido/grilla/2027-01-05.jpg",
   "contenido/media/destacadas/navidad.jpg",
-  "contenido/media/2026-12-25/historia-1.jpg",
-  "contenido/media/2026-12-25/post-1.jpg",
-  "contenido/media/2026-12-25/post-2.jpg",
-  "contenido/media/2026-12-25/post-3.jpg",
-  "contenido/media/2026-12-25/post-4.jpg",
-  "contenido/media/2026-12-25/post-5.jpg",
   "contenido/media/2026-12-25/historia-2.jpg",
   "contenido/media/2026-12-25/reel.mp4",
   "contenido/media/2026-12-25/historia-3.jpg",
