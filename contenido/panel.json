@@ -1,63 +1,13 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-24 14:50",
-   "hoy": "2026-12-24",
-   "commit": "c071a3a",
+   "actualizado": "2026-12-25 08:18",
+   "hoy": "2026-12-25",
+   "commit": "b8d12c4",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
    "publicados": [
-    {
-     "id": "2026-12-21-reel",
-     "fecha": "2026-12-21",
-     "hora": "09:00",
-     "tipo": "REEL",
-     "producto": "soporte-de-pared-para-3-palos",
-     "nombre": "Soporte de pared para 3 palos",
-     "estado": "publicado",
-     "mascota": "carpi"
-    },
-    {
-     "id": "2026-12-21-historia-1",
-     "fecha": "2026-12-21",
-     "hora": "10:00",
-     "tipo": "STORY",
-     "producto": "marcadores-de-bola-navidenos-x4",
-     "nombre": "Marcadores de bola navideños x4",
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-21-post",
-     "fecha": "2026-12-21",
-     "hora": "12:30",
-     "tipo": "CAROUSEL",
-     "producto": "marcadores-de-bola-navidenos-x4",
-     "nombre": "Marcadores de bola navideños x4",
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-21-historia-2",
-     "fecha": "2026-12-21",
-     "hora": "16:00",
-     "tipo": "STORY",
-     "producto": null,
-     "nombre": null,
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-21-historia-3",
-     "fecha": "2026-12-21",
-     "hora": "20:30",
-     "tipo": "STORY",
-     "producto": "marcadores-de-bola-navidenos-x4",
-     "nombre": "Marcadores de bola navideños x4",
-     "estado": "publicado",
-     "mascota": null
-    },
     {
      "id": "2026-12-22-historia-1",
      "fecha": "2026-12-22",
@@ -167,9 +117,7 @@
      "nombre": "Soporte de celular Caddie",
      "estado": "publicado",
      "mascota": null
-    }
-   ],
-   "proximos": [
+    },
     {
      "id": "2026-12-24-historia-2",
      "fecha": "2026-12-24",
@@ -177,7 +125,7 @@
      "tipo": "STORY",
      "producto": null,
      "nombre": null,
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
     },
     {
@@ -187,7 +135,7 @@
      "tipo": "REEL",
      "producto": "soporte-de-celular-caddie",
      "nombre": "Soporte de celular Caddie",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": "carpi"
     },
     {
@@ -197,9 +145,11 @@
      "tipo": "STORY",
      "producto": "soporte-de-celular-caddie",
      "nombre": "Soporte de celular Caddie",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
-    },
+    }
+   ],
+   "proximos": [
     {
      "id": "2026-12-25-historia-1",
      "fecha": "2026-12-25",
@@ -549,9 +499,99 @@
      "nombre": "Portalatas pelota de golf con asa de tee",
      "estado": "pendiente",
      "mascota": null
+    },
+    {
+     "id": "2027-01-01-historia-1",
+     "fecha": "2027-01-01",
+     "hora": "10:00",
+     "tipo": "STORY",
+     "producto": "estuche-de-cartas-con-cierre",
+     "nombre": "Estuche para cartas con cierre",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2027-01-01-post",
+     "fecha": "2027-01-01",
+     "hora": "12:30",
+     "tipo": "CAROUSEL",
+     "producto": "estuche-de-cartas-con-cierre",
+     "nombre": "Estuche para cartas con cierre",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2027-01-01-historia-2",
+     "fecha": "2027-01-01",
+     "hora": "16:00",
+     "tipo": "STORY",
+     "producto": null,
+     "nombre": null,
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2027-01-01-reel",
+     "fecha": "2027-01-01",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": "estuche-de-cartas-con-cierre",
+     "nombre": "Estuche para cartas con cierre",
+     "estado": "pendiente",
+     "mascota": "carpi"
+    },
+    {
+     "id": "2027-01-01-historia-3",
+     "fecha": "2027-01-01",
+     "hora": "20:30",
+     "tipo": "STORY",
+     "producto": "estuche-de-cartas-con-cierre",
+     "nombre": "Estuche para cartas con cierre",
+     "estado": "pendiente",
+     "mascota": null
     }
    ],
    "novedades": [
+    {
+     "fecha": "2026-12-25 08:17",
+     "tipo": "promo",
+     "texto": "Terminó Navidad: los precios volvieron a la normalidad en ML y en la web."
+    },
+    {
+     "fecha": "2026-12-25 08:17",
+     "tipo": "falla",
+     "texto": "No pude terminar la promo Navidad en MLA2295703885: PUT /items/MLA2295703885 -> 400: Cannot update item MLA2295703885 [status:inactive, has_bids:false] (price is not modifiable. [error item.price.not_modifiable])"
+    },
+    {
+     "fecha": "2026-12-25 08:17",
+     "tipo": "falla",
+     "texto": "No pude terminar la promo Navidad en MLA4206051028: PUT /items/MLA4206051028 -> 400: Cannot update item MLA4206051028 [status:inactive, has_bids:false] (price is not modifiable. [error item.price.not_modifiable])"
+    },
+    {
+     "fecha": "2026-12-25 08:17",
+     "tipo": "falla",
+     "texto": "No pude terminar la promo Navidad en MLA2268431899: PUT /items/MLA2268431899 -> 400: Cannot update item MLA2268431899 [status:inactive, has_bids:false] (price is not modifiable. [error item.price.not_modifiable])"
+    },
+    {
+     "fecha": "2026-12-25 08:17",
+     "tipo": "falla",
+     "texto": "No pude terminar la promo Navidad en MLA2268444869: PUT /items/MLA2268444869 -> 400: Cannot update item MLA2268444869 [status:inactive, has_bids:false] (price is not modifiable. [error item.price.not_modifiable])"
+    },
+    {
+     "fecha": "2026-12-25 08:17",
+     "tipo": "falla",
+     "texto": "No pude terminar la promo Navidad en MLA4178264356: PUT /items/MLA4178264356 -> 400: Cannot update item MLA4178264356 [status:inactive, has_bids:false] (price is not modifiable. [error item.price.not_modifiable])"
+    },
+    {
+     "fecha": "2026-12-25 08:17",
+     "tipo": "falla",
+     "texto": "No pude terminar la promo Navidad en MLA2274894393: PUT /items/MLA2274894393 -> 400: Cannot update item MLA2274894393 [status:inactive, has_bids:false] (price is not modifiable. [error item.price.not_modifiable])"
+    },
+    {
+     "fecha": "2026-12-25 08:17",
+     "tipo": "falla",
+     "texto": "No pude terminar la promo Navidad en MLA4139817578: PUT /items/MLA4139817578 -> 400: Cannot update item MLA4139817578 [status:inactive, has_bids:false] (price is not modifiable. [error item.price.not_modifiable])"
+    },
     {
      "fecha": "2026-12-24 12:44",
      "tipo": "producto",
@@ -661,49 +701,44 @@
      "fecha": "2026-12-22 03:27",
      "tipo": "producto",
      "texto": "Publicado en Mercado Libre: Valija para 6 pelotas de golf x1 a $43.400 (te quedan ~$30.754) · ver aviso"
-    },
-    {
-     "fecha": "2026-12-22 03:24",
-     "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Anotador de golpes de 9 hoyos x1 a $14.800 (te quedan ~$8.103) · ver aviso"
-    },
-    {
-     "fecha": "2026-12-22 03:22",
-     "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Bandera de golf para el jardín x1 a $34.800 (te quedan ~$24.747) · ver aviso"
-    },
-    {
-     "fecha": "2026-12-22 03:19",
-     "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Varillas de alineación cortas (34 y 15 cm) x1 a $14.000 (te quedan ~$8.587) · ver aviso"
-    },
-    {
-     "fecha": "2026-12-22 03:17",
-     "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Varilla de alineación desmontable (tramos de 28, 28 y 22 cm) x1 a $14.000 (te quedan ~$8.202) · ver aviso"
-    },
-    {
-     "fecha": "2026-12-22 03:14",
-     "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Tees de aletas x10 x1 a $14.000 (te quedan ~$8.420) · ver aviso"
-    },
-    {
-     "fecha": "2026-12-22 03:12",
-     "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Marcadores de green con dibujos x5 x1 a $14.000 (te quedan ~$8.801) · ver aviso"
-    },
-    {
-     "fecha": "2026-12-22 03:09",
-     "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Tee calado para alfombra y simulador x3 x1 a $14.000 (te quedan ~$8.274) · ver aviso"
-    },
-    {
-     "fecha": "2026-12-22 03:06",
-     "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Portatees largo con argolla x1 a $14.000 (te quedan ~$8.529) · ver aviso"
     }
    ],
    "fallas": [
+    {
+     "fecha": "2026-12-25 08:17",
+     "tipo": "falla",
+     "texto": "No pude terminar la promo Navidad en MLA2295703885: PUT /items/MLA2295703885 -> 400: Cannot update item MLA2295703885 [status:inactive, has_bids:false] (price is not modifiable. [error item.price.not_modifiable])"
+    },
+    {
+     "fecha": "2026-12-25 08:17",
+     "tipo": "falla",
+     "texto": "No pude terminar la promo Navidad en MLA4206051028: PUT /items/MLA4206051028 -> 400: Cannot update item MLA4206051028 [status:inactive, has_bids:false] (price is not modifiable. [error item.price.not_modifiable])"
+    },
+    {
+     "fecha": "2026-12-25 08:17",
+     "tipo": "falla",
+     "texto": "No pude terminar la promo Navidad en MLA2268431899: PUT /items/MLA2268431899 -> 400: Cannot update item MLA2268431899 [status:inactive, has_bids:false] (price is not modifiable. [error item.price.not_modifiable])"
+    },
+    {
+     "fecha": "2026-12-25 08:17",
+     "tipo": "falla",
+     "texto": "No pude terminar la promo Navidad en MLA2268444869: PUT /items/MLA2268444869 -> 400: Cannot update item MLA2268444869 [status:inactive, has_bids:false] (price is not modifiable. [error item.price.not_modifiable])"
+    },
+    {
+     "fecha": "2026-12-25 08:17",
+     "tipo": "falla",
+     "texto": "No pude terminar la promo Navidad en MLA4178264356: PUT /items/MLA4178264356 -> 400: Cannot update item MLA4178264356 [status:inactive, has_bids:false] (price is not modifiable. [error item.price.not_modifiable])"
+    },
+    {
+     "fecha": "2026-12-25 08:17",
+     "tipo": "falla",
+     "texto": "No pude terminar la promo Navidad en MLA2274894393: PUT /items/MLA2274894393 -> 400: Cannot update item MLA2274894393 [status:inactive, has_bids:false] (price is not modifiable. [error item.price.not_modifiable])"
+    },
+    {
+     "fecha": "2026-12-25 08:17",
+     "tipo": "falla",
+     "texto": "No pude terminar la promo Navidad en MLA4139817578: PUT /items/MLA4139817578 -> 400: Cannot update item MLA4139817578 [status:inactive, has_bids:false] (price is not modifiable. [error item.price.not_modifiable])"
+    },
     {
      "fecha": "2026-12-22 03:02",
      "tipo": "falla",
@@ -718,36 +753,6 @@
      "fecha": "2026-12-22 02:54",
      "tipo": "falla",
      "texto": "Mercado Libre no aceptó #50 Portaútiles bolsa de golf grande\nPOST /items/validate -> 400: Couldn't obtain a valid item condition mapping from ITEM_CONDITION attribute. Please provide a valid value_id.\n\nNo se publicó nada. Lo reviso en la rutina de la semana."
-    },
-    {
-     "fecha": "2026-12-22 02:52",
-     "tipo": "falla",
-     "texto": "Mercado Libre no aceptó #49 Portaútiles pelota de golf abierto\nPOST /items/validate -> 400: Couldn't obtain a valid item condition mapping from ITEM_CONDITION attribute. Please provide a valid value_id.\n\nNo se publicó nada. Lo reviso en la rutina de la semana."
-    },
-    {
-     "fecha": "2026-12-22 02:48",
-     "tipo": "falla",
-     "texto": "Mercado Libre no aceptó #47 Cesto pelota de golf\nPOST /items/validate -> 400: Couldn't obtain a valid item condition mapping from ITEM_CONDITION attribute. Please provide a valid value_id.\n\nNo se publicó nada. Lo reviso en la rutina de la semana."
-    },
-    {
-     "fecha": "2026-12-21 05:57",
-     "tipo": "falla",
-     "texto": "Tu publicación cambió a «under_review»: Anillo De Precisión Para El Putt Golf Pack X2 Impreso 3d Verde\nMotivo: forbidden\nVer publicación"
-    },
-    {
-     "fecha": "2026-12-20 23:08",
-     "tipo": "falla",
-     "texto": "Tu publicación cambió a «under_review»: Arreglapiques Golf Con Marcador De Bola Pack X10 Impreso 3d Negro\nMotivo: forbidden\nVer publicación"
-    },
-    {
-     "fecha": "2026-12-20 23:08",
-     "tipo": "falla",
-     "texto": "Tu publicación cambió a «under_review»: Soporte De Plano De Swing Golf Pack X2 Impreso 3d Verde\nMotivo: forbidden\nVer publicación"
-    },
-    {
-     "fecha": "2026-12-20 23:08",
-     "tipo": "falla",
-     "texto": "Tu publicación cambió a «under_review»: Entrenador De Alineación Zwing Golf Impreso 3d Verde\nMotivo: forbidden\nVer publicación"
     }
    ],
    "errores": [],
@@ -760,57 +765,6 @@
     "url": "/_blob/6863a74cd3ad2fee6dd8d5de3377deb4"
    },
    "proximos": [
-    {
-     "id": "2026-12-24-historia-2",
-     "fecha": "2026-12-24",
-     "hora": "16:00",
-     "tipo": "STORY",
-     "producto": null,
-     "nombre": null,
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-24/historia-2.jpg",
-       "url": "/_blob/e30d2bf5a37e2483e7a46f6ff04afb1b"
-      }
-     ],
-     "caption": ""
-    },
-    {
-     "id": "2026-12-24-reel",
-     "fecha": "2026-12-24",
-     "hora": "19:00",
-     "tipo": "REEL",
-     "producto": "soporte-de-celular-caddie",
-     "nombre": "Soporte de celular Caddie",
-     "estado": "pendiente",
-     "mascota": "carpi",
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-24/reel.mp4",
-       "url": "/_blob/0a1a037e238f6619907db8bba5a478dd"
-      }
-     ],
-     "caption": "¿Mirás tu swing con el celu en la mano? 🏌️\n\nGrabé mi swing... y para verlo tenía que sostener el celu con una mano y el mate con la otra. No da. Así que ahora lo apoyo en el Caddie: queda parado, inclinado, y lo miro tranqui. El swing se hace con calma.\n\nSoporte de celular Caddie · Diseño original de Jabz94, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
-    },
-    {
-     "id": "2026-12-24-historia-3",
-     "fecha": "2026-12-24",
-     "hora": "20:30",
-     "tipo": "STORY",
-     "producto": "soporte-de-celular-caddie",
-     "nombre": "Soporte de celular Caddie",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-24/historia-3.jpg",
-       "url": "/_blob/217f2969ffc4727b0dfcf99a42d7c4c2"
-      }
-     ],
-     "caption": ""
-    },
     {
      "id": "2026-12-25-historia-1",
      "fecha": "2026-12-25",
@@ -1365,6 +1319,57 @@
       }
      ],
      "caption": "Último repaso del año: las llaves, el marcador y los tees, todos desaparecidos 🔑\nEl cuenco green, con hoyuelos de pelota y 17 cm de diámetro, junta todo en la entrada o el escritorio. Llegás, vaciás los bolsillos y la próxima salida ya está armada.\nPedilo en tu color 📩\nDiseño original de Dominik´s 3D druck, con permiso.\n#orden #regalogolf #accesoriosdegolf #decogolf\n#golf #golfargentina #impresion3d #golfcraft3d"
+    },
+    {
+     "id": "2026-12-30-historia-2",
+     "fecha": "2026-12-30",
+     "hora": "16:00",
+     "tipo": "STORY",
+     "producto": null,
+     "nombre": null,
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-30/historia-2.jpg",
+       "url": "/_blob/df2bf8020e6b6390f8104a0593dfa8e4"
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "id": "2026-12-30-reel",
+     "fecha": "2026-12-30",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": "cuenco-green",
+     "nombre": "Cuenco green para pelotas y llaves",
+     "estado": "pendiente",
+     "mascota": "carpi",
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-30/reel.mp4",
+       "url": "/_blob/063eba679ef4243bcb81ce14709018c4"
+      }
+     ],
+     "caption": "¿Saliste a la cancha sin tees otra vez? 🏌️\n\nLlegué al primer hoyo... y los tees en casa. Desde que tengo el cuenco green en la entrada, dejo todo ahí: pelotas, tees, marcador y las llaves. Salís, agarrás, y listo. El swing se hace con calma.\n\nCuenco green para pelotas y llaves · Diseño original de Dominik´s 3D druck, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
+    },
+    {
+     "id": "2026-12-30-historia-3",
+     "fecha": "2026-12-30",
+     "hora": "20:30",
+     "tipo": "STORY",
+     "producto": "cuenco-green",
+     "nombre": "Cuenco green para pelotas y llaves",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-30/historia-3.jpg",
+       "url": "/_blob/83a0e5c318a8122b317810cc6e06d3d4"
+      }
+     ],
+     "caption": ""
     }
    ],
    "destacadas": [
@@ -2148,17 +2153,7 @@
      "preguntas": 0
     }
    ],
-   "promos": [
-    {
-     "nombre": "Navidad",
-     "tamanio": "grande",
-     "descuento": 0.1,
-     "desde": "2026-12-16",
-     "hasta": "2026-12-24",
-     "motivo": "fecha fuerte (Navidad): la gente busca regalos y compara precios",
-     "productos": 24
-    }
-   ],
+   "promos": [],
    "ml_publicados": 62
   },
   "precios": {
@@ -3328,7 +3323,7 @@
    "disponible_mes": 0,
    "gastado_semana": 0,
    "disponible_semana": 0,
-   "proyeccion_mes": 38647,
+   "proyeccion_mes": 37161,
    "restante_pct": 0.0,
    "reels_con_voz": 1,
    "reels_registrados": 2,
@@ -3424,9 +3419,6 @@
  "medios_pedidos": [
   "contenido/grilla/2027-01-05.jpg",
   "contenido/media/destacadas/navidad.jpg",
-  "contenido/media/2026-12-24/historia-2.jpg",
-  "contenido/media/2026-12-24/reel.mp4",
-  "contenido/media/2026-12-24/historia-3.jpg",
   "contenido/media/2026-12-25/historia-1.jpg",
   "contenido/media/2026-12-25/post-1.jpg",
   "contenido/media/2026-12-25/post-2.jpg",
@@ -3489,6 +3481,15 @@
   "contenido/media/2026-12-31/post-5.jpg",
   "contenido/media/2026-12-31/historia-2.jpg",
   "contenido/media/2026-12-31/reel.mp4",
-  "contenido/media/2026-12-31/historia-3.jpg"
+  "contenido/media/2026-12-31/historia-3.jpg",
+  "contenido/media/2027-01-01/historia-1.jpg",
+  "contenido/media/2027-01-01/post-1.jpg",
+  "contenido/media/2027-01-01/post-2.jpg",
+  "contenido/media/2027-01-01/post-3.jpg",
+  "contenido/media/2027-01-01/post-4.jpg",
+  "contenido/media/2027-01-01/post-5.jpg",
+  "contenido/media/2027-01-01/historia-2.jpg",
+  "contenido/media/2027-01-01/reel.mp4",
+  "contenido/media/2027-01-01/historia-3.jpg"
  ]
 }
