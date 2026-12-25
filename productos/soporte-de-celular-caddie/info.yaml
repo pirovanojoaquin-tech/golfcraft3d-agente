@@ -7,7 +7,8 @@ precio: 11000
 gramos: 78.9
 tiempo: 2 h 59 min
 destacado: false
-notas: 'El archivo de la bóveda ya viene sin los logos de Titleist, TaylorMade, Callaway,
+notas: '25/12/2026: las patas del autor llegaban 2 mm más abajo que la base; se acortó solo la caña (pata-*-corta.stl).
+  El archivo de la bóveda ya viene sin los logos de Titleist, TaylorMade, Callaway,
   Cobra ni PING y con el logo de GolfCraft3D en relieve (costado). Quedan 3 marquitas
   de menos de 4 mm (restos del borrado, no se reconoce ninguna marca): se probó rellenarlas
   editando la malla y la superficie quedaba peor, así que se dejaron. Revisar en la
@@ -30,15 +31,18 @@ piezas:
   gramos: 74.3
   origen_boveda: Modelos con permiso/13 - Soporte de celular Caddie/01 - Cuerpo del
     soporte.stl
-- archivo: pata-izquierda.stl
-  ruta: disenos/soporte-de-celular-caddie/modelo-privado/pata-izquierda.stl
+- archivo: pata-izquierda-corta.stl   # la que se imprime (acostada, sin soportes)
+  ruta: disenos/soporte-de-celular-caddie/modelo-privado/pata-izquierda-armada.stl   # ya puesta en su encastre, para las fotos
+  color: negro
   gramos: 2.3
   origen_boveda: Modelos con permiso/13 - Soporte de celular Caddie/02 - Pata izquierda.stl
-- archivo: pata-derecha.stl
-  ruta: disenos/soporte-de-celular-caddie/modelo-privado/pata-derecha.stl
+- archivo: pata-derecha-corta.stl   # la que se imprime (acostada, sin soportes)
+  ruta: disenos/soporte-de-celular-caddie/modelo-privado/pata-derecha-armada.stl   # ya puesta en su encastre, para las fotos
+  color: negro
   gramos: 2.3
   origen_boveda: Modelos con permiso/13 - Soporte de celular Caddie/03 - Pata derecha.stl
-armado: Las dos patas se encastran abajo del cuerpo (sin tornillos ni pegamento).
+armado: "Las dos patas se encastran atrás, en los dos enganches de arriba, y se abren hasta la mesa como el trípode de una
+  bolsa de golf (sin tornillos ni pegamento). La derecha y la izquierda no son iguales: la suela tiene que quedar plana."
 escala: null
 reel: true
 ml_titulo: Soporte Celular Escritorio Bolsa De Golf Regalo Golfista
@@ -64,6 +68,7 @@ ficha:
     se vea que el celular apoya en el borde.'
   - Mesa oscura con una pelota y unos tees al lado del soporte con el celular.
   errores_a_evitar:
+  - Mostrarlo sin las dos patas abiertas atrás (lo marcó el dueño el 25/12/2026).
   - Mostrarlo sin un celular puesto (no se entiende para qué sirve).
   - 'Mostrarlo en un green o en la cancha: es de escritorio.'
   - Logos de marcas de golf en el soporte o en la pantalla.
@@ -230,8 +235,8 @@ tomas:
   - 1200
   - 460
 medidas_mm:
-  largo: 104
-  ancho: 70
+  largo: 105
+  ancho: 104
   alto: 124
 colores_png:
 - rojo
@@ -249,7 +254,7 @@ combinaciones:
 - nombre: Regalo
   colores:
     soporte: rojo
-    patas: blanco
+    patas: negro
 - nombre: Blanco
   colores:
     soporte: blanco
