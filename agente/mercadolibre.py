@@ -569,9 +569,11 @@ def descripcion(info, n, colores, con_variantes):
                    "o el retiro en persona."]
     lineas += ["", f"Se fabrica a pedido: se despacha dentro de los {CFG['dias_preparacion']} días hábiles."
                if CFG["dias_preparacion"] else "Stock disponible: se despacha en 24 horas hábiles.",
-               "Diseños GolfCraft3D."]
-    if credito.pendiente(info):
-        lineas.append(credito.GENERICO + ".")
+               "Impreso por GolfCraft3D." if info.get("autor_original") or info.get("autor") else "Diseños GolfCraft3D."]
+    permiso = credito.pendiente(info) or str(info.get("licencia") or "").lower().startswith("permiso")
+    if permiso and credito.linea(info):   # con permiso del autor: `licencia` es una nota interna, nunca va al aviso (25/12/2026)
+        if credito.linea(info) not in info.get("descripcion", ""):
+            lineas.append(credito.linea(info) + ".")
     elif info.get("autor") and info.get("licencia"):
         lineas.append(f"Diseño original: {info['autor']} (licencia {info['licencia']}).")
     return "\n".join(lineas)
