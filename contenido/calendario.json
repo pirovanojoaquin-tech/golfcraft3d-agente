@@ -3741,7 +3741,7 @@
       "contenido/media/2026-12-25/reel.mp4"
     ],
     "caption": "¿La lata se te calienta en la mano? 🏌️\n\nNavidad, cuarenta grados... y la lata se me calienta en la mano antes del brindis. Por eso uso el portalatas con forma de bolsa de golf. La agarrás del asa, no moja la mesa, y queda divino en el quincho. El swing se hace con calma.\n\nPortalatas bolsa de golf · Diseño original de CHurc, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf",
-    "estado": "pendiente",
+    "estado": "publicado",
     "mascota": "carpi",
     "fuente": "higgsfield",
     "ambiente": "patio-navidad-verano",
@@ -3753,7 +3753,9 @@
       "ritmo": "lento"
     },
     "musica": "fluffing-a-duck",
-    "voz": true
+    "voz": true,
+    "ig_media_id": "17896164474456587",
+    "publicado_en": "2026-12-25T19:14:58-03:00"
   },
   {
     "id": "2026-12-25-historia-3",
