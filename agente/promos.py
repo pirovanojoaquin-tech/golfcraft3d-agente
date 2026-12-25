@@ -222,7 +222,11 @@ def empezar(est, promo, simular):
 
 def terminar(est, promo, simular):
     if not simular:
+        estado = json.loads((RAIZ / "contenido" / "mercadolibre.json").read_text(encoding="utf-8"))["productos"]
+        retirados = {i for p in estado.values() for i in p.get("anteriores", [])}  # avisos reemplazados: ML no los deja tocar
         for a in promo.get("avisos", []):
+            if a["item_id"] in retirados:
+                continue
             try:
                 ml_terminar(a)
             except Exception as e:
