@@ -3902,6 +3902,11 @@
       "estado": "error",
       "intentos": 3,
       "desde": 1798172195
+    },
+    "portabebidas-bolsa-de-golf": {
+      "estado": "error",
+      "intentos": 1,
+      "desde": 1798213264
     }
   },
   "avisados": {
