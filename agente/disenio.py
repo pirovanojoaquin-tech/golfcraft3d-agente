@@ -1153,7 +1153,7 @@ def slide_pasos_foto(titulo, pasos, foto, carpi_dice=None):
 
 
 def slide_colores_fotos(items, titulo="Elegí tu color", subtitulo="10 colores de PLA disponibles", foco=(0.5, 0.5),
-                         apaisado=False, izquierda=False, grilla=False):
+                         apaisado=False, izquierda=False, grilla=False, otro="¿Otro color? Pedilo"):
     """Tabla de colores con el producto EN USO en cada color. items: [(foto PIL, nombre), ...] (hasta 6).
     `apaisado`: filas a lo ancho aunque la foto sea alta (producto ancho en una foto vertical).
     `izquierda`: con apaisado, el nombre va arriba a la izquierda en vez de a la derecha.
@@ -1194,7 +1194,7 @@ def slide_colores_fotos(items, titulo="Elegí tu color", subtitulo="10 colores d
         cx, cy = 60 + cw + gap, 250 + ch + gap
         celda = Image.new("RGBA", (cw, ch), acento + (255,))
         pegar_carpi(celda, "presenta", 400, cw - carpi("presenta", 400).width + 40, ch + 20, espejo=True)
-        texto_bloque(ImageDraw.Draw(celda), (34, 34), "¿Otro color? Pedilo", fuente(40, 800), combo("verde")["texto"],
+        texto_bloque(ImageDraw.Draw(celda), (34, 34), otro, fuente(40, 800), combo("verde")["texto"],
                      cw - 68, 1.1)
         im.paste(celda, (cx, cy), _mascara_redondeada((cw, ch), 26))
         d = ImageDraw.Draw(im)

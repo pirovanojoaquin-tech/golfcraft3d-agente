@@ -171,7 +171,8 @@ def render_slide(s, slug_default, dia=None):
     if tipo == "combinaciones":   # "Armalo a tu gusto"
         return disenio.slide_colores_fotos(fotos_combos(slug), s.get("titulo", "Armalo a tu gusto"),
                                            s.get("subtitulo", "Elegí el color de cada parte"),
-                                           tuple(s.get("foco", (0.5, 0.5))), s.get("apaisado", True), s.get("izquierda", False))
+                                           tuple(s.get("foco", (0.5, 0.5))), s.get("apaisado", True), s.get("izquierda", False),
+                                           s.get("grilla", True), "¿Otra mezcla? Pedila")
     if tipo == "colores":
         info = producto(slug)
         colores = info.get("colores_png") or sys.exit(f"{slug} no tiene renders por color (renders.yml)")
