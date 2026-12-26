@@ -16,6 +16,7 @@ WEB = "golfcraft3d/golfcraft3d.github.io"
 REPO = "pirovanojoaquin-tech/golfcraft3d-agente"
 ARG = timezone(timedelta(hours=-3))
 DIAS_MINIMOS = 5
+DIAS_QUEJAS = 8
 MINUTOS_COLGADO = 60
 
 
@@ -79,6 +80,27 @@ def mercadolibre():
             if p.get("estado") == "publicado" and p.get("status_ml") not in (None, "active")])
 
 
+def quejas(ahora):
+    """De qué se quejan o preguntan los clientes (lo arma agente/quejas.py los lunes, 26/12/2026)."""
+    titulo = "Quejas y preguntas"
+    ruta = RAIZ / "contenido" / "quejas.json"
+    if not ruta.exists():
+        print(f"SIN REVISAR · {titulo}: falta contenido/quejas.json (correr la acción quejas de Mercado Libre)")
+        return
+    q = json.loads(ruta.read_text(encoding="utf-8"))
+    edad = (ahora.astimezone(ARG).date() - datetime.fromisoformat(q["fecha"]).date()).days
+    viejo = edad > DIAS_QUEJAS
+    if viejo:
+        print(f"SIN REVISAR · {titulo}: el último informe es de hace {edad} días")
+    sin_leer = [f"{c}: {e.removeprefix('sin revisar: ')}" for c, e in q["canales"].items() if e != "bien"]
+    for s in sin_leer:
+        print(f"SIN REVISAR · {titulo}: {s}")
+    problemas = [f"{c['tema']} x{c['cantidad']} ({', '.join(f'{p} {n}' for p, n in c['productos'].items())}), "
+                 f"última {c['ultima']}: {c['arreglo']}" for c in q["causas"]]
+    if problemas or not (viejo or sin_leer):
+        informe(titulo, problemas)
+
+
 def web(ahora):
     """La web es donde caen los clientes de la publicidad: tiene que abrir y seguir actualizándose sola."""
     problemas = []
@@ -112,6 +134,7 @@ def main():
     contenido(ahora)
     novedades(ahora)
     mercadolibre()
+    quejas(ahora)
     web(ahora)
 
 

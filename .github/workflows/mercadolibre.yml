@@ -7,6 +7,7 @@ name: Mercado Libre
 # - revisar: cada hora, renueva el permiso y repasa ventas y preguntas por si se perdió un aviso.
 # - avisos: cada 15 minutos (lo lanza publicar.yml), manda al Telegram las preguntas, mensajes y ventas nuevas.
 # - fotos: rehace las fotos de ML de un aviso ya publicado con las tomas en uso actuales y las cambia en el aviso.
+# - quejas: de qué se quejan o qué preguntan los clientes (solo lee); también los lunes tras el reporte.
 # - autorizar: la primera vez, cuando el dueño autoriza la app (lo lanza el Apps Script).
 # El repo es público: los datos de compradores nunca se imprimen ni se guardan acá.
 
@@ -17,7 +18,7 @@ on:
   workflow_dispatch:
     inputs:
       accion:
-        description: "proponer | publicar | rechazar | evento | revisar | autorizar | link | diagnostico | calidad | titulos | entrada | reporte | fotos | pausar | reactivar | activar_envios | cambiar_categoria | republicar | moderaciones | probar_categorias | envios | preguntas | cotizar | pedido_probar | pedido_publicar | notificaciones (solo lectura) | avisos"
+        description: "proponer | publicar | rechazar | evento | revisar | autorizar | link | diagnostico | calidad | titulos | entrada | reporte | fotos | pausar | reactivar | activar_envios | cambiar_categoria | republicar | moderaciones | probar_categorias | envios | preguntas | cotizar | pedido_probar | pedido_publicar | notificaciones (solo lectura) | quejas (solo lectura) | avisos"
         required: true
         default: revisar
       producto:
@@ -151,6 +152,15 @@ jobs:
           if [ "$ACCION" = entrada ]; then python -m agente.mercadolibre entrada "${PRODUCTO:-todos}"
           else python -m agente.mercadolibre "$ACCION"; fi
 
+      # solo lee; los lunes va después del reporte y, si falla, no lo rompe (26/12/2026)
+      - name: Quejas y preguntas de clientes
+        id: quejas
+        if: env.ACCION == 'quejas' || github.event.schedule == '7 11 * * 1'
+        continue-on-error: ${{ github.event_name == 'schedule' }}
+        env:
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python -m agente.quejas
+
       - name: Probar aviso (solo valida)
         if: env.ACCION == 'probar'
         env:
@@ -173,8 +183,13 @@ jobs:
 
       - name: Guardar estado
         if: always()
+        env:
+          HAY_QUEJAS: ${{ steps.quejas.outcome == 'success' }}
         run: |
-          python -m agente.mercadolibre subir "Mercado Libre - estado ($ACCION)" contenido/ml-reporte.json contenido/ml-calidad.json
+          # quejas.json solo cuando se pudo rehacer: otra corrida pisaría uno más nuevo con su copia vieja
+          QUEJAS=""
+          if [ "$HAY_QUEJAS" = true ]; then QUEJAS=contenido/quejas.json; fi
+          python -m agente.mercadolibre subir "Mercado Libre - estado ($ACCION)" contenido/ml-reporte.json contenido/ml-calidad.json $QUEJAS
 
       - name: Actualizar la tienda web
         if: success() && (env.ACCION == 'publicar' || env.ACCION == 'evento' || env.ACCION == 'republicar')
