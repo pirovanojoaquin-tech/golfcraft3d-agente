@@ -1,0 +1,146 @@
+# Del 20 al 26/1/2027: carrusel 12:30 y 3 historias por día, sin reels (faltan videos nuevos de Carpi).
+# Sigue la Colección 40: alineación y putt, escritorio, deco y accesorios chicos.
+dias:
+  - fecha: 2027-01-20
+    estilo: {portada: polaroid}
+    post:
+      producto: varillas-de-alineacion-desmontables
+      caption: |
+        Vos jurás que apuntaste a la bandera. Tus pies apuntaban al estacionamiento 🧭
+        Varilla de alineación en tramos: dos de 28 cm unidos con un conector (unos 56 cm) y uno de 22 cm con punta. Se desarma y va en la bolsa. Ojo: es más corta que una varilla de 120 cm.
+        Pedila en tu color 📩
+        Diseño de un autor independiente, con su permiso.
+        #alineacion #setup #practicadegolf #drivingrange
+      slides:
+        - {tipo: "portada", foto: "uso-1.jpg", titulo: "¿A dónde estás apuntando?", subtitulo: "Varilla de alineación desmontable", etiqueta: "Setup"}
+        - {tipo: "uso", foto: "uso-3.jpg", titulo: "Se arma en tramos", texto: "Dos de 28 cm, conector y uno de 22 cm", pose: "senala"}
+        - {tipo: "pasos", foto: "uso-2.jpg", titulo: "Cómo se usa", pasos: ["Uní los dos tramos largos", "Apoyala apuntando al objetivo", "Acomodá los pies siguiendo la línea"], foco: [0.55, 0.5]}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-1.jpg", nombre_corto: "la varilla"}
+    historias:
+      - {tipo: "foto", producto: "varillas-de-alineacion-desmontables", foto: "uso-2.jpg", etiqueta: "Para practicar", titulo: "Pies en línea", subtitulo: "Varilla desmontable", carpi_alto: 380, carpi_lado: "izquierda"}
+      - {tipo: "texto", etiqueta: "Regla de golf", titulo: "Solo para practicar", texto: "Durante la vuelta no podés apoyar una varilla u otro objeto para alinearte y pararte. Guardala en la bolsa.", mascota: "sorprendido"}
+      - {tipo: "foto", producto: "varillas-de-alineacion-desmontables", foto: "uso-3.jpg", etiqueta: "Pedila por DM", titulo: "Va en la bolsa", subtitulo: "Por DM o en el link de la bio", pose: "presenta", carpi_alto: 380}
+
+  - fecha: 2027-01-21
+    post:
+      producto: portautiles-pelota-de-golf
+      caption: |
+        En la oficina no te dejan practicar el swing. Pero tener una pelota gigante en el escritorio, sí 😎
+        Portaútiles de 12,7 cm con textura de pelota de golf y boca abierta: entran tijeras, reglas, resaltadores y lápices.
+        Pedilo en tu color 📩
+        Diseño de un autor independiente, con su permiso.
+        #escritorio #oficinagolf #decogolf #regalogolf
+      slides:
+        - {tipo: "portada", foto: "uso-1.jpg", titulo: "La oficina, con golf", subtitulo: "Portaútiles pelota de golf", etiqueta: "Escritorio"}
+        - {tipo: "uso", foto: "uso-3.jpg", titulo: "Boca bien abierta", texto: "Lápices, tijeras, reglas y resaltadores", pose: "senala"}
+        - {tipo: "uso", foto: "uso-2.jpg", titulo: "12,7 cm de pelota", texto: "Con los hoyuelos marcados", carpi: "Esta no la perdés en el rough.", expresion: "contento"}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-1.jpg", nombre_corto: "el portaútiles", estilo: "dividido"}
+    historias:
+      - {tipo: "foto", producto: "portautiles-pelota-de-golf", foto: "uso-3.jpg", etiqueta: "En el escritorio", titulo: "Todo en su lugar", subtitulo: "Portaútiles de 12,7 cm", carpi_alto: 400, carpi_lado: "izquierda"}
+      - {tipo: "texto", etiqueta: "Regla de golf", titulo: "Ramitas en el bunker", texto: "Las hojas, piedras sueltas y ramitas se pueden sacar, también en el bunker. Cuidado con mover la pelota.", mascota: "tranquilo"}
+      - {tipo: "foto", producto: "portautiles-pelota-de-golf", foto: "uso-2.jpg", etiqueta: "Pedilo por DM", titulo: "En tu color", subtitulo: "Por DM o en el link de la bio", pose: "presenta", carpi_alto: 400, carpi_lado: "izquierda"}
+
+  - fecha: 2027-01-22
+    estilo: {portada: revista}
+    post:
+      producto: guia-de-salida-para-putt
+      caption: |
+        "Ese putt lo leí perfecto". Ajá. ¿Y salió derecho? 🤨
+        Placa de práctica de 25 × 21 cm con un riel en U y 4 perillas: la bola tiene que salir por el canal. Si el putter va torcido, toca el riel y te enterás.
+        Elegí el color de la placa (riel y perillas en negro) 📩
+        Diseño de un autor independiente, con su permiso.
+        #putt #puttinggreen #practicadegolf #bajarelhandicap
+      slides:
+        - {tipo: "portada", foto: "uso-3.jpg", titulo: "Que salga derecha", subtitulo: "Guía de salida para putt", etiqueta: "Putt"}
+        - {tipo: "uso", foto: "uso-2.jpg", titulo: "Riel y 4 perillas", texto: "La bola sale por el canal del medio", pose: "senala"}
+        - {tipo: "pasos", foto: "uso-1.jpg", titulo: "Cómo se usa", pasos: ["Apoyá la placa apuntando al hoyo", "Poné la bola al principio del riel", "Pateá: tiene que salir sin tocar"], foco: [0.45, 0.52]}
+        - {tipo: "colores", titulo: "Elegí tu placa"}
+        - {tipo: "cta_producto", foto: "uso-3.jpg", nombre_corto: "la guía"}
+    historias:
+      - {tipo: "foto", producto: "guia-de-salida-para-putt", foto: "uso-3.jpg", etiqueta: "Entrená el putt", titulo: "Derecho al canal", subtitulo: "Guía de 25 × 21 cm", carpi_alto: 380}
+      - {tipo: "texto", etiqueta: "Etiqueta", titulo: "Ojo con tu sombra", texto: "Cuando tu compañero patea, fijate que tu sombra no caiga sobre su pelota ni sobre su línea.", mascota: "contento"}
+      - {tipo: "foto", producto: "guia-de-salida-para-putt", foto: "uso-1.jpg", etiqueta: "Pedila por DM", titulo: "Elegí el color", subtitulo: "Por DM o en el link de la bio", pose: "presenta", carpi_alto: 380}
+
+  - fecha: 2027-01-23
+    post:
+      producto: marcadores-de-green-x5
+      caption: |
+        Marcás con una moneda, tu compañero también, y empieza el debate 🪙
+        Juego de 5 marcadores de 3 cm con dibujos de golf en relieve: palos cruzados, bandera, pelota, golfista y bolsa. Uno para vos y los otros para repartir o tener de repuesto.
+        Elegí el color de la base (dibujo en negro) 📩
+        Diseño de un autor independiente, con su permiso.
+        #marcadordebola #green #accesoriosdegolf #regalogolf
+      slides:
+        - {tipo: "portada", foto: "uso-1.jpg", titulo: "Que se sepa cuál es", subtitulo: "Marcadores de green x5", etiqueta: "Green"}
+        - {tipo: "uso", foto: "uso-2.jpg", titulo: "Cinco dibujos distintos", texto: "Palos, bandera, pelota, golfista y bolsa"}
+        - {tipo: "uso", foto: "uso-3.jpg", titulo: "3 cm cada uno", texto: "Dibujo en negro, en relieve", foco: [0.5, 0.62]}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-1.jpg", nombre_corto: "los marcadores", estilo: "dividido"}
+    historias:
+      - {tipo: "foto", producto: "marcadores-de-green-x5", foto: "uso-2.jpg", etiqueta: "En el green", titulo: "El tuyo se reconoce", subtitulo: "5 marcadores con dibujos", carpi_alto: 400}
+      - {tipo: "texto", etiqueta: "Regla de golf", titulo: "Hacé tuya la pelota", texto: "Ponele una marca propia a tu pelota antes de salir. Así no le pegás a una equivocada, que se paga caro.", mascota: "tranquilo"}
+      - {tipo: "foto", producto: "marcadores-de-green-x5", foto: "uso-3.jpg", etiqueta: "Pedilos por DM", titulo: "Vienen cinco", subtitulo: "Por DM o en el link de la bio", pose: "presenta", carpi_alto: 400}
+
+  - fecha: 2027-01-24
+    estilo: {portada: collage}
+    post:
+      producto: escultura-de-golfista
+      caption: |
+        El único golfista de la casa que nunca hace slice 🏌️
+        Figura de 13 cm de un golfista en el final del swing, con estilo facetado y base redonda con pelotas. Para el escritorio, la biblioteca o para regalarle al que ya tiene de todo.
+        Pedila en tu color 📩
+        Diseño de un autor independiente, con su permiso.
+        #decogolf #escritorio #regalogolf #swing
+      slides:
+        - {tipo: "portada", foto: "uso-1.jpg", titulo: "El swing en tu escritorio", subtitulo: "Escultura de golfista de 13 cm", etiqueta: "Regalo"}
+        - {tipo: "uso", foto: "uso-2.jpg", titulo: "Final de swing", texto: "Estilo facetado, con palo y todo", carpi: "Ese final yo no lo sostengo ni un segundo.", expresion: "sorprendido"}
+        - {tipo: "uso", foto: "uso-1.jpg", titulo: "Base con pelotas", texto: "Se apoya y listo: no lleva armado", pose: "senala"}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-2.jpg", nombre_corto: "la escultura", estilo: "dividido"}
+    historias:
+      - {tipo: "foto", producto: "escultura-de-golfista", foto: "uso-2.jpg", etiqueta: "Para tu rincón", titulo: "Pose de campeón", subtitulo: "Figura de 13 cm", carpi_alto: 380}
+      - {tipo: "texto", etiqueta: "Domingo de golf", titulo: "¿Slice o hook?", texto: "Confesá por DM para qué lado se te va. Prometemos no decirle a tu grupo.", mascota: "contento"}
+      - {tipo: "foto", producto: "escultura-de-golfista", foto: "uso-1.jpg", etiqueta: "Pedila por DM", titulo: "En tu color", subtitulo: "Por DM o en el link de la bio", pose: "presenta", carpi_alto: 380, carpi_lado: "izquierda"}
+
+  - fecha: 2027-01-25
+    post:
+      producto: tee-calado-para-alfombra-x3
+      caption: |
+        Querer clavar un tee en la alfombra: un clásico que nunca termina bien 🙃
+        Pack de 3 tees de 4,5 cm, calados y sin punta: se apoyan sobre pasto sintético, la alfombra del driving o el simulador y dejan la bola a la altura del drive.
+        Pedilos en tu color 📩
+        Diseño de un autor independiente, con su permiso.
+        #simuladordegolf #driver #drivingrange #tee
+      slides:
+        - {tipo: "portada", foto: "uso-3.jpg", titulo: "Drive sin clavar nada", subtitulo: "Tee calado x3", etiqueta: "Driver"}
+        - {tipo: "uso", foto: "uso-2.jpg", titulo: "Vienen tres", texto: "4,5 cm cada uno", carpi: "Uno, dos, tres. Todo en orden.", expresion: "contento"}
+        - {tipo: "pasos", foto: "uso-3.jpg", titulo: "Cómo se usa", pasos: ["Apoyalo en la alfombra o el sintético", "Poné la bola arriba", "Pegale con el driver"], foco: [0.62, 0.5]}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-2.jpg", nombre_corto: "los tees x3"}
+    historias:
+      - {tipo: "foto", producto: "tee-calado-para-alfombra-x3", foto: "uso-2.jpg", etiqueta: "Al driving", titulo: "Se apoya y listo", subtitulo: "3 tees sin punta", carpi_alto: 400}
+      - {tipo: "texto", etiqueta: "Regla de golf", titulo: "Pelota enterrada", texto: "Si quedó enterrada en su propio pique en el área general, podés aliviarte sin penalidad.", mascota: "pulgar"}
+      - {tipo: "foto", producto: "tee-calado-para-alfombra-x3", foto: "uso-3.jpg", etiqueta: "Pedilos por DM", titulo: "Para el simulador", subtitulo: "Por DM o en el link de la bio", pose: "presenta", carpi_alto: 400, carpi_lado: "izquierda"}
+
+  - fecha: 2027-01-26
+    estilo: {portada: tarjeta}
+    post:
+      producto: capsula-roscada-para-tees
+      caption: |
+        El bolsillo de la bolsa: ese agujero negro donde viven tees, marcadores y un alfajor de 2024 🫣
+        Frasco de 7,5 cm con tapa a rosca y textura antideslizante para guardar juntos los tees, el marcador y el arreglapiques. Los accesorios no vienen incluidos.
+        Pedilo en tu color 📩
+        Diseño de un autor independiente, con su permiso.
+        #bolsadegolf #tees #accesoriosdegolf #regalogolf
+      slides:
+        - {tipo: "portada", foto: "uso-2.jpg", titulo: "Todo chico, todo junto", subtitulo: "Cápsula roscada para tees", etiqueta: "Orden"}
+        - {tipo: "uso", foto: "uso-3.jpg", titulo: "Textura que agarra", texto: "7,5 cm, con tapa a rosca", pose: "senala"}
+        - {tipo: "pasos", foto: "uso-1.jpg", titulo: "Cómo se usa", pasos: ["Desenroscá la tapa", "Guardá tees, marcador y arreglapiques", "Enroscá y a la bolsa"], foco: [0.5, 0.52]}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-2.jpg", nombre_corto: "la cápsula", estilo: "dividido"}
+    historias:
+      - {tipo: "foto", producto: "capsula-roscada-para-tees", foto: "uso-2.jpg", etiqueta: "En la bolsa", titulo: "Nada suelto", subtitulo: "Cápsula con tapa a rosca", carpi_alto: 400, carpi_lado: "izquierda"}
+      - {tipo: "texto", etiqueta: "Etiqueta", titulo: "Rastrillá tu huella", texto: "Al salir del bunker, emparejá tus pisadas y la marca del golpe. El que viene te lo agradece.", mascota: "tranquilo"}
+      - {tipo: "foto", producto: "capsula-roscada-para-tees", foto: "uso-1.jpg", etiqueta: "Pedilo por DM", titulo: "Abrí, guardá, cerrá", subtitulo: "Por DM o en el link de la bio", pose: "presenta", carpi_alto: 400}

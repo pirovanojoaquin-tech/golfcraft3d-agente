@@ -1,0 +1,146 @@
+# Del 13 al 19/1/2027: carrusel 12:30 y 3 historias por día, sin reels (faltan videos nuevos de Carpi).
+# Sigue la Colección 40: entrenamiento, accesorios de bolsa y escritorio.
+dias:
+  - fecha: 2027-01-13
+    estilo: {portada: polaroid}
+    post:
+      producto: rampa-de-velocidad-para-putt
+      caption: |
+        Putt de tres metros: o quedás cortísimo o la mandás al bunker de enfrente 😅
+        Esta rampa de 17 cm te entrena la fuerza: la bola tiene que subir y quedarse en el cuenco de la punta. Si se pasa, le pegaste fuerte; si no llega, corto.
+        Pedila en tu color 📩
+        Diseño de un autor independiente, con su permiso.
+        #putt #puttinggreen #practicadegolf #golfencasa
+      slides:
+        - {tipo: "portada", foto: "uso-3.jpg", titulo: "Ni corto ni pasado", subtitulo: "Rampa de velocidad para putt", etiqueta: "Entrená"}
+        - {tipo: "uso", foto: "uso-1.jpg", titulo: "Que quede arriba", texto: "El cuenco de la punta frena la bola", pose: "senala"}
+        - {tipo: "pasos", foto: "uso-2.jpg", titulo: "Cómo se usa", pasos: ["Apoyala en la alfombra o el green", "Pateá: la bola sube por la rampa", "Si vuelve o se pasa, corregí la fuerza"], foco: [0.5, 0.38]}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-3.jpg", nombre_corto: "la rampa"}
+    historias:
+      - {tipo: "foto", producto: "rampa-de-velocidad-para-putt", foto: "uso-3.jpg", etiqueta: "Golf en casa", titulo: "¿Corto o pasado?", subtitulo: "Rampa de velocidad de 17 cm", carpi_alto: 400, carpi_lado: "izquierda"}
+      - {tipo: "texto", etiqueta: "Regla de golf", titulo: "Se movió en el green", texto: "Si movés sin querer tu pelota en el green, no hay penalidad: la volvés a poner en su lugar.", mascota: "tranquilo"}
+      - {tipo: "foto", producto: "rampa-de-velocidad-para-putt", foto: "uso-1.jpg", etiqueta: "Pedila por DM", titulo: "Elegí tu color", subtitulo: "Por DM o en el link de la bio", pose: "presenta", carpi_alto: 400, carpi_lado: "izquierda"}
+
+  - fecha: 2027-01-14
+    estilo: {portada: collage}
+    post:
+      producto: bandera-de-golf-para-el-jardin
+      caption: |
+        En el jardín todos los approach quedan "dados"... porque no hay a dónde apuntar 😏
+        Bandera de práctica de 62 cm con punta para clavar en el pasto. El mástil son 4 tramos a encastre: la armás, practicás el juego corto y la guardás desarmada.
+        Pedila en tu color 📩
+        Diseño de un autor independiente, con su permiso.
+        #approach #juegocorto #golfencasa #practicadegolf
+      slides:
+        - {tipo: "portada", foto: "uso-2.jpg", titulo: "Ahora sí, apuntá", subtitulo: "Bandera para el jardín", etiqueta: "Approach"}
+        - {tipo: "uso", foto: "uso-1.jpg", titulo: "62 cm de bandera", texto: "Se clava en el pasto y marca el objetivo", pose: "senala"}
+        - {tipo: "pasos", foto: "uso-3.jpg", titulo: "Cómo se usa", pasos: ["Encastrá los 4 tramos del mástil", "Poné la bandera y clavá la punta", "Practicá approach apuntándole"], foco: [0.6, 0.22]}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-2.jpg", nombre_corto: "la bandera"}
+    historias:
+      - {tipo: "foto", producto: "bandera-de-golf-para-el-jardin", foto: "uso-3.jpg", etiqueta: "En el jardín", titulo: "Un objetivo claro", subtitulo: "Para el approach y los chips", carpi_alto: 400, carpi_lado: "izquierda"}
+      - {tipo: "texto", etiqueta: "Etiqueta", titulo: "Arreglá tu pique", texto: "Si tu pelota dejó marca en el green, arreglala. Y si ves otra cerca, sumate una más.", mascota: "pulgar"}
+      - {tipo: "foto", producto: "bandera-de-golf-para-el-jardin", foto: "uso-1.jpg", etiqueta: "Pedila por DM", titulo: "Se desarma", subtitulo: "Mástil en 4 tramos", pose: "presenta", carpi_alto: 400}
+
+  - fecha: 2027-01-15
+    post:
+      producto: portatees-con-argolla
+      caption: |
+        En el tee del 1: revolvés la bolsa, salen monedas, un guante viejo... y ningún tee 🙃
+        Portatees de 15 cm con argolla para colgar de la bolsa: llevás una fila de tees a la vista y sacás uno antes de cada salida. Los tees no vienen incluidos.
+        Pedilo en tu color 📩
+        Diseño de un autor independiente, con su permiso.
+        #tee #bolsadegolf #accesoriosdegolf #regalogolf
+      slides:
+        - {tipo: "portada", foto: "uso-1.jpg", titulo: "Un tee siempre a mano", subtitulo: "Portatees con argolla", etiqueta: "Salida"}
+        - {tipo: "uso", foto: "uso-2.jpg", titulo: "Todos en fila", texto: "15 cm, con tus tees a la vista", carpi: "Ese que está suelto ya se me escapaba.", expresion: "sorprendido"}
+        - {tipo: "pasos", foto: "uso-3.jpg", titulo: "Cómo se usa", pasos: ["Cargá los tees en la barra", "Enganchá la argolla en la bolsa", "Sacá uno en cada salida"], foco: [0.5, 0.55]}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-1.jpg", nombre_corto: "el portatees"}
+    historias:
+      - {tipo: "foto", producto: "portatees-con-argolla", foto: "uso-2.jpg", etiqueta: "En la bolsa", titulo: "Chau revolver", subtitulo: "Portatees de 15 cm", carpi_alto: 400, carpi_lado: "izquierda"}
+      - {tipo: "texto", etiqueta: "Regla de golf", titulo: "Se cayó del tee", texto: "En la salida, si la pelota se cae del tee antes de tu golpe, la volvés a poner sin penalidad.", mascota: "contento"}
+      - {tipo: "foto", producto: "portatees-con-argolla", foto: "uso-3.jpg", etiqueta: "Pedilo por DM", titulo: "Con argolla", subtitulo: "Tees no incluidos", pose: "presenta", carpi_alto: 400, carpi_lado: "izquierda"}
+
+  - fecha: 2027-01-16
+    estilo: {portada: tarjeta}
+    post:
+      producto: hoyo-de-putt-con-banderin
+      caption: |
+        Tu living tiene sillón, tele y... ningún green. Eso se arregla ⛳
+        Hoyo de práctica de 17 × 17 cm con rampa, copa y banderín, todo en una pieza. Lo apoyás en la alfombra o el piso y a embocar.
+        "Uno más y voy" no cuenta como excusa. Pedilo en tu color 📩
+        Diseño de un autor independiente, con su permiso.
+        #putt #golfencasa #puttinggreen #regalogolf
+      slides:
+        - {tipo: "portada", foto: "uso-2.jpg", titulo: "Un green en el living", subtitulo: "Hoyo de putt con banderín", etiqueta: "Putt"}
+        - {tipo: "uso", foto: "uso-1.jpg", titulo: "Sube y cae", texto: "La rampa lleva la bola a la copa", pose: "senala"}
+        - {tipo: "uso", foto: "uso-3.jpg", titulo: "17 × 17 cm", texto: "Una sola pieza, con banderín"}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-2.jpg", nombre_corto: "el hoyo", estilo: "dividido"}
+    historias:
+      - {tipo: "foto", producto: "hoyo-de-putt-con-banderin", foto: "uso-2.jpg", etiqueta: "Golf en casa", titulo: "Tres bolas, a embocar", subtitulo: "Hoyo con banderín", carpi_alto: 380}
+      - {tipo: "texto", etiqueta: "Etiqueta", titulo: "Silencio, que pega", texto: "Cuando alguien se prepara para pegar, quedate quieto, sin hablar y fuera de su línea.", mascota: "tranquilo"}
+      - {tipo: "foto", producto: "hoyo-de-putt-con-banderin", foto: "uso-1.jpg", etiqueta: "Pedilo por DM", titulo: "Elegí tu color", subtitulo: "Por DM o en el link de la bio", pose: "presenta", carpi_alto: 380}
+
+  - fecha: 2027-01-17
+    post:
+      producto: cesto-pelota-de-golf
+      caption: |
+        Tu escritorio pide un cesto. El golfista que hay en vos pide que tenga hoyuelos 😄
+        Cesto con textura de pelota de golf de 12 × 12 × 12 cm, para papeles, pelotas o lo que ande dando vueltas. También hay tamaño grande, de 20 × 20 × 20 cm, para usar de tacho.
+        Pedilo en tu color 📩
+        Diseño de un autor independiente, con su permiso.
+        #escritoriogolfero #decogolf #19hoyo #regalogolf
+      slides:
+        - {tipo: "portada", foto: "uso-1.jpg", titulo: "Una pelota para tu escritorio", subtitulo: "Cesto pelota de golf", etiqueta: "Oficina"}
+        - {tipo: "uso", foto: "uso-2.jpg", titulo: "Guardá las pelotas", texto: "El compacto mide 12 × 12 × 12 cm", pose: "senala"}
+        - {tipo: "uso", producto: "cesto-pelota-de-golf-grande", foto: "uso-1.jpg", titulo: "Hay tamaño grande", texto: "20 × 20 × 20 cm, lleno de pelotas", carpi: "Acá entran hasta las que perdí.", expresion: "contento"}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-1.jpg", nombre_corto: "el cesto"}
+    historias:
+      - {tipo: "foto", producto: "cesto-pelota-de-golf", foto: "uso-2.jpg", etiqueta: "Para tu rincón", titulo: "Todo adentro", subtitulo: "Cesto con hoyuelos", carpi_alto: 400, carpi_lado: "izquierda"}
+      - {tipo: "texto", etiqueta: "Domingo de golf", titulo: "¿Cuántas perdiste?", texto: "Contanos por DM cuántas pelotas dejaste en tu última vuelta. Sin mentir.", mascota: "sorprendido"}
+      - {tipo: "foto", producto: "cesto-pelota-de-golf", foto: "uso-3.jpg", etiqueta: "Pedilo por DM", titulo: "Chico o grande", subtitulo: "Por DM o en el link de la bio", pose: "presenta", carpi_alto: 400, carpi_lado: "izquierda"}
+
+  - fecha: 2027-01-18
+    estilo: {portada: arco}
+    post:
+      producto: tees-de-aletas-x10
+      caption: |
+        Los tees tienen dos destinos: partirse o desaparecer. Mejor tener varios 😂
+        Pack de 10 tees de 7 cm con copa de aletas para apoyar la bola y franjas rojas para repetir siempre la misma altura.
+        Pedilos en tu color 📩
+        Diseño de un autor independiente, con su permiso.
+        #tees #driver #salida #accesoriosdegolf
+      slides:
+        - {tipo: "portada", foto: "uso-3.jpg", titulo: "Siempre la misma altura", subtitulo: "Tees de aletas x10", etiqueta: "Salida"}
+        - {tipo: "uso", foto: "uso-1.jpg", titulo: "Vienen diez", texto: "7 cm cada uno, con franjas rojas", carpi: "Diez. Los conté dos veces.", expresion: "contento"}
+        - {tipo: "pasos", foto: "uso-2.jpg", titulo: "Cómo se usa", pasos: ["Clavá el tee hasta la franja que quieras", "Apoyá la bola en la copa de aletas", "Pegale y repetí la misma altura"], foco: [0.5, 0.45]}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-3.jpg", nombre_corto: "los tees"}
+    historias:
+      - {tipo: "foto", producto: "tees-de-aletas-x10", foto: "uso-3.jpg", etiqueta: "En la salida", titulo: "Mirá la franja", subtitulo: "Tees de 7 cm", carpi_alto: 400}
+      - {tipo: "texto", etiqueta: "Regla de golf", titulo: "Provisional: avisá", texto: "Si la pelota puede estar perdida o fuera de límites, antes de pegar otra decí que es provisional.", mascota: "tranquilo"}
+      - {tipo: "foto", producto: "tees-de-aletas-x10", foto: "uso-2.jpg", etiqueta: "Pedilos por DM", titulo: "Pack de 10", subtitulo: "Por DM o en el link de la bio", pose: "presenta", carpi_alto: 400}
+
+  - fecha: 2027-01-19
+    post:
+      producto: contador-de-golpes-de-bolsillo
+      caption: |
+        "Hice cinco". Fueron siete. Todos lo vimos 👀
+        Contador de 6,6 × 3,5 cm con dos ruedas numeradas: una para los golpes del hoyo y otra para el total. Lo girás con el pulgar y lo guardás en el bolsillo.
+        Pedilo en tu color 📩
+        Diseño de un autor independiente, con su permiso.
+        #scoregolf #nueveodieciocho #accesoriosdegolf #regalogolf
+      slides:
+        - {tipo: "portada", foto: "uso-1.jpg", titulo: "Las cuentas claras", subtitulo: "Contador de golpes de bolsillo", etiqueta: "Cancha"}
+        - {tipo: "uso", foto: "uso-3.jpg", titulo: "Entra en el bolsillo", texto: "Mide 6,6 × 3,5 cm", pose: "senala"}
+        - {tipo: "pasos", foto: "uso-2.jpg", titulo: "Cómo se usa", pasos: ["En cada golpe girá la rueda del hoyo", "Al terminar, sumá al total con la otra", "Guardalo en el bolsillo"], foco: [0.5, 0.4]}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-1.jpg", nombre_corto: "el contador", estilo: "dividido"}
+    historias:
+      - {tipo: "foto", producto: "contador-de-golpes-de-bolsillo", foto: "uso-1.jpg", etiqueta: "En la cancha", titulo: "Girá y contá", subtitulo: "Contador con dos ruedas", carpi_alto: 400}
+      - {tipo: "texto", etiqueta: "Etiqueta", titulo: "Anotá caminando", texto: "Al terminar el hoyo, salí del green y anotá el score en el tee siguiente. El grupo de atrás agradece.", mascota: "pulgar"}
+      - {tipo: "foto", producto: "contador-de-golpes-de-bolsillo", foto: "uso-3.jpg", etiqueta: "Pedilo por DM", titulo: "Al bolsillo", subtitulo: "Por DM o en el link de la bio", pose: "presenta", carpi_alto: 400}
