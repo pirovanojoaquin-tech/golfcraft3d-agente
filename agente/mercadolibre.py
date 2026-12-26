@@ -1505,12 +1505,15 @@ def preguntas():
         print(f"PREGUNTA {q.get('date_created', '')[:16]} {q.get('status')} | {q['item_id']} [{it.get('status')}] {it.get('title')} | "
               f"{it.get('category_id')} ${it.get('price')} stock={it.get('available_quantity')} | envío={sh.get('mode')} "
               f"gratis={sh.get('free_shipping')} | carpeta={slug_de_item(estado, q['item_id'])}")
-    # lo que ve un comprador al poner su código postal (uno de ejemplo) en el aviso sin responder más nuevo
+    # lo que ve un comprador al poner su código postal en el aviso sin responder más nuevo (`producto` del workflow = CP)
+    cp = os.environ.get("PRODUCTO", "").strip()
+    cp = cp if re.fullmatch(r"\d{4}", cp) else "1425"
     for item_id in [q["item_id"] for q in qs if q.get("status") == "UNANSWERED"][:1]:
         try:
-            r = api("GET", f"/items/{item_id}/shipping_options", params={"zip_code": "1425"})
+            r = api("GET", f"/items/{item_id}/shipping_options", params={"zip_code": cp})
             for o in r.get("options") or []:
-                print(f"ENVÍO QUE VE EL COMPRADOR {item_id}: {o.get('name')} {plata(o.get('cost') or 0)} (lista {plata(o.get('list_cost') or 0)})")
+                print(f"ENVÍO QUE VE EL COMPRADOR {item_id}: {o.get('name')} {plata(o.get('cost') or 0)} (lista {plata(o.get('list_cost') or 0)}) "
+                      f"llega {str((o.get('estimated_delivery_time') or {}).get('date'))[:10]}")
         except ErrorML as e:
             print(f"ENVÍO QUE VE EL COMPRADOR {item_id}: {str(e)[:300]}")
 
