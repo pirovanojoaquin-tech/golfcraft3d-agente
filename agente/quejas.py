@@ -133,6 +133,9 @@ def reclamos(estado, desde, hechos):
                 cuando = momento(c["date_created"])
                 if cuando < desde:
                     continue  # no está comprobado que vengan ordenados: se miran todos
+                yo = next((p for p in c.get("players") or [] if str(p.get("user_id")) == str(estado["user_id"])), {})
+                if yo.get("role") == "complainant" or yo.get("type") == "buyer":
+                    continue  # una compra del dueño, no una venta
                 producto = SIN_PRODUCTO
                 if c.get("resource") == "order":
                     try:  # del pedido solo se usa qué aviso era
@@ -140,7 +143,8 @@ def reclamos(estado, desde, hechos):
                         producto = producto_de(estado, orden["order_items"][0]["item"]["id"])
                     except (ml.ErrorML, KeyError, IndexError):
                         pass
-                hechos.append(hecho(["problema"], producto, "reclamos ML", cuando))
+                canal = f"reclamos ML {'abiertos' if situacion == 'opened' else 'cerrados'}"
+                hechos.append(hecho(["problema"], producto, canal, cuando))
             offset += len(lista)
             if not lista or offset >= (d.get("paging") or {}).get("total", 0):
                 break
