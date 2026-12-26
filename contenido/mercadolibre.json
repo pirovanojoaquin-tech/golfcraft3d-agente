@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 68,
+  "siguiente": 69,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -3899,9 +3899,58 @@
       "status_ml": "active"
     },
     "soporte-de-celular-caddie": {
-      "estado": "error",
+      "estado": "propuesto",
       "intentos": 3,
-      "desde": 1798172195
+      "desde": 1798172195,
+      "codigo": 68,
+      "pack": 1,
+      "categoria": "MLA1347",
+      "categoria_nombre": "Golf > Otros",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 22000,
+          "comision": 9000,
+          "envio": 0,
+          "filamento": 2683,
+          "ganancia": 10317
+        },
+        {
+          "pack": 2,
+          "precio": 44000,
+          "comision": 7040,
+          "envio": 0,
+          "filamento": 5365,
+          "ganancia": 31595
+        },
+        {
+          "pack": 3,
+          "precio": 62700,
+          "comision": 10032,
+          "envio": 0,
+          "filamento": 8048,
+          "ganancia": 44620
+        },
+        {
+          "pack": 5,
+          "precio": 99000,
+          "comision": 15840,
+          "envio": 0,
+          "filamento": 13413,
+          "ganancia": 69747
+        },
+        {
+          "pack": 10,
+          "precio": 187000,
+          "comision": 29920,
+          "envio": 0,
+          "filamento": 26826,
+          "ganancia": 130254
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2026-12-25"
     },
     "portabebidas-bolsa-de-golf": {
       "estado": "error",
