@@ -568,6 +568,26 @@ def con_envio(texto, item):
     return "\n".join([*lineas[:k], nuevo, "", *lineas[k:]])
 
 
+def sacar_retiro(slug):
+    """Desmarca "retiro en persona" en los avisos de un producto (OK del dueño 26/12/2026: no hay retiro). No toca nada más."""
+    for s, etiqueta, item_id, n in avisos_publicados(cargar()):
+        if s != slug:
+            continue
+        sh = api("GET", f"/items/{item_id}").get("shipping") or {}
+        if not sh.get("local_pick_up"):
+            print(f"RETIRO {slug} {etiqueta} {item_id}: ya estaba sin retiro")
+            continue
+        try:
+            api("PUT", f"/items/{item_id}", json={"shipping": {"mode": sh.get("mode"), "local_pick_up": False,
+                                                               "free_shipping": bool(sh.get("free_shipping"))}})
+        except ErrorML as e:
+            print(f"RETIRO {slug} {etiqueta} {item_id}: ML no lo aceptó: {str(e)[:400]}")
+        it = api("GET", f"/items/{item_id}")
+        sh = it.get("shipping") or {}
+        print(f"RETIRO {slug} {etiqueta} {item_id}: retiro={sh.get('local_pick_up')} envío={sh.get('mode')} "
+              f"[{it.get('status')} {it.get('sub_status')}] ${it.get('price')}")
+
+
 def explicar_envio(slugs, simular=False):
     """Suma o corrige el renglón de envío en el texto de avisos ya publicados (con OK del dueño). Solo cambia la descripción."""
     for slug, etiqueta, item_id, n in avisos_publicados(cargar()):
@@ -706,7 +726,7 @@ def armar_item(slug, p, info, up=False):
         # sin "tiempo de disponibilidad" (ML lo pide para la calidad): las piezas se imprimen en menos de un día
         "sale_terms": ([{"id": "MANUFACTURING_TIME", "value_name": f"{CFG['dias_preparacion']} días"}]
                        if CFG["dias_preparacion"] else []),
-        "shipping": ({"mode": "not_specified", "local_pick_up": True, "free_shipping": False} if a_convenir(info) else
+        "shipping": ({"mode": "not_specified", "local_pick_up": False, "free_shipping": False} if a_convenir(info) else
                      {"mode": "me2", "local_pick_up": False, "free_shipping": precio >= CFG["umbral_envio_gratis"]}),
         "attributes": [{"id": "BRAND", "value_name": "GolfCraft3D"}, {"id": "MODEL", "value_name": info["nombre"][:60]}],
     }
@@ -1711,7 +1731,7 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     for c in ("pendientes", "aprobaciones", "revisar", "link", "diagnostico", "titulos", "reporte", "calidad", "mejorar_calidad", "mayoristas_todos", "moderaciones", "probar_categorias", "envios", "preguntas", "avisos", "notificaciones"):
         sub.add_parser(c)
-    for c in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada", "fotos", "pausar", "pedido_probar", "pedido_publicar", "pedido_corregir"):
+    for c in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada", "fotos", "pausar", "sacar_retiro", "pedido_probar", "pedido_publicar", "pedido_corregir"):
         sub.add_parser(c).add_argument("slug")
     sub.add_parser("republicar").add_argument("slugs", nargs="+")
     sub.add_parser("activar_envios").add_argument("slugs", nargs="+")
@@ -1752,7 +1772,7 @@ def main():
                 entrada(slug)
             except ErrorML as e:
                 print(f"{slug}: {e}")
-    elif a.cmd in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada", "fotos", "pausar"):
+    elif a.cmd in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada", "fotos", "pausar", "sacar_retiro"):
         globals()[a.cmd](a.slug)
     elif a.cmd in ("pedido_probar", "pedido_publicar", "pedido_corregir"):
         pedido(a.slug, a.cmd == "pedido_publicar", a.cmd == "pedido_corregir")

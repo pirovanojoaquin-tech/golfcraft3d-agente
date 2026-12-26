@@ -18,7 +18,7 @@ on:
   workflow_dispatch:
     inputs:
       accion:
-        description: "proponer | publicar | rechazar | evento | revisar | autorizar | link | diagnostico | calidad | titulos | entrada | reporte | fotos | pausar | reactivar | activar_envios | explicar_envio | explicar_envio_simular (solo lectura) | cambiar_categoria | republicar | moderaciones | probar_categorias | envios | preguntas | cotizar | pedido_probar | pedido_publicar | notificaciones (solo lectura) | quejas (solo lectura) | avisos"
+        description: "proponer | publicar | rechazar | evento | revisar | autorizar | link | diagnostico | calidad | titulos | entrada | reporte | fotos | pausar | reactivar | activar_envios | explicar_envio | explicar_envio_simular (solo lectura) | sacar_retiro | cambiar_categoria | republicar | moderaciones | probar_categorias | envios | preguntas | cotizar | pedido_probar | pedido_publicar | notificaciones (solo lectura) | quejas (solo lectura) | avisos"
         required: true
         default: revisar
       producto:
@@ -107,6 +107,10 @@ jobs:
           SIMULAR=""
           if [ "$ACCION" = explicar_envio_simular ]; then SIMULAR=--simular; fi
           python -m agente.mercadolibre explicar_envio $SIMULAR "${SLUGS[@]}"
+
+      - name: Sacar el retiro en persona de los avisos de un producto
+        if: env.ACCION == 'sacar_retiro'
+        run: python -m agente.mercadolibre sacar_retiro "$PRODUCTO"
 
       - name: Cambiar un aviso de categoría (producto = "carpeta categoria")
         if: env.ACCION == 'cambiar_categoria'
