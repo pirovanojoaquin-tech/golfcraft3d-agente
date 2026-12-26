@@ -162,9 +162,9 @@ combinaciones:
     copa y mástil: blanco
     bandera: amarillo
 medidas_mm:
-  largo: 225
+  largo: 214
   ancho: 212
-  alto: 378
+  alto: 377
 colores_png:
 - verde
 - azul
