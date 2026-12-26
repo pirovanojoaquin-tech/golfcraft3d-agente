@@ -3917,7 +3917,7 @@
       "contenido/media/2026-12-26/reel.mp4"
     ],
     "caption": "¿Practicás putt y te pasás la tarde buscando la bola? 🏌️\n\nPractico putt en el living... y me paso más tiempo buscando la bola debajo del sillón que pateando. Con la rampa de retorno, embocás... y la bola vuelve sola. Vos solo te preocupás por el putt. El swing se hace con calma.\n\nRampa de putt con retorno de bola · Diseño original de Max Perlov, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf",
-    "estado": "pendiente",
+    "estado": "publicado",
     "mascota": "carpi",
     "fuente": "higgsfield",
     "ambiente": "living",
@@ -3929,7 +3929,9 @@
       "ritmo": "medio"
     },
     "musica": "local-forecast",
-    "voz": true
+    "voz": true,
+    "ig_media_id": "17919339567286204",
+    "publicado_en": "2026-12-26T19:15:05-03:00"
   },
   {
     "id": "2026-12-26-historia-3",
