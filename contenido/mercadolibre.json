@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 70,
+  "siguiente": 71,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -4013,6 +4013,58 @@
       "item_id": "MLA2441057945",
       "link": "http://articulo.mercadolibre.com.ar/MLA-2441057945-portalatas-bolsa-de-golf-porta-lata-cerveza-regalo-golfista-_JM",
       "status_ml": "active"
+    },
+    "rampa-de-putt-con-retorno": {
+      "codigo": 70,
+      "estado": "propuesto",
+      "pack": 1,
+      "categoria": "MLA1347",
+      "categoria_nombre": "Golf > Otros",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 81000,
+          "comision": 12960,
+          "envio": 0,
+          "filamento": 11023,
+          "ganancia": 57017
+        },
+        {
+          "pack": 2,
+          "precio": 162000,
+          "comision": 25920,
+          "envio": 0,
+          "filamento": 22046,
+          "ganancia": 114034
+        },
+        {
+          "pack": 3,
+          "precio": 230900,
+          "comision": 36944,
+          "envio": 0,
+          "filamento": 33068,
+          "ganancia": 160888
+        },
+        {
+          "pack": 5,
+          "precio": 364500,
+          "comision": 58320,
+          "envio": 0,
+          "filamento": 55114,
+          "ganancia": 251066
+        },
+        {
+          "pack": 10,
+          "precio": 688500,
+          "comision": 110160,
+          "envio": 0,
+          "filamento": 110228,
+          "ganancia": 468112
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2026-12-26"
     }
   },
   "avisados": {
