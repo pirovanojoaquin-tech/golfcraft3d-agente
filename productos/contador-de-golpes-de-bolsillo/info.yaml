@@ -285,6 +285,55 @@ tomas:
   angulo: 32
   giro: 20
   margen: 1.3
+- nombre: combo
+  escena: real
+  params:
+    hdri: limpopo_golf_course
+    hdri_giro: 10
+    exposicion: 0.1
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+      centro:
+      - -410
+      - 1128
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - -2048
+      - 5628
+    props: []
+    pelotas:
+    - - -45
+      - 15
+    fstop: 5
+  angulo: 32
+  giro: 20
+  margen: 1.3
+  combos:
+  - nombre: Azul y amarillo
+    cuerpo: azul
+    parte: amarillo
+  - nombre: Negro y rojo
+    cuerpo: negro
+    parte: rojo
+  - nombre: Rojo y blanco
+    cuerpo: rojo
+    parte: blanco
 ml_categoria: MLA1358
 fotos_aprobadas: '2026-12-22'
 evaluacion:

@@ -1152,8 +1152,10 @@ def slide_pasos_foto(titulo, pasos, foto, carpi_dice=None):
     return im.convert("RGB")
 
 
-def slide_colores_fotos(items, titulo="Elegí tu color", subtitulo="10 colores de PLA disponibles", foco=(0.5, 0.5)):
-    """Tabla de colores con el producto EN USO en cada color. items: [(foto PIL, nombre), ...] (hasta 6)."""
+def slide_colores_fotos(items, titulo="Elegí tu color", subtitulo="10 colores de PLA disponibles", foco=(0.5, 0.5),
+                         apaisado=False):
+    """Tabla de colores con el producto EN USO en cada color. items: [(foto PIL, nombre), ...] (hasta 6).
+    `apaisado`: filas a lo ancho aunque la foto sea alta (producto ancho en una foto vertical)."""
     c = combo("claro")
     im = _fondo_base(POST, c["fondo"], TEMA.get("fondo", "radial"))
     d = ImageDraw.Draw(im)
@@ -1163,7 +1165,7 @@ def slide_colores_fotos(items, titulo="Elegí tu color", subtitulo="10 colores d
     texto_bloque(d, (60, 170), subtitulo, fuente(34, 500), _suave(c["texto"], c["fondo"]), 960, 1.2, centrado=True)
     n_ = min(len(items), 6)
     # hasta 3 colores: una fila apaisada por color (los productos largos entran enteros); más: grilla
-    vertical = items and items[0][0].height > items[0][0].width   # producto alto (ej: colgado): columnas
+    vertical = not apaisado and items and items[0][0].height > items[0][0].width   # producto alto (ej: colgado): columnas
     cols = (3 if vertical else 1) if n_ <= 3 else (2 if n_ == 4 else 3)
     filas = (n_ + cols - 1) // cols
     gap = 24
@@ -1175,8 +1177,11 @@ def slide_colores_fotos(items, titulo="Elegí tu color", subtitulo="10 colores d
         tarjeta = llenar(foto, (cw, ch), foco)
         im.paste(tarjeta, (cx, cy), _mascara_redondeada((cw, ch), 26))
         d = ImageDraw.Draw(im)
-        pastilla(d, (cx + 40 + d.textlength(nombre.capitalize(), font=fuente(32, 800)) / 2 + 28, cy + ch - 84)
-                 if cols == 1 else (cx + cw / 2, cy + ch - 84), nombre.capitalize(), fuente(32, 800), acento,
+        medio = d.textlength(nombre.capitalize(), font=fuente(32, 800)) / 2 + 28
+        donde = (cx + cw / 2, cy + ch - 84)
+        if cols == 1:   # a lo ancho: abajo a la izquierda; en `apaisado`, arriba a la derecha, lejos del producto
+            donde = (cx + cw - 24 - medio, cy + 24) if apaisado else (cx + 40 + medio, cy + ch - 84)
+        pastilla(d, donde, nombre.capitalize(), fuente(32, 800), acento,
                  combo("verde")["texto"], pad=(26, 12), centro=True)
     d.text((540, 1350 - 70), USUARIO, font=fuente(34, 700), fill=c["texto"], anchor="mm")
     return im.convert("RGB")
@@ -1213,6 +1218,27 @@ def historia_foto(foto, titulo, subtitulo=None, etiqueta=None, carpi_pose="senal
         y = texto_bloque(d, (80, y + 8), subtitulo, fuente(36, 500), _suave(c["texto"], c["fondo"]), 920, 1.25,
                          centrado=True)
     _etiqueta(d, (540, min(y + 30, 1920 - 300 - 80)), f"{CTA} → {USUARIO}", centro=True, tam=32)
+    return im.convert("RGB")
+
+
+def historia_combos(items, titulo="¿Cuál te gusta más?", subtitulo="Respondé con la letra", foco=(0.5, 0.5)):
+    """Votación: hasta 3 combinaciones de color, cada una con su letra. La API de Instagram no deja poner la encuesta,
+    así que se vota respondiendo la historia. Todo entra entre las zonas que tapa Instagram."""
+    c = combo("verde")
+    im = _adornos(_fondo_base(HISTORIA, c["fondo"], "radial").convert("RGBA"), 0.5, (0, 0, 1080, 1920))
+    d = ImageDraw.Draw(im)
+    titulo = _titulo_txt(titulo)
+    texto_bloque(d, (60, 260), titulo, ajustar_titulo(d, titulo, 960, 110, 84), c["texto"], 960, 1.1, centrado=True)
+    ch, y0, sol = 370, 390, (244, 196, 0)
+    for n, (foto, nombre) in enumerate(items[:3]):
+        y = y0 + n * (ch + 24)
+        im.paste(llenar(foto, (960, ch), foco), (60, y), _mascara_redondeada((960, ch), 30))
+        d = ImageDraw.Draw(im)
+        d.ellipse((84, y + 24, 188, y + 128), fill=sol)
+        d.text((136, y + 76), "ABC"[n], font=fuente(60, 800), fill=c["fondo"], anchor="mm")
+        pastilla(d, (110 + d.textlength(nombre, font=fuente(34, 800)) / 2, y + ch - 80), nombre, fuente(34, 800),
+                 c["fondo"], c["texto"], pad=(26, 12), centro=True)
+    texto_bloque(d, (60, 1575), subtitulo, fuente(46, 700), sol, 960, 1.2, centrado=True)
     return im.convert("RGB")
 
 

@@ -619,6 +619,10 @@ para lo que se haga desde ahora (lo ya publicado no se rehace por esto):
   uso en combinación de 2 o 3 colores** y una lámina de "elegí tus colores" con 3 o 4 combinaciones lado a lado.
 - **Instagram:** en los carruseles, una slide con las combinaciones ("Armalo a tu gusto") y en el caption "Elegí
   el color de cada parte". En historias, encuestas de "¿cuál combinación te gusta más?" para aprender qué piden.
+  **Cómo (26/12/2026):** en `tomas` sumá una `combo` con `combos: [{nombre, cuerpo, parte}]` (3; `parte` pinta las
+  piezas con `color:` propio) → `combo-1..3.jpg`; en el plan, slide `{tipo: combinaciones}` e historia
+  `{tipo: votacion, producto: slug}` (se vota respondiendo A, B o C: la API no deja poner la encuesta). Solo si la
+  segunda pieza se ve bien en la toma. Las fotos finales van con Blender 4.2.3 y `BLENDER_OIDN=1`, como `tomas.yml`.
 - **Web (hecho el 23/12/2026):** el panel tiene combinaciones armadas y un selector por parte (`tienda.py > partes_color`).
   Solo se ofrecen partes que son **piezas separadas de verdad**: la primera parte de `combinaciones` es el cuerpo y las
   demás van, en orden, con las `piezas` que tienen `color:` propio; si la pieza no tiene `color:`, declarala en

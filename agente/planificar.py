@@ -95,6 +95,14 @@ def extras_collage(slug, s):
     return [p for p in (png_opcional(slug, n) for n in ["hero.png", "detalle.png"] + otros) if p][:2]
 
 
+def fotos_combos(slug):
+    """[(foto, nombre)] de la toma `combo`: solo la tienen los productos con piezas sueltas de otro color."""
+    toma = next((t for t in producto(slug).get("tomas") or [] if t.get("combos")), None)
+    if not toma:
+        sys.exit(f"{slug} no tiene la toma `combo` con `combos` (AGENTE.md > Productos de varios colores)")
+    return [(foto(slug, f"{toma['nombre']}-{n}.jpg"), c["nombre"]) for n, c in enumerate(toma["combos"], 1)]
+
+
 def foco(slug):
     """Dónde está el producto en su foto en uso (0-1), según la receta: así los recortes no lo dejan afuera."""
     r = (producto(slug).get("en_uso") or {}) if slug else {}
@@ -117,7 +125,7 @@ def foco_foto(slug, nombre, s):
     cuadro, un poco abajo) o el de la receta vieja de en-uso.jpg."""
     if s.get("foco"):
         return tuple(s["foco"])
-    if nombre and (nombre.startswith("uso-") or nombre.startswith("colores-")):
+    if nombre and (nombre.startswith(("uso-", "colores-", "combo-"))):
         return (0.5, 0.55)
     if nombre == "en-uso.jpg" and slug and producto(slug).get("tomas"):
         return (0.5, 0.55)
@@ -158,6 +166,10 @@ def render_slide(s, slug_default, dia=None):
                         key=lambda p: orden.index(p.stem[8:]) if p.stem[8:] in orden else 99)
         return disenio.slide_colores_fotos([(disenio.cargar_foto(p), p.stem[8:]) for p in fotos_],
                                            s.get("titulo", "Elegí tu color"), foco=tuple(s.get("foco", (0.5, 0.5))))
+    if tipo == "combinaciones":   # "Armalo a tu gusto"
+        return disenio.slide_colores_fotos(fotos_combos(slug), s.get("titulo", "Armalo a tu gusto"),
+                                           s.get("subtitulo", "Elegí el color de cada parte"),
+                                           tuple(s.get("foco", (0.5, 0.5))), s.get("apaisado", True))
     if tipo == "colores":
         info = producto(slug)
         colores = info.get("colores_png") or sys.exit(f"{slug} no tiene renders por color (renders.yml)")
@@ -191,6 +203,9 @@ def render_historia(h):
         return disenio.historia_foto(foto(h["producto"], h["foto"]), h["titulo"], h.get("subtitulo"), h.get("etiqueta"),
                                      None if pose in (False, "no") else pose, h.get("carpi"),
                                      int(h.get("carpi_alto", 520)), h.get("carpi_lado", "derecha"))
+    if tipo == "votacion":   # "¿cuál combinación te gusta más?": se responde con la letra
+        return disenio.historia_combos(fotos_combos(h["producto"]), h.get("titulo", "¿Cuál te gusta más?"),
+                                       h.get("subtitulo", "Respondé con la letra"), tuple(h.get("foco", (0.5, 0.5))))
     if tipo == "texto":
         return disenio.historia_texto(h["titulo"], h["texto"], h.get("etiqueta"), h.get("mascota"))
     if tipo == "hero":

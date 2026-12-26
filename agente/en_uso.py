@@ -26,6 +26,7 @@ que la perspectiva, la escala, la luz y la sombra salen bien solas (nada de rend
          margen: 1.3, color: negro}
       - {nombre: uso-2, escena: pared, params: {color_pared: "#1E4634", solo: 2}, angulo: 22, giro: 35, color: blanco}
       - {nombre: colores, escena: ..., colores: [negro, blanco, gris]}   # una imagen por color: colores-<color>.jpg
+      - {nombre: combo, escena: ..., combos: [{nombre: Rojo y negro, cuerpo: rojo, parte: negro}]}   # combo-1.jpg...
 Las piezas `foto: true` del producto (pelotas, palos de muestra) no van: la escena trae sus propios objetos
 (con `con_extras: true` en la toma, sí).
 Cada toma deja productos/<slug>/fotos/<nombre>.jpg (1080x1350). La primera también queda como en-uso.jpg.
@@ -36,7 +37,9 @@ producto. escenas.revisar_choques (Blender) controla la utilería de la escena y
     python -m agente.en_uso <slug> --tomas --revisar
 """
 import argparse
+import copy
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -211,6 +214,16 @@ def render_toma(info, toma, color, destino, muestras=24, tam=(1080, 1350), solo_
     return destino
 
 
+def _exigir_blender():
+    """Las fotos finales salen con Blender 4.2 (el del workflow tomas.yml): uno más viejo las deja lavadas y con grano,
+    distintas a las demás del producto (26/12/2026)."""
+    r = subprocess.run(["blender", "--version"], capture_output=True, text=True).stdout
+    v = re.search(r"Blender (\d+)\.(\d+)", r)
+    if not v or (int(v[1]), int(v[2])) < (4, 2):
+        sys.exit(f"Hace falta Blender 4.2 o más nuevo para las fotos finales (hay {v[0] if v else 'ninguno'}). Poné el "
+                 "oficial 4.2.3 primero en el PATH y BLENDER_OIDN=1, o usá el workflow tomas.yml. Para probar: --prueba DIR")
+
+
 def generar_tomas(slug, muestras=24, solo=None, prueba=None, revisar=False):
     carpeta = RAIZ / "productos" / slug
     info = yaml.safe_load((carpeta / "info.yaml").read_text(encoding="utf-8"))
@@ -222,6 +235,8 @@ def generar_tomas(slug, muestras=24, solo=None, prueba=None, revisar=False):
         f"{slug} no tiene `tomas` en info.yaml. Armalas con las escenas de la ficha:\n  - "
         + "\n  - ".join(ficha.get("escenas") or ["(sin ficha)"])
         + "\nY evitá:\n  - " + "\n  - ".join(ficha.get("errores_a_evitar") or ["-"]))
+    if not prueba and not revisar:
+        _exigir_blender()
     if ficha.get("errores_a_evitar") and not prueba:
         print(f"{slug}: revisá que ninguna toma caiga en: " + "; ".join(ficha["errores_a_evitar"]))
     hechas = []
@@ -243,6 +258,9 @@ def generar_tomas(slug, muestras=24, solo=None, prueba=None, revisar=False):
                       f"producto ({txt}). Corregí el .scad de las piezas `foto: true`.", file=sys.stdout if revisar
                       else sys.stderr)
                 continue
+        if toma.get("combos"):   # "Armalo a tu gusto": una imagen por combinación (combo-1.jpg, combo-2.jpg...)
+            hechas += _combos(slug, carpeta, info_toma, toma, muestras, prueba, revisar)
+            continue
         colores = toma.get("colores") or [toma.get("color") or (info.get("colores") or ["verde"])[0]]
         for color in colores:
             nombre = toma["nombre"] + (f"-{color}" if toma.get("colores") else "")
@@ -261,6 +279,30 @@ def generar_tomas(slug, muestras=24, solo=None, prueba=None, revisar=False):
             except TomaDescartada as e:
                 # no se publica una toma con la utilería atravesando el producto: queda la foto anterior (si había)
                 print(f"AVISO {slug} {nombre}: toma descartada ({e}). Corregí la receta.", file=sys.stderr)
+    return hechas
+
+
+def _combos(slug, carpeta, info, toma, muestras, prueba, revisar):
+    """Cada combo: {nombre, cuerpo: color, parte: color}. `parte` pinta las piezas que tienen `color:` propio, las
+    mismas que la web deja elegir (tienda.partes_color): nunca un relieve de la misma pieza."""
+    hechas = []
+    for n, c in enumerate(toma["combos"], 1):
+        otra = copy.deepcopy(info)
+        for pieza in otra["piezas"][1:]:
+            if pieza.get("color") and not pieza.get("foto"):
+                pieza["color"] = c["parte"]
+        de_toma = dict(toma, acentos=[dict(x, color=c["parte"]) for x in toma["acentos"]]) if toma.get("acentos") else toma
+        nombre, tam = f"{toma['nombre']}-{n}", tuple(toma.get("tam", (1080, 1350)))
+        destino = carpeta / "fotos" / f"{nombre}.jpg"
+        try:
+            if revisar:
+                render_toma(otra, de_toma, c["cuerpo"], Path(tempfile.gettempdir()) / f"{slug}-{nombre}.jpg",
+                            solo_revisar=True)
+                print(f"{slug} {nombre}: sin choques")
+            else:
+                hechas += _una_toma(slug, carpeta, otra, de_toma, 1, c["cuerpo"], nombre, destino, tam, muestras, prueba)
+        except TomaDescartada as e:
+            print(f"AVISO {slug} {nombre}: toma descartada ({e}). Corregí la receta.", file=sys.stderr)
     return hechas
 
 

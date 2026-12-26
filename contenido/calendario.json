@@ -7462,12 +7462,12 @@
     ],
     "estado": "pendiente",
     "estilo": {
-      "nombre": "revista·cielo-blanco-sol·rayas·impacto",
+      "nombre": "revista·cielo-blanco-sol·luces·condensada",
       "temporada": "verano",
       "portada": "revista",
-      "fondo": "rayas",
-      "titulo": "impacto",
-      "cierre": "centro",
+      "fondo": "luces",
+      "titulo": "condensada",
+      "cierre": "dividido",
       "combo": 0,
       "claro": 5
     },
@@ -7497,15 +7497,15 @@
       "contenido/media/2027-01-19/post-4.jpg",
       "contenido/media/2027-01-19/post-5.jpg"
     ],
-    "caption": "\"Hice cinco\". Fueron siete. Todos lo vimos 👀\nContador de 6,6 × 3,5 cm con dos ruedas numeradas: una para los golpes del hoyo y otra para el total. Lo girás con el pulgar y lo guardás en el bolsillo.\nPedilo en tu color 📩\nDiseño de un autor independiente, con su permiso.\n#scoregolf #nueveodieciocho #accesoriosdegolf #regalogolf\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "caption": "\"Hice cinco\". Fueron siete. Todos lo vimos 👀\nContador de 6,6 × 3,5 cm con dos ruedas numeradas: una para los golpes del hoyo y otra para el total. Lo girás con el pulgar y lo guardás en el bolsillo.\nElegí el color de cada parte: cuerpo y ruedas 📩\nDiseño de un autor independiente, con su permiso.\n#scoregolf #nueveodieciocho #accesoriosdegolf #regalogolf\n#golf #golfargentina #impresion3d #golfcraft3d",
     "estado": "pendiente",
     "estilo": {
-      "nombre": "revista·cielo-blanco-sol·rayas·impacto",
+      "nombre": "revista·cielo-blanco-sol·luces·condensada",
       "temporada": "verano",
       "portada": "revista",
-      "fondo": "rayas",
-      "titulo": "impacto",
-      "cierre": "centro",
+      "fondo": "luces",
+      "titulo": "condensada",
+      "cierre": "dividido",
       "combo": 0,
       "claro": 5
     },
@@ -7519,8 +7519,8 @@
       "temporada": "verano",
       "gancho": "situacion",
       "plantilla": "revista",
-      "fondo": "rayas",
-      "titulo": "impacto",
+      "fondo": "luces",
+      "titulo": "condensada",
       "colores": "cielo-blanco-sol",
       "carpi": true,
       "atmosfera": "tranquilo"
@@ -7537,12 +7537,12 @@
     ],
     "estado": "pendiente",
     "estilo": {
-      "nombre": "revista·cielo-blanco-sol·rayas·impacto",
+      "nombre": "revista·cielo-blanco-sol·luces·condensada",
       "temporada": "verano",
       "portada": "revista",
-      "fondo": "rayas",
-      "titulo": "impacto",
-      "cierre": "centro",
+      "fondo": "luces",
+      "titulo": "condensada",
+      "cierre": "dividido",
       "combo": 0,
       "claro": 5
     },
@@ -7570,12 +7570,12 @@
     ],
     "estado": "pendiente",
     "estilo": {
-      "nombre": "revista·cielo-blanco-sol·rayas·impacto",
+      "nombre": "revista·cielo-blanco-sol·luces·condensada",
       "temporada": "verano",
       "portada": "revista",
-      "fondo": "rayas",
-      "titulo": "impacto",
-      "cierre": "centro",
+      "fondo": "luces",
+      "titulo": "condensada",
+      "cierre": "dividido",
       "combo": 0,
       "claro": 5
     },
@@ -7588,7 +7588,7 @@
       "dia": "martes",
       "temporada": "verano",
       "plantilla": "producto",
-      "carpi": true,
+      "carpi": false,
       "atmosfera": "tranquilo"
     }
   },

@@ -131,16 +131,16 @@ dias:
       caption: |
         "Hice cinco". Fueron siete. Todos lo vimos 👀
         Contador de 6,6 × 3,5 cm con dos ruedas numeradas: una para los golpes del hoyo y otra para el total. Lo girás con el pulgar y lo guardás en el bolsillo.
-        Pedilo en tu color 📩
+        Elegí el color de cada parte: cuerpo y ruedas 📩
         Diseño de un autor independiente, con su permiso.
         #scoregolf #nueveodieciocho #accesoriosdegolf #regalogolf
       slides:
         - {tipo: "portada", foto: "uso-1.jpg", titulo: "Las cuentas claras", subtitulo: "Contador de golpes de bolsillo", etiqueta: "Cancha"}
         - {tipo: "uso", foto: "uso-3.jpg", titulo: "Entra en el bolsillo", texto: "Mide 6,6 × 3,5 cm", pose: "senala"}
         - {tipo: "pasos", foto: "uso-2.jpg", titulo: "Cómo se usa", pasos: ["En cada golpe girá la rueda del hoyo", "Al terminar, sumá al total con la otra", "Guardalo en el bolsillo"], foco: [0.5, 0.4]}
-        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "combinaciones"}
         - {tipo: "cta_producto", foto: "uso-1.jpg", nombre_corto: "el contador", estilo: "dividido"}
     historias:
       - {tipo: "foto", producto: "contador-de-golpes-de-bolsillo", foto: "uso-1.jpg", etiqueta: "En la cancha", titulo: "Girá y contá", subtitulo: "Contador con dos ruedas", carpi_alto: 400}
       - {tipo: "texto", etiqueta: "Etiqueta", titulo: "Anotá caminando", texto: "Al terminar el hoyo, salí del green y anotá el score en el tee siguiente. El grupo de atrás agradece.", mascota: "pulgar"}
-      - {tipo: "foto", producto: "contador-de-golpes-de-bolsillo", foto: "uso-3.jpg", etiqueta: "Pedilo por DM", titulo: "Al bolsillo", subtitulo: "Por DM o en el link de la bio", pose: "presenta", carpi_alto: 400}
+      - {tipo: "votacion", producto: "contador-de-golpes-de-bolsillo"}
