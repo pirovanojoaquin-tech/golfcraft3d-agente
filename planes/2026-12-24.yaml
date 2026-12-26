@@ -136,7 +136,7 @@ dias:
         - {tipo: "portada", foto: "uso-1.jpg", titulo: "Vaciá los bolsillos acá", subtitulo: "Cuenco para pelotas, tees y llaves", etiqueta: "Orden"}
         - {tipo: "uso", foto: "uso-2.jpg", titulo: "17 cm para todo", texto: "Pelotas, tees, marcadores y llaves en un solo lugar", carpi: "Mis llaves ahora tienen green propio.", expresion: "contento"}
         - {tipo: "pasos", foto: "uso-3.jpg", titulo: "Cómo se usa", pasos: ["Ponelo en la entrada o el escritorio", "Dejá ahí pelotas, tees y llaves", "Antes de salir, agarrá y listo"], foco: [0.5, 0.25]}
-        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "colores", titulo: "Elegí tu color", grilla: false}
         - {tipo: "cta_producto", foto: "uso-1.jpg", nombre_corto: "el cuenco green"}
     historias:
       - {tipo: "foto", producto: "cuenco-green", foto: "uso-1.jpg", etiqueta: "Orden", titulo: "Todo en un lugar", subtitulo: "Cuenco con hoyuelos"}
@@ -176,7 +176,7 @@ dias:
         - {tipo: "portada", foto: "uso-1.jpg", titulo: "Arrancá el año con buena mano", subtitulo: "Estuche para cartas con separador y trabas", etiqueta: "Año nuevo"}
         - {tipo: "uso", foto: "uso-2.jpg", titulo: "Cerrado y con dos trabas", texto: "Para que el mazo no se abra en el bolso", carpi: "Feliz 2027. ¿Quién reparte?", expresion: "contento"}
         - {tipo: "pasos", foto: "uso-3.jpg", titulo: "Cómo se usa", pasos: ["Poné los mazos en la base", "Colocá la tapa", "Cerrá las dos trabas a presión"], foco: [0.5, 0.4]}
-        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "colores", titulo: "Elegí tu color", grilla: false}
         - {tipo: "cta_producto", foto: "uso-1.jpg", nombre_corto: "el estuche de cartas", estilo: "dividido"}
     historias:
       - {tipo: "foto", producto: "estuche-de-cartas-con-cierre", foto: "uso-1.jpg", etiqueta: "Feliz 2027", titulo: "Año nuevo, mazo ordenado", subtitulo: "Estuche para cartas"}

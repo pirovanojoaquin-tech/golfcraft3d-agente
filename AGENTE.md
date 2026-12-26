@@ -617,6 +617,10 @@ para lo que se haga desde ahora (lo ya publicado no se rehace por esto):
   `color`, y en `combinaciones` con nombre: "Clásico", "Bandera argentina", "Club", "Navidad", etc.
 - **Fotos:** además de la foto en el color principal, cada producto con combinaciones lleva al menos **una foto en
   uso en combinación de 2 o 3 colores** y una lámina de "elegí tus colores" con 3 o 4 combinaciones lado a lado.
+- **Placa "Elegí tu color" (26/12/2026):** con 3 colores va en grilla: tres fotos casi cuadradas y Carpi en el cuarto lugar, así
+  el producto entra entero (en columnas salía cortado: el cartel decía "GOL"). `grilla: false` la vuelve a filas, para
+  productos muy anchos con foto apaisada. Rehacer solo esas placas de lo ya agendado, sin tocar textos ni horarios:
+  `python -m agente.planificar planes/<plan>.yaml --placas colores [--desde D] [--hasta D]`.
 - **Instagram:** en los carruseles, una slide con las combinaciones ("Armalo a tu gusto") y en el caption "Elegí
   el color de cada parte". En historias, encuestas de "¿cuál combinación te gusta más?" para aprender qué piden.
   **Cómo (26/12/2026):** en `tomas` sumá una `combo` con `combos: [{nombre, cuerpo, parte}]` (3; `parte` pinta las

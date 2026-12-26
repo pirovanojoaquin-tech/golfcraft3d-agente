@@ -1153,10 +1153,11 @@ def slide_pasos_foto(titulo, pasos, foto, carpi_dice=None):
 
 
 def slide_colores_fotos(items, titulo="Elegí tu color", subtitulo="10 colores de PLA disponibles", foco=(0.5, 0.5),
-                         apaisado=False, izquierda=False):
+                         apaisado=False, izquierda=False, grilla=False):
     """Tabla de colores con el producto EN USO en cada color. items: [(foto PIL, nombre), ...] (hasta 6).
     `apaisado`: filas a lo ancho aunque la foto sea alta (producto ancho en una foto vertical).
-    `izquierda`: con apaisado, el nombre va arriba a la izquierda en vez de a la derecha."""
+    `izquierda`: con apaisado, el nombre va arriba a la izquierda en vez de a la derecha.
+    `grilla`: 3 fotos casi cuadradas y Carpi en el cuarto lugar (producto que en columnas o filas sale cortado)."""
     c = combo("claro")
     im = _fondo_base(POST, c["fondo"], TEMA.get("fondo", "radial"))
     d = ImageDraw.Draw(im)
@@ -1168,6 +1169,8 @@ def slide_colores_fotos(items, titulo="Elegí tu color", subtitulo="10 colores d
     # hasta 3 colores: una fila apaisada por color (los productos largos entran enteros); más: grilla
     vertical = not apaisado and items and items[0][0].height > items[0][0].width   # producto alto (ej: colgado): columnas
     cols = (3 if vertical else 1) if n_ <= 3 else (2 if n_ == 4 else 3)
+    grilla = grilla and n_ == 3
+    cols = 2 if grilla else cols
     filas = (n_ + cols - 1) // cols
     gap = 24
     cw = (960 - gap * (cols - 1)) // cols
@@ -1183,8 +1186,18 @@ def slide_colores_fotos(items, titulo="Elegí tu color", subtitulo="10 colores d
         if cols == 1:   # a lo ancho: abajo a la izquierda; en `apaisado`, arriba a la derecha, lejos del producto
             arriba = cx + 24 + medio if izquierda else cx + cw - 24 - medio
             donde = (arriba, cy + 24) if apaisado else (cx + 40 + medio, cy + ch - 84)
+        if grilla:
+            donde = (cx + 20 + medio, cy + ch - 72)
         pastilla(d, donde, nombre.capitalize(), fuente(32, 800), acento,
                  combo("verde")["texto"], pad=(26, 12), centro=True)
+    if grilla:
+        cx, cy = 60 + cw + gap, 250 + ch + gap
+        celda = Image.new("RGBA", (cw, ch), acento + (255,))
+        pegar_carpi(celda, "presenta", 400, cw - carpi("presenta", 400).width + 40, ch + 20, espejo=True)
+        texto_bloque(ImageDraw.Draw(celda), (34, 34), "¿Otro color? Pedilo", fuente(40, 800), combo("verde")["texto"],
+                     cw - 68, 1.1)
+        im.paste(celda, (cx, cy), _mascara_redondeada((cw, ch), 26))
+        d = ImageDraw.Draw(im)
     d.text((540, 1350 - 70), USUARIO, font=fuente(34, 700), fill=c["texto"], anchor="mm")
     return im.convert("RGB")
 

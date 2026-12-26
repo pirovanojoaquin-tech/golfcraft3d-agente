@@ -165,7 +165,9 @@ def render_slide(s, slug_default, dia=None):
         fotos_ = sorted((PRODUCTOS / slug / "fotos").glob("colores-*.jpg"),
                         key=lambda p: orden.index(p.stem[8:]) if p.stem[8:] in orden else 99)
         return disenio.slide_colores_fotos([(disenio.cargar_foto(p), p.stem[8:]) for p in fotos_],
-                                           s.get("titulo", "Elegí tu color"), foco=tuple(s.get("foco", (0.5, 0.5))))
+                                           s.get("titulo", "Elegí tu color"), foco=tuple(s.get("foco", (0.5, 0.5))),
+                                           apaisado=s.get("apaisado", len(fotos_) == 2), izquierda=s.get("izquierda", False),
+                                           grilla=s.get("grilla", True))
     if tipo == "combinaciones":   # "Armalo a tu gusto"
         return disenio.slide_colores_fotos(fotos_combos(slug), s.get("titulo", "Armalo a tu gusto"),
                                            s.get("subtitulo", "Elegí el color de cada parte"),
@@ -304,6 +306,24 @@ def etiquetas_historia(h):
     return {"plantilla": "producto" if h.get("producto") else "texto", "carpi": con_carpi}
 
 
+def rehacer_placas(plan, tipo, desde=None, hasta=None):
+    """Vuelve a dibujar solo las placas de un tipo (ej: colores) de los posts pendientes, con el estilo que ya tiene cada
+    día en el calendario. No toca textos, horarios ni las demás imágenes."""
+    estilos = {i["fecha"]: i["estilo"] for i in calendario.cargar()
+               if i["id"].endswith("-post") and i["estado"] == "pendiente" and i.get("estilo")}
+    hechas = []
+    for dia in plan["dias"]:
+        fecha = str(dia["fecha"])
+        if fecha not in estilos or (desde and fecha < desde) or (hasta and fecha > hasta):
+            continue
+        disenio.aplicar(estilos[fecha], fecha)
+        for n, s in enumerate((dia.get("post") or {}).get("slides", []), 1):
+            if s["tipo"] == tipo:
+                hechas.append(disenio.guardar(render_slide(s, dia["post"].get("producto")),
+                                              RAIZ / "contenido" / "media" / fecha / f"post-{n}.jpg"))
+    return hechas
+
+
 def procesar(plan, reemplazar=False, desde=None, hasta=None):
     from . import etiquetas
     items = calendario.cargar()
@@ -411,8 +431,12 @@ def main():
     ap.add_argument("--reemplazar", action="store_true", help="pisa entradas pendientes con el mismo id")
     ap.add_argument("--desde", help="AAAA-MM-DD: procesa solo los días desde esa fecha")
     ap.add_argument("--hasta", help="AAAA-MM-DD: procesa solo los días hasta esa fecha")
+    ap.add_argument("--placas", help="rehace solo las placas de ese tipo (ej: colores) de los posts pendientes")
     args = ap.parse_args()
     plan = yaml.safe_load(Path(args.plan).read_text(encoding="utf-8"))
+    if args.placas:
+        print("\n".join(str(r) for r in rehacer_placas(plan, args.placas, args.desde, args.hasta)))
+        return
     nuevos = procesar(plan, args.reemplazar, args.desde, args.hasta)
     for n in nuevos:
         print(f"{n['id']:<24} {n['hora']}  {n['tipo']:<8} {len(n['imagenes'])} img  {n.get('estilo', {}).get('nombre', '')}")
