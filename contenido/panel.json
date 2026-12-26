@@ -1,63 +1,13 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-25 14:51",
-   "hoy": "2026-12-25",
-   "commit": "91e5535",
+   "actualizado": "2026-12-26 00:01",
+   "hoy": "2026-12-26",
+   "commit": "cb56d4d",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
    "publicados": [
-    {
-     "id": "2026-12-22-historia-1",
-     "fecha": "2026-12-22",
-     "hora": "10:00",
-     "tipo": "STORY",
-     "producto": "gorro-de-papa-noel-para-tu-pelota-de-golf",
-     "nombre": "Gorro de Papá Noel para tu pelota de golf",
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-22-post",
-     "fecha": "2026-12-22",
-     "hora": "12:30",
-     "tipo": "CAROUSEL",
-     "producto": "gorro-de-papa-noel-para-tu-pelota-de-golf",
-     "nombre": "Gorro de Papá Noel para tu pelota de golf",
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-22-historia-2",
-     "fecha": "2026-12-22",
-     "hora": "16:00",
-     "tipo": "STORY",
-     "producto": null,
-     "nombre": null,
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-22-reel",
-     "fecha": "2026-12-22",
-     "hora": "19:00",
-     "tipo": "REEL",
-     "producto": null,
-     "nombre": null,
-     "estado": "publicado",
-     "mascota": "carpi"
-    },
-    {
-     "id": "2026-12-22-historia-3",
-     "fecha": "2026-12-22",
-     "hora": "20:30",
-     "tipo": "STORY",
-     "producto": "gorro-de-papa-noel-para-tu-pelota-de-golf",
-     "nombre": "Gorro de Papá Noel para tu pelota de golf",
-     "estado": "publicado",
-     "mascota": null
-    },
     {
      "id": "2026-12-23-historia-1",
      "fecha": "2026-12-23",
@@ -167,9 +117,7 @@
      "nombre": "Portalatas bolsa de golf",
      "estado": "publicado",
      "mascota": null
-    }
-   ],
-   "proximos": [
+    },
     {
      "id": "2026-12-25-historia-2",
      "fecha": "2026-12-25",
@@ -177,7 +125,7 @@
      "tipo": "STORY",
      "producto": null,
      "nombre": null,
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
     },
     {
@@ -187,7 +135,7 @@
      "tipo": "REEL",
      "producto": "portabebidas-bolsa-de-golf",
      "nombre": "Portalatas bolsa de golf",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": "carpi"
     },
     {
@@ -197,9 +145,11 @@
      "tipo": "STORY",
      "producto": "portabebidas-bolsa-de-golf",
      "nombre": "Portalatas bolsa de golf",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
-    },
+    }
+   ],
+   "proximos": [
     {
      "id": "2026-12-26-historia-1",
      "fecha": "2026-12-26",
@@ -549,9 +499,69 @@
      "nombre": "Estuche para cartas con cierre",
      "estado": "pendiente",
      "mascota": null
+    },
+    {
+     "id": "2027-01-02-historia-1",
+     "fecha": "2027-01-02",
+     "hora": "10:00",
+     "tipo": "STORY",
+     "producto": "exhibidor-modular-de-pelotas",
+     "nombre": "Exhibidor modular de pelotas de golf",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2027-01-02-post",
+     "fecha": "2027-01-02",
+     "hora": "12:30",
+     "tipo": "CAROUSEL",
+     "producto": "exhibidor-modular-de-pelotas",
+     "nombre": "Exhibidor modular de pelotas de golf",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2027-01-02-historia-2",
+     "fecha": "2027-01-02",
+     "hora": "16:00",
+     "tipo": "STORY",
+     "producto": null,
+     "nombre": null,
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2027-01-02-reel",
+     "fecha": "2027-01-02",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": "exhibidor-modular-de-pelotas",
+     "nombre": "Exhibidor modular de pelotas de golf",
+     "estado": "pendiente",
+     "mascota": "carpi"
+    },
+    {
+     "id": "2027-01-02-historia-3",
+     "fecha": "2027-01-02",
+     "hora": "20:30",
+     "tipo": "STORY",
+     "producto": "exhibidor-modular-de-pelotas",
+     "nombre": "Exhibidor modular de pelotas de golf",
+     "estado": "pendiente",
+     "mascota": null
     }
    ],
    "novedades": [
+    {
+     "fecha": "2026-12-25 23:56",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Clip de gorra para tee (tomas en uso corregidas)"
+    },
+    {
+     "fecha": "2026-12-25 21:08",
+     "tipo": "producto",
+     "texto": "Publicado en Mercado Libre: Soporte de celular Caddie x1 a $22.000 (te quedan ~$10.317) · ver aviso"
+    },
     {
      "fecha": "2026-12-25 12:38",
      "tipo": "producto",
@@ -691,16 +701,6 @@
      "fecha": "2026-12-22 03:34",
      "tipo": "producto",
      "texto": "Publicado en Mercado Libre: Portaútiles pelota de golf abierto x1 a $29.400 (te quedan ~$14.613) · ver aviso"
-    },
-    {
-     "fecha": "2026-12-22 03:32",
-     "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Cesto pelota de golf x1 a $32.800 (te quedan ~$17.024) · ver aviso"
-    },
-    {
-     "fecha": "2026-12-22 03:29",
-     "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Guía de salida para putt ajustable x1 a $32.200 (te quedan ~$16.284) · ver aviso"
     }
    ],
    "fallas": [
@@ -756,7 +756,7 @@
     }
    ],
    "errores": [],
-   "programado_hasta": "2027-01-12"
+   "programado_hasta": "2027-01-26"
   },
   "contenido": {
    "grilla": {
@@ -765,57 +765,6 @@
     "url": "/_blob/6863a74cd3ad2fee6dd8d5de3377deb4"
    },
    "proximos": [
-    {
-     "id": "2026-12-25-historia-2",
-     "fecha": "2026-12-25",
-     "hora": "16:00",
-     "tipo": "STORY",
-     "producto": null,
-     "nombre": null,
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-25/historia-2.jpg",
-       "url": "/_blob/6205755646ce72ead28a128d99314ef1"
-      }
-     ],
-     "caption": ""
-    },
-    {
-     "id": "2026-12-25-reel",
-     "fecha": "2026-12-25",
-     "hora": "19:00",
-     "tipo": "REEL",
-     "producto": "portabebidas-bolsa-de-golf",
-     "nombre": "Portalatas bolsa de golf",
-     "estado": "pendiente",
-     "mascota": "carpi",
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-25/reel.mp4",
-       "url": "/_blob/1e299411b386ed86544547c4f866d6f3"
-      }
-     ],
-     "caption": "¿La lata se te calienta en la mano? 🏌️\n\nNavidad, cuarenta grados... y la lata se me calienta en la mano antes del brindis. Por eso uso el portalatas con forma de bolsa de golf. La agarrás del asa, no moja la mesa, y queda divino en el quincho. El swing se hace con calma.\n\nPortalatas bolsa de golf · Diseño original de CHurc, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
-    },
-    {
-     "id": "2026-12-25-historia-3",
-     "fecha": "2026-12-25",
-     "hora": "20:30",
-     "tipo": "STORY",
-     "producto": "portabebidas-bolsa-de-golf",
-     "nombre": "Portalatas bolsa de golf",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-25/historia-3.jpg",
-       "url": "/_blob/7d24e780407560055a55d311a3e316eb"
-      }
-     ],
-     "caption": ""
-    },
     {
      "id": "2026-12-26-historia-1",
      "fecha": "2026-12-26",
@@ -1333,7 +1282,7 @@
      "medios": [
       {
        "ruta": "contenido/media/2026-12-31/historia-1.jpg",
-       "url": null
+       "url": "/_blob/f5f0904d895f47ce09d8e1892334a809"
       }
      ],
      "caption": ""
@@ -1350,26 +1299,77 @@
      "medios": [
       {
        "ruta": "contenido/media/2026-12-31/post-1.jpg",
-       "url": null
+       "url": "/_blob/220ec0eb380d502d1364121f0fa86bfc"
       },
       {
        "ruta": "contenido/media/2026-12-31/post-2.jpg",
-       "url": null
+       "url": "/_blob/d2cbf718b0f0152c16922e01b38db123"
       },
       {
        "ruta": "contenido/media/2026-12-31/post-3.jpg",
-       "url": null
+       "url": "/_blob/6372c841a5b477af91e4897128f60712"
       },
       {
        "ruta": "contenido/media/2026-12-31/post-4.jpg",
-       "url": null
+       "url": "/_blob/e0cebbea14dee025a69130dbd79db58c"
       },
       {
        "ruta": "contenido/media/2026-12-31/post-5.jpg",
-       "url": null
+       "url": "/_blob/72e053bd4fed0d9edabfb72dabf493ce"
       }
      ],
      "caption": "Último drive del año: levantar la lata por el tee 🥂\nPortalatas con forma de pelota de golf gigante y un tee como asa. Entra una lata estándar de 354 ml y la agarrás sin calentarla con la mano.\nGracias por este 2026. ¡Feliz año! Para pedirlo, escribinos por DM.\nDiseño original de jgentry, con permiso.\n#findeaño #19hoyo #regalogolf #portalatas\n#golf #golfargentina #impresion3d #golfcraft3d"
+    },
+    {
+     "id": "2026-12-31-historia-2",
+     "fecha": "2026-12-31",
+     "hora": "16:00",
+     "tipo": "STORY",
+     "producto": null,
+     "nombre": null,
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-31/historia-2.jpg",
+       "url": "/_blob/930748f7b747f886f1fc9d8f181976ef"
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "id": "2026-12-31-reel",
+     "fecha": "2026-12-31",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": "portabebidas-pelota-con-asa",
+     "nombre": "Portalatas pelota de golf con asa de tee",
+     "estado": "pendiente",
+     "mascota": "carpi",
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-31/reel.mp4",
+       "url": "/_blob/5224a8057bac37be690acdaca4d63dae"
+      }
+     ],
+     "caption": "El brindis de fin de año, con una pelota 🏌️\n\nPara el brindis de fin de año... la lata va en la pelota. El asa es un tee. Feliz año, y ya sabés: el swing se hace con calma.\n\nPortalatas pelota de golf con asa de tee · Diseño original de jgentry, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
+    },
+    {
+     "id": "2026-12-31-historia-3",
+     "fecha": "2026-12-31",
+     "hora": "20:30",
+     "tipo": "STORY",
+     "producto": "portabebidas-pelota-con-asa",
+     "nombre": "Portalatas pelota de golf con asa de tee",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2026-12-31/historia-3.jpg",
+       "url": "/_blob/faf91ae6fd511832c8cf09bcdf6a259d"
+      }
+     ],
+     "caption": ""
     }
    ],
    "destacadas": [
@@ -2154,7 +2154,7 @@
     }
    ],
    "promos": [],
-   "ml_publicados": 62
+   "ml_publicados": 63
   },
   "precios": {
    "produccion": {
@@ -3097,7 +3097,12 @@
      "gramos": 78.9,
      "tiempo": "2 h 59 min",
      "origen": "tercero_con_permiso",
-     "ml": null
+     "ml": {
+      "pack": 1,
+      "precio": 22000,
+      "entrada": null,
+      "pack_entrada": null
+     }
     },
     {
      "slug": "soporte-de-celular-para-varilla",
@@ -3323,7 +3328,7 @@
    "disponible_mes": 0,
    "gastado_semana": 0,
    "disponible_semana": 0,
-   "proyeccion_mes": 37161,
+   "proyeccion_mes": 35784,
    "restante_pct": 0.0,
    "reels_con_voz": 1,
    "reels_registrados": 2,
@@ -3419,9 +3424,6 @@
  "medios_pedidos": [
   "contenido/grilla/2027-01-05.jpg",
   "contenido/media/destacadas/navidad.jpg",
-  "contenido/media/2026-12-25/historia-2.jpg",
-  "contenido/media/2026-12-25/reel.mp4",
-  "contenido/media/2026-12-25/historia-3.jpg",
   "contenido/media/2026-12-26/historia-1.jpg",
   "contenido/media/2026-12-26/post-1.jpg",
   "contenido/media/2026-12-26/post-2.jpg",
@@ -3484,6 +3486,15 @@
   "contenido/media/2027-01-01/post-5.jpg",
   "contenido/media/2027-01-01/historia-2.jpg",
   "contenido/media/2027-01-01/reel.mp4",
-  "contenido/media/2027-01-01/historia-3.jpg"
+  "contenido/media/2027-01-01/historia-3.jpg",
+  "contenido/media/2027-01-02/historia-1.jpg",
+  "contenido/media/2027-01-02/post-1.jpg",
+  "contenido/media/2027-01-02/post-2.jpg",
+  "contenido/media/2027-01-02/post-3.jpg",
+  "contenido/media/2027-01-02/post-4.jpg",
+  "contenido/media/2027-01-02/post-5.jpg",
+  "contenido/media/2027-01-02/historia-2.jpg",
+  "contenido/media/2027-01-02/reel.mp4",
+  "contenido/media/2027-01-02/historia-3.jpg"
  ]
 }
