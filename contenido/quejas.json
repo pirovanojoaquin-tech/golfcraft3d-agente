@@ -1,0 +1,132 @@
+{
+  "fecha": "2026-12-26",
+  "dias": 30,
+  "canales": {
+    "preguntas ML": "bien",
+    "reclamos ML": "sin revisar: GET /post-purchase/v1/claims/search -> 400",
+    "opiniones ML": "bien",
+    "Instagram": "bien"
+  },
+  "temas": [
+    {
+      "tema": "problema",
+      "cantidad": 1,
+      "productos": {
+        "portatees-con-argolla": 1
+      },
+      "canales": {
+        "preguntas ML": 1
+      },
+      "ultima": "2026-12-23"
+    },
+    {
+      "tema": "otro",
+      "cantidad": 5,
+      "productos": {
+        "marcador-de-linea-para-pelota": 4,
+        "regulador-de-altura-de-tee": 1
+      },
+      "canales": {
+        "preguntas ML": 5
+      },
+      "ultima": "2026-12-23"
+    },
+    {
+      "tema": "envío",
+      "cantidad": 4,
+      "productos": {
+        "portatees-con-argolla": 1,
+        "hoyo-de-putt-con-rampa-y-flecha": 2,
+        "soporte-de-pared-para-3-palos": 1
+      },
+      "canales": {
+        "preguntas ML": 4
+      },
+      "ultima": "2026-12-23"
+    },
+    {
+      "tema": "color",
+      "cantidad": 2,
+      "productos": {
+        "hoyo-de-putt-con-rampa-y-flecha": 1,
+        "marcador-de-linea-para-pelota": 1
+      },
+      "canales": {
+        "preguntas ML": 2
+      },
+      "ultima": "2026-12-23"
+    },
+    {
+      "tema": "cantidad",
+      "cantidad": 1,
+      "productos": {
+        "soporte-de-pared-para-3-palos": 1
+      },
+      "canales": {
+        "preguntas ML": 1
+      },
+      "ultima": "2026-12-23"
+    },
+    {
+      "tema": "factura/pago",
+      "cantidad": 1,
+      "productos": {
+        "portatees-con-argolla": 1
+      },
+      "canales": {
+        "preguntas ML": 1
+      },
+      "ultima": "2026-12-23"
+    },
+    {
+      "tema": "medidas",
+      "cantidad": 1,
+      "productos": {
+        "marcador-de-linea-para-pelota": 1
+      },
+      "canales": {
+        "preguntas ML": 1
+      },
+      "ultima": "2026-12-22"
+    },
+    {
+      "tema": "plazo",
+      "cantidad": 1,
+      "productos": {
+        "hoyo-de-putt-con-rampa-y-flecha": 1
+      },
+      "canales": {
+        "preguntas ML": 1
+      },
+      "ultima": "2026-12-23"
+    }
+  ],
+  "causas": [
+    {
+      "tema": "problema",
+      "cantidad": 1,
+      "productos": {
+        "portatees-con-argolla": 1
+      },
+      "canales": {
+        "preguntas ML": 1
+      },
+      "ultima": "2026-12-23",
+      "arreglo": "ver qué falló (armado, control o embalaje), corregirlo y responderle al cliente"
+    },
+    {
+      "tema": "envío",
+      "cantidad": 4,
+      "productos": {
+        "portatees-con-argolla": 1,
+        "hoyo-de-putt-con-rampa-y-flecha": 2,
+        "soporte-de-pared-para-3-palos": 1
+      },
+      "canales": {
+        "preguntas ML": 4
+      },
+      "ultima": "2026-12-23",
+      "arreglo": "que el aviso y la web digan cómo se envía y cuánto tarda"
+    }
+  ]
+}
