@@ -19,8 +19,8 @@ nuevos (`Plantillas/Producto.md`); commit + push. **Ventas, precios de ML y dato
 ## Repartir el trabajo entre modelos (21/12/2026, pedido del dueño)
 
 Para que el límite de uso rinda más sin bajar la calidad: **Opus** piensa, decide y revisa; **Sonnet**
-(`implementador`) escribe; **Haiku** (`Explore`) lee y busca; **Haiku** (`vigilador`) controla que todo lo automático
-ande. Cada rutina empieza con el `vigilador`. Cuándo conviene delegar y cómo: `.claude/skills/orquestar/SKILL.md`.
+(`implementador`) escribe y otro **Sonnet** (`probador`) lo usa como un cliente y busca fallas; **Haiku** (`Explore`) lee y
+busca; **Haiku** (`vigilador`) controla que todo lo automático ande. Cada rutina empieza con el `vigilador`. Cuándo conviene delegar y cómo: `.claude/skills/orquestar/SKILL.md`.
 Lo que ve el cliente (textos, fotos, precios) lo decide y lo revisa siempre el agente principal.
 
 ## Rutinas programadas
@@ -49,6 +49,10 @@ noticias** del negocio (desde 17/12/2026, reemplaza la regla vieja "Telegram sol
   vos mismo con `python -m agente.aprobar <fecha> <números>`, completá `descripcion` en español, lanzá
   `renders.yml` y `guardar-drive.yml`, y marcá con `reel: true` en su info.yaml **todos los que tengan buena imagen en uso** (hacen falta 4-5
   reels por semana). Modelos de MakerWorld: no los elijas (piden que el dueño mande el archivo).
+- **Lunes, antes de los productos: caza de fallas y quejas** (26/12/2026, video que mandó el dueño). `probar.yml` ya probó la
+  tienda a las 7:07 tocando cada botón y `mercadolibre.yml` dejó `contenido/quejas.json`. Con eso y el `vigilador`: arreglá cada
+  falla y la causa de cada queja, volvé a probar y anotalo en la bóveda (`Negocio/Quejas y arreglos.md`). Un canal "sin revisar"
+  no es "sin quejas". Cambiar fotos, categoría o precio en Mercado Libre sigue necesitando el OK del dueño.
 - **Miércoles:** imagen en uso de los productos nuevos, plan de 7 días más con **4-5 reels en uso** (uno cada 36 h,
   `python -m agente.cadencia`; ver "Reels en uso"), imágenes, reels (`reel.yml`) y revisión cuadro por cuadro de
   cada reel. Commit + push enseguida.
