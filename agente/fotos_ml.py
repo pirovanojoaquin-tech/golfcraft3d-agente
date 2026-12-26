@@ -163,8 +163,9 @@ def con_carpi(foto):
     return im.convert("RGB")
 
 
-def generar(slug, pack=1, carpeta_salida="ml"):
-    """carpeta_salida: fotos/ml (aviso principal) o fotos/ml-x<N> (aviso del pack chico de entrada)."""
+def generar(slug, pack=1, carpeta_salida="ml", color=None):
+    """carpeta_salida: fotos/ml (aviso principal) o fotos/ml-x<N> (aviso del pack chico de entrada).
+    color: el de un aviso ya publicado; la portada sale en ese color y no en el principal de hoy."""
     carpeta = RAIZ / "productos" / slug
     info = yaml.safe_load((carpeta / "info.yaml").read_text(encoding="utf-8"))
     png = carpeta / "fotos" / "png"
@@ -173,7 +174,9 @@ def generar(slug, pack=1, carpeta_salida="ml"):
     if str(info.get("coleccion") or "").startswith("golf-con-permiso") and control_fotos.carpeta_vieja(png):
         raise SystemExit(f"{slug}: los renders de catálogo son de antes del arreglo; rehacelos (agente.renders) antes de "
                          "armar las fotos de Mercado Libre")
-    principal = (info.get("colores") or ["verde"])[0]
+    principal = color or (info.get("colores") or ["verde"])[0]
+    if color and not (png / f"{color}.png").exists():
+        raise SystemExit(f"{slug}: el aviso está publicado en {color} y no hay render de ese color: no se cambian las fotos")
     lista = info.get("colores_png") or [principal]
     rutas = [guardar(portada(png / f"{principal}.png", pack), salida / "1-portada.jpg")]
     en_uso = carpeta / "fotos" / "en-uso.jpg"

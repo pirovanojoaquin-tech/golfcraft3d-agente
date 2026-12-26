@@ -812,6 +812,15 @@ def subir_foto(ruta):
         return api("POST", "/pictures/items/upload", files={"file": (ruta.name, f, "image/jpeg")})["id"]
 
 
+def color_del_aviso(it):
+    """Color con el que está publicado el aviso (clave nuestra) o None si no declara uno. ML frena el aviso si la portada no
+    coincide con el título (26/12/2026: clip de gorra "Verde" con portada azul, porque había cambiado el color principal)."""
+    if it.get("variations"):
+        return None
+    nombre = next((a.get("value_name") for a in it.get("attributes") or [] if a.get("id") == "COLOR"), None)
+    return next((c for c, n in COLORES_ML.items() if n == nombre), None)
+
+
 def fotos(slug):
     """Rehace las fotos de ML de un aviso YA publicado (y de su pack de entrada) con las fotos en uso actuales del
     producto y las cambia en el aviso. Para cuando se corrigen las tomas en uso (18/12/2026: soporte de pared, las
@@ -825,8 +834,8 @@ def fotos(slug):
     avisos = [("ml", p["pack"], p["item_id"])]
     if (p.get("entrada") or {}).get("item_id"):
         avisos.append((f"ml-x{p['entrada']['pack']}", p["entrada"]["pack"], p["entrada"]["item_id"]))
-    for carpeta, n, _ in avisos:
-        fotos_ml.generar(slug, n, carpeta)
+    for carpeta, n, item_id in avisos:
+        fotos_ml.generar(slug, n, carpeta, color_del_aviso(api("GET", f"/items/{item_id}")))
     sha = subir(f"Mercado Libre: fotos nuevas de {slug}", [f"productos/{slug}/fotos/{c}" for c, _, _ in avisos])
     for carpeta, n, item_id in avisos:
         dir_ = RAIZ / "productos" / slug / "fotos" / carpeta
