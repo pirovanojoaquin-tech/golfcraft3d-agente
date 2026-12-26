@@ -1,9 +1,9 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-26 08:16",
+   "actualizado": "2026-12-26 13:54",
    "hoy": "2026-12-26",
-   "commit": "058d0bb",
+   "commit": "6154522",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
@@ -147,9 +147,7 @@
      "nombre": "Portalatas bolsa de golf",
      "estado": "publicado",
      "mascota": null
-    }
-   ],
-   "proximos": [
+    },
     {
      "id": "2026-12-26-historia-1",
      "fecha": "2026-12-26",
@@ -157,7 +155,7 @@
      "tipo": "STORY",
      "producto": "rampa-de-putt-con-retorno",
      "nombre": "Rampa de putt con retorno de bola",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
     },
     {
@@ -167,9 +165,11 @@
      "tipo": "CAROUSEL",
      "producto": "rampa-de-putt-con-retorno",
      "nombre": "Rampa de putt con retorno de bola",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
-    },
+    }
+   ],
+   "proximos": [
     {
      "id": "2026-12-26-historia-2",
      "fecha": "2026-12-26",
@@ -553,6 +553,31 @@
    ],
    "novedades": [
     {
+     "fecha": "2026-12-26 13:43",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Tees de aletas x10 (tomas en uso corregidas)"
+    },
+    {
+     "fecha": "2026-12-26 13:37",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Herramienta de golf 5 en 1 (tomas en uso corregidas)"
+    },
+    {
+     "fecha": "2026-12-26 12:48",
+     "tipo": "producto",
+     "texto": "Publicado en Mercado Libre: Rampa de putt con retorno de bola x1 a $81.000 (te quedan ~$57.017) · ver aviso"
+    },
+    {
+     "fecha": "2026-12-26 12:45",
+     "tipo": "producto",
+     "texto": "Estreno en Instagram y en la web: Rampa de putt con retorno de bola (Mercado Libre se publica solo enseguida)"
+    },
+    {
+     "fecha": "2026-12-26 12:06",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Clip de gorra para tee (tomas en uso corregidas)"
+    },
+    {
      "fecha": "2026-12-26 01:02",
      "tipo": "producto",
      "texto": "Publicado en Mercado Libre: Portalatas bolsa de golf x1 a $42.800 (te quedan ~$30.318) · ver aviso"
@@ -676,31 +701,6 @@
      "fecha": "2026-12-22 13:01",
      "tipo": "producto",
      "texto": "Publicado en Mercado Libre: Gorro de Papá Noel para tu pelota de golf x1 a $14.000 (te quedan ~$8.454) · ver aviso"
-    },
-    {
-     "fecha": "2026-12-22 12:59",
-     "tipo": "producto",
-     "texto": "Estreno en Instagram y en la web: Gorro de Papá Noel para tu pelota de golf (Mercado Libre se publica solo enseguida)"
-    },
-    {
-     "fecha": "2026-12-22 12:38",
-     "tipo": "ml",
-     "texto": "Fotos nuevas en Mercado Libre: Varilla de alineación desmontable (tramos de 28, 28 y 22 cm) (tomas en uso corregidas)"
-    },
-    {
-     "fecha": "2026-12-22 08:05",
-     "tipo": "ml",
-     "texto": "Fotos nuevas en Mercado Libre: Varilla de alineación desmontable (tramos de 28, 28 y 22 cm) (tomas en uso corregidas)"
-    },
-    {
-     "fecha": "2026-12-22 03:41",
-     "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Pelota de golf articulada x1 a $14.000 (te quedan ~$8.665) · ver aviso"
-    },
-    {
-     "fecha": "2026-12-22 03:39",
-     "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Portalápices pelota de golf con agujeros x1 a $37.000 (te quedan ~$26.636) · ver aviso"
     }
    ],
    "fallas": [
@@ -765,56 +765,6 @@
     "url": "/_blob/6863a74cd3ad2fee6dd8d5de3377deb4"
    },
    "proximos": [
-    {
-     "id": "2026-12-26-historia-1",
-     "fecha": "2026-12-26",
-     "hora": "10:00",
-     "tipo": "STORY",
-     "producto": "rampa-de-putt-con-retorno",
-     "nombre": "Rampa de putt con retorno de bola",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-26/historia-1.jpg",
-       "url": "/_blob/5f39469fc5fb2dc0aab3ebc163346272"
-      }
-     ],
-     "caption": ""
-    },
-    {
-     "id": "2026-12-26-post",
-     "fecha": "2026-12-26",
-     "hora": "12:30",
-     "tipo": "CAROUSEL",
-     "producto": "rampa-de-putt-con-retorno",
-     "nombre": "Rampa de putt con retorno de bola",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-26/post-1.jpg",
-       "url": "/_blob/e3718824c241500c4b45ed3ee5cf09bd"
-      },
-      {
-       "ruta": "contenido/media/2026-12-26/post-2.jpg",
-       "url": "/_blob/13f5e7704769173886d5b4752b61a8c5"
-      },
-      {
-       "ruta": "contenido/media/2026-12-26/post-3.jpg",
-       "url": "/_blob/e3182dd0e8769f2e3e23d8dfcefe95b4"
-      },
-      {
-       "ruta": "contenido/media/2026-12-26/post-4.jpg",
-       "url": "/_blob/a24c5f8d7d70eebb90da19f4da1d4c29"
-      },
-      {
-       "ruta": "contenido/media/2026-12-26/post-5.jpg",
-       "url": "/_blob/cf69f1bd896d13bf2a785a89e3595fe8"
-      }
-     ],
-     "caption": "El día después de Navidad no hay cancha, pero sí alfombra 🏌️\nLa bola sube la rampa, cae en el hoyo y vuelve rodando por el canal hacia vos. Sin pilas ni piezas extra: la apoyás en el piso y pateás una tras otra.\nIdeal para bajar el pan dulce. Pedila en tu color 📩\nDiseño original de Max Perlov, con permiso.\n#putting #practicadegolf #golfencasa #entrenamientogolf\n#golf #golfargentina #impresion3d #golfcraft3d"
-    },
     {
      "id": "2026-12-26-historia-2",
      "fecha": "2026-12-26",
@@ -1370,6 +1320,56 @@
       }
      ],
      "caption": ""
+    },
+    {
+     "id": "2027-01-01-historia-1",
+     "fecha": "2027-01-01",
+     "hora": "10:00",
+     "tipo": "STORY",
+     "producto": "estuche-de-cartas-con-cierre",
+     "nombre": "Estuche para cartas con cierre",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-01/historia-1.jpg",
+       "url": "/_blob/75fa9f4d49e7a11aa43429448cdda3b0"
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "id": "2027-01-01-post",
+     "fecha": "2027-01-01",
+     "hora": "12:30",
+     "tipo": "CAROUSEL",
+     "producto": "estuche-de-cartas-con-cierre",
+     "nombre": "Estuche para cartas con cierre",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-01/post-1.jpg",
+       "url": "/_blob/5604becc1d9852bcb194d184e0ce4b64"
+      },
+      {
+       "ruta": "contenido/media/2027-01-01/post-2.jpg",
+       "url": "/_blob/a05653a5be4ee595c934fee49d5d5406"
+      },
+      {
+       "ruta": "contenido/media/2027-01-01/post-3.jpg",
+       "url": "/_blob/a413ae60f4649fe7d57ac9e2a7684313"
+      },
+      {
+       "ruta": "contenido/media/2027-01-01/post-4.jpg",
+       "url": "/_blob/82a564fdbaaae0a8a2e1cd3937f4ecfc"
+      },
+      {
+       "ruta": "contenido/media/2027-01-01/post-5.jpg",
+       "url": "/_blob/c2ae4cf6420169cceae1adbd62187be4"
+      }
+     ],
+     "caption": "Primer día del año, resaca de brindis y truco en la mesa ♠️\nEstuche rígido con tapa, separador interno y dos trabas a presión para que los mazos no se abran ni se doblen en el bolso. Sirve para juegos de cartas de golf, truco o póker.\n¡Feliz 2027! Pedilo por DM en tu color.\nDiseño original de mteomarch, con permiso.\n#añonuevo #cartas #regalogolf #vacaciones\n#golf #golfargentina #impresion3d #golfcraft3d"
     }
    ],
    "destacadas": [
@@ -2154,7 +2154,7 @@
     }
    ],
    "promos": [],
-   "ml_publicados": 64
+   "ml_publicados": 65
   },
   "precios": {
    "produccion": {
@@ -3019,7 +3019,12 @@
      "gramos": 324.2,
      "tiempo": "10 h 20 min",
      "origen": "tercero_con_permiso",
-     "ml": null
+     "ml": {
+      "pack": 1,
+      "precio": 81000,
+      "entrada": null,
+      "pack_entrada": null
+     }
     },
     {
      "slug": "rampa-de-velocidad-para-putt",
@@ -3429,12 +3434,6 @@
  "medios_pedidos": [
   "contenido/grilla/2027-01-05.jpg",
   "contenido/media/destacadas/navidad.jpg",
-  "contenido/media/2026-12-26/historia-1.jpg",
-  "contenido/media/2026-12-26/post-1.jpg",
-  "contenido/media/2026-12-26/post-2.jpg",
-  "contenido/media/2026-12-26/post-3.jpg",
-  "contenido/media/2026-12-26/post-4.jpg",
-  "contenido/media/2026-12-26/post-5.jpg",
   "contenido/media/2026-12-26/historia-2.jpg",
   "contenido/media/2026-12-26/reel.mp4",
   "contenido/media/2026-12-26/historia-3.jpg",
