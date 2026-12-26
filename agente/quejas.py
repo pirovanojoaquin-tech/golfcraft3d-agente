@@ -123,28 +123,30 @@ def preguntas(estado, desde, hechos):
 
 
 def reclamos(estado, desde, hechos):
-    offset = 0
-    while offset < TOPE:
-        d = ml.api("GET", "/post-purchase/v1/claims/search",
-                   params={"players.role": "respondent", "players.user_id": estado["user_id"],
-                           "sort": "date_created:desc", "limit": 50, "offset": offset})
-        lista = d["data"]
-        for c in lista:
-            cuando = momento(c["date_created"])
-            if cuando < desde:
-                continue  # no está comprobado que vengan ordenados: se miran todos
-            producto = SIN_PRODUCTO
-            if c.get("resource") == "order":
-                try:  # del pedido solo se usa qué aviso era
-                    orden = ml.api("GET", f"/orders/{c['resource_id']}")
-                    producto = producto_de(estado, orden["order_items"][0]["item"]["id"])
-                except (ml.ErrorML, KeyError, IndexError):
-                    pass
-            hechos.append(hecho(["problema"], producto, "reclamos ML", cuando))
-        offset += len(lista)
-        if not lista or offset >= (d.get("paging") or {}).get("total", 0):
-            return "bien"
-    return f"sin revisar: hay más de {TOPE} reclamos, solo se leyeron {TOPE}"
+    for situacion in ("opened", "closed"):   # con players.role y sort, ML contesta 400 (26/12/2026)
+        offset = 0
+        while offset < TOPE:
+            d = ml.api("GET", "/post-purchase/v1/claims/search",
+                       params={"status": situacion, "limit": 30, "offset": offset})
+            lista = d["data"]
+            for c in lista:
+                cuando = momento(c["date_created"])
+                if cuando < desde:
+                    continue  # no está comprobado que vengan ordenados: se miran todos
+                producto = SIN_PRODUCTO
+                if c.get("resource") == "order":
+                    try:  # del pedido solo se usa qué aviso era
+                        orden = ml.api("GET", f"/orders/{c['resource_id']}")
+                        producto = producto_de(estado, orden["order_items"][0]["item"]["id"])
+                    except (ml.ErrorML, KeyError, IndexError):
+                        pass
+                hechos.append(hecho(["problema"], producto, "reclamos ML", cuando))
+            offset += len(lista)
+            if not lista or offset >= (d.get("paging") or {}).get("total", 0):
+                break
+        else:
+            return f"sin revisar: hay más de {TOPE} reclamos, solo se leyeron {TOPE}"
+    return "bien"
 
 
 def opiniones(estado, desde, hechos):
