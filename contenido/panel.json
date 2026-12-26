@@ -1,9 +1,9 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-26 00:01",
+   "actualizado": "2026-12-26 08:16",
    "hoy": "2026-12-26",
-   "commit": "cb56d4d",
+   "commit": "058d0bb",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
@@ -553,6 +553,16 @@
    ],
    "novedades": [
     {
+     "fecha": "2026-12-26 01:02",
+     "tipo": "producto",
+     "texto": "Publicado en Mercado Libre: Portalatas bolsa de golf x1 a $42.800 (te quedan ~$30.318) · ver aviso"
+    },
+    {
+     "fecha": "2026-12-26 00:04",
+     "tipo": "falla",
+     "texto": "Tu publicación cambió a «under_review»: Clip De Gorra Para Tee Golf Pack X10 Impreso 3d Verde\nMotivo: waiting_for_patch\nVer publicación"
+    },
+    {
      "fecha": "2026-12-25 23:56",
      "tipo": "ml",
      "texto": "Fotos nuevas en Mercado Libre: Clip de gorra para tee (tomas en uso corregidas)"
@@ -691,19 +701,14 @@
      "fecha": "2026-12-22 03:39",
      "tipo": "producto",
      "texto": "Publicado en Mercado Libre: Portalápices pelota de golf con agujeros x1 a $37.000 (te quedan ~$26.636) · ver aviso"
-    },
-    {
-     "fecha": "2026-12-22 03:36",
-     "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Portaútiles bolsa de golf grande x1 a $42.200 (te quedan ~$30.342) · ver aviso"
-    },
-    {
-     "fecha": "2026-12-22 03:34",
-     "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Portaútiles pelota de golf abierto x1 a $29.400 (te quedan ~$14.613) · ver aviso"
     }
    ],
    "fallas": [
+    {
+     "fecha": "2026-12-26 00:04",
+     "tipo": "falla",
+     "texto": "Tu publicación cambió a «under_review»: Clip De Gorra Para Tee Golf Pack X10 Impreso 3d Verde\nMotivo: waiting_for_patch\nVer publicación"
+    },
     {
      "fecha": "2026-12-25 08:17",
      "tipo": "falla",
@@ -748,11 +753,6 @@
      "fecha": "2026-12-22 02:56",
      "tipo": "falla",
      "texto": "Mercado Libre no aceptó #51 Portalápices pelota de golf con agujeros\nPOST /items/validate -> 400: Couldn't obtain a valid item condition mapping from ITEM_CONDITION attribute. Please provide a valid value_id.\n\nNo se publicó nada. Lo reviso en la rutina de la semana."
-    },
-    {
-     "fecha": "2026-12-22 02:54",
-     "tipo": "falla",
-     "texto": "Mercado Libre no aceptó #50 Portaútiles bolsa de golf grande\nPOST /items/validate -> 400: Couldn't obtain a valid item condition mapping from ITEM_CONDITION attribute. Please provide a valid value_id.\n\nNo se publicó nada. Lo reviso en la rutina de la semana."
     }
    ],
    "errores": [],
@@ -2154,7 +2154,7 @@
     }
    ],
    "promos": [],
-   "ml_publicados": 63
+   "ml_publicados": 64
   },
   "precios": {
    "produccion": {
@@ -2866,7 +2866,12 @@
      "gramos": 165.7,
      "tiempo": "6 h 10 min",
      "origen": "tercero_con_permiso",
-     "ml": null
+     "ml": {
+      "pack": 1,
+      "precio": 42800,
+      "entrada": null,
+      "pack_entrada": null
+     }
     },
     {
      "slug": "portabebidas-pelota-con-asa",
