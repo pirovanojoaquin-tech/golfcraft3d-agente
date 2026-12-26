@@ -4016,10 +4016,10 @@
     },
     "rampa-de-putt-con-retorno": {
       "codigo": 70,
-      "estado": "propuesto",
+      "estado": "publicado",
       "pack": 1,
-      "categoria": "MLA1347",
-      "categoria_nombre": "Golf > Otros",
+      "categoria": "MLA1358",
+      "categoria_nombre": "Otros",
       "calculo": [
         {
           "pack": 1,
@@ -4064,7 +4064,11 @@
       ],
       "referencia": null,
       "envio_estimado": [],
-      "fecha": "2026-12-26"
+      "fecha": "2026-12-26",
+      "sha_fotos": "b842549aaa31d19318c99c25dda690626a0a3491",
+      "item_id": "MLA4388320248",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-4388320248-hoyo-practica-putt-rampa-con-retorno-de-pelota-golf-casa-_JM",
+      "status_ml": "paused"
     }
   },
   "avisados": {
