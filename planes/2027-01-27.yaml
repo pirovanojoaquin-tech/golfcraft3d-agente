@@ -1,0 +1,211 @@
+# Del 27/1 al 5/2/2027: carrusel 12:30 y 3 historias por día. Los últimos 10 de la Colección 40 sin publicar.
+# El hoyo con aro y la valija llevan "Armalo a tu gusto" (piezas separadas de verdad). Reels: ninguno en estos días.
+dias:
+  - fecha: 2027-01-27
+    estilo: {portada: revista}
+    post:
+      producto: hoyo-de-putt-con-aro
+      caption: |
+        Tres metros, alfombra del living, silencio total. Y el perro cruzándose justo ahora 🐶
+        Hoyo de práctica de 17 cm: un aro con rampa suave y una copa en el centro. Es chato, así que después lo guardás en cualquier cajón.
+        Elegí el color del aro y el de la copa 📩
+        Diseño de un autor independiente, con su permiso.
+        #putt #puttencasa #practicadegolf #golfargentina
+      slides:
+        - {tipo: "portada", foto: "uso-2.jpg", titulo: "El living también es green", subtitulo: "Hoyo de putt con aro", etiqueta: "Putt en casa"}
+        - {tipo: "uso", foto: "uso-3.jpg", titulo: "Rampa suave y copa", texto: "17 cm, chato y liviano", pose: "senala"}
+        - {tipo: "pasos", foto: "uso-1.jpg", titulo: "Cómo se usa", pasos: ["Apoyalo en la alfombra o el sintético", "Alejate unos metros", "Pateá: sube la rampa y cae en la copa"], foco: [0.5, 0.52]}
+        - {tipo: "combinaciones"}
+        - {tipo: "cta_producto", foto: "uso-2.jpg", nombre_corto: "el hoyo"}
+    historias:
+      - {tipo: "foto", producto: "hoyo-de-putt-con-aro", foto: "uso-3.jpg", etiqueta: "Putt en casa", titulo: "Diez antes de cenar", subtitulo: "Hoyo de 17 cm", carpi_alto: 380}
+      - {tipo: "texto", etiqueta: "Regla de golf", titulo: "El aire también cuenta", texto: "Si quisiste pegarle y no la tocaste, es un golpe igual. Duele más que el shank.", mascota: "sorprendido"}
+      - {tipo: "votacion", producto: "hoyo-de-putt-con-aro"}
+
+  - fecha: 2027-01-28
+    post:
+      producto: portautiles-bolsa-de-golf-grande
+      caption: |
+        Catorce palos no entran. Catorce biromes, sí 🖊️
+        Portaútiles de 13 cm con forma de bolsa de golf, con asa y bolsillo. Bien ancho: lápices, tijera, regla y resaltadores en el mismo lugar.
+        Pedilo en tu color 📩
+        Diseño de un autor independiente, con su permiso.
+        #escritorio #homeoffice #regalogolf #decogolf
+      slides:
+        - {tipo: "portada", foto: "uso-3.jpg", titulo: "Tu bolsa, versión oficina", subtitulo: "Portaútiles bolsa de golf", etiqueta: "Escritorio"}
+        - {tipo: "uso", foto: "uso-1.jpg", titulo: "Con asa y bolsillo", texto: "Como la de verdad, en 13 cm de alto", pose: "senala"}
+        - {tipo: "uso", foto: "uso-2.jpg", titulo: "Entra de todo", texto: "Lápices, tijera, regla y resaltadores", pose: "senala"}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-3.jpg", nombre_corto: "el portaútiles", foco: [0.5, 0.3], estilo: "dividido"}
+    historias:
+      - {tipo: "foto", producto: "portautiles-bolsa-de-golf-grande", foto: "uso-1.jpg", etiqueta: "En el escritorio", titulo: "La bolsa que no pesa", subtitulo: "Portaútiles de 13 cm", carpi_alto: 380}
+      - {tipo: "texto", etiqueta: "Regla de golf", titulo: "Cuarenta segundos", texto: "Es el tiempo recomendado para pegar cuando te toca y no hay nada que te moleste. La reunión con tu caddie no suma.", mascota: "tranquilo"}
+      - {tipo: "foto", producto: "portautiles-bolsa-de-golf-grande", foto: "uso-2.jpg", etiqueta: "Pedilo por DM", titulo: "Regalo de oficina", subtitulo: "Por DM o en el link de la bio", pose: "presenta", carpi_alto: 380, carpi_lado: "izquierda"}
+
+  - fecha: 2027-01-29
+    estilo: {portada: polaroid}
+    post:
+      producto: marcador-de-gorra-con-contador
+      caption: |
+        ¿Cinco o seis? Todos miran al cielo. Nadie contó 🤷
+        Marcador de bola de 3 × 3 cm con una rueda que cuenta los golpes del hoyo. Va en la visera con su clip, y en el green lo sacás para marcar.
+        Pedilo en tu color, con la rueda blanca y el clip gris 📩
+        Diseño de un autor independiente, con su permiso.
+        #accesoriosdegolf #green #marcadordebola #golfargentina
+      slides:
+        - {tipo: "portada", foto: "uso-2.jpg", titulo: "Contá con la gorra", subtitulo: "Marca y cuenta golpes", etiqueta: "En la cancha"}
+        - {tipo: "uso", foto: "uso-3.jpg", titulo: "La rueda cuenta", texto: "Girala en cada golpe y ves el número", pose: "senala"}
+        - {tipo: "pasos", foto: "uso-1.jpg", titulo: "Cómo se usa", pasos: ["Enganchá el clip en la visera", "Girá la rueda en cada golpe", "En el green, sacalo y marcá la bola"], foco: [0.45, 0.48]}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-2.jpg", nombre_corto: "el marcador"}
+    historias:
+      - {tipo: "foto", producto: "marcador-de-gorra-con-contador", foto: "uso-2.jpg", etiqueta: "En la visera", titulo: "Siempre a mano", subtitulo: "Marca la bola y cuenta golpes", carpi_alto: 380}
+      - {tipo: "texto", etiqueta: "Regla de golf", titulo: "¿Le diste dos veces?", texto: "Si en el mismo swing la tocaste dos veces sin querer, cuenta un solo golpe. Respirá.", mascota: "pulgar"}
+      - {tipo: "foto", producto: "marcador-de-gorra-con-contador", foto: "uso-3.jpg", etiqueta: "Pedilo por DM", titulo: "3 × 3 cm", subtitulo: "Por DM o en el link de la bio", pose: "presenta", carpi_alto: 380, carpi_lado: "izquierda"}
+
+  - fecha: 2027-01-30
+    estilo: {portada: tarjeta}
+    post:
+      producto: valija-para-6-pelotas-de-golf
+      caption: |
+        Seis pelotas al salir. Las que vuelven ya son otro tema 😅
+        Valija rígida de 16 × 11 × 6,4 cm, con tapa, bisagra y dos broches. Cada pelota tiene su lugar: para la bolsa, la guantera o para regalarla armada. Las pelotas no vienen incluidas.
+        Elegí el color de la valija y el de los broches 📩
+        Diseño de un autor independiente, con su permiso.
+        #regalogolf #pelotasdegolf #accesoriosdegolf #bolsadegolf
+      slides:
+        - {tipo: "portada", foto: "uso-3.jpg", titulo: "Media docena, bien guardada", subtitulo: "Valija para 6 pelotas", etiqueta: "Regalo"}
+        - {tipo: "uso", foto: "uso-2.jpg", titulo: "Tapa y dos broches", texto: "16 × 11 × 6,4 cm", pose: "senala"}
+        - {tipo: "uso", foto: "uso-1.jpg", titulo: "Un lugar para cada una", texto: "Seis alojamientos a medida", carpi: "Si pierdo una, se nota.", expresion: "sorprendido"}
+        - {tipo: "combinaciones"}
+        - {tipo: "cta_producto", foto: "uso-3.jpg", nombre_corto: "la valija", estilo: "dividido"}
+    historias:
+      - {tipo: "foto", producto: "valija-para-6-pelotas-de-golf", foto: "uso-2.jpg", etiqueta: "Para regalar", titulo: "Cerrada y lista", subtitulo: "Valija para 6 pelotas", carpi_alto: 380}
+      - {tipo: "texto", etiqueta: "Sábado de golf", titulo: "¿Cuántas llevás?", texto: "Decinos por DM cuántas pelotas ponés en la bolsa para 18 hoyos. Sin mentir.", mascota: "contento"}
+      - {tipo: "votacion", producto: "valija-para-6-pelotas-de-golf"}
+
+  - fecha: 2027-01-31
+    estilo: {portada: revista}
+    post:
+      producto: pelota-de-golf-articulada
+      caption: |
+        Así quedé yo después de 18 hoyos con viento 🥴
+        Pelota de golf de 10 cm con brazos y piernas que se mueven. Se sienta en el borde del estante o al lado del monitor, y no hace absolutamente nada más.
+        Pedila en tu color 📩
+        Diseño de un autor independiente, con su permiso.
+        #decogolf #regalogolf #juguetearticulado #humorgolf
+      slides:
+        - {tipo: "portada", foto: "uso-2.jpg", titulo: "Terminó la vuelta. Se sentó.", subtitulo: "Pelota de golf articulada", etiqueta: "Deco"}
+        - {tipo: "uso", foto: "uso-3.jpg", titulo: "Brazos y piernas móviles", texto: "10 cm, en una sola pieza", pose: "senala"}
+        - {tipo: "uso", foto: "uso-1.jpg", titulo: "Compañera de escritorio", texto: "Se apoya donde quieras", carpi: "No habla de su handicap. Un lujo.", expresion: "contento"}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-2.jpg", nombre_corto: "la pelota"}
+    historias:
+      - {tipo: "foto", producto: "pelota-de-golf-articulada", foto: "uso-3.jpg", etiqueta: "Domingo", titulo: "Modo sillón", subtitulo: "Pelota articulada de 10 cm", carpi_alto: 380, carpi_lado: "izquierda"}
+      - {tipo: "texto", etiqueta: "Hoyo 19", titulo: "¿Tu excusa favorita?", texto: "El viento, los palos, el green lento. Mandanos la tuya por DM y armamos el ranking.", mascota: "contento"}
+      - {tipo: "foto", producto: "pelota-de-golf-articulada", foto: "uso-1.jpg", etiqueta: "Pedila por DM", titulo: "Para el estante", subtitulo: "Por DM o en el link de la bio", pose: "presenta", carpi_alto: 380, carpi_lado: "izquierda"}
+
+  - fecha: 2027-02-01
+    estilo: {portada: arco}
+    post:
+      producto: portatees-colgante
+      caption: |
+        Bolsillo uno: nada. Bolsillo dos: una servilleta. Bolsillo tres: medio tee roto 🔍
+        Portatees chato de 7,5 cm con argolla. Lo colgás de la bolsa o del carro y sacás el tee sin revolver. Los tees no vienen incluidos.
+        Pedilo en tu color 📩
+        Diseño de un autor independiente, con su permiso.
+        #tees #bolsadegolf #carrodegolf #accesoriosdegolf
+      slides:
+        - {tipo: "portada", foto: "uso-2.jpg", titulo: "Los tees, a la vista", subtitulo: "Portatees colgante", etiqueta: "Orden"}
+        - {tipo: "uso", foto: "uso-3.jpg", titulo: "Chato, con argolla", texto: "7,5 cm: no molesta en la bolsa", pose: "senala"}
+        - {tipo: "pasos", foto: "uso-1.jpg", titulo: "Cómo se usa", pasos: ["Cargá los tees en los agujeros", "Colgalo de la bolsa o el carro", "Sacá uno en cada salida"], foco: [0.45, 0.55]}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-2.jpg", nombre_corto: "el portatees", estilo: "dividido"}
+    historias:
+      - {tipo: "foto", producto: "portatees-colgante", foto: "uso-3.jpg", etiqueta: "En la bolsa", titulo: "Chau bolsillos", subtitulo: "Portatees con argolla", carpi_alto: 380}
+      - {tipo: "texto", etiqueta: "Regla de golf", titulo: "Desde la rodilla", texto: "La pelota se dropea desde la altura de la rodilla, parado derecho. Ni del hombro ni del tobillo.", mascota: "tranquilo"}
+      - {tipo: "foto", producto: "portatees-colgante", foto: "uso-2.jpg", etiqueta: "Pedilo por DM", titulo: "En tu color", subtitulo: "Por DM o en el link de la bio", pose: "presenta", carpi_alto: 380}
+
+  - fecha: 2027-02-02
+    estilo: {portada: collage}
+    post:
+      producto: cesto-pelota-de-golf-grande
+      caption: |
+        Embocar un bollo de papel desde la silla cuenta como approach. Lo decimos nosotros 🗑️
+        Cesto con textura de pelota de golf, en dos tamaños: compacto de 12 cm para el escritorio y grande de 20 cm como tacho para la oficina o el cuarto.
+        Escribinos y te decimos el precio de cada uno 📩
+        Diseño de un autor independiente, con su permiso.
+        #oficinagolf #decogolf #homeoffice #regalogolf
+      slides:
+        - {tipo: "portada", foto: "uso-3.jpg", titulo: "Approach de oficina", subtitulo: "Cesto pelota de golf", etiqueta: "Oficina"}
+        - {tipo: "uso", foto: "uso-1.jpg", titulo: "Dos tamaños", texto: "12 cm para el escritorio, 20 cm de tacho", pose: "senala"}
+        - {tipo: "uso", foto: "uso-2.jpg", titulo: "Textura de pelota", texto: "Con los hoyuelos por todo el contorno", pose: "senala"}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-3.jpg", nombre_corto: "el cesto", foco: [0.5, 0.3]}
+    historias:
+      - {tipo: "foto", producto: "cesto-pelota-de-golf-grande", foto: "uso-1.jpg", etiqueta: "Para casa", titulo: "También guarda pelotas", subtitulo: "Cesto de 12 o 20 cm", carpi_alto: 380, carpi_lado: "izquierda"}
+      - {tipo: "texto", etiqueta: "Regla de golf", titulo: "Charco en el fairway", texto: "Si tu pelota o tus pies quedan en agua temporal, te aliviás sin penalidad. Las medias mojadas no hacen falta.", mascota: "pulgar"}
+      - {tipo: "foto", producto: "cesto-pelota-de-golf-grande", foto: "uso-2.jpg", etiqueta: "Pedilo por DM", titulo: "Elegí el tamaño", subtitulo: "Por DM o en el link de la bio", pose: "presenta", carpi_alto: 380, carpi_lado: "izquierda"}
+
+  - fecha: 2027-02-03
+    estilo: {portada: revista}
+    post:
+      producto: varillas-de-alineacion-hexagonales
+      caption: |
+        Una marca los pies, la otra la bola. Se acabó el "me paro más o menos ahí" 📏
+        Dos varillas hexagonales de 34 y 15 cm. Son cortas a propósito: entran en el bolsillo de la bolsa y sirven para el putt y el setup, no reemplazan a las de 120 cm.
+        Pedilas en tu color 📩
+        Diseño de un autor independiente, con su permiso.
+        #alineacion #setup #putt #practicadegolf
+      slides:
+        - {tipo: "portada", foto: "uso-1.jpg", titulo: "Dos líneas y listo", subtitulo: "Varillas cortas de 34 y 15 cm", etiqueta: "Setup"}
+        - {tipo: "uso", foto: "uso-3.jpg", titulo: "Hexagonales: no ruedan", texto: "Quedan donde las apoyás", pose: "senala"}
+        - {tipo: "pasos", foto: "uso-2.jpg", titulo: "Cómo se usa", pasos: ["La larga, apuntando al objetivo", "La corta cruzada, marcando la bola", "Armá el setup siguiendo las líneas"], foco: [0.5, 0.5]}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-1.jpg", nombre_corto: "las varillas", estilo: "dividido"}
+    historias:
+      - {tipo: "foto", producto: "varillas-de-alineacion-hexagonales", foto: "uso-3.jpg", etiqueta: "Para practicar", titulo: "Dos líneas claras", subtitulo: "Varillas de 34 y 15 cm", carpi_alto: 380}
+      - {tipo: "texto", etiqueta: "Ejercicio", titulo: "Mirá de atrás", texto: "Antes de pararte, mirá la línea desde atrás de la pelota y elegí una marca a un metro. Apuntá a esa.", mascota: "pulgar"}
+      - {tipo: "foto", producto: "varillas-de-alineacion-hexagonales", foto: "uso-1.jpg", etiqueta: "Pedilas por DM", titulo: "Entran en el bolsillo", subtitulo: "Por DM o en el link de la bio", pose: "presenta", carpi_alto: 280}
+
+  - fecha: 2027-02-04
+    estilo: {portada: arco}
+    post:
+      producto: portalapices-pelota-con-agujeros
+      caption: |
+        La birome buena desaparece siempre cuando suena el teléfono ☎️
+        Media pelota de golf de 10,5 cm con agujeros arriba: cada lápiz queda parado en el suyo. Se ve de un vistazo cuál falta, y quién se la llevó.
+        Pedilo en tu color 📩
+        Diseño de un autor independiente, con su permiso.
+        #escritorio #oficinagolf #regalogolf #decogolf
+      slides:
+        - {tipo: "portada", foto: "uso-3.jpg", titulo: "Un hoyo para cada lápiz", subtitulo: "Portalápices pelota de golf", etiqueta: "Escritorio"}
+        - {tipo: "uso", foto: "uso-1.jpg", titulo: "Todos parados", texto: "Cada uno en su agujero", pose: "senala"}
+        - {tipo: "uso", foto: "uso-2.jpg", titulo: "Media pelota de 10,5 cm", texto: "Con hoyuelos marcados", pose: "senala"}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-3.jpg", nombre_corto: "el portalápices", foco: [0.5, 0.25]}
+    historias:
+      - {tipo: "foto", producto: "portalapices-pelota-con-agujeros", foto: "uso-1.jpg", etiqueta: "En el escritorio", titulo: "Lápices embocados", subtitulo: "Media pelota de 10,5 cm", carpi_alto: 380, carpi_lado: "izquierda"}
+      - {tipo: "texto", etiqueta: "Regla de golf", titulo: "¿Qué palo usaste?", texto: "En un torneo no se lo podés preguntar a un rival: es pedir consejo. La distancia a la bandera, sí.", mascota: "sorprendido"}
+      - {tipo: "foto", producto: "portalapices-pelota-con-agujeros", foto: "uso-2.jpg", etiqueta: "Pedilo por DM", titulo: "Regalo que se usa", subtitulo: "Por DM o en el link de la bio", pose: "presenta", carpi_alto: 380, carpi_lado: "izquierda"}
+
+  - fecha: 2027-02-05
+    estilo: {portada: tarjeta}
+    post:
+      producto: soporte-para-guante-con-forma-de-mano
+      caption: |
+        El guante hecho un bollo en el fondo de la bolsa. A la semana, cartón corrugado 🧤
+        Soporte plano de 19 × 10 cm con forma de mano: mantiene el guante abierto y estirado mientras se seca, y se cuelga de la bolsa con el gancho. El guante no viene incluido.
+        Pedilo en tu color 📩
+        Diseño de un autor independiente, con su permiso.
+        #guantedegolf #bolsadegolf #accesoriosdegolf #golfargentina
+      slides:
+        - {tipo: "portada", foto: "uso-1.jpg", titulo: "Tu guante, sin arrugas", subtitulo: "Soporte para guante", etiqueta: "Guante"}
+        - {tipo: "uso", foto: "uso-2.jpg", titulo: "Así es el soporte", texto: "19 × 10 cm, va adentro del guante", pose: "senala"}
+        - {tipo: "pasos", foto: "uso-3.jpg", titulo: "Cómo se usa", pasos: ["Metelo dentro del guante", "Colgalo de la bolsa con el gancho", "Sacá el guante, ya abierto"], foco: [0.5, 0.5]}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-1.jpg", nombre_corto: "el soporte", foco: [0.5, 0.5], estilo: "dividido"}
+    historias:
+      - {tipo: "foto", producto: "soporte-para-guante-con-forma-de-mano", foto: "uso-3.jpg", etiqueta: "Después de jugar", titulo: "Que se seque estirado", subtitulo: "Soporte para guante", carpi_alto: 380}
+      - {tipo: "texto", etiqueta: "Ritmo de juego", titulo: "¿Estás listo? Pegá", texto: "Jugando por golpes, el que está listo puede pegar primero si es seguro. No hace falta esperar al más lejano.", mascota: "pulgar"}
+      - {tipo: "foto", producto: "soporte-para-guante-con-forma-de-mano", foto: "uso-2.jpg", etiqueta: "Pedilo por DM", titulo: "En tu color", subtitulo: "Por DM o en el link de la bio", pose: "presenta", carpi_alto: 380}

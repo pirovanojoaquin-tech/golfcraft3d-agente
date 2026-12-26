@@ -360,6 +360,81 @@ tomas:
   acentos:
   - ruta: disenos/valija-para-6-pelotas-de-golf/modelo-privado/broches-abierta.stl
     color: blanco
+- nombre: combo
+  escena: real
+  modelo: disenos/valija-para-6-pelotas-de-golf/modelo-privado/vista-abierta.stl
+  acentos:
+  - ruta: disenos/valija-para-6-pelotas-de-golf/modelo-privado/broches-abierta.stl
+    color: blanco
+  params:
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: lythwood_room
+    hdri_color: 0.5
+    exposicion: -0.25
+    madera: wood_table_001
+    madera_mm: 1100
+    madera_brillo: 1.1
+    madera_color: 0.6
+    props:
+    - tipo: pelota
+      pos:
+      - -50
+      - -5.0
+      - 22.0
+    - tipo: pelota
+      pos:
+      - 0
+      - -5.0
+      - 22.0
+    - tipo: pelota
+      pos:
+      - 50
+      - -5.0
+      - 22.0
+    - tipo: pelota
+      pos:
+      - -50
+      - 42.0
+      - 17.0
+    - tipo: pelota
+      pos:
+      - 0
+      - 42.0
+      - 17.0
+    - tipo: pelota
+      pos:
+      - 50
+      - 42.0
+      - 17.0
+    - tipo: tee
+      desde:
+      - 120
+      - 110
+      - 5
+      hacia:
+      - 160
+      - 80
+      - 5
+    fstop: 5
+  angulo: 38
+  giro: 200
+  margen: 1.15
+  combos:
+  - nombre: Negro y rojo
+    cuerpo: negro
+    parte: rojo
+  - nombre: Azul y amarillo
+    cuerpo: azul
+    parte: amarillo
+  - nombre: Rojo y blanco
+    cuerpo: rojo
+    parte: blanco
 ml_categoria: MLA2548  # Golf > Bolsas: con Mercado Envíos, la sugiere ML (OK del dueño 23/12/2026)
 giro_estudio: 180
 fotos_aprobadas: '2026-12-22'

@@ -66,13 +66,16 @@ uso_dificil_en_foto: false
 combinaciones:
 - nombre: Negro
   colores:
-    producto: negro
-- nombre: Verde
+    aro: negro
+    copa: blanco
+- nombre: Rojo
   colores:
-    producto: verde
+    aro: rojo
+    copa: blanco
 - nombre: Azul
   colores:
-    producto: azul
+    aro: azul
+    copa: blanco
 portada_carpi:
   titulo: Un hoyo en el living
   subtitulo: Aro con copa
@@ -253,6 +256,53 @@ tomas:
   angulo: 26
   giro: 30
   margen: 1.3
+- nombre: combo
+  escena: real
+  params:
+    mesa_mm:
+    - 4200
+    - 3600
+    mesa_centro:
+    - 0
+    - 0
+    madera_z: -4.2
+    ventana: 0.6
+    hdri: reading_room
+    hdri_giro: 180
+    hdri_color: 0.7
+    exposicion: -0.4
+    madera: laminate_floor_02
+    madera_mm: 1400
+    pasto:
+    - alto: 6
+      por_cm2: 55
+      ancho: 0.8
+      inclina: 0.6
+      z: -4
+      oscuro: '#2F7A2C'
+      claro: '#79B455'
+      silueta: true
+      tam:
+      - 2500
+      - 1000
+    props: []
+    pelotas:
+    - - -129.0
+      - 15
+    fstop: 5
+  angulo: 40
+  giro: -35
+  margen: 1.3
+  combos:
+  - nombre: Rojo y blanco
+    cuerpo: rojo
+    parte: blanco
+  - nombre: Negro y amarillo
+    cuerpo: negro
+    parte: amarillo
+  - nombre: Azul y blanco
+    cuerpo: azul
+    parte: blanco
 ml_categoria: MLA1358  # Deportes y Fitness > Otros (Golf > Otros no tiene Mercado Envíos)
 fotos_aprobadas: '2026-12-22'
 evaluacion:

@@ -308,7 +308,7 @@ def etiquetas_historia(h):
 
 
 def rehacer_placas(plan, tipo, desde=None, hasta=None):
-    """Vuelve a dibujar solo las placas de un tipo (ej: colores) de los posts pendientes, con el estilo que ya tiene cada
+    """Vuelve a dibujar solo las placas (o historias) de un tipo (ej: colores, votacion) de los días pendientes, con el estilo que ya tiene cada
     día en el calendario. No toca textos, horarios ni las demás imágenes."""
     estilos = {i["fecha"]: i["estilo"] for i in calendario.cargar()
                if i["id"].endswith("-post") and i["estado"] == "pendiente" and i.get("estilo")}
@@ -322,6 +322,10 @@ def rehacer_placas(plan, tipo, desde=None, hasta=None):
             if s["tipo"] == tipo:
                 hechas.append(disenio.guardar(render_slide(s, dia["post"].get("producto")),
                                               RAIZ / "contenido" / "media" / fecha / f"post-{n}.jpg"))
+        for n, h in enumerate(dia.get("historias", []), 1):
+            if h["tipo"] == tipo:
+                hechas.append(disenio.guardar(render_historia(h),
+                                              RAIZ / "contenido" / "media" / fecha / f"historia-{n}.jpg"))
     return hechas
 
 

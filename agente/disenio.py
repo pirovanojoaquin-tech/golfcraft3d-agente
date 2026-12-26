@@ -1245,16 +1245,22 @@ def historia_combos(items, titulo="¿Cuál te gusta más?", subtitulo="Respondé
     d = ImageDraw.Draw(im)
     titulo = _titulo_txt(titulo)
     texto_bloque(d, (60, 260), titulo, ajustar_titulo(d, titulo, 960, 110, 84), c["texto"], 960, 1.1, centrado=True)
-    ch, y0, sol = 370, 390, (244, 196, 0)
+    y0, sol = 390, (244, 196, 0)
+    grilla = len(items) >= 3 and items[0][0].height > items[0][0].width   # foto vertical: entra entera, con Carpi en el 4.º lugar
+    cw, ch = (468, 570) if grilla else (960, 370)
     for n, (foto, nombre) in enumerate(items[:3]):
-        y = y0 + n * (ch + 24)
-        im.paste(llenar(foto, (960, ch), foco), (60, y), _mascara_redondeada((960, ch), 30))
+        x, y = (60 + (n % 2) * (cw + 24), y0 + (n // 2) * (ch + 24)) if grilla else (60, y0 + n * (ch + 24))
+        im.paste(llenar(foto, (cw, ch), foco), (x, y), _mascara_redondeada((cw, ch), 30))
         d = ImageDraw.Draw(im)
-        d.ellipse((84, y + 24, 188, y + 128), fill=sol)
-        d.text((136, y + 76), "ABC"[n], font=fuente(60, 800), fill=c["fondo"], anchor="mm")
+        d.ellipse((x + 24, y + 24, x + 128, y + 128), fill=sol)
+        d.text((x + 76, y + 76), "ABC"[n], font=fuente(60, 800), fill=c["fondo"], anchor="mm")
         medio = d.textlength(nombre, font=fuente(34, 800)) / 2   # abajo, o al lado de la letra si abajo tapa el producto
-        pastilla(d, (230 + medio, y + 44) if izquierda else (110 + medio, y + ch - 80), nombre, fuente(34, 800),
+        al_lado = izquierda and not grilla
+        pastilla(d, (x + 170 + medio, y + 44) if al_lado else (x + 50 + medio, y + ch - 80), nombre, fuente(34, 800),
                  c["fondo"], c["texto"], pad=(26, 12), centro=True)
+    if grilla:
+        pegar_carpi(im, "presenta", 540, 1080 - carpi("presenta", 540).width + 10, y0 + 2 * ch + 24, espejo=True)
+        d = ImageDraw.Draw(im)
     texto_bloque(d, (60, 1575), subtitulo, fuente(46, 700), sol, 960, 1.2, centrado=True)
     return im.convert("RGB")
 

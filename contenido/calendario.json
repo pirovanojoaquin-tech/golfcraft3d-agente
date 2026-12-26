@@ -8580,5 +8580,1415 @@
       "carpi": true,
       "atmosfera": "tranquilo"
     }
+  },
+  {
+    "id": "2027-01-27-historia-1",
+    "fecha": "2027-01-27",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": "hoyo-de-putt-con-aro",
+    "imagenes": [
+      "contenido/media/2027-01-27/historia-1.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "revista·marca-blanco-sol·puntos·impacto",
+      "temporada": "verano",
+      "portada": "revista",
+      "fondo": "puntos",
+      "titulo": "impacto",
+      "cierre": "dividido",
+      "combo": 4,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "hoyo-de-putt-con-aro",
+      "categoria": "entrenamiento",
+      "hora": "10:00",
+      "franja": "manana",
+      "dia": "miercoles",
+      "temporada": "verano",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-27-post",
+    "fecha": "2027-01-27",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": "hoyo-de-putt-con-aro",
+    "imagenes": [
+      "contenido/media/2027-01-27/post-1.jpg",
+      "contenido/media/2027-01-27/post-2.jpg",
+      "contenido/media/2027-01-27/post-3.jpg",
+      "contenido/media/2027-01-27/post-4.jpg",
+      "contenido/media/2027-01-27/post-5.jpg"
+    ],
+    "caption": "Tres metros, alfombra del living, silencio total. Y el perro cruzándose justo ahora 🐶\nHoyo de práctica de 17 cm: un aro con rampa suave y una copa en el centro. Es chato, así que después lo guardás en cualquier cajón.\nElegí el color del aro y el de la copa 📩\nDiseño de un autor independiente, con su permiso.\n#putt #puttencasa #practicadegolf #golfargentina\n#golf #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "revista·marca-blanco-sol·puntos·impacto",
+      "temporada": "verano",
+      "portada": "revista",
+      "fondo": "puntos",
+      "titulo": "impacto",
+      "cierre": "dividido",
+      "combo": 4,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "post",
+      "producto": "hoyo-de-putt-con-aro",
+      "categoria": "entrenamiento",
+      "hora": "12:30",
+      "franja": "mediodia",
+      "dia": "miercoles",
+      "temporada": "verano",
+      "gancho": "situacion",
+      "plantilla": "revista",
+      "fondo": "puntos",
+      "titulo": "impacto",
+      "colores": "marca-blanco-sol",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-27-historia-2",
+    "fecha": "2027-01-27",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2027-01-27/historia-2.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "revista·marca-blanco-sol·puntos·impacto",
+      "temporada": "verano",
+      "portada": "revista",
+      "fondo": "puntos",
+      "titulo": "impacto",
+      "cierre": "dividido",
+      "combo": 4,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "general",
+      "categoria": "general",
+      "hora": "16:00",
+      "franja": "tarde",
+      "dia": "miercoles",
+      "temporada": "verano",
+      "plantilla": "texto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-27-historia-3",
+    "fecha": "2027-01-27",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": "hoyo-de-putt-con-aro",
+    "imagenes": [
+      "contenido/media/2027-01-27/historia-3.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "revista·marca-blanco-sol·puntos·impacto",
+      "temporada": "verano",
+      "portada": "revista",
+      "fondo": "puntos",
+      "titulo": "impacto",
+      "cierre": "dividido",
+      "combo": 4,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "hoyo-de-putt-con-aro",
+      "categoria": "entrenamiento",
+      "hora": "20:30",
+      "franja": "noche",
+      "dia": "miercoles",
+      "temporada": "verano",
+      "plantilla": "producto",
+      "carpi": false,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-28-historia-1",
+    "fecha": "2027-01-28",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": "portautiles-bolsa-de-golf-grande",
+    "imagenes": [
+      "contenido/media/2027-01-28/historia-1.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "arco·cielo-blanco-sol·rayas·serif2",
+      "temporada": "verano",
+      "portada": "arco",
+      "fondo": "rayas",
+      "titulo": "serif2",
+      "cierre": "cinta",
+      "combo": 0,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "portautiles-bolsa-de-golf-grande",
+      "categoria": "regalo",
+      "hora": "10:00",
+      "franja": "manana",
+      "dia": "jueves",
+      "temporada": "verano",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-28-post",
+    "fecha": "2027-01-28",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": "portautiles-bolsa-de-golf-grande",
+    "imagenes": [
+      "contenido/media/2027-01-28/post-1.jpg",
+      "contenido/media/2027-01-28/post-2.jpg",
+      "contenido/media/2027-01-28/post-3.jpg",
+      "contenido/media/2027-01-28/post-4.jpg",
+      "contenido/media/2027-01-28/post-5.jpg"
+    ],
+    "caption": "Catorce palos no entran. Catorce biromes, sí 🖊️\nPortaútiles de 13 cm con forma de bolsa de golf, con asa y bolsillo. Bien ancho: lápices, tijera, regla y resaltadores en el mismo lugar.\nPedilo en tu color 📩\nDiseño de un autor independiente, con su permiso.\n#escritorio #homeoffice #regalogolf #decogolf\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "arco·cielo-blanco-sol·rayas·serif2",
+      "temporada": "verano",
+      "portada": "arco",
+      "fondo": "rayas",
+      "titulo": "serif2",
+      "cierre": "cinta",
+      "combo": 0,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "post",
+      "producto": "portautiles-bolsa-de-golf-grande",
+      "categoria": "regalo",
+      "hora": "12:30",
+      "franja": "mediodia",
+      "dia": "jueves",
+      "temporada": "verano",
+      "gancho": "situacion",
+      "plantilla": "arco",
+      "fondo": "rayas",
+      "titulo": "serif2",
+      "colores": "cielo-blanco-sol",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-28-historia-2",
+    "fecha": "2027-01-28",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2027-01-28/historia-2.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "arco·cielo-blanco-sol·rayas·serif2",
+      "temporada": "verano",
+      "portada": "arco",
+      "fondo": "rayas",
+      "titulo": "serif2",
+      "cierre": "cinta",
+      "combo": 0,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "general",
+      "categoria": "general",
+      "hora": "16:00",
+      "franja": "tarde",
+      "dia": "jueves",
+      "temporada": "verano",
+      "plantilla": "texto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-28-historia-3",
+    "fecha": "2027-01-28",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": "portautiles-bolsa-de-golf-grande",
+    "imagenes": [
+      "contenido/media/2027-01-28/historia-3.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "arco·cielo-blanco-sol·rayas·serif2",
+      "temporada": "verano",
+      "portada": "arco",
+      "fondo": "rayas",
+      "titulo": "serif2",
+      "cierre": "cinta",
+      "combo": 0,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "portautiles-bolsa-de-golf-grande",
+      "categoria": "regalo",
+      "hora": "20:30",
+      "franja": "noche",
+      "dia": "jueves",
+      "temporada": "verano",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-29-historia-1",
+    "fecha": "2027-01-29",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": "marcador-de-gorra-con-contador",
+    "imagenes": [
+      "contenido/media/2027-01-29/historia-1.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "collage·agua-blanco-sol·radial·sans",
+      "temporada": "verano",
+      "portada": "polaroid",
+      "fondo": "radial",
+      "titulo": "sans",
+      "cierre": "dividido",
+      "combo": 1,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "marcador-de-gorra-con-contador",
+      "categoria": "accesorio",
+      "hora": "10:00",
+      "franja": "manana",
+      "dia": "viernes",
+      "temporada": "verano",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-29-post",
+    "fecha": "2027-01-29",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": "marcador-de-gorra-con-contador",
+    "imagenes": [
+      "contenido/media/2027-01-29/post-1.jpg",
+      "contenido/media/2027-01-29/post-2.jpg",
+      "contenido/media/2027-01-29/post-3.jpg",
+      "contenido/media/2027-01-29/post-4.jpg",
+      "contenido/media/2027-01-29/post-5.jpg"
+    ],
+    "caption": "¿Cinco o seis? Todos miran al cielo. Nadie contó 🤷\nMarcador de bola de 3 × 3 cm con una rueda que cuenta los golpes del hoyo. Va en la visera con su clip, y en el green lo sacás para marcar.\nPedilo en tu color, con la rueda blanca y el clip gris 📩\nDiseño de un autor independiente, con su permiso.\n#accesoriosdegolf #green #marcadordebola #golfargentina\n#golf #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "collage·agua-blanco-sol·radial·sans",
+      "temporada": "verano",
+      "portada": "polaroid",
+      "fondo": "radial",
+      "titulo": "sans",
+      "cierre": "dividido",
+      "combo": 1,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "post",
+      "producto": "marcador-de-gorra-con-contador",
+      "categoria": "accesorio",
+      "hora": "12:30",
+      "franja": "mediodia",
+      "dia": "viernes",
+      "temporada": "verano",
+      "gancho": "pregunta",
+      "plantilla": "polaroid",
+      "fondo": "radial",
+      "titulo": "sans",
+      "colores": "agua-blanco-sol",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-29-historia-2",
+    "fecha": "2027-01-29",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2027-01-29/historia-2.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "collage·agua-blanco-sol·radial·sans",
+      "temporada": "verano",
+      "portada": "polaroid",
+      "fondo": "radial",
+      "titulo": "sans",
+      "cierre": "dividido",
+      "combo": 1,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "general",
+      "categoria": "general",
+      "hora": "16:00",
+      "franja": "tarde",
+      "dia": "viernes",
+      "temporada": "verano",
+      "plantilla": "texto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-29-historia-3",
+    "fecha": "2027-01-29",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": "marcador-de-gorra-con-contador",
+    "imagenes": [
+      "contenido/media/2027-01-29/historia-3.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "collage·agua-blanco-sol·radial·sans",
+      "temporada": "verano",
+      "portada": "polaroid",
+      "fondo": "radial",
+      "titulo": "sans",
+      "cierre": "dividido",
+      "combo": 1,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "marcador-de-gorra-con-contador",
+      "categoria": "accesorio",
+      "hora": "20:30",
+      "franja": "noche",
+      "dia": "viernes",
+      "temporada": "verano",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-30-historia-1",
+    "fecha": "2027-01-30",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": "valija-para-6-pelotas-de-golf",
+    "imagenes": [
+      "contenido/media/2027-01-30/historia-1.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·cielo-blanco-sol·puntos·serif2",
+      "temporada": "verano",
+      "portada": "tarjeta",
+      "fondo": "puntos",
+      "titulo": "serif2",
+      "cierre": "centro",
+      "combo": 0,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "valija-para-6-pelotas-de-golf",
+      "categoria": "accesorio",
+      "hora": "10:00",
+      "franja": "manana",
+      "dia": "sabado",
+      "temporada": "verano",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-30-post",
+    "fecha": "2027-01-30",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": "valija-para-6-pelotas-de-golf",
+    "imagenes": [
+      "contenido/media/2027-01-30/post-1.jpg",
+      "contenido/media/2027-01-30/post-2.jpg",
+      "contenido/media/2027-01-30/post-3.jpg",
+      "contenido/media/2027-01-30/post-4.jpg",
+      "contenido/media/2027-01-30/post-5.jpg"
+    ],
+    "caption": "Seis pelotas al salir. Las que vuelven ya son otro tema 😅\nValija rígida de 16 × 11 × 6,4 cm, con tapa, bisagra y dos broches. Cada pelota tiene su lugar: para la bolsa, la guantera o para regalarla armada. Las pelotas no vienen incluidas.\nElegí el color de la valija y el de los broches 📩\nDiseño de un autor independiente, con su permiso.\n#regalogolf #pelotasdegolf #accesoriosdegolf #bolsadegolf\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·cielo-blanco-sol·puntos·serif2",
+      "temporada": "verano",
+      "portada": "tarjeta",
+      "fondo": "puntos",
+      "titulo": "serif2",
+      "cierre": "centro",
+      "combo": 0,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "post",
+      "producto": "valija-para-6-pelotas-de-golf",
+      "categoria": "accesorio",
+      "hora": "12:30",
+      "franja": "mediodia",
+      "dia": "sabado",
+      "temporada": "verano",
+      "gancho": "situacion",
+      "plantilla": "tarjeta",
+      "fondo": "puntos",
+      "titulo": "serif2",
+      "colores": "cielo-blanco-sol",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-30-historia-2",
+    "fecha": "2027-01-30",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2027-01-30/historia-2.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·cielo-blanco-sol·puntos·serif2",
+      "temporada": "verano",
+      "portada": "tarjeta",
+      "fondo": "puntos",
+      "titulo": "serif2",
+      "cierre": "centro",
+      "combo": 0,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "general",
+      "categoria": "general",
+      "hora": "16:00",
+      "franja": "tarde",
+      "dia": "sabado",
+      "temporada": "verano",
+      "plantilla": "texto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-30-historia-3",
+    "fecha": "2027-01-30",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": "valija-para-6-pelotas-de-golf",
+    "imagenes": [
+      "contenido/media/2027-01-30/historia-3.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·cielo-blanco-sol·puntos·serif2",
+      "temporada": "verano",
+      "portada": "tarjeta",
+      "fondo": "puntos",
+      "titulo": "serif2",
+      "cierre": "centro",
+      "combo": 0,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "valija-para-6-pelotas-de-golf",
+      "categoria": "accesorio",
+      "hora": "20:30",
+      "franja": "noche",
+      "dia": "sabado",
+      "temporada": "verano",
+      "plantilla": "producto",
+      "carpi": false,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-31-historia-1",
+    "fecha": "2027-01-31",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": "pelota-de-golf-articulada",
+    "imagenes": [
+      "contenido/media/2027-01-31/historia-1.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "collage·coral-blanco-arena·rayas·serif",
+      "temporada": "verano",
+      "portada": "revista",
+      "fondo": "rayas",
+      "titulo": "serif",
+      "cierre": "dividido",
+      "combo": 2,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "pelota-de-golf-articulada",
+      "categoria": "decoracion",
+      "hora": "10:00",
+      "franja": "manana",
+      "dia": "domingo",
+      "temporada": "verano",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-31-post",
+    "fecha": "2027-01-31",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": "pelota-de-golf-articulada",
+    "imagenes": [
+      "contenido/media/2027-01-31/post-1.jpg",
+      "contenido/media/2027-01-31/post-2.jpg",
+      "contenido/media/2027-01-31/post-3.jpg",
+      "contenido/media/2027-01-31/post-4.jpg",
+      "contenido/media/2027-01-31/post-5.jpg"
+    ],
+    "caption": "Así quedé yo después de 18 hoyos con viento 🥴\nPelota de golf de 10 cm con brazos y piernas que se mueven. Se sienta en el borde del estante o al lado del monitor, y no hace absolutamente nada más.\nPedila en tu color 📩\nDiseño de un autor independiente, con su permiso.\n#decogolf #regalogolf #juguetearticulado #humorgolf\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "collage·coral-blanco-arena·rayas·serif",
+      "temporada": "verano",
+      "portada": "revista",
+      "fondo": "rayas",
+      "titulo": "serif",
+      "cierre": "dividido",
+      "combo": 2,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "post",
+      "producto": "pelota-de-golf-articulada",
+      "categoria": "decoracion",
+      "hora": "12:30",
+      "franja": "mediodia",
+      "dia": "domingo",
+      "temporada": "verano",
+      "gancho": "dato",
+      "plantilla": "revista",
+      "fondo": "rayas",
+      "titulo": "serif",
+      "colores": "coral-blanco-arena",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-31-historia-2",
+    "fecha": "2027-01-31",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2027-01-31/historia-2.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "collage·coral-blanco-arena·rayas·serif",
+      "temporada": "verano",
+      "portada": "revista",
+      "fondo": "rayas",
+      "titulo": "serif",
+      "cierre": "dividido",
+      "combo": 2,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "general",
+      "categoria": "general",
+      "hora": "16:00",
+      "franja": "tarde",
+      "dia": "domingo",
+      "temporada": "verano",
+      "plantilla": "texto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-31-historia-3",
+    "fecha": "2027-01-31",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": "pelota-de-golf-articulada",
+    "imagenes": [
+      "contenido/media/2027-01-31/historia-3.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "collage·coral-blanco-arena·rayas·serif",
+      "temporada": "verano",
+      "portada": "revista",
+      "fondo": "rayas",
+      "titulo": "serif",
+      "cierre": "dividido",
+      "combo": 2,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "pelota-de-golf-articulada",
+      "categoria": "decoracion",
+      "hora": "20:30",
+      "franja": "noche",
+      "dia": "domingo",
+      "temporada": "verano",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-02-01-historia-1",
+    "fecha": "2027-02-01",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": "portatees-colgante",
+    "imagenes": [
+      "contenido/media/2027-02-01/historia-1.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·agua-blanco-sol·radial·impacto",
+      "temporada": "verano",
+      "portada": "arco",
+      "fondo": "radial",
+      "titulo": "impacto",
+      "cierre": "cinta",
+      "combo": 1,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "portatees-colgante",
+      "categoria": "accesorio",
+      "hora": "10:00",
+      "franja": "manana",
+      "dia": "lunes",
+      "temporada": "verano",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-02-01-post",
+    "fecha": "2027-02-01",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": "portatees-colgante",
+    "imagenes": [
+      "contenido/media/2027-02-01/post-1.jpg",
+      "contenido/media/2027-02-01/post-2.jpg",
+      "contenido/media/2027-02-01/post-3.jpg",
+      "contenido/media/2027-02-01/post-4.jpg",
+      "contenido/media/2027-02-01/post-5.jpg"
+    ],
+    "caption": "Bolsillo uno: nada. Bolsillo dos: una servilleta. Bolsillo tres: medio tee roto 🔍\nPortatees chato de 7,5 cm con argolla. Lo colgás de la bolsa o del carro y sacás el tee sin revolver. Los tees no vienen incluidos.\nPedilo en tu color 📩\nDiseño de un autor independiente, con su permiso.\n#tees #bolsadegolf #carrodegolf #accesoriosdegolf\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·agua-blanco-sol·radial·impacto",
+      "temporada": "verano",
+      "portada": "arco",
+      "fondo": "radial",
+      "titulo": "impacto",
+      "cierre": "cinta",
+      "combo": 1,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "post",
+      "producto": "portatees-colgante",
+      "categoria": "accesorio",
+      "hora": "12:30",
+      "franja": "mediodia",
+      "dia": "lunes",
+      "temporada": "verano",
+      "gancho": "situacion",
+      "plantilla": "arco",
+      "fondo": "radial",
+      "titulo": "impacto",
+      "colores": "agua-blanco-sol",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-02-01-historia-2",
+    "fecha": "2027-02-01",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2027-02-01/historia-2.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·agua-blanco-sol·radial·impacto",
+      "temporada": "verano",
+      "portada": "arco",
+      "fondo": "radial",
+      "titulo": "impacto",
+      "cierre": "cinta",
+      "combo": 1,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "general",
+      "categoria": "general",
+      "hora": "16:00",
+      "franja": "tarde",
+      "dia": "lunes",
+      "temporada": "verano",
+      "plantilla": "texto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-02-01-historia-3",
+    "fecha": "2027-02-01",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": "portatees-colgante",
+    "imagenes": [
+      "contenido/media/2027-02-01/historia-3.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "sangre·agua-blanco-sol·radial·impacto",
+      "temporada": "verano",
+      "portada": "arco",
+      "fondo": "radial",
+      "titulo": "impacto",
+      "cierre": "cinta",
+      "combo": 1,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "portatees-colgante",
+      "categoria": "accesorio",
+      "hora": "20:30",
+      "franja": "noche",
+      "dia": "lunes",
+      "temporada": "verano",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-02-02-historia-1",
+    "fecha": "2027-02-02",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": "cesto-pelota-de-golf-grande",
+    "imagenes": [
+      "contenido/media/2027-02-02/historia-1.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "collage·coral-blanco-arena·liso·serif2",
+      "temporada": "verano",
+      "portada": "collage",
+      "fondo": "liso",
+      "titulo": "serif2",
+      "cierre": "dividido",
+      "combo": 2,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "cesto-pelota-de-golf-grande",
+      "categoria": "decoracion",
+      "hora": "10:00",
+      "franja": "manana",
+      "dia": "martes",
+      "temporada": "verano",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-02-02-post",
+    "fecha": "2027-02-02",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": "cesto-pelota-de-golf-grande",
+    "imagenes": [
+      "contenido/media/2027-02-02/post-1.jpg",
+      "contenido/media/2027-02-02/post-2.jpg",
+      "contenido/media/2027-02-02/post-3.jpg",
+      "contenido/media/2027-02-02/post-4.jpg",
+      "contenido/media/2027-02-02/post-5.jpg"
+    ],
+    "caption": "Embocar un bollo de papel desde la silla cuenta como approach. Lo decimos nosotros 🗑️\nCesto con textura de pelota de golf, en dos tamaños: compacto de 12 cm para el escritorio y grande de 20 cm como tacho para la oficina o el cuarto.\nEscribinos y te decimos el precio de cada uno 📩\nDiseño de un autor independiente, con su permiso.\n#oficinagolf #decogolf #homeoffice #regalogolf\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "collage·coral-blanco-arena·liso·serif2",
+      "temporada": "verano",
+      "portada": "collage",
+      "fondo": "liso",
+      "titulo": "serif2",
+      "cierre": "dividido",
+      "combo": 2,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "post",
+      "producto": "cesto-pelota-de-golf-grande",
+      "categoria": "decoracion",
+      "hora": "12:30",
+      "franja": "mediodia",
+      "dia": "martes",
+      "temporada": "verano",
+      "gancho": "situacion",
+      "plantilla": "collage",
+      "fondo": "liso",
+      "titulo": "serif2",
+      "colores": "coral-blanco-arena",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-02-02-historia-2",
+    "fecha": "2027-02-02",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2027-02-02/historia-2.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "collage·coral-blanco-arena·liso·serif2",
+      "temporada": "verano",
+      "portada": "collage",
+      "fondo": "liso",
+      "titulo": "serif2",
+      "cierre": "dividido",
+      "combo": 2,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "general",
+      "categoria": "general",
+      "hora": "16:00",
+      "franja": "tarde",
+      "dia": "martes",
+      "temporada": "verano",
+      "plantilla": "texto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-02-02-historia-3",
+    "fecha": "2027-02-02",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": "cesto-pelota-de-golf-grande",
+    "imagenes": [
+      "contenido/media/2027-02-02/historia-3.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "collage·coral-blanco-arena·liso·serif2",
+      "temporada": "verano",
+      "portada": "collage",
+      "fondo": "liso",
+      "titulo": "serif2",
+      "cierre": "dividido",
+      "combo": 2,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "cesto-pelota-de-golf-grande",
+      "categoria": "decoracion",
+      "hora": "20:30",
+      "franja": "noche",
+      "dia": "martes",
+      "temporada": "verano",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-02-03-historia-1",
+    "fecha": "2027-02-03",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": "varillas-de-alineacion-hexagonales",
+    "imagenes": [
+      "contenido/media/2027-02-03/historia-1.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "polaroid·noche-arena-sol·radial·sans",
+      "temporada": "verano",
+      "portada": "revista",
+      "fondo": "radial",
+      "titulo": "sans",
+      "cierre": "centro",
+      "combo": 3,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "varillas-de-alineacion-hexagonales",
+      "categoria": "entrenamiento",
+      "hora": "10:00",
+      "franja": "manana",
+      "dia": "miercoles",
+      "temporada": "verano",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-02-03-post",
+    "fecha": "2027-02-03",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": "varillas-de-alineacion-hexagonales",
+    "imagenes": [
+      "contenido/media/2027-02-03/post-1.jpg",
+      "contenido/media/2027-02-03/post-2.jpg",
+      "contenido/media/2027-02-03/post-3.jpg",
+      "contenido/media/2027-02-03/post-4.jpg",
+      "contenido/media/2027-02-03/post-5.jpg"
+    ],
+    "caption": "Una marca los pies, la otra la bola. Se acabó el \"me paro más o menos ahí\" 📏\nDos varillas hexagonales de 34 y 15 cm. Son cortas a propósito: entran en el bolsillo de la bolsa y sirven para el putt y el setup, no reemplazan a las de 120 cm.\nPedilas en tu color 📩\nDiseño de un autor independiente, con su permiso.\n#alineacion #setup #putt #practicadegolf\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "polaroid·noche-arena-sol·radial·sans",
+      "temporada": "verano",
+      "portada": "revista",
+      "fondo": "radial",
+      "titulo": "sans",
+      "cierre": "centro",
+      "combo": 3,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "post",
+      "producto": "varillas-de-alineacion-hexagonales",
+      "categoria": "entrenamiento",
+      "hora": "12:30",
+      "franja": "mediodia",
+      "dia": "miercoles",
+      "temporada": "verano",
+      "gancho": "situacion",
+      "plantilla": "revista",
+      "fondo": "radial",
+      "titulo": "sans",
+      "colores": "noche-arena-sol",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-02-03-historia-2",
+    "fecha": "2027-02-03",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2027-02-03/historia-2.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "polaroid·noche-arena-sol·radial·sans",
+      "temporada": "verano",
+      "portada": "revista",
+      "fondo": "radial",
+      "titulo": "sans",
+      "cierre": "centro",
+      "combo": 3,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "general",
+      "categoria": "general",
+      "hora": "16:00",
+      "franja": "tarde",
+      "dia": "miercoles",
+      "temporada": "verano",
+      "plantilla": "texto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-02-03-historia-3",
+    "fecha": "2027-02-03",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": "varillas-de-alineacion-hexagonales",
+    "imagenes": [
+      "contenido/media/2027-02-03/historia-3.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "polaroid·noche-arena-sol·radial·sans",
+      "temporada": "verano",
+      "portada": "revista",
+      "fondo": "radial",
+      "titulo": "sans",
+      "cierre": "centro",
+      "combo": 3,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "varillas-de-alineacion-hexagonales",
+      "categoria": "entrenamiento",
+      "hora": "20:30",
+      "franja": "noche",
+      "dia": "miercoles",
+      "temporada": "verano",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-02-04-historia-1",
+    "fecha": "2027-02-04",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": "portalapices-pelota-con-agujeros",
+    "imagenes": [
+      "contenido/media/2027-02-04/historia-1.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "tarjeta·agua-blanco-sol·luces·serif",
+      "temporada": "verano",
+      "portada": "arco",
+      "fondo": "luces",
+      "titulo": "serif",
+      "cierre": "dividido",
+      "combo": 1,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "portalapices-pelota-con-agujeros",
+      "categoria": "regalo",
+      "hora": "10:00",
+      "franja": "manana",
+      "dia": "jueves",
+      "temporada": "verano",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-02-04-post",
+    "fecha": "2027-02-04",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": "portalapices-pelota-con-agujeros",
+    "imagenes": [
+      "contenido/media/2027-02-04/post-1.jpg",
+      "contenido/media/2027-02-04/post-2.jpg",
+      "contenido/media/2027-02-04/post-3.jpg",
+      "contenido/media/2027-02-04/post-4.jpg",
+      "contenido/media/2027-02-04/post-5.jpg"
+    ],
+    "caption": "La birome buena desaparece siempre cuando suena el teléfono ☎️\nMedia pelota de golf de 10,5 cm con agujeros arriba: cada lápiz queda parado en el suyo. Se ve de un vistazo cuál falta, y quién se la llevó.\nPedilo en tu color 📩\nDiseño de un autor independiente, con su permiso.\n#escritorio #oficinagolf #regalogolf #decogolf\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "tarjeta·agua-blanco-sol·luces·serif",
+      "temporada": "verano",
+      "portada": "arco",
+      "fondo": "luces",
+      "titulo": "serif",
+      "cierre": "dividido",
+      "combo": 1,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "post",
+      "producto": "portalapices-pelota-con-agujeros",
+      "categoria": "regalo",
+      "hora": "12:30",
+      "franja": "mediodia",
+      "dia": "jueves",
+      "temporada": "verano",
+      "gancho": "situacion",
+      "plantilla": "arco",
+      "fondo": "luces",
+      "titulo": "serif",
+      "colores": "agua-blanco-sol",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-02-04-historia-2",
+    "fecha": "2027-02-04",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2027-02-04/historia-2.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "tarjeta·agua-blanco-sol·luces·serif",
+      "temporada": "verano",
+      "portada": "arco",
+      "fondo": "luces",
+      "titulo": "serif",
+      "cierre": "dividido",
+      "combo": 1,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "general",
+      "categoria": "general",
+      "hora": "16:00",
+      "franja": "tarde",
+      "dia": "jueves",
+      "temporada": "verano",
+      "plantilla": "texto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-02-04-historia-3",
+    "fecha": "2027-02-04",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": "portalapices-pelota-con-agujeros",
+    "imagenes": [
+      "contenido/media/2027-02-04/historia-3.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "tarjeta·agua-blanco-sol·luces·serif",
+      "temporada": "verano",
+      "portada": "arco",
+      "fondo": "luces",
+      "titulo": "serif",
+      "cierre": "dividido",
+      "combo": 1,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "portalapices-pelota-con-agujeros",
+      "categoria": "regalo",
+      "hora": "20:30",
+      "franja": "noche",
+      "dia": "jueves",
+      "temporada": "verano",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-02-05-historia-1",
+    "fecha": "2027-02-05",
+    "hora": "10:00",
+    "tipo": "STORY",
+    "producto": "soporte-para-guante-con-forma-de-mano",
+    "imagenes": [
+      "contenido/media/2027-02-05/historia-1.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "polaroid·cielo-blanco-sol·liso·impacto",
+      "temporada": "verano",
+      "portada": "tarjeta",
+      "fondo": "liso",
+      "titulo": "impacto",
+      "cierre": "cinta",
+      "combo": 0,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "soporte-para-guante-con-forma-de-mano",
+      "categoria": "accesorio",
+      "hora": "10:00",
+      "franja": "manana",
+      "dia": "viernes",
+      "temporada": "verano",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-02-05-post",
+    "fecha": "2027-02-05",
+    "hora": "12:30",
+    "tipo": "CAROUSEL",
+    "producto": "soporte-para-guante-con-forma-de-mano",
+    "imagenes": [
+      "contenido/media/2027-02-05/post-1.jpg",
+      "contenido/media/2027-02-05/post-2.jpg",
+      "contenido/media/2027-02-05/post-3.jpg",
+      "contenido/media/2027-02-05/post-4.jpg",
+      "contenido/media/2027-02-05/post-5.jpg"
+    ],
+    "caption": "El guante hecho un bollo en el fondo de la bolsa. A la semana, cartón corrugado 🧤\nSoporte plano de 19 × 10 cm con forma de mano: mantiene el guante abierto y estirado mientras se seca, y se cuelga de la bolsa con el gancho. El guante no viene incluido.\nPedilo en tu color 📩\nDiseño de un autor independiente, con su permiso.\n#guantedegolf #bolsadegolf #accesoriosdegolf #golfargentina\n#golf #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "polaroid·cielo-blanco-sol·liso·impacto",
+      "temporada": "verano",
+      "portada": "tarjeta",
+      "fondo": "liso",
+      "titulo": "impacto",
+      "cierre": "cinta",
+      "combo": 0,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "post",
+      "producto": "soporte-para-guante-con-forma-de-mano",
+      "categoria": "accesorio",
+      "hora": "12:30",
+      "franja": "mediodia",
+      "dia": "viernes",
+      "temporada": "verano",
+      "gancho": "situacion",
+      "plantilla": "tarjeta",
+      "fondo": "liso",
+      "titulo": "impacto",
+      "colores": "cielo-blanco-sol",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-02-05-historia-2",
+    "fecha": "2027-02-05",
+    "hora": "16:00",
+    "tipo": "STORY",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2027-02-05/historia-2.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "polaroid·cielo-blanco-sol·liso·impacto",
+      "temporada": "verano",
+      "portada": "tarjeta",
+      "fondo": "liso",
+      "titulo": "impacto",
+      "cierre": "cinta",
+      "combo": 0,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "general",
+      "categoria": "general",
+      "hora": "16:00",
+      "franja": "tarde",
+      "dia": "viernes",
+      "temporada": "verano",
+      "plantilla": "texto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-02-05-historia-3",
+    "fecha": "2027-02-05",
+    "hora": "20:30",
+    "tipo": "STORY",
+    "producto": "soporte-para-guante-con-forma-de-mano",
+    "imagenes": [
+      "contenido/media/2027-02-05/historia-3.jpg"
+    ],
+    "estado": "pendiente",
+    "estilo": {
+      "nombre": "polaroid·cielo-blanco-sol·liso·impacto",
+      "temporada": "verano",
+      "portada": "tarjeta",
+      "fondo": "liso",
+      "titulo": "impacto",
+      "cierre": "cinta",
+      "combo": 0,
+      "claro": 5
+    },
+    "etiquetas": {
+      "formato": "historia",
+      "producto": "soporte-para-guante-con-forma-de-mano",
+      "categoria": "accesorio",
+      "hora": "20:30",
+      "franja": "noche",
+      "dia": "viernes",
+      "temporada": "verano",
+      "plantilla": "producto",
+      "carpi": true,
+      "atmosfera": "tranquilo"
+    }
   }
 ]
