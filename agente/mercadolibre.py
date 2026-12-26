@@ -565,8 +565,10 @@ def descripcion(info, n, colores, con_variantes):
         lineas.append(f"Colores disponibles: {', '.join(c.capitalize() for c in colores)}{'' if info.get('colores_cerrados') else ' y más'}. "
                       "Después de la compra indicanos por mensaje el color que querés.")
     if a_convenir(info):
-        lineas += ["", "Envío a convenir: después de la compra coordinamos por mensaje el envío (correo o moto) "
-                   "o el retiro en persona."]
+        lineas += ["", "Envío a convenir: después de la compra coordinamos por mensaje el envío por correo."]
+    else:   # lo que más preguntaban los clientes (26/12/2026, agente/quejas.py)
+        lineas += ["", "Envío por correo con Mercado Envíos: poné tu código postal en el aviso y te muestra el costo y la "
+                   "fecha estimada de llegada."]
     lineas += ["", f"Se fabrica a pedido: se despacha dentro de los {CFG['dias_preparacion']} días hábiles."
                if CFG["dias_preparacion"] else "Stock disponible: se despacha en 24 horas hábiles.",
                "Impreso por GolfCraft3D." if info.get("autor_original") or info.get("autor") else "Diseños GolfCraft3D."]
