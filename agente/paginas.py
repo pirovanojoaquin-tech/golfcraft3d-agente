@@ -249,6 +249,7 @@ class Sitio:
 {muestra}{tamanos}
 <p class="entradilla">{e(p["descripcion"])}</p>
 <div class="envio"><h2 class="rotulo">Pago, envío y plazos</h2><ul>
+<li>Te respondemos en menos de una hora durante el día.</li>
 <li>Pagás por transferencia a Mercado Pago, con el total ya confirmado.</li>
 <li>Se imprime a pedido: normalmente entre 1 y 5 días hábiles.</li>
 <li>Envío por correo a tu cargo, según código postal. Tenés 10 días para cambios.</li>
@@ -339,7 +340,7 @@ class Sitio:
 <div class="botones"><a class="boton principal" id="reabrir" href="{e(general)}" target="_blank" rel="noopener">Abrir {por}</a></div>
 <h2>Qué sigue</h2>
 <div class="bloque"><ol>
-<li>Te confirmamos el total con el envío incluido.</li>
+<li>Te respondemos en menos de una hora durante el día, con el total y el envío incluido.</li>
 <li>Pagás por transferencia a Mercado Pago.</li>
 <li>Lo imprimimos y lo despachamos por correo.</li>
 </ol></div>
