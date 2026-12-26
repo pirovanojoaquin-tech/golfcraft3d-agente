@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 69,
+  "siguiente": 70,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -3957,9 +3957,58 @@
       "status_ml": "active"
     },
     "portabebidas-bolsa-de-golf": {
-      "estado": "error",
+      "estado": "propuesto",
       "intentos": 2,
-      "desde": 1798235197
+      "desde": 1798235197,
+      "codigo": 69,
+      "pack": 1,
+      "categoria": "MLA1347",
+      "categoria_nombre": "Golf > Otros",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 42800,
+          "comision": 6848,
+          "envio": 0,
+          "filamento": 5634,
+          "ganancia": 30318
+        },
+        {
+          "pack": 2,
+          "precio": 85600,
+          "comision": 13696,
+          "envio": 0,
+          "filamento": 11268,
+          "ganancia": 60636
+        },
+        {
+          "pack": 3,
+          "precio": 122000,
+          "comision": 19520,
+          "envio": 0,
+          "filamento": 16901,
+          "ganancia": 85579
+        },
+        {
+          "pack": 5,
+          "precio": 192600,
+          "comision": 30816,
+          "envio": 0,
+          "filamento": 28169,
+          "ganancia": 133615
+        },
+        {
+          "pack": 10,
+          "precio": 363800,
+          "comision": 58208,
+          "envio": 0,
+          "filamento": 56338,
+          "ganancia": 249254
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2026-12-26"
     }
   },
   "avisados": {
