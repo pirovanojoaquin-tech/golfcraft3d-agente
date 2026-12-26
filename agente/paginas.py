@@ -17,6 +17,16 @@ from . import disenio as D
 from .calendario import RAIZ
 
 URL = "https://golfcraft3d.github.io"
+# contador público y anónimo: un número por clave, sin cookies ni datos de la persona (lo lee agente/metricas.py)
+CONTAR = """function contar(clave) {
+  try { fetch("https://abacus.jasoncameron.dev/hit/golfcraft3d-web/" + clave.slice(0, 64), { mode: "no-cors", keepalive: true }).catch(() => {}); } catch (e) {}
+}
+try {  // una visita por pestaña; aparte, las que llegan desde Instagram
+  if (!sessionStorage.getItem("gc3d-visita")) {
+    sessionStorage.setItem("gc3d-visita", "1"); contar("visita");
+    if (/Instagram/.test(navigator.userAgent) || /instagram\\.com/.test(document.referrer)) contar("visita-ig");
+  }
+} catch (e) {}"""
 PLANTILLA = RAIZ / "agente" / "plantillas" / "producto.html"
 
 # categoría -> (nombre lindo, frase de la página, descripción para buscadores)
@@ -167,7 +177,7 @@ class Sitio:
 
     def escribir(self, ruta, cabeza, cuerpo, pie="", clase=""):
         valores = {
-            "CABEZA": cabeza, "CUERPO": cuerpo, "PIE": pie, "CLASE": clase, "ANIO": time.strftime("%Y"),
+            "CABEZA": cabeza, "CUERPO": cuerpo, "PIE": pie, "CLASE": clase, "CONTAR": CONTAR, "ANIO": time.strftime("%Y"),
             "PIE_CATEGORIAS": " · ".join(f'<a href="/c/{c}/">{CATEGORIAS[c][0]}</a>' for c in self.categorias),
         }
         html = re.sub(r"\{\{([A-Z_]+)\}\}", lambda m: valores[m.group(1)], self.plantilla)
@@ -233,9 +243,9 @@ class Sitio:
         consulta = self.contacto(f"¡Hola! Vi en la web el {nombre} y quiero consultar 🙂")
         por = "WhatsApp" if self.extra.get("whatsapp") else "Instagram"
         botones = (f'<a class="boton principal" id="pedir" href="{e(pedir)}">Elegir color y pedir</a>'
-                   f'<a class="boton segundo" href="{e(consulta)}" target="_blank" rel="noopener">Preguntar por {por}</a>')
+                   f'<a class="boton segundo" href="{e(consulta)}" data-cuenta="wa-{e(slug)}" target="_blank" rel="noopener">Preguntar por {por}</a>')
         if ml:
-            botones += f'<a class="boton ml" href="{e(ml)}" target="_blank" rel="noopener">Comprar en Mercado Libre</a>'
+            botones += f'<a class="boton ml" href="{e(ml)}" data-cuenta="ml" target="_blank" rel="noopener">Comprar en Mercado Libre</a>'
         muestra = ""
         if p.get("muestra"):
             cual = "Los palos son de muestra: no vienen incluidos" if "palos" in slug else \

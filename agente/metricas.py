@@ -13,7 +13,8 @@ Guarda en `contenido/metricas.json` (repo público: **nada de datos personales**
   medir mientras están en línea (24 h), por eso la rutina corre todos los días.
 - `ml`: por producto (sumando sus avisos): visitas de 7 días, preguntas y ventas, de `contenido/ml-reporte.json`
   (lunes), una foto por fecha de reporte.
-- `web`: clics en "Pedir por WhatsApp" por producto. La web (GitHub Pages, sin servidor) suma 1 a un contador público
+- `web`: clics en "Pedir por WhatsApp" por producto, y el `embudo` (visitas, visitas desde Instagram, productos
+  abiertos, idas a Mercado Libre). La web (GitHub Pages, sin servidor) suma 1 a un contador público
   y anónimo (abacus.jasoncameron.dev: solo un número por clave, sin cookies ni datos del visitante) y acá se lee el
   total y la diferencia con el día anterior.
 
@@ -264,6 +265,9 @@ def medir_ml(d):
 
 # ---------- Web (clics en WhatsApp) ----------
 
+EMBUDO = ("visita", "visita-ig", "abre", "ml")   # desde el 25/12/2026
+
+
 def claves_web():
     return ["wa-general", "wa-combo"] + [f"wa-{p.name}"[:64] for p in sorted((RAIZ / "productos").iterdir())
                              if (p / "info.yaml").exists() and not p.name.startswith("_")]
@@ -284,6 +288,15 @@ def medir_web(d):
     if fallas > len(claves_web()) // 2:
         w["estado"] = f"No se pudo leer el contador ({hoy}); queda pendiente"
         return 0
+    embudo = {}
+    for k in EMBUDO:
+        try:
+            r = requests.get(f"{CONTADOR}/info/{NAMESPACE}/{k}", timeout=15).json()
+            embudo[k] = r["value"] if r.get("exists") else 0
+        except Exception:
+            embudo[k] = (w.get("embudo") or {}).get(k, 0)
+    w["embudo"] = embudo
+    w.setdefault("embudo_dias", {})[hoy] = embudo
     previo = (w.get("dias") or {})
     ultimo = previo[max(previo)]["totales"] if previo else {}
     nuevos = {k: v - ultimo.get(k, 0) for k, v in totales.items() if v - ultimo.get(k, 0) > 0}
@@ -334,7 +347,8 @@ def main():
         con = [p for p in d["piezas"].values() if p.get("ig")]
         print(f"Actualizado: {d.get('actualizado')} · piezas con datos: {len(con)} de {len(d['piezas'])} · "
               f"permisos: {d.get('permisos')}")
-        print(f"ML: reportes {sorted(d.get('ml', {}))} · web: {d.get('web', {}).get('total')} clics")
+        print(f"ML: reportes {sorted(d.get('ml', {}))} · web: {d.get('web', {}).get('total')} clics · "
+              f"embudo {d.get('web', {}).get('embudo')}")
 
 
 if __name__ == "__main__":

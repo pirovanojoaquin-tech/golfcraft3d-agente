@@ -193,6 +193,10 @@ body.con-barra { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
 </footer>
 {{PIE}}
 <script>
+{{CONTAR}}
+document.addEventListener("click", ev => {
+  const a = ev.target.closest && ev.target.closest("[data-cuenta]"); if (a) contar(a.dataset.cuenta);
+}, true);
 // Promos vencidas: vuelven solas al precio base con la fecha de Argentina (igual que en la tienda).
 (() => {
   const HOY = new Date().toLocaleDateString("en-CA", { timeZone: "America/Argentina/Buenos_Aires" });

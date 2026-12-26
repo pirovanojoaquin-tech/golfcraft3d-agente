@@ -454,6 +454,9 @@ def con_promo(producto, p, fila):
 
 def heroe(lista, temporada_clave, cuantos=8):
     """Productos del hero: los que resuelven un problema (con 3D primero) y, en Navidad, hasta 3 navideños adelante."""
+    if (12, 20) < time.gmtime(time.time() - 3 * 3600)[1:3] or time.gmtime(time.time() - 3 * 3600)[1] == 1:   # lo que se pida ya no llega para Navidad
+        temporada_clave = "pasada"
+
     def puntaje(p):
         return ((p["navideno"] and temporada_clave == "navidad") * 100 + bool(p["problema"]) * 20 + bool(p["modelo"]) * 12
                 + (p["categoria"] == "Entrenamiento") * 6 + p["en_uso"] * 3 + bool(p["ml"]) * 2 + p["destacado"] * 4)
@@ -499,6 +502,12 @@ def extras(salida):
             (salida / "img" / "carpi").mkdir(parents=True, exist_ok=True)
             im.save(salida / "img" / "carpi" / f"{nombre}.webp", "WEBP", quality=84, method=5)
     clave, t = temporada.actual()
+    if clave == "navidad" and (12, 24) < time.gmtime(time.time() - 3 * 3600)[1:3]:   # pasada la Navidad: fin de año y Reyes
+        t = {**t, "etiqueta": "Fin de año y Reyes · impreso en 3D",
+             "cinta": ["Fin de año y Reyes" if x == "Regalos de Navidad" else x for x in t["cinta"]]}
+    elif clave == "navidad" and time.gmtime(time.time() - 3 * 3600)[1] == 1:
+        t = {**t, "etiqueta": "Regalos de Reyes · impresos en 3D",
+             "cinta": ["Regalos de Reyes" if x == "Regalos de Navidad" else x for x in t["cinta"]]}
     grande = next((p for p in promos_activas().get("activas", []) if p.get("tamanio") == "grande"), None)
     promo = None
     if grande:
@@ -581,6 +590,7 @@ def generar(salida, previa=False):
     extra["heroe"] = heroe(datos, t["clave"])
     categorias = paginas.generar(salida, datos, extra)  # una página por producto y por categoría
     pie = " · ".join(f'<a href="c/{c}/">{paginas.CATEGORIAS[c][0]}</a>' for c in categorias)
+    html = html.replace("{{CONTAR}}", paginas.CONTAR)
     html = (html.replace("{{FAQ}}", paginas.jsonld(preguntas(html))).replace("{{TIENDA_LD}}", paginas.jsonld(datos_tienda(extra)))
                 .replace("{{CATEGORIAS}}", pie))
     html = (html.replace("{{PRODUCTOS}}", json.dumps(datos, ensure_ascii=False).replace("</", "<\\/"))

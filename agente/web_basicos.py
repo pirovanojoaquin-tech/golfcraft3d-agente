@@ -81,7 +81,7 @@ def privacidad():
 <b>no usa cookies</b>.</p>
 <h2>Qué datos tratamos</h2>
 <ul>
-<li><b>Visitas:</b> contamos de forma anónima cuántas veces se toca el botón de WhatsApp de cada producto, para saber
+<li><b>Visitas:</b> contamos de forma anónima cuántas visitas hay, cuántas llegan desde Instagram y cuántas veces se tocan los botones de cada producto, para saber
 qué interesa más. No guardamos tu IP, tu nombre ni nada que te identifique, y no usamos cookies ni seguimiento
 publicitario.</li>
 <li><b>Preferencias de la web:</b> si cerrás el aviso de privacidad, tu navegador lo recuerda en tu propio equipo
