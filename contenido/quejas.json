@@ -10,14 +10,12 @@
   "temas": [
     {
       "tema": "problema",
-      "cantidad": 2,
+      "cantidad": 1,
       "productos": {
-        "portatees-con-argolla": 1,
-        "sin-producto": 1
+        "portatees-con-argolla": 1
       },
       "canales": {
-        "preguntas ML": 1,
-        "reclamos ML": 1
+        "preguntas ML": 1
       },
       "ultima": "2026-12-23"
     },
@@ -106,14 +104,12 @@
   "causas": [
     {
       "tema": "problema",
-      "cantidad": 2,
+      "cantidad": 1,
       "productos": {
-        "portatees-con-argolla": 1,
-        "sin-producto": 1
+        "portatees-con-argolla": 1
       },
       "canales": {
-        "preguntas ML": 1,
-        "reclamos ML": 1
+        "preguntas ML": 1
       },
       "ultima": "2026-12-23",
       "arreglo": "ver qué falló (armado, control o embalaje), corregirlo y responderle al cliente"
