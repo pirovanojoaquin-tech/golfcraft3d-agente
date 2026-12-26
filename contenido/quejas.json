@@ -3,19 +3,21 @@
   "dias": 30,
   "canales": {
     "preguntas ML": "bien",
-    "reclamos ML": "sin revisar: GET /post-purchase/v1/claims/search -> 400",
+    "reclamos ML": "bien",
     "opiniones ML": "bien",
     "Instagram": "bien"
   },
   "temas": [
     {
       "tema": "problema",
-      "cantidad": 1,
+      "cantidad": 2,
       "productos": {
-        "portatees-con-argolla": 1
+        "portatees-con-argolla": 1,
+        "sin-producto": 1
       },
       "canales": {
-        "preguntas ML": 1
+        "preguntas ML": 1,
+        "reclamos ML": 1
       },
       "ultima": "2026-12-23"
     },
@@ -104,12 +106,14 @@
   "causas": [
     {
       "tema": "problema",
-      "cantidad": 1,
+      "cantidad": 2,
       "productos": {
-        "portatees-con-argolla": 1
+        "portatees-con-argolla": 1,
+        "sin-producto": 1
       },
       "canales": {
-        "preguntas ML": 1
+        "preguntas ML": 1,
+        "reclamos ML": 1
       },
       "ultima": "2026-12-23",
       "arreglo": "ver qué falló (armado, control o embalaje), corregirlo y responderle al cliente"
