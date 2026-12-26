@@ -226,4 +226,4 @@ evaluacion:
   regalo: 8
   porque: "Crece con la colección y se ve muy prolijo."
   fecha: 2026-12-23
-giro_estudio: 90   # 26/12: sin esto la vista "de frente" sale de canto
+giro_frente: 90   # 26/12: sin esto las vistas de frente y de arriba salen de canto

@@ -115,7 +115,9 @@ def main():
     for vista, (ang, giro) in VISTAS_ML.items():
         # el render completo rehace también estas vistas: si cambió el modelo o el color, las viejas quedan mal
         if not a.solo_ml or not (salida / f"ml-{vista}.png").exists():
-            render(stl, salida / f"ml-{vista}.png", principal, ang, giro, a.muestras)
+            # `giro_frente` (26/12/2026): el modelo está de canto; gira solo estas dos vistas, sin cambiar la luz del resto
+            extra = (info.get("giro_frente") or 0) if vista in ("frente", "arriba") else 0
+            render(stl, salida / f"ml-{vista}.png", principal, ang, giro + extra, a.muestras)
     if a.solo_ml and info.get("medidas_mm"):
         return
     colores = list(dict.fromkeys((info.get("colores") or []) + ORDEN_COLORES))[:6]
