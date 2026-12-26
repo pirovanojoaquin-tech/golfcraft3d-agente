@@ -242,7 +242,7 @@
       "sha_fotos": "075d7d60c61eb97ee197dbfd4d23be3f53b6c2fb",
       "item_id": "MLA4123281448",
       "link": "http://articulo.mercadolibre.com.ar/MLA-4123281448-clip-de-gorra-para-tee-golf-pack-x10-impreso-3d-_JM",
-      "status_ml": "active",
+      "status_ml": "under_review",
       "entrada": {
         "pack": 5,
         "item_id": "MLA4128894236",
@@ -3954,7 +3954,7 @@
       "sha_fotos": "b3b8be4339e278be4dc98c52b087f87d17385add",
       "item_id": "MLA4384872648",
       "link": "http://articulo.mercadolibre.com.ar/MLA-4384872648-soporte-celular-escritorio-bolsa-de-golf-regalo-golfista-_JM",
-      "status_ml": "paused"
+      "status_ml": "active"
     },
     "portabebidas-bolsa-de-golf": {
       "estado": "error",
