@@ -3957,13 +3957,13 @@
       "status_ml": "active"
     },
     "portabebidas-bolsa-de-golf": {
-      "estado": "propuesto",
+      "estado": "publicado",
       "intentos": 2,
       "desde": 1798235197,
       "codigo": 69,
       "pack": 1,
-      "categoria": "MLA1347",
-      "categoria_nombre": "Golf > Otros",
+      "categoria": "MLA1358",
+      "categoria_nombre": "Otros",
       "calculo": [
         {
           "pack": 1,
@@ -4008,7 +4008,11 @@
       ],
       "referencia": null,
       "envio_estimado": [],
-      "fecha": "2026-12-26"
+      "fecha": "2026-12-26",
+      "sha_fotos": "85086ca053be05751d5bd90d49c77d7ccfea26ae",
+      "item_id": "MLA2441057945",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-2441057945-portalatas-bolsa-de-golf-porta-lata-cerveza-regalo-golfista-_JM",
+      "status_ml": "paused"
     }
   },
   "avisados": {
