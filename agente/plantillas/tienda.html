@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>GolfCraft3D · Accesorios de golf impresos en 3D</title>
-<meta name="description" content="Accesorios y ayudas de entrenamiento de golf que resuelven problemas reales, impresos en 3D en 10 colores. Miralos en 3D, probalos en tu casa con realidad aumentada y pedilos por WhatsApp.">
+<meta name="description" content="Accesorios y ayudas de entrenamiento de golf impresos en 3D en 10 colores. Miralos en 3D, probalos en tu casa y pedilos por WhatsApp.">
 <meta property="og:title" content="GolfCraft3D · Golf impreso en 3D">
 <meta property="og:description" content="Accesorios de golf que resuelven problemas reales. Miralos en 3D y probalos en tu casa.">
 <meta property="og:type" content="website">
@@ -24,7 +24,8 @@
 <link rel="icon" type="image/png" href="img/icon-192.png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"OnlineStore","name":"GolfCraft3D","url":"https://golfcraft3d.github.io/","logo":"https://golfcraft3d.github.io/img/icon-512.png","image":"https://golfcraft3d.github.io/img/og.jpg","description":"Accesorios y ayudas de entrenamiento de golf impresos en 3D en Argentina.","areaServed":"AR","sameAs":["https://instagram.com/golfcraft3d"]}</script>
+{{TIENDA_LD}}
+{{FAQ}}
 <link rel="preload" href="Montserrat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="Oswald.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="DMSerifDisplay-Regular.woff2" as="font" type="font/woff2" crossorigin>
@@ -92,6 +93,8 @@ nav a.link:hover { opacity: 1; background: rgba(255, 255, 255, .12); }
 .ficha .problema b { flex: none; font-family: var(--cond); font-weight: 500; letter-spacing: .1em; font-size: 11px; text-transform: uppercase;
   padding: 3px 8px; border-radius: 999px; background: rgba(255, 255, 255, .16); height: fit-content; margin-top: 1px; }
 .ficha .desc { font-size: 14px; line-height: 1.55; opacity: .82; margin-top: 12px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.ver-ficha { display: inline-block; margin-top: 8px; padding: 3px 0; font-size: 13.5px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; opacity: .92; }
+.ver-ficha:hover { opacity: 1; }
 .pildoras { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
 .pildora { font-size: 12px; font-weight: 700; padding: 7px 13px; border-radius: 999px; border: 1.5px solid rgba(255, 255, 255, .35);
   white-space: nowrap; transition: background .3s, border-color .3s; }
@@ -274,7 +277,7 @@ section { padding: 96px 0; }
 /* catálogo de tarjetas de colores */
 .menu { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 22px; }
 .carta { --c: var(--verde); --t: #e6efe9; position: relative; border-radius: var(--radio); background: var(--t); overflow: hidden;
-  display: flex; flex-direction: column; cursor: pointer; isolation: isolate; text-align: left; border: 0;
+  display: flex; flex-direction: column; cursor: pointer; isolation: isolate; text-align: left; color: inherit; text-decoration: none;
   transition: transform .5s var(--suave), box-shadow .5s var(--suave); opacity: 0; transform: translateY(28px); }
 .carta.visible { opacity: 1; transform: none; transition: opacity .7s var(--suave), transform .7s var(--suave), box-shadow .5s; }
 .carta:hover { transform: translateY(-6px); box-shadow: 0 30px 50px -30px color-mix(in srgb, var(--c) 80%, #000); }
@@ -440,6 +443,7 @@ body.en-hero .flotante { opacity: 0; pointer-events: none; transform: translateY
         <h1 class="anim" style="--i:1" id="h-nombre"></h1>
         <p class="problema anim" style="--i:2" id="h-problema"></p>
         <p class="desc anim" style="--i:3" id="h-desc"></p>
+        <a class="ver-ficha anim" style="--i:3" id="h-ficha" href="#catalogo">Ver ficha completa →</a>
         <div class="pildoras anim" style="--i:4" id="h-pildoras"></div>
         <div class="desde anim" style="--i:5" id="h-desde"></div>
       </div>
@@ -562,6 +566,7 @@ body.en-hero .flotante { opacity: 0; pointer-events: none; transform: translateY
   <div class="contenedor">
     <span class="lema-pie" id="lema-pie"></span>
     <span>© {{ANIO}} GolfCraft3D · Accesorios de golf impresos en 3D · <a href="{{IG}}" target="_blank" rel="noopener">{{USUARIO}}</a></span>
+    <span class="legales">{{CATEGORIAS}}</span>
     <span class="legales"><a href="privacidad.html">Privacidad</a> · <a href="terminos.html">Términos y condiciones</a> · <a href="arrepentimiento.html">Botón de arrepentimiento</a></span>
   </div>
 </footer>
@@ -751,7 +756,7 @@ function notaPanel(p) {
   if (!fotoIgual(p)) notas.push("La foto no muestra todos los colores que elegiste: te lo imprimimos con los que marcaste acá.");
   if (p.promo?.descuento && precioUnidad(p, 1).unidad < p.precio_web) notas.push(`${p.promo.nombre}: -${Math.round(p.promo.descuento * 100)}% hasta el ${p.promo.hasta}.`);
   if (MAYOR.length) notas.push("Llevando más, pagás menos por unidad.");
-  notas.push("Impreso a pedido en 24-48 h.");
+  notas.push("Se imprime a pedido: normalmente entre 1 y 5 días hábiles.");
   $("#p-nota").textContent = notas.join(" ");
 }
 function armarPanel(p) {
@@ -813,6 +818,15 @@ document.querySelectorAll("#zoom button").forEach(b => b.addEventListener("click
 // la rueda del mouse sigue bajando la página: el zoom va con pellizco, ctrl+rueda o los botones
 $("#producto").addEventListener("wheel", e => { if (!e.ctrlKey) e.stopPropagation(); }, { capture: true });
 
+// después de tocar "Pedir": la pestaña nueva se abre sola y esta pasa a la página de gracias
+$("#p-wa").addEventListener("click", e => {
+  if (!EXTRA.whatsapp || e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+  try { sessionStorage.setItem("gc3d-pedido", e.currentTarget.href); } catch (x) {}
+  // el navegador de Instagram/Facebook abre WhatsApp en la misma pestaña: moverla cortaría el pedido
+  if (/Instagram|FBAN|FBAV/.test(navigator.userAgent)) return;
+  setTimeout(() => { location.href = "gracias.html"; }, 600);
+});
+
 // ---------- ir a un producto (con transición) ----------
 const hero = $("#hero"), escenario = $("#escenario");
 function puntos() {
@@ -838,6 +852,9 @@ function ir(i, dir = 1) {
     $("#h-nombre").textContent = p.nombre;
     $("#h-problema").innerHTML = p.problema ? `<b>Problema</b><span>${esc(p.problema)}</span>` : "";
     $("#h-desc").textContent = p.descripcion.length > 190 ? p.descripcion.slice(0, 185).replace(/\s\S*$/, "") + "…" : p.descripcion;
+    // los tamaños ocultos comparten la ficha del principal
+    const conFicha = p.oculto ? (p.variantes || []).map(v => porSlug[v.slug]).find(x => x && !x.oculto) || p : p;
+    $("#h-ficha").href = `p/${conFicha.slug}/`;
     const pills = [p.sello ? "★ " + p.sello : "", "Impreso en 3D", `${p.colores.length} colores`, p.medidas.length ? p.medidas.join(" × ") + " mm" : "", p.personalizable ? "Con tu nombre" : "",
                    p.navideno && NAVIDAD ? "Ideal para regalar" : ""].filter(Boolean).slice(0, 4);
     $("#h-pildoras").innerHTML = pills.map(t => `<span class="pildora">${esc(t)}</span>`).join("");
@@ -922,16 +939,18 @@ $("#menu").innerHTML = PRODUCTOS.filter(p => !p.oculto).map((p, i) => {
                p.ml ? '<span class="insignia ml">Mercado Libre</span>' : "", p.nuevo ? '<span class="insignia">Nuevo</span>' : ""].join("");
   const img = p.en_uso ? `<img src="img/${p.slug}/en-uso.webp" alt="${esc(p.nombre)} en uso" loading="lazy" width="720" height="720">`
                        : `<span class="palabrita" aria-hidden="true" style="--n:${Math.max(p.palabra.length, 4)}">${esc(p.palabra)}</span><img class="render" src="${posterDe(p)}" alt="${esc(p.nombre)}" loading="lazy" width="720" height="720">`;
-  return `<button type="button" class="carta" data-c="${esc(p.categoria)}" data-slug="${p.slug}" style="--c:${f.fondo};--t:${f.tinte}" aria-label="Ver ${esc(p.nombre)}">
+  return `<a class="carta" href="p/${p.slug}/" data-c="${esc(p.categoria)}" data-slug="${p.slug}" style="--c:${f.fondo};--t:${f.tinte}" aria-label="Ver ${esc(p.nombre)}">
     <div class="foto"><div class="insignias">${ins}</div>${img}</div>
     <div class="cuerpo"><h3>${esc(p.nombre)}</h3><p>${esc(p.problema || p.descripcion)}</p>
       <div class="pie"><span class="precio">${u.unidad < u.lista ? `<s>${plata(u.lista)}</s>` : ""}${p.variantes ? "Desde " : ""}${plata(p.variantes ? Math.min(...p.variantes.map(v => precioUnidad(porSlug[v.slug] || p, 1).unidad)) : u.unidad)}<small>${p.variantes ? p.variantes.length + " tamaños · " : ""}${p.ml ? "También en Mercado Libre" : "A pedido · " + p.colores.length + " colores"}</small></span>
       <span class="mini-colores">${p.colores.slice(0, 5).map(c => `<i style="background:${c.hex}"></i>`).join("")}</span></div></div>
-    <span class="ver" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span></button>`;
+    <span class="ver" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17 17 7M8 7h9v9"/></svg></span></a>`;
 }).join("");
 $("#vacio").classList.toggle("visible", !PRODUCTOS.length);
 $("#menu").addEventListener("click", e => {
   const c = e.target.closest(".carta"); if (!c) return;
+  if (e.button || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;   // abre la página del producto
+  e.preventDefault();
   let i = slides.findIndex(p => p.slug === c.dataset.slug);
   if (i < 0) { slides.push(porSlug[c.dataset.slug]); puntos(); i = slides.length - 1; }
   pausar(); hero.scrollIntoView({ behavior: quieto ? "auto" : "smooth" });

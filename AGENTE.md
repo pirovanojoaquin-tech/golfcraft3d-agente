@@ -159,6 +159,10 @@ producto **real en 3D**; la arma sola `tienda.yml` como siempre (datos de `produ
 - **Debajo:** catálogo en tarjetas de colores (foto en uso; al tocar una, se abre en el hero), combo de la promo
   grande, Carpi presentando + personalizados, promos/reseñas (`contenido/resenas.json`) y el botón flotante de
   WhatsApp con Carpi. Fuentes web livianas en `assets/fonts/web/` (woff2).
+- **Páginas propias (25/12/2026):** cada producto visible tiene `p/<slug>/` y cada categoría `c/<categoria>/`, más
+  `gracias.html` después de pedir (`agente/paginas.py` + `plantillas/producto.html`; salen solas de info.yaml).
+  Antes de subir cualquier cambio de la web es **obligatorio** `python -m agente.revisar_web <carpeta armada>` con 0
+  fallas (`tienda.yml` no publica si falla). Reseñas, casos reales y foto del taller solo salen con material real.
 - **Revisar:** `python -m agente.tienda --salida /tmp/sitio --previa` incluye los productos que todavía no salieron
   en IG (solo para mirar: la web real espera el estreno salvo que info.yaml tenga `en_web: true`; desde el 23/12/2026 el dueño quiere todo producto terminado en la web, así que ponéselo al terminarlo junto con `fotos_aprobadas`; además necesita las imágenes de catálogo de `python -m agente.renders <slug>`: sin `fotos/png/hero.png` la web lo saltea sin avisar). Capturas y video de referencia en
   `contenido/web-3d/2026-12-17/`. Siempre: sin scroll horizontal, que el hero entre en 1440x900 y 390x844, y que el 3D

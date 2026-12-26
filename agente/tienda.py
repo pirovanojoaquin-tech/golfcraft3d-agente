@@ -18,16 +18,17 @@ la propuesta de Mercado Libre: así la web, Instagram y ML se estrenan juntos.
 """
 import argparse
 import json
+import re
 from urllib.parse import quote
 import shutil
 import time
-from html import escape
+from html import escape, unescape
 from pathlib import Path
 
 import yaml
 from PIL import Image
 
-from . import calendario, control_fotos, credito
+from . import calendario, control_fotos, credito, paginas
 from .calendario import RAIZ
 from .disenio import recortar
 
@@ -58,6 +59,16 @@ def webp(origen, destino, ancho):
     destino.parent.mkdir(parents=True, exist_ok=True)
     # method=5: misma calidad y peso que 6, unas 20 veces más rápido (con 6 la web tardaba 15 min en armarse)
     im.save(destino, "WEBP", quality=82, method=5)
+
+
+def foto_cuadrada(origen, destino):
+    foto = Image.open(origen).convert("RGB")
+    lado = min(foto.size)
+    foto = foto.crop(((foto.width - lado) // 2, (foto.height - lado) // 2,
+                      (foto.width + lado) // 2, (foto.height + lado) // 2))
+    foto.thumbnail((720, 720), Image.LANCZOS)
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    foto.save(destino, "WEBP", quality=80, method=5)
 
 
 def precio(plata):
@@ -193,13 +204,12 @@ def productos(salida, previa=False):
         if motivo and en_uso.exists():   # sin sello del control: la tarjeta abre con el render de catálogo
             print(f"AVISO {slug}: la web no muestra la foto en uso: {motivo}")
         if not motivo:
-            foto = Image.open(en_uso).convert("RGB")
-            lado = min(foto.size)
-            foto = foto.crop(((foto.width - lado) // 2, (foto.height - lado) // 2,
-                              (foto.width + lado) // 2, (foto.height + lado) // 2))
-            foto.thumbnail((720, 720), Image.LANCZOS)
-            (salida / "img" / slug).mkdir(parents=True, exist_ok=True)
-            foto.save(salida / "img" / slug / "en-uso.webp", "WEBP", quality=80, method=5)
+            foto_cuadrada(en_uso, salida / "img" / slug / "en-uso.webp")
+        # las otras tomas en uso (galería de la página del producto), con el mismo control de calidad
+        for k in (1, 2, 3):
+            toma = info_yaml.parent / "fotos" / f"uso-{k}.jpg"
+            if toma.exists() and not control_fotos.problema(toma):
+                foto_cuadrada(toma, salida / "img" / slug / f"uso-{k}.webp")
         en_ml = p.get("estado") == "publicado" and p.get("link")
         fila = next((x for x in p.get("calculo", []) if x["pack"] == p.get("pack")), None)
         nuevo = ultimo is not None and aprobados.get(slug) == ultimo
@@ -529,6 +539,30 @@ def precios_publicos(datos):
     return {"version": 1, "actualizado": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "precios": r}
 
 
+def datos_tienda(extra):
+    """JSON-LD de la tienda (sin dirección: no hay local ni retiro en persona)."""
+    d = {"@context": "https://schema.org", "@type": "OnlineStore", "name": "GolfCraft3D", "url": f"{paginas.URL}/",
+         "logo": f"{paginas.URL}/img/icon-512.png", "image": f"{paginas.URL}/img/og.jpg",
+         "description": "Accesorios y ayudas de entrenamiento de golf impresos en 3D en Argentina.", "areaServed": "AR",
+         "sameAs": [f"https://instagram.com/{USUARIO_IG}"], "currenciesAccepted": "ARS",
+         "hasMerchantReturnPolicy": {"@type": "MerchantReturnPolicy", "applicableCountry": "AR", "merchantReturnDays": 10,
+                                     "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow"}}
+    if extra.get("whatsapp"):
+        d["contactPoint"] = {"@type": "ContactPoint", "contactType": "customer service", "availableLanguage": "es",
+                             "telephone": f"+{extra['whatsapp']}", "url": f"https://wa.me/{extra['whatsapp']}"}
+    return d
+
+
+def preguntas(plantilla):
+    """JSON-LD FAQPage con las preguntas de "Cómo comprar", leídas de la plantilla para que nunca se desincronicen."""
+    def limpio(t):
+        return " ".join(unescape(re.sub(r"<[^>]+>", "", t)).split())
+    pares = re.findall(r"<details>\s*<summary>(.*?)</summary>\s*<p>(.*?)</p>\s*</details>", plantilla, re.S)
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": limpio(q), "acceptedAnswer": {"@type": "Answer", "text": limpio(r)}}
+        for q, r in pares]}
+
+
 def generar(salida, previa=False):
     salida = Path(salida)
     if salida.exists():
@@ -545,6 +579,10 @@ def generar(salida, previa=False):
     t = extra["temporada"]
     extra["colores_parte"] = {c: CONFIG["colores"][c] for c in COLORES_PARTE}
     extra["heroe"] = heroe(datos, t["clave"])
+    categorias = paginas.generar(salida, datos, extra)  # una página por producto y por categoría
+    pie = " · ".join(f'<a href="c/{c}/">{paginas.CATEGORIAS[c][0]}</a>' for c in categorias)
+    html = (html.replace("{{FAQ}}", paginas.jsonld(preguntas(html))).replace("{{TIENDA_LD}}", paginas.jsonld(datos_tienda(extra)))
+                .replace("{{CATEGORIAS}}", pie))
     html = (html.replace("{{PRODUCTOS}}", json.dumps(datos, ensure_ascii=False).replace("</", "<\\/"))
                 .replace("{{EXTRA}}", json.dumps(extra, ensure_ascii=False).replace("</", "<\\/"))
                 .replace("{{TEMPORADA}}", t["clave"]).replace("{{ACENTO}}", t["acento"]).replace("{{ACENTO2}}", t["acento2"])

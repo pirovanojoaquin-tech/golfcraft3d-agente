@@ -15,6 +15,7 @@ from PIL import Image, ImageDraw, ImageFilter
 
 from . import disenio as D
 from .calendario import RAIZ
+from .paginas import CATEGORIAS
 
 CONFIG = yaml.safe_load((RAIZ / "config.yaml").read_text(encoding="utf-8"))
 
@@ -28,7 +29,7 @@ def _contacto():
     return (f"https://wa.me/{wa}" if wa else None), f"https://instagram.com/{ig}", ig
 
 
-def _pagina(titulo, cuerpo, descripcion):
+def _pagina(titulo, cuerpo, descripcion, robots="index, follow"):
     """Página simple con la identidad de la marca (sin JS ni recursos de terceros)."""
     return f"""<!doctype html>
 <html lang="es">
@@ -37,7 +38,7 @@ def _pagina(titulo, cuerpo, descripcion):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(titulo)} · GolfCraft3D</title>
 <meta name="description" content="{escape(descripcion)}">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="{robots}">
 <meta name="theme-color" content="#016040">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/img/icon-192.png">
@@ -160,15 +161,17 @@ identificación</b> de tu solicitud y los pasos para la devolución.</p>
 """, "Botón de arrepentimiento de GolfCraft3D: cancelá tu compra dentro de los 10 días.")
 
 
-def pagina_404():
+def pagina_404(categorias=()):
+    enlaces = " · ".join(f'<a href="/c/{c}/">{CATEGORIAS[c][0]}</a>' for c in categorias)
     return _pagina("Página no encontrada", """
 <div style="text-align:center">
 <img src="/img/carpi/contento.webp" alt="Carpi, el carpincho golfista de GolfCraft3D" width="160" height="160" style="margin-top:10px">
 <h1>Esta bola se fue al lago</h1>
 <p>No encontramos esa página. Tranqui: el swing se hace con calma.</p>
 <a class="boton" href="/">Volver a la tienda</a>
+""" + (f"<p>O mirá por categoría: {enlaces}</p>" if enlaces else "") + """
 </div>
-""", "La página que buscás no existe. Volvé a la tienda de GolfCraft3D.")
+""", "La página que buscás no existe. Volvé a la tienda de GolfCraft3D y mirá los accesorios de golf.", "noindex, follow")
 
 
 def iconos(salida):
@@ -229,19 +232,34 @@ def manifest():
             '{"src":"/img/icon-512.png","sizes":"512x512","type":"image/png"}]}')
 
 
+def sitemap(salida):
+    """Todo lo indexable: portada, categorías y productos (con su foto) y las legales."""
+    hoy = time.strftime("%Y-%m-%d")
+    urls = [("/", "1.0", "daily", None)]
+    urls += [(f"/c/{p.parent.name}/", "0.6", "weekly", None) for p in sorted(salida.glob("c/*/index.html"))]
+    for p in sorted(salida.glob("p/*/index.html")):
+        slug = p.parent.name
+        carpeta = salida / "img" / slug
+        fotos = [f for n in ("en-uso", "uso-1") if (f := carpeta / f"{n}.webp").exists()] or sorted(carpeta.glob("*.webp"))
+        urls.append((f"/p/{slug}/", "0.8", "weekly", f"/img/{slug}/{fotos[0].name}" if fotos else None))
+    urls += [(u, "0.2", "yearly", None) for u in ("/privacidad.html", "/terminos.html", "/arrepentimiento.html")]
+    filas = []
+    for u, prioridad, frecuencia, foto in urls:
+        imagen = f"<image:image><image:loc>{URL}{foto}</image:loc></image:image>" if foto else ""
+        filas.append(f"  <url><loc>{URL}{u}</loc><lastmod>{hoy}</lastmod><changefreq>{frecuencia}</changefreq>"
+                     f"<priority>{prioridad}</priority>{imagen}</url>\n")
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+            'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n' + "".join(filas) + "</urlset>\n")
+
+
 def generar(salida):
     salida = Path(salida)
     (salida / "img").mkdir(parents=True, exist_ok=True)
     for nombre, html in (("privacidad.html", privacidad()), ("terminos.html", terminos()),
-                         ("arrepentimiento.html", arrepentimiento()), ("404.html", pagina_404())):
+                         ("arrepentimiento.html", arrepentimiento()),
+                         ("404.html", pagina_404([c for c in CATEGORIAS if (salida / "c" / c / "index.html").exists()]))):
         (salida / nombre).write_text(html, encoding="utf-8")
-    hoy = time.strftime("%Y-%m-%d")
-    urls = [("/", "1.0", "daily"), ("/privacidad.html", "0.2", "yearly"), ("/terminos.html", "0.2", "yearly"),
-            ("/arrepentimiento.html", "0.2", "yearly")]
-    (salida / "sitemap.xml").write_text(
-        '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-        "".join(f"  <url><loc>{URL}{u}</loc><lastmod>{hoy}</lastmod><changefreq>{f}</changefreq>"
-                f"<priority>{p}</priority></url>\n" for u, p, f in urls) + "</urlset>\n", encoding="utf-8")
+    (salida / "sitemap.xml").write_text(sitemap(salida), encoding="utf-8")
     (salida / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /3d/\n\nSitemap: {URL}/sitemap.xml\n",
                                        encoding="utf-8")
     (salida / "site.webmanifest").write_text(manifest(), encoding="utf-8")
