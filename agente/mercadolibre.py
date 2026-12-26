@@ -547,6 +547,54 @@ def titulo(info, n):
     return (t + " Impreso 3D" if len(t) <= 49 else t)[:60]
 
 
+# Lo que más preguntaban los clientes (26/12/2026, agente/quejas.py). Cuál va depende de cómo quedó el aviso: en Otros
+# (MLA1358) la validación acepta Mercado Envíos, pero ML lo publica sin envío.
+ENVIO_ML = ("Envío por correo con Mercado Envíos: poné tu código postal en el aviso y te muestra el costo y la fecha "
+            "estimada de llegada.")
+ENVIO_COORDINADO = ("Envío por correo, a cargo del comprador: después de la compra te pasamos el costo por mensaje, según tu "
+                    "código postal. No hay retiro en persona.")
+ENVIO_VIEJO = ("Envío a convenir: después de la compra coordinamos por mensaje el envío (correo o moto) o el retiro en persona.",
+               "Envío a convenir: después de la compra coordinamos por mensaje el envío por correo.")
+
+
+def con_envio(texto, item):
+    """El texto del aviso con el renglón de envío que corresponde a cómo está publicado. No toca nada más."""
+    nuevo = ENVIO_ML if (item.get("shipping") or {}).get("mode") == "me2" else ENVIO_COORDINADO
+    for viejo in (ENVIO_ML, ENVIO_COORDINADO, *ENVIO_VIEJO):
+        if viejo in texto:
+            return texto.replace(viejo, nuevo)
+    lineas = texto.rstrip().split("\n")
+    k = next((k for k, l in enumerate(lineas) if l.startswith(("Stock disponible", "Se fabrica a pedido"))), len(lineas))
+    return "\n".join([*lineas[:k], nuevo, "", *lineas[k:]])
+
+
+def explicar_envio(slugs, simular=False):
+    """Suma o corrige el renglón de envío en el texto de avisos ya publicados (con OK del dueño). Solo cambia la descripción."""
+    for slug, etiqueta, item_id, n in avisos_publicados(cargar()):
+        if slug not in slugs and slugs != ["todos"]:
+            continue
+        it = api("GET", f"/items/{item_id}")
+        if it.get("status") != "active":
+            print(f"TEXTO {slug} {etiqueta}: está {it.get('status')}, no se toca")
+            continue
+        antes = api("GET", f"/items/{item_id}/description").get("plain_text") or ""
+        if not antes.strip():
+            print(f"TEXTO {slug} {etiqueta}: no se pudo leer la descripción, no se toca")
+            continue
+        texto = con_envio(antes, it)
+        modo = "Mercado Envíos" if ENVIO_ML in texto else "coordinado"
+        if texto == antes or simular:
+            print(f"TEXTO {slug} {etiqueta} {item_id}: {'ya estaba' if texto == antes else 'se cambiaría'} ({modo})")
+            continue
+        try:
+            api("PUT", f"/items/{item_id}/description", json={"plain_text": texto})
+        except ErrorML as e:
+            print(f"TEXTO {slug} {etiqueta} {item_id}: ML no lo aceptó: {str(e)[:300]}")
+            continue
+        quedo = api("GET", f"/items/{item_id}/description").get("plain_text") or ""
+        print(f"TEXTO {slug} {etiqueta} {item_id}: {'cambiado' if (ENVIO_ML if modo != 'coordinado' else ENVIO_COORDINADO) in quedo else 'NO QUEDÓ'} ({modo})")
+
+
 def descripcion(info, n, colores, con_variantes):
     m = info.get("medidas_mm")
     lineas = [info["nombre"].upper(), "", info.get("descripcion", "").strip(), ""]
@@ -564,11 +612,7 @@ def descripcion(info, n, colores, con_variantes):
     else:
         lineas.append(f"Colores disponibles: {', '.join(c.capitalize() for c in colores)}{'' if info.get('colores_cerrados') else ' y más'}. "
                       "Después de la compra indicanos por mensaje el color que querés.")
-    if a_convenir(info):
-        lineas += ["", "Envío a convenir: después de la compra coordinamos por mensaje el envío por correo."]
-    else:   # lo que más preguntaban los clientes (26/12/2026, agente/quejas.py)
-        lineas += ["", "Envío por correo con Mercado Envíos: poné tu código postal en el aviso y te muestra el costo y la "
-                   "fecha estimada de llegada."]
+    lineas += ["", ENVIO_COORDINADO if a_convenir(info) else ENVIO_ML]
     lineas += ["", f"Se fabrica a pedido: se despacha dentro de los {CFG['dias_preparacion']} días hábiles."
                if CFG["dias_preparacion"] else "Stock disponible: se despacha en 24 horas hábiles.",
                "Impreso por GolfCraft3D." if info.get("autor_original") or info.get("autor") else "Diseños GolfCraft3D."]
@@ -750,7 +794,7 @@ def publicar(slug):
         novedades.anotar("falla", f"<b>Mercado Libre no aceptó #{p['codigo']} {info['nombre']}</b>\n{e}\n\n"
                          "No se publicó nada. Lo reviso en la rutina de la semana.")
         raise
-    api("POST", f"/items/{nuevo['id']}/description", json={"plain_text": texto})
+    api("POST", f"/items/{nuevo['id']}/description", json={"plain_text": con_envio(texto, api("GET", f"/items/{nuevo['id']}"))})
     p.update({"estado": "publicado", "item_id": nuevo["id"], "link": nuevo.get("permalink", ""),
               "status_ml": nuevo.get("status")})
     guardar(estado)
@@ -791,7 +835,7 @@ def entrada(slug):
     item, texto = armar_item(slug, {**p, "pack": n, "sha_fotos": sha, "carpeta_fotos": carpeta}, info, up=True)
     validar(item)
     nuevo = api("POST", "/items", json=item)
-    api("POST", f"/items/{nuevo['id']}/description", json={"plain_text": texto})
+    api("POST", f"/items/{nuevo['id']}/description", json={"plain_text": con_envio(texto, api("GET", f"/items/{nuevo['id']}"))})
     try:
         mayoristas(nuevo["id"])
     except ErrorML as e:
@@ -1017,6 +1061,7 @@ def mejorar_calidad():
                 print(f"{slug} {etiqueta}: {clave} no se pudo ({e})")
         if (RAIZ / "productos" / slug / "info.yaml").exists():
             texto = descripcion(info_producto(slug), n, info_producto(slug).get("colores_png") or [], False)
+            texto = con_envio(texto, it)
             try:
                 api("PUT", f"/items/{item_id}/description", json={"plain_text": texto})
             except ErrorML as e:
@@ -1670,6 +1715,9 @@ def main():
         sub.add_parser(c).add_argument("slug")
     sub.add_parser("republicar").add_argument("slugs", nargs="+")
     sub.add_parser("activar_envios").add_argument("slugs", nargs="+")
+    ee = sub.add_parser("explicar_envio")
+    ee.add_argument("slugs", nargs="+")
+    ee.add_argument("--simular", action="store_true")
     cc = sub.add_parser("cambiar_categoria")
     cc.add_argument("slug")
     cc.add_argument("nueva")
@@ -1717,6 +1765,8 @@ def main():
         cotizar(a.paquete, a.precio, a.cat)
     elif a.cmd == "activar_envios":
         activar_envios(a.slugs)
+    elif a.cmd == "explicar_envio":
+        explicar_envio(a.slugs, a.simular)
     elif a.cmd == "reactivar":
         reactivar(a.slug, a.pack, a.precio)
     elif a.cmd == "subir":

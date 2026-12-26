@@ -18,7 +18,7 @@ on:
   workflow_dispatch:
     inputs:
       accion:
-        description: "proponer | publicar | rechazar | evento | revisar | autorizar | link | diagnostico | calidad | titulos | entrada | reporte | fotos | pausar | reactivar | activar_envios | cambiar_categoria | republicar | moderaciones | probar_categorias | envios | preguntas | cotizar | pedido_probar | pedido_publicar | notificaciones (solo lectura) | quejas (solo lectura) | avisos"
+        description: "proponer | publicar | rechazar | evento | revisar | autorizar | link | diagnostico | calidad | titulos | entrada | reporte | fotos | pausar | reactivar | activar_envios | explicar_envio | explicar_envio_simular (solo lectura) | cambiar_categoria | republicar | moderaciones | probar_categorias | envios | preguntas | cotizar | pedido_probar | pedido_publicar | notificaciones (solo lectura) | quejas (solo lectura) | avisos"
         required: true
         default: revisar
       producto:
@@ -98,6 +98,15 @@ jobs:
         run: |
           read -ra SLUGS <<< "$PRODUCTO"
           python -m agente.mercadolibre activar_envios "${SLUGS[@]}"
+
+      # cambia solo el renglón de envío del texto, con OK del dueño (26/12/2026). La versión _simular solo lee.
+      - name: Explicar el envío en el texto de los avisos (producto = carpetas o "todos")
+        if: env.ACCION == 'explicar_envio' || env.ACCION == 'explicar_envio_simular'
+        run: |
+          read -ra SLUGS <<< "$PRODUCTO"
+          SIMULAR=""
+          if [ "$ACCION" = explicar_envio_simular ]; then SIMULAR=--simular; fi
+          python -m agente.mercadolibre explicar_envio $SIMULAR "${SLUGS[@]}"
 
       - name: Cambiar un aviso de categoría (producto = "carpeta categoria")
         if: env.ACCION == 'cambiar_categoria'
