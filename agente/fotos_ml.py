@@ -14,8 +14,9 @@ productos/<slug>/fotos/ml/:
 import argparse
 import math
 
+import numpy as np
 import yaml
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFilter
 
 from . import control_fotos
 from .disenio import RAIZ, fuente, recortar
@@ -125,20 +126,40 @@ def colores(items):
     return im
 
 
+def _ocupado(im):
+    """Mapa 0/1 de lo que no es fondo liso (producto, pelota, tees): contraste contra el entorno, sin la textura del pasto."""
+    chica = im.convert("RGB").resize((240, 240), Image.LANCZOS)
+    fina, gruesa = (np.asarray(chica.filter(ImageFilter.GaussianBlur(r)), dtype=float) for r in (2, 45))
+    return (np.abs(fina - gruesa).max(axis=2) > 48).astype(float)
+
+
 def con_carpi(foto):
-    """Foto en uso cuadrada con Carpi (cuerpo entero, logo real) abajo a la derecha señalando el producto."""
+    """Foto en uso cuadrada con Carpi (cuerpo entero, logo real) abajo, señalando el producto. Va en el rincón y con el tamaño
+    en que no tapa nada (26/12/2026: abajo a la derecha fijo pisaba tees y puntas)."""
     from .disenio import carpi
     lado = min(foto.size)
     im = foto.crop(((foto.width - lado) // 2, (foto.height - lado) // 2,
                     (foto.width + lado) // 2, (foto.height + lado) // 2)).resize((TAM, TAM), Image.LANCZOS).convert("RGBA")
-    m = carpi("senala", round(TAM * 0.46), espejo=True)
-    if m is not None:
-        from PIL import ImageFilter
-        x, y = TAM - m.width + round(TAM * 0.03), TAM - m.height + round(TAM * 0.03)
-        sombra = Image.new("RGBA", m.size, (0, 0, 0, 0))
-        sombra.putalpha(m.getchannel("A").point(lambda a: 80 if a > 40 else 0))
-        im.alpha_composite(sombra.filter(ImageFilter.GaussianBlur(14)), (x + 10, y + 8))
-        im.alpha_composite(m, (x, y))
+    ocupado, opciones = _ocupado(im), []
+    for alto in (0.46, 0.4, 0.34, 0.28):
+        for derecha in (True, False):
+            m = carpi("senala", round(TAM * alto), espejo=derecha)
+            if m is None:
+                return im.convert("RGB")
+            x, y = (TAM - m.width + round(TAM * 0.03) if derecha else -round(TAM * 0.03)), TAM - m.height + round(TAM * 0.03)
+            lienzo = Image.new("L", (TAM, TAM), 0)
+            lienzo.paste(m.getchannel("A"), (x, y))
+            tapa = np.asarray(lienzo.resize((240, 240), Image.LANCZOS).filter(ImageFilter.MaxFilter(9)), dtype=float) > 60
+            opciones.append((float((ocupado * tapa).sum() / tapa.sum()), m, x, y))
+    _, m, x, y = next((o for o in opciones if o[0] < 0.01), min(opciones, key=lambda o: o[0]))
+    capa = Image.new("RGBA", (TAM, TAM), (0, 0, 0, 0))
+    sombra = Image.new("RGBA", m.size, (0, 0, 0, 0))
+    sombra.putalpha(m.getchannel("A").point(lambda a: 80 if a > 40 else 0))
+    capa.paste(sombra, (x + 10, y + 8))
+    im.alpha_composite(capa.filter(ImageFilter.GaussianBlur(14)))
+    capa = Image.new("RGBA", (TAM, TAM), (0, 0, 0, 0))
+    capa.paste(m, (x, y))
+    im.alpha_composite(capa)
     return im.convert("RGB")
 
 
