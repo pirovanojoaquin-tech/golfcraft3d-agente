@@ -49,19 +49,19 @@ dias:
       caption: |
         "Ese putt lo leí perfecto". Ajá. ¿Y salió derecho? 🤨
         Placa de práctica de 25 × 21 cm con un riel en U y 4 perillas: la bola tiene que salir por el canal. Si el putter va torcido, toca el riel y te enterás.
-        Elegí el color de la placa (riel y perillas en negro) 📩
+        Elegí el color de cada parte: la placa por un lado, el riel y las perillas por otro 📩
         Diseño de un autor independiente, con su permiso.
         #putt #puttinggreen #practicadegolf #bajarelhandicap
       slides:
         - {tipo: "portada", foto: "uso-3.jpg", titulo: "Que salga derecha", subtitulo: "Guía de salida para putt", etiqueta: "Putt"}
         - {tipo: "uso", foto: "uso-2.jpg", titulo: "Riel y 4 perillas", texto: "La bola sale por el canal del medio", pose: "senala"}
         - {tipo: "pasos", foto: "uso-1.jpg", titulo: "Cómo se usa", pasos: ["Apoyá la placa apuntando al hoyo", "Poné la bola al principio del riel", "Pateá: tiene que salir sin tocar"], foco: [0.45, 0.52]}
-        - {tipo: "colores", titulo: "Elegí tu placa"}
+        - {tipo: "combinaciones", izquierda: true}
         - {tipo: "cta_producto", foto: "uso-3.jpg", nombre_corto: "la guía"}
     historias:
       - {tipo: "foto", producto: "guia-de-salida-para-putt", foto: "uso-3.jpg", etiqueta: "Entrená el putt", titulo: "Derecho al canal", subtitulo: "Guía de 25 × 21 cm", carpi_alto: 380}
       - {tipo: "texto", etiqueta: "Etiqueta", titulo: "Ojo con tu sombra", texto: "Cuando tu compañero patea, fijate que tu sombra no caiga sobre su pelota ni sobre su línea.", mascota: "contento"}
-      - {tipo: "foto", producto: "guia-de-salida-para-putt", foto: "uso-1.jpg", etiqueta: "Pedila por DM", titulo: "Elegí el color", subtitulo: "Por DM o en el link de la bio", pose: "presenta", carpi_alto: 380}
+      - {tipo: "votacion", producto: "guia-de-salida-para-putt", izquierda: true}
 
   - fecha: 2027-01-23
     post:

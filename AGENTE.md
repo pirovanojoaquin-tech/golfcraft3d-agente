@@ -621,7 +621,8 @@ para lo que se haga desde ahora (lo ya publicado no se rehace por esto):
   el color de cada parte". En historias, encuestas de "¿cuál combinación te gusta más?" para aprender qué piden.
   **Cómo (26/12/2026):** en `tomas` sumá una `combo` con `combos: [{nombre, cuerpo, parte}]` (3; `parte` pinta las
   piezas con `color:` propio) → `combo-1..3.jpg`; en el plan, slide `{tipo: combinaciones}` e historia
-  `{tipo: votacion, producto: slug}` (se vota respondiendo A, B o C: la API no deja poner la encuesta). Solo si la
+  `{tipo: votacion, producto: slug}` (se vota respondiendo A, B o C: la API no deja poner la encuesta);
+  `izquierda: true` en los dos si la etiqueta tapa el producto. Solo si la
   segunda pieza se ve bien en la toma. Las fotos finales van con Blender 4.2.3 y `BLENDER_OIDN=1`, como `tomas.yml`.
 - **Web (hecho el 23/12/2026):** el panel tiene combinaciones armadas y un selector por parte (`tienda.py > partes_color`).
   Solo se ofrecen partes que son **piezas separadas de verdad**: la primera parte de `combinaciones` es el cuerpo y las

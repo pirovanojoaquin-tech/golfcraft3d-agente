@@ -7920,7 +7920,7 @@
       "contenido/media/2027-01-22/post-4.jpg",
       "contenido/media/2027-01-22/post-5.jpg"
     ],
-    "caption": "\"Ese putt lo leí perfecto\". Ajá. ¿Y salió derecho? 🤨\nPlaca de práctica de 25 × 21 cm con un riel en U y 4 perillas: la bola tiene que salir por el canal. Si el putter va torcido, toca el riel y te enterás.\nElegí el color de la placa (riel y perillas en negro) 📩\nDiseño de un autor independiente, con su permiso.\n#putt #puttinggreen #practicadegolf #bajarelhandicap\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "caption": "\"Ese putt lo leí perfecto\". Ajá. ¿Y salió derecho? 🤨\nPlaca de práctica de 25 × 21 cm con un riel en U y 4 perillas: la bola tiene que salir por el canal. Si el putter va torcido, toca el riel y te enterás.\nElegí el color de cada parte: la placa por un lado, el riel y las perillas por otro 📩\nDiseño de un autor independiente, con su permiso.\n#putt #puttinggreen #practicadegolf #bajarelhandicap\n#golf #golfargentina #impresion3d #golfcraft3d",
     "estado": "pendiente",
     "estilo": {
       "nombre": "sangre·noche-arena-sol·liso·condensada",
@@ -8011,7 +8011,7 @@
       "dia": "viernes",
       "temporada": "verano",
       "plantilla": "producto",
-      "carpi": true,
+      "carpi": false,
       "atmosfera": "tranquilo"
     }
   },

@@ -169,7 +169,7 @@ def render_slide(s, slug_default, dia=None):
     if tipo == "combinaciones":   # "Armalo a tu gusto"
         return disenio.slide_colores_fotos(fotos_combos(slug), s.get("titulo", "Armalo a tu gusto"),
                                            s.get("subtitulo", "Elegí el color de cada parte"),
-                                           tuple(s.get("foco", (0.5, 0.5))), s.get("apaisado", True))
+                                           tuple(s.get("foco", (0.5, 0.5))), s.get("apaisado", True), s.get("izquierda", False))
     if tipo == "colores":
         info = producto(slug)
         colores = info.get("colores_png") or sys.exit(f"{slug} no tiene renders por color (renders.yml)")
@@ -205,7 +205,8 @@ def render_historia(h):
                                      int(h.get("carpi_alto", 520)), h.get("carpi_lado", "derecha"))
     if tipo == "votacion":   # "¿cuál combinación te gusta más?": se responde con la letra
         return disenio.historia_combos(fotos_combos(h["producto"]), h.get("titulo", "¿Cuál te gusta más?"),
-                                       h.get("subtitulo", "Respondé con la letra"), tuple(h.get("foco", (0.5, 0.5))))
+                                       h.get("subtitulo", "Respondé con la letra"), tuple(h.get("foco", (0.5, 0.5))),
+                                       h.get("izquierda", False))
     if tipo == "texto":
         return disenio.historia_texto(h["titulo"], h["texto"], h.get("etiqueta"), h.get("mascota"))
     if tipo == "hero":

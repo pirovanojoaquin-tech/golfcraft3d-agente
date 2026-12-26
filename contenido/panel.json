@@ -1,9 +1,9 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-26 13:54",
+   "actualizado": "2026-12-26 18:43",
    "hoy": "2026-12-26",
-   "commit": "6154522",
+   "commit": "38f63b6",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
@@ -167,9 +167,7 @@
      "nombre": "Rampa de putt con retorno de bola",
      "estado": "publicado",
      "mascota": null
-    }
-   ],
-   "proximos": [
+    },
     {
      "id": "2026-12-26-historia-2",
      "fecha": "2026-12-26",
@@ -177,9 +175,11 @@
      "tipo": "STORY",
      "producto": null,
      "nombre": null,
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
-    },
+    }
+   ],
+   "proximos": [
     {
      "id": "2026-12-26-reel",
      "fecha": "2026-12-26",
@@ -765,23 +765,6 @@
     "url": "/_blob/6863a74cd3ad2fee6dd8d5de3377deb4"
    },
    "proximos": [
-    {
-     "id": "2026-12-26-historia-2",
-     "fecha": "2026-12-26",
-     "hora": "16:00",
-     "tipo": "STORY",
-     "producto": null,
-     "nombre": null,
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-26/historia-2.jpg",
-       "url": "/_blob/4ab5969e3ba9be685cd63d7c818a2466"
-      }
-     ],
-     "caption": ""
-    },
     {
      "id": "2026-12-26-reel",
      "fecha": "2026-12-26",
@@ -1370,6 +1353,23 @@
       }
      ],
      "caption": "Primer día del año, resaca de brindis y truco en la mesa ♠️\nEstuche rígido con tapa, separador interno y dos trabas a presión para que los mazos no se abran ni se doblen en el bolso. Sirve para juegos de cartas de golf, truco o póker.\n¡Feliz 2027! Pedilo por DM en tu color.\nDiseño original de mteomarch, con permiso.\n#añonuevo #cartas #regalogolf #vacaciones\n#golf #golfargentina #impresion3d #golfcraft3d"
+    },
+    {
+     "id": "2027-01-01-historia-2",
+     "fecha": "2027-01-01",
+     "hora": "16:00",
+     "tipo": "STORY",
+     "producto": null,
+     "nombre": null,
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-01/historia-2.jpg",
+       "url": "/_blob/609adfcab12b9332be23783a28e8094d"
+      }
+     ],
+     "caption": ""
     }
    ],
    "destacadas": [
@@ -3434,7 +3434,6 @@
  "medios_pedidos": [
   "contenido/grilla/2027-01-05.jpg",
   "contenido/media/destacadas/navidad.jpg",
-  "contenido/media/2026-12-26/historia-2.jpg",
   "contenido/media/2026-12-26/reel.mp4",
   "contenido/media/2026-12-26/historia-3.jpg",
   "contenido/media/2026-12-27/historia-1.jpg",

@@ -1153,9 +1153,10 @@ def slide_pasos_foto(titulo, pasos, foto, carpi_dice=None):
 
 
 def slide_colores_fotos(items, titulo="Elegí tu color", subtitulo="10 colores de PLA disponibles", foco=(0.5, 0.5),
-                         apaisado=False):
+                         apaisado=False, izquierda=False):
     """Tabla de colores con el producto EN USO en cada color. items: [(foto PIL, nombre), ...] (hasta 6).
-    `apaisado`: filas a lo ancho aunque la foto sea alta (producto ancho en una foto vertical)."""
+    `apaisado`: filas a lo ancho aunque la foto sea alta (producto ancho en una foto vertical).
+    `izquierda`: con apaisado, el nombre va arriba a la izquierda en vez de a la derecha."""
     c = combo("claro")
     im = _fondo_base(POST, c["fondo"], TEMA.get("fondo", "radial"))
     d = ImageDraw.Draw(im)
@@ -1180,7 +1181,8 @@ def slide_colores_fotos(items, titulo="Elegí tu color", subtitulo="10 colores d
         medio = d.textlength(nombre.capitalize(), font=fuente(32, 800)) / 2 + 28
         donde = (cx + cw / 2, cy + ch - 84)
         if cols == 1:   # a lo ancho: abajo a la izquierda; en `apaisado`, arriba a la derecha, lejos del producto
-            donde = (cx + cw - 24 - medio, cy + 24) if apaisado else (cx + 40 + medio, cy + ch - 84)
+            arriba = cx + 24 + medio if izquierda else cx + cw - 24 - medio
+            donde = (arriba, cy + 24) if apaisado else (cx + 40 + medio, cy + ch - 84)
         pastilla(d, donde, nombre.capitalize(), fuente(32, 800), acento,
                  combo("verde")["texto"], pad=(26, 12), centro=True)
     d.text((540, 1350 - 70), USUARIO, font=fuente(34, 700), fill=c["texto"], anchor="mm")
@@ -1221,7 +1223,8 @@ def historia_foto(foto, titulo, subtitulo=None, etiqueta=None, carpi_pose="senal
     return im.convert("RGB")
 
 
-def historia_combos(items, titulo="¿Cuál te gusta más?", subtitulo="Respondé con la letra", foco=(0.5, 0.5)):
+def historia_combos(items, titulo="¿Cuál te gusta más?", subtitulo="Respondé con la letra", foco=(0.5, 0.5),
+                    izquierda=False):
     """Votación: hasta 3 combinaciones de color, cada una con su letra. La API de Instagram no deja poner la encuesta,
     así que se vota respondiendo la historia. Todo entra entre las zonas que tapa Instagram."""
     c = combo("verde")
@@ -1236,7 +1239,8 @@ def historia_combos(items, titulo="¿Cuál te gusta más?", subtitulo="Respondé
         d = ImageDraw.Draw(im)
         d.ellipse((84, y + 24, 188, y + 128), fill=sol)
         d.text((136, y + 76), "ABC"[n], font=fuente(60, 800), fill=c["fondo"], anchor="mm")
-        pastilla(d, (110 + d.textlength(nombre, font=fuente(34, 800)) / 2, y + ch - 80), nombre, fuente(34, 800),
+        medio = d.textlength(nombre, font=fuente(34, 800)) / 2   # abajo, o al lado de la letra si abajo tapa el producto
+        pastilla(d, (230 + medio, y + 44) if izquierda else (110 + medio, y + ch - 80), nombre, fuente(34, 800),
                  c["fondo"], c["texto"], pad=(26, 12), centro=True)
     texto_bloque(d, (60, 1575), subtitulo, fuente(46, 700), sol, 960, 1.2, centrado=True)
     return im.convert("RGB")
