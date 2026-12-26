@@ -1,0 +1,9 @@
+producto: hoyo-de-putt-con-rampa-y-flecha
+musica: sneaky-snitch
+cielo: dia
+escenas:
+  - {carpi: true, dice: "Mi alfombra tenía de todo. Menos un hoyo."}
+  - {foto: uso-1.jpg, de: [0.45, 0.52, 1.0], a: [0.5, 0.52, 1.18], dice: "Apoyás este, seguís la flecha, y pateás. La pelota sube la rampa, y adentro."}
+  - {foto: uso-3.jpg, de: [0.55, 0.5, 1.2], a: [0.5, 0.52, 1.0], sigue: true, dice: "Va en la alfombra, en el patio, o en el pasto sintético."}
+  - {carpi: true, dice: "Y cuando no entra, la culpa es de la alfombra. Está torcida. Lo sabe toda mi familia."}
+  - {cierre: "Hoyo con rampa", baja: "Elegí tu color", png: amarillo.png, dice: "Pedilo por mensaje."}

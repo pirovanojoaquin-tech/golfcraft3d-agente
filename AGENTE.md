@@ -1063,6 +1063,15 @@ Al menos 1 de las 3 historias del día tiene que ser de producto.
 > los reels según los créditos del mes (`contenido/creditos.json`): mejor menos reels y todos con Carpi
 > hablando que muchos sin él. Cuando el dueño active la prueba de Higgsfield, priorizá ahí estos reels.
 
+> **Reel de Carpi sin créditos de video (26/12/2026): `agente/reel_carpi.py`.** Carpi habla y se mueve dibujado cuadro
+> por cuadro sobre las fotos en uso del producto (motor en `herramientas/reel-carpi/`). Lo único que gasta es la voz
+> (unos 250 créditos por reel). Un guion por reel en `contenido/reels-carpi/<fecha>.yaml` (formato en el encabezado del
+> módulo): revisalo con `--hoja DIR` y armalo con `--salida X.mp4`. Sin voz sale un borrador: **no se publica**.
+> Con OK del dueño para los créditos, grabá un mp3 por escena (voz "Carpi - GolfCraft3D", `eleven_v4`) en
+> `contenido/reels-carpi/voz/<fecha>/1.mp3…`; tiempos, subtítulos y boca salen solos del audio. Miralo entero, mandáselo
+> al dueño y, con su aprobación, va a `contenido/media/<fecha>/reel.mp4` y al calendario como los demás de Carpi
+> (`mascota: carpi`, `voz: true`). Cambiá música, fondo y chiste en cada uno.
+
 El dueño quiere el producto **en situación de uso**, no girando sobre su eje, y **un reel cada día y medio**
 (4-5 por semana) para ponerle plata a la publicidad. Cada reel (15-25 s, vertical) cuenta problema → solución:
 

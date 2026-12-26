@@ -1,0 +1,9 @@
+producto: hoyo-de-putt-con-banderin
+musica: bossa-antigua
+cielo: dia
+escenas:
+  - {carpi: true, dice: "Puse un green en el living. Nadie dijo que no. Porque no pregunté."}
+  - {foto: uso-1.jpg, de: [0.45, 0.6, 1.0], a: [0.45, 0.58, 1.15], dice: "Rampa, copa y banderín, todo en una pieza. Lo apoyás, y ya estás jugando."}
+  - {foto: uso-2.jpg, de: [0.5, 0.5, 1.12], a: [0.5, 0.52, 1.0], sigue: true, dice: "Uno más, y voy a comer."}
+  - {carpi: true, dice: "Eso lo dije el martes."}
+  - {cierre: "Hoyo con banderín", baja: "Elegí tu color", png: amarillo.png, dice: "Pedilo por mensaje."}

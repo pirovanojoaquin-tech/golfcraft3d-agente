@@ -1,0 +1,9 @@
+producto: contador-de-golpes-de-bolsillo
+musica: local-forecast
+cielo: tarde
+escenas:
+  - {carpi: true, dice: "En el siete hice cinco. Mis amigos dicen que fueron ocho."}
+  - {foto: uso-1.jpg, de: [0.55, 0.5, 1.0], a: [0.55, 0.5, 1.18], dice: "Así que ahora llevo este. Una rueda cuenta los golpes del hoyo, y la otra, el total."}
+  - {foto: uso-3.jpg, de: [0.5, 0.45, 1.15], a: [0.5, 0.48, 1.0], sigue: true, dice: "Las girás con el pulgar, y al bolsillo."}
+  - {carpi: true, dice: "Y se terminó la discusión. Eran nueve."}
+  - {cierre: "Contador de golpes", baja: "Armalo a tu gusto", png: azul.png, dice: "Pedilo por mensaje."}

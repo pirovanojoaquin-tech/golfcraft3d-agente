@@ -1,0 +1,9 @@
+producto: cartel-golf
+musica: lobby-time
+lugar: fondos/madera-oscura.jpg
+escenas:
+  - {carpi: true, dice: "En casa hay una pared con las fotos de la familia. Y otra, con lo importante."}
+  - {foto: uso-3.jpg, de: [0.5, 0.55, 1.0], a: [0.5, 0.55, 1.12], dice: "Cartel de golf, en dos colores y con relieve."}
+  - {foto: uso-2.jpg, de: [0.5, 0.52, 1.12], a: [0.5, 0.52, 1.0], sigue: true, dice: "Parado en la repisa, o colgado en el quincho."}
+  - {carpi: true, dice: "Me preguntaron si pensaba dejarlo ahí para siempre. No, les dije. Falta el del baño."}
+  - {cierre: "Cartel GOLF", baja: "Elegí tu color", png: detalle.png, dice: "Pedilo por mensaje."}

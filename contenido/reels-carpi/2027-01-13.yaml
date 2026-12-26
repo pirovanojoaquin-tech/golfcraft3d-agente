@@ -1,0 +1,9 @@
+producto: rampa-de-velocidad-para-putt
+musica: fluffing-a-duck
+cielo: tarde
+escenas:
+  - {carpi: true, dice: "Yo tengo dos putts. El que queda corto, y el que cruza la calle."}
+  - {foto: uso-2.jpg, de: [0.5, 0.5, 1.0], a: [0.45, 0.48, 1.18], dice: "Esta rampa te enseña el del medio. La pelota sube, y se tiene que quedar en el cuenco."}
+  - {foto: uso-3.jpg, de: [0.5, 0.5, 1.0], a: [0.55, 0.48, 1.05], sigue: true, dice: "Si vuelve, te faltó. Si se pasa, te sobró."}
+  - {carpi: true, dice: "El primer día la mandé a la cocina. Ayer, a la heladera. Es otro control."}
+  - {cierre: "Rampa de velocidad", baja: "Elegí tu color", png: rojo.png, dice: "Pedila por mensaje."}

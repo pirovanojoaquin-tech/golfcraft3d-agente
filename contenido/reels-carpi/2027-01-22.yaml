@@ -1,0 +1,9 @@
+producto: guia-de-salida-para-putt
+musica: carefree
+lugar: fondos/green-bajo.jpg
+escenas:
+  - {carpi: true, dice: "Todos mis putts salen derechos. Eso le digo a la gente."}
+  - {foto: uso-3.jpg, de: [0.55, 0.55, 1.0], a: [0.52, 0.55, 1.2], dice: "Con esta guía, la pelota tiene que salir por el canal, sin tocar los costados."}
+  - {foto: uso-1.jpg, de: [0.5, 0.52, 1.2], a: [0.48, 0.52, 1.0], sigue: true, dice: "Si la empujás torcida, toca el riel, y te enterás."}
+  - {carpi: true, dice: "Yo me enteré. Once veces. Antes del café."}
+  - {cierre: "Guía de salida", baja: "Armala a tu gusto", png: amarillo.png, dice: "Pedila por mensaje."}
