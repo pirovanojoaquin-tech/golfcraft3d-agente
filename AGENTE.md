@@ -462,6 +462,8 @@ Cuando el dueño pide el archivo para imprimir un pedido:
      web no la muestra y `planificar.py` no la usa. No se edita el sello a mano: se rehace la foto.
    - Para ver qué falta: `python -m agente.control_fotos`. Para rehacer: workflow `tomas.yml` (o local con el Blender
      oficial 4.2.3 y `BLENDER_OIDN=1`). Si un arreglo obliga a rehacer todo, subí `MOTOR`.
+   - **En la sesión, siempre con ese Blender en el PATH** (26/12/2026): el de Ubuntu no trae quitarruido y tarda unos 7 min por
+     foto contra 1. Sirve también para `agente.renders` (fondo blanco). Bajalo de download.blender.org (ver `tomas.yml`) y controlá el sha256.
    - **Modelos de terceros armados por nosotros (Colección 40):** compará siempre con la foto real del dueño
      (`python -m agente.control_fotos --comparar <slug> <foto> <salida.jpg>`): piezas en su lugar, medidas, colores.
      Recién ahí se anota `fotos_aprobadas: 'AAAA-MM-DD'` en `info.yaml`; sin eso no sale en la web.
