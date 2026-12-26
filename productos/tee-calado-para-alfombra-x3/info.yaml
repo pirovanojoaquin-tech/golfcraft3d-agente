@@ -120,14 +120,10 @@ tomas:
       - 0
       - 0
       - 44.1
-    - tipo: putter
-      talon:
-      - -150
-      - -25
-      - 0
-      direccion:
-      - 1
-      - 0.15
+    - tipo: pelota
+      pos:
+      - -95
+      - 70
     fstop: 5
     encuadre_mm:
     - 0

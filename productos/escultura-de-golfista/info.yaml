@@ -178,17 +178,10 @@ tomas:
     madera_mm: 1500
     props: []
     fstop: 5
-    encuadre_mm:
-    - 0
-    - 0
-    - 95
-    - 120
-    - 100
-    - 75
   color: gris
   angulo: 15
-  giro: 70
-  margen: 1.05
+  giro: 15
+  margen: 1.15
 - nombre: colores
   escena: real
   params:
