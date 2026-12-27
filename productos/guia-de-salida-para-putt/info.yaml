@@ -1,7 +1,7 @@
 nombre: Guía de salida para putt ajustable
-descripcion: 'Placa de 25 × 21 cm con un riel en U y 4 perillas: la bola tiene que salir por el canal. Si sale
-  torcida, toca una perilla y te enterás. Se apoya sobre la alfombra o el green de práctica. Diseño de un autor independiente,
-  con su permiso.'
+descripcion: 'Placa de 25 × 21 cm con un riel en U y 4 perillas: la bola tiene que
+  salir por el canal. Si sale torcida, toca una perilla y te enterás. Se apoya sobre
+  la alfombra o el green de práctica. Diseño de un autor independiente, con su permiso.'
 personalizable: Color de la placa a elección; riel y perillas en negro
 precio: 16100
 gramos: 121.3
@@ -18,7 +18,8 @@ diseno: guia-de-salida-para-putt
 autor: PENDIENTE
 autor_original: PENDIENTE
 titulo_original: PENDIENTE
-licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026; autor y comprobante pendientes)
+licencia: Permiso del autor para vender impresiones (informado por el dueño el 21/12/2026;
+  autor y comprobante pendientes)
 mencion: Diseño de un autor independiente, con su permiso.
 sin_3d: true
 printables_id: null
@@ -28,75 +29,80 @@ piezas:
 - archivo: placa.stl
   ruta: disenos/guia-de-salida-para-putt/modelo-privado/vista.stl
   gramos: 81.6
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 14 - Guía de salida para putt/04
-    - Placa.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 14 - Guía de salida para putt/04 - Placa.stl
 - archivo: guia.stl
   ruta: disenos/guia-de-salida-para-putt/modelo-privado/guia-vista.stl
   gramos: 21.5
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 14 - Guía de salida para putt/02
-    - Guía.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 14 - Guía de salida para putt/02 - Guía.stl
   color: negro
 - archivo: perillas.stl
   ruta: disenos/guia-de-salida-para-putt/modelo-privado/perillas-vista.stl
   gramos: 6.4
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 14 - Guía de salida para putt/01
-    - Perilla grande A.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 14 - Guía de salida para putt/01 - Perilla grande A.stl
   color: negro
 - archivo: perilla-grande-b.stl
   ruta: disenos/guia-de-salida-para-putt/modelo-privado/perilla-grande-b.stl
   gramos: 6.4
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 14 - Guía de salida para putt/03
-    - Perilla grande B.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 14 - Guía de salida para putt/03 - Perilla grande B.stl
 - archivo: perilla-chica-a.stl
   ruta: disenos/guia-de-salida-para-putt/modelo-privado/perilla-chica-a.stl
   gramos: 2.5
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 14 - Guía de salida para putt/05
-    - Perilla chica A.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 14 - Guía de salida para putt/05 - Perilla chica A.stl
 - archivo: perilla-chica-b.stl
   ruta: disenos/guia-de-salida-para-putt/modelo-privado/perilla-chica-b.stl
   gramos: 2.5
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 14 - Guía de salida para putt/06
-    - Perilla chica B.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 14 - Guía de salida para putt/06 - Perilla chica B.stl
 - archivo: separador-a.stl
   ruta: disenos/guia-de-salida-para-putt/modelo-privado/separador-a.stl
   gramos: 0.1
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 14 - Guía de salida para putt/07
-    - Separador A.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 14 - Guía de salida para putt/07 - Separador A.stl
 - archivo: separador-b.stl
   ruta: disenos/guia-de-salida-para-putt/modelo-privado/separador-b.stl
   gramos: 0.1
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 14 - Guía de salida para putt/08
-    - Separador B.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 14 - Guía de salida para putt/08 - Separador B.stl
 - archivo: separador-c.stl
   ruta: disenos/guia-de-salida-para-putt/modelo-privado/separador-c.stl
   gramos: 0.1
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 14 - Guía de salida para putt/09
-    - Separador C.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 14 - Guía de salida para putt/09 - Separador C.stl
 - archivo: separador-d.stl
   ruta: disenos/guia-de-salida-para-putt/modelo-privado/separador-d.stl
   gramos: 0.1
-  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip > 14 - Guía de salida para putt/10
-    - Separador D.stl
+  origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
+    > 14 - Guía de salida para putt/10 - Separador D.stl
 modelo_vista: disenos/guia-de-salida-para-putt/modelo-privado/vista.stl
-piezas_nota: vista.stl = placa; guia-vista.stl = riel y separadores en su lugar (los agujeros del riel coinciden con
-  los de la placa); perillas-vista.stl = las 4 perillas en los agujeros de afuera. Corregido el 27/12/2026, el riel va con la canaleta para arriba. Ojo, las perillas tienen rosca y el ZIP no trae tornillos; confirmar con una impresión de prueba. Los gramos
-  son de las 10 piezas tal como se imprimen.
+piezas_nota: vista.stl = placa; guia-vista.stl = riel y separadores en su lugar (los
+  agujeros del riel coinciden con los de la placa); perillas-vista.stl = las 4 perillas
+  en los agujeros de afuera. Corregido el 27/12/2026, el riel va con la canaleta para
+  arriba. Ojo, las perillas tienen rosca y el ZIP no trae tornillos; confirmar con
+  una impresión de prueba. Los gramos son de las 10 piezas tal como se imprimen.
 armado: '10 piezas: placa, riel en U, 4 perillas (2 grandes y 2 chicas) y 4 separadores.'
 escala: null
 reel: false
 ml_titulo: Entrenador Putt Golf Guia Linea De Salida Placa Riel Ajustable
-problema: La bola sale torcida en los putts cortos y no te das cuenta si es la cara del putter o el recorrido.
+problema: La bola sale torcida en los putts cortos y no te das cuenta si es la cara
+  del putter o el recorrido.
 palabra: LÍNEA
 categoria: entrenamiento
 ficha:
-  que_es: Una placa de práctica de putt con un riel en U que marca la línea de salida de la bola.
-  para_que_sirve: 'Entrenar la salida derecha de la bola en los putts: si sale torcida, la bola toca una perilla.
-    Para el que practica putt en casa o en el green de práctica.'
+  que_es: Una placa de práctica de putt con un riel en U que marca la línea de salida
+    de la bola.
+  para_que_sirve: 'Entrenar la salida derecha de la bola en los putts: si sale torcida,
+    la bola toca una perilla. Para el que practica putt en casa o en el green de práctica.'
   como_se_usa:
   - Se apoya la placa sobre la alfombra o el green, apuntando al hoyo.
   - Se pone la bola al principio del riel.
   - 'Se pega el putt: la bola tiene que salir por el canal sin tocar las perillas.'
-  donde_y_cuando: En la alfombra de putt de casa o el green de práctica, antes de jugar.
+  donde_y_cuando: En la alfombra de putt de casa o el green de práctica, antes de
+    jugar.
   escenas:
   - Sobre la alfombra de putt con la bola al principio del riel y el putter detrás.
   - De cerca, la bola en el canal entre las perillas.
@@ -108,8 +114,8 @@ ficha:
   uso_dificil_en_foto_motivo: Con la bola en el canal y el putter atrás se entiende.
   publico: Golfista que entrena putt.
   ocasion: Todo el año; Día del Padre.
-  colores_motivo: 'Blanco primero: sobre la alfombra verde se ve y el riel negro marca la línea; gris como en el post
-    del dueño.'
+  colores_motivo: 'Blanco primero: sobre la alfombra verde se ve y el riel negro marca
+    la línea; gris como en el post del dueño.'
 uso_dificil_en_foto: false
 combinaciones:
 - nombre: Clásico
@@ -138,7 +144,7 @@ giro_dir: productos/guia-de-salida-para-putt/fotos/giro
 medidas_mm:
   largo: 253
   ancho: 210
-  alto: 31
+  alto: 24
 colores_png:
 - blanco
 - gris
@@ -398,7 +404,7 @@ tomas:
   - nombre: Azul y blanco
     cuerpo: azul
     parte: blanco
-ml_categoria: MLA1358  # Deportes y Fitness > Otros (Golf > Otros no tiene Mercado Envíos)
+ml_categoria: MLA1358
 fotos_aprobadas: '2026-12-22'
 evaluacion:
   compra: 6
@@ -407,7 +413,9 @@ evaluacion:
   innovador: 7
   publico: 6
   regalo: 6
-  porque: "Entrenador serio y ajustable; más para el que ya practica."
+  porque: Entrenador serio y ajustable; más para el que ya practica.
   fecha: 2026-12-23
-en_preparacion: true   # oculto en la web mientras está en pausa
-pausa_motivo: "En pausa (27/12/2026, OK del dueño): las perillas tienen rosca y el archivo del autor no trae tornillos. Vuelve a la venta cuando una prueba impresa se arme bien (sacar en_preparacion y reactivar en Mercado Libre)."
+en_preparacion: true
+pausa_motivo: 'En pausa (27/12/2026, OK del dueño): las perillas tienen rosca y el
+  archivo del autor no trae tornillos. Vuelve a la venta cuando una prueba impresa
+  se arme bien (sacar en_preparacion y reactivar en Mercado Libre).'
