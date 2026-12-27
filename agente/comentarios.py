@@ -197,6 +197,11 @@ def diagnostico():
     ig = Instagram(os.environ["IG_ACCESS_TOKEN"])
     try:
         medios = ig._req("GET", "me/media", fields="id,timestamp,comments_count", limit=60).get("data", [])
+        con_dato = sum("comments_count" in m for m in medios)
+        print(f"{con_dato} publicaciones traen la cantidad de comentarios")
+        if medios:   # se pregunta igual en una sin comentarios: si falta el permiso, acá salta el error
+            print("lectura directa:", {k: len(v) if isinstance(v, list) else "..." for k, v in
+                                       ig._req("GET", f"{medios[0]['id']}/comments", fields="id,timestamp").items()})
         dicen = sum(m.get("comments_count") or 0 for m in medios)
         leidos = [c for c, _ in comentarios(ig)]
         print(f"{len(medios)} publicaciones, {dicen} comentarios según Instagram, {len(leidos)} leídos, "
