@@ -4094,7 +4094,7 @@
       "contenido/media/2026-12-27/reel.mp4"
     ],
     "caption": "¿Un hoyo de golf en tu pileta? 🏌️\n\nEste verano no me alcanza con la cancha... así que puse un hoyo en la pileta. Es un flotador de cloro: le ponés la pastilla, le enroscás la bandera, y va clorando de a poco mientras flota. El swing se hace con calma.\n\nHoyo flotante con bandera para la pileta · Diseño original de thelightspd, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf",
-    "estado": "pendiente",
+    "estado": "publicado",
     "mascota": "carpi",
     "fuente": "higgsfield",
     "ambiente": "verano-pileta",
@@ -4106,7 +4106,9 @@
       "ritmo": "rapido"
     },
     "musica": "monkeys-spinning-monkeys",
-    "voz": true
+    "voz": true,
+    "ig_media_id": "18124595861591563",
+    "publicado_en": "2026-12-27T19:15:12-03:00"
   },
   {
     "id": "2026-12-27-historia-3",
