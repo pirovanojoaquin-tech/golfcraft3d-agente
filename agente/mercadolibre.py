@@ -2000,7 +2000,7 @@ def main():
     elif a.cmd == "diagnostico":
         diagnostico()
     elif a.cmd in ("pendientes", "aprobaciones", "revisar", "titulos", "reporte", "calidad", "mejorar_calidad",
-                   "mayoristas_todos", "moderaciones", "probar_categorias", "envios", "preguntas", "cobros", "categorias_envio", "envio_propio", "comisiones", "recalcular_comisiones", "avisos", "notificaciones"):
+                   "mayoristas_todos", "moderaciones", "por_corregir", "probar_categorias", "envios", "preguntas", "cobros", "categorias_envio", "envio_propio", "comisiones", "recalcular_comisiones", "avisos", "notificaciones"):
         globals()[a.cmd]()
     elif a.cmd == "entrada" and a.slug == "todos":
         for slug in [s for s, p in cargar()["productos"].items() if p.get("estado") == "publicado"]:
