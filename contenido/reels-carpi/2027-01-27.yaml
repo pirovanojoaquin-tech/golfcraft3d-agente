@@ -1,0 +1,11 @@
+producto: hoyo-de-putt-con-aro
+modelo: {piezas: [vista, copa-vista], colores: [[negro, blanco], [rojo, blanco], [azul, amarillo], [amarillo, negro], [blanco, rojo]]}
+musica: life-of-riley
+tema: noche
+rincon: fondos/living-arbol-piso-madera.jpg
+escenas:
+  - {escena: hoyo-aro.gancho, pantalla: partida, dice: "Yo practicaba el putt con la *taza* del *desayuno*. Tuve que dejar el *café*."}
+  - {escena: hoyo-aro.uso, pantalla: entera, dice: "Este *aro* tiene *rampa* en toda la *vuelta*. Le pateás desde *cualquier* lado, y entra."}
+  - {pantalla: entera, dice: "Y cuando terminás, va abajo del *sillón*. Con mis *medias*."}
+  - {escena: comunes.chiste, pantalla: carpi, dice: "Volví a tomar *café*. Las *medias*, todavía no las *encontré*.", chapas: [{x: "Recuperado", chico: "El café", en: "café"}, {x: "Perdidas", chico: "Las medias", en: medias, or: true}]}
+  - {escena: comunes.cierre, pantalla: partida, dice: "Pedilo por *mensaje*.", titulo: "Hoyo de putt con aro", baja: "Elegí tu color", tam: 5.6, giro: 0.6, inclina: 0}

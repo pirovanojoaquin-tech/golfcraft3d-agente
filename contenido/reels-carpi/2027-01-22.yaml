@@ -1,11 +1,13 @@
-producto: guia-de-salida-para-putt
-modelo: {piezas: [vista, guia-vista, perillas-liviana], giro: 90, colores: [[blanco, negro, negro], [amarillo, negro, negro], [negro, amarillo, amarillo], [rojo, blanco, blanco]]}
+# 22/1: entrenador de línea de putt (la guía de salida quedó en pausa; su guion está en guia-de-salida-en-pausa.yaml)
+producto: entrenador-de-linea-de-putt
+modelo: {piezas: ["../cuerpo", "../acento", "../topes-vista"], colores: [[azul, blanco, amarillo], [negro, blanco, amarillo], [blanco, rojo, rojo], [rojo, blanco, amarillo]]}
 musica: carefree
-tema: grafito
-rincon: fondos/azulejos-azules.jpg
+tema: terracota
+rincon: fondos/alfombra-putt-putter.jpg
 escenas:
-  - {escena: guia-salida.gancho, pantalla: partida, dice: "Todos mis *putts* salen *derechos*. Eso le digo a la gente."}
-  - {escena: guia-salida.uso, pantalla: entera, dice: "Con esta *guía*, la pelota tiene que salir por el *canal*, sin tocar los *costados*."}
-  - {pantalla: entera, dice: "Si la empujás *torcida*, toca la *perilla*, y te *enterás*."}
-  - {escena: comunes.chiste, pantalla: carpi, dice: "Yo me enteré. *Once* veces. Antes del *café*.", chapas: [{x: "×11", chico: "¡Tac!", en: once}, {x: "Frío", chico: "El café", en: "café", or: true}]}
-  - {escena: comunes.cierre, pantalla: partida, dice: "Pedila por *mensaje*.", titulo: "Guía de salida", baja: "Armala a tu gusto", tam: 6, giro: 0.7}
+  - {escena: entrenador-linea.gancho, pantalla: partida, dice: "Mi *putt* salió *perfecto*. Lo que pasa es que el *hoyo* se *corrió*."}
+  - {escena: entrenador-linea.uso, pantalla: entera, dice: "Ponés la *placa*, la bola en el *aro*, y la *pateás* entre los dos *topes*."}
+  - {pantalla: entera, dice: "Si *toca* uno, salió *torcida*. No fue el hoyo."}
+  - {pantalla: entera, dice: "¿Pasa limpia? Vas al *nivel* *tres*, que es más *angosto*."}
+  - {escena: comunes.chiste, pantalla: carpi, dice: "Yo ya voy por la tercera. *Excusa*, digo. El nivel es el *uno*.", chapas: [{x: "La tercera", chico: "Excusa", en: excusa}, {x: "Nivel 1", chico: "Yo", en: uno, or: true}]}
+  - {escena: comunes.cierre, pantalla: partida, dice: "Pedilo por *mensaje*.", titulo: "Entrenador de putt", baja: "Tres niveles", tam: 7, giro: 0.7}
