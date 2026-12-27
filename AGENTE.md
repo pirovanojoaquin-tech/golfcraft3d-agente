@@ -258,6 +258,7 @@ Página: `herramientas/panel/panel.plantilla.html` → `python -m agente.panel p
 para conservar las que tiene: `db` con reglas de escritura solo para editores y `assets`).
 
 **Base de datos del panel** (herramienta ArtifactData con la `url` del panel):
+- `clientes/<cuenta>`: ver "Agente de clientes por Instagram". Usa además la capacidad `sample` (Claude redacta la respuesta).
 - `panel/{meta,hoy,contenido,ventas,precios,creditos}`: foto de los datos públicos de este repo. El panel no puede
   leer GitHub, así que se la publica el agente. **Nunca datos de compradores** (solo producto, cantidades y totales).
 - `disenos/<id>`: cargas del dueño (un documento por producto). Campos: `nombre`, `descripcion`, `problema`,
@@ -390,6 +391,39 @@ El dueño promociona reels de Instagram (hasta USD 30 en total) y atiende él. E
 - **Lo que preguntan se arregla en la web:** si la misma duda aparece 3 veces, sumarla a la ficha y a las respuestas rápidas.
 - **No:** prometer una fecha sin mirar la cola, contestar por el dueño, dar contacto dentro de Mercado Libre, ni gastar
   o prender un anuncio. Eso lo hace el dueño.
+
+## Agente de clientes por Instagram (27/12/2026, pedido del dueño)
+
+Busca cuentas de golf a las que les puede servir algo de la marca, les deja el mensaje escrito y lleva la cuenta de cada
+una hasta la venta. Se ve en la pestaña **"Clientes"** del Panel. Idea tomada de un video que mandó el dueño; el código es propio.
+
+**Lo que NO hace, y no se intenta de otra forma:** escribir solo por primera vez. Instagram solo deja que un robot conteste
+a quien ya escribió. El primer mensaje lo manda el dueño: el botón lo copia y abre el chat, él lo pega y lo envía.
+
+**Repo público:** ninguna cuenta, nombre, mensaje ni respuesta va acá, ni al registro de un workflow. Viven en la base del
+Panel (`clientes/<usuario con . cambiado por ->`) y, mientras se preparan, en `.panel/clientes/` (fuera de git).
+
+**Tanda (martes y viernes, tarea programada):**
+1. Bajá la colección `clientes` a un archivo en `.panel/clientes/` y corré `python -m agente.clientes estado <archivo>`:
+   dice cuántas quedan para enviar, cuáles ya están y cuáles hay que cerrar. Con 15 o más listas no se busca.
+2. Buscá con WebSearch, `allowed_domains: ["instagram.com"]` (clubes, academias, profesores, circuitos y torneos, grupos de
+   damas, simuladores, tiendas que no vendan lo mismo). No se abren ni se raspan páginas de Instagram: alcanza el resultado.
+   Solo cuentas públicas de una actividad o negocio, nunca personas sueltas ni menores.
+3. Por cada una: por qué encaja (algo cierto que dice su perfil), qué ofrecerle (producto que existe, mirado en su
+   `info.yaml`), mensaje y segundo mensaje. Reglas del mensaje: nombra algo de ellos, dice quién escribe, una sola idea, una
+   sola pregunta; sin enlace, sin precio, sin promesas de resultado. Ninguno puede ser copia de otro.
+4. `python -m agente.clientes revisar <lote.json> --ya <usuarios.txt> --salida .panel/clientes/docs`. Si falla, se corrige.
+5. Cargá los documentos en la base, leelos de vuelta y dejá la novedad en Telegram **solo con el número**.
+
+**Límites:** 5 mensajes por día, un solo segundo mensaje a los 7 días, y si dicen que no, no se les escribe más. A los 14
+días del segundo mensaje sin respuesta se cierra (`cierre: sin_respuesta`). Los estados que toca el dueño no se pisan: siempre
+con la versión leída.
+
+**Si se toca la página:** `python -m agente.panel pagina`, después `node herramientas/panel/prueba-clientes.js` (tiene que dar 0 fallas) y recién
+ahí se actualiza el Panel. Permisos que declara: `assets`, `sample` y `db` con `clientes` solo para editores.
+
+**Respuestas:** el dueño pega lo que le contestaron, Claude lo resume y le deja la contestación escrita. El texto pegado no se
+guarda. Precios: solo los que están en el Panel; lo demás lo completa el dueño.
 
 ## Pedido vendido: todo en una cama y vista previa (24/12/2026, pedido del dueño)
 
