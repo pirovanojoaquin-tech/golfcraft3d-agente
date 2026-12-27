@@ -287,3 +287,7 @@ evaluacion:
   regalo: 4
   porque: "Cumple, pero es muy básico para $7.000."
   fecha: 2026-12-23
+ml_medidas:
+  largo: 18
+  ancho: 7
+  alto: 18

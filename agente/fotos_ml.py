@@ -95,7 +95,8 @@ def flecha(d, a, b, texto, lado):
 
 
 def medidas(arriba, frente, m):
-    """Vista de arriba (largo x ancho) y de frente (alto) con cotas."""
+    """Vista de arriba (largo x ancho) y de frente (alto) con cotas. `ml_medidas` en info.yaml: las cotas tal como está
+    parado el modelo en estas dos vistas (el marcador de bola está de canto: ancho 7, alto 18)."""
     im = lienzo()
     d = ImageDraw.Draw(im)
     d.text((TAM / 2, 70), "Medidas", font=fuente(56, 800), fill=VERDE, anchor="mm")
@@ -180,12 +181,14 @@ def generar(slug, pack=1, carpeta_salida="ml", color=None):
     lista = info.get("colores_png") or [principal]
     # La portada tiene que decir sola qué es el producto: ML frenó el tee calado (27/12/2026) porque mostraba tres conos
     # sueltos. `ml_portada_pelota` = con la pelota puesta; `ml_portada: detalle` = otra vista de fotos/png (el contador, con
-    # el número a la vista). Solo existen en el color principal de hoy.
+    # el número a la vista). Solo existen en un color: `ml_color` (el del aviso) o el principal de hoy.
     elegida = "ml-portada" if info.get("ml_portada_pelota") else info.get("ml_portada")
-    if not elegida or not (png / f"{elegida}.png").exists() or principal != (info.get("colores") or [principal])[0]:
+    if not elegida or not (png / f"{elegida}.png").exists() or principal != (info.get("ml_color") or (info.get("colores") or [principal])[0]):
         elegida = principal
     rutas = [guardar(portada(png / f"{elegida}.png", pack), salida / "1-portada.jpg")]
-    en_uso = carpeta / "fotos" / "en-uso.jpg"
+    en_uso = carpeta / "fotos" / f"en-uso-{principal}.jpg"   # en el color del aviso, si hay (27/12/2026)
+    if not en_uso.exists():
+        en_uso = carpeta / "fotos" / "en-uso.jpg"
     if en_uso.exists():
         # la foto en uso va segunda: ML pide la portada con fondo blanco
         im = Image.open(en_uso).convert("RGB")
@@ -199,7 +202,8 @@ def generar(slug, pack=1, carpeta_salida="ml", color=None):
     for n, vista in enumerate(VISTAS, 2):
         rutas.append(guardar(portada(png / f"ml-{vista}.png"), salida / f"{n}-{vista}.jpg"))
     if info.get("medidas_mm") and len(info.get("piezas", [])) == 1 and not info.get("medidas_unidad"):
-        rutas.append(guardar(medidas(png / "ml-arriba.png", png / "ml-frente.png", info["medidas_mm"]),
+        rutas.append(guardar(medidas(png / "ml-arriba.png", png / "ml-frente.png",
+                                     info.get("ml_medidas") or info["medidas_mm"]),
                              salida / "6-medidas.jpg"))
     rutas.append(guardar(colores([(png / f"{c}.png", c) for c in lista]), salida / "7-colores.jpg"))
     variantes = {c: guardar(portada(png / f"{c}.png", pack), salida / f"color-{c}.jpg") for c in lista}

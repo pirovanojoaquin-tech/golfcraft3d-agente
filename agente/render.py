@@ -32,7 +32,7 @@ def args():
     ap.add_argument("--transparente", action="store_true",
                     help="PNG sin fondo (solo producto + sombra) para montar sobre fondos de marca")
     ap.add_argument("--pelota", action="store_true", help="agrega una pelota de golf a escala real al lado")
-    ap.add_argument("--pelota-en", help="agrega la pelota con el centro en x,y,z (mm del modelo). Para que la portada de "
+    ap.add_argument("--pelota-en", help="agrega la pelota con el centro en x,y,z (mm del modelo); varias, separadas con ;. Para que la portada de "
                     "fondo blanco muestre el uso, ej. la pelota apoyada arriba del tee")
     ap.add_argument("--acentos", default="",
                     help="piezas de otro color (AMS), 'ruta.stl|#hex;ruta2.stl|#hex': se suman al modelo principal")
@@ -337,9 +337,10 @@ def main():
     if a.pelota:
         visibles.append(pelota_de_golf(obj))
     if a.pelota_en:
-        x, y, z = (float(n) for n in a.pelota_en.split(","))
         cx, cy = ((min(p[i] for p in antes) + max(p[i] for p in antes)) / 2 for i in (0, 1))
-        visibles.append(pelota_de_golf(obj, tuple(n * obj["escala"] for n in (x - cx, y - cy, z - min(p.z for p in antes)))))
+        for una in a.pelota_en.split(";"):   # una o varias: x,y,z;x,y,z
+            x, y, z = (float(n) for n in una.split(","))
+            visibles.append(pelota_de_golf(obj, tuple(n * obj["escala"] for n in (x - cx, y - cy, z - min(p.z for p in antes)))))
     if a.escena:
         import json
         import os

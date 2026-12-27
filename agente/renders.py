@@ -13,6 +13,7 @@ y agrega `medidas_mm` (largo, ancho, alto) a productos/<slug>/info.yaml.
 import argparse
 import re
 import subprocess
+from pathlib import Path
 
 import yaml
 
@@ -84,11 +85,28 @@ def render(stl, destino, color, angulo, giro, muestras, pelota=False, pelota_en=
     if pelota:
         cmd.append("--pelota")
     if pelota_en:
-        cmd.append("--pelota-en=" + ",".join(map(str, pelota_en)))
+        varias = pelota_en if isinstance(pelota_en[0], (list, tuple)) else [pelota_en]
+        cmd.append("--pelota-en=" + ";".join(",".join(map(str, p)) for p in varias))
     destino.unlink(missing_ok=True)   # si falla, que se note: antes quedaba la imagen vieja como si fuera nueva
     r = subprocess.run(cmd, capture_output=True, text=True)
     if not destino.exists():
         raise RuntimeError(f"Falló el render {destino.name}: {r.stdout[-500:]}")
+
+
+def rotados(rutas, grados):
+    """Copias giradas (x, y, z en grados) de las piezas, juntas: conservan el lugar de una respecto de la otra."""
+    import math
+    import tempfile
+    import trimesh
+    from trimesh.transformations import euler_matrix
+    dir_ = Path(tempfile.mkdtemp())
+    salen = []
+    for k, ruta in enumerate(rutas):
+        m = trimesh.load(str(ruta), force="mesh")
+        m.apply_transform(euler_matrix(*(math.radians(g) for g in grados)))
+        salen.append(dir_ / f"{k}.stl")
+        m.export(salen[-1])
+    return salen
 
 
 def main():
@@ -114,14 +132,22 @@ def main():
     salida.mkdir(parents=True, exist_ok=True)
 
     principal = (info.get("colores") or ["verde"])[0]
+    # `ml_color` (27/12/2026): el aviso publicado declara otro color que el principal de hoy; las vistas de ML van en ese
+    de_ml = info.get("ml_color") or principal
+    stl_ml, acentos = stl, list(ACENTOS)
+    if info.get("ml_rotar"):   # producto de pared: en el modelo está acostado y en el aviso tiene que verse parado
+        stl_ml, *resto = rotados([stl, *(r for r, _ in ACENTOS)], info["ml_rotar"])
+        ACENTOS[:] = [(r, c) for r, (_, c) in zip(resto, acentos)]
     for vista, (ang, giro) in VISTAS_ML.items():
         # el render completo rehace también estas vistas: si cambió el modelo o el color, las viejas quedan mal
         if not a.solo_ml or not (salida / f"ml-{vista}.png").exists():
             # `giro_frente` (26/12/2026): el modelo está de canto; gira solo estas dos vistas, sin cambiar la luz del resto
             extra = (info.get("giro_frente") or 0) if vista in ("frente", "arriba") else 0
-            render(stl, salida / f"ml-{vista}.png", principal, ang, giro + extra, a.muestras)
+            render(stl_ml, salida / f"ml-{vista}.png", de_ml, ang, giro + extra, a.muestras)
     if info.get("ml_portada_pelota"):
-        render(stl, salida / "ml-portada.png", principal, 18, 35, a.muestras, pelota_en=info["ml_portada_pelota"])
+        ang, giro = info.get("ml_portada_vista") or (18, 35)
+        render(stl_ml, salida / "ml-portada.png", de_ml, ang, giro, a.muestras, pelota_en=info["ml_portada_pelota"])
+    ACENTOS[:] = acentos
     if a.solo_ml and info.get("medidas_mm"):
         return
     colores = list(dict.fromkeys((info.get("colores") or []) + ORDEN_COLORES))[:6]
