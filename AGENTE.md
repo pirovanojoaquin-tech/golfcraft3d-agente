@@ -389,9 +389,10 @@ para conservar las que tiene: `db` con reglas de escritura solo para editores y 
    **Antes de cada tanda de `fotos`** corré `accion=categorias_envio` con esos productos: si ML no sugiere la categoría en la que
    están, primero se resuelve eso con el dueño (27/12/2026: se frenaron 4 avisos que estaban en Pelotas y Medidores Láser). Si solo cayó
    el pack chico: `ml_entrada: {ml_categoria, ml_envio}` en `info.yaml` y `accion=republicar_entrada`; el principal no se toca.
-   **Tanda 3 de fotos: suspendida (27/12/2026).** Para 9 de esos 10 productos la única categoría correcta es Golf > Otros
-   (MLA1347) y hoy están en MLA1358: primero se pasan de categoría (con OK) y recién después se tocan las fotos.
-   Ningún aviso de MLA1358 tiene Mercado Envíos, así que pasarlos a MLA1347 no les quita nada.
+   **27/12/2026:** 20 productos (24 avisos) pasaron de MLA1358 a Golf > Otros (MLA1347) con OK del dueño y siguieron activos: ninguno
+   tenía Mercado Envíos, así que no perdieron nada. Queda `hoyo-de-putt-con-aro` para después de entregar su venta. Varios juntos:
+   `accion=cambiar_categorias`, `producto="MLA1347 carpeta carpeta…"` (de a uno; corta si ML frena alguno). Antes, `ml_categoria` y
+   `ml_envio: a_convenir` en `info.yaml`. Fotos, tanda 3: recién si a los días siguen todos activos.
 4c. **Envío gratis a cargo del dueño = se suma al precio (dueño, 27/12/2026).** Desde `umbral_envio_gratis` ML obliga a
    dar envío gratis y lo paga el vendedor. El agente lo cotiza y lo suma solo al proponer (`envio_sumado` en el cálculo).
    En los ya publicados: `accion=envio_propio` muestra cuáles son y qué precio tendrían (solo lectura) y
