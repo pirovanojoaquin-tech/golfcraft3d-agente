@@ -1,6 +1,7 @@
 nombre: Soporte de alineación para launch monitor
-descripcion: 'Trípode con tornillos niveladores para el launch monitor Garmin Approach R10: lo deja nivelado y alineado con
-  el objetivo, con canal para una varilla de alineación. Accesorio compatible, no original de la marca.'
+descripcion: 'Trípode con tornillos niveladores para el launch monitor Garmin Approach
+  R10: lo deja nivelado y alineado con el objetivo, con canal para una varilla de
+  alineación. Accesorio compatible, no original de la marca.'
 personalizable: Color a elección (10 colores de PLA)
 precio: 8100
 gramos: 54.2
@@ -30,7 +31,7 @@ escala: null
 medidas_mm:
   largo: 186
   ancho: 165
-  alto: 18
+  alto: 43
 colores_png:
 - negro
 - rojo
@@ -67,7 +68,8 @@ combinaciones:
     cuerpo: rojo
     marcas: blanco
 ficha:
-  colores_motivo: 'Negro primero: combina con el launch monitor y la alfombra; rojo para verlo de lejos.'
+  colores_motivo: 'Negro primero: combina con el launch monitor y la alfombra; rojo
+    para verlo de lejos.'
 tomas:
 - nombre: uso-1
   escena: real

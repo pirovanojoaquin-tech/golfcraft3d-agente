@@ -66,6 +66,11 @@ noticias** del negocio (desde 17/12/2026, reemplaza la regla vieja "Telegram sol
 - Si algo falla y no lo podés resolver: `novedades.anotar("falla", ...)` (sale al instante por Telegram).
 - Registrá en la bóveda qué elegiste y por qué (Decisiones), como siempre.
 
+**Fotos de Mercado Libre, opciones de `info.yaml` (27/12/2026):** `ml_color` (vistas en el color del aviso), `ml_rotar`
+(productos de pared: parados), `ml_portada_vista` y `ml_portada_pelota` (portada en uso, con una o varias pelotas),
+`ml_medidas` (corrige largo/ancho/alto) y `fotos/en-uso-<color>.jpg` (foto en uso del color del aviso). La portada tiene que
+explicar el producto sola, con todas las piezas que incluye.
+
 ### Respuesta a quien comenta GOLF (27/12/2026, pedido del dueño)
 
 `agente/comentarios.py` (corre dentro de `mensajes.yml`, cada 15 min) le manda el catálogo por privado a quien comenta la
