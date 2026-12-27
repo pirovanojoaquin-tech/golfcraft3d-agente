@@ -652,12 +652,13 @@ def corregir_titulo(slug):
     p = cargar()["productos"][slug]
     nuevo = titulo(info_producto(slug), p["pack"])
     antes = api("GET", f"/items/{p['item_id']}").get("title")
-    for campo in ("family_name", "title"):  # en los "productos de usuario" el título sale de family_name
+    # en los "productos de usuario" el título sale de family_name, que tiene su propia ruta; /items lo rechaza
+    for ruta, campo in (("/family_name", "family_name"), ("", "family_name"), ("", "title")):
         try:
-            api("PUT", f"/items/{p['item_id']}", json={campo: nuevo})
+            api("PUT", f"/items/{p['item_id']}{ruta}", json={campo: nuevo})
             break
         except ErrorML as e:
-            print(f"{slug}: {campo} no se pudo ({e})")
+            print(f"{slug}: {ruta or '/items'} {campo} no se pudo ({e})")
     else:
         raise SystemExit(f"{slug}: ML no dejó cambiar el título")
     it = api("GET", f"/items/{p['item_id']}")
