@@ -4081,7 +4081,7 @@
     },
     "hoyo-flotante-con-bandera-para-pileta": {
       "codigo": 71,
-      "estado": "propuesto",
+      "estado": "publicado",
       "pack": 1,
       "categoria": "MLA435529",
       "categoria_nombre": "Jardin y Aire Libre > Piletas y Accesorios > Limpieza y Mantenimiento > Accesorios de Limpieza > Boyas Dosificadoras de Cloro",
@@ -4134,7 +4134,11 @@
       ],
       "referencia": null,
       "envio_estimado": [],
-      "fecha": "2026-12-27"
+      "fecha": "2026-12-27",
+      "sha_fotos": "7acda1492b3e1eb264632f45419ed85d4527a779",
+      "item_id": "MLA2445847927",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-2445847927-dosificador-flotante-cloro-pileta-green-golf-con-bandera-verde-_JM",
+      "status_ml": "paused"
     }
   },
   "avisados": {
