@@ -65,6 +65,17 @@ def con_cierre(caption, producto):
     return nuevo if len(nuevo) <= 2200 else caption
 
 
+def en_pausa(slug):
+    """Motivo por el que un producto no se vende hoy (info.yaml: descartado, o en_preparacion con pausa_motivo), o None."""
+    ruta = RAIZ / "productos" / (slug or "") / "info.yaml"
+    if not slug or not ruta.exists():
+        return None
+    info = yaml.safe_load(ruta.read_text(encoding="utf-8"))
+    if info.get("descartado"):
+        return "descartado"
+    return info["pausa_motivo"] if info.get("en_preparacion") and info.get("pausa_motivo") else None
+
+
 def publicar_item(ig, item, base):
     urls = [base + r for r in item["imagenes"]]
     if item["tipo"] == "CAROUSEL":
@@ -116,7 +127,12 @@ def main():
         if cola[0]["estado"] == "publicado":
             sys.exit(f"{args.id} ya está publicada")
     else:
-        cola = pendientes(items, ahora)
+        cola = []
+        for i in pendientes(items, ahora):
+            if motivo := en_pausa(i.get("producto")):
+                print(f"SALTEADO {i['id']}: {i['producto']} no está a la venta ({motivo})")
+            else:
+                cola.append(i)
 
     if not cola:
         print(f"Nada pendiente para {ahora:%Y-%m-%d %H:%M}.")
