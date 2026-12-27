@@ -468,6 +468,13 @@ def _marca_chica(im, x, y, color, ancho_logo=70, derecha=False):
     ancho = l.width + 16 + d.textlength(MARCA, font=f)
     if derecha:
         x = x - ancho
+    if _claro(color):  # sobre algo blanco (una pelota) el logo desaparecía (19/1): va con una placa oscura detrás
+        zona = [round(v) for v in (x - 18, y - 12, x + ancho + 22, y + l.height + 12)]
+        h = im.convert("L").crop(zona).histogram()
+        if sum(h[190:]) > 0.12 * sum(h):
+            placa = Image.new("RGBA", im.size, (0, 0, 0, 0))
+            ImageDraw.Draw(placa).rounded_rectangle(zona, (zona[3] - zona[1]) // 2, fill=(8, 40, 30, 200))
+            im.paste(Image.alpha_composite(im.convert("RGBA"), placa).convert(im.mode))
     im.alpha_composite(l, (round(x), round(y))) if im.mode == "RGBA" else im.paste(l, (round(x), round(y)), l)
     d.text((x + l.width + 16, y + l.height / 2), MARCA, font=f, fill=color, anchor="lm")
 
