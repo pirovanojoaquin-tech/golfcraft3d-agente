@@ -1,7 +1,7 @@
 /* Entrada: arma las estaciones del guion y dibuja cada cuadro. La cámara viaja de una a otra y la pelota une todo. */
 import * as T from "three";
 import { preparar, POSES } from "/carpi.js";
-import { R, W, H, $, nuevo, lim, mez, suave, sale, rebota, V, azar, E, fin, suena, rend, esc, cam, sol, contra, PASO, pelota, halo, estela, capa, panel, enPantalla, aros, imagen, FONDO, mezCam } from "./motor.js";
+import { R, W, H, $, nuevo, lim, mez, suave, sale, rebota, V, azar, E, fin, suena, rend, copia, esc, cam, sol, contra, PASO, pelota, halo, estela, capa, panel, enPantalla, aros, imagen, FONDO, mezCam } from "./motor.js";
 
 // ---------- qué estación toca en cada línea y cómo queda la pantalla (0 = animación entera, 1 = partida, 2 = Carpi solo)
 const estaciones = [], DE = [], MODO = E.map((e) => ({ entera: 0, partida: 1, carpi: 2 })[e.pantalla ?? "entera"]), CAMBIO = 0.55;
@@ -34,7 +34,7 @@ function pintarSub(t) { const i = grupos.findIndex((g, j) => t >= g[0].t - 0.04 
 // ---------- fondo
 const fx = $("fondo").getContext("2d"); function pintarFondo(t, cx) { const g = fx.createRadialGradient(270, cx / 2, 20, 270, cx / 2, 620); FONDO.forEach((c, i) => g.addColorStop(i / 2, c)); fx.fillStyle = g; fx.fillRect(0, 0, 540, 960); fx.fillStyle = "rgb(255 255 255/.022)"; for (let y = (t * 6) % 8; y < 960; y += 8) fx.fillRect(0, y, 540, 2); for (let i = 0; i < 46; i++) { const v = 6 + azar(i) * 16, y = 960 - ((azar(i + 9) * 960 + t * v) % 960), x = azar(i + 3) * 540 + Math.sin(t * 0.5 + i) * 9; fx.fillStyle = `rgb(255 220 120/${0.05 + azar(i + 5) * 0.2})`; fx.beginPath(); fx.arc(x, y, 0.8 + azar(i + 7) * 1.7, 0, 7); fx.fill(); } }
 
-const frente = $("frente"), fr = frente.getContext("2d"); // en la última estación la pelota pasa por delante de las tarjetas
+let cp; const frente = $("frente"), fr = frente.getContext("2d"); // en la última estación la pelota pasa por delante de las tarjetas
 window.dura = R.dura;
 function ponerCam(t) { const v = viaje(t), c = camara(v), al = Math.min(800, altoPanel(t)), cy = mez(850, 540, al / 800); cam.fov = c.f; cam.position.copy(c.p); cam.lookAt(c.m); cam.setViewOffset(W, H, 0, 960 - cy, W, H); cam.updateMatrixWorld(); cam.updateProjectionMatrix(); return { v, c, cy }; }
 window.cuadro = (t) => {
@@ -47,7 +47,7 @@ window.cuadro = (t) => {
   estaciones.forEach((e, i) => { const va = i === v.z || (v.k < 1 && i === v.x); e.g.visible = va; if (va) e.pinta(i === v.z ? v.tz : v.tx); });
   sol.target.position.copy(c.m); sol.position.copy(c.m).add(V(7, 17, 12)); contra.target.position.copy(c.m); contra.position.copy(c.m).add(V(-9, 5, -12)); esc.fog.near = c.p.distanceTo(c.m) + 8; esc.fog.far = esc.fog.near + 60;
   for (const a of aros) { if (a.v && t >= a.t && t <= a.t + 0.5) [a.x, a.y] = enPantalla(a.v); const u = (t - a.t) / 0.5; a.e.style.display = u < 0 || u > 1 ? "none" : ""; if (u >= 0 && u <= 1) { const d = sale(u) * a.tam; Object.assign(a.e.style, { left: a.x + "px", top: a.y + "px", width: d + "px", height: d + "px", opacity: 1 - u, borderWidth: 18 * (1 - u) + 2 + "px" }); } }
-  pintarFondo(t, cy); rend.render(esc, cam); frente.style.display = delante ? "" : "none"; $("mundo").style.visibility = delante ? "hidden" : ""; if (delante) { fr.clearRect(0, 0, W, H); fr.drawImage(rend.domElement, 0, 0); } pintarCarpi(t); pintarSub(t);
+  pintarFondo(t, cy); rend.render(esc, cam); frente.style.display = delante ? "" : "none"; $("mundo").style.visibility = delante ? "hidden" : ""; const x2 = delante ? fr : (cp ??= copia.getContext("2d")); x2.clearRect(0, 0, W, H); x2.drawImage(rend.domElement, 0, 0); pintarCarpi(t); pintarSub(t);
 };
 for (let i = 0; i < 2; i++) cuadro(0.1);
 

@@ -134,6 +134,19 @@ def mezclar(mudo, pista, efectos, musica, dura, salida, musica_db):
                    "160k", "-ar", "48000", "-movflags", "+faststart", salida])
 
 
+def huecos(video):
+    """Momentos en que algo desaparece de golpe y vuelve igual (cuadro mal dibujado). Devuelve [(segundo, cuadros)]."""
+    import numpy as np
+    crudo = subprocess.run(["ffmpeg", "-v", "error", "-i", str(video), "-vf", "scale=54:96", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True).stdout
+    a = np.frombuffer(crudo, np.uint8).reshape(-1, 96, 54, 3).astype(float)[:, :58]
+    salto = np.abs(np.diff(a, axis=0)).mean((1, 2, 3))
+    res = []
+    for n in range(1, 30):
+        vuelve = np.abs(a[n + 1:] - a[:-n - 1]).mean((1, 2, 3))
+        res += [(round((i + 1) / 30, 2), n) for i in range(len(vuelve)) if salto[i] > 6 and salto[i + n] > 6 and vuelve[i] < 0.6 * min(salto[i], salto[i + n])]
+    return res
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("guion")
@@ -172,6 +185,8 @@ def main():
         # sin voz, la música puede ir más arriba; con voz, siempre baja (decisión del dueño)
         mezclar(f"{tmp}/mudo.mp4", pista, f"{tmp}/efectos.wav", guion["musica"], r["dura"], a.salida, -27 if pista else -22)
     print(f"{nombre}: {a.salida}, {r['dura']:.1f} s, {'con voz' if pista else 'SIN VOZ (borrador)'}")
+    if h := huecos(a.salida):
+        print(f"{nombre}: OJO, mirar estos momentos, algo desaparece y vuelve (segundo, cuadros): {h}")
 
 
 if __name__ == "__main__":

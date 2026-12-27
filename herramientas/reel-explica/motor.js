@@ -18,7 +18,7 @@ export const sonidos = [], suena = (t, que, vol = 1) => sonidos.push({ t: +t.toF
 window.sonidos = sonidos;
 
 // ---------- mundo 3D
-export const rend = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); rend.setPixelRatio(1); rend.setSize(W, H); rend.localClippingEnabled = true; rend.shadowMap.enabled = true; rend.shadowMap.type = T.PCFSoftShadowMap; rend.toneMapping = T.NeutralToneMapping; rend.toneMappingExposure = 0.92; $("mundo").append(rend.domElement);
+export const rend = new T.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true }); rend.setPixelRatio(1); rend.setSize(W, H); rend.localClippingEnabled = true; rend.shadowMap.enabled = true; rend.shadowMap.type = T.PCFSoftShadowMap; rend.toneMapping = T.NeutralToneMapping; rend.toneMappingExposure = 0.92; export const copia = document.createElement("canvas"); copia.width = W; copia.height = H; $("mundo").append(copia); /* Chromium a veces no compone el lienzo 3D (hueco verde en el cierre, 27/12/2026): se muestra siempre esta copia */;
 export const esc = new T.Scene(), cam = new T.PerspectiveCamera(30, W / H, 0.1, 400); 
 /* ambiente de fondo: cambia de un reel a otro (tema en el guion) */
 const TEMAS = { verde: ["#0d6d4d", "#05432f", "#011f16", 0x7dffc9], noche: ["#1d4f8f", "#0c2a57", "#04102a", 0x7db8ff], terracota: ["#b4512c", "#6e2814", "#2b0c06", 0xffb27d], vino: ["#8d2447", "#4f1029", "#1e0410", 0xff8db1], petroleo: ["#137a86", "#094652", "#021d24", 0x7df2ff], grafito: ["#56606a", "#2a3138", "#0e1216", 0xcfe4ff] };
