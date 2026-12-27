@@ -1494,6 +1494,26 @@ def envios():
     print(f"con Mercado Envíos: {con}")
 
 
+def cobros():
+    """Solo lectura: cuándo se libera la plata de las ventas de los últimos 30 días. El registro es público: no imprime
+    montos, números de orden ni quién compró."""
+    desde = (datetime.now(ARG) - timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%S.000-03:00")
+    for o in api("GET", "/orders/search", params={"seller": cargar()["user_id"], "order.date_created.from": desde,
+                                                  "sort": "date_desc"}).get("results") or []:
+        titulo = " + ".join(it["item"]["title"][:40] for it in o.get("order_items", []))
+        print(f"VENTA {o['date_created'][:10]} {titulo} | orden={o.get('status')} etiquetas={[x for x in o.get('tags') or []]}")
+        for pago in o.get("payments") or []:
+            for base in ("https://api.mercadolibre.com/collections/", "https://api.mercadopago.com/v1/payments/"):
+                r = requests.get(f"{base}{pago['id']}", headers={"Authorization": f"Bearer {token()}"}, timeout=30)
+                if r.status_code < 400:
+                    d = r.json()
+                    d = d.get("collection", d)
+                    print(f"   COBRO {d.get('status')} acreditado={str(d.get('date_approved'))[:10]} "
+                          f"se_libera={str(d.get('money_release_date'))[:16]} liberacion={d.get('money_release_status')}")
+                    break
+                print(f"   {base.split('/')[2]}: {r.status_code}")
+
+
 def preguntas():
     """Solo lectura: en qué avisos preguntaron últimamente y cómo tienen el envío. No imprime el texto ni quién preguntó."""
     estado = cargar()
@@ -1732,7 +1752,7 @@ def probar_categorias():
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for c in ("pendientes", "aprobaciones", "revisar", "link", "diagnostico", "titulos", "reporte", "calidad", "mejorar_calidad", "mayoristas_todos", "moderaciones", "probar_categorias", "envios", "preguntas", "avisos", "notificaciones"):
+    for c in ("pendientes", "aprobaciones", "revisar", "link", "diagnostico", "titulos", "reporte", "calidad", "mejorar_calidad", "mayoristas_todos", "moderaciones", "probar_categorias", "envios", "preguntas", "cobros", "avisos", "notificaciones"):
         sub.add_parser(c)
     for c in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada", "fotos", "pausar", "sacar_retiro", "pedido_probar", "pedido_publicar", "pedido_corregir"):
         sub.add_parser(c).add_argument("slug")
@@ -1767,7 +1787,7 @@ def main():
     elif a.cmd == "diagnostico":
         diagnostico()
     elif a.cmd in ("pendientes", "aprobaciones", "revisar", "titulos", "reporte", "calidad", "mejorar_calidad",
-                   "mayoristas_todos", "moderaciones", "probar_categorias", "envios", "preguntas", "avisos", "notificaciones"):
+                   "mayoristas_todos", "moderaciones", "probar_categorias", "envios", "preguntas", "cobros", "avisos", "notificaciones"):
         globals()[a.cmd]()
     elif a.cmd == "entrada" and a.slug == "todos":
         for slug in [s for s, p in cargar()["productos"].items() if p.get("estado") == "publicado"]:
