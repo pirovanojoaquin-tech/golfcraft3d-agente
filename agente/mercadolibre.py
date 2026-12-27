@@ -1675,6 +1675,35 @@ def sumar_envio(slugs):
         raise SystemExit(f"Sin cambiar: {', '.join(fallas)}")
 
 
+def actualizar_precio(slug):
+    """Lleva a ML el precio de info.yaml (con el multiplicador y los descuentos de siempre) en el aviso principal y en el de
+    entrada de UN producto. Para cuando cambian los gramos o el precio. Siempre con OK del dueño."""
+    from . import precios
+    estado, info = cargar(), info_producto(slug)
+    p = estado["productos"][slug]
+    filas = calcular({**info, "ml_categoria": p["categoria"]}, api("GET", "/users/me")["id"])["filas"]
+    fallas = []
+    for aviso, item_id in ((p, p.get("item_id")), (p.get("entrada") or {}, (p.get("entrada") or {}).get("item_id"))):
+        if not item_id:
+            continue
+        fila = next(f for f in filas if f["pack"] == aviso["pack"])
+        antes = api("GET", f"/items/{item_id}")["price"]
+        try:
+            precios.subir_a_ml(item_id, fila["precio"])
+        except ErrorML as e:
+            print(f"{slug} x{aviso['pack']}: ML no aceptó el precio: {e}")
+        it = api("GET", f"/items/{item_id}")
+        print(f"PRECIO {slug} x{aviso['pack']} {item_id}: {plata(antes)} -> {plata(it['price'])} [{it.get('status')} {it.get('sub_status')}]")
+        if it["price"] != fila["precio"]:
+            fallas.append(f"x{aviso['pack']}")
+        elif aviso is not p:
+            aviso.update(precio=fila["precio"], ganancia=fila["ganancia"])
+    if fallas:
+        raise SystemExit(f"Sin cambiar: {', '.join(fallas)}")
+    p["calculo"] = filas
+    guardar(estado)
+
+
 def recalcular_comisiones():
     """Pone al día la comisión y la ganancia anotadas de cada producto. Solo cambia nuestros números: ningún precio en ML."""
     estado, vistas = cargar(), {}
@@ -2042,6 +2071,7 @@ def main():
     sub.add_parser("republicar").add_argument("slugs", nargs="+")
     sub.add_parser("activar_envios").add_argument("slugs", nargs="+")
     sub.add_parser("sumar_envio").add_argument("slugs", nargs="+")
+    sub.add_parser("actualizar_precio").add_argument("slug")
     ee = sub.add_parser("explicar_envio")
     ee.add_argument("slugs", nargs="+")
     ee.add_argument("--simular", action="store_true")
@@ -2100,6 +2130,8 @@ def main():
         cambiar_categoria(a.slug, a.nueva)
     elif a.cmd == "cotizar":
         cotizar(a.paquete, a.precio, a.cat)
+    elif a.cmd == "actualizar_precio":
+        actualizar_precio(a.slug)
     elif a.cmd == "sumar_envio":
         sumar_envio(a.slugs)
     elif a.cmd == "activar_envios":

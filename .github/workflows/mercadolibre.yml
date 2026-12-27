@@ -18,7 +18,7 @@ on:
   workflow_dispatch:
     inputs:
       accion:
-        description: "proponer | publicar | rechazar | evento | revisar | autorizar | link | diagnostico | calidad | titulos | entrada | reporte | fotos | pausar | reactivar | activar_envios | explicar_envio | explicar_envio_simular (solo lectura) | corregir_titulo | completar_ficha | completar_ficha_simular (solo lectura) | corregir_texto | corregir_texto_simular (solo lectura) | sacar_retiro | cambiar_categoria | republicar | moderaciones | por_corregir (solo lectura) | probar_categorias | envios | preguntas | cobros (solo lectura) | categorias_envio (solo lectura) | envio_propio (solo lectura) | comisiones (solo lectura) | recalcular_comisiones | sumar_envio | cotizar | pedido_probar | pedido_publicar | notificaciones (solo lectura) | quejas (solo lectura) | avisos"
+        description: "proponer | publicar | rechazar | evento | revisar | autorizar | link | diagnostico | calidad | titulos | entrada | reporte | fotos | pausar | reactivar | activar_envios | explicar_envio | explicar_envio_simular (solo lectura) | corregir_titulo | completar_ficha | completar_ficha_simular (solo lectura) | corregir_texto | corregir_texto_simular (solo lectura) | sacar_retiro | cambiar_categoria | republicar | moderaciones | por_corregir (solo lectura) | probar_categorias | envios | preguntas | cobros (solo lectura) | categorias_envio (solo lectura) | envio_propio (solo lectura) | comisiones (solo lectura) | recalcular_comisiones | sumar_envio | actualizar_precio | cotizar | pedido_probar | pedido_publicar | notificaciones (solo lectura) | quejas (solo lectura) | avisos"
         required: true
         default: revisar
       producto:
@@ -105,6 +105,11 @@ jobs:
         run: |
           read -ra SLUGS <<< "$PRODUCTO"
           python -m agente.mercadolibre sumar_envio "${SLUGS[@]}"
+
+      # cambia el precio de UN producto publicado: solo con OK del dueño cada vez (27/12/2026)
+      - name: Llevar a ML el precio de info.yaml
+        if: env.ACCION == 'actualizar_precio'
+        run: python -m agente.mercadolibre actualizar_precio "$PRODUCTO"
 
       # cambia solo el renglón de envío del texto, con OK del dueño (26/12/2026). La versión _simular solo lee.
       - name: Explicar el envío en el texto de los avisos (producto = carpetas o "todos")
