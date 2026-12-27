@@ -343,9 +343,9 @@ def comision(precio, categoria):
         "price": precio, "listing_type_id": CFG["tipo_publicacion"], "category_id": categoria})
     if isinstance(datos, list):
         datos = datos[0]
-    det = datos.get("sale_fee_details") or {}
-    # se toma lo mayor por si la comisión informada no incluye el cargo fijo
-    return max(datos.get("sale_fee_amount", 0), det.get("gross_amount", 0) + det.get("fixed_fee", 0))
+    # `sale_fee_amount` ya trae el cargo fijo de los productos de menos de $33.000: es lo que ML cobró en las ventas reales
+    # (27/12/2026; antes se sumaba dos veces y la ganancia salía más baja que la verdadera)
+    return datos.get("sale_fee_amount", 0)
 
 
 def a_convenir(info):
@@ -1580,6 +1580,25 @@ def sumar_envio(slugs):
         raise SystemExit(f"Sin cambiar: {', '.join(fallas)}")
 
 
+def recalcular_comisiones():
+    """Pone al día la comisión y la ganancia anotadas de cada producto. Solo cambia nuestros números: ningún precio en ML."""
+    estado, vistas = cargar(), {}
+    for slug, p in estado["productos"].items():
+        filas = p.get("calculo") or []
+        for f in filas:
+            clave = (f["precio"], p["categoria"])
+            if clave not in vistas:
+                vistas[clave] = comision(*clave)
+            f["comision"] = round(vistas[clave])
+            f["ganancia"] = round(f["precio"] - f["comision"] - f["envio"] - f["filamento"])
+        ent = p.get("entrada") or {}
+        fila = next((f for f in filas if f["pack"] == ent.get("pack")), None)
+        if fila and fila["precio"] == ent.get("precio"):
+            ent["ganancia"] = fila["ganancia"]
+    guardar(estado)
+    print(f"RECALCULADO: {len(vistas)} precios consultados")
+
+
 def comisiones():
     """Solo lectura: cómo arma ML la comisión a distintos precios y con cuál de las dos cuentas coincide la que cobró en las
     ventas reales. El registro es público: no imprime montos de ventas ni compradores."""
@@ -1887,7 +1906,7 @@ def probar_categorias():
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for c in ("pendientes", "aprobaciones", "revisar", "link", "diagnostico", "titulos", "reporte", "calidad", "mejorar_calidad", "mayoristas_todos", "moderaciones", "probar_categorias", "envios", "preguntas", "cobros", "categorias_envio", "envio_propio", "comisiones", "avisos", "notificaciones"):
+    for c in ("pendientes", "aprobaciones", "revisar", "link", "diagnostico", "titulos", "reporte", "calidad", "mejorar_calidad", "mayoristas_todos", "moderaciones", "probar_categorias", "envios", "preguntas", "cobros", "categorias_envio", "envio_propio", "comisiones", "recalcular_comisiones", "avisos", "notificaciones"):
         sub.add_parser(c)
     for c in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada", "fotos", "pausar", "sacar_retiro", "pedido_probar", "pedido_publicar", "pedido_corregir"):
         sub.add_parser(c).add_argument("slug")
@@ -1923,7 +1942,7 @@ def main():
     elif a.cmd == "diagnostico":
         diagnostico()
     elif a.cmd in ("pendientes", "aprobaciones", "revisar", "titulos", "reporte", "calidad", "mejorar_calidad",
-                   "mayoristas_todos", "moderaciones", "probar_categorias", "envios", "preguntas", "cobros", "categorias_envio", "envio_propio", "comisiones", "avisos", "notificaciones"):
+                   "mayoristas_todos", "moderaciones", "probar_categorias", "envios", "preguntas", "cobros", "categorias_envio", "envio_propio", "comisiones", "recalcular_comisiones", "avisos", "notificaciones"):
         globals()[a.cmd]()
     elif a.cmd == "entrada" and a.slug == "todos":
         for slug in [s for s, p in cargar()["productos"].items() if p.get("estado") == "publicado"]:
