@@ -1523,59 +1523,62 @@
       "codigo": 26,
       "estado": "publicado",
       "pack": 1,
-      "categoria": "MLA458269",
-      "categoria_nombre": "Golf > Medidores Láser",
+      "categoria": "MLA1347",
+      "categoria_nombre": "Golf > Otros",
       "calculo": [
         {
           "pack": 1,
           "precio": 16200,
-          "comision": 5089,
+          "comision": 5332,
           "envio": 0,
           "filamento": 2168,
-          "ganancia": 8943
+          "ganancia": 8700
         },
         {
           "pack": 2,
           "precio": 32400,
-          "comision": 8018,
+          "comision": 8504,
           "envio": 0,
           "filamento": 4336,
-          "ganancia": 20046
+          "ganancia": 19560
         },
         {
           "pack": 3,
           "precio": 46300,
-          "comision": 6714,
+          "comision": 7408,
           "envio": 0,
           "filamento": 6504,
-          "ganancia": 33082
+          "ganancia": 32388
         },
         {
           "pack": 5,
           "precio": 72900,
-          "comision": 10570,
+          "comision": 11664,
           "envio": 0,
           "filamento": 10840,
-          "ganancia": 51490
+          "ganancia": 50396
         },
         {
           "pack": 10,
           "precio": 137700,
-          "comision": 19966,
+          "comision": 22032,
           "envio": 0,
           "filamento": 21680,
-          "ganancia": 96054
+          "ganancia": 93988
         }
       ],
       "referencia": null,
       "envio_estimado": [],
       "fecha": "2026-11-21",
-      "sha_fotos": "62d627120d32a1ddf1f7c26db753d127fd00a6c1",
+      "sha_fotos": "1f46d28bb5a9b4efecdfcc71ba4386c7bdd74cc6",
       "intentos": 3,
       "desde": 1796898578,
-      "item_id": "MLA4334207282",
-      "link": "http://articulo.mercadolibre.com.ar/MLA-4334207282-soporte-de-alineacion-para-launch-monitor-golf-impreso-3d-_JM",
-      "status_ml": "active"
+      "anteriores": [
+        "MLA4334207282"
+      ],
+      "item_id": "MLA4391974404",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-4391974404-soporte-de-alineacion-para-launch-monitor-golf-impreso-3d-_JM",
+      "status_ml": "paused"
     },
     "exhibidor-hoyo-en-uno-con-tu-nombre": {
       "estado": "publicado",
