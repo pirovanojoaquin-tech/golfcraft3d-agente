@@ -449,3 +449,48 @@ evaluacion:
   regalo: 8
   porque: El coleccionista lo entiende enseguida; falta probar cómo calza la pelota.
   fecha: 2026-12-23
+ml_color: verde
+ml_rotar:
+- 90
+- 0
+- 0
+ml_portada_vista:
+- 10
+- 24
+ml_portada_pelota:
+- - 34
+  - -26.3
+  - 31.3
+- - 86
+  - -26.3
+  - 31.3
+- - 138
+  - -26.3
+  - 31.3
+- - 190
+  - -26.3
+  - 31.3
+- - 34
+  - -26.3
+  - 83.3
+- - 86
+  - -26.3
+  - 83.3
+- - 138
+  - -26.3
+  - 83.3
+- - 190
+  - -26.3
+  - 83.3
+- - 34
+  - -26.3
+  - 135.3
+- - 86
+  - -26.3
+  - 135.3
+- - 138
+  - -26.3
+  - 135.3
+- - 190
+  - -26.3
+  - 135.3
