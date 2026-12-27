@@ -1896,6 +1896,39 @@ def moderaciones():
             print("   sugerencias:", e)
 
 
+def por_corregir():
+    """Todos los avisos de la cuenta que NO están activos, los haya publicado el agente o no, con el motivo de ML (solo
+    lee). Es lo que la web de ML muestra como "Pendientes por corregir" e "Inactivas por incumplir políticas"."""
+    estado = cargar()
+    uid = estado["user_id"]
+    nuestros = {i: f"{s} {e}" for s, e, i, _ in avisos_publicados(estado)}
+    ids, desde = [], 0
+    while True:
+        r = api("GET", f"/users/{uid}/items/search", params={"limit": 50, "offset": desde})
+        ids += r.get("results") or []
+        desde += 50
+        if desde >= min((r.get("paging") or {}).get("total") or 0, 1000):
+            break
+    cuenta = {}
+    for item_id in ids:
+        try:
+            it = api("GET", f"/items/{item_id}")
+        except ErrorML as e:
+            print(f"{item_id}: {e}")
+            continue
+        sub, tags = it.get("sub_status") or [], it.get("tags") or []
+        clave = f"{it.get('status')} {sub}"
+        cuenta[clave] = cuenta.get(clave, 0) + 1
+        raras = [t for t in tags if "moderation" in t or "poor_quality" in t or "incomplete" in t or "patch" in t]
+        if (it.get("status") == "active" and not raras) or (it.get("status") == "closed" and "deleted" in sub):
+            continue
+        print(f"!! {item_id} [{clave}] {it.get('category_id')} | {it.get('title')} | {nuestros.get(item_id, 'fuera del registro')} "
+              f"| modificado {it.get('last_updated')} | {raras}")
+        if it.get("status") != "active":
+            motivos(uid, item_id)
+    print(f"{len(ids)} avisos en la cuenta:", cuenta)
+
+
 def probar_categorias():
     """Para cada producto publicado, valida (sin publicar nada) las categorías que sugiere ML según el nombre, con
     Mercado Envíos y con envío a convenir. Sirve para elegir una categoría correcta: ML da de baja los avisos que
@@ -1928,7 +1961,7 @@ def probar_categorias():
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for c in ("pendientes", "aprobaciones", "revisar", "link", "diagnostico", "titulos", "reporte", "calidad", "mejorar_calidad", "mayoristas_todos", "moderaciones", "probar_categorias", "envios", "preguntas", "cobros", "categorias_envio", "envio_propio", "comisiones", "recalcular_comisiones", "avisos", "notificaciones"):
+    for c in ("pendientes", "aprobaciones", "revisar", "link", "diagnostico", "titulos", "reporte", "calidad", "mejorar_calidad", "mayoristas_todos", "moderaciones", "por_corregir", "probar_categorias", "envios", "preguntas", "cobros", "categorias_envio", "envio_propio", "comisiones", "recalcular_comisiones", "avisos", "notificaciones"):
         sub.add_parser(c)
     for c in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada", "fotos", "pausar", "sacar_retiro", "pedido_probar", "pedido_publicar", "pedido_corregir"):
         sub.add_parser(c).add_argument("slug")
