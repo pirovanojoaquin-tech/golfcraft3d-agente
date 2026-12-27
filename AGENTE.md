@@ -66,6 +66,17 @@ noticias** del negocio (desde 17/12/2026, reemplaza la regla vieja "Telegram sol
 - Si algo falla y no lo podés resolver: `novedades.anotar("falla", ...)` (sale al instante por Telegram).
 - Registrá en la bóveda qué elegiste y por qué (Decisiones), como siempre.
 
+### Respuesta a quien comenta GOLF (27/12/2026, pedido del dueño)
+
+`agente/comentarios.py` (corre dentro de `mensajes.yml`, cada 15 min) le manda el catálogo por privado a quien comenta la
+palabra **GOLF** (hasta 4 palabras) y le contesta el comentario. Es la "respuesta privada" oficial: **un mensaje por
+comentario, hasta 7 días después**. Nunca se le escribe a quien no comentó. Textos y encendido en `config.yaml >
+respuesta_comentarios` (`activo`). Si la persona contesta, sigue el dueño. Permiso del token:
+`instagram_business_manage_comments`; para tu propia cuenta alcanza el acceso estándar, sin revisión de Meta.
+- Antes de encender: `accion=diagnostico-comentarios` (solo lee) → el dueño comenta **golfprueba** desde otra cuenta →
+  `accion=probar-comentarios` (contesta solo a esa palabra) → el dueño confirma que le llegó → `activo: true`.
+- Cambio de código: `python pruebas/probar_comentarios.py`. En el repo van solo códigos y fechas.
+
 ### Agente 24 h (desde 17/12/2026, pedido del dueño): maneja solo el 95 % y avisa todo por Telegram
 
 **Novedades (`agente/novedades.py`).** Todo cambio importante se anota con
