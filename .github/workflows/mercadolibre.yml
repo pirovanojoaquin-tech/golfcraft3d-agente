@@ -18,7 +18,7 @@ on:
   workflow_dispatch:
     inputs:
       accion:
-        description: "proponer | publicar | rechazar | evento | revisar | autorizar | link | diagnostico | calidad | titulos | entrada | reporte | fotos | pausar | reactivar | activar_envios | explicar_envio | explicar_envio_simular (solo lectura) | sacar_retiro | cambiar_categoria | republicar | moderaciones | probar_categorias | envios | preguntas | cobros (solo lectura) | categorias_envio (solo lectura) | envio_propio (solo lectura) | sumar_envio | cotizar | pedido_probar | pedido_publicar | notificaciones (solo lectura) | quejas (solo lectura) | avisos"
+        description: "proponer | publicar | rechazar | evento | revisar | autorizar | link | diagnostico | calidad | titulos | entrada | reporte | fotos | pausar | reactivar | activar_envios | explicar_envio | explicar_envio_simular (solo lectura) | sacar_retiro | cambiar_categoria | republicar | moderaciones | probar_categorias | envios | preguntas | cobros (solo lectura) | categorias_envio (solo lectura) | envio_propio (solo lectura) | comisiones (solo lectura) | sumar_envio | cotizar | pedido_probar | pedido_publicar | notificaciones (solo lectura) | quejas (solo lectura) | avisos"
         required: true
         default: revisar
       producto:
@@ -153,7 +153,7 @@ jobs:
         run: python -m agente.mercadolibre "$ACCION"
 
       - name: Diagnóstico
-        if: env.ACCION == 'diagnostico' || env.ACCION == 'moderaciones' || env.ACCION == 'probar_categorias' || env.ACCION == 'envios' || env.ACCION == 'preguntas' || env.ACCION == 'cobros' || env.ACCION == 'categorias_envio' || env.ACCION == 'envio_propio' || env.ACCION == 'notificaciones'
+        if: env.ACCION == 'diagnostico' || env.ACCION == 'moderaciones' || env.ACCION == 'probar_categorias' || env.ACCION == 'envios' || env.ACCION == 'preguntas' || env.ACCION == 'cobros' || env.ACCION == 'categorias_envio' || env.ACCION == 'envio_propio' || env.ACCION == 'comisiones' || env.ACCION == 'notificaciones'
         run: python -m agente.mercadolibre "$ACCION"
 
       - name: Cotizar un pedido (paquete, precio y categoría en "producto")

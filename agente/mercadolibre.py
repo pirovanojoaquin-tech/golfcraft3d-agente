@@ -1580,6 +1580,26 @@ def sumar_envio(slugs):
         raise SystemExit(f"Sin cambiar: {', '.join(fallas)}")
 
 
+def comisiones():
+    """Solo lectura: cómo arma ML la comisión a distintos precios y con cuál de las dos cuentas coincide la que cobró en las
+    ventas reales. El registro es público: no imprime montos de ventas ni compradores."""
+    for precio in (14000, 20000, 30000, 32900, 33000, 45000):
+        d = api("GET", f"/sites/{CFG['sitio']}/listing_prices", params={
+            "price": precio, "listing_type_id": CFG["tipo_publicacion"], "category_id": "MLA412580"})
+        d = d[0] if isinstance(d, list) else d
+        print(f"COMISIÓN {precio}: sale_fee_amount={d.get('sale_fee_amount')} detalle={json.dumps(d.get('sale_fee_details'))}")
+    desde = (datetime.now(ARG) - timedelta(days=30)).strftime("%Y-%m-%dT%H:%M:%S.000-03:00")
+    for o in api("GET", "/orders/search", params={"seller": cargar()["user_id"], "order.date_created.from": desde}).get("results") or []:
+        for it in o.get("order_items", []):
+            d = api("GET", f"/sites/{CFG['sitio']}/listing_prices", params={
+                "price": it["unit_price"], "listing_type_id": it.get("listing_type_id") or CFG["tipo_publicacion"],
+                "category_id": it["item"]["category_id"]})
+            d = d[0] if isinstance(d, list) else d
+            real = it.get("sale_fee") or 0
+            print(f"VENTA {o['date_created'][:10]}: cobrado/sale_fee_amount={real / (d.get('sale_fee_amount') or 1):.3f} "
+                  f"cobrado/comision()={real / comision(it['unit_price'], it['item']['category_id']):.3f}")
+
+
 def categorias_envio():
     """Solo lectura: qué categorías sugiere ML para los productos que todavía no están en ML y si de verdad dan Mercado
     Envíos (`shipping_preferences`, no la validación). `producto` = carpetas y/o categorías MLA...; vacío = todos."""
@@ -1867,7 +1887,7 @@ def probar_categorias():
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for c in ("pendientes", "aprobaciones", "revisar", "link", "diagnostico", "titulos", "reporte", "calidad", "mejorar_calidad", "mayoristas_todos", "moderaciones", "probar_categorias", "envios", "preguntas", "cobros", "categorias_envio", "envio_propio", "avisos", "notificaciones"):
+    for c in ("pendientes", "aprobaciones", "revisar", "link", "diagnostico", "titulos", "reporte", "calidad", "mejorar_calidad", "mayoristas_todos", "moderaciones", "probar_categorias", "envios", "preguntas", "cobros", "categorias_envio", "envio_propio", "comisiones", "avisos", "notificaciones"):
         sub.add_parser(c)
     for c in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada", "fotos", "pausar", "sacar_retiro", "pedido_probar", "pedido_publicar", "pedido_corregir"):
         sub.add_parser(c).add_argument("slug")
@@ -1903,7 +1923,7 @@ def main():
     elif a.cmd == "diagnostico":
         diagnostico()
     elif a.cmd in ("pendientes", "aprobaciones", "revisar", "titulos", "reporte", "calidad", "mejorar_calidad",
-                   "mayoristas_todos", "moderaciones", "probar_categorias", "envios", "preguntas", "cobros", "categorias_envio", "envio_propio", "avisos", "notificaciones"):
+                   "mayoristas_todos", "moderaciones", "probar_categorias", "envios", "preguntas", "cobros", "categorias_envio", "envio_propio", "comisiones", "avisos", "notificaciones"):
         globals()[a.cmd]()
     elif a.cmd == "entrada" and a.slug == "todos":
         for slug in [s for s, p in cargar()["productos"].items() if p.get("estado") == "publicado"]:
