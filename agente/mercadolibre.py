@@ -646,6 +646,27 @@ def explicar_envio(slugs, simular=False):
         print(f"TEXTO {slug} {etiqueta} {item_id}: {'cambiado' if (ENVIO_ML if modo != 'coordinado' else ENVIO_COORDINADO) in quedo else 'NO QUEDÓ'} ({modo})")
 
 
+def corregir_texto(slug, simular=False):
+    """Pasa la descripción corregida de info.yaml al aviso publicado (con OK del dueño). Cambia solo ese párrafo, el primero después del título."""
+    nuevo = " ".join(info_producto(slug)["descripcion"].split())
+    for s, etiqueta, item_id, n in avisos_publicados(cargar()):
+        if s != slug:
+            continue
+        antes = api("GET", f"/items/{item_id}/description").get("plain_text") or ""
+        partes = re.split(r"\n\s*\n", antes)
+        if len(partes) < 3:
+            print(f"TEXTO {slug} {etiqueta}: no se reconoce la descripción, no se toca")
+            continue
+        partes[1] = nuevo
+        texto = "\n\n".join(partes)
+        if texto == antes or simular:
+            print(f"TEXTO {slug} {etiqueta} {item_id}: {'ya estaba' if texto == antes else 'se cambiaría a:'}\n{texto}")
+            continue
+        api("PUT", f"/items/{item_id}/description", json={"plain_text": texto})
+        quedo = api("GET", f"/items/{item_id}/description").get("plain_text") or ""
+        print(f"TEXTO {slug} {etiqueta} {item_id}: {'cambiado' if nuevo[:60] in quedo else 'NO QUEDÓ'}")
+
+
 def descripcion(info, n, colores, con_variantes):
     m = info.get("medidas_mm")
     lineas = [info["nombre"].upper(), "", info.get("descripcion", "").strip(), ""]
@@ -1916,6 +1937,9 @@ def main():
     ee = sub.add_parser("explicar_envio")
     ee.add_argument("slugs", nargs="+")
     ee.add_argument("--simular", action="store_true")
+    ct = sub.add_parser("corregir_texto")
+    ct.add_argument("slug")
+    ct.add_argument("--simular", action="store_true")
     cc = sub.add_parser("cambiar_categoria")
     cc.add_argument("slug")
     cc.add_argument("nueva")
@@ -1965,6 +1989,8 @@ def main():
         sumar_envio(a.slugs)
     elif a.cmd == "activar_envios":
         activar_envios(a.slugs)
+    elif a.cmd == "corregir_texto":
+        corregir_texto(a.slug, a.simular)
     elif a.cmd == "explicar_envio":
         explicar_envio(a.slugs, a.simular)
     elif a.cmd == "reactivar":
