@@ -376,6 +376,9 @@ para conservar las que tiene: `db` con reglas de escritura solo para editores y 
    anotala en `ml_categoria` y, si ya quedó frenado, lanzá `accion=proponer`. Si ninguna corresponde, avisale al dueño; por qué está
    frenado un aviso: `accion=moderaciones`; para publicar de nuevo uno dado de baja: `accion=republicar`. Cambiar las
    fotos hace que ML vuelva a revisar el aviso: no uses `fotos` en uno que siga en una categoría equivocada.
+   **Antes de cada tanda de `fotos`** corré `accion=categorias_envio` con esos productos: si ML no sugiere la categoría en la que
+   están, primero se resuelve eso con el dueño (27/12/2026: se frenaron 4 avisos que estaban en Pelotas y Medidores Láser). Si solo cayó
+   el pack chico: `ml_entrada: {ml_categoria, ml_envio}` en `info.yaml` y `accion=republicar_entrada`; el principal no se toca.
 4c. **Envío gratis a cargo del dueño = se suma al precio (dueño, 27/12/2026).** Desde `umbral_envio_gratis` ML obliga a
    dar envío gratis y lo paga el vendedor. El agente lo cotiza y lo suma solo al proponer (`envio_sumado` en el cálculo).
    En los ya publicados: `accion=envio_propio` muestra cuáles son y qué precio tendrían (solo lectura) y
