@@ -25,6 +25,11 @@ try {  // una visita por pestaña; aparte, las que llegan desde Instagram
   if (!sessionStorage.getItem("gc3d-visita")) {
     sessionStorage.setItem("gc3d-visita", "1"); contar("visita");
     if (/Instagram/.test(navigator.userAgent) || /instagram\\.com/.test(document.referrer)) contar("visita-ig");
+    setTimeout(() => { if (!document.hidden) contar("quedo"); }, 20000);   // sigue mirando a los 20 segundos
+    const cat = document.querySelector("#catalogo");                        // llegó hasta la lista de productos
+    if (cat && window.IntersectionObserver) new IntersectionObserver((es, o) => {
+      if (es.some(e => e.isIntersecting)) { o.disconnect(); contar("catalogo"); }
+    }).observe(cat);
   }
 } catch (e) {}"""
 PLANTILLA = RAIZ / "agente" / "plantillas" / "producto.html"

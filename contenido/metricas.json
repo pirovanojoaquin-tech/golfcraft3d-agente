@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-27 14:27",
+ "actualizado": "2026-12-27 15:36",
  "ml": {
   "2026-12-15": {
    "anillo-de-precision-para-el-putt": {
@@ -6109,33 +6109,43 @@
     "totales": {}
    },
    "2026-12-27": {
-    "nuevos": {},
-    "totales": {}
+    "nuevos": {
+     "hoyo-de-putt-con-aro": 1,
+     "marcador-de-linea-para-pelota": 1,
+     "rampa-de-putt-con-retorno": 1
+    },
+    "totales": {
+     "hoyo-de-putt-con-aro": 1,
+     "marcador-de-linea-para-pelota": 1,
+     "rampa-de-putt-con-retorno": 1
+    }
    }
   },
   "embudo": {
-   "abre": 0,
+   "abre": 5,
+   "catalogo": 0,
    "ml": 0,
-   "visita": 0,
-   "visita-ig": 0
+   "quedo": 0,
+   "visita": 174,
+   "visita-ig": 165
   },
   "embudo_dias": {
-   "2026-12-26": {
-    "abre": 1,
-    "ml": 0,
-    "visita": 0,
-    "visita-ig": 0
-   },
    "2026-12-27": {
-    "abre": 0,
+    "abre": 5,
+    "catalogo": 0,
     "ml": 0,
-    "visita": 0,
-    "visita-ig": 0
+    "quedo": 0,
+    "visita": 174,
+    "visita-ig": 165
    }
   },
   "estado": "ok",
   "fuente": "https://abacus.jasoncameron.dev (golfcraft3d-web)",
-  "total": 0,
-  "totales": {}
+  "total": 3,
+  "totales": {
+   "hoyo-de-putt-con-aro": 1,
+   "marcador-de-linea-para-pelota": 1,
+   "rampa-de-putt-con-retorno": 1
+  }
  }
 }

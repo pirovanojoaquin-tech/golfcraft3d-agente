@@ -265,7 +265,19 @@ def medir_ml(d):
 
 # ---------- Web (clics en WhatsApp) ----------
 
-EMBUDO = ("visita", "visita-ig", "abre", "ml")   # desde el 25/12/2026
+EMBUDO = ("visita", "visita-ig", "abre", "ml", "quedo", "catalogo")   # desde el 25/12/2026; los dos últimos, el 27/12
+
+
+def leer_contador(k):
+    """Valor de una clave (0 si nunca se tocó). El servicio deja 30 lecturas cada 10 s y después contesta un error: el
+    26 y 27/12/2026 eso se anotó como 0 visitas cuando había 174. Ahora espera y reintenta; si no puede, falla."""
+    for intento in range(4):
+        time.sleep(.4 if not intento else 6)
+        r = requests.get(f"{CONTADOR}/info/{NAMESPACE}/{k}", timeout=15)
+        d = r.json() if r.ok else {}
+        if "exists" in d:
+            return max(d.get("value", 0), 0) if d["exists"] else 0
+    raise RuntimeError(f"el contador no contestó por {k}")
 
 
 def claves_web():
@@ -279,9 +291,8 @@ def medir_web(d):
     totales, fallas = {}, 0
     for k in claves_web():
         try:
-            r = requests.get(f"{CONTADOR}/info/{NAMESPACE}/{k}", timeout=15).json()
-            v = r.get("value", -1)
-            if r.get("exists") and v >= 0:
+            v = leer_contador(k)
+            if v:
                 totales[k[3:]] = v
         except Exception:
             fallas += 1
@@ -291,8 +302,7 @@ def medir_web(d):
     embudo = {}
     for k in EMBUDO:
         try:
-            r = requests.get(f"{CONTADOR}/info/{NAMESPACE}/{k}", timeout=15).json()
-            embudo[k] = r["value"] if r.get("exists") else 0
+            embudo[k] = leer_contador(k)
         except Exception:
             embudo[k] = (w.get("embudo") or {}).get(k, 0)
     w["embudo"] = embudo
