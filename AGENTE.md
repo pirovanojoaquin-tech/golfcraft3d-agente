@@ -82,6 +82,16 @@ respuesta_comentarios` (`activo`). Si la persona contesta, sigue el dueño. Perm
   `accion=probar-comentarios` (contesta solo a esa palabra) → el dueño confirma que le llegó → `activo: true`.
 - Cambio de código: `python pruebas/probar_comentarios.py`. En el repo van solo códigos y fechas.
 
+### Videos en Mercado Libre (27/12/2026)
+
+ML pide un video corto en 60 avisos. **No se sube el reel de Instagram tal cual:** lo rechazan si muestra precio, promo, logo o
+marca de agua, usuario, link o "pedilo por mensaje". Vertical, de 10 a 60 s, hasta 280 MB, un solo producto, y **cada video va en
+un solo aviso** (repetido se rechaza). Sin música que pida nombrar al autor: la nuestra (Kevin MacLeod) la pide.
+- Guiones en `contenido/clips-ml/<producto>.yaml`: las escenas de uso del reel, `musica: null` (van solo los efectos propios) y el
+  cierre con `limpio: true` (sin logo, usuario ni botón). `python -m agente.reel_explica <guion> --hoja DIR | --salida .panel/clips-ml/<producto>.mp4`.
+- Los sube el dueño desde Mercado Libre (Video Studio, o "Subir video" en Publicaciones). La API de clips que se conoce es la de
+  Global Selling, no la de un vendedor local. Primero se prueba con UNO; si lo aprueban, se hacen los demás.
+
 ### Agente 24 h (desde 17/12/2026, pedido del dueño): maneja solo el 95 % y avisa todo por Telegram
 
 **Novedades (`agente/novedades.py`).** Todo cambio importante se anota con

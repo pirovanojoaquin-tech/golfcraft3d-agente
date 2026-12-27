@@ -20,7 +20,7 @@ from .paginas import CATEGORIAS
 CONFIG = yaml.safe_load((RAIZ / "config.yaml").read_text(encoding="utf-8"))
 
 URL = "https://golfcraft3d.github.io"
-ACTUALIZADO = "21/12/2026"
+ACTUALIZADO = "27/12/2026"
 
 
 def _contacto():
@@ -89,6 +89,8 @@ publicitario.</li>
 <li><b>Cuando nos escribís o comprás:</b> si nos contactás por WhatsApp, Instagram o Mercado Libre, usamos los datos
 que nos des (nombre, dirección, teléfono) <b>solo para tu pedido y el envío</b>. Solo se comparten con el correo
 que lleva el paquete. No los vendemos ni los usamos para publicidad.</li>
+<li><b>Si comentás en nuestro Instagram:</b> cuando comentás la palabra GOLF, te mandamos un único mensaje automático con
+el link del catálogo. No guardamos tu usuario ni tu comentario, solo un código para no escribirte dos veces.</li>
 </ul>
 <h2>Servicios de terceros</h2>
 <p>WhatsApp, Instagram y Mercado Libre tienen sus propias políticas de privacidad, que se aplican cuando usás esas

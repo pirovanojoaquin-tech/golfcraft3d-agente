@@ -1,0 +1,35 @@
+# Video para el aviso de Mercado Libre (reglas en AGENTE.md, "Videos en Mercado Libre")
+producto: contador-de-golpes-de-bolsillo
+modelo:
+  piezas:
+  - vista
+  - discos-vista
+  giro: 180
+  colores:
+  - - azul
+    - amarillo
+  - - rojo
+    - blanco
+  - - negro
+    - amarillo
+  - - amarillo
+    - negro
+musica: null
+tema: verde
+rincon: fondos/green-bola-hoyo.jpg
+escenas:
+- escena: contador.uso
+  pantalla: entera
+  dice: Para no perder la cuenta. Girás las dos *ruedas*, y queda tu *score* en la ventanita.
+- pantalla: entera
+  dice: Todo con el *pulgar*, y al *bolsillo*.
+- escena: comunes.cierre
+  pantalla: entera
+  dice: Lo hacemos en los *colores* que *elijas*.
+  titulo: Contador de golpes
+  baja: Armalo a tu gusto
+  tam: 5.4
+  inclina: 0.6
+  alza: 0.9
+  giro: 0.1
+  limpio: true

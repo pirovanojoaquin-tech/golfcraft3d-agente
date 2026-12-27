@@ -1,0 +1,29 @@
+# Video para el aviso de Mercado Libre (reglas en AGENTE.md, "Videos en Mercado Libre")
+producto: hoyo-de-putt-con-banderin
+modelo:
+  piezas:
+  - hoyo
+  colores:
+  - - amarillo
+  - - rojo
+  - - azul
+  - - blanco
+  - - negro
+musica: null
+tema: vino
+rincon: fondos/deck-madera.jpg
+escenas:
+- escena: hoyo-banderin.uso
+  pantalla: entera
+  dice: '*Rampa*, *copa* y *banderín*, todo en una pieza. Lo apoyás, y ya estás *jugando*.'
+- pantalla: entera
+  dice: Uno *más*, y voy a comer.
+- escena: comunes.cierre
+  pantalla: entera
+  dice: Lo hacemos en el *color* que *elijas*.
+  titulo: Hoyo con banderín
+  baja: Elegí tu color
+  tam: 3.8
+  giro: -0.5
+  mira: 1.2
+  limpio: true

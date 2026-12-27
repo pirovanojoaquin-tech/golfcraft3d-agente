@@ -115,6 +115,13 @@ def pista_efectos(lista, dura, salida):
 
 def mezclar(mudo, pista, efectos, musica, dura, salida, musica_db):
     """Voz a -16 LUFS; música y efectos por debajo. La música no se funde al final: el reel se repite sin corte."""
+    if not musica:      # Mercado Libre: nuestra música pide nombrar al autor y ahí no se puede; van solo nuestros efectos
+        if pista:
+            raise SystemExit("musica: null es solo para videos sin voz")
+        return _correr(["ffmpeg", "-v", "error", "-y", "-i", mudo, "-i", efectos, "-filter_complex",
+                        f"[1:a]volume=-3dB,aresample=48000,alimiter=limit=0.85,apad,atrim=duration={dura}[a]", "-map", "0:v", "-map", "[a]",
+                        "-t", dura, "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-maxrate", "12M", "-bufsize", "24M",
+                        "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart", salida])
     mp3 = RAIZ / "assets" / "musica" / f"{musica}.mp3"
     sube = musica_db - _volumen_medio(mp3, dura)
     cmd = ["ffmpeg", "-v", "error", "-y", "-i", mudo, "-stream_loop", "3", "-i", mp3, "-i", efectos]

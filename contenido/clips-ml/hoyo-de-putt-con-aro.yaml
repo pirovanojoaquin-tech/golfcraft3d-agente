@@ -1,0 +1,10 @@
+# Video para el aviso de Mercado Libre: sin logo, usuario, precio ni "pedilo por mensaje" (lo rechazan). Va en UN solo aviso.
+producto: hoyo-de-putt-con-aro
+modelo: {piezas: [vista, copa-vista], colores: [[negro, blanco], [rojo, blanco], [azul, blanco]]}
+musica: null
+tema: noche
+rincon: fondos/living-arbol-piso-madera.jpg
+escenas:
+  - {escena: hoyo-aro.uso, pantalla: entera, dice: "Este *aro* tiene *rampa* en toda la *vuelta*. Le pateás desde *cualquier* lado, y entra."}
+  - {pantalla: entera, dice: "Y cuando terminás, va abajo del *sillón*. Con las *medias*."}
+  - {escena: comunes.cierre, limpio: true, pantalla: entera, dice: "Aro *negro*, *rojo* o *azul*. La copa va en *blanco*.", titulo: "Hoyo de putt con aro", baja: "Elegí el color del aro", tam: 5.6, giro: 0.6, inclina: 0}

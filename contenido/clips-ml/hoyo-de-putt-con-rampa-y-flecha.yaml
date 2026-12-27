@@ -1,0 +1,29 @@
+# Video para el aviso de Mercado Libre (reglas en AGENTE.md, "Videos en Mercado Libre")
+producto: hoyo-de-putt-con-rampa-y-flecha
+modelo:
+  piezas:
+  - rampa
+  giro: 90
+  colores:
+  - - rojo
+  - - amarillo
+  - - azul
+  - - blanco
+  - - negro
+musica: null
+tema: noche
+rincon: fondos/alfombra-putt-living.jpg
+escenas:
+- escena: hoyo-rampa-flecha.uso
+  pantalla: entera
+  dice: Apoyás este, seguís la *flecha*, y pateás. La pelota sube la *rampa*, y *adentro*.
+- pantalla: entera
+  dice: Va en la *alfombra*, en el *patio*, o en el *pasto* sintético.
+- escena: comunes.cierre
+  pantalla: entera
+  dice: Lo hacemos en el *color* que *elijas*.
+  titulo: Hoyo con rampa
+  baja: Elegí tu color
+  tam: 5.6
+  giro: 0.6
+  limpio: true

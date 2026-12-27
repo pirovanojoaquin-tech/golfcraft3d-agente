@@ -1,0 +1,28 @@
+# Video para el aviso de Mercado Libre (reglas en AGENTE.md, "Videos en Mercado Libre")
+producto: rampa-de-velocidad-para-putt
+modelo:
+  piezas:
+  - rampa
+  colores:
+  - - rojo
+  - - amarillo
+  - - azul
+  - - blanco
+  - - negro
+musica: null
+tema: petroleo
+rincon: fondos/green-bajo.jpg
+escenas:
+- escena: rampa-velocidad.uso
+  pantalla: entera
+  dice: Esta rampa te enseña el del *medio*. La pelota *sube*, y se tiene que *quedar* en el cuenco.
+- pantalla: entera
+  dice: Si *vuelve*, te faltó. Si se *pasa*, te sobró.
+- escena: comunes.cierre
+  pantalla: entera
+  dice: La hacemos en el *color* que *elijas*.
+  titulo: Rampa de velocidad
+  baja: Elegí tu color
+  tam: 6
+  giro: 0.9
+  limpio: true
