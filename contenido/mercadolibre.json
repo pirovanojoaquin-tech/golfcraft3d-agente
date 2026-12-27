@@ -719,7 +719,11 @@
         "link": "http://articulo.mercadolibre.com.ar/MLA-4160394822-marcador-de-linea-para-pelota-golf-pack-x2-impreso-3d-verde-_JM",
         "precio": 12900,
         "ganancia": 8002
-      }
+      },
+      "pack_entrada": 2,
+      "anteriores": [
+        "MLA4160394822"
+      ]
     },
     "soporte-de-plano-de-swing": {
       "codigo": 13,
