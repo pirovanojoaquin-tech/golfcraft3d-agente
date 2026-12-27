@@ -1,9 +1,9 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-27 08:16",
+   "actualizado": "2026-12-27 14:27",
    "hoy": "2026-12-27",
-   "commit": "5ded45b",
+   "commit": "f152405",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
@@ -157,9 +157,7 @@
      "nombre": "Rampa de putt con retorno de bola",
      "estado": "publicado",
      "mascota": null
-    }
-   ],
-   "proximos": [
+    },
     {
      "id": "2026-12-27-historia-1",
      "fecha": "2026-12-27",
@@ -167,7 +165,7 @@
      "tipo": "STORY",
      "producto": "hoyo-flotante-con-bandera-para-pileta",
      "nombre": "Hoyo flotante con bandera para la pileta",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
     },
     {
@@ -177,9 +175,11 @@
      "tipo": "CAROUSEL",
      "producto": "hoyo-flotante-con-bandera-para-pileta",
      "nombre": "Hoyo flotante con bandera para la pileta",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
-    },
+    }
+   ],
+   "proximos": [
     {
      "id": "2026-12-27-historia-2",
      "fecha": "2026-12-27",
@@ -563,6 +563,36 @@
    ],
    "novedades": [
     {
+     "fecha": "2026-12-27 12:57",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Tee calado para alfombra y simulador x3 (tomas en uso corregidas)"
+    },
+    {
+     "fecha": "2026-12-27 12:50",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Portatees colgante para la bolsa (tomas en uso corregidas)"
+    },
+    {
+     "fecha": "2026-12-27 12:48",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Portatees largo con argolla (tomas en uso corregidas)"
+    },
+    {
+     "fecha": "2026-12-27 12:46",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Tee calado para alfombra y simulador x3 (tomas en uso corregidas)"
+    },
+    {
+     "fecha": "2026-12-27 12:42",
+     "tipo": "producto",
+     "texto": "Publicado en Mercado Libre: Hoyo flotante con bandera para la pileta x1 a $135.900 (te quedan ~$86.719) · ver aviso"
+    },
+    {
+     "fecha": "2026-12-27 12:39",
+     "tipo": "producto",
+     "texto": "Estreno en Instagram y en la web: Hoyo flotante con bandera para la pileta (Mercado Libre se publica solo enseguida)"
+    },
+    {
      "fecha": "2026-12-27 01:04",
      "tipo": "reporte",
      "texto": "Clientes: 20 mensajes listos en el Panel, pestaña Clientes. Mandá hasta 5 por día."
@@ -681,36 +711,6 @@
      "fecha": "2026-12-24 08:54",
      "tipo": "precios",
      "texto": "Exhibidor de pared para 12 pelotas: $19.800 → $23.100 en la web y $39.600 → $46.200 en Mercado Libre (vale al terminar la promo de Navidad). Por qué: el diseño corregido lleva más plástico (180 g)."
-    },
-    {
-     "fecha": "2026-12-24 07:49",
-     "tipo": "ml",
-     "texto": "Aviso pausado en Mercado Libre: Regulador de altura de tee (lo descartó el dueño)"
-    },
-    {
-     "fecha": "2026-12-24 00:56",
-     "tipo": "venta",
-     "texto": "Venta en ML: Set Golf Negro Porta Pelotas Bolso Y Guía Altura Tee X5 Negro"
-    },
-    {
-     "fecha": "2026-12-24 00:56",
-     "tipo": "venta",
-     "texto": "Venta en ML: Set Golf Negro Porta Tees Con Argolla Y Marcador De Pelota Negro"
-    },
-    {
-     "fecha": "2026-12-23 21:00",
-     "tipo": "pregunta",
-     "texto": "Pregunta en ML sobre Marcador De Línea Para Pelota Golf Pack X2 Impreso 3d Verde"
-    },
-    {
-     "fecha": "2026-12-23 15:15",
-     "tipo": "pregunta",
-     "texto": "Pregunta en ML sobre Marcador De Línea Para Pelota Golf Pack X2 Impreso 3d Verde"
-    },
-    {
-     "fecha": "2026-12-23 14:22",
-     "tipo": "ml",
-     "texto": "Aviso x5 de nuevo a la venta en Mercado Libre: Regulador de altura de tee (lo pidió un cliente)"
     }
    ],
    "fallas": [
@@ -775,56 +775,6 @@
     "url": "/_blob/6863a74cd3ad2fee6dd8d5de3377deb4"
    },
    "proximos": [
-    {
-     "id": "2026-12-27-historia-1",
-     "fecha": "2026-12-27",
-     "hora": "10:00",
-     "tipo": "STORY",
-     "producto": "hoyo-flotante-con-bandera-para-pileta",
-     "nombre": "Hoyo flotante con bandera para la pileta",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-27/historia-1.jpg",
-       "url": "/_blob/7a810f60b70b8fa2c4987c1b0b4e551e"
-      }
-     ],
-     "caption": ""
-    },
-    {
-     "id": "2026-12-27-post",
-     "fecha": "2026-12-27",
-     "hora": "12:30",
-     "tipo": "CAROUSEL",
-     "producto": "hoyo-flotante-con-bandera-para-pileta",
-     "nombre": "Hoyo flotante con bandera para la pileta",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-27/post-1.jpg",
-       "url": "/_blob/57604f52e99475fca63b115474b9e155"
-      },
-      {
-       "ruta": "contenido/media/2026-12-27/post-2.jpg",
-       "url": "/_blob/bbbb10099d71470d0ecda15e8a76d540"
-      },
-      {
-       "ruta": "contenido/media/2026-12-27/post-3.jpg",
-       "url": "/_blob/8b22e37f28a08192cdd626c583e31575"
-      },
-      {
-       "ruta": "contenido/media/2026-12-27/post-4.jpg",
-       "url": "/_blob/199dc8807f2a74cd71fa4ed7c0c78946"
-      },
-      {
-       "ruta": "contenido/media/2026-12-27/post-5.jpg",
-       "url": "/_blob/d33cf9f6626b13c0b9914f13a0d5ca1d"
-      }
-     ],
-     "caption": "Domingo de pileta con la cancha lejos ☀️\nEste green flota de verdad: es un dosificador de cloro con hoyo y bandera. Ponés la pastilla, cerrás a rosca y lo dejás flotando mientras se disuelve de a poco. La pastilla no viene incluida.\nPedilo en tu combinación de colores por DM.\nDiseño original de thelightspd, con permiso.\n#pileta #veranoargentino #regalogolf #golfista\n#golf #golfargentina #impresion3d #golfcraft3d"
-    },
     {
      "id": "2026-12-27-historia-2",
      "fecha": "2026-12-27",
@@ -1380,6 +1330,56 @@
       }
      ],
      "caption": ""
+    },
+    {
+     "id": "2027-01-02-historia-1",
+     "fecha": "2027-01-02",
+     "hora": "10:00",
+     "tipo": "STORY",
+     "producto": "exhibidor-modular-de-pelotas",
+     "nombre": "Exhibidor modular de pelotas de golf",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-02/historia-1.jpg",
+       "url": "/_blob/6cd6c30220cc4140c0ea46b56232f7ab"
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "id": "2027-01-02-post",
+     "fecha": "2027-01-02",
+     "hora": "12:30",
+     "tipo": "CAROUSEL",
+     "producto": "exhibidor-modular-de-pelotas",
+     "nombre": "Exhibidor modular de pelotas de golf",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-02/post-1.jpg",
+       "url": "/_blob/7b040f739bd3e6624b151d360e8268b7"
+      },
+      {
+       "ruta": "contenido/media/2027-01-02/post-2.jpg",
+       "url": "/_blob/73f9c985e15044c4e8a48cd8611b47a5"
+      },
+      {
+       "ruta": "contenido/media/2027-01-02/post-3.jpg",
+       "url": "/_blob/6f304cc5ee1bd1fa6b3bacd51bcd6fe5"
+      },
+      {
+       "ruta": "contenido/media/2027-01-02/post-4.jpg",
+       "url": "/_blob/86dba869107890bccde8158e38de3cdc"
+      },
+      {
+       "ruta": "contenido/media/2027-01-02/post-5.jpg",
+       "url": "/_blob/c94b96154aea3cc8d347290e264314a9"
+      }
+     ],
+     "caption": "Esa pelota del primer par merece algo mejor que el fondo de un cajón ⛳\nExhibidor apilable: con 3 estantes llenos y la tapa entran 12 pelotas. Se encastra, se apoya en un mueble o va a la pared con sus dos anclajes (tornillos no incluidos), y podés sumar módulos.\nPedilo en tu color 📩\nDiseño original de dusti, con permiso.\n#coleccionismo #pelotasdegolf #decogolf #regalogolf\n#golf #golfargentina #impresion3d #golfcraft3d"
     }
    ],
    "destacadas": [
@@ -2164,7 +2164,7 @@
     }
    ],
    "promos": [],
-   "ml_publicados": 64
+   "ml_publicados": 65
   },
   "precios": {
    "produccion": {
@@ -2659,7 +2659,12 @@
      "gramos": 501.9,
      "tiempo": "15 h 17 min",
      "origen": "tercero_con_permiso",
-     "ml": null
+     "ml": {
+      "pack": 1,
+      "precio": 135900,
+      "entrada": null,
+      "pack_entrada": null
+     }
     },
     {
      "slug": "lapicero-bolsa-de-golf-clasica",
@@ -3439,12 +3444,6 @@
  "medios_pedidos": [
   "contenido/grilla/2027-01-05.jpg",
   "contenido/media/destacadas/navidad.jpg",
-  "contenido/media/2026-12-27/historia-1.jpg",
-  "contenido/media/2026-12-27/post-1.jpg",
-  "contenido/media/2026-12-27/post-2.jpg",
-  "contenido/media/2026-12-27/post-3.jpg",
-  "contenido/media/2026-12-27/post-4.jpg",
-  "contenido/media/2026-12-27/post-5.jpg",
   "contenido/media/2026-12-27/historia-2.jpg",
   "contenido/media/2026-12-27/reel.mp4",
   "contenido/media/2026-12-27/historia-3.jpg",
