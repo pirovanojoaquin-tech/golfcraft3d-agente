@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 71,
+  "siguiente": 72,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -4078,6 +4078,63 @@
       "item_id": "MLA4388320248",
       "link": "http://articulo.mercadolibre.com.ar/MLA-4388320248-hoyo-practica-putt-rampa-con-retorno-de-pelota-golf-casa-_JM",
       "status_ml": "active"
+    },
+    "hoyo-flotante-con-bandera-para-pileta": {
+      "codigo": 71,
+      "estado": "propuesto",
+      "pack": 1,
+      "categoria": "MLA435529",
+      "categoria_nombre": "Jardin y Aire Libre > Piletas y Accesorios > Limpieza y Mantenimiento > Accesorios de Limpieza > Boyas Dosificadoras de Cloro",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 135900,
+          "comision": 19026,
+          "envio": 13090,
+          "envio_sumado": 15300,
+          "filamento": 17065,
+          "ganancia": 86719
+        },
+        {
+          "pack": 2,
+          "precio": 258900,
+          "comision": 36246,
+          "envio": 15190,
+          "envio_sumado": 17700,
+          "filamento": 34129,
+          "ganancia": 173335
+        },
+        {
+          "pack": 3,
+          "precio": 366400,
+          "comision": 51296,
+          "envio": 19390,
+          "envio_sumado": 22600,
+          "filamento": 51194,
+          "ganancia": 244520
+        },
+        {
+          "pack": 5,
+          "precio": 580100,
+          "comision": 81214,
+          "envio": 32090,
+          "envio_sumado": 37400,
+          "filamento": 85323,
+          "ganancia": 381473
+        },
+        {
+          "pack": 10,
+          "precio": 1075800,
+          "comision": 150612,
+          "envio": 43590,
+          "envio_sumado": 50700,
+          "filamento": 170646,
+          "ganancia": 710952
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2026-12-27"
     }
   },
   "avisados": {
