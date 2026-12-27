@@ -409,3 +409,5 @@ evaluacion:
   regalo: 6
   porque: "Entrenador serio y ajustable; más para el que ya practica."
   fecha: 2026-12-23
+en_preparacion: true   # oculto en la web mientras está en pausa
+pausa_motivo: "En pausa (27/12/2026, OK del dueño): las perillas tienen rosca y el archivo del autor no trae tornillos. Vuelve a la venta cuando una prueba impresa se arme bien (sacar en_preparacion y reactivar en Mercado Libre)."
