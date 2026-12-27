@@ -1,9 +1,11 @@
 producto: guia-de-salida-para-putt
+modelo: {piezas: [vista, guia-vista, perillas-liviana], giro: 90, colores: [[blanco, negro, negro], [amarillo, negro, negro], [negro, amarillo, amarillo], [rojo, blanco, blanco]]}
 musica: carefree
-lugar: fondos/green-bajo.jpg
+tema: grafito
+rincon: fondos/azulejos-azules.jpg
 escenas:
-  - {carpi: true, dice: "Todos mis putts salen derechos. Eso le digo a la gente."}
-  - {foto: uso-3.jpg, de: [0.55, 0.55, 1.0], a: [0.52, 0.55, 1.2], dice: "Con esta guía, la pelota tiene que salir por el canal, sin tocar los costados."}
-  - {foto: combo-2.jpg, de: [0.5, 0.52, 1.2], a: [0.48, 0.52, 1.0], sigue: true, dice: "Si la empujás torcida, toca el riel, y te enterás."}
-  - {carpi: true, dice: "Yo me enteré. Once veces. Antes del café."}
-  - {cierre: "Guía de salida", baja: "Armala a tu gusto", png: amarillo.png, dice: "Pedila por mensaje."}
+  - {escena: guia-salida.gancho, pantalla: partida, dice: "Todos mis *putts* salen *derechos*. Eso le digo a la gente."}
+  - {escena: guia-salida.uso, pantalla: entera, dice: "Con esta *guía*, la pelota tiene que salir por el *canal*, sin tocar los *costados*."}
+  - {pantalla: entera, dice: "Si la empujás *torcida*, toca la *perilla*, y te *enterás*."}
+  - {escena: comunes.chiste, pantalla: carpi, dice: "Yo me enteré. *Once* veces. Antes del *café*.", chapas: [{x: "×11", chico: "¡Tac!", en: once}, {x: "Frío", chico: "El café", en: "café", or: true}]}
+  - {escena: comunes.cierre, pantalla: partida, dice: "Pedila por *mensaje*.", titulo: "Guía de salida", baja: "Armala a tu gusto", tam: 6, giro: 0.7}

@@ -1,9 +1,11 @@
 producto: hoyo-de-putt-con-banderin
+modelo: {piezas: [hoyo], colores: [[amarillo], [rojo], [azul], [blanco], [negro]]}
 musica: bossa-antigua
-cielo: dia
+tema: vino
+rincon: fondos/deck-madera.jpg
 escenas:
-  - {carpi: true, dice: "Puse un green en el living. Nadie dijo que no. Porque no pregunté."}
-  - {foto: uso-1.jpg, de: [0.45, 0.6, 1.0], a: [0.45, 0.58, 1.15], dice: "Rampa, copa y banderín, todo en una pieza. Lo apoyás, y ya estás jugando."}
-  - {foto: uso-2.jpg, de: [0.5, 0.5, 1.12], a: [0.5, 0.52, 1.0], sigue: true, dice: "Uno más, y voy a comer."}
-  - {carpi: true, dice: "Eso lo dije el martes."}
-  - {cierre: "Hoyo con banderín", baja: "Elegí tu color", png: amarillo.png, dice: "Pedilo por mensaje."}
+  - {escena: hoyo-banderin.gancho, pantalla: partida, dice: "Puse un *green* en el living. Nadie dijo que *no*. Porque no *pregunté*."}
+  - {escena: hoyo-banderin.uso, pantalla: entera, dice: "*Rampa*, *copa* y *banderín*, todo en una pieza. Lo apoyás, y ya estás *jugando*."}
+  - {pantalla: entera, dice: "Uno *más*, y voy a comer."}
+  - {escena: comunes.chiste, pantalla: carpi, dice: "Eso lo dije el *martes*.", chapas: [{x: "Viernes", chico: "Hoy es", en: martes, or: true, px: 780}]}
+  - {escena: comunes.cierre, pantalla: partida, dice: "Pedilo por *mensaje*.", titulo: "Hoyo con banderín", baja: "Elegí tu color", tam: 3.8, giro: -0.5, mira: 1.2}

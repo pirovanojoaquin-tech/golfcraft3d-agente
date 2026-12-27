@@ -1,0 +1,27 @@
+/* Hoyo de putt con banderín */
+import * as T from "three";
+import { V, dice, ini, fin, suena, aroEn, chapa, vive, suave, mez, lim, rebota, mezCam } from "../motor.js";
+import { elProducto, campo, apoyo, fondoDe, rodada, putter, piso, entra, junto, otraPelota, COSAS, RADIO } from "../golf.js";
+
+/* el living, y de golpe un green en el medio */
+export async function gancho(g, ln) {
+  await piso(g, "madera", { ancho: 9.6, largo: 8.6 }); const s = COSAS.sillon(g, 0x2b6f8a); s.position.set(-0.7, 0, -2.7); const l = COSAS.lampara(g); l.position.set(3, 0, -2.9); l.scale.setScalar(0.85); const li = COSAS.libros(g); li.position.set(3.4, 0, 1.6); li.rotation.y = 0.5; li.scale.setScalar(0.8);
+  const gr = new T.Group(); g.add(gr); const v = await piso(gr, "pasto", { ancho: 5.4, largo: 3.8, alto: 0.2 }); gr.position.set(-0.6, 0.2, 1.3); const b = COSAS.bandera(gr, "", 0xf8c400); b.position.set(1.7, 0, -0.9); b.scale.setScalar(0.62); const t1 = dice(ln, "green"), t2 = dice(ln, "nadie"), t3 = dice(ln, "pregunte"), e1 = chapa("Nadie dijo que no", "En casa"), e2 = chapa("No pregunté", "La verdad", true), r = 0.32; suena(t1, "golpe", 1.1); suena(dice(ln, "no"), "pop", 0.8); suena(t3, "campana", 0.9); aroEn(t1, V(g.position.x - 0.6, 0.3, 1.3), 900);
+  return { cam: (t) => ({ p: V(Math.sin(0.5 - t * 0.1) * 20, 11, Math.cos(0.5 - t * 0.1) * 20), m: V(0, 1.3, 0), f: 40 }),
+    bola: (t) => { const u = Math.max(0, t - t1 - 0.2), a = u * 1.9; return { p: V(-0.6 + Math.cos(a) * 1.7 - 0.2, 0.2 + r + (t < t1 + 0.2 ? 5 * (1 - lim((t - t1 + 0.25) / 0.45)) : 0), 1.5 + Math.sin(a) * 1.05), r }; },
+    pinta: (t) => { gr.visible = t > t1 - 0.32; const u = t - t1; gr.position.y = 0.2 + (u < 0 ? 9 * (1 - Math.pow((u + 0.32) / 0.32, 2)) : Math.abs(Math.sin(u * 13)) * Math.exp(-u * 8) * 0.4); const h = u > 0 ? Math.exp(-u * 6) * Math.abs(Math.sin(u * 16)) * 0.5 : 0; for (const o of [s, l, li]) o.position.y = h; b.flamea(t); junto(e1, V(g.position.x, 3.2, -2.6), -60, -60, vive(t, dice(ln, "no"), t3 - 0.1)); junto(e2, V(g.position.x, 3.2, -2.6), 0, -60, vive(t, t3, fin(ln))); } };
+}
+/* las tres partes, se apoya, entra; y después no se puede parar */
+export async function uso(g, ln) {
+  const Z = -1.4, p = await elProducto(5.8, g), r = RADIO * p.e, alt = apoyo(campo(p.pz.gs, { tope: 62 * p.e }), r, 0, Z), cu = fondoDe(alt, Z, Z - 34 * p.e), I = 4.3, pi = await piso(g, "alfombra", { ancho: 9, largo: 15.5, tonos: ["#7a2036", "#f1e3c4"] }); p.g.position.z = Z;
+  const tA = dice(ln, "apoyas") + 0.2, tJ = dice(ln, "jugando") + 0.15, tP = tJ - 0.75, a = ini(ln + 1), b = fin(ln + 1), q1 = rodada([[tP, 0, I], [tJ, 0, cu, "sale"]], alt, r), palo = putter(g, p.e, { lado: -1 }), parte = [["rampa", "Rampa", V(0.9, 0.4, 1.9), 230, 60], ["copa", "Copa", V(-1, 0.5, -0.5), -210, 0], ["banderin", "Banderín", V(0.5, 4, -2.6), 190, -90]].map(([w, x, v, dx, dy]) => ({ t: dice(ln, w), e: chapa(x, "", true), v, dx, dy }));
+  parte.forEach((q, i) => suena(q.t, "marimba" + (i * 2), 1)); suena(tA, "golpe", 1); suena(tP, "clic", 1.4); suena(tJ, "campana", 1); aroEn(tJ, V(g.position.x, 0.8, cu), 700);
+  const N = Math.max(6, Math.round((b - a) / 0.34)), paso = (b - a) / N, tiros = Array.from({ length: N }, (_, i) => a + (i + 0.35) * paso), rutas = tiros.map((h) => rodada([[h, 0, I], [h + 0.42, 0, cu, "sale"]], alt, r)), bs = tiros.map(() => otraPelota(g, r)), cu2 = chapa("×1", "Uno más", true); cu2.style.fontSize = "92px"; tiros.forEach((h, i) => { suena(h, "clic", 1); suena(h + 0.4, "marimba" + (i % 5), 0.8); });
+  const nivel = (t) => 3.1 * (1 - suave((t - tA + 0.32) / 0.32));
+  return { cam: (t) => { const A = { p: V(8 - (t - ini(ln)) * 0.9, 9, 15.5), m: V(0, 3.1, Z), f: 40 }, B = { p: V(7, 11, 18.5), m: V(0, 1.2, 0.3), f: 39 }, D = { p: V(9.5 - (t - a) * 1.2, 11, 17.5), m: V(0, 1.2, 0.3), f: 39 }; return t < a - 0.2 ? mezCam(A, B, suave((t - tA + 0.4) / 0.6)) : mezCam(B, D, suave((t - a + 0.2) / 0.6)); },
+    bola: (t) => { if (t < tP) { const k = suave((t - tA) / 0.45); return { p: k <= 0 ? V(Math.cos(t * 3) * 4.4, 3.4 + Math.sin(t * 4) * 0.4, Z + Math.sin(t * 3) * 4.4) : V(Math.cos(tA * 3) * 4.4, 3.4, Z + Math.sin(tA * 3) * 4.4).lerp(V(0, r, I), k), r, ...(k >= 1 ? { eje: V(1, 0, 0), gira: 0 } : {}) }; } return q1(t); },
+    pinta: (t) => { const u = t - tA; p.g.position.y = nivel(t) + (u > 0 ? Math.abs(Math.sin(u * 13)) * Math.exp(-u * 8) * 0.4 : Math.sin(t * 2) * 0.12); p.g.rotation.y = nivel(t) > 0.01 ? Math.sin(t * 1.3) * 0.45 * (nivel(t) / 3.1) : 0; parte.forEach((q) => { const v = q.v.clone().applyAxisAngle(V(0, 1, 0), p.g.rotation.y).add(p.g.position); v.x += g.position.x; junto(q.e, v, q.dx, q.dy, vive(t, q.t, tA - 0.15)); });
+      if (t < a - 0.1) palo.pinta(t, tP, 0, I, { amp: 120, antes: 0.9 }); else { const i = Math.floor((t - a) / paso), h = tiros[Math.min(N - 1, Math.max(0, i))], v = (t - h) / paso; palo.pose(v < 0 ? -Math.sin(lim((v + 0.35) / 0.35) * Math.PI) * 0.8 : Math.sin(lim(v / 0.65) * Math.PI) * 0.6, 0, I, 90, 1 - suave((t - a + 0.1) / 0.15)); }
+      bs.forEach((q, i) => { const h = tiros[i], v = t - h; q.poner(t > a && t > h - paso * 0.6 && v < 0.42 + paso * 1.1 ? (v < 0 ? { p: V(0, r, I) } : rutas[i](t)) : null); q.scale.setScalar(r * (v > 0.42 ? 1 - suave((v - 0.42 - paso * 0.5) / (paso * 0.6)) : rebota((v + paso * 0.6) / 0.12))); });
+      const n = tiros.filter((h) => t >= h + 0.4).length; cu2.innerHTML = `<small>Uno más</small>×${n + 1}`; junto(cu2, V(g.position.x, 4.2, Z), 0, -240, vive(t, a, b)); } };
+}

@@ -1,9 +1,11 @@
 producto: rampa-de-velocidad-para-putt
+modelo: {piezas: [rampa], colores: [[rojo], [amarillo], [azul], [blanco], [negro]]}
 musica: fluffing-a-duck
-cielo: tarde
+tema: petroleo
+rincon: fondos/green-bajo.jpg
 escenas:
-  - {carpi: true, dice: "Yo tengo dos putts. El que queda corto, y el que cruza la calle."}
-  - {foto: uso-2.jpg, de: [0.5, 0.5, 1.0], a: [0.45, 0.48, 1.18], dice: "Esta rampa te enseña el del medio. La pelota sube, y se tiene que quedar en el cuenco."}
-  - {foto: uso-3.jpg, de: [0.5, 0.5, 1.0], a: [0.55, 0.48, 1.05], sigue: true, dice: "Si vuelve, te faltó. Si se pasa, te sobró."}
-  - {carpi: true, dice: "El primer día la mandé a la cocina. Ayer, a la heladera. Es otro control."}
-  - {cierre: "Rampa de velocidad", baja: "Elegí tu color", png: rojo.png, dice: "Pedila por mensaje."}
+  - {escena: rampa-velocidad.gancho, pantalla: partida, dice: "Yo tengo dos *putts*. El que queda *corto*, y el que cruza la *calle*."}
+  - {escena: rampa-velocidad.uso, pantalla: entera, dice: "Esta rampa te enseña el del *medio*. La pelota *sube*, y se tiene que *quedar* en el cuenco."}
+  - {pantalla: entera, dice: "Si *vuelve*, te faltó. Si se *pasa*, te sobró."}
+  - {escena: comunes.chiste, pantalla: carpi, dice: "El primer día la mandé a la *cocina*. Ayer, a la *heladera*. Es otro *control*.", chapas: [{x: "La cocina", chico: "Día 1", en: cocina}, {x: "La heladera", chico: "Ayer", en: heladera, or: true}]}
+  - {escena: comunes.cierre, pantalla: partida, dice: "Pedila por *mensaje*.", titulo: "Rampa de velocidad", baja: "Elegí tu color", tam: 6, giro: 0.9}

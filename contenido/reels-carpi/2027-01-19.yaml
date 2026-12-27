@@ -1,9 +1,11 @@
 producto: contador-de-golpes-de-bolsillo
+modelo: {piezas: [vista, discos-vista], giro: 180, colores: [[azul, amarillo], [rojo, blanco], [negro, amarillo], [amarillo, negro]]}
 musica: local-forecast
-cielo: tarde
+tema: verde
+rincon: fondos/green-bola-hoyo.jpg
 escenas:
-  - {carpi: true, dice: "En el siete hice cinco. Mis amigos dicen que fueron ocho."}
-  - {foto: combo-1.jpg, de: [0.55, 0.5, 1.0], a: [0.55, 0.5, 1.18], dice: "Así que ahora llevo este. Una rueda cuenta los golpes del hoyo, y la otra, el total."}
-  - {foto: combo-2.jpg, de: [0.55, 0.5, 1.18], a: [0.55, 0.5, 1.0], sigue: true, dice: "Las girás con el pulgar, y al bolsillo."}
-  - {carpi: true, dice: "Y se terminó la discusión. Eran nueve."}
-  - {cierre: "Contador de golpes", baja: "Armalo a tu gusto", png: azul.png, dice: "Pedilo por mensaje."}
+  - {escena: contador.gancho, pantalla: partida, dice: "En el siete hice *cinco*. Mis amigos dicen que fueron *ocho*."}
+  - {escena: contador.uso, pantalla: entera, dice: "Así que ahora llevo este. Girás las dos *ruedas*, y queda tu *score* en la ventanita."}
+  - {pantalla: entera, dice: "Todo con el *pulgar*, y al *bolsillo*."}
+  - {escena: comunes.chiste, pantalla: carpi, dice: "Y se terminó la *discusión*. Eran *nueve*.", chapas: [{x: "9", chico: "Hoyo 7", en: nueve, or: true, px: 790}]}
+  - {escena: comunes.cierre, pantalla: partida, dice: "Pedilo por *mensaje*.", titulo: "Contador de golpes", baja: "Armalo a tu gusto", tam: 5.4, inclina: 0.6, alza: 0.9, giro: 0.1}

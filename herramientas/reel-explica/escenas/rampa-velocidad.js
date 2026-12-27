@@ -1,0 +1,27 @@
+/* Rampa de velocidad para putt */
+import * as T from "three";
+import { V, C, dice, ini, fin, suena, aroEn, chapa, vive, suave, mez, lim, mezCam, malla, plast } from "../motor.js";
+import { elProducto, campo, apoyo, rodada, putter, piso, entra, junto, salto, fondoDe, otraPelota, COSAS, RADIO } from "../golf.js";
+
+/* dos putts: uno queda corto y el otro cruza la calle */
+export async function gancho(g, ln) {
+  const pa = await piso(g, "pasto", { ancho: 5.4, largo: 9.6 }); pa.position.z = 2.4; const ca = new T.Group(); g.add(ca); ca.position.z = -5; const as = malla(new T.BoxGeometry(7.4, 0.35, 3.9), plast(0x2b2f33, { roughness: 0.95, clearcoat: 0 }), ca); as.position.y = -0.3; for (let i = 0; i < 5; i++) { const q = malla(new T.BoxGeometry(0.8, 0.02, 0.18), new T.MeshBasicMaterial({ color: 0xffd21a }), ca); q.position.set((i - 2) * 1.5, -0.11, 0); } for (const s of [-1, 1]) { const q = malla(new T.BoxGeometry(7.4, 0.02, 0.1), new T.MeshBasicMaterial({ color: 0xf1eee6 }), ca); q.position.set(0, -0.11, s * 1.7); }
+  const b = COSAS.bandera(g, "1"); b.position.z = -0.6; const e = 0.4 / RADIO, r = 0.4, t1 = dice(ln, "putts") - 0.15, tc = dice(ln, "corto"), t2 = dice(ln, "cruza") - 0.25, tl = dice(ln, "calle") + 0.2, p1 = putter(g, e, { lado: -1 }), r1 = rodada([[t1, -0.55, 5.6], [tc, -0.3, 2.2, "sale"]], () => r, r), r2 = rodada([[t2, 0.75, 5.6], [t2 + 0.62, 0.95, -2.4, "lin"], [t2 + 0.74, 0.98, -3.4, "lin"], [tl + 0.3, 1.3, -6.1, "sale"]], (x, z) => (z < -2.7 ? r - 0.12 : r), r), otra = otraPelota(g, r), e1 = chapa("Corto", "Putt 1"), e2 = chapa("En la calle", "Putt 2", true);
+  suena(t1, "clic", 1.3); suena(t2, "clic", 1.3); suena(tc, "pop", 0.9); suena(tl, "golpe", 0.9); aroEn(tl, V(g.position.x + 1.2, 0.2, -5.8), 560);
+  return { cam: (t) => { const k = suave((t - t2) / 1.1); return { p: V(mez(16, 14, k), 11, mez(12, 9, k)), m: V(0, 1.7, mez(1.4, -3, k)), f: 42 }; },
+    bola: (t) => (t < t2 - 0.45 ? { p: V(0.75, r + 1.5 + Math.sin(t * 3) * 0.3, 7.5), r: t < t2 - 0.46 ? 0.001 : r } : t < t2 ? { p: salto(V(3.6, 3, 7), V(0.75, r, 5.6), (t - t2 + 0.45) / 0.4), r } : r2(t)),
+    pinta: (t) => { otra.poner(t < t1 ? { p: V(-0.55, r, 5.6) } : r1(t)); b.flamea(t); p1.pintaVarios(t, [[t1, -0.55, 5.6], [t2, 0.75, 5.6]], { amp: 130, dura: 0.55, antes: 0.95 }); junto(e1, V(g.position.x - 0.3, 0.8, 2.2), -40, -130, vive(t, tc, fin(ln))); junto(e2, V(g.position.x + 1.3, 0.8, -6), 0, -150, vive(t, tl, fin(ln))); } };
+}
+/* la del medio: sube y se queda; si vuelve faltó, si se pasa sobró */
+export async function uso(g, ln) {
+  const Z = -1.6, p = await elProducto(5.8, g), r = RADIO * p.e; await piso(g, "pasto", { ancho: 8.4, largo: 16.5, sin: (x, z) => Math.abs(x) < 0.62 && Math.abs(z - Z) < 2.9 }); const alt = apoyo(campo(p.pz.gs), r, 0, Z), cu = fondoDe(alt, Z - 48 * p.e, Z - 78 * p.e), borde = Z - 84 * p.e, I = 4.6; p.g.position.z = Z;
+  const tA = ini(ln) + 0.75, tS = dice(ln, "sube"), tP = tS - 0.42, tQ = dice(ln, "quedar") + 0.1, a = ini(ln + 1), tv = a + 0.55, tf = dice(ln + 1, "falto"), ts = dice(ln + 1, "pasa"), tw = Math.max(ts - 0.35, tf + 0.55), to = dice(ln + 1, "sobro");
+  const q1 = rodada([[tP, 0, I], [tS + 0.15, 0, Z + 2.2, "lin"], [tQ - 0.25, 0, cu - 0.16, "sale"], [tQ + 0.1, 0, cu, "suave"]], alt, r), q2 = rodada([[tv, 0, I], [tv + 0.3, 0, Z + 2, "lin"], [tv + 0.62, 0, Z - 0.4, "sale"], [tf + 0.12, 0, Z + 2.6, "entra"], [tf + 0.4, 0.12, Z + 3.5, "sale"]], alt, r), q3 = rodada([[tw, 0, I], [tw + 0.52, 0, borde, "lin"]], alt, r);
+  const palo = putter(g, p.e, { lado: -1 }), hits = [[tP, 0, I], [tv, 0, I], [tw, 0, I]], e1 = chapa("Justo", "Velocidad", true), e2 = chapa("Te faltó", "Velocidad"), e3 = chapa("Te sobró", "Velocidad"), sf = tw + 0.52, top = V(0, alt(0, borde), borde);
+  suena(tA, "golpe", 1); hits.forEach(([h]) => suena(h, "clic", 1.4)); suena(tQ, "campana", 1); suena(tf, "pop", 1); suena(sf, "viento", 0.8); suena(to, "pop", 1); aroEn(tQ, V(g.position.x, 2, cu), 700);
+  // sale volando, pica en el pasto y rueda un poco más
+  const cae = 0.55, vuela = (t) => { const u = t - sf, v = u - cae; return V(Math.min(u, 1.2) * 0.4, v < 0 ? mez(top.y, r, u / cae) + 4.6 * u * (cae - u) * 2 : r + Math.abs(Math.sin(v * 9)) * Math.exp(-v * 5) * 0.5, borde - 1.9 * Math.min(1, u / cae) - (v > 0 ? 0.3 * (1 - Math.exp(-v * 3)) : 0)); };
+  return { cam: (t) => { const A = { p: V(9.5, 9.5, 17.5), m: V(0, 0.9, 0.9), f: 38 }, B = { p: V(9.5, 5.2, 7), m: V(0, 1.1, Z), f: 40 }, D = { p: V(15.5, 8.6, 9), m: V(0, 0.9, -1), f: 48 }; return t < a - 0.2 ? mezCam(A, B, suave((t - tP) / 1.1)) : mezCam(B, D, suave((t - a + 0.2) / 0.6)); },
+    bola: (t) => { const S = V(0, r, I); if (t < tP) return { p: salto(V(0, 6, I), S, (t - ini(ln)) / 0.6, 0), r, ...(t > ini(ln) + 0.6 ? { eje: V(1, 0, 0), gira: 0 } : {}) }; if (t < a - 0.1) return q1(t); if (t < tv) return { p: salto(V(0, alt(0, cu), cu), S, (t - a + 0.1) / 0.5, 2), r }; const c = tf + 0.45; if (t < c) return q2(t); if (t < tw) return { p: salto(q2(c).p, S, (t - c) / Math.min(0.4, tw - c), 1.2), r }; return t < sf ? q3(t) : { p: vuela(t), r }; },
+    pinta: (t) => { entra(p.g, t, tA); palo.pintaVarios(t, hits, { amp: 120, dura: 0.5, antes: 0.8 }); junto(e1, V(g.position.x, 2.6, cu), 0, -230, vive(t, tQ, a)); junto(e2, V(g.position.x, 1.6, Z + 2), -90, -230, vive(t, tf, tw + 0.2)); junto(e3, V(g.position.x + 0.4, 0.8, borde - 2.6), 0, -150, vive(t, to, fin(ln + 1))); } };
+}

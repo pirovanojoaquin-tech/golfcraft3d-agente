@@ -32,10 +32,10 @@ export const C = { amarillo: 0xf8c400, rojo: 0xc9211e, azul: 0x1450b8, negro: 0x
 export const malla = (g, m, p) => { const x = new T.Mesh(g, m); x.castShadow = x.receiveShadow = true; p?.add(x); return x; };
 export const cargador = new STLLoader(), guarda = new Map();
 /* pieza real del catálogo: apoyada en y=0, centrada, con su lado más largo = tam */
-export async function pieza(slug, archivos, tam) {
+export async function pieza(slug, archivos, tam, giro = 0) {
   const gs = []; for (const a of archivos) { const k = `${slug}/${a}`; if (!guarda.has(k)) guarda.set(k, cargador.loadAsync(`/repo/disenos/${slug}/modelo-privado/${a}.stl`).then((g) => toCreasedNormals(g, 0.6))); gs.push((await guarda.get(k)).clone()); }
-  const caja = new T.Box3(); for (const g of gs) { g.rotateX(-Math.PI / 2); g.computeBoundingBox(); caja.union(g.boundingBox); } const s = caja.getSize(V()), c = caja.getCenter(V()), e = tam / Math.max(s.x, s.y, s.z);
-  for (const g of gs) { g.translate(-c.x, -caja.min.y, -c.z); g.scale(e, e, e); } return { gs, alto: s.y * e, ancho: s.x * e, largo: s.z * e };
+  const caja = new T.Box3(); for (const g of gs) { g.rotateX(-Math.PI / 2); if (giro) g.rotateY((giro * Math.PI) / 180); g.computeBoundingBox(); caja.union(g.boundingBox); } const s = caja.getSize(V()), c = caja.getCenter(V()), e = tam / Math.max(s.x, s.y, s.z);
+  for (const g of gs) { g.translate(-c.x, -caja.min.y, -c.z); g.scale(e, e, e); } return { gs, alto: s.y * e, ancho: s.x * e, largo: s.z * e, e };
 }
 export const poner = (pz, colores, p, o) => { const g = new T.Group(); pz.gs.forEach((x, i) => malla(x, plast(colores[i % colores.length], o), g)); p.add(g); return g; };
 // pelota con sus hoyuelos
