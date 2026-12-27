@@ -12,34 +12,34 @@
         {
           "pack": 1,
           "precio": 5600,
-          "comision": 4620,
+          "comision": 2226,
           "envio": 0,
           "filamento": 648,
-          "ganancia": 332
+          "ganancia": 2726
         },
         {
           "pack": 2,
           "precio": 11200,
-          "comision": 5516,
+          "comision": 3122,
           "envio": 0,
           "filamento": 1296,
-          "ganancia": 4388
+          "ganancia": 6782
         },
         {
           "pack": 3,
           "precio": 16000,
-          "comision": 6293,
+          "comision": 5300,
           "envio": 0,
           "filamento": 1944,
-          "ganancia": 7763
+          "ganancia": 8756
         },
         {
           "pack": 5,
           "precio": 25200,
-          "comision": 11704,
+          "comision": 7352,
           "envio": 0,
           "filamento": 3240,
-          "ganancia": 10256
+          "ganancia": 14608
         },
         {
           "pack": 10,
@@ -62,7 +62,7 @@
         "item_id": "MLA4128844806",
         "link": "http://articulo.mercadolibre.com.ar/MLA-4128844806-guia-agarre-grip-palo-golf-entrenamiento-pack-x2-impreso-3d-_JM",
         "precio": 11200,
-        "ganancia": 4388
+        "ganancia": 6782
       }
     },
     "pelota-de-golf-con-compartimento-secreto": {
@@ -75,34 +75,34 @@
         {
           "pack": 1,
           "precio": 4000,
-          "comision": 3300,
+          "comision": 1970,
           "envio": 0,
           "filamento": 656,
-          "ganancia": 44
+          "ganancia": 1374
         },
         {
           "pack": 2,
           "precio": 8000,
-          "comision": 3940,
+          "comision": 2610,
           "envio": 0,
           "filamento": 1312,
-          "ganancia": 2748
+          "ganancia": 4078
         },
         {
           "pack": 3,
           "precio": 11400,
-          "comision": 4484,
+          "comision": 3154,
           "envio": 0,
           "filamento": 1968,
-          "ganancia": 4948
+          "ganancia": 6278
         },
         {
           "pack": 5,
           "precio": 18000,
-          "comision": 8360,
+          "comision": 5620,
           "envio": 0,
           "filamento": 3280,
-          "ganancia": 6360
+          "ganancia": 9100
         },
         {
           "pack": 10,
@@ -128,42 +128,42 @@
         {
           "pack": 1,
           "precio": 3100,
-          "comision": 4244,
+          "comision": 1826,
           "envio": 0,
           "filamento": 356,
-          "ganancia": -1500
+          "ganancia": 918
         },
         {
           "pack": 2,
           "precio": 6200,
-          "comision": 4740,
+          "comision": 2322,
           "envio": 0,
           "filamento": 712,
-          "ganancia": 748
+          "ganancia": 3166
         },
         {
           "pack": 3,
           "precio": 8900,
-          "comision": 5182,
+          "comision": 2754,
           "envio": 0,
           "filamento": 1068,
-          "ganancia": 2650
+          "ganancia": 5078
         },
         {
           "pack": 5,
           "precio": 13900,
-          "comision": 5959,
+          "comision": 3554,
           "envio": 0,
           "filamento": 1780,
-          "ganancia": 6161
+          "ganancia": 8566
         },
         {
           "pack": 10,
           "precio": 26200,
-          "comision": 11870,
+          "comision": 7512,
           "envio": 0,
           "filamento": 3560,
-          "ganancia": 10770
+          "ganancia": 15128
         }
       ],
       "referencia": null,
@@ -178,7 +178,7 @@
         "item_id": "MLA4128844830",
         "link": "http://articulo.mercadolibre.com.ar/MLA-4128844830-guia-altura-tee-golf-regulador-drive-pack-x5-impreso-3d-verde-_JM",
         "precio": 13900,
-        "ganancia": 6161
+        "ganancia": 8566
       },
       "reactivado": {
         "pack": 5,
@@ -198,42 +198,42 @@
         {
           "pack": 1,
           "precio": 2100,
-          "comision": 4060,
+          "comision": 1666,
           "envio": 0,
           "filamento": 112,
-          "ganancia": -2072
+          "ganancia": 322
         },
         {
           "pack": 2,
           "precio": 4200,
-          "comision": 4396,
+          "comision": 2002,
           "envio": 0,
           "filamento": 224,
-          "ganancia": -420
+          "ganancia": 1974
         },
         {
           "pack": 3,
           "precio": 6100,
-          "comision": 4749,
+          "comision": 2306,
           "envio": 0,
           "filamento": 336,
-          "ganancia": 1015
+          "ganancia": 3458
         },
         {
           "pack": 5,
           "precio": 9600,
-          "comision": 5291,
+          "comision": 2866,
           "envio": 0,
           "filamento": 560,
-          "ganancia": 3749
+          "ganancia": 6174
         },
         {
           "pack": 10,
           "precio": 18000,
-          "comision": 6621,
+          "comision": 5620,
           "envio": 0,
           "filamento": 1120,
-          "ganancia": 10259
+          "ganancia": 11260
         }
       ],
       "referencia": null,
@@ -248,7 +248,7 @@
         "item_id": "MLA4128894236",
         "link": "http://articulo.mercadolibre.com.ar/MLA-4128894236-porta-tee-clip-gorra-golf-pack-x5-impreso-3d-verde-_JM",
         "precio": 9600,
-        "ganancia": 3749
+        "ganancia": 6174
       }
     },
     "marcador-de-bola": {
@@ -261,42 +261,42 @@
         {
           "pack": 1,
           "precio": 2100,
-          "comision": 4060,
+          "comision": 1666,
           "envio": 0,
           "filamento": 12,
-          "ganancia": -1972
+          "ganancia": 422
         },
         {
           "pack": 2,
           "precio": 4200,
-          "comision": 4396,
+          "comision": 2002,
           "envio": 0,
           "filamento": 24,
-          "ganancia": -220
+          "ganancia": 2174
         },
         {
           "pack": 3,
           "precio": 6100,
-          "comision": 4749,
+          "comision": 2306,
           "envio": 0,
           "filamento": 36,
-          "ganancia": 1315
+          "ganancia": 3758
         },
         {
           "pack": 5,
           "precio": 9600,
-          "comision": 5291,
+          "comision": 2866,
           "envio": 0,
           "filamento": 60,
-          "ganancia": 4249
+          "ganancia": 6674
         },
         {
           "pack": 10,
           "precio": 18000,
-          "comision": 6621,
+          "comision": 5620,
           "envio": 0,
           "filamento": 120,
-          "ganancia": 11259
+          "ganancia": 12260
         }
       ],
       "referencia": null,
@@ -311,7 +311,7 @@
         "item_id": "MLA4128968448",
         "link": "http://articulo.mercadolibre.com.ar/MLA-4128968448-marcador-pelota-golf-ball-marker-green-pack-x5-impreso-3d-rojo-_JM",
         "precio": 9600,
-        "ganancia": 4249
+        "ganancia": 6674
       }
     },
     "arco-de-putting": {
@@ -324,34 +324,34 @@
         {
           "pack": 1,
           "precio": 5600,
-          "comision": 4620,
+          "comision": 2226,
           "envio": 0,
           "filamento": 644,
-          "ganancia": 336
+          "ganancia": 2730
         },
         {
           "pack": 2,
           "precio": 11200,
-          "comision": 5516,
+          "comision": 3122,
           "envio": 0,
           "filamento": 1288,
-          "ganancia": 4396
+          "ganancia": 6790
         },
         {
           "pack": 3,
           "precio": 16000,
-          "comision": 6293,
+          "comision": 5300,
           "envio": 0,
           "filamento": 1932,
-          "ganancia": 7775
+          "ganancia": 8768
         },
         {
           "pack": 5,
           "precio": 25200,
-          "comision": 11704,
+          "comision": 7352,
           "envio": 0,
           "filamento": 3220,
-          "ganancia": 10276
+          "ganancia": 14628
         },
         {
           "pack": 10,
@@ -380,42 +380,42 @@
         {
           "pack": 1,
           "precio": 4200,
-          "comision": 4396,
+          "comision": 2002,
           "envio": 0,
           "filamento": 492,
-          "ganancia": -688
+          "ganancia": 1706
         },
         {
           "pack": 2,
           "precio": 8400,
-          "comision": 5068,
+          "comision": 2674,
           "envio": 0,
           "filamento": 984,
-          "ganancia": 2348
+          "ganancia": 4742
         },
         {
           "pack": 3,
           "precio": 12100,
-          "comision": 5679,
+          "comision": 3266,
           "envio": 0,
           "filamento": 1476,
-          "ganancia": 4945
+          "ganancia": 7358
         },
         {
           "pack": 5,
           "precio": 18900,
-          "comision": 6748,
+          "comision": 5764,
           "envio": 0,
           "filamento": 2460,
-          "ganancia": 9692
+          "ganancia": 10676
         },
         {
           "pack": 10,
           "precio": 35700,
-          "comision": 15008,
+          "comision": 5712,
           "envio": 0,
           "filamento": 4920,
-          "ganancia": 15772
+          "ganancia": 25068
         }
       ],
       "referencia": null,
@@ -430,7 +430,7 @@
         "item_id": "MLA4132599748",
         "link": "http://articulo.mercadolibre.com.ar/MLA-4132599748-pack-de-8-tees-de-golf-pack-x3-impreso-3d-blanco-_JM",
         "precio": 12100,
-        "ganancia": 4945
+        "ganancia": 7358
       }
     },
     "entrenador-de-alineacion-zwing": {
@@ -559,34 +559,34 @@
         {
           "pack": 1,
           "precio": 9300,
-          "comision": 5236,
+          "comision": 2818,
           "envio": 0,
           "filamento": 1084,
-          "ganancia": 2980
+          "ganancia": 5398
         },
         {
           "pack": 2,
           "precio": 18500,
-          "comision": 6688,
+          "comision": 5700,
           "envio": 0,
           "filamento": 2168,
-          "ganancia": 9644
+          "ganancia": 10632
         },
         {
           "pack": 3,
           "precio": 26500,
-          "comision": 11924,
+          "comision": 7560,
           "envio": 0,
           "filamento": 3252,
-          "ganancia": 11324
+          "ganancia": 15688
         },
         {
           "pack": 5,
           "precio": 41600,
-          "comision": 15956,
+          "comision": 6656,
           "envio": 0,
           "filamento": 5420,
-          "ganancia": 20224
+          "ganancia": 29524
         },
         {
           "pack": 10,
@@ -615,42 +615,42 @@
         {
           "pack": 1,
           "precio": 3800,
-          "comision": 3268,
+          "comision": 1938,
           "envio": 0,
           "filamento": 628,
-          "ganancia": -96
+          "ganancia": 1234
         },
         {
           "pack": 2,
           "precio": 7600,
-          "comision": 3876,
+          "comision": 2546,
           "envio": 0,
           "filamento": 1256,
-          "ganancia": 2468
+          "ganancia": 3798
         },
         {
           "pack": 3,
           "precio": 10900,
-          "comision": 4404,
+          "comision": 3074,
           "envio": 0,
           "filamento": 1884,
-          "ganancia": 4612
+          "ganancia": 5942
         },
         {
           "pack": 5,
           "precio": 17100,
-          "comision": 8216,
+          "comision": 5476,
           "envio": 0,
           "filamento": 3140,
-          "ganancia": 5744
+          "ganancia": 8484
         },
         {
           "pack": 10,
           "precio": 32300,
-          "comision": 11808,
+          "comision": 8488,
           "envio": 0,
           "filamento": 6280,
-          "ganancia": 14212
+          "ganancia": 17532
         }
       ],
       "referencia": null,
@@ -668,34 +668,34 @@
         {
           "pack": 1,
           "precio": 6500,
-          "comision": 4799,
+          "comision": 2370,
           "envio": 0,
           "filamento": 752,
-          "ganancia": 949
+          "ganancia": 3378
         },
         {
           "pack": 2,
           "precio": 12900,
-          "comision": 5794,
+          "comision": 3394,
           "envio": 0,
           "filamento": 1504,
-          "ganancia": 5602
+          "ganancia": 8002
         },
         {
           "pack": 3,
           "precio": 18500,
-          "comision": 6688,
+          "comision": 5700,
           "envio": 0,
           "filamento": 2256,
-          "ganancia": 9556
+          "ganancia": 10544
         },
         {
           "pack": 5,
           "precio": 29000,
-          "comision": 12317,
+          "comision": 7960,
           "envio": 0,
           "filamento": 3760,
-          "ganancia": 12923
+          "ganancia": 17280
         },
         {
           "pack": 10,
@@ -718,7 +718,7 @@
         "item_id": "MLA4160394822",
         "link": "http://articulo.mercadolibre.com.ar/MLA-4160394822-marcador-de-linea-para-pelota-golf-pack-x2-impreso-3d-verde-_JM",
         "precio": 12900,
-        "ganancia": 5602
+        "ganancia": 8002
       }
     },
     "soporte-de-plano-de-swing": {
@@ -731,18 +731,18 @@
         {
           "pack": 1,
           "precio": 12600,
-          "comision": 4676,
+          "comision": 3346,
           "envio": 0,
           "filamento": 1488,
-          "ganancia": 6436
+          "ganancia": 7766
         },
         {
           "pack": 2,
           "precio": 25200,
-          "comision": 10672,
+          "comision": 7352,
           "envio": 0,
           "filamento": 2976,
-          "ganancia": 11552
+          "ganancia": 14872
         },
         {
           "pack": 3,
@@ -785,7 +785,7 @@
         "item_id": "MLA2423191309",
         "link": "http://articulo.mercadolibre.com.ar/MLA-2423191309-soporte-de-plano-de-swing-golf-impreso-3d-_JM",
         "precio": 12600,
-        "ganancia": 6436
+        "ganancia": 7766
       }
     },
     "anillo-de-precision-para-el-putt": {
@@ -798,26 +798,26 @@
         {
           "pack": 1,
           "precio": 10100,
-          "comision": 4276,
+          "comision": 2946,
           "envio": 0,
           "filamento": 1220,
-          "ganancia": 4604
+          "ganancia": 5934
         },
         {
           "pack": 2,
           "precio": 20200,
-          "comision": 8712,
+          "comision": 5972,
           "envio": 0,
           "filamento": 2440,
-          "ganancia": 9048
+          "ganancia": 11788
         },
         {
           "pack": 3,
           "precio": 28900,
-          "comision": 11264,
+          "comision": 7944,
           "envio": 0,
           "filamento": 3660,
-          "ganancia": 13976
+          "ganancia": 17296
         },
         {
           "pack": 5,
@@ -852,7 +852,7 @@
         "item_id": "MLA2423292935",
         "link": "http://articulo.mercadolibre.com.ar/MLA-2423292935-anillo-de-precision-para-el-putt-golf-impreso-3d-_JM",
         "precio": 10100,
-        "ganancia": 4604
+        "ganancia": 5934
       }
     },
     "union-en-t-para-varillas-de-alineacion": {
@@ -865,26 +865,26 @@
         {
           "pack": 1,
           "precio": 7900,
-          "comision": 3924,
+          "comision": 2594,
           "envio": 0,
           "filamento": 916,
-          "ganancia": 3060
+          "ganancia": 4390
         },
         {
           "pack": 2,
           "precio": 15700,
-          "comision": 7992,
+          "comision": 5252,
           "envio": 0,
           "filamento": 1832,
-          "ganancia": 5876
+          "ganancia": 8616
         },
         {
           "pack": 3,
           "precio": 22400,
-          "comision": 9064,
+          "comision": 6324,
           "envio": 0,
           "filamento": 2748,
-          "ganancia": 10588
+          "ganancia": 13328
         },
         {
           "pack": 5,
@@ -919,7 +919,7 @@
         "item_id": "MLA2423204187",
         "link": "http://articulo.mercadolibre.com.ar/MLA-2423204187-union-en-t-para-varillas-de-alineacion-golf-impreso-3d-_JM",
         "precio": 7900,
-        "ganancia": 3060
+        "ganancia": 4390
       }
     },
     "adaptador-de-varilla-para-el-grip": {
@@ -932,42 +932,42 @@
         {
           "pack": 1,
           "precio": 2000,
-          "comision": 2980,
+          "comision": 1650,
           "envio": 0,
           "filamento": 304,
-          "ganancia": -1284
+          "ganancia": 46
         },
         {
           "pack": 2,
           "precio": 4000,
-          "comision": 3300,
+          "comision": 1970,
           "envio": 0,
           "filamento": 608,
-          "ganancia": 92
+          "ganancia": 1422
         },
         {
           "pack": 3,
           "precio": 5700,
-          "comision": 3572,
+          "comision": 2242,
           "envio": 0,
           "filamento": 912,
-          "ganancia": 1216
+          "ganancia": 2546
         },
         {
           "pack": 5,
           "precio": 9000,
-          "comision": 4100,
+          "comision": 2770,
           "envio": 0,
           "filamento": 1520,
-          "ganancia": 3380
+          "ganancia": 4710
         },
         {
           "pack": 10,
           "precio": 17000,
-          "comision": 8200,
+          "comision": 5460,
           "envio": 0,
           "filamento": 3040,
-          "ganancia": 5760
+          "ganancia": 8500
         }
       ],
       "referencia": null,
@@ -1042,18 +1042,18 @@
         {
           "pack": 1,
           "precio": 19200,
-          "comision": 9567,
+          "comision": 5812,
           "envio": 0,
           "filamento": 2696,
-          "ganancia": 6937
+          "ganancia": 10692
         },
         {
           "pack": 2,
           "precio": 38400,
-          "comision": 14014,
+          "comision": 6144,
           "envio": 0,
           "filamento": 5392,
-          "ganancia": 18994
+          "ganancia": 26864
         },
         {
           "pack": 3,
@@ -1100,42 +1100,42 @@
         {
           "pack": 1,
           "precio": 2300,
-          "comision": 4192,
+          "comision": 1698,
           "envio": 0,
           "filamento": 240,
-          "ganancia": -2132
+          "ganancia": 362
         },
         {
           "pack": 2,
           "precio": 4500,
-          "comision": 4461,
+          "comision": 2050,
           "envio": 0,
           "filamento": 480,
-          "ganancia": -441
+          "ganancia": 1970
         },
         {
           "pack": 3,
           "precio": 6500,
-          "comision": 4799,
+          "comision": 2370,
           "envio": 0,
           "filamento": 720,
-          "ganancia": 981
+          "ganancia": 3410
         },
         {
           "pack": 5,
           "precio": 10100,
-          "comision": 5347,
+          "comision": 2946,
           "envio": 0,
           "filamento": 1200,
-          "ganancia": 3553
+          "ganancia": 5954
         },
         {
           "pack": 10,
           "precio": 19100,
-          "comision": 6792,
+          "comision": 5796,
           "envio": 0,
           "filamento": 2400,
-          "ganancia": 9908
+          "ganancia": 10904
         }
       ],
       "referencia": null,
@@ -1150,7 +1150,7 @@
         "item_id": "MLA2294229755",
         "link": "http://articulo.mercadolibre.com.ar/MLA-2294229755-marcadores-de-bola-con-tu-inicial-x4-golf-pack-x5-negro-_JM",
         "precio": 10100,
-        "ganancia": 3553
+        "ganancia": 5954
       }
     },
     "arreglapiques-con-marcador": {
@@ -1163,42 +1163,42 @@
         {
           "pack": 1,
           "precio": 2600,
-          "comision": 3076,
+          "comision": 1746,
           "envio": 0,
           "filamento": 192,
-          "ganancia": -668
+          "ganancia": 662
         },
         {
           "pack": 2,
           "precio": 5100,
-          "comision": 3476,
+          "comision": 2146,
           "envio": 0,
           "filamento": 384,
-          "ganancia": 1240
+          "ganancia": 2570
         },
         {
           "pack": 3,
           "precio": 7300,
-          "comision": 3828,
+          "comision": 2498,
           "envio": 0,
           "filamento": 576,
-          "ganancia": 2896
+          "ganancia": 4226
         },
         {
           "pack": 5,
           "precio": 11400,
-          "comision": 4484,
+          "comision": 3154,
           "envio": 0,
           "filamento": 960,
-          "ganancia": 5956
+          "ganancia": 7286
         },
         {
           "pack": 10,
           "precio": 21500,
-          "comision": 8920,
+          "comision": 6180,
           "envio": 0,
           "filamento": 1920,
-          "ganancia": 10660
+          "ganancia": 13400
         }
       ],
       "referencia": null,
@@ -1217,7 +1217,7 @@
         "item_id": "MLA2423242741",
         "link": "http://articulo.mercadolibre.com.ar/MLA-2423242741-arreglapiques-golf-con-marcador-de-bola-pack-x3-impreso-3d-_JM",
         "precio": 7300,
-        "ganancia": 2896
+        "ganancia": 4226
       }
     },
     "porta-guante-de-golf": {
@@ -1230,34 +1230,34 @@
         {
           "pack": 1,
           "precio": 7900,
-          "comision": 5016,
+          "comision": 2594,
           "envio": 0,
           "filamento": 928,
-          "ganancia": 1956
+          "ganancia": 4378
         },
         {
           "pack": 2,
           "precio": 15700,
-          "comision": 6241,
+          "comision": 5252,
           "envio": 0,
           "filamento": 1856,
-          "ganancia": 7603
+          "ganancia": 8592
         },
         {
           "pack": 3,
           "precio": 22400,
-          "comision": 11256,
+          "comision": 6324,
           "envio": 0,
           "filamento": 2784,
-          "ganancia": 8360
+          "ganancia": 13292
         },
         {
           "pack": 5,
           "precio": 35300,
-          "comision": 14949,
+          "comision": 5648,
           "envio": 0,
           "filamento": 4640,
-          "ganancia": 15711
+          "ganancia": 25012
         },
         {
           "pack": 10,
@@ -1280,7 +1280,7 @@
         "item_id": "MLA2295598347",
         "link": "http://articulo.mercadolibre.com.ar/MLA-2295598347-porta-guante-de-golf-pack-x2-impreso-3d-negro-_JM",
         "precio": 15700,
-        "ganancia": 7603
+        "ganancia": 8592
       }
     },
     "exhibidor-de-pared-para-12-pelotas": {
@@ -1350,34 +1350,34 @@
         {
           "pack": 1,
           "precio": 8700,
-          "comision": 5125,
+          "comision": 2722,
           "envio": 0,
           "filamento": 1028,
-          "ganancia": 2547
+          "ganancia": 4950
         },
         {
           "pack": 2,
           "precio": 17400,
-          "comision": 6517,
+          "comision": 5524,
           "envio": 0,
           "filamento": 2056,
-          "ganancia": 8827
+          "ganancia": 9820
         },
         {
           "pack": 3,
           "precio": 24800,
-          "comision": 11646,
+          "comision": 7288,
           "envio": 0,
           "filamento": 3084,
-          "ganancia": 10070
+          "ganancia": 14428
         },
         {
           "pack": 5,
           "precio": 39100,
-          "comision": 15562,
+          "comision": 6256,
           "envio": 0,
           "filamento": 5140,
-          "ganancia": 18398
+          "ganancia": 27704
         },
         {
           "pack": 10,
@@ -1406,34 +1406,34 @@
         {
           "pack": 1,
           "precio": 9000,
-          "comision": 5181,
+          "comision": 2770,
           "envio": 0,
           "filamento": 1036,
-          "ganancia": 2783
+          "ganancia": 5194
         },
         {
           "pack": 2,
           "precio": 18000,
-          "comision": 6621,
+          "comision": 5620,
           "envio": 0,
           "filamento": 2072,
-          "ganancia": 9307
+          "ganancia": 10308
         },
         {
           "pack": 3,
           "precio": 25700,
-          "comision": 11808,
+          "comision": 7432,
           "envio": 0,
           "filamento": 3108,
-          "ganancia": 10784
+          "ganancia": 15160
         },
         {
           "pack": 5,
           "precio": 40400,
-          "comision": 15778,
+          "comision": 6464,
           "envio": 0,
           "filamento": 5180,
-          "ganancia": 19442
+          "ganancia": 28756
         },
         {
           "pack": 10,
@@ -1464,42 +1464,42 @@
         {
           "pack": 1,
           "precio": 5400,
-          "comision": 4644,
+          "comision": 2194,
           "envio": 0,
           "filamento": 604,
-          "ganancia": 152
+          "ganancia": 2602
         },
         {
           "pack": 2,
           "precio": 10700,
-          "comision": 5457,
+          "comision": 3042,
           "envio": 0,
           "filamento": 1208,
-          "ganancia": 4035
+          "ganancia": 6450
         },
         {
           "pack": 3,
           "precio": 15300,
-          "comision": 6182,
+          "comision": 5188,
           "envio": 0,
           "filamento": 1812,
-          "ganancia": 7306
+          "ganancia": 8300
         },
         {
           "pack": 5,
           "precio": 24000,
-          "comision": 11531,
+          "comision": 7160,
           "envio": 0,
           "filamento": 3020,
-          "ganancia": 9449
+          "ganancia": 13820
         },
         {
           "pack": 10,
           "precio": 45300,
-          "comision": 16560,
+          "comision": 7248,
           "envio": 0,
           "filamento": 6040,
-          "ganancia": 22700
+          "ganancia": 32012
         }
       ],
       "referencia": null,
@@ -1516,7 +1516,7 @@
         "item_id": "MLA4334232392",
         "link": "http://articulo.mercadolibre.com.ar/MLA-4334232392-etiqueta-de-bolsa-con-tu-nombre-golf-pack-x2-impreso-3d-verde-_JM",
         "precio": 10700,
-        "ganancia": 4035
+        "ganancia": 6450
       }
     },
     "soporte-de-alineacion-para-launch-monitor": {
@@ -1529,42 +1529,42 @@
         {
           "pack": 1,
           "precio": 16200,
-          "comision": 5857,
+          "comision": 5089,
           "envio": 0,
           "filamento": 2168,
-          "ganancia": 8175
+          "ganancia": 8943
         },
         {
           "pack": 2,
           "precio": 32400,
-          "comision": 13333,
+          "comision": 8018,
           "envio": 0,
           "filamento": 4336,
-          "ganancia": 14731
+          "ganancia": 20046
         },
         {
           "pack": 3,
           "precio": 46300,
-          "comision": 7408,
+          "comision": 6714,
           "envio": 0,
           "filamento": 6504,
-          "ganancia": 32388
+          "ganancia": 33082
         },
         {
           "pack": 5,
           "precio": 72900,
-          "comision": 11664,
+          "comision": 10570,
           "envio": 0,
           "filamento": 10840,
-          "ganancia": 50396
+          "ganancia": 51490
         },
         {
           "pack": 10,
           "precio": 137700,
-          "comision": 22032,
+          "comision": 19966,
           "envio": 0,
           "filamento": 21680,
-          "ganancia": 93988
+          "ganancia": 96054
         }
       ],
       "referencia": null,
@@ -1589,18 +1589,18 @@
         {
           "pack": 1,
           "precio": 17400,
-          "comision": 5998,
+          "comision": 5524,
           "envio": 0,
           "filamento": 2376,
-          "ganancia": 9026
+          "ganancia": 9500
         },
         {
           "pack": 2,
           "precio": 34800,
-          "comision": 13591,
+          "comision": 5568,
           "envio": 0,
           "filamento": 4752,
-          "ganancia": 16457
+          "ganancia": 24480
         },
         {
           "pack": 3,
@@ -1645,34 +1645,34 @@
         {
           "pack": 1,
           "precio": 7300,
-          "comision": 4902,
+          "comision": 2498,
           "envio": 0,
           "filamento": 868,
-          "ganancia": 1530
+          "ganancia": 3934
         },
         {
           "pack": 2,
           "precio": 14600,
-          "comision": 6070,
+          "comision": 3666,
           "envio": 0,
           "filamento": 1736,
-          "ganancia": 6794
+          "ganancia": 9198
         },
         {
           "pack": 3,
           "precio": 20900,
-          "comision": 7075,
+          "comision": 6084,
           "envio": 0,
           "filamento": 2604,
-          "ganancia": 11221
+          "ganancia": 12212
         },
         {
           "pack": 5,
           "precio": 32800,
-          "comision": 12929,
+          "comision": 8568,
           "envio": 0,
           "filamento": 4340,
-          "ganancia": 15531
+          "ganancia": 19892
         },
         {
           "pack": 10,
@@ -1697,7 +1697,7 @@
         "item_id": "MLA2398156513",
         "link": "http://articulo.mercadolibre.com.ar/MLA-2398156513-posa-palos-para-el-green-golf-pack-x2-impreso-3d-negro-_JM",
         "precio": 14600,
-        "ganancia": 6794
+        "ganancia": 9198
       }
     },
     "recogepelotas-para-el-putter": {
@@ -1710,26 +1710,26 @@
         {
           "pack": 1,
           "precio": 14000,
-          "comision": 5964,
+          "comision": 3570,
           "envio": 0,
           "filamento": 944,
-          "ganancia": 7092
+          "ganancia": 9486
         },
         {
           "pack": 2,
           "precio": 28000,
-          "comision": 12152,
+          "comision": 7800,
           "envio": 0,
           "filamento": 1888,
-          "ganancia": 13960
+          "ganancia": 18312
         },
         {
           "pack": 3,
           "precio": 39900,
-          "comision": 15680,
+          "comision": 6384,
           "envio": 0,
           "filamento": 2832,
-          "ganancia": 21388
+          "ganancia": 30684
         },
         {
           "pack": 5,
@@ -1760,7 +1760,7 @@
         "item_id": "MLA2402164163",
         "link": "http://articulo.mercadolibre.com.ar/MLA-2402164163-recogepelotas-golf-putter-levanta-pelota-grip-accesorio-negro-_JM",
         "precio": 14000,
-        "ganancia": 7092
+        "ganancia": 9486
       }
     },
     "soporte-de-pared-para-3-palos": {
@@ -1773,18 +1773,18 @@
         {
           "pack": 1,
           "precio": 15400,
-          "comision": 5768,
+          "comision": 5204,
           "envio": 0,
           "filamento": 2036,
-          "ganancia": 7596
+          "ganancia": 8160
         },
         {
           "pack": 2,
           "precio": 30800,
-          "comision": 13174,
+          "comision": 8248,
           "envio": 0,
           "filamento": 4072,
-          "ganancia": 13554
+          "ganancia": 18480
         },
         {
           "pack": 3,
@@ -1829,10 +1829,10 @@
         {
           "pack": 1,
           "precio": 30000,
-          "comision": 11440,
+          "comision": 8120,
           "envio": 0,
           "filamento": 3811,
-          "ganancia": 14749
+          "ganancia": 18069
         },
         {
           "pack": 2,
@@ -1942,18 +1942,18 @@
         {
           "pack": 1,
           "precio": 14000,
-          "comision": 4900,
+          "comision": 3570,
           "envio": 0,
           "filamento": 187,
-          "ganancia": 8913
+          "ganancia": 10243
         },
         {
           "pack": 2,
           "precio": 28000,
-          "comision": 11120,
+          "comision": 7800,
           "envio": 0,
           "filamento": 374,
-          "ganancia": 16506
+          "ganancia": 19826
         },
         {
           "pack": 3,
@@ -1998,18 +1998,18 @@
         {
           "pack": 1,
           "precio": 14000,
-          "comision": 4900,
+          "comision": 3570,
           "envio": 0,
           "filamento": 173,
-          "ganancia": 8927
+          "ganancia": 10257
         },
         {
           "pack": 2,
           "precio": 28000,
-          "comision": 11120,
+          "comision": 7800,
           "envio": 0,
           "filamento": 347,
-          "ganancia": 16533
+          "ganancia": 19853
         },
         {
           "pack": 3,
@@ -2054,18 +2054,18 @@
         {
           "pack": 1,
           "precio": 14000,
-          "comision": 4900,
+          "comision": 3570,
           "envio": 0,
           "filamento": 612,
-          "ganancia": 8488
+          "ganancia": 9818
         },
         {
           "pack": 2,
           "precio": 28000,
-          "comision": 11120,
+          "comision": 7800,
           "envio": 0,
           "filamento": 1224,
-          "ganancia": 15656
+          "ganancia": 18976
         },
         {
           "pack": 3,
@@ -2110,10 +2110,10 @@
         {
           "pack": 1,
           "precio": 25200,
-          "comision": 10672,
+          "comision": 7352,
           "envio": 0,
           "filamento": 3145,
-          "ganancia": 11383
+          "ganancia": 14703
         },
         {
           "pack": 2,
@@ -2166,18 +2166,18 @@
         {
           "pack": 1,
           "precio": 16200,
-          "comision": 8072,
+          "comision": 5332,
           "envio": 0,
           "filamento": 1850,
-          "ganancia": 6278
+          "ganancia": 9018
         },
         {
           "pack": 2,
           "precio": 32400,
-          "comision": 11824,
+          "comision": 8504,
           "envio": 0,
           "filamento": 3699,
-          "ganancia": 16877
+          "ganancia": 20197
         },
         {
           "pack": 3,
@@ -2222,18 +2222,18 @@
         {
           "pack": 1,
           "precio": 14200,
-          "comision": 4932,
+          "comision": 3602,
           "envio": 0,
           "filamento": 1584,
-          "ganancia": 7684
+          "ganancia": 9014
         },
         {
           "pack": 2,
           "precio": 28400,
-          "comision": 11184,
+          "comision": 7864,
           "envio": 0,
           "filamento": 3169,
-          "ganancia": 14047
+          "ganancia": 17367
         },
         {
           "pack": 3,
@@ -2278,10 +2278,10 @@
         {
           "pack": 1,
           "precio": 22600,
-          "comision": 8723,
+          "comision": 5983,
           "envio": 0,
           "filamento": 2774,
-          "ganancia": 11102
+          "ganancia": 13843
         },
         {
           "pack": 2,
@@ -2334,18 +2334,18 @@
         {
           "pack": 1,
           "precio": 14000,
-          "comision": 4900,
+          "comision": 3570,
           "envio": 0,
           "filamento": 1156,
-          "ganancia": 7944
+          "ganancia": 9274
         },
         {
           "pack": 2,
           "precio": 28000,
-          "comision": 11120,
+          "comision": 7800,
           "envio": 0,
           "filamento": 2312,
-          "ganancia": 14568
+          "ganancia": 17888
         },
         {
           "pack": 3,
@@ -2390,18 +2390,18 @@
         {
           "pack": 1,
           "precio": 14000,
-          "comision": 4900,
+          "comision": 3570,
           "envio": 0,
           "filamento": 1030,
-          "ganancia": 8070
+          "ganancia": 9400
         },
         {
           "pack": 2,
           "precio": 28000,
-          "comision": 11120,
+          "comision": 7800,
           "envio": 0,
           "filamento": 2060,
-          "ganancia": 14820
+          "ganancia": 18140
         },
         {
           "pack": 3,
@@ -2446,18 +2446,18 @@
         {
           "pack": 1,
           "precio": 14000,
-          "comision": 4900,
+          "comision": 3570,
           "envio": 0,
           "filamento": 1102,
-          "ganancia": 7998
+          "ganancia": 9328
         },
         {
           "pack": 2,
           "precio": 28000,
-          "comision": 11120,
+          "comision": 7800,
           "envio": 0,
           "filamento": 2203,
-          "ganancia": 14677
+          "ganancia": 17997
         },
         {
           "pack": 3,
@@ -2502,10 +2502,10 @@
         {
           "pack": 1,
           "precio": 28200,
-          "comision": 11152,
+          "comision": 7832,
           "envio": 0,
           "filamento": 3563,
-          "ganancia": 13485
+          "ganancia": 16805
         },
         {
           "pack": 2,
@@ -2558,18 +2558,18 @@
         {
           "pack": 1,
           "precio": 14000,
-          "comision": 4900,
+          "comision": 3570,
           "envio": 0,
           "filamento": 609,
-          "ganancia": 8491
+          "ganancia": 9821
         },
         {
           "pack": 2,
           "precio": 28000,
-          "comision": 11120,
+          "comision": 7800,
           "envio": 0,
           "filamento": 1217,
-          "ganancia": 15663
+          "ganancia": 18983
         },
         {
           "pack": 3,
@@ -2614,18 +2614,18 @@
         {
           "pack": 1,
           "precio": 14000,
-          "comision": 4900,
+          "comision": 3570,
           "envio": 0,
           "filamento": 330,
-          "ganancia": 8770
+          "ganancia": 10100
         },
         {
           "pack": 2,
           "precio": 28000,
-          "comision": 11120,
+          "comision": 7800,
           "envio": 0,
           "filamento": 660,
-          "ganancia": 16220
+          "ganancia": 19540
         },
         {
           "pack": 3,
@@ -2726,10 +2726,10 @@
         {
           "pack": 1,
           "precio": 32800,
-          "comision": 11560,
+          "comision": 8240,
           "envio": 0,
           "filamento": 4216,
-          "ganancia": 17024
+          "ganancia": 20344
         },
         {
           "pack": 2,
@@ -2841,10 +2841,10 @@
         {
           "pack": 1,
           "precio": 29400,
-          "comision": 11050,
+          "comision": 7730,
           "envio": 0,
           "filamento": 3737,
-          "ganancia": 14613
+          "ganancia": 17933
         },
         {
           "pack": 2,
@@ -3017,10 +3017,10 @@
         {
           "pack": 1,
           "precio": 18800,
-          "comision": 8168,
+          "comision": 5428,
           "envio": 0,
           "filamento": 2213,
-          "ganancia": 8418
+          "ganancia": 11159
         },
         {
           "pack": 2,
@@ -3073,10 +3073,10 @@
         {
           "pack": 1,
           "precio": 19800,
-          "comision": 8648,
+          "comision": 5908,
           "envio": 0,
           "filamento": 2380,
-          "ganancia": 8772
+          "ganancia": 11512
         },
         {
           "pack": 2,
@@ -3129,18 +3129,18 @@
         {
           "pack": 1,
           "precio": 14000,
-          "comision": 4662,
+          "comision": 3332,
           "envio": 0,
           "filamento": 673,
-          "ganancia": 8665
+          "ganancia": 9995
         },
         {
           "pack": 2,
           "precio": 28000,
-          "comision": 10644,
+          "comision": 7324,
           "envio": 0,
           "filamento": 1346,
-          "ganancia": 16010
+          "ganancia": 19330
         },
         {
           "pack": 3,
@@ -3148,7 +3148,7 @@
           "comision": 5706,
           "envio": 0,
           "filamento": 2020,
-          "ganancia": 32175
+          "ganancia": 32174
         },
         {
           "pack": 5,
@@ -3187,18 +3187,18 @@
         {
           "pack": 1,
           "precio": 14000,
-          "comision": 4900,
+          "comision": 3570,
           "envio": 0,
           "filamento": 292,
-          "ganancia": 8808
+          "ganancia": 10138
         },
         {
           "pack": 2,
           "precio": 28000,
-          "comision": 11120,
+          "comision": 7800,
           "envio": 0,
           "filamento": 585,
-          "ganancia": 16295
+          "ganancia": 19615
         },
         {
           "pack": 3,
@@ -3243,18 +3243,18 @@
         {
           "pack": 1,
           "precio": 14000,
-          "comision": 4900,
+          "comision": 3570,
           "envio": 0,
           "filamento": 571,
-          "ganancia": 8529
+          "ganancia": 9859
         },
         {
           "pack": 2,
           "precio": 28000,
-          "comision": 11120,
+          "comision": 7800,
           "envio": 0,
           "filamento": 1142,
-          "ganancia": 15738
+          "ganancia": 19058
         },
         {
           "pack": 3,
@@ -3299,18 +3299,18 @@
         {
           "pack": 1,
           "precio": 14000,
-          "comision": 4900,
+          "comision": 3570,
           "envio": 0,
           "filamento": 826,
-          "ganancia": 8274
+          "ganancia": 9604
         },
         {
           "pack": 2,
           "precio": 28000,
-          "comision": 11120,
+          "comision": 7800,
           "envio": 0,
           "filamento": 1652,
-          "ganancia": 15228
+          "ganancia": 18548
         },
         {
           "pack": 3,
@@ -3355,18 +3355,18 @@
         {
           "pack": 1,
           "precio": 14000,
-          "comision": 4900,
+          "comision": 3570,
           "envio": 0,
           "filamento": 299,
-          "ganancia": 8801
+          "ganancia": 10131
         },
         {
           "pack": 2,
           "precio": 28000,
-          "comision": 11120,
+          "comision": 7800,
           "envio": 0,
           "filamento": 598,
-          "ganancia": 16282
+          "ganancia": 19602
         },
         {
           "pack": 3,
@@ -3411,18 +3411,18 @@
         {
           "pack": 1,
           "precio": 14000,
-          "comision": 4900,
+          "comision": 3570,
           "envio": 0,
           "filamento": 680,
-          "ganancia": 8420
+          "ganancia": 9750
         },
         {
           "pack": 2,
           "precio": 28000,
-          "comision": 11120,
+          "comision": 7800,
           "envio": 0,
           "filamento": 1360,
-          "ganancia": 15520
+          "ganancia": 18840
         },
         {
           "pack": 3,
@@ -3467,18 +3467,18 @@
         {
           "pack": 1,
           "precio": 14000,
-          "comision": 4900,
+          "comision": 3570,
           "envio": 0,
           "filamento": 898,
-          "ganancia": 8202
+          "ganancia": 9532
         },
         {
           "pack": 2,
           "precio": 28000,
-          "comision": 11120,
+          "comision": 7800,
           "envio": 0,
           "filamento": 1795,
-          "ganancia": 15085
+          "ganancia": 18405
         },
         {
           "pack": 3,
@@ -3523,18 +3523,18 @@
         {
           "pack": 1,
           "precio": 14000,
-          "comision": 4900,
+          "comision": 3570,
           "envio": 0,
           "filamento": 513,
-          "ganancia": 8587
+          "ganancia": 9917
         },
         {
           "pack": 2,
           "precio": 28000,
-          "comision": 11120,
+          "comision": 7800,
           "envio": 0,
           "filamento": 1027,
-          "ganancia": 15853
+          "ganancia": 19173
         },
         {
           "pack": 3,
@@ -3635,18 +3635,18 @@
         {
           "pack": 1,
           "precio": 14800,
-          "comision": 5028,
+          "comision": 3698,
           "envio": 0,
           "filamento": 1669,
-          "ganancia": 8103
+          "ganancia": 9433
         },
         {
           "pack": 2,
           "precio": 29600,
-          "comision": 11376,
+          "comision": 8056,
           "envio": 0,
           "filamento": 3339,
-          "ganancia": 14885
+          "ganancia": 18205
         },
         {
           "pack": 3,
@@ -3748,10 +3748,10 @@
         {
           "pack": 1,
           "precio": 32200,
-          "comision": 11792,
+          "comision": 8472,
           "envio": 0,
           "filamento": 4124,
-          "ganancia": 16284
+          "ganancia": 19604
         },
         {
           "pack": 2,
@@ -3804,18 +3804,18 @@
         {
           "pack": 1,
           "precio": 14000,
-          "comision": 4900,
+          "comision": 3570,
           "envio": 0,
           "filamento": 646,
-          "ganancia": 8454
+          "ganancia": 9784
         },
         {
           "pack": 2,
           "precio": 28000,
-          "comision": 11120,
+          "comision": 7800,
           "envio": 0,
           "filamento": 1292,
-          "ganancia": 15588
+          "ganancia": 18908
         },
         {
           "pack": 3,
@@ -3860,10 +3860,10 @@
         {
           "pack": 1,
           "precio": 30800,
-          "comision": 11568,
+          "comision": 8248,
           "envio": 0,
           "filamento": 3913,
-          "ganancia": 15319
+          "ganancia": 18639
         },
         {
           "pack": 2,
@@ -3918,10 +3918,10 @@
         {
           "pack": 1,
           "precio": 22000,
-          "comision": 9000,
+          "comision": 6260,
           "envio": 0,
           "filamento": 2683,
-          "ganancia": 10317
+          "ganancia": 13057
         },
         {
           "pack": 2,
@@ -3976,10 +3976,10 @@
         {
           "pack": 1,
           "precio": 52500,
-          "comision": 7534,
+          "comision": 8400,
           "envio": 8290,
           "filamento": 5634,
-          "ganancia": 31042,
+          "ganancia": 30176,
           "envio_sumado": 9700
         },
         {
