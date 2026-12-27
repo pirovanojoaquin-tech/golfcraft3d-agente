@@ -1,6 +1,8 @@
 {
   "desde": "2026-12-27T19:16:15+00:00",
-  "hechos": {},
+  "hechos": {
+    "f7e1c8349703c739": "2026-12-27T19:32:25+00:00"
+  },
   "aviso_permiso": null,
-  "enviados": 0
+  "enviados": 1
 }
