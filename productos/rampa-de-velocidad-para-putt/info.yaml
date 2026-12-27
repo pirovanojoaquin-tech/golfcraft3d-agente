@@ -82,7 +82,8 @@ estreno_desde: '2027-01-04'
 orden_estreno: 15
 ig_permalink: https://www.instagram.com/p/DbLlDDklr-8/
 giro_dir: null
-ml_categoria: MLA1358
+ml_categoria: MLA1347  # Golf > Otros, sin Mercado Envíos: OK del dueño 27/12/2026
+ml_envio: a_convenir
 tomas:
 - nombre: uso-1
   escena: real

@@ -251,7 +251,8 @@ tomas:
     - - 0
       - 0
     fstop: 5
-ml_categoria: MLA1358  # Deportes y Fitness > Otros (tiene Mercado Envíos)
+ml_categoria: MLA1347  # Golf > Otros, sin Mercado Envíos: OK del dueño 27/12/2026
+ml_envio: a_convenir
 evaluacion:
   compra: 6
   funcion: 7

@@ -73,7 +73,8 @@ combinaciones:
     marcador: amarillo
 ficha:
   colores_motivo: "Rojo primero: se usa en el green y en el bolsillo; el rojo se encuentra rápido en el pasto y en la bolsa."
-ml_categoria: MLA1358  # Deportes y Fitness > Otros (tiene Mercado Envíos)
+ml_categoria: MLA1347  # Golf > Otros, sin Mercado Envíos: OK del dueño 27/12/2026
+ml_envio: a_convenir
 tomas:
 - nombre: uso-1
   escena: real

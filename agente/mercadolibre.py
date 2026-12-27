@@ -1922,6 +1922,21 @@ def cambiar_categoria(slug, nueva):
         _cambiar_categoria(slug, nueva, ent["item_id"])  # el pack de entrada, solo si el principal aceptó
 
 
+def cambiar_categorias(nueva, slugs):
+    """Varios productos a la misma categoría, de a uno. Después de cada uno espera y mira si ML lo frenó: si alguno no
+    acepta o queda sin estar activo, corta ahí y no toca los siguientes."""
+    for slug in slugs:
+        p = cargar()["productos"][slug]
+        for item_id in [x for x in (p["item_id"], (p.get("entrada") or {}).get("item_id")) if x]:
+            if not _cambiar_categoria(slug, nueva, item_id):
+                raise SystemExit(f"CORTO en {slug}: {item_id} no cambió de categoría")
+            time.sleep(25)
+            it = api("GET", f"/items/{item_id}")
+            print(f"CONTROL {slug} {item_id}: [{it.get('status')} {it.get('sub_status')}] {it.get('category_id')} ${it.get('price')}")
+            if it.get("status") != "active":
+                raise SystemExit(f"CORTO en {slug}: {item_id} quedó {it.get('status')}")
+
+
 def _cambiar_categoria(slug, nueva, item_id):
     estado = cargar()
     p = estado["productos"][slug]
@@ -2089,6 +2104,9 @@ def main():
     sub.add_parser("republicar").add_argument("slugs", nargs="+")
     sub.add_parser("activar_envios").add_argument("slugs", nargs="+")
     sub.add_parser("sumar_envio").add_argument("slugs", nargs="+")
+    varias = sub.add_parser("cambiar_categorias")
+    varias.add_argument("nueva")
+    varias.add_argument("slugs", nargs="+")
     sub.add_parser("actualizar_precio").add_argument("slug")
     ee = sub.add_parser("explicar_envio")
     ee.add_argument("slugs", nargs="+")
@@ -2148,6 +2166,8 @@ def main():
         cambiar_categoria(a.slug, a.nueva)
     elif a.cmd == "cotizar":
         cotizar(a.paquete, a.precio, a.cat)
+    elif a.cmd == "cambiar_categorias":
+        cambiar_categorias(a.nueva, a.slugs)
     elif a.cmd == "actualizar_precio":
         actualizar_precio(a.slug)
     elif a.cmd == "sumar_envio":

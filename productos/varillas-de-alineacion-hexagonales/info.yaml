@@ -89,7 +89,8 @@ orden_estreno: 30
 ig_permalink: https://www.instagram.com/p/Dbo9qCxDdmL/
 giro_dir: null
 modelo_vista: disenos/varillas-de-alineacion-hexagonales/modelo-privado/vista.stl
-ml_categoria: MLA1358
+ml_categoria: MLA1347  # Golf > Otros, sin Mercado Envíos: OK del dueño 27/12/2026
+ml_envio: a_convenir
 paquete_mm:
   largo: 345
   ancho: 30

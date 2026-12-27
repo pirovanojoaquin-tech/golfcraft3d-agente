@@ -261,7 +261,8 @@ tomas:
   angulo: 26
   giro: 30
   margen: 1.3
-ml_categoria: MLA1358  # Deportes y Fitness > Otros (Golf > Otros no tiene Mercado Envíos)
+ml_categoria: MLA1347  # Golf > Otros, sin Mercado Envíos: OK del dueño 27/12/2026
+ml_envio: a_convenir
 fotos_aprobadas: '2026-12-22'
 paquete_mm: {largo: 110, ancho: 75, alto: 35}  # como viaja: apilado o desarmado
 evaluacion:
