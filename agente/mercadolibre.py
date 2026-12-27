@@ -353,17 +353,44 @@ def a_convenir(info):
     return info.get("ml_envio") == "a_convenir"
 
 
+def cotizar_envio(precio, dims, user_id):
+    """Lo que paga el vendedor por el envío gratis de un aviso de ese precio. Hay que mandar `item_price`: sin eso ML
+    responde $0 (27/12/2026: 13 avisos se calcularon con el envío en cero)."""
+    d = api("GET", f"/users/{user_id}/shipping_options/free", params={
+        "dimensions": dims, "item_price": precio, "listing_type_id": CFG["tipo_publicacion"], "mode": "me2",
+        "condition": "new", "verbose": "true"})
+    return (d.get("coverage") or {}).get("all_country", {}).get("list_cost") or 0
+
+
 def envio_a_cargo(precio, info, n, user_id):
     if precio < CFG["umbral_envio_gratis"] or a_convenir(info):
         return 0  # lo paga el comprador
     try:
-        d = api("GET", f"/users/{user_id}/shipping_options/free", params={"dimensions": dimensiones(info, n)})
-        return d.get("coverage", {}).get("all_country", {}).get("list_cost", 0)
+        costo = cotizar_envio(precio, dimensiones(info, n), user_id)
+        if costo:
+            return costo
+        motivo = "ML respondió $0"
     except ErrorML as e:
-        # sin Mercado Envíos activado ML no cotiza: usamos un estimado y lo avisamos en la propuesta
-        print(f"Envío no cotizado ({e}); se usa el estimado de config.yaml")
-        ENVIO_ESTIMADO.add(n)
-        return CFG.get("envio_estimado", 9000)
+        motivo = e
+    # si ML no cotiza, un estimado: nunca $0, porque el envío gratis lo paga el dueño
+    print(f"Envío no cotizado ({motivo}); se usa el estimado de config.yaml")
+    ENVIO_ESTIMADO.add(n)
+    return CFG.get("envio_estimado", 9000)
+
+
+def con_envio_sumado(precio, cat, info, n, user_id):
+    """(precio final, comisión, envío a cargo). Cuando el envío gratis lo paga el dueño, se suma al precio para que le
+    quede lo mismo que sin envío (pedido del dueño, 27/12/2026)."""
+    com, env = comision(precio, cat), envio_a_cargo(precio, info, n, user_id)
+    neto = precio - com
+    final = precio
+    for _ in range(5):  # al subir el precio suben un poco la comisión y, a veces, el envío
+        falta = neto - (final - com - env)
+        if falta <= 0:
+            break
+        final = redondear(final + falta / (1 - com / final))
+        com, env = comision(final, cat), envio_a_cargo(final, info, n, user_id)
+    return final, com, env
 
 
 def categoria(info):
@@ -398,10 +425,10 @@ def calcular(info, user_id):
     filas = []
     for n in CFG["packs"]:
         precio = redondear(unidad * n * (1 - CFG["descuento_pack"].get(n, 0)))
-        com = comision(precio, cat)
-        env = envio_a_cargo(precio, info, n, user_id)
+        base = precio
+        precio, com, env = con_envio_sumado(base, cat, info, n, user_id)
         fil = costo_filamento(info) * n
-        filas.append({"pack": n, "precio": precio, "comision": round(com), "envio": round(env),
+        filas.append({"pack": n, "precio": precio, "comision": round(com), "envio": round(env), "envio_sumado": precio - base,
                       "filamento": round(fil), "ganancia": round(precio - com - env - fil)})
     ok = [f for f in filas if f["ganancia"] >= CFG["ganancia_minima"]]
     return {"categoria": cat, "categoria_nombre": cat_nombre, "filas": filas,
@@ -1498,6 +1525,26 @@ def envios():
     print(f"con Mercado Envíos: {con}")
 
 
+def envio_propio():
+    """Solo lectura: avisos a la venta donde el envío gratis lo paga el dueño, cuánto le cuesta y qué precio tendrían con
+    el envío sumado. No cambia nada."""
+    estado, uid = cargar(), api("GET", "/users/me")["id"]
+    for slug, etiqueta, item_id, n in avisos_publicados(estado):
+        it = api("GET", f"/items/{item_id}")
+        sh, precio = it.get("shipping") or {}, it.get("price") or 0
+        if it.get("status") != "active" or not (sh.get("free_shipping") or precio >= CFG["umbral_envio_gratis"] * 0.9):
+            continue
+        info, cat = info_producto(slug), it["category_id"]
+        dims = dimensiones(info, n)
+        try:
+            costo = cotizar_envio(precio, dims, uid)
+        except ErrorML as e:
+            costo = str(e)[-120:]
+        final, com, env = con_envio_sumado(precio, cat, info, n, uid)
+        print(f"AVISO {slug} {etiqueta} x{n} {item_id} {cat} | {sh.get('mode')} gratis={sh.get('free_shipping')} | hoy {plata(precio)} "
+              f"| paquete {dims} | envío ML {costo} | con envío sumado {plata(final)} (comisión {plata(com)}, envío {plata(env)})")
+
+
 def categorias_envio():
     """Solo lectura: qué categorías sugiere ML para los productos que todavía no están en ML y si de verdad dan Mercado
     Envíos (`shipping_preferences`, no la validación). `producto` = carpetas y/o categorías MLA...; vacío = todos."""
@@ -1785,7 +1832,7 @@ def probar_categorias():
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for c in ("pendientes", "aprobaciones", "revisar", "link", "diagnostico", "titulos", "reporte", "calidad", "mejorar_calidad", "mayoristas_todos", "moderaciones", "probar_categorias", "envios", "preguntas", "cobros", "categorias_envio", "avisos", "notificaciones"):
+    for c in ("pendientes", "aprobaciones", "revisar", "link", "diagnostico", "titulos", "reporte", "calidad", "mejorar_calidad", "mayoristas_todos", "moderaciones", "probar_categorias", "envios", "preguntas", "cobros", "categorias_envio", "envio_propio", "avisos", "notificaciones"):
         sub.add_parser(c)
     for c in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada", "fotos", "pausar", "sacar_retiro", "pedido_probar", "pedido_publicar", "pedido_corregir"):
         sub.add_parser(c).add_argument("slug")
@@ -1820,7 +1867,7 @@ def main():
     elif a.cmd == "diagnostico":
         diagnostico()
     elif a.cmd in ("pendientes", "aprobaciones", "revisar", "titulos", "reporte", "calidad", "mejorar_calidad",
-                   "mayoristas_todos", "moderaciones", "probar_categorias", "envios", "preguntas", "cobros", "categorias_envio", "avisos", "notificaciones"):
+                   "mayoristas_todos", "moderaciones", "probar_categorias", "envios", "preguntas", "cobros", "categorias_envio", "envio_propio", "avisos", "notificaciones"):
         globals()[a.cmd]()
     elif a.cmd == "entrada" and a.slug == "todos":
         for slug in [s for s, p in cargar()["productos"].items() if p.get("estado") == "publicado"]:

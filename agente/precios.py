@@ -169,7 +169,7 @@ def recalcular_filas(filas, precio_unidad_ig, gramos, kg, cfg):
     nuevas = []
     for f in filas:
         n = f["pack"]
-        precio = int(math.ceil(unidad * n * (1 - cfg["descuento_pack"].get(n, 0)) / 100) * 100)
+        precio = int(math.ceil(unidad * n * (1 - cfg["descuento_pack"].get(n, 0)) / 100) * 100) + f.get("envio_sumado", 0)  # el envío gratis va en el precio
         tasa = f["comision"] / f["precio"] if f.get("precio") else 0.15
         fil = gramos * kg / 1000 * n
         com = precio * tasa
@@ -183,7 +183,8 @@ def escalar_filas(filas, factor, gramos, kg):
     nuevas = []
     for f in filas:
         n = f["pack"]
-        precio = int(math.ceil(f["precio"] * factor / 100) * 100)
+        sumado = f.get("envio_sumado", 0)  # el envío no sube con el precio del producto
+        precio = int(math.ceil((f["precio"] - sumado) * factor / 100) * 100) + sumado
         tasa = f["comision"] / f["precio"] if f.get("precio") else 0.15
         fil = gramos * kg / 1000 * n
         com = precio * tasa
@@ -345,6 +346,11 @@ def actualizar(simular=False, repreciar=False):
             precio = int(math.ceil(precio / 100) * 100) if repreciar else topear(precio, vieja["precio"], 100)
             if kg_nuevo >= kg_viejo:
                 precio = max(precio, vieja["precio"])  # si los costos suben, ningún precio baja
+            umbral = cfg["umbral_envio_gratis"]
+            if vieja["precio"] < umbral <= precio and p.get("envio") != "a_convenir":
+                # al pasar el umbral el envío gratis lo paga el dueño: se queda justo abajo hasta sumarlo a mano
+                precio = max(umbral - 100, vieja["precio"])
+                print(f"{slug} x{pack}: se frena en {plata(precio)} para no pasar a envío gratis a cargo del dueño")
             if precio == vieja["precio"]:
                 continue
             nueva.update(precio=precio, comision=round(precio * tasa))
