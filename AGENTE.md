@@ -1078,7 +1078,7 @@ Al menos 1 de las 3 historias del día tiene que ser de producto.
 > los reels según los créditos del mes (`contenido/creditos.json`): mejor menos reels y todos con Carpi
 > hablando que muchos sin él. Cuando el dueño active la prueba de Higgsfield, priorizá ahí estos reels.
 
-> **Reel de Carpi sin créditos de video (26/12/2026): `agente/reel_carpi.py`.** Carpi habla y se mueve dibujado cuadro
+> **Reel de Carpi sin créditos de video (26/12/2026, reemplazado por el formato fijo de abajo): `agente/reel_carpi.py`.** Carpi habla y se mueve dibujado cuadro
 > por cuadro sobre las fotos en uso del producto (motor en `herramientas/reel-carpi/`). Lo único que gasta es la voz
 > (unos 250 créditos por reel). Un guion por reel en `contenido/reels-carpi/<fecha>.yaml` (formato en el encabezado del
 > módulo): revisalo con `--hoja DIR` y armalo con `--salida X.mp4`. Sin voz sale un borrador: **no se publica**.
@@ -1087,14 +1087,24 @@ Al menos 1 de las 3 historias del día tiene que ser de producto.
 > al dueño y, con su aprobación, va a `contenido/media/<fecha>/reel.mp4` y al calendario como los demás de Carpi
 > (`mascota: carpi`, `voz: true`). Cambiá música, fondo y chiste en cada uno.
 >
-> **Reel que explica (27/12/2026, formato del video que mandó el dueño): `agente/reel_explica.py`.** Para contar una idea
-> (la marca, cómo se compra, cómo funciona algo), no un producto suelto. Pantalla partida que va y viene: Carpi abajo, arriba
-> una animación 3D por frase con los modelos reales, la pelota como hilo, subtítulos de 2 o 3 palabras con la clave en una
-> cajita (`*palabra*` en el guion), efectos de sonido propios y un final que empalma con el principio. Guion:
-> `contenido/reels-carpi/explica-marca.yaml`; escenas: `herramientas/reel-explica/escena.js` (cada una se engancha a las
-> palabras del guion: si cambiás el texto, cambiá también su `dice(...)`). Misma voz y mismas reglas que el anterior. Necesita
-> los STL con permiso, que están solo en local. Todo número que se diga tiene que estar comprobado ese día en la tienda.
-> Si el cierre pide "comentá X y te mando...", alguien tiene que contestar esos comentarios: sin eso, no se publica así.
+> **FORMATO FIJO DE TODOS LOS REELS (27/12/2026, pedido del dueño: "q sea siempre asi para cualquier tipo de reel").
+> MANDA SOBRE TODO LO DEMÁS DE ESTA SECCIÓN. Motor: `agente/reel_explica.py`.** Vale para productos, marca, promos y el Club.
+> Los formatos anteriores (`reel_carpi.py`, reel en uso, montajes de `edicion.py`) ya no se usan para reels nuevos.
+> - **Cómo es:** pantalla partida que va y viene: Carpi habla abajo y arriba una animación 3D muestra cada frase con el
+>   modelo real; la pelota une las escenas; subtítulos de 2 o 3 palabras con la clave en una cajita (`*palabra*` en el
+>   guion); efectos de sonido propios; un chiste de Carpi a pantalla completa y un final que empalma con el principio.
+> - **Guion:** `contenido/reels-carpi/<fecha>.yaml`. Cada línea dice qué escena la dibuja (`escena: archivo.funcion`; si no
+>   tiene, sigue la anterior), cómo va la pantalla (`entera`, `partida` o `carpi`) y qué dice Carpi. `tema` (color de
+>   fondo) y `rincon` (foto detrás de Carpi) cambian en cada reel; las escenas también: nunca dos reels iguales.
+> - **Escenas:** `herramientas/reel-explica/escenas/`. `comunes.js` (chiste y cierre) y `marca.js` sirven para cualquiera;
+>   cada producto tiene su archivo, donde se ve **el uso**: la pelota rueda sobre el modelo real a escala (`golf.js`) y todo
+>   golpe muestra putter y pelota. Los movimientos se enganchan a las palabras con `dice(...)`: si cambiás el texto,
+>   cambiá también eso; con la voz puesta, los tiempos salen solos.
+> - **Pasos:** revisar cuadros con `--hoja DIR --tiempos …`, armar con `--salida X.mp4`, mirarlo entero. Sin voz es un
+>   borrador y no se publica. Voz: mp3 por línea en `contenido/reels-carpi/voz/<guion>/`, misma de siempre, solo con OK de
+>   créditos. Después se lo mandás al dueño y, con su aprobación, va a `contenido/media/<fecha>/reel.mp4` y al calendario.
+> - Usa los STL con permiso, que están solo en local (nunca se suben). Los números que se digan se comprueban ese día.
+>   Si el cierre pide "comentá X y te mando...", alguien tiene que contestar esos comentarios: sin eso, no se publica así.
 
 El dueño quiere el producto **en situación de uso**, no girando sobre su eje, y **un reel cada día y medio**
 (4-5 por semana) para ponerle plata a la publicidad. Cada reel (15-25 s, vertical) cuenta problema → solución:

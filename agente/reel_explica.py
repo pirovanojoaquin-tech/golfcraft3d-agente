@@ -48,9 +48,9 @@ def armar(guion, nombre):
             p["clave"] = c
         pals += ps
         fin = t + antes + d + (1.15 if n == len(guion["escenas"]) - 1 else e.get("aire", DESPUES))
-        escenas.append({"a": round(t, 3), "b": round(fin, 3)})
+        escenas.append({**{k: v for k, v in e.items() if k != "dice"}, "a": round(t, 3), "b": round(fin, 3)})
         t = fin
-    r = {"dura": round(t, 3), "escenas": escenas, "palabras": pals}
+    r = {**{k: v for k, v in guion.items() if k not in ("musica", "escenas")}, "dura": round(t, 3), "escenas": escenas, "palabras": pals}
     if vol:
         todo = np.zeros(int(t * 30) + 2)
         for en, v in vol:

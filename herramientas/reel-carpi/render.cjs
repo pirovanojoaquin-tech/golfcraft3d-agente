@@ -11,7 +11,7 @@ const T = { html: 'text/html', js: 'text/javascript', json: 'application/json', 
   await new Promise((o) => s.listen(0, '127.0.0.1', o));
   const b = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'] }), p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   p.on('pageerror', (e) => console.error('PAG', e.message)); p.on('console', (m) => m.type() === 'error' && !/favicon/.test(m.location().url) && console.error(m.text()));
-  await p.goto(`http://127.0.0.1:${s.address().port}/${process.env.PAGINA || 'escena.html'}`); await p.waitForFunction('window.lista', null, { timeout: 30000 });
+  await p.goto(`http://127.0.0.1:${s.address().port}/${process.env.PAGINA || 'escena.html'}`); await Promise.race([p.waitForFunction('window.lista', null, { timeout: 60000 }), new Promise((_, no) => p.on('pageerror', () => no(new Error('la página falló al abrir'))))]);
   const D = await p.evaluate('dura');
   if (modo === 'hoja') { const N = +(process.env.CUADROS || 10); for (let i = 0; i < N; i++) { await p.evaluate((t) => cuadro(t), process.env.TIEMPOS ? +process.env.TIEMPOS.split(',')[i] : (D * (i + 0.55)) / N); await p.screenshot({ path: `${salida}-${String(i).padStart(2, '0')}.jpg`, type: 'jpeg', quality: 80 }); } }
   else {
