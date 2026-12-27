@@ -1094,7 +1094,7 @@
       "desde": 1794416999,
       "codigo": 19,
       "pack": 10,
-      "categoria": "MLA1345",
+      "categoria": "MLA1347",
       "categoria_nombre": "Golf > Otros",
       "calculo": [
         {
@@ -1141,17 +1141,15 @@
       "referencia": null,
       "envio_estimado": [],
       "fecha": "2026-11-11",
-      "sha_fotos": "c6a07983a80fa973474106f9f8695c7130134ce8",
-      "item_id": "MLA2294229737",
-      "link": "http://articulo.mercadolibre.com.ar/MLA-2294229737-marcadores-de-bola-con-tu-inicial-x4-golf-pack-x10-negro-_JM",
-      "status_ml": "active",
-      "entrada": {
-        "pack": 5,
-        "item_id": "MLA2294229755",
-        "link": "http://articulo.mercadolibre.com.ar/MLA-2294229755-marcadores-de-bola-con-tu-inicial-x4-golf-pack-x5-negro-_JM",
-        "precio": 10100,
-        "ganancia": 5954
-      }
+      "sha_fotos": "620bb49097fe90e1ade9d6d57159f8ea26395354",
+      "anteriores": [
+        "MLA2294229737",
+        "MLA2294229755"
+      ],
+      "pack_entrada": 5,
+      "item_id": "MLA4391936694",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-4391936694-marcadores-de-bola-con-tu-inicial-x4-golf-pack-x10-_JM",
+      "status_ml": "paused"
     },
     "arreglapiques-con-marcador": {
       "codigo": 20,
