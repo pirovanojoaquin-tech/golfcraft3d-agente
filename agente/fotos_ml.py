@@ -178,13 +178,13 @@ def generar(slug, pack=1, carpeta_salida="ml", color=None):
     if color and not (png / f"{color}.png").exists():
         raise SystemExit(f"{slug}: el aviso está publicado en {color} y no hay render de ese color: no se cambian las fotos")
     lista = info.get("colores_png") or [principal]
-    # `ml_portada_pelota` (27/12/2026): ML frenó el tee calado porque la portada mostraba tres conos sueltos; con la pelota
-    # apoyada arriba se ve qué es. Solo existe en el color principal de hoy.
-    con_pelota = png / "ml-portada.png"
-    if info.get("ml_portada_pelota") and con_pelota.exists() and principal == (info.get("colores") or [principal])[0]:
-        rutas = [guardar(portada(con_pelota, pack), salida / "1-portada.jpg")]
-    else:
-        rutas = [guardar(portada(png / f"{principal}.png", pack), salida / "1-portada.jpg")]
+    # La portada tiene que decir sola qué es el producto: ML frenó el tee calado (27/12/2026) porque mostraba tres conos
+    # sueltos. `ml_portada_pelota` = con la pelota puesta; `ml_portada: detalle` = otra vista de fotos/png (el contador, con
+    # el número a la vista). Solo existen en el color principal de hoy.
+    elegida = "ml-portada" if info.get("ml_portada_pelota") else info.get("ml_portada")
+    if not elegida or not (png / f"{elegida}.png").exists() or principal != (info.get("colores") or [principal])[0]:
+        elegida = principal
+    rutas = [guardar(portada(png / f"{elegida}.png", pack), salida / "1-portada.jpg")]
     en_uso = carpeta / "fotos" / "en-uso.jpg"
     if en_uso.exists():
         # la foto en uso va segunda: ML pide la portada con fondo blanco
