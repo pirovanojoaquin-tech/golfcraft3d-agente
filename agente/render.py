@@ -32,6 +32,8 @@ def args():
     ap.add_argument("--transparente", action="store_true",
                     help="PNG sin fondo (solo producto + sombra) para montar sobre fondos de marca")
     ap.add_argument("--pelota", action="store_true", help="agrega una pelota de golf a escala real al lado")
+    ap.add_argument("--pelota-en", help="agrega la pelota con el centro en x,y,z (mm del modelo). Para que la portada de "
+                    "fondo blanco muestre el uso, ej. la pelota apoyada arriba del tee")
     ap.add_argument("--acentos", default="",
                     help="piezas de otro color (AMS), 'ruta.stl|#hex;ruta2.stl|#hex': se suman al modelo principal")
     ap.add_argument("--escena", help="escena en uso de agente/escenas.py (ej: gorra)")
@@ -185,12 +187,12 @@ def material_pla(obj, color):
     obj.data.materials.append(m)
 
 
-def pelota_de_golf(obj):
-    """Pelota de golf real (Ø 42,67 mm, ~330 hoyuelos tallados en la malla), al costado del producto."""
+def pelota_de_golf(obj, en=None):
+    """Pelota de golf real (Ø 42,67 mm, ~330 hoyuelos tallados en la malla), al costado del producto o con el centro en `en`."""
     from mathutils.kdtree import KDTree
     r = 42.67 / 2 * obj["escala"]
-    x = obj.dimensions.x / 2 + r * 1.7
-    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=7, radius=1, location=(x, obj.dimensions.y * 0.25, r))
+    lugar = en or (obj.dimensions.x / 2 + r * 1.7, obj.dimensions.y * 0.25, r)
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=7, radius=1, location=lugar)
     bola = bpy.context.active_object
     malla = bola.data
     # centros de los hoyuelos repartidos parejo (espiral de Fibonacci)
@@ -329,10 +331,15 @@ def main():
         obj.select_set(True)
         bpy.context.view_layer.objects.active = obj
         bpy.ops.object.join()
+    antes = [obj.matrix_world @ v.co for v in obj.data.vertices] if a.pelota_en else []
     normalizar(obj)
     visibles = [obj]
     if a.pelota:
         visibles.append(pelota_de_golf(obj))
+    if a.pelota_en:
+        x, y, z = (float(n) for n in a.pelota_en.split(","))
+        cx, cy = ((min(p[i] for p in antes) + max(p[i] for p in antes)) / 2 for i in (0, 1))
+        visibles.append(pelota_de_golf(obj, tuple(n * obj["escala"] for n in (x - cx, y - cy, z - min(p.z for p in antes)))))
     if a.escena:
         import json
         import os

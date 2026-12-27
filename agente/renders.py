@@ -77,12 +77,14 @@ GIRO_BASE = [0]  # `giro_estudio` en info.yaml (22/12/2026): el modelo viene de 
 ACENTOS = []  # piezas de color fijo (productos de varios colores, AMS): se cargan en main()
 
 
-def render(stl, destino, color, angulo, giro, muestras, pelota=False):
+def render(stl, destino, color, angulo, giro, muestras, pelota=False, pelota_en=None):
     cmd = ["blender", "-b", "-P", str(RAIZ / "agente" / "render.py"), "--", str(stl), str(destino),
            "--color", CONFIG["colores"][color], "--angulo", str(angulo), "--giro", str(giro + GIRO_BASE[0]),
            "--tam", "1080", "--muestras", str(muestras), "--transparente", "--acentos", acentos_arg(ACENTOS)]
     if pelota:
         cmd.append("--pelota")
+    if pelota_en:
+        cmd.append("--pelota-en=" + ",".join(map(str, pelota_en)))
     destino.unlink(missing_ok=True)   # si falla, que se note: antes quedaba la imagen vieja como si fuera nueva
     r = subprocess.run(cmd, capture_output=True, text=True)
     if not destino.exists():
@@ -118,6 +120,8 @@ def main():
             # `giro_frente` (26/12/2026): el modelo está de canto; gira solo estas dos vistas, sin cambiar la luz del resto
             extra = (info.get("giro_frente") or 0) if vista in ("frente", "arriba") else 0
             render(stl, salida / f"ml-{vista}.png", principal, ang, giro + extra, a.muestras)
+    if info.get("ml_portada_pelota"):
+        render(stl, salida / "ml-portada.png", principal, 18, 35, a.muestras, pelota_en=info["ml_portada_pelota"])
     if a.solo_ml and info.get("medidas_mm"):
         return
     colores = list(dict.fromkeys((info.get("colores") or []) + ORDEN_COLORES))[:6]

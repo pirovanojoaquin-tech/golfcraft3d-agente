@@ -84,6 +84,10 @@ ig_permalink: https://www.instagram.com/p/DbMsqjUjW0i/
 giro_dir: null
 modelo_vista: disenos/tee-calado-para-alfombra-x3/modelo-privado/vista.stl
 ml_categoria: MLA412580
+ml_portada_pelota:
+- 70
+- -35
+- 65.53
 tomas:
 - nombre: uso-1
   escena: real
