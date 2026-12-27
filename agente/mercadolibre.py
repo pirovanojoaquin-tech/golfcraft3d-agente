@@ -646,6 +646,30 @@ def explicar_envio(slugs, simular=False):
         print(f"TEXTO {slug} {etiqueta} {item_id}: {'cambiado' if (ENVIO_ML if modo != 'coordinado' else ENVIO_COORDINADO) in quedo else 'NO QUEDÓ'} ({modo})")
 
 
+def completar_ficha(slug, simular=False):
+    """Completa las características de un aviso que ML marca como incompletas ("Completá los datos requeridos"), con
+    info.yaml > ml_ficha ({ID: valor}). Solo toca esos datos. `simular` solo lee: muestra los que hoy están vacíos."""
+    estado = cargar()
+    ficha = info_producto(slug).get("ml_ficha") or {}
+    for s, etiqueta, item_id, _ in avisos_publicados(estado):
+        if s != slug:
+            continue
+        it = api("GET", f"/items/{item_id}")
+        tiene = {a["id"]: a.get("value_name") for a in it.get("attributes") or []}
+        for a in api("GET", f"/categories/{it['category_id']}/attributes", auth=False):
+            tags = a.get("tags") or {}
+            if a.get("relevance") == 1 and not tags.get("hidden") and not tags.get("read_only") and not tiene.get(a["id"]):
+                print(f"   vacío {item_id} {a['id']} ({a['name']}, {a.get('value_type')}) {[t for t in tags]} "
+                      f"opciones: {[v['name'] for v in a.get('values') or []][:25]}")
+        cambios = [{"id": k, "value_name": str(v)} for k, v in ficha.items() if str(tiene.get(k)) != str(v)]
+        print(f"{slug} {etiqueta} {item_id}: a completar {[(c['id'], c['value_name']) for c in cambios]}")
+        if cambios and not simular:
+            it = api("PUT", f"/items/{item_id}", json={"attributes": cambios})
+            ahora = {a["id"]: a.get("value_name") for a in it.get("attributes") or []}
+            print(f"{slug} {etiqueta} {item_id}: quedó {[(c['id'], ahora.get(c['id'])) for c in cambios]} "
+                  f"[{it.get('status')} {it.get('sub_status')}]")
+
+
 def corregir_texto(slug, simular=False):
     """Pasa la descripción corregida de info.yaml al aviso publicado (con OK del dueño). Cambia solo ese párrafo, el primero después del título."""
     nuevo = " ".join(info_producto(slug)["descripcion"].split())
@@ -1971,6 +1995,9 @@ def main():
     ee = sub.add_parser("explicar_envio")
     ee.add_argument("slugs", nargs="+")
     ee.add_argument("--simular", action="store_true")
+    cf = sub.add_parser("completar_ficha")
+    cf.add_argument("slug", nargs="+")
+    cf.add_argument("--simular", action="store_true")
     ct = sub.add_parser("corregir_texto")
     ct.add_argument("slug")
     ct.add_argument("--simular", action="store_true")
@@ -2023,6 +2050,9 @@ def main():
         sumar_envio(a.slugs)
     elif a.cmd == "activar_envios":
         activar_envios(a.slugs)
+    elif a.cmd == "completar_ficha":
+        for s in a.slug:
+            completar_ficha(s, a.simular)
     elif a.cmd == "corregir_texto":
         corregir_texto(a.slug, a.simular)
     elif a.cmd == "explicar_envio":
