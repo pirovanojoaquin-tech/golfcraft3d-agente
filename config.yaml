@@ -16,9 +16,9 @@ marca:
     lema: "El swing se hace con calma."
 
 # Quien comenta la palabra en una publicación recibe el catálogo por privado (agente/comentarios.py, 27/12/2026).
-# Se enciende recién con el OK del dueño al texto y después de probarlo con un comentario real.
+# Encendida el 27/12/2026 con el OK del dueño, después de probarla con un comentario real.
 respuesta_comentarios:
-  activo: false
+  activo: true
   palabra: GOLF
   palabra_prueba: golfprueba   # accion=probar-comentarios contesta solo a esta
   privado: |
