@@ -927,7 +927,7 @@ def publicar(slug):
         print(f"Pack de entrada de {slug}: {e}")
 
 
-def entrada(slug):
+def entrada(slug, frenado=None):
     """Segundo aviso con un pack chico (más barato) para que sea fácil la primera compra.
 
     Elige el pack más chico, menor al principal, que deje al menos `ganancia_minima_entrada` (config.yaml).
@@ -935,10 +935,11 @@ def entrada(slug):
     from . import fotos_ml
     estado = cargar()
     p = estado["productos"].get(slug) or {}
-    if p.get("estado") != "publicado" or (p.get("entrada") or {}).get("item_id"):
+    if p.get("estado") != "publicado" or (p.get("entrada") or {}).get("item_id") != frenado:
         print(f"{slug}: no publicado o ya tiene pack de entrada")
         return
     filas = [f for f in p["calculo"] if f["pack"] < p["pack"] and f["ganancia"] >= CFG.get("ganancia_minima_entrada", 2000)]
+    filas = [f for f in p["calculo"] if f["pack"] == p.get("pack_entrada")] or filas  # al republicar, el mismo pack de antes
     if not filas:
         print(f"{slug}: ningún pack chico deja la ganancia mínima de entrada")
         return
@@ -947,8 +948,13 @@ def entrada(slug):
     fotos_ml.generar(slug, n, carpeta)
     sha = subir(f"Mercado Libre: fotos del pack x{n} de {slug}", [f"productos/{slug}/fotos/{carpeta}"])
     info = info_producto(slug)
-    item, texto = armar_item(slug, {**p, "pack": n, "sha_fotos": sha, "carpeta_fotos": carpeta}, info, up=True)
+    propio = info.get("ml_entrada") or {}  # si el pack chico va en otra categoría que el principal (ml_categoria, ml_envio)
+    info = {**info, **propio}
+    cat = propio.get("ml_categoria", p["categoria"])
+    item, texto = armar_item(slug, {**p, "pack": n, "sha_fotos": sha, "carpeta_fotos": carpeta, "categoria": cat}, info, up=True)
     validar(item)
+    if frenado:   # el aviso nuevo ya es válido: recién ahora se elimina el que ML dio de baja
+        eliminar_dado_de_baja(frenado)
     nuevo = api("POST", "/items", json=item)
     api("POST", f"/items/{nuevo['id']}/description", json={"plain_text": con_envio(texto, api("GET", f"/items/{nuevo['id']}"))})
     try:
@@ -1075,11 +1081,27 @@ def republicar(slug):
     for item_id in viejos:
         eliminar_dado_de_baja(item_id)
     p.setdefault("anteriores", []).extend(viejos)
+    if (p.get("entrada") or {}).get("pack"):
+        p["pack_entrada"] = p["entrada"]["pack"]
     for k in ("item_id", "link", "status_ml", "entrada", "envio"):
         p.pop(k, None)
     p["estado"] = "aprobado"
     guardar(estado)
     publicar(slug)
+
+
+def republicar_entrada(slug):
+    """Como republicar(), pero solo el pack de entrada: el aviso principal sigue a la venta y no se toca (27/12/2026).
+    La categoría y el envío del pack salen de info.yaml > ml_entrada."""
+    estado = cargar()
+    p = estado["productos"][slug]
+    vieja = p.get("entrada") or {}
+    if not vieja.get("item_id") or not (info_producto(slug).get("ml_entrada") or {}).get("ml_categoria"):
+        raise SystemExit(f"{slug}: falta el pack de entrada o ml_entrada > ml_categoria en info.yaml")
+    p["pack_entrada"] = vieja["pack"]
+    p.setdefault("anteriores", []).append(vieja["item_id"])
+    guardar(estado)
+    entrada(slug, frenado=vieja["item_id"])
 
 
 def pausar(slug):
@@ -1875,7 +1897,7 @@ def cambiar_categoria(slug, nueva):
         return
     p["categoria"], p["categoria_nombre"] = nueva, categoria({"ml_categoria": nueva})[1]
     guardar(estado)
-    if (it.get("shipping") or {}).get("mode") != "me2":
+    if not a_convenir(info_producto(slug)) and (it.get("shipping") or {}).get("mode") != "me2":
         try:
             api("PUT", f"/items/{item_id}", json={"shipping": {
                 "mode": "me2", "local_pick_up": False, "free_shipping": antes["price"] >= CFG["umbral_envio_gratis"]}})
@@ -2030,6 +2052,7 @@ def main():
     ct = sub.add_parser("corregir_texto")
     ct.add_argument("slug")
     ct.add_argument("--simular", action="store_true")
+    sub.add_parser("republicar_entrada").add_argument("slug")
     cc = sub.add_parser("cambiar_categoria")
     cc.add_argument("slug")
     cc.add_argument("nueva")
@@ -2071,6 +2094,8 @@ def main():
     elif a.cmd == "republicar":
         for slug in a.slugs:  # de a uno: si el primero falla, no se toca ninguno de los siguientes
             republicar(slug)
+    elif a.cmd == "republicar_entrada":
+        republicar_entrada(a.slug)
     elif a.cmd == "cambiar_categoria":
         cambiar_categoria(a.slug, a.nueva)
     elif a.cmd == "cotizar":

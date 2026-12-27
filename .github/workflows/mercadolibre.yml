@@ -156,6 +156,10 @@ jobs:
           read -ra SLUGS <<< "$PRODUCTO"
           python -m agente.mercadolibre republicar "${SLUGS[@]}"
 
+      - name: Republicar solo el pack de entrada (el aviso principal no se toca)
+        if: env.ACCION == 'republicar_entrada'
+        run: python -m agente.mercadolibre republicar_entrada "$PRODUCTO"
+
       - name: Rechazar
         if: env.ACCION == 'rechazar'
         run: python -m agente.mercadolibre rechazar "$PRODUCTO"

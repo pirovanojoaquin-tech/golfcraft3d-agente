@@ -55,7 +55,8 @@ en_uso:
   - 0
   - 2140
   - 1600
-ml_categoria: MLA1345
+ml_categoria: MLA1347  # Golf > Otros, sin Mercado Envíos: OK del dueño 27/12/2026 (ML dio de baja la anterior)
+ml_envio: a_convenir
 palabra: "INICIAL"
 categoria: regalo  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
 combinaciones:
