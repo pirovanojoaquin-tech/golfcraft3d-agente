@@ -1773,6 +1773,18 @@ def categorias_envio():
                     print(f"   {c['category_id']} {categoria({'ml_categoria': c['category_id']})[1]} -> {envio(c['category_id'])}")
 
 
+def clips_ver():
+    """Solo lectura: ¿esta cuenta puede manejar los videos (clips) de sus avisos por la API? Prueba leer los clips de un aviso
+    propio con las rutas conocidas (la documentada es la de Global Selling). No sube nada."""
+    item = cargar()["productos"]["rampa-de-velocidad-para-putt"]["item_id"]
+    print(f"CLIPS cuenta: sitio={api('GET', '/users/me').get('site_id')}")
+    for ruta in (f"/marketplace/items/{item}/clips", f"/items/{item}/clips"):
+        try:
+            print(f"CLIPS {ruta}: {json.dumps(api('GET', ruta))[:400]}")
+        except ErrorML as e:
+            print(f"CLIPS {ruta}: no -> {str(e)[:400]}")
+
+
 def cobros():
     """Solo lectura: cuándo se libera la plata de las ventas de los últimos 30 días. El registro es público: no imprime
     montos, números de orden ni quién compró."""
@@ -2070,7 +2082,7 @@ def probar_categorias():
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for c in ("pendientes", "aprobaciones", "revisar", "link", "diagnostico", "titulos", "reporte", "calidad", "mejorar_calidad", "mayoristas_todos", "moderaciones", "por_corregir", "probar_categorias", "envios", "preguntas", "cobros", "categorias_envio", "envio_propio", "comisiones", "recalcular_comisiones", "avisos", "notificaciones"):
+    for c in ("pendientes", "aprobaciones", "revisar", "link", "diagnostico", "titulos", "reporte", "calidad", "mejorar_calidad", "mayoristas_todos", "moderaciones", "por_corregir", "probar_categorias", "envios", "preguntas", "cobros", "clips_ver", "categorias_envio", "envio_propio", "comisiones", "recalcular_comisiones", "avisos", "notificaciones"):
         sub.add_parser(c)
     for c in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada", "fotos", "pausar", "sacar_retiro", "pedido_probar", "pedido_publicar", "pedido_corregir"):
         sub.add_parser(c).add_argument("slug")
@@ -2115,7 +2127,7 @@ def main():
     elif a.cmd == "diagnostico":
         diagnostico()
     elif a.cmd in ("pendientes", "aprobaciones", "revisar", "titulos", "reporte", "calidad", "mejorar_calidad",
-                   "mayoristas_todos", "moderaciones", "por_corregir", "probar_categorias", "envios", "preguntas", "cobros", "categorias_envio", "envio_propio", "comisiones", "recalcular_comisiones", "avisos", "notificaciones"):
+                   "mayoristas_todos", "moderaciones", "por_corregir", "probar_categorias", "envios", "preguntas", "cobros", "clips_ver", "categorias_envio", "envio_propio", "comisiones", "recalcular_comisiones", "avisos", "notificaciones"):
         globals()[a.cmd]()
     elif a.cmd == "entrada" and a.slug == "todos":
         for slug in [s for s, p in cargar()["productos"].items() if p.get("estado") == "publicado"]:
