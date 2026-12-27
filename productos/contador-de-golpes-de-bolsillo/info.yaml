@@ -1,8 +1,8 @@
 nombre: Contador de golpes de bolsillo
 descripcion: 'Contador de 6,6 × 3,5 cm con dos ruedas numeradas que arman un solo
   número: llevás el total de golpes (42) o cuántos vas sobre el par (+4). Se giran
-  con el pulgar, el número queda en las ventanitas y entra en el bolsillo. Diseño de un autor independiente,
-  con su permiso.'
+  con el pulgar, el número queda en las ventanitas y entra en el bolsillo. Diseño
+  de un autor independiente, con su permiso.'
 personalizable: Color del cuerpo a elección; ruedas en blanco
 precio: 7000
 gramos: 17.9
@@ -54,9 +54,10 @@ piezas:
   origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
     > 17 - Contador de bolsillo/04 - Resorte.stl
 modelo_vista: disenos/contador-de-golpes-de-bolsillo/modelo-privado/vista-foto.stl
-piezas_nota: vista-foto.stl y discos-foto.stl = lo mismo, al derecho y marcando 42. vista.stl = carcasa + contratapa armadas; discos-vista.stl = las 2 ruedas
-  numeradas en su lugar (ejes y ventanitas de la contratapa). Armado tomado de la
-  foto del post del dueño. Los gramos son de las 5 piezas tal como se imprimen.
+piezas_nota: vista-foto.stl y discos-foto.stl = lo mismo, al derecho y marcando 42.
+  vista.stl = carcasa + contratapa armadas; discos-vista.stl = las 2 ruedas numeradas
+  en su lugar (ejes y ventanitas de la contratapa). Armado tomado de la foto del post
+  del dueño. Los gramos son de las 5 piezas tal como se imprimen.
 armado: '5 piezas: carcasa, contratapa, 2 ruedas numeradas y un resorte impreso.'
 escala: null
 reel: false
@@ -72,8 +73,8 @@ ficha:
     lápiz ni sacar la tarjeta a cada rato.
   como_se_usa:
   - Se sostiene con la rueda chica a la izquierda, para leer el número al derecho.
-  - Al terminar el hoyo se giran las ruedas con el pulgar hasta tu número (la chica tiene +, − y del 1 al 6; la grande,
-    del 0 al 9).
+  - Al terminar el hoyo se giran las ruedas con el pulgar hasta tu número (la chica
+    tiene +, − y del 1 al 6; la grande, del 0 al 9).
   - Se guarda en el bolsillo o en la bolsa.
   donde_y_cuando: En la cancha, en el bolsillo o en la mano durante la vuelta.
   escenas:
@@ -345,5 +346,5 @@ evaluacion:
   innovador: 6
   publico: 7
   regalo: 5
-  porque: "Práctico para quien recién empieza a jugar."
+  porque: Práctico para quien recién empieza a jugar.
   fecha: 2026-12-23
