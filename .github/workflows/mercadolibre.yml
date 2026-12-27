@@ -18,7 +18,7 @@ on:
   workflow_dispatch:
     inputs:
       accion:
-        description: "proponer | publicar | rechazar | evento | revisar | autorizar | link | diagnostico | calidad | titulos | entrada | reporte | fotos | pausar | reactivar | activar_envios | explicar_envio | explicar_envio_simular (solo lectura) | completar_ficha | completar_ficha_simular (solo lectura) | corregir_texto | corregir_texto_simular (solo lectura) | sacar_retiro | cambiar_categoria | republicar | moderaciones | por_corregir (solo lectura) | probar_categorias | envios | preguntas | cobros (solo lectura) | categorias_envio (solo lectura) | envio_propio (solo lectura) | comisiones (solo lectura) | recalcular_comisiones | sumar_envio | cotizar | pedido_probar | pedido_publicar | notificaciones (solo lectura) | quejas (solo lectura) | avisos"
+        description: "proponer | publicar | rechazar | evento | revisar | autorizar | link | diagnostico | calidad | titulos | entrada | reporte | fotos | pausar | reactivar | activar_envios | explicar_envio | explicar_envio_simular (solo lectura) | corregir_titulo | completar_ficha | completar_ficha_simular (solo lectura) | corregir_texto | corregir_texto_simular (solo lectura) | sacar_retiro | cambiar_categoria | republicar | moderaciones | por_corregir (solo lectura) | probar_categorias | envios | preguntas | cobros (solo lectura) | categorias_envio (solo lectura) | envio_propio (solo lectura) | comisiones (solo lectura) | recalcular_comisiones | sumar_envio | cotizar | pedido_probar | pedido_publicar | notificaciones (solo lectura) | quejas (solo lectura) | avisos"
         required: true
         default: revisar
       producto:
@@ -122,6 +122,10 @@ jobs:
           SIMULAR=""
           if [ "$ACCION" = corregir_texto_simular ]; then SIMULAR=--simular; fi
           python -m agente.mercadolibre corregir_texto $SIMULAR "$PRODUCTO"
+
+      - name: Corregir el título de un aviso publicado (producto = carpeta)
+        if: env.ACCION == 'corregir_titulo'
+        run: python -m agente.mercadolibre corregir_titulo "$PRODUCTO"
 
       - name: Completar las características que pide ML (producto = una o más carpetas, info.yaml > ml_ficha)
         if: env.ACCION == 'completar_ficha' || env.ACCION == 'completar_ficha_simular'

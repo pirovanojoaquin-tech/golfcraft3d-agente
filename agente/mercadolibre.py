@@ -646,6 +646,24 @@ def explicar_envio(slugs, simular=False):
         print(f"TEXTO {slug} {etiqueta} {item_id}: {'cambiado' if (ENVIO_ML if modo != 'coordinado' else ENVIO_COORDINADO) in quedo else 'NO QUEDÓ'} ({modo})")
 
 
+def corregir_titulo(slug):
+    """Pone info.yaml > ml_titulo en el aviso principal de UN producto (con OK del dueño). ML agrega el color al final:
+    si el título termina en una pieza de otro color ("Con Bandera" + "Verde", con la bandera roja) frena el aviso."""
+    p = cargar()["productos"][slug]
+    nuevo = titulo(info_producto(slug), p["pack"])
+    antes = api("GET", f"/items/{p['item_id']}").get("title")
+    for campo in ("family_name", "title"):  # en los "productos de usuario" el título sale de family_name
+        try:
+            api("PUT", f"/items/{p['item_id']}", json={campo: nuevo})
+            break
+        except ErrorML as e:
+            print(f"{slug}: {campo} no se pudo ({e})")
+    else:
+        raise SystemExit(f"{slug}: ML no dejó cambiar el título")
+    it = api("GET", f"/items/{p['item_id']}")
+    print(f"{slug} {p['item_id']}: {antes} -> {it.get('title')} [{it.get('status')} {it.get('sub_status')}]")
+
+
 def completar_ficha(slug, simular=False):
     """Completa las características de un aviso que ML marca como incompletas ("Completá los datos requeridos"), con
     info.yaml > ml_ficha ({ID: valor}). Solo toca esos datos. `simular` solo lee: muestra los que hoy están vacíos."""
@@ -1995,6 +2013,7 @@ def main():
     ee = sub.add_parser("explicar_envio")
     ee.add_argument("slugs", nargs="+")
     ee.add_argument("--simular", action="store_true")
+    sub.add_parser("corregir_titulo").add_argument("slug")
     cf = sub.add_parser("completar_ficha")
     cf.add_argument("slug", nargs="+")
     cf.add_argument("--simular", action="store_true")
@@ -2050,6 +2069,8 @@ def main():
         sumar_envio(a.slugs)
     elif a.cmd == "activar_envios":
         activar_envios(a.slugs)
+    elif a.cmd == "corregir_titulo":
+        corregir_titulo(a.slug)
     elif a.cmd == "completar_ficha":
         for s in a.slug:
             completar_ficha(s, a.simular)

@@ -217,3 +217,8 @@ evaluacion:
   regalo: 8
   porque: "Linda y accesible para regalar; no tiene función."
   fecha: 2026-12-23
+ml_ficha:
+  MANUFACTURER: GolfCraft3D
+  CHARACTER: Golfista
+  SCULPTURE_TYPE: Estatua
+  SCULPTURE_THEME: Deportes
