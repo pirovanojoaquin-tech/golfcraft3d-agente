@@ -1100,7 +1100,8 @@ Al menos 1 de las 3 historias del día tiene que ser de producto.
 >   cada producto tiene su archivo, donde se ve **el uso**: la pelota rueda sobre el modelo real a escala (`golf.js`) y todo
 >   golpe muestra putter y pelota. Los movimientos se enganchan a las palabras con `dice(...)`: si cambiás el texto,
 >   cambiá también eso; con la voz puesta, los tiempos salen solos.
-> - **Pasos:** revisar cuadros con `--hoja DIR --tiempos …`, armar con `--salida X.mp4`, mirarlo entero. Sin voz es un
+> - **Pasos:** revisar cuadros con `--hoja DIR --tiempos …`, armar con `--salida X.mp4`, mirarlo entero (si avisa "OJO, mirar
+>   estos momentos", algo desaparece y vuelve: hay que arreglarlo o comprobar que es a propósito). Sin voz es un
 >   borrador y no se publica. Voz: mp3 por línea en `contenido/reels-carpi/voz/<guion>/`, misma de siempre, solo con OK de
 >   créditos. Después se lo mandás al dueño y, con su aprobación, va a `contenido/media/<fecha>/reel.mp4` y al calendario.
 > - **Guiones privados (Club):** viven en la bóveda, `Negocio/Lanzamiento reels/formato-nuevo/`, con sus escenas y pantallas;

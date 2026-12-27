@@ -240,11 +240,11 @@ tomas:
       - 0
     fstop: 5
     encuadre_mm:
-    - -70
+    - -30
     - 0
     - 15
-    - 170
-    - 130
+    - 235
+    - 200
     - 40
 - nombre: uso-3
   escena: real
