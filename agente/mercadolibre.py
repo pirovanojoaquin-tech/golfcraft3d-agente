@@ -1020,6 +1020,15 @@ def fotos(slug):
     estado = cargar()
     estado["productos"][slug]["sha_fotos"] = sha
     guardar(estado)
+    # ML revisa el aviso segundos después de cambiarle las fotos (26 y 27/12/2026: clip de gorra y tee calado): si lo frenó,
+    # la corrida termina en error, para que nadie siga con el próximo producto
+    time.sleep(45)
+    frenados = [i for _, _, i in avisos if (api("GET", f"/items/{i}").get("status")) == "under_review"]
+    if frenados:
+        novedades.anotar("ml", f"<b>{info_producto(slug)['nombre']}</b>: Mercado Libre frenó el aviso al cambiarle las fotos. Lo reviso.")
+        for i in frenados:
+            motivos(estado["user_id"], i)
+        raise SystemExit(f"{slug}: ML frenó {frenados} después del cambio de fotos")
     novedades.anotar("ml", f"Fotos nuevas en Mercado Libre: {info_producto(slug)['nombre']} (tomas en uso corregidas)")
 
 

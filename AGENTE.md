@@ -364,6 +364,11 @@ para conservar las que tiene: `db` con reglas de escritura solo para editores y 
    dar envío gratis y lo paga el vendedor. El agente lo cotiza y lo suma solo al proponer (`envio_sumado` en el cálculo).
    En los ya publicados: `accion=envio_propio` muestra cuáles son y qué precio tendrían (solo lectura) y
    `accion=sumar_envio` lo cambia, siempre con OK del dueño.
+   **Avisos frenados (27/12/2026):** `accion=por_corregir` lista todo lo que la web de ML muestra como "Pendientes por corregir"
+   o "Inactivas", con el motivo. "El título y/o las fotos no coinciden con el producto" se arregla así: la portada tiene que
+   decir sola qué es (tee calado: pelota apoyada arriba, `ml_portada_pelota`), y el título no puede terminar en una pieza de otro
+   color, porque ML le agrega el color al final ("Con Bandera" + "Verde" con la bandera roja): `accion=corregir_titulo`. Al
+   cambiar fotos, de a un producto: si ML lo frena, la corrida `fotos` termina en error y no se sigue con el próximo.
 5. **Mercado Libre en los slides:** si se publicó algún producto en ML desde la última rutina, regenerá los días
    pendientes con `python -m agente.planificar <plan> --reemplazar` para que su cierre diga "Comprá en Mercado Libre".
 6. **Calendario:** si quedan **menos de 7 días** con contenido pendiente en `contenido/calendario.json`
