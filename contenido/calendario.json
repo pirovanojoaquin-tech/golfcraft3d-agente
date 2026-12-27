@@ -4119,7 +4119,7 @@
     "imagenes": [
       "contenido/media/2026-12-27/historia-3.jpg"
     ],
-    "estado": "pendiente",
+    "estado": "publicado",
     "estilo": {
       "nombre": "sangre·noche-nieve-dorado·liso·sans",
       "temporada": "fiestas",
@@ -4141,7 +4141,9 @@
       "plantilla": "producto",
       "carpi": true,
       "atmosfera": "navideno"
-    }
+    },
+    "ig_media_id": "17890240818513454",
+    "publicado_en": "2026-12-27T20:44:31-03:00"
   },
   {
     "id": "2026-12-28-historia-1",
