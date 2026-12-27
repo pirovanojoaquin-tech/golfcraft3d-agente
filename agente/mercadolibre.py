@@ -1905,9 +1905,14 @@ def pedido(nombre, publicar_=False, corregir=False):
 def cambiar_categoria(slug, nueva):
     """Pasa el aviso de un producto a otra categoría y le pide Mercado Envíos (el mismo aviso: no crea ni cierra
     ninguno). Si ML no acepta el cambio, queda todo como estaba."""
+    ent = cargar()["productos"][slug].get("entrada") or {}
+    if _cambiar_categoria(slug, nueva, cargar()["productos"][slug]["item_id"]) and ent.get("item_id"):
+        _cambiar_categoria(slug, nueva, ent["item_id"])  # el pack de entrada, solo si el principal aceptó
+
+
+def _cambiar_categoria(slug, nueva, item_id):
     estado = cargar()
     p = estado["productos"][slug]
-    item_id = p["item_id"]
 
     def ver(momento):
         it = api("GET", f"/items/{item_id}")
@@ -1923,7 +1928,7 @@ def cambiar_categoria(slug, nueva):
         print(f"CATEGORÍA: ML no aceptó el cambio: {str(e)[:700]}")
     it = ver("después del cambio")
     if it.get("category_id") != nueva:
-        return
+        return False
     p["categoria"], p["categoria_nombre"] = nueva, categoria({"ml_categoria": nueva})[1]
     guardar(estado)
     if not a_convenir(info_producto(slug)) and (it.get("shipping") or {}).get("mode") != "me2":
@@ -1933,6 +1938,7 @@ def cambiar_categoria(slug, nueva):
         except ErrorML as e:
             print(f"CATEGORÍA: ML no aceptó el envío: {str(e)[:700]}")
         ver("final")
+    return True
 
 
 def activar_envios(slugs):
