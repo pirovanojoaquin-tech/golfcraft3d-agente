@@ -1,53 +1,13 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-26 18:43",
-   "hoy": "2026-12-26",
-   "commit": "38f63b6",
+   "actualizado": "2026-12-27 08:16",
+   "hoy": "2026-12-27",
+   "commit": "5ded45b",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
    "publicados": [
-    {
-     "id": "2026-12-23-historia-1",
-     "fecha": "2026-12-23",
-     "hora": "10:00",
-     "tipo": "STORY",
-     "producto": "caja-de-regalo-para-3-pelotas-de-golf",
-     "nombre": "Caja de regalo para 3 pelotas de golf",
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-23-post",
-     "fecha": "2026-12-23",
-     "hora": "12:30",
-     "tipo": "CAROUSEL",
-     "producto": "caja-de-regalo-para-3-pelotas-de-golf",
-     "nombre": "Caja de regalo para 3 pelotas de golf",
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-23-historia-2",
-     "fecha": "2026-12-23",
-     "hora": "16:00",
-     "tipo": "STORY",
-     "producto": null,
-     "nombre": null,
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-23-historia-3",
-     "fecha": "2026-12-23",
-     "hora": "20:30",
-     "tipo": "STORY",
-     "producto": "caja-de-regalo-para-3-pelotas-de-golf",
-     "nombre": "Caja de regalo para 3 pelotas de golf",
-     "estado": "publicado",
-     "mascota": null
-    },
     {
      "id": "2026-12-24-historia-1",
      "fecha": "2026-12-24",
@@ -177,9 +137,7 @@
      "nombre": null,
      "estado": "publicado",
      "mascota": null
-    }
-   ],
-   "proximos": [
+    },
     {
      "id": "2026-12-26-reel",
      "fecha": "2026-12-26",
@@ -187,7 +145,7 @@
      "tipo": "REEL",
      "producto": "rampa-de-putt-con-retorno",
      "nombre": "Rampa de putt con retorno de bola",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": "carpi"
     },
     {
@@ -197,9 +155,11 @@
      "tipo": "STORY",
      "producto": "rampa-de-putt-con-retorno",
      "nombre": "Rampa de putt con retorno de bola",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
-    },
+    }
+   ],
+   "proximos": [
     {
      "id": "2026-12-27-historia-1",
      "fecha": "2026-12-27",
@@ -549,9 +509,79 @@
      "nombre": "Exhibidor modular de pelotas de golf",
      "estado": "pendiente",
      "mascota": null
+    },
+    {
+     "id": "2027-01-03-historia-1",
+     "fecha": "2027-01-03",
+     "hora": "10:00",
+     "tipo": "STORY",
+     "producto": "lapicero-bolsa-de-golf-compacta",
+     "nombre": "Lapicero bolsa de golf compacta",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2027-01-03-post",
+     "fecha": "2027-01-03",
+     "hora": "12:30",
+     "tipo": "CAROUSEL",
+     "producto": "lapicero-bolsa-de-golf-compacta",
+     "nombre": "Lapicero bolsa de golf compacta",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2027-01-03-historia-2",
+     "fecha": "2027-01-03",
+     "hora": "16:00",
+     "tipo": "STORY",
+     "producto": null,
+     "nombre": null,
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2027-01-03-reel",
+     "fecha": "2027-01-03",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": "lapicero-bolsa-de-golf-compacta",
+     "nombre": "Lapicero bolsa de golf compacta",
+     "estado": "pendiente",
+     "mascota": "carpi"
+    },
+    {
+     "id": "2027-01-03-historia-3",
+     "fecha": "2027-01-03",
+     "hora": "20:30",
+     "tipo": "STORY",
+     "producto": "lapicero-bolsa-de-golf-compacta",
+     "nombre": "Lapicero bolsa de golf compacta",
+     "estado": "pendiente",
+     "mascota": null
     }
    ],
    "novedades": [
+    {
+     "fecha": "2026-12-27 01:04",
+     "tipo": "reporte",
+     "texto": "Clientes: 20 mensajes listos en el Panel, pestaña Clientes. Mandá hasta 5 por día."
+    },
+    {
+     "fecha": "2026-12-27 00:36",
+     "tipo": "ml",
+     "texto": "Aviso pausado en Mercado Libre: Guía de salida para putt ajustable (lo descartó el dueño)"
+    },
+    {
+     "fecha": "2026-12-26 20:16",
+     "tipo": "venta",
+     "texto": "Venta en ML: Hoyo Practica Putt Golf Alfombra Copa Aro Portatil Entrenami"
+    },
+    {
+     "fecha": "2026-12-26 19:17",
+     "tipo": "pregunta",
+     "texto": "Pregunta en ML sobre Hoyo Practica Putt Golf Alfombra Copa Aro Portatil Entrenami"
+    },
     {
      "fecha": "2026-12-26 13:43",
      "tipo": "ml",
@@ -681,26 +711,6 @@
      "fecha": "2026-12-23 14:22",
      "tipo": "ml",
      "texto": "Aviso x5 de nuevo a la venta en Mercado Libre: Regulador de altura de tee (lo pidió un cliente)"
-    },
-    {
-     "fecha": "2026-12-23 12:58",
-     "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Caja de regalo para 3 pelotas de golf x1 a $30.800 (te quedan ~$15.319) · ver aviso"
-    },
-    {
-     "fecha": "2026-12-23 12:45",
-     "tipo": "producto",
-     "texto": "Estreno en Instagram y en la web: Caja de regalo para 3 pelotas de golf (Mercado Libre se publica solo enseguida)"
-    },
-    {
-     "fecha": "2026-12-23 11:17",
-     "tipo": "reporte",
-     "texto": "Mercado Libre, últimos 7 días: 36 visitas, 3 preguntas, 0 vendidos en total. Más vistos: Marcador de línea para pelota x3 (5), Marcador de línea para pelota x2 (4), Porta pelota y tees para la bolsa x2 (3)"
-    },
-    {
-     "fecha": "2026-12-22 13:01",
-     "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Gorro de Papá Noel para tu pelota de golf x1 a $14.000 (te quedan ~$8.454) · ver aviso"
     }
    ],
    "fallas": [
@@ -756,7 +766,7 @@
     }
    ],
    "errores": [],
-   "programado_hasta": "2027-01-26"
+   "programado_hasta": "2027-02-05"
   },
   "contenido": {
    "grilla": {
@@ -765,40 +775,6 @@
     "url": "/_blob/6863a74cd3ad2fee6dd8d5de3377deb4"
    },
    "proximos": [
-    {
-     "id": "2026-12-26-reel",
-     "fecha": "2026-12-26",
-     "hora": "19:00",
-     "tipo": "REEL",
-     "producto": "rampa-de-putt-con-retorno",
-     "nombre": "Rampa de putt con retorno de bola",
-     "estado": "pendiente",
-     "mascota": "carpi",
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-26/reel.mp4",
-       "url": "/_blob/5217917bfab0d7e3c14e15b4d8ff314b"
-      }
-     ],
-     "caption": "¿Practicás putt y te pasás la tarde buscando la bola? 🏌️\n\nPractico putt en el living... y me paso más tiempo buscando la bola debajo del sillón que pateando. Con la rampa de retorno, embocás... y la bola vuelve sola. Vos solo te preocupás por el putt. El swing se hace con calma.\n\nRampa de putt con retorno de bola · Diseño original de Max Perlov, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
-    },
-    {
-     "id": "2026-12-26-historia-3",
-     "fecha": "2026-12-26",
-     "hora": "20:30",
-     "tipo": "STORY",
-     "producto": "rampa-de-putt-con-retorno",
-     "nombre": "Rampa de putt con retorno de bola",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-26/historia-3.jpg",
-       "url": "/_blob/24d1a634c801a209f78039b2488023a9"
-      }
-     ],
-     "caption": ""
-    },
     {
      "id": "2026-12-27-historia-1",
      "fecha": "2026-12-27",
@@ -1367,6 +1343,40 @@
       {
        "ruta": "contenido/media/2027-01-01/historia-2.jpg",
        "url": "/_blob/609adfcab12b9332be23783a28e8094d"
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "id": "2027-01-01-reel",
+     "fecha": "2027-01-01",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": "estuche-de-cartas-con-cierre",
+     "nombre": "Estuche para cartas con cierre",
+     "estado": "pendiente",
+     "mascota": "carpi",
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-01/reel.mp4",
+       "url": "/_blob/152f060a83769e1b5e2875ee4151f517"
+      }
+     ],
+     "caption": "¿Las cartas siempre terminan dobladas? 🏌️\n\nDespués del golf, partida de cartas en el club... y siempre aparecen dobladas en el fondo del bolso. Con este estuche van separadas, con tapa y dos trabas. Lo abrís, repartís, y a jugar. El swing se hace con calma.\n\nEstuche para cartas con cierre · Diseño original de mteomarch, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
+    },
+    {
+     "id": "2027-01-01-historia-3",
+     "fecha": "2027-01-01",
+     "hora": "20:30",
+     "tipo": "STORY",
+     "producto": "estuche-de-cartas-con-cierre",
+     "nombre": "Estuche para cartas con cierre",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-01/historia-3.jpg",
+       "url": "/_blob/2d0f75e220ca945aa481188e2719d605"
       }
      ],
      "caption": ""
@@ -2154,7 +2164,7 @@
     }
    ],
    "promos": [],
-   "ml_publicados": 65
+   "ml_publicados": 64
   },
   "precios": {
    "produccion": {
@@ -2326,7 +2336,7 @@
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 110400,
+      "precio": 121500,
       "entrada": null,
       "pack_entrada": null
      }
@@ -2405,7 +2415,7 @@
      "origen": "printables",
      "ml": {
       "pack": 1,
-      "precio": 65000,
+      "precio": 75300,
       "entrada": null,
       "pack_entrada": null
      }
@@ -2521,7 +2531,7 @@
      "origen": "propio",
      "ml": {
       "pack": 1,
-      "precio": 46200,
+      "precio": 56500,
       "entrada": null,
       "pack_entrada": null
      }
@@ -2570,12 +2580,7 @@
      "gramos": 121.3,
      "tiempo": "3 h 33 min",
      "origen": "tercero_con_permiso",
-     "ml": {
-      "pack": 1,
-      "precio": 32200,
-      "entrada": null,
-      "pack_entrada": null
-     }
+     "ml": null
     },
     {
      "slug": "herramienta-de-golf-5-en-1",
@@ -2868,7 +2873,7 @@
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 42800,
+      "precio": 52500,
       "entrada": null,
       "pack_entrada": null
      }
@@ -2891,7 +2896,7 @@
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 37000,
+      "precio": 45000,
       "entrada": null,
       "pack_entrada": null
      }
@@ -2951,7 +2956,7 @@
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 42200,
+      "precio": 52000,
       "entrada": null,
       "pack_entrada": null
      }
@@ -3202,7 +3207,7 @@
      "origen": null,
      "ml": {
       "pack": 1,
-      "precio": 58200,
+      "precio": 68700,
       "entrada": null,
       "pack_entrada": null
      }
@@ -3230,7 +3235,7 @@
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 43400,
+      "precio": 53300,
       "entrada": null,
       "pack_entrada": null
      }
@@ -3272,7 +3277,7 @@
      "origen": "propio",
      "ml": {
       "pack": 1,
-      "precio": 63400,
+      "precio": 77600,
       "entrada": null,
       "pack_entrada": null
      }
@@ -3338,7 +3343,7 @@
    "disponible_mes": 0,
    "gastado_semana": 0,
    "disponible_semana": 0,
-   "proyeccion_mes": 35784,
+   "proyeccion_mes": 34506,
    "restante_pct": 0.0,
    "reels_con_voz": 1,
    "reels_registrados": 2,
@@ -3434,8 +3439,6 @@
  "medios_pedidos": [
   "contenido/grilla/2027-01-05.jpg",
   "contenido/media/destacadas/navidad.jpg",
-  "contenido/media/2026-12-26/reel.mp4",
-  "contenido/media/2026-12-26/historia-3.jpg",
   "contenido/media/2026-12-27/historia-1.jpg",
   "contenido/media/2026-12-27/post-1.jpg",
   "contenido/media/2026-12-27/post-2.jpg",
@@ -3498,6 +3501,15 @@
   "contenido/media/2027-01-02/post-5.jpg",
   "contenido/media/2027-01-02/historia-2.jpg",
   "contenido/media/2027-01-02/reel.mp4",
-  "contenido/media/2027-01-02/historia-3.jpg"
+  "contenido/media/2027-01-02/historia-3.jpg",
+  "contenido/media/2027-01-03/historia-1.jpg",
+  "contenido/media/2027-01-03/post-1.jpg",
+  "contenido/media/2027-01-03/post-2.jpg",
+  "contenido/media/2027-01-03/post-3.jpg",
+  "contenido/media/2027-01-03/post-4.jpg",
+  "contenido/media/2027-01-03/post-5.jpg",
+  "contenido/media/2027-01-03/historia-2.jpg",
+  "contenido/media/2027-01-03/reel.mp4",
+  "contenido/media/2027-01-03/historia-3.jpg"
  ]
 }
