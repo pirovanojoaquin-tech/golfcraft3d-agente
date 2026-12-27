@@ -151,7 +151,9 @@ mercadolibre:
   # Todo aviso nuevo sale con Mercado Envíos (pedido del dueño, 27/12/2026). Estas categorías no lo dan aunque la
   # validación de ML diga que sí: si toca una, no se publica y se elige otra en info.yaml > ml_categoria. Nunca una
   # categoría de otra cosa (Putters, Bolsas, Carros) solo para tener envío: ML dio de baja 9 avisos por eso (21/12/2026).
-  categorias_sin_envio: [MLA1347, MLA1358]   # Golf > Otros y Deportes y Fitness > Otros
+  # en orden: Golf > Otros, Deportes > Otros, Juegos de aire libre > Deportes (mini golf), Juegos de salón > Otros,
+  # Decoración de exterior > Otros, Organización para el hogar > Otros, Tenis > Equipamiento > Otros, Otros exhibidores
+  categorias_sin_envio: [MLA1347, MLA1358, MLA454739, MLA8808, MLA455397, MLA436415, MLA438309, MLA429208]
 
 # Web (21/12/2026, pedido del dueño): orden de mejor a peor. `primero` = los que elige el dueño para mostrar
 # arriba de todo, en ese orden (slugs de productos/). El resto lo ordena agente/tienda.py según rendimiento real
