@@ -197,6 +197,13 @@ def diagnostico():
     ig = Instagram(os.environ["IG_ACCESS_TOKEN"])
     try:
         medios = ig._req("GET", "me/media", fields="id,timestamp,comments_count", limit=60).get("data", [])
+        for n, m in enumerate(medios):   # qué publicación tiene comentarios y cuántos deja leer la API
+            if m.get("comments_count"):
+                d = ig._req("GET", f"{m['id']}/comments", fields="id,text,timestamp,username,hidden,from,parent_id", limit=50)
+                filas = d.get("data", [])
+                clave = ajustes()["palabra_prueba"]
+                print(f"publicación {n + 1} ({m['timestamp'][:10]}): cuenta {m['comments_count']}, deja leer {len(filas)}, "
+                      f"con la palabra de prueba {sum(pide(c.get('text'), clave) for c in filas)}, respuesta {sorted(d)}")
         con_dato = sum("comments_count" in m for m in medios)
         print(f"{con_dato} publicaciones traen la cantidad de comentarios")
         if medios:   # se pregunta igual en una sin comentarios: si falta el permiso, acá salta el error
