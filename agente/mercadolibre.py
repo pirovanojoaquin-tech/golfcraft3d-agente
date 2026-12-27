@@ -1642,7 +1642,8 @@ def comisiones():
 
 def categorias_envio():
     """Solo lectura: qué categorías sugiere ML para los productos que todavía no están en ML y si de verdad dan Mercado
-    Envíos (`shipping_preferences`, no la validación). `producto` = carpetas y/o categorías MLA...; vacío = todos."""
+    Envíos (`shipping_preferences`, no la validación). Ojo: MLA1358 figura con me2 y sus avisos quedan
+    sin envío; confirmar siempre con `accion=envios` después de publicar. `producto` = carpetas y/o categorías MLA...; vacío = todos."""
     pedidos = os.environ.get("PRODUCTO", "").split()
     estado = cargar()["productos"]
     slugs = [x for x in pedidos if not x.startswith("MLA")] or ([] if pedidos else sorted(

@@ -1082,9 +1082,10 @@ def slide_cta_producto(png, producto=None, en_ml=False, foto=None, estilo=None):
 # Regla: el producto se muestra SIEMPRE en uso (fotos de agente/en_uso.py > tomas), nunca el render solo sobre un
 # fondo liso; y Carpi aparece en la portada y en al menos un slide más de cada carrusel.
 
-def slide_uso(foto, titulo=None, texto=None, etiqueta=None, carpi_dice=None, expresion="pulgar", pose=None):
+def slide_uso(foto, titulo=None, texto=None, etiqueta=None, carpi_dice=None, expresion="pulgar", pose=None, carpi_alto=560):
     """Foto en uso a sangre con un título corto abajo. `carpi_dice`: Carpi (busto con `expresion`) abajo a la
-    izquierda con un globo de diálogo. `pose`: Carpi de cuerpo entero abajo a la derecha, señalando la foto."""
+    izquierda con un globo de diálogo. `pose`: Carpi de cuerpo entero abajo a la derecha, señalando la foto
+    (`carpi_alto`: achicarlo cuando taparía el producto)."""
     c = combo("verde")
     im = llenar(foto, POST).convert("RGBA")
     oscuro = tuple(round(v * 0.5) for v in c["fondo"])
@@ -1106,7 +1107,7 @@ def slide_uso(foto, titulo=None, texto=None, etiqueta=None, carpi_dice=None, exp
         x_txt, W = 380, 640
         y_fin = 940
     elif pose:
-        caja = pegar_carpi(im, pose, 560, 1080 - carpi(pose, 560).width + 30, 1350 + 30, espejo=True)
+        caja = pegar_carpi(im, pose, carpi_alto, 1080 - carpi(pose, carpi_alto).width + 30, 1350 + 30, espejo=True)
         W = 620
         y_fin = 1350 - 70
     else:

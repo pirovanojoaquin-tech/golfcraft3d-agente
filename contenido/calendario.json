@@ -7883,7 +7883,7 @@
     "fecha": "2027-01-22",
     "hora": "10:00",
     "tipo": "STORY",
-    "producto": "guia-de-salida-para-putt",
+    "producto": "entrenador-de-linea-de-putt",
     "imagenes": [
       "contenido/media/2027-01-22/historia-1.jpg"
     ],
@@ -7900,7 +7900,7 @@
     },
     "etiquetas": {
       "formato": "historia",
-      "producto": "guia-de-salida-para-putt",
+      "producto": "entrenador-de-linea-de-putt",
       "categoria": "entrenamiento",
       "hora": "10:00",
       "franja": "manana",
@@ -7916,7 +7916,7 @@
     "fecha": "2027-01-22",
     "hora": "12:30",
     "tipo": "CAROUSEL",
-    "producto": "guia-de-salida-para-putt",
+    "producto": "entrenador-de-linea-de-putt",
     "imagenes": [
       "contenido/media/2027-01-22/post-1.jpg",
       "contenido/media/2027-01-22/post-2.jpg",
@@ -7924,7 +7924,7 @@
       "contenido/media/2027-01-22/post-4.jpg",
       "contenido/media/2027-01-22/post-5.jpg"
     ],
-    "caption": "\"Ese putt lo leí perfecto\". Ajá. ¿Y salió derecho? 🤨\nPlaca de práctica de 25 × 21 cm con un riel en U y 4 perillas: la bola tiene que salir por el canal. Si el putter va torcido, toca el riel y te enterás.\nElegí el color de cada parte: la placa por un lado, el riel y las perillas por otro 📩\nDiseño de un autor independiente, con su permiso.\n#putt #puttinggreen #practicadegolf #bajarelhandicap\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "caption": "\"Ese putt lo leí perfecto\". Ajá. ¿Y salió derecho? 🤨\nPlaca de 22,6 cm para practicar la salida del putt: la bola arranca del aro y tiene que pasar entre los dos topes sin tocarlos. Son tres niveles, cada uno más angosto.\nEn la alfombra usás los topes que trae. En el green, dos tees tuyos.\nElegí el color de la placa 📩 Diseño propio.\n#putt #puttinggreen #practicadegolf #entrenamientodegolf\n#golf #golfargentina #impresion3d #golfcraft3d",
     "estado": "pendiente",
     "estilo": {
       "nombre": "sangre·noche-arena-sol·liso·condensada",
@@ -7938,7 +7938,7 @@
     },
     "etiquetas": {
       "formato": "post",
-      "producto": "guia-de-salida-para-putt",
+      "producto": "entrenador-de-linea-de-putt",
       "categoria": "entrenamiento",
       "hora": "12:30",
       "franja": "mediodia",
@@ -7991,7 +7991,7 @@
     "fecha": "2027-01-22",
     "hora": "20:30",
     "tipo": "STORY",
-    "producto": "guia-de-salida-para-putt",
+    "producto": "entrenador-de-linea-de-putt",
     "imagenes": [
       "contenido/media/2027-01-22/historia-3.jpg"
     ],
@@ -8008,7 +8008,7 @@
     },
     "etiquetas": {
       "formato": "historia",
-      "producto": "guia-de-salida-para-putt",
+      "producto": "entrenador-de-linea-de-putt",
       "categoria": "entrenamiento",
       "hora": "20:30",
       "franja": "noche",

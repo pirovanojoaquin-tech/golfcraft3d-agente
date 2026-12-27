@@ -147,7 +147,7 @@ def render_slide(s, slug_default, dia=None):
     if tipo == "uso":
         # foto en uso a sangre; `carpi:` = lo que dice Carpi en un globo; `pose:` = Carpi de cuerpo entero señalando
         return disenio.slide_uso(foto(slug, s["foto"]), s.get("titulo"), s.get("texto"), s.get("etiqueta"),
-                                 s.get("carpi"), s.get("expresion", "pulgar"), s.get("pose"))
+                                 s.get("carpi"), s.get("expresion", "pulgar"), s.get("pose"), s.get("carpi_alto", 560))
     if tipo == "info":
         return disenio.slide_info(s["titulo"], s["items"], png_opcional(slug, s.get("png", "detalle.png"))
                                   or png_opcional(slug, "hero.png"))
