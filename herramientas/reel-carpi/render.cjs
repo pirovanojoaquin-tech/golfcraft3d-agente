@@ -1,11 +1,11 @@
 // node render.cjs <guion.json> <salida> hoja|video [parte de]  → cuadros exactos, sin depender del reloj
 const { chromium } = require('playwright'), { spawn } = require('child_process'), http = require('http'), fs = require('fs'), path = require('path');
-const [, , guion, salida, modo, parte = '0', de = '1'] = process.argv, E = __dirname, REPO = path.resolve(E, '../..');
+const [, , guion, salida, modo, parte = '0', de = '1'] = process.argv, E = __dirname, REPO = path.resolve(E, '../..'), PRIV = process.env.PRIVADO; // carpeta fuera del repo (guiones del Club), se ve en /priv/
 const T = { html: 'text/html', js: 'text/javascript', json: 'application/json', png: 'image/png', jpg: 'image/jpeg', webp: 'image/webp', woff2: 'font/woff2' };
 (async () => {
   const s = http.createServer((q, a) => {
-    const u = decodeURIComponent(q.url.split('?')[0]), f = u === '/guion.json' ? path.resolve(guion) : u.startsWith('/g/') ? path.join(path.dirname(path.resolve(guion)), path.basename(u)) : u.startsWith('/repo/') ? path.join(REPO, u.slice(6)) : path.join(E, u);
-    if (u !== '/guion.json' && !u.startsWith('/g/') && !f.startsWith(REPO + path.sep) || !fs.existsSync(f)) { a.writeHead(404); return a.end(); }
+    const u = decodeURIComponent(q.url.split('?')[0]), f = u === '/guion.json' ? path.resolve(guion) : u.startsWith('/g/') ? path.join(path.dirname(path.resolve(guion)), path.basename(u)) : PRIV && u.startsWith('/priv/') ? path.join(PRIV, u.slice(6)) : u.startsWith('/repo/') ? path.join(REPO, u.slice(6)) : path.join(E, u);
+    if (u !== '/guion.json' && !u.startsWith('/g/') && !f.startsWith(REPO + path.sep) && !(PRIV && f.startsWith(PRIV + path.sep)) || !fs.existsSync(f)) { a.writeHead(404); return a.end(); }
     a.writeHead(200, { 'content-type': T[f.split('.').pop()] || 'application/octet-stream' }); fs.createReadStream(f).pipe(a);
   });
   await new Promise((o) => s.listen(0, '127.0.0.1', o));

@@ -6,7 +6,7 @@ import { R, W, H, $, nuevo, lim, mez, suave, sale, rebota, V, azar, E, fin, suen
 // ---------- qué estación toca en cada línea y cómo queda la pantalla (0 = animación entera, 1 = partida, 2 = Carpi solo)
 const estaciones = [], DE = [], MODO = E.map((e) => ({ entera: 0, partida: 1, carpi: 2 })[e.pantalla ?? "entera"]), CAMBIO = 0.55;
 /* cada escena recibe (g, n, o): su grupo 3D, el número de su primera línea y los datos del guion; devuelve cam(t), bola(t) y pinta(t) */
-for (const [n, e] of E.entries()) { if (e.escena) { const [arch, f] = e.escena.split("."), g = new T.Group(); g.position.x = estaciones.length * PASO; esc.add(g); const m = await import(`./escenas/${arch}.js`); if (!m[f]) throw new Error(`No existe la escena ${e.escena}`); estaciones.push({ g, ...(await m[f](g, n, e)) }); } DE.push(estaciones.length - 1); }
+for (const [n, e] of E.entries()) { if (e.escena) { const [arch, f] = e.escena.split("."), g = new T.Group(); g.position.x = estaciones.length * PASO; esc.add(g); const m = await import(arch.startsWith("/") ? `${arch}.js` : `./escenas/${arch}.js`); if (!m[f]) throw new Error(`No existe la escena ${e.escena}`); estaciones.push({ g, ...(await m[f](g, n, e)) }); } DE.push(estaciones.length - 1); }
 const ULT = estaciones.length - 1, FIN = E.length - 1;
 const linea = (t) => { let n = 0; E.forEach((e, i) => { if (t >= e.a) n = i; }); return n; };
 const mundo = (e, o) => ({ ...o, p: o.p.clone().add(e.g.position), m: o.m?.clone().add(e.g.position) });

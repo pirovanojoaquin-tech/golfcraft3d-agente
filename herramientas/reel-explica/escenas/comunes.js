@@ -5,7 +5,7 @@ import { elProducto } from "../golf.js";
 
 /* Carpi a pantalla completa. chapas: [{x, chico, en: palabra del guion, cual, x1, y1, or}] */
 export async function chiste(g, ln, o) {
-  const L = (o.chapas ?? []).map((c, i) => { const e = chapa(c.x, c.chico, c.or); e.style.zIndex = 40; const t = dice(ln, c.en, c.cual ?? 0); suena(t, c.or ? "campana" : "pop", 0.9); return { e, t, x: c.px ?? (i % 2 ? 800 : 280), y: c.py ?? 610 + (i % 2) * 60, g: i % 2 ? 5 : -5, hasta: c.hasta ? dice(ln, c.hasta) : fin(ln) }; });
+  const L = (o.chapas ?? []).map((c, i) => { const e = chapa(c.x, c.chico, c.or); e.style.zIndex = 40; if (c.tam) e.style.fontSize = c.tam + "px"; const t = dice(ln, c.en, c.cual ?? 0); suena(t, c.or ? "campana" : "pop", 0.9); return { e, t, x: c.px ?? (i % 2 ? 800 : 280), y: c.py ?? 610 + (i % 2) * 60, g: i % 2 ? 5 : -5, hasta: c.hasta ? dice(ln, c.hasta) : fin(ln) }; });
   return { cam: () => ({ p: V(0, 0, 24), m: V(0, 0, 0), f: 27 }), bola: () => ({ p: V(0, 9, 0), r: 0.5 }), pinta: (t) => L.forEach((c) => ubicar(c.e, c.x, c.y, vive(t, c.t, c.hasta), c.g)) };
 }
 /* el producto gira y cambia de color; abajo, cómo pedirlo. titulo, baja, tam, alza, inclina */

@@ -25,8 +25,8 @@ PAGINA = "repo/herramientas/reel-explica/escena.html"
 HZ = 48000
 
 
-def armar(guion, nombre):
-    carpeta = RAIZ / "contenido" / "reels-carpi" / "voz" / nombre
+def armar(guion, nombre, base=None):
+    carpeta = (base or RAIZ / "contenido" / "reels-carpi") / "voz" / nombre
     voces = [carpeta / f"{n}.mp3" for n in range(1, len(guion["escenas"]) + 1)]
     faltan = [v.name for v in voces if not v.exists()]
     if faltan and len(faltan) < len(voces):
@@ -35,7 +35,7 @@ def armar(guion, nombre):
     for n, e in enumerate(guion["escenas"]):
         claves = [bool(re.match(r"[¿¡]?\*", p)) for p in e["dice"].split()]
         x = e["dice"].replace("*", "")
-        antes = 0.12 if not n else 0.18
+        antes = e.get("espera", 0.12 if not n else 0.18)
         if faltan:
             v, d = None, len(x) / 15.5 + 0.22 * (len(re.findall(r"[.,?!:…]", x)) - 1)
         else:
@@ -144,8 +144,11 @@ def main():
     if not a.hoja and not a.salida:
         ap.error("falta --salida o --hoja")
     guion, nombre = yaml.safe_load(Path(a.guion).read_text(encoding="utf-8")), Path(a.guion).stem
-    r, pista = armar(guion, nombre)
+    base = Path(a.guion).resolve().parent
+    r, pista = armar(guion, nombre, base)
     env = {**os.environ, "PAGINA": PAGINA}
+    if not base.is_relative_to(RAIZ):      # guion privado (Club): sus escenas y pantallas se sirven desde su carpeta, sin copiarlas acá
+        env["PRIVADO"] = str(base)
     with tempfile.TemporaryDirectory() as tmp:
         g = Path(tmp) / "guion.json"
         g.write_text(json.dumps(r, ensure_ascii=False), encoding="utf-8")
