@@ -1,7 +1,7 @@
 nombre: Contador de golpes de bolsillo
-descripcion: 'Contador de 6,6 × 3,5 cm con dos ruedas numeradas: una para los golpes
-  del hoyo y otra para el total. Se gira con el pulgar y el número queda en la ventanita;
-  entra en el bolsillo o en la mano con el guante. Diseño de un autor independiente,
+descripcion: 'Contador de 6,6 × 3,5 cm con dos ruedas numeradas que arman un solo
+  número: llevás el total de golpes (42) o cuántos vas sobre el par (+4). Se giran
+  con el pulgar, el número queda en las ventanitas y entra en el bolsillo. Diseño de un autor independiente,
   con su permiso.'
 personalizable: Color del cuerpo a elección; ruedas en blanco
 precio: 7000
@@ -28,17 +28,17 @@ url: null
 carpeta_zip: 17 - Contador de bolsillo
 piezas:
 - archivo: carcasa.stl
-  ruta: disenos/contador-de-golpes-de-bolsillo/modelo-privado/vista.stl
+  ruta: disenos/contador-de-golpes-de-bolsillo/modelo-privado/vista-foto.stl
   gramos: 4.3
   origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
     > 17 - Contador de bolsillo/01 - Carcasa.stl
 - archivo: contratapa.stl
-  ruta: disenos/contador-de-golpes-de-bolsillo/modelo-privado/vista.stl
+  ruta: disenos/contador-de-golpes-de-bolsillo/modelo-privado/vista-foto.stl
   gramos: 8.7
   origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
     > 17 - Contador de bolsillo/05 - Contratapa.stl
 - archivo: discos.stl
-  ruta: disenos/contador-de-golpes-de-bolsillo/modelo-privado/discos-vista.stl
+  ruta: disenos/contador-de-golpes-de-bolsillo/modelo-privado/discos-foto.stl
   gramos: 2.8
   origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
     > 17 - Contador de bolsillo/02 - Disco grande.stl
@@ -53,8 +53,8 @@ piezas:
   gramos: 0.5
   origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
     > 17 - Contador de bolsillo/04 - Resorte.stl
-modelo_vista: disenos/contador-de-golpes-de-bolsillo/modelo-privado/vista.stl
-piezas_nota: vista.stl = carcasa + contratapa armadas; discos-vista.stl = las 2 ruedas
+modelo_vista: disenos/contador-de-golpes-de-bolsillo/modelo-privado/vista-foto.stl
+piezas_nota: vista-foto.stl y discos-foto.stl = lo mismo, al derecho y marcando 42. vista.stl = carcasa + contratapa armadas; discos-vista.stl = las 2 ruedas
   numeradas en su lugar (ejes y ventanitas de la contratapa). Armado tomado de la
   foto del post del dueño. Los gramos son de las 5 piezas tal como se imprimen.
 armado: '5 piezas: carcasa, contratapa, 2 ruedas numeradas y un resorte impreso.'
@@ -68,11 +68,12 @@ categoria: accesorio
 ficha:
   que_es: Un contador de golpes de bolsillo con dos ruedas numeradas que se giran
     con el pulgar.
-  para_que_sirve: Llevar la cuenta del hoyo y del total sin lápiz; para el que juega
-    y no quiere sacar la tarjeta en cada golpe.
+  para_que_sirve: Llevar el total de golpes o cuántos vas sobre o bajo el par, sin
+    lápiz ni sacar la tarjeta a cada rato.
   como_se_usa:
-  - En cada golpe se gira la rueda del hoyo con el pulgar.
-  - Al terminar el hoyo se suma al total con la otra rueda.
+  - Se sostiene con la rueda chica a la izquierda, para leer el número al derecho.
+  - Al terminar el hoyo se giran las ruedas con el pulgar hasta tu número (la chica tiene +, − y del 1 al 6; la grande,
+    del 0 al 9).
   - Se guarda en el bolsillo o en la bolsa.
   donde_y_cuando: En la cancha, en el bolsillo o en la mano durante la vuelta.
   escenas:
@@ -81,6 +82,7 @@ ficha:
   - Sobre una mesa con la pelota, después de jugar.
   errores_a_evitar:
   - Ruedas flotando fuera del cuerpo.
+  - Contador al revés (los números se leen con la rueda chica a la izquierda).
   - Contador verde sobre el pasto.
   uso_dificil_en_foto: false
   uso_dificil_en_foto_motivo: Se entiende como contador con las ruedas numeradas.
@@ -169,7 +171,7 @@ tomas:
   escena: real
   params:
     hdri: limpopo_golf_course
-    hdri_giro: 215
+    hdri_giro: 10
     exposicion: 0.1
     pasto:
     - tam:
@@ -183,8 +185,8 @@ tomas:
       claro: '#8DBB4C'
       silueta: true
       centro:
-      - 410
-      - -1128
+      - -410
+      - 1128
     - tam:
       - 5000
       - 5000
@@ -194,16 +196,16 @@ tomas:
       z: -4
       baldosa: 300
       centro:
-      - 2048
-      - -5628
+      - -2048
+      - 5628
     props: []
     pelotas:
-    - - -50
-      - 40
+    - - 52
+      - -34
     fstop: 5
   color: negro
   angulo: 50
-  giro: 200
+  giro: 20
   margen: 1.15
 - nombre: uso-3
   escena: real

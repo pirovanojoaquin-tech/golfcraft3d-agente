@@ -1103,6 +1103,11 @@ Al menos 1 de las 3 historias del día tiene que ser de producto.
 > - **Pasos:** revisar cuadros con `--hoja DIR --tiempos …`, armar con `--salida X.mp4`, mirarlo entero. Sin voz es un
 >   borrador y no se publica. Voz: mp3 por línea en `contenido/reels-carpi/voz/<guion>/`, misma de siempre, solo con OK de
 >   créditos. Después se lo mandás al dueño y, con su aprobación, va a `contenido/media/<fecha>/reel.mp4` y al calendario.
+> - **Guiones privados (Club):** viven en la bóveda, `Negocio/Lanzamiento reels/formato-nuevo/`, con sus escenas y pantallas;
+>   se arman con el mismo comando pasando esa ruta (la carpeta se sirve en `/priv/`). Nunca se copian a este repo.
+> - **Antes de animar el uso, comprobá que el producto se arma y funciona así:** encastres contra agujeros, qué lado va para
+>   arriba, qué números muestra, y si falta alguna pieza (tornillos). Así aparecieron el 27/12/2026 la guía de salida armada
+>   al revés y el contador mal explicado, ya publicados. Si no coincide, se corrigen también fotos y textos.
 > - Usa los STL con permiso, que están solo en local (nunca se suben). Los números que se digan se comprueban ese día.
 >   Si el cierre pide "comentá X y te mando...", alguien tiene que contestar esos comentarios: sin eso, no se publica así.
 

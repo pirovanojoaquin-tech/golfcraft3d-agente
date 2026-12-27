@@ -1,6 +1,6 @@
 nombre: Guía de salida para putt ajustable
-descripcion: 'Placa de 25 × 21 cm con un riel en U y 4 perillas: la bola sale por el canal y te muestra si el putter
-  la empuja derecho a la línea. Se apoya sobre la alfombra o el green de práctica. Diseño de un autor independiente,
+descripcion: 'Placa de 25 × 21 cm con un riel en U y 4 perillas: la bola tiene que salir por el canal. Si sale
+  torcida, toca una perilla y te enterás. Se apoya sobre la alfombra o el green de práctica. Diseño de un autor independiente,
   con su permiso.'
 personalizable: Color de la placa a elección; riel y perillas en negro
 precio: 16100
@@ -79,7 +79,7 @@ piezas:
     - Separador D.stl
 modelo_vista: disenos/guia-de-salida-para-putt/modelo-privado/vista.stl
 piezas_nota: vista.stl = placa; guia-vista.stl = riel y separadores en su lugar (los agujeros del riel coinciden con
-  los de la placa); perillas-vista.stl = las 4 perillas arriba. Armado tomado de la foto del post del dueño. Los gramos
+  los de la placa); perillas-vista.stl = las 4 perillas en los agujeros de afuera. Corregido el 27/12/2026, el riel va con la canaleta para arriba. Ojo, las perillas tienen rosca y el ZIP no trae tornillos; confirmar con una impresión de prueba. Los gramos
   son de las 10 piezas tal como se imprimen.
 armado: '10 piezas: placa, riel en U, 4 perillas (2 grandes y 2 chicas) y 4 separadores.'
 escala: null
@@ -90,12 +90,12 @@ palabra: LÍNEA
 categoria: entrenamiento
 ficha:
   que_es: Una placa de práctica de putt con un riel en U que marca la línea de salida de la bola.
-  para_que_sirve: 'Entrenar la salida derecha de la bola en los putts: si el putter va torcido, la bola toca el riel.
+  para_que_sirve: 'Entrenar la salida derecha de la bola en los putts: si sale torcida, la bola toca una perilla.
     Para el que practica putt en casa o en el green de práctica.'
   como_se_usa:
   - Se apoya la placa sobre la alfombra o el green, apuntando al hoyo.
   - Se pone la bola al principio del riel.
-  - 'Se pega el putt: la bola tiene que salir por el canal sin tocar los lados.'
+  - 'Se pega el putt: la bola tiene que salir por el canal sin tocar las perillas.'
   donde_y_cuando: En la alfombra de putt de casa o el green de práctica, antes de jugar.
   escenas:
   - Sobre la alfombra de putt con la bola al principio del riel y el putter detrás.

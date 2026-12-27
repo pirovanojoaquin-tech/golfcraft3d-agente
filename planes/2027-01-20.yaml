@@ -48,14 +48,14 @@ dias:
       producto: guia-de-salida-para-putt
       caption: |
         "Ese putt lo leí perfecto". Ajá. ¿Y salió derecho? 🤨
-        Placa de práctica de 25 × 21 cm con un riel en U y 4 perillas: la bola tiene que salir por el canal. Si el putter va torcido, toca el riel y te enterás.
+        Placa de práctica de 25 × 21 cm con un riel en U y 4 perillas: la bola tiene que salir por el canal. Si sale torcida, toca una perilla y te enterás.
         Elegí el color de cada parte: la placa por un lado, el riel y las perillas por otro 📩
         Diseño de un autor independiente, con su permiso.
         #putt #puttinggreen #practicadegolf #bajarelhandicap
       slides:
         - {tipo: "portada", foto: "uso-3.jpg", titulo: "Que salga derecha", subtitulo: "Guía de salida para putt", etiqueta: "Putt"}
         - {tipo: "uso", foto: "uso-2.jpg", titulo: "Riel y 4 perillas", texto: "La bola sale por el canal del medio", pose: "senala"}
-        - {tipo: "pasos", foto: "uso-1.jpg", titulo: "Cómo se usa", pasos: ["Apoyá la placa apuntando al hoyo", "Poné la bola al principio del riel", "Pateá: tiene que salir sin tocar"], foco: [0.45, 0.52]}
+        - {tipo: "pasos", foto: "uso-1.jpg", titulo: "Cómo se usa", pasos: ["Apoyá la placa apuntando al hoyo", "Poné la bola al principio del riel", "Pateá: tiene que salir sin tocar las perillas"], foco: [0.45, 0.52]}
         - {tipo: "combinaciones", izquierda: true}
         - {tipo: "cta_producto", foto: "uso-3.jpg", nombre_corto: "la guía"}
     historias:
