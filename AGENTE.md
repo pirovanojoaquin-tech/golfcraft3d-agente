@@ -352,9 +352,11 @@ para conservar las que tiene: `db` con reglas de escritura solo para editores y 
    cambiar el título después. Lunes 8:07 sale solo el reporte (`contenido/ml-reporte.json`): sumalo al resumen.
    Para revisar el puntaje: workflow `mercadolibre.yml` con `accion=calidad` (y `mejorar_calidad` para corregir).
 4b. **Categoría de ML: siempre una que corresponda al producto.** Nunca Putters, Bolsas, Carros ni Sets de palos
-   para algo que no lo es: ML da de baja el aviso (`DOMAIN_WRONG_CATEG`) y ya no se puede corregir. Golf > Otros no
-   tiene Mercado Envíos; en su lugar se usa **Deportes y Fitness > Otros** (`ml_categoria: MLA1358`), que el agente
-   elige solo. Para ver qué acepta cada producto: `mercadolibre.yml` con `accion=probar_categorias`; por qué está
+   para algo que no lo es: ML da de baja el aviso (`DOMAIN_WRONG_CATEG`) y ya no se puede corregir. **Todo aviso
+   nuevo sale con Mercado Envíos (dueño, 27/12/2026).** Golf > Otros (MLA1347) y Deportes y Fitness > Otros (MLA1358) no lo
+   tienen, aunque la validación de ML diga que sí: un producto que caiga ahí queda en `sin_envio` y no se publica. Antes de
+   cada estreno elegí la categoría que le corresponde con `mercadolibre.yml` y `accion=categorias_envio` (solo lectura),
+   anotala en `ml_categoria` y, si ya quedó frenado, lanzá `accion=proponer`. Si ninguna corresponde, avisale al dueño; por qué está
    frenado un aviso: `accion=moderaciones`; para publicar de nuevo uno dado de baja: `accion=republicar`. Cambiar las
    fotos hace que ML vuelva a revisar el aviso: no uses `fotos` en uno que siga en una categoría equivocada.
 5. **Mercado Libre en los slides:** si se publicó algún producto en ML desde la última rutina, regenerá los días

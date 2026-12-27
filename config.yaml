@@ -148,11 +148,10 @@ mercadolibre:
   impuesto_interno: "0 %"        # impuestos internos: no aplican a estos productos
   categoria_defecto: MLA1347     # Deportes y Fitness > Golf > Otros
   categoria_golf: MLA1342        # solo se usan categorías dentro de Golf
-  # Golf > Otros (MLA1347) no tiene Mercado Envíos: si toca esa, se publica en Deportes y Fitness > Otros, que sí
-  # tiene y es del mismo dominio de ML. Nunca en una categoría de otra cosa (Putters, Bolsas, Carros) solo para
-  # tener envío: ML dio de baja 9 avisos por eso (21/12/2026).
-  categorias_respaldo:
-    - {id: MLA1358}   # Deportes y Fitness > Otros
+  # Todo aviso nuevo sale con Mercado Envíos (pedido del dueño, 27/12/2026). Estas categorías no lo dan aunque la
+  # validación de ML diga que sí: si toca una, no se publica y se elige otra en info.yaml > ml_categoria. Nunca una
+  # categoría de otra cosa (Putters, Bolsas, Carros) solo para tener envío: ML dio de baja 9 avisos por eso (21/12/2026).
+  categorias_sin_envio: [MLA1347, MLA1358]   # Golf > Otros y Deportes y Fitness > Otros
 
 # Web (21/12/2026, pedido del dueño): orden de mejor a peor. `primero` = los que elige el dueño para mostrar
 # arriba de todo, en ese orden (slugs de productos/). El resto lo ordena agente/tienda.py según rendimiento real

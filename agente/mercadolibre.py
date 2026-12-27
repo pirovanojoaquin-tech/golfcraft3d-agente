@@ -52,6 +52,10 @@ class ErrorML(Exception):
         self.causas = list(causas)
 
 
+class SinEnvio(ErrorML):
+    """El aviso quedaría sin Mercado Envíos: no se publica (pedido del dueño, 27/12/2026)."""
+
+
 # ---------- estado (solo datos de publicaciones) ----------
 
 def cargar():
@@ -758,44 +762,29 @@ def armar_item(slug, p, info, up=False):
 
 
 def armar_validado(slug, p, info):
-    """Arma y valida el aviso. Si la categoría no tiene Mercado Envíos, prueba solo las categorías de golf
-    de respaldo (config > categorias_respaldo, primero las que coinciden con el nombre) y, como último
-    recurso, publica con envío a convenir."""
-    def probar():
-        item, texto = armar_item(slug, p, info)
-        try:
-            validar(item)
-        except ErrorML as e:
-            if "family_name" not in str(e):
-                raise
-            # la cuenta usa el modelo "productos de usuario": nombre de familia y sin variantes de color
-            item, texto = armar_item(slug, p, info, up=True)
-            validar(item)
-        return item, texto
-
+    """Arma y valida el aviso. Todo aviso nuevo sale con Mercado Envíos (pedido del dueño, 27/12/2026): si la categoría
+    no lo tiene, no se publica y hay que elegir otra que corresponda al producto (info.yaml > ml_categoria). La validación
+    de ML dice que sí para categorías que después quedan sin envío: esas están en config > categorias_sin_envio.
+    Única excepción: `ml_envio: a_convenir` en info.yaml, con OK del dueño."""
+    if not a_convenir(info) and p["categoria"] in CFG.get("categorias_sin_envio", []):
+        raise SinEnvio(f"La categoría {p.get('categoria_nombre') or p['categoria']} no tiene Mercado Envíos.")
+    item, texto = armar_item(slug, p, info)
     try:
-        return probar()
+        validar(item)
     except ErrorML as e:
-        if "no tiene Mercado Envíos" not in str(e) or info.get("ml_categoria"):
+        if "no tiene Mercado Envíos" in str(e):
+            raise SinEnvio(str(e), e.causas) from e
+        if "family_name" not in str(e):
             raise
-    nombre = f"{info['nombre']} {slug}".lower()
-    respaldo = CFG.get("categorias_respaldo", [])
-    orden = sorted(respaldo, key=lambda r: not any(k in nombre for k in r.get("palabras", [])))
-    for r in orden:
-        if r["id"] == p["categoria"]:
-            continue
-        p["categoria"] = r["id"]
-        p["categoria_nombre"] = categoria({"ml_categoria": r["id"]})[1]
+        # la cuenta usa el modelo "productos de usuario": nombre de familia y sin variantes de color
+        item, texto = armar_item(slug, p, info, up=True)
         try:
-            res = probar()
-            print(f"{slug}: publicado en {p['categoria_nombre']} (la categoría original no tenía Mercado Envíos)")
-            return res
-        except ErrorML as e:
-            if "no tiene Mercado Envíos" not in str(e):
-                raise
-    info["ml_envio"] = "a_convenir"
-    p["envio"] = "a_convenir"
-    return probar()
+            validar(item)
+        except ErrorML as e2:
+            if "no tiene Mercado Envíos" in str(e2):
+                raise SinEnvio(str(e2), e2.causas) from e2
+            raise
+    return item, texto
 
 
 def publicar(slug):
@@ -808,6 +797,14 @@ def publicar(slug):
     try:
         item, texto = armar_validado(slug, p, info)
         nuevo = api("POST", "/items", json=item)
+    except SinEnvio as e:
+        # no es una falla para reintentar: espera que el agente elija la categoría y lance `accion=proponer`
+        p["estado"] = "sin_envio"
+        guardar(estado)
+        print(f"{slug}: NO se publicó. {e}")
+        novedades.anotar("ml", f"<b>#{p['codigo']} {info['nombre']}</b> todavía no salió en Mercado Libre: falta una "
+                         "categoría que le corresponda y tenga Mercado Envíos. La busco yo.")
+        return
     except ErrorML as e:
         p["estado"] = "error"
         guardar(estado)
@@ -818,6 +815,13 @@ def publicar(slug):
     p.update({"estado": "publicado", "item_id": nuevo["id"], "link": nuevo.get("permalink", ""),
               "status_ml": nuevo.get("status")})
     guardar(estado)
+    if not a_convenir(info) and (api("GET", f"/items/{nuevo['id']}").get("shipping") or {}).get("mode") != "me2":
+        # ML lo aceptó pero le sacó el envío: se pausa (se puede deshacer) y no sale el pack de entrada
+        print(f"{slug}: {nuevo['id']} quedó sin Mercado Envíos en {p['categoria']}; se pausa")
+        novedades.anotar("ml", f"<b>{info['nombre']}</b>: Mercado Libre lo dejó sin Mercado Envíos, así que lo pausé. "
+                         "Busco otra categoría.")
+        pausar(slug)
+        return
     f = next(x for x in p["calculo"] if x["pack"] == p["pack"])
     planilla("Publicaciones", p["codigo"], fila_publicacion(slug, p, f))
     novedades.anotar("producto", f"Publicado en Mercado Libre: <b>{info['nombre']}</b> x{p['pack']} a {plata(f['precio'])} "
@@ -1494,6 +1498,35 @@ def envios():
     print(f"con Mercado Envíos: {con}")
 
 
+def categorias_envio():
+    """Solo lectura: qué categorías sugiere ML para los productos que todavía no están en ML y si de verdad dan Mercado
+    Envíos (`shipping_preferences`, no la validación). `producto` = carpetas y/o categorías MLA...; vacío = todos."""
+    pedidos = os.environ.get("PRODUCTO", "").split()
+    estado = cargar()["productos"]
+    slugs = [x for x in pedidos if not x.startswith("MLA")] or ([] if pedidos else sorted(
+        d.parent.name for d in (RAIZ / "productos").glob("[!_]*/info.yaml")
+        if d.parent.name not in estado and not info_producto(d.parent.name).get("descartado")))
+
+    def envio(cat):
+        try:
+            d = api("GET", f"/categories/{cat}/shipping_preferences")
+            return " ".join(f"{x.get('mode')}:{','.join(map(str, x.get('types') or []))}" for x in d.get("logistics") or []) or str(d)[:200]
+        except ErrorML as e:
+            return str(e)[-120:]
+
+    for cat in [x for x in pedidos if x.startswith("MLA")]:
+        print(f"CATEGORÍA {categoria({'ml_categoria': cat})} -> {envio(cat)}")
+    for slug in slugs:
+        info = info_producto(slug)
+        print(f"PRODUCTO {slug} | {info['nombre']} | hoy {info.get('ml_categoria')}")
+        vistas = set()
+        for q in (f"{info['nombre']} golf", info["nombre"], info.get("ml_titulo") or ""):
+            for c in api("GET", f"/sites/{CFG['sitio']}/domain_discovery/search", auth=False, params={"q": q, "limit": 5}) if q else []:
+                if c["category_id"] not in vistas:
+                    vistas.add(c["category_id"])
+                    print(f"   {c['category_id']} {categoria({'ml_categoria': c['category_id']})[1]} -> {envio(c['category_id'])}")
+
+
 def cobros():
     """Solo lectura: cuándo se libera la plata de las ventas de los últimos 30 días. El registro es público: no imprime
     montos, números de orden ni quién compró."""
@@ -1752,7 +1785,7 @@ def probar_categorias():
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for c in ("pendientes", "aprobaciones", "revisar", "link", "diagnostico", "titulos", "reporte", "calidad", "mejorar_calidad", "mayoristas_todos", "moderaciones", "probar_categorias", "envios", "preguntas", "cobros", "avisos", "notificaciones"):
+    for c in ("pendientes", "aprobaciones", "revisar", "link", "diagnostico", "titulos", "reporte", "calidad", "mejorar_calidad", "mayoristas_todos", "moderaciones", "probar_categorias", "envios", "preguntas", "cobros", "categorias_envio", "avisos", "notificaciones"):
         sub.add_parser(c)
     for c in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada", "fotos", "pausar", "sacar_retiro", "pedido_probar", "pedido_publicar", "pedido_corregir"):
         sub.add_parser(c).add_argument("slug")
@@ -1787,7 +1820,7 @@ def main():
     elif a.cmd == "diagnostico":
         diagnostico()
     elif a.cmd in ("pendientes", "aprobaciones", "revisar", "titulos", "reporte", "calidad", "mejorar_calidad",
-                   "mayoristas_todos", "moderaciones", "probar_categorias", "envios", "preguntas", "cobros", "avisos", "notificaciones"):
+                   "mayoristas_todos", "moderaciones", "probar_categorias", "envios", "preguntas", "cobros", "categorias_envio", "avisos", "notificaciones"):
         globals()[a.cmd]()
     elif a.cmd == "entrada" and a.slug == "todos":
         for slug in [s for s, p in cargar()["productos"].items() if p.get("estado") == "publicado"]:
