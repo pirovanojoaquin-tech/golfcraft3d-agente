@@ -1,0 +1,15 @@
+# Reel de presentación de la marca, con el formato del video que mandó el dueño el 27/12/2026 (agente/reel_explica.py).
+# *palabra* = va en la cajita amarilla de los subtítulos. Las animaciones de cada línea están en herramientas/reel-explica.
+# Datos comprobados el 27/12/2026 en la tienda: 76 productos, se hace a pedido, respuesta en menos de 1 h durante el día.
+formato: explica
+musica: wallpaper
+escenas:
+  - {dice: "Hay un taller que hace una *sola* cosa: accesorios de *golf*."}
+  - {dice: "Se llama *GolfCraft3D* y ya tiene más de *setenta* productos."}
+  - {dice: "Para *practicar*, para la *bolsa* y para *regalar*."}
+  - {dice: "Vos elegís el *producto* y el *color*."}
+  - {dice: "Recién ahí se *imprime*, capa por *capa*."}
+  - {dice: "Y te llega por *correo*."}
+  - {dice: "¿Tenés una *duda*? De día te contestamos en menos de una *hora*."}
+  - {dice: "Yo ya pedí tres. Mi *hándicap* sigue igual, pero mi bolsa está *hermosa*."}
+  - {dice: "Seguinos y comentá *GOLF*, y te mando el *catálogo*."}

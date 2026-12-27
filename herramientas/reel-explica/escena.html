@@ -1,0 +1,25 @@
+<!doctype html><meta charset="utf-8"><style>
+@font-face{font-family:M;src:url(/Montserrat.woff2);font-weight:100 900}@font-face{font-family:O;src:url(/Oswald.woff2);font-weight:200 700}
+*{box-sizing:border-box;margin:0}body{width:1080px;height:1920px;overflow:hidden;background:#01271c;font-family:M;color:#fff;position:relative}
+#fondo,#mundo,#capa,#panel,#frente{position:absolute;inset:0;overflow:hidden}#fondo{width:1080px;height:1920px}#mundo canvas{display:block}
+#panel{inset:auto 0 0;background:#2a1509}#panel .pared{position:absolute;left:0;width:1080px;height:1920px;object-fit:cover}
+#panel .luz{position:absolute;inset:0}
+.carpi{position:absolute;transform-origin:50% 100%}.carpi canvas{position:absolute;inset:-7%;width:114%;height:114%;filter:drop-shadow(0 18px 30px rgb(0 0 0/.45))}
+#sub{position:absolute;left:0;right:0;display:flex;justify-content:center;align-items:center;gap:.24em;font:900 76px/1 M;letter-spacing:-.03em;white-space:nowrap;text-shadow:0 4px 18px rgb(0 12 8/.75),0 1px 3px rgb(0 12 8/.6);z-index:60}
+#sub b{display:inline-block;padding:.12em .24em .14em;background:#ffd21a;color:#01271c;font-weight:900;font-style:normal;transform:skewX(-9deg);border-radius:10px;text-shadow:none;box-shadow:0 10px 26px rgb(0 0 0/.35)}#sub b i{display:inline-block;font-style:normal;transform:skewX(3deg)}
+.h{position:absolute;left:0;top:0;transform-origin:50% 50%;will-change:transform}
+.chapa{padding:20px 32px 22px;border-radius:18px;background:rgb(1 26 18/.88);border:2px solid rgb(255 255 255/.16);font:800 56px/1.05 M;letter-spacing:-.03em;white-space:nowrap;box-shadow:0 18px 40px rgb(0 0 0/.4)}
+.chapa small{display:block;font:700 28px/1.1 M;letter-spacing:0;color:#ffd21a;margin-bottom:6px}
+.chapa.or{border-color:#ffd21a;box-shadow:0 0 0 5px rgb(255 210 26/.14),0 18px 40px rgb(0 0 0/.4)}
+.num{font:900 215px/.86 M;letter-spacing:-.065em;text-align:center;text-shadow:0 14px 50px rgb(0 0 0/.55)}.num small{display:block;font:800 52px/1 M;letter-spacing:-.03em;color:#ffd21a;margin-top:16px}
+.marca{display:flex;align-items:center;gap:26px;font:900 96px/1 M;letter-spacing:-.05em;white-space:nowrap;text-shadow:0 10px 40px rgb(0 0 0/.6)}.marca img{width:150px;height:150px;border-radius:50%;background:#fff;padding:10px;box-shadow:0 14px 40px rgb(0 0 0/.45)}
+.tarj{background:#fbf8f0;color:#14231c;border-radius:30px;padding:30px 34px;box-shadow:0 34px 70px rgb(0 0 0/.45)}
+.glob{padding:26px 34px 28px;border-radius:40px;font:700 44px/1.18 M;letter-spacing:-.02em;box-shadow:0 24px 50px rgb(0 0 0/.35)}.glob.a{background:#fbf8f0;color:#14231c;border-bottom-left-radius:10px}.glob.b{background:#ffd21a;color:#01271c;border-bottom-right-radius:10px}
+.fila{display:flex;align-items:center;gap:22px;background:#fbf8f0;color:#14231c;border-radius:30px;padding:24px 28px;width:900px;box-shadow:0 26px 60px rgb(0 0 0/.4);font:800 42px/1.1 M;letter-spacing:-.03em}.fila img{width:92px;height:92px;border-radius:50%;background:#fff;border:3px solid #016040;padding:6px;flex:none}.fila span{flex:1;min-width:0}.fila small{display:block;font:600 27px/1.2 M;letter-spacing:-.01em;color:#5b6b63;margin-top:4px}
+.bot{flex:none;padding:18px 28px 20px;border-radius:18px;font:800 34px/1 M;background:#016040;color:#fff}.bot.si{background:#dfe9e2;color:#016040}.bot.am{background:#ffd21a;color:#01271c}
+.campo{flex:1;border:3px solid #cfd8d1;border-radius:18px;padding:16px 22px 18px;font:900 46px/1 M;min-height:88px;letter-spacing:.01em}.campo.on{border-color:#d4a017}
+.aro{position:absolute;border-radius:50%;border:16px solid #ffd21a;transform:translate(-50%,-50%);pointer-events:none}
+.capas{font:900 120px/1 M;letter-spacing:-.05em;font-variant-numeric:tabular-nums}.capas small{display:block;font:700 34px/1 M;letter-spacing:-.01em;color:#ffd21a;margin-bottom:10px}
+</style><script type="importmap">{"imports":{"three":"/repo/assets/vendor/three/three.module.min.js"}}</script>
+<body><canvas id="fondo" width="540" height="960"></canvas><div id="mundo"></div><div id="capa"></div><canvas id="frente" width="1080" height="1920"></canvas><div id="panel"></div><div id="sub"></div>
+<script type="module" src="escena.js"></script>

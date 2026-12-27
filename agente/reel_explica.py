@@ -1,0 +1,175 @@
+"""Reel que explica algo: Carpi presenta abajo y arriba una animación 3D ilustra cada frase (27/12/2026).
+
+Formato del video que mandó el dueño: pantalla partida que va y viene, la pelota como hilo, subtítulos cortos con la palabra
+clave en una cajita, efectos de sonido y un final que empalma con el principio. Sin créditos de video; lo único que cuesta es
+la voz de Carpi (ElevenLabs), que se pone igual que en agente/reel_carpi.py. Usa los STL con permiso, que están solo en local.
+
+    python -m agente.reel_explica contenido/reels-carpi/explica-marca.yaml --hoja DIR [--tiempos 1,2.5,9]
+    python -m agente.reel_explica contenido/reels-carpi/explica-marca.yaml --salida X.mp4
+"""
+import argparse
+import json
+import os
+import re
+import subprocess
+import tempfile
+import wave
+from pathlib import Path
+
+import numpy as np
+import yaml
+
+from .reel_carpi import DESPUES, MOTOR, RAIZ, _correr, _volumen_medio, leer_voz, palabras
+
+PAGINA = "repo/herramientas/reel-explica/escena.html"
+HZ = 48000
+
+
+def armar(guion, nombre):
+    carpeta = RAIZ / "contenido" / "reels-carpi" / "voz" / nombre
+    voces = [carpeta / f"{n}.mp3" for n in range(1, len(guion["escenas"]) + 1)]
+    faltan = [v.name for v in voces if not v.exists()]
+    if faltan and len(faltan) < len(voces):
+        raise SystemExit(f"{nombre}: faltan voces: {', '.join(faltan)}")
+    t, escenas, pals, pista, vol = 0.0, [], [], [], []
+    for n, e in enumerate(guion["escenas"]):
+        claves = [bool(re.match(r"[¿¡]?\*", p)) for p in e["dice"].split()]
+        x = e["dice"].replace("*", "")
+        antes = 0.12 if not n else 0.18
+        if faltan:
+            v, d = None, len(x) / 15.5 + 0.22 * (len(re.findall(r"[.,?!:…]", x)) - 1)
+        else:
+            corre, v = leer_voz(voces[n])
+            d = len(v) / 30
+            vol.append((t + antes, v))
+            pista.append({"mp3": str(voces[n]), "desde": round(corre, 3), "dura": round(d, 3), "en": round(t + antes, 3)})
+        ps = palabras(x, n, t + antes, d, v)
+        for p, c in zip(ps, claves):
+            p["clave"] = c
+        pals += ps
+        fin = t + antes + d + (1.15 if n == len(guion["escenas"]) - 1 else e.get("aire", DESPUES))
+        escenas.append({"a": round(t, 3), "b": round(fin, 3)})
+        t = fin
+    r = {"dura": round(t, 3), "escenas": escenas, "palabras": pals}
+    if vol:
+        todo = np.zeros(int(t * 30) + 2)
+        for en, v in vol:
+            i = round(en * 30)
+            todo[i:i + len(v)] = v[:len(todo) - i]
+        r["volumen"] = [round(float(x), 3) for x in np.convolve(todo, [0.25, 0.5, 0.25], "same")]
+    return r, pista
+
+
+def efecto(que):
+    """Efectos hechos acá mismo (sin licencias de terceros)."""
+    t = lambda d: np.arange(int(HZ * d)) / HZ
+    rng = np.random.default_rng(3)
+    if que == "viento":
+        x = t(0.6)
+        r = np.fft.rfft(rng.standard_normal(len(x)))
+        f = np.fft.rfftfreq(len(x), 1 / HZ)
+        capas = [np.fft.irfft(r * np.exp(-((np.log2(np.maximum(f, 1) / c)) ** 2) / 0.5), len(x)) for c in (350, 900, 2200)]
+        k = x / x[-1]
+        pesos = [(1 - k) ** 2, 2 * k * (1 - k) * 1.6, k ** 2]
+        return sum(c / np.abs(c).max() * p for c, p in zip(capas, pesos)) * np.sin(np.pi * k) ** 1.4 * 0.5
+    if que == "pop":
+        x = t(0.14)
+        return np.sin(2 * np.pi * (300 * x + 2600 * x ** 2)) * np.exp(-x * 34) * 0.55
+    if que == "tic":
+        x = t(0.05)
+        return np.sin(2 * np.pi * 2100 * x) * np.exp(-x * 130) * 0.3
+    if que in ("clic", "tecla"):
+        x = t(0.06)
+        return (rng.standard_normal(len(x)) * np.exp(-x * 420) * 0.35 + np.sin(2 * np.pi * (900 if que == "clic" else 620) * x) * np.exp(-x * 110) * 0.35)
+    if que == "campana":
+        x = t(1.1)
+        return sum(a * np.sin(2 * np.pi * f * x) * np.exp(-x * d) for f, a, d in ((1046.5, .3, 4), (1568, .2, 5), (2093, .1, 7))) * np.minimum(1, x * 300)
+    if que == "golpe":
+        x = t(0.5)
+        return np.sin(2 * np.pi * (52 * x + 9 * (1 - np.exp(-x * 22)))) * np.exp(-x * 8) * 0.8
+    if que == "zumbido":      # motores de la impresora, cortito
+        x = t(1.5)
+        n = np.floor(x * 9)
+        f = 190 + 60 * ((n * 7) % 5)
+        return np.sin(2 * np.pi * np.cumsum(f) / HZ + 0.8 * np.sin(2 * np.pi * 90 * x)) * 0.10 * np.minimum(1, x * 12) * np.minimum(1, (1.5 - x) * 4)
+    if que.startswith("marimba"):
+        x = t(0.5)
+        f = [523.25, 587.33, 659.25, 783.99, 1046.5][int(que[-1])]
+        return (np.sin(2 * np.pi * f * x) + 0.35 * np.sin(2 * np.pi * f * 4 * x) * np.exp(-x * 30)) * np.exp(-x * 9) * 0.42
+    raise ValueError(que)
+
+
+def pista_efectos(lista, dura, salida):
+    todo = np.zeros(int(HZ * (dura + 1.5)))
+    for s in lista:
+        x = efecto(s["que"]) * s["vol"]
+        i = max(0, int(s["t"] * HZ))
+        todo[i:i + len(x)] += x[:len(todo) - i]
+    todo = np.tanh(todo[:int(HZ * dura)] * 0.8)
+    with wave.open(str(salida), "wb") as w:
+        w.setnchannels(1)
+        w.setsampwidth(2)
+        w.setframerate(HZ)
+        w.writeframes((todo * 32000).astype("<i2").tobytes())
+
+
+def mezclar(mudo, pista, efectos, musica, dura, salida, musica_db):
+    """Voz a -16 LUFS; música y efectos por debajo. La música no se funde al final: el reel se repite sin corte."""
+    mp3 = RAIZ / "assets" / "musica" / f"{musica}.mp3"
+    sube = musica_db - _volumen_medio(mp3, dura)
+    cmd = ["ffmpeg", "-v", "error", "-y", "-i", mudo, "-stream_loop", "3", "-i", mp3, "-i", efectos]
+    f = [f"[1:a]atrim=duration={dura},volume={sube:.1f}dB,afade=t=in:d=0.15,afade=t=out:st={dura - 0.25:.2f}:d=0.25[m]",
+         f"[2:a]volume={-11 if pista else -8}dB,aresample=48000[e]"]
+    for n, p in enumerate(pista, 3):
+        cmd += ["-i", p["mp3"]]
+        f.append(f"[{n}:a]atrim=start={p['desde']}:duration={p['dura'] + 0.15},asetpts=PTS-STARTPTS,"
+                 f"aresample=48000,adelay={int(p['en'] * 1000)}:all=1[v{n}]")
+    if pista:
+        f.append("".join(f"[v{n}]" for n in range(3, len(pista) + 3)) +
+                 f"amix=inputs={len(pista)}:normalize=0:duration=longest,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[v]")
+    f.append(("[v]" if pista else "") + f"[m][e]amix=inputs={3 if pista else 2}:normalize=0:duration=longest,"
+             f"alimiter=limit=0.85,apad,atrim=duration={dura}[a]")
+    _correr(cmd + ["-filter_complex", ";".join(f), "-map", "0:v", "-map", "[a]", "-t", dura, "-c:v", "libx264", "-preset",
+                   "fast", "-crf", "18", "-maxrate", "12M", "-bufsize", "24M", "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a",
+                   "160k", "-ar", "48000", "-movflags", "+faststart", salida])
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
+    ap.add_argument("guion")
+    ap.add_argument("--hoja", help="solo cuadros sueltos, en esta carpeta")
+    ap.add_argument("--tiempos", help="con --hoja: segundos separados por coma")
+    ap.add_argument("--salida")
+    a = ap.parse_args()
+    if not a.hoja and not a.salida:
+        ap.error("falta --salida o --hoja")
+    guion, nombre = yaml.safe_load(Path(a.guion).read_text(encoding="utf-8")), Path(a.guion).stem
+    r, pista = armar(guion, nombre)
+    env = {**os.environ, "PAGINA": PAGINA}
+    with tempfile.TemporaryDirectory() as tmp:
+        g = Path(tmp) / "guion.json"
+        g.write_text(json.dumps(r, ensure_ascii=False), encoding="utf-8")
+        orden = lambda sal, *x: ["node", str(MOTOR / "render.cjs"), str(g), str(sal), *x]
+        if a.hoja:
+            Path(a.hoja).mkdir(parents=True, exist_ok=True)
+            if a.tiempos:
+                env.update(TIEMPOS=a.tiempos, CUADROS=str(len(a.tiempos.split(","))))
+            p = subprocess.run(orden(Path(a.hoja) / nombre, "hoja"), env=env, capture_output=True, text=True)
+            if p.returncode or p.stderr:
+                raise SystemExit(p.stderr[-1500:])
+            print(f"{nombre}: {r['dura']:.1f} s", [(e["a"], e["b"]) for e in r["escenas"]])
+            return
+        ps = [subprocess.Popen(orden(f"{tmp}/p", "video", str(k), "3"), env=env) for k in range(3)]
+        if any(p.wait() for p in ps):
+            raise SystemExit(f"{nombre}: falló el dibujo")
+        (Path(tmp) / "l.txt").write_text("".join(f"file {tmp}/p-{k}.mp4\n" for k in range(3)))
+        _correr(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", f"{tmp}/l.txt", "-c", "copy", f"{tmp}/mudo.mp4"])
+        pista_efectos(json.loads(Path(f"{tmp}/p-sonidos.json").read_text()), r["dura"], f"{tmp}/efectos.wav")
+        Path(a.salida).parent.mkdir(parents=True, exist_ok=True)
+        # sin voz, la música puede ir más arriba; con voz, siempre baja (decisión del dueño)
+        mezclar(f"{tmp}/mudo.mp4", pista, f"{tmp}/efectos.wav", guion["musica"], r["dura"], a.salida, -27 if pista else -22)
+    print(f"{nombre}: {a.salida}, {r['dura']:.1f} s, {'con voz' if pista else 'SIN VOZ (borrador)'}")
+
+
+if __name__ == "__main__":
+    main()

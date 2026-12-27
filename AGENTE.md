@@ -1086,6 +1086,15 @@ Al menos 1 de las 3 historias del día tiene que ser de producto.
 > `contenido/reels-carpi/voz/<fecha>/1.mp3…`; tiempos, subtítulos y boca salen solos del audio. Miralo entero, mandáselo
 > al dueño y, con su aprobación, va a `contenido/media/<fecha>/reel.mp4` y al calendario como los demás de Carpi
 > (`mascota: carpi`, `voz: true`). Cambiá música, fondo y chiste en cada uno.
+>
+> **Reel que explica (27/12/2026, formato del video que mandó el dueño): `agente/reel_explica.py`.** Para contar una idea
+> (la marca, cómo se compra, cómo funciona algo), no un producto suelto. Pantalla partida que va y viene: Carpi abajo, arriba
+> una animación 3D por frase con los modelos reales, la pelota como hilo, subtítulos de 2 o 3 palabras con la clave en una
+> cajita (`*palabra*` en el guion), efectos de sonido propios y un final que empalma con el principio. Guion:
+> `contenido/reels-carpi/explica-marca.yaml`; escenas: `herramientas/reel-explica/escena.js` (cada una se engancha a las
+> palabras del guion: si cambiás el texto, cambiá también su `dice(...)`). Misma voz y mismas reglas que el anterior. Necesita
+> los STL con permiso, que están solo en local. Todo número que se diga tiene que estar comprobado ese día en la tienda.
+> Si el cierre pide "comentá X y te mando...", alguien tiene que contestar esos comentarios: sin eso, no se publica así.
 
 El dueño quiere el producto **en situación de uso**, no girando sobre su eje, y **un reel cada día y medio**
 (4-5 por semana) para ponerle plata a la publicidad. Cada reel (15-25 s, vertical) cuenta problema → solución:

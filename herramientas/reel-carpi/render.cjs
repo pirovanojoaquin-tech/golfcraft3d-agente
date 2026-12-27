@@ -11,10 +11,11 @@ const T = { html: 'text/html', js: 'text/javascript', json: 'application/json', 
   await new Promise((o) => s.listen(0, '127.0.0.1', o));
   const b = await chromium.launch({ args: ['--enable-unsafe-swiftshader', '--use-angle=swiftshader'] }), p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   p.on('pageerror', (e) => console.error('PAG', e.message)); p.on('console', (m) => m.type() === 'error' && !/favicon/.test(m.location().url) && console.error(m.text()));
-  await p.goto(`http://127.0.0.1:${s.address().port}/escena.html`); await p.waitForFunction('window.lista', null, { timeout: 30000 });
+  await p.goto(`http://127.0.0.1:${s.address().port}/${process.env.PAGINA || 'escena.html'}`); await p.waitForFunction('window.lista', null, { timeout: 30000 });
   const D = await p.evaluate('dura');
-  if (modo === 'hoja') { const N = 10; for (let i = 0; i < N; i++) { await p.evaluate((t) => cuadro(t), (D * (i + 0.55)) / N); await p.screenshot({ path: `${salida}-${String(i).padStart(2, '0')}.jpg`, type: 'jpeg', quality: 80 }); } }
+  if (modo === 'hoja') { const N = +(process.env.CUADROS || 10); for (let i = 0; i < N; i++) { await p.evaluate((t) => cuadro(t), process.env.TIEMPOS ? +process.env.TIEMPOS.split(',')[i] : (D * (i + 0.55)) / N); await p.screenshot({ path: `${salida}-${String(i).padStart(2, '0')}.jpg`, type: 'jpeg', quality: 80 }); } }
   else {
+    if (await p.evaluate('!!window.sonidos')) fs.writeFileSync(`${salida}-sonidos.json`, JSON.stringify(await p.evaluate('sonidos')));
     const n = Math.round(D * 30), k = +de, c = +parte, ini = Math.floor((n * c) / k), fin = Math.floor((n * (c + 1)) / k);
     const ff = spawn('ffmpeg', ['-v', 'error', '-y', '-f', 'image2pipe', '-framerate', '30', '-c:v', 'mjpeg', '-i', '-', '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '16', '-pix_fmt', 'yuv420p', '-r', '30', `${salida}-${c}.mp4`], { stdio: ['pipe', 'inherit', 'inherit'] });
     for (let i = ini; i < fin; i++) { await p.evaluate((t) => cuadro(t), i / 30); if (!ff.stdin.write(await p.screenshot({ type: 'jpeg', quality: 95 }))) await new Promise((o) => ff.stdin.once('drain', o)); }
