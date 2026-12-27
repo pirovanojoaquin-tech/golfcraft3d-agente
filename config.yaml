@@ -15,6 +15,23 @@ marca:
     recortes: assets/mascota/recortes
     lema: "El swing se hace con calma."
 
+# Quien comenta la palabra en una publicación recibe el catálogo por privado (agente/comentarios.py, 27/12/2026).
+# Se enciende recién con el OK del dueño al texto y después de probarlo con un comentario real.
+respuesta_comentarios:
+  activo: false
+  palabra: GOLF
+  palabra_prueba: golfprueba   # accion=probar-comentarios contesta solo a esta
+  privado: |
+    ¡Hola! Soy Carpi 👋 Acá tenés el catálogo de GolfCraft3D, con fotos, colores y precios:
+    https://golfcraft3d.github.io/
+
+    ¿Buscás algo para practicar, para la bolsa o para regalar? Contestame por acá y te ayudamos a elegir.
+  publico:
+    - "¡Listo! Te mandé el catálogo por privado 📩"
+    - "¡Ahí va! Fijate en tus mensajes, te dejé el catálogo ⛳"
+    - "¡Gracias! Ya tenés el catálogo en tus mensajes 📩"
+  publico_sin_privado: "¡Gracias! El catálogo completo está en el link de la bio ⛳"
+
 # Paletas de temporada (17/12/2026, pedido del dueño): el diseño de cada post toma la de su fecha.
 # El logo y el nombre de la marca no cambian. `combos`: [fondo, texto, acento] con nombres de `colores`
 # (o marca / crema / blanco). Cada día se elige una combinación distinta a la del día anterior.

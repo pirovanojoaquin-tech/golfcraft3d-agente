@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       accion:
-        description: "revisar | diagnostico | listar (todas las publicaciones de IG)"
+        description: "revisar | diagnostico | diagnostico-comentarios (solo lee) | probar-comentarios (contesta solo a la palabra de prueba) | listar (todas las publicaciones de IG)"
         default: revisar
 
 permissions:
@@ -48,4 +48,9 @@ jobs:
             for i in 1 2 3; do git pull --rebase origin main && git push origin HEAD:main && break; sleep 5; done
             exit 0
           fi
+          if [ "$ACCION_IN" = "diagnostico-comentarios" ]; then python -m agente.comentarios diagnostico; exit 0; fi
+          if [ "$ACCION_IN" = "probar-comentarios" ]; then python -m agente.comentarios probar --subir; exit 0; fi
+          fallo=0
+          python -m agente.comentarios responder --subir || fallo=1   # comentarios con GOLF: el catálogo por privado
           python -m agente.mensajes revisar --subir
+          exit $fallo
