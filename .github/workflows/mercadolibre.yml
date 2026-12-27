@@ -18,7 +18,7 @@ on:
   workflow_dispatch:
     inputs:
       accion:
-        description: "proponer | publicar | rechazar | evento | revisar | autorizar | link | diagnostico | calidad | titulos | entrada | reporte | fotos | pausar | reactivar | activar_envios | explicar_envio | explicar_envio_simular (solo lectura) | sacar_retiro | cambiar_categoria | republicar | moderaciones | probar_categorias | envios | preguntas | cobros (solo lectura) | categorias_envio (solo lectura) | envio_propio (solo lectura) | cotizar | pedido_probar | pedido_publicar | notificaciones (solo lectura) | quejas (solo lectura) | avisos"
+        description: "proponer | publicar | rechazar | evento | revisar | autorizar | link | diagnostico | calidad | titulos | entrada | reporte | fotos | pausar | reactivar | activar_envios | explicar_envio | explicar_envio_simular (solo lectura) | sacar_retiro | cambiar_categoria | republicar | moderaciones | probar_categorias | envios | preguntas | cobros (solo lectura) | categorias_envio (solo lectura) | envio_propio (solo lectura) | sumar_envio | cotizar | pedido_probar | pedido_publicar | notificaciones (solo lectura) | quejas (solo lectura) | avisos"
         required: true
         default: revisar
       producto:
@@ -98,6 +98,13 @@ jobs:
         run: |
           read -ra SLUGS <<< "$PRODUCTO"
           python -m agente.mercadolibre activar_envios "${SLUGS[@]}"
+
+      # cambia precios de avisos publicados: solo con OK del dueño cada vez (27/12/2026)
+      - name: Sumar al precio el envío gratis que paga el dueño (producto = una o más carpetas)
+        if: env.ACCION == 'sumar_envio'
+        run: |
+          read -ra SLUGS <<< "$PRODUCTO"
+          python -m agente.mercadolibre sumar_envio "${SLUGS[@]}"
 
       # cambia solo el renglón de envío del texto, con OK del dueño (26/12/2026). La versión _simular solo lee.
       - name: Explicar el envío en el texto de los avisos (producto = carpetas o "todos")

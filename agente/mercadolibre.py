@@ -1545,6 +1545,41 @@ def envio_propio():
               f"| paquete {dims} | envío ML {costo} | con envío sumado {plata(final)} (comisión {plata(com)}, envío {plata(env)})")
 
 
+def sumar_envio(slugs):
+    """Suma al precio de avisos YA publicados el envío gratis que hoy paga el dueño. Solo con su OK, y solo donde el aviso
+    tiene Mercado Envíos y envío gratis. Si ya se sumó una vez, no lo vuelve a sumar."""
+    from . import precios
+    estado, uid = cargar(), api("GET", "/users/me")["id"]
+    fallas = []
+    for slug in slugs:
+        p, info = estado["productos"][slug], info_producto(slug)
+        fila = next(f for f in p["calculo"] if f["pack"] == p["pack"])
+        it = api("GET", f"/items/{p['item_id']}")
+        sh = it.get("shipping") or {}
+        if fila.get("envio_sumado") or it.get("status") != "active" or sh.get("mode") != "me2" or not sh.get("free_shipping") \
+                or it["price"] != fila["precio"]:
+            print(f"{slug}: no se toca (sumado={fila.get('envio_sumado')} estado={it.get('status')} envío={sh.get('mode')} "
+                  f"gratis={sh.get('free_shipping')} precio ML={it['price']} anotado={fila['precio']})")
+            continue
+        base = fila["precio"]
+        final, com, env = con_envio_sumado(base, it["category_id"], info, p["pack"], uid)
+        try:
+            precios.subir_a_ml(p["item_id"], final)
+        except ErrorML as e:
+            print(f"{slug}: ML no aceptó el precio: {e}")
+        real = api("GET", f"/items/{p['item_id']}")["price"]
+        if real != final:
+            fallas.append(slug)
+            print(f"{slug}: FALLÓ, sigue en {plata(real)}")
+            continue
+        fila.update(precio=final, comision=round(com), envio=round(env), envio_sumado=final - base,
+                    ganancia=round(final - com - env - fila["filamento"]))
+        guardar(estado)
+        print(f"PRECIO {slug} {p['item_id']}: {plata(base)} -> {plata(real)} (envío {plata(env)})")
+    if fallas:
+        raise SystemExit(f"Sin cambiar: {', '.join(fallas)}")
+
+
 def categorias_envio():
     """Solo lectura: qué categorías sugiere ML para los productos que todavía no están en ML y si de verdad dan Mercado
     Envíos (`shipping_preferences`, no la validación). `producto` = carpetas y/o categorías MLA...; vacío = todos."""
@@ -1838,6 +1873,7 @@ def main():
         sub.add_parser(c).add_argument("slug")
     sub.add_parser("republicar").add_argument("slugs", nargs="+")
     sub.add_parser("activar_envios").add_argument("slugs", nargs="+")
+    sub.add_parser("sumar_envio").add_argument("slugs", nargs="+")
     ee = sub.add_parser("explicar_envio")
     ee.add_argument("slugs", nargs="+")
     ee.add_argument("--simular", action="store_true")
@@ -1886,6 +1922,8 @@ def main():
         cambiar_categoria(a.slug, a.nueva)
     elif a.cmd == "cotizar":
         cotizar(a.paquete, a.precio, a.cat)
+    elif a.cmd == "sumar_envio":
+        sumar_envio(a.slugs)
     elif a.cmd == "activar_envios":
         activar_envios(a.slugs)
     elif a.cmd == "explicar_envio":
