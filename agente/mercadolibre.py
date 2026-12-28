@@ -1920,6 +1920,41 @@ def pedido(nombre, publicar_=False, corregir=False):
           f"stock={it.get('available_quantity')} envío={sh.get('mode')} gratis={sh.get('free_shipping')} {it.get('permalink')}")
 
 
+def arbol_envio():
+    """Solo lectura: qué categorías finales de cada rama dan Mercado Envíos según su configuración. `producto` = categorías
+    raíz (MLA...). Primero muestra, con avisos nuestros, si esa configuración coincide con lo que pasa de verdad."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    def ficha(cat):
+        c = api("GET", f"/categories/{cat}")
+        st = c.get("settings") or {}
+        try:
+            pref = api("GET", f"/categories/{cat}/shipping_preferences")
+            log = " ".join(sorted({f"{x.get('mode')}:{'/'.join(map(str, x.get('types') or []))}" for x in pref.get("logistics") or []}))
+            extra = {k: v for k, v in pref.items() if k not in ("logistics", "category_id")}
+        except ErrorML as e:
+            log, extra = str(e)[-60:], {}
+        return c, (f"modos={st.get('shipping_modes')} opciones={st.get('shipping_options')} perfil={st.get('shipping_profile')} "
+                   f"dominio={st.get('catalog_domain')} publica={st.get('listing_allowed')} | {log} {json.dumps(extra)[:200]}")
+
+    vistos = {}
+    for slug, etiqueta, item_id, n in avisos_publicados(cargar()):
+        it = api("GET", f"/items/{item_id}")
+        vistos.setdefault((it["category_id"], it.get("domain_id")), []).append((it.get("shipping") or {}).get("mode"))
+    for (cat, dom), modos in sorted(vistos.items()):
+        print(f"REAL {cat} {dom} avisos={ {m: modos.count(m) for m in set(modos)} } | {ficha(cat)[1]}")
+
+    def bajar(cat):
+        c, texto = ficha(cat)
+        if c.get("children_categories"):
+            with ThreadPoolExecutor(6) as ex:
+                return [x for r in ex.map(lambda h: bajar(h["id"]), c["children_categories"]) for x in r]
+        return [f"HOJA {cat} {' > '.join(p['name'] for p in c['path_from_root'][1:])} | {texto}"]
+
+    for raiz in os.environ.get("PRODUCTO", "").split():
+        print("\n".join(bajar(raiz)))
+
+
 def cambiar_categoria(slug, nueva):
     """Pasa el aviso de un producto a otra categoría y le pide Mercado Envíos (el mismo aviso: no crea ni cierra
     ninguno). Si ML no acepta el cambio, queda todo como estaba."""
@@ -2103,7 +2138,7 @@ def probar_categorias():
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for c in ("pendientes", "aprobaciones", "revisar", "link", "diagnostico", "titulos", "reporte", "calidad", "mejorar_calidad", "mayoristas_todos", "moderaciones", "por_corregir", "probar_categorias", "envios", "preguntas", "cobros", "clips_ver", "categorias_envio", "envio_propio", "comisiones", "recalcular_comisiones", "avisos", "notificaciones"):
+    for c in ("pendientes", "aprobaciones", "revisar", "link", "diagnostico", "titulos", "reporte", "calidad", "mejorar_calidad", "mayoristas_todos", "moderaciones", "por_corregir", "probar_categorias", "envios", "preguntas", "cobros", "clips_ver", "categorias_envio", "arbol_envio", "envio_propio", "comisiones", "recalcular_comisiones", "avisos", "notificaciones"):
         sub.add_parser(c)
     for c in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada", "fotos", "pausar", "sacar_retiro", "pedido_probar", "pedido_publicar", "pedido_corregir"):
         sub.add_parser(c).add_argument("slug")
@@ -2151,7 +2186,7 @@ def main():
     elif a.cmd == "diagnostico":
         diagnostico()
     elif a.cmd in ("pendientes", "aprobaciones", "revisar", "titulos", "reporte", "calidad", "mejorar_calidad",
-                   "mayoristas_todos", "moderaciones", "por_corregir", "probar_categorias", "envios", "preguntas", "cobros", "clips_ver", "categorias_envio", "envio_propio", "comisiones", "recalcular_comisiones", "avisos", "notificaciones"):
+                   "mayoristas_todos", "moderaciones", "por_corregir", "probar_categorias", "envios", "preguntas", "cobros", "clips_ver", "categorias_envio", "arbol_envio", "envio_propio", "comisiones", "recalcular_comisiones", "avisos", "notificaciones"):
         globals()[a.cmd]()
     elif a.cmd == "entrada" and a.slug == "todos":
         for slug in [s for s, p in cargar()["productos"].items() if p.get("estado") == "publicado"]:
