@@ -2037,7 +2037,10 @@ def _cambiar_categoria(slug, nueva, item_id):
 
     antes = ver("antes")
     try:
-        api("PUT", f"/items/{item_id}", json={"category_id": nueva})
+        # hay categorías con datos obligatorios propios (ej: Souvenirs): van en el mismo pedido, desde info.yaml > ml_ficha
+        ids = {x["id"] for x in api("GET", f"/categories/{nueva}/attributes", auth=False)}
+        ficha = [{"id": k, "value_name": str(v)} for k, v in (info_producto(slug).get("ml_ficha") or {}).items() if k in ids]
+        api("PUT", f"/items/{item_id}", json={"category_id": nueva, **({"attributes": ficha} if ficha else {})})
     except ErrorML as e:
         print(f"CATEGORÍA: ML no aceptó el cambio: {str(e)[:700]}")
     it = ver("después del cambio")

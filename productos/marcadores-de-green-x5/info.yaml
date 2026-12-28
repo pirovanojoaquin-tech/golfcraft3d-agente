@@ -252,3 +252,7 @@ evaluacion:
   regalo: 7
   porque: "Cinco dibujos para no confundirse; compiten con los de inicial."
   fecha: 2026-12-23
+ml_ficha:  # obligatorios en Souvenirs
+  OCCASIONS: Cumpleaños
+  SOUVENIR_FORMAT: Marcador de pelota de golf
+  IS_EDIBLE: "No"
