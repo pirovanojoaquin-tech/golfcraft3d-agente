@@ -1,6 +1,6 @@
 nombre: Llavero de Carpi (x2)
 descripcion: Dos llaveros de Carpi, el carpincho golfista de GolfCraft3D, con su gorra
-  verde y una pelota de golf en el frente. Cada uno mide 4,2 × 5,6 cm y viene con
+  verde y el logo de la marca en el frente. Cada uno mide 4,2 × 6 cm y viene con
   su argolla de metal. Diseño propio.
 personalizable: 'Viene en los colores de Carpi: marrón, verde, negro y blanco.'
 precio: 7000
@@ -41,7 +41,8 @@ piezas:
   color: gris
   nota: 'Argolla de metal de 25 mm: se compra, está solo para las fotos.'
 piezas_nota: 'Cada STL trae los dos llaveros parados en su lugar, solo para las fotos.
-  Para imprimir y para cambiar el diseño: bóveda, Productos/Llavero Carpi.'
+  Para imprimir y para cambiar el diseño: bóveda, Productos/Llavero Carpi. PENDIENTE
+  antes de la web: rehacer estos STL y las fotos, la gorra ahora lleva el logo real (28/12/2026).'
 armado: Se imprime entero, en cuatro colores; solo se le pone la argolla de metal
   (la compra el dueño).
 escala: null
