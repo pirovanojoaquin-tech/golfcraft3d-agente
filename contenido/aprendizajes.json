@@ -1,306 +1,365 @@
 {
- "fecha": "2026-12-21",
- "pesos": {},
+ "fecha": "2026-12-28",
+ "pesos": {
+  "post": {
+   "plantilla": {
+    "collage": 0.615,
+    "sangre": 1.15
+   },
+   "colores": {
+    "noche-nieve-dorado": 0.748
+   },
+   "fondo": {
+    "rayas": 0.898,
+    "liso": 1.288
+   },
+   "titulo": {
+    "serif": 1.6,
+    "impacto": 0.634
+   }
+  },
+  "reel": {
+   "ritmo": {
+    "medio": 0.836
+   }
+  }
+ },
  "horarios": {},
  "conclusiones": [
   {
    "formato": "post",
-   "dimension": "carpi",
-   "valor": "False",
-   "n": 41,
-   "resto": 3,
-   "efecto": -0.786,
-   "se": 1.205,
+   "dimension": "titulo",
+   "valor": "serif",
+   "n": 3,
+   "resto": 7,
+   "efecto": 267.692,
+   "se": 1.627,
    "estado": "provisoria",
-   "peso": 0.6,
-   "aplica": "informa",
-   "texto": "En los posts, sin Carpi rinde -79% (41 piezas, provisoria)"
-  },
-  {
-   "formato": "post",
-   "dimension": "hora",
-   "valor": "12:30",
-   "n": 43,
-   "resto": 1,
-   "efecto": 0.726,
-   "se": 2.038,
-   "estado": "provisoria",
-   "peso": 1.27,
-   "aplica": "informa",
-   "texto": "En los posts, el horario «12:30» rinde +73% que el resto (43 piezas, provisoria)"
+   "peso": 1.6,
+   "aplica": "peso",
+   "texto": "En los posts, la tipografía del título «serif» rinde +26769% que el resto (3 piezas, provisoria)"
   },
   {
    "formato": "post",
    "dimension": "categoria",
    "valor": "decoracion",
-   "n": 3,
-   "resto": 41,
-   "efecto": 8.167,
-   "se": 1.205,
-   "estado": "provisoria",
-   "peso": 1.447,
-   "aplica": "informa",
-   "texto": "En los posts, la categoría «decoracion» rinde +817% que el resto (3 piezas, provisoria)"
-  },
-  {
-   "formato": "reel",
-   "dimension": "categoria",
-   "valor": "accesorio",
    "n": 4,
-   "resto": 5,
-   "efecto": 5.003,
-   "se": 1.075,
+   "resto": 39,
+   "efecto": 22.517,
+   "se": 1.238,
    "estado": "provisoria",
-   "peso": 1.431,
+   "peso": 1.6,
    "aplica": "informa",
-   "texto": "En los reels, la categoría «accesorio» rinde +500% que el resto (4 piezas, provisoria)"
+   "texto": "En los posts, la categoría «decoracion» rinde +2252% que el resto (4 piezas, provisoria)"
   },
   {
    "formato": "post",
-   "dimension": "dia",
-   "valor": "lunes",
-   "n": 5,
-   "resto": 39,
-   "efecto": 3.858,
-   "se": 0.957,
+   "dimension": "carpi",
+   "valor": "False",
+   "n": 33,
+   "resto": 10,
+   "efecto": -0.655,
+   "se": 0.851,
    "estado": "provisoria",
-   "peso": 1.432,
+   "peso": 0.638,
    "aplica": "informa",
-   "texto": "En los posts, el día «lunes» rinde +386% que el resto (5 piezas, provisoria)"
+   "texto": "En los posts, sin Carpi rinde -66% (33 piezas, provisoria)"
   },
   {
    "formato": "post",
    "dimension": "carpi",
    "valor": "True",
-   "n": 3,
-   "resto": 41,
-   "efecto": 3.664,
-   "se": 1.205,
+   "n": 10,
+   "resto": 33,
+   "efecto": 1.898,
+   "se": 0.851,
    "estado": "provisoria",
-   "peso": 1.293,
+   "peso": 1.394,
    "aplica": "informa",
-   "texto": "En los posts, con Carpi rinde +366% (3 piezas, provisoria)"
-  },
-  {
-   "formato": "post",
-   "dimension": "gancho",
-   "valor": "pregunta",
-   "n": 22,
-   "resto": 22,
-   "efecto": -0.465,
-   "se": 0.607,
-   "estado": "provisoria",
-   "peso": 0.782,
-   "aplica": "informa",
-   "texto": "En los posts, el gancho «pregunta» rinde -46% que el resto (22 piezas, provisoria)"
-  },
-  {
-   "formato": "post",
-   "dimension": "gancho",
-   "valor": "situacion",
-   "n": 18,
-   "resto": 26,
-   "efecto": 0.56,
-   "se": 0.618,
-   "estado": "provisoria",
-   "peso": 1.182,
-   "aplica": "informa",
-   "texto": "En los posts, el gancho «situacion» rinde +56% que el resto (18 piezas, provisoria)"
-  },
-  {
-   "formato": "post",
-   "dimension": "categoria",
-   "valor": "general",
-   "n": 13,
-   "resto": 31,
-   "efecto": -0.664,
-   "se": 0.666,
-   "estado": "provisoria",
-   "peso": 0.689,
-   "aplica": "informa",
-   "texto": "En los posts, la categoría «general» rinde -66% que el resto (13 piezas, provisoria)"
+   "texto": "En los posts, con Carpi rinde +190% (10 piezas, provisoria)"
   },
   {
    "formato": "reel",
    "dimension": "plantilla",
-   "valor": "en-uso",
-   "n": 8,
-   "resto": 1,
-   "efecto": -0.975,
-   "se": 1.699,
+   "valor": "carpi-ia",
+   "n": 7,
+   "resto": 8,
+   "efecto": 2.694,
+   "se": 0.69,
    "estado": "provisoria",
-   "peso": 0.6,
+   "peso": 1.422,
    "aplica": "informa",
-   "texto": "En los reels, la plantilla «en-uso» rinde -98% que el resto (8 piezas, provisoria)"
+   "texto": "En los reels, la plantilla «carpi-ia» rinde +269% que el resto (7 piezas, provisoria)"
   },
   {
    "formato": "reel",
    "dimension": "carpi",
-   "valor": "False",
-   "n": 8,
-   "resto": 1,
-   "efecto": -0.975,
-   "se": 1.699,
-   "estado": "provisoria",
-   "peso": 0.6,
-   "aplica": "informa",
-   "texto": "En los reels, sin Carpi rinde -98% (8 piezas, provisoria)"
-  },
-  {
-   "formato": "reel",
-   "dimension": "gancho",
-   "valor": "situacion",
-   "n": 5,
-   "resto": 4,
-   "efecto": -0.856,
-   "se": 1.075,
-   "estado": "provisoria",
-   "peso": 0.644,
-   "aplica": "informa",
-   "texto": "En los reels, el gancho «situacion» rinde -86% que el resto (5 piezas, provisoria)"
-  },
-  {
-   "formato": "post",
-   "dimension": "dia",
-   "valor": "viernes",
+   "valor": "True",
    "n": 7,
-   "resto": 37,
-   "efecto": -0.548,
-   "se": 0.83,
+   "resto": 8,
+   "efecto": 2.694,
+   "se": 0.69,
    "estado": "provisoria",
-   "peso": 0.807,
+   "peso": 1.422,
    "aplica": "informa",
-   "texto": "En los posts, el día «viernes» rinde -55% que el resto (7 piezas, provisoria)"
-  },
-  {
-   "formato": "post",
-   "dimension": "categoria",
-   "valor": "regalo",
-   "n": 4,
-   "resto": 40,
-   "efecto": 0.909,
-   "se": 1.056,
-   "estado": "provisoria",
-   "peso": 1.138,
-   "aplica": "informa",
-   "texto": "En los posts, la categoría «regalo» rinde +91% que el resto (4 piezas, provisoria)"
+   "texto": "En los reels, con Carpi rinde +269% (7 piezas, provisoria)"
   },
   {
    "formato": "post",
    "dimension": "dia",
    "valor": "martes",
    "n": 5,
-   "resto": 39,
-   "efecto": 0.719,
-   "se": 0.957,
+   "resto": 38,
+   "efecto": 2.725,
+   "se": 1.122,
    "estado": "provisoria",
-   "peso": 1.131,
+   "peso": 1.348,
    "aplica": "informa",
-   "texto": "En los posts, el día «martes» rinde +72% que el resto (5 piezas, provisoria)"
+   "texto": "En los posts, el día «martes» rinde +272% que el resto (5 piezas, provisoria)"
+  },
+  {
+   "formato": "post",
+   "dimension": "fondo",
+   "valor": "liso",
+   "n": 3,
+   "resto": 7,
+   "efecto": 3.572,
+   "se": 1.627,
+   "estado": "provisoria",
+   "peso": 1.288,
+   "aplica": "peso",
+   "texto": "En los posts, el fondo «liso» rinde +357% que el resto (3 piezas, provisoria)"
+  },
+  {
+   "formato": "post",
+   "dimension": "dia",
+   "valor": "lunes",
+   "n": 5,
+   "resto": 38,
+   "efecto": 1.946,
+   "se": 1.122,
+   "estado": "provisoria",
+   "peso": 1.278,
+   "aplica": "informa",
+   "texto": "En los posts, el día «lunes» rinde +195% que el resto (5 piezas, provisoria)"
   },
   {
    "formato": "post",
    "dimension": "categoria",
-   "valor": "accesorio",
+   "valor": "general",
    "n": 11,
-   "resto": 33,
-   "efecto": 0.26,
-   "se": 0.701,
+   "resto": 32,
+   "efecto": -0.788,
+   "se": 0.824,
    "estado": "provisoria",
-   "peso": 1.078,
+   "peso": 0.605,
    "aplica": "informa",
-   "texto": "En los posts, la categoría «accesorio» rinde +26% que el resto (11 piezas, provisoria)"
+   "texto": "En los posts, la categoría «general» rinde -79% que el resto (11 piezas, provisoria)"
+  },
+  {
+   "formato": "reel",
+   "dimension": "plantilla",
+   "valor": "en-uso",
+   "n": 8,
+   "resto": 7,
+   "efecto": -0.729,
+   "se": 0.69,
+   "estado": "provisoria",
+   "peso": 0.688,
+   "aplica": "informa",
+   "texto": "En los reels, la plantilla «en-uso» rinde -73% que el resto (8 piezas, provisoria)"
+  },
+  {
+   "formato": "reel",
+   "dimension": "carpi",
+   "valor": "False",
+   "n": 8,
+   "resto": 7,
+   "efecto": -0.729,
+   "se": 0.69,
+   "estado": "provisoria",
+   "peso": 0.688,
+   "aplica": "informa",
+   "texto": "En los reels, sin Carpi rinde -73% (8 piezas, provisoria)"
   },
   {
    "formato": "post",
    "dimension": "dia",
    "valor": "sabado",
-   "n": 8,
+   "n": 7,
    "resto": 36,
-   "efecto": -0.326,
-   "se": 0.787,
+   "efecto": -0.703,
+   "se": 0.974,
    "estado": "provisoria",
-   "peso": 0.893,
+   "peso": 0.721,
    "aplica": "informa",
-   "texto": "En los posts, el día «sabado» rinde -33% que el resto (8 piezas, provisoria)"
+   "texto": "En los posts, el día «sabado» rinde -70% que el resto (7 piezas, provisoria)"
+  },
+  {
+   "formato": "post",
+   "dimension": "categoria",
+   "valor": "regalo",
+   "n": 8,
+   "resto": 35,
+   "efecto": 0.564,
+   "se": 0.924,
+   "estado": "provisoria",
+   "peso": 1.136,
+   "aplica": "informa",
+   "texto": "En los posts, la categoría «regalo» rinde +56% que el resto (8 piezas, provisoria)"
+  },
+  {
+   "formato": "reel",
+   "dimension": "categoria",
+   "valor": "decoracion",
+   "n": 4,
+   "resto": 11,
+   "efecto": 1.091,
+   "se": 0.778,
+   "estado": "provisoria",
+   "peso": 1.159,
+   "aplica": "informa",
+   "texto": "En los reels, la categoría «decoracion» rinde +109% que el resto (4 piezas, provisoria)"
+  },
+  {
+   "formato": "post",
+   "dimension": "plantilla",
+   "valor": "sangre",
+   "n": 3,
+   "resto": 7,
+   "efecto": 1.316,
+   "se": 1.627,
+   "estado": "provisoria",
+   "peso": 1.15,
+   "aplica": "peso",
+   "texto": "En los posts, la plantilla «sangre» rinde +132% que el resto (3 piezas, provisoria)"
+  },
+  {
+   "formato": "post",
+   "dimension": "plantilla+gancho",
+   "valor": "sangre+situacion",
+   "n": 3,
+   "resto": 7,
+   "efecto": 1.316,
+   "se": 1.627,
+   "estado": "provisoria",
+   "peso": 1.15,
+   "aplica": "informa",
+   "texto": "En los posts, la combinación plantilla + gancho «sangre+situacion» rinde +132% que el resto (3 piezas, provisoria)"
+  },
+  {
+   "formato": "reel",
+   "dimension": "hora",
+   "valor": "19:00",
+   "n": 14,
+   "resto": 1,
+   "efecto": -0.279,
+   "se": 1.379,
+   "estado": "provisoria",
+   "peso": 0.892,
+   "aplica": "informa",
+   "texto": "En los reels, el horario «19:00» rinde -28% que el resto (14 piezas, provisoria)"
   },
   {
    "formato": "reel",
    "dimension": "gancho",
-   "valor": "pregunta",
-   "n": 3,
+   "valor": "situacion",
+   "n": 6,
+   "resto": 9,
+   "efecto": -0.585,
+   "se": 0.702,
+   "estado": "provisoria",
+   "peso": 0.803,
+   "aplica": "informa",
+   "texto": "En los reels, el gancho «situacion» rinde -58% que el resto (6 piezas, provisoria)"
+  },
+  {
+   "formato": "reel",
+   "dimension": "voz",
+   "valor": "True",
+   "n": 6,
+   "resto": 9,
+   "efecto": 0.504,
+   "se": 0.702,
+   "estado": "provisoria",
+   "peso": 1.107,
+   "aplica": "informa",
+   "texto": "En los reels, con la voz rinde +50% (6 piezas, provisoria)"
+  },
+  {
+   "formato": "reel",
+   "dimension": "voz",
+   "valor": "False",
+   "n": 9,
    "resto": 6,
-   "efecto": 0.671,
-   "se": 1.133,
+   "efecto": -0.335,
+   "se": 0.702,
    "estado": "provisoria",
-   "peso": 1.089,
+   "peso": 0.885,
    "aplica": "informa",
-   "texto": "En los reels, el gancho «pregunta» rinde +67% que el resto (3 piezas, provisoria)"
+   "texto": "En los reels, sin la voz rinde -34% (9 piezas, provisoria)"
+  },
+  {
+   "formato": "reel",
+   "dimension": "categoria",
+   "valor": "accesorio",
+   "n": 4,
+   "resto": 11,
+   "efecto": 0.724,
+   "se": 0.778,
+   "estado": "provisoria",
+   "peso": 1.115,
+   "aplica": "informa",
+   "texto": "En los reels, la categoría «accesorio» rinde +72% que el resto (4 piezas, provisoria)"
   },
   {
    "formato": "post",
-   "dimension": "dia",
-   "valor": "miercoles",
+   "dimension": "plantilla",
+   "valor": "collage",
+   "n": 3,
+   "resto": 7,
+   "efecto": -0.946,
+   "se": 1.627,
+   "estado": "provisoria",
+   "peso": 0.615,
+   "aplica": "peso",
+   "texto": "En los posts, la plantilla «collage» rinde -95% que el resto (3 piezas, provisoria)"
+  },
+  {
+   "formato": "post",
+   "dimension": "titulo",
+   "valor": "impacto",
+   "n": 3,
+   "resto": 7,
+   "efecto": -0.935,
+   "se": 1.627,
+   "estado": "provisoria",
+   "peso": 0.634,
+   "aplica": "peso",
+   "texto": "En los posts, la tipografía del título «impacto» rinde -94% que el resto (3 piezas, provisoria)"
+  },
+  {
+   "formato": "reel",
+   "dimension": "ritmo",
+   "valor": "medio",
    "n": 5,
-   "resto": 39,
-   "efecto": 0.382,
-   "se": 0.957,
+   "resto": 3,
+   "efecto": -0.545,
+   "se": 0.973,
    "estado": "provisoria",
-   "peso": 1.076,
-   "aplica": "informa",
-   "texto": "En los posts, el día «miercoles» rinde +38% que el resto (5 piezas, provisoria)"
+   "peso": 0.836,
+   "aplica": "peso",
+   "texto": "En los reels, el ritmo «medio» rinde -55% que el resto (5 piezas, provisoria)"
   },
   {
-   "formato": "post",
-   "dimension": "dia",
-   "valor": "jueves",
-   "n": 7,
-   "resto": 37,
-   "efecto": -0.27,
-   "se": 0.83,
+   "formato": "ml",
+   "dimension": "categoria",
+   "valor": "accesorio",
+   "n": 30,
+   "efecto": 2.067,
    "estado": "provisoria",
-   "peso": 0.919,
    "aplica": "informa",
-   "texto": "En los posts, el día «jueves» rinde -27% que el resto (7 piezas, provisoria)"
-  },
-  {
-   "formato": "post",
-   "dimension": "dia",
-   "valor": "domingo",
-   "n": 7,
-   "resto": 37,
-   "efecto": -0.254,
-   "se": 0.83,
-   "estado": "provisoria",
-   "peso": 0.924,
-   "aplica": "informa",
-   "texto": "En los posts, el día «domingo» rinde -25% que el resto (7 piezas, provisoria)"
-  },
-  {
-   "formato": "historia",
-   "dimension": "hora",
-   "valor": "20:30",
-   "n": 4,
-   "resto": 8,
-   "efecto": -0.176,
-   "se": 0.184,
-   "estado": "provisoria",
-   "peso": 0.962,
-   "aplica": "informa",
-   "texto": "En las historias, el horario «20:30» rinde -18% que el resto (4 piezas, provisoria)"
-  },
-  {
-   "formato": "historia",
-   "dimension": "hora",
-   "valor": "10:00",
-   "n": 4,
-   "resto": 8,
-   "efecto": 0.15,
-   "se": 0.184,
-   "estado": "provisoria",
-   "peso": 1.028,
-   "aplica": "informa",
-   "texto": "En las historias, el horario «10:00» rinde +15% que el resto (4 piezas, provisoria)"
+   "texto": "En Mercado Libre, «accesorio» junta 0.8 visitas por aviso por semana contra 0.3 del resto (30 avisos, provisoria)"
   }
  ],
  "prueba": {
@@ -321,154 +380,218 @@
   "reel": "alcance + interacción + retención (insights)",
   "historia": "alcance + interacción (insights)"
  },
- "piezas_medidas": 65,
+ "piezas_medidas": 91,
  "permiso_insights": "sí",
  "analisis": {
   "post": {
-   "gancho": {
-    "pregunta": {
-     "n": 22,
-     "resto": 22,
-     "efecto": -0.465,
-     "se": 0.607,
+   "plantilla": {
+    "collage": {
+     "n": 3,
+     "resto": 7,
+     "efecto": -0.946,
+     "se": 1.627,
      "estado": "provisoria",
-     "peso": 0.782
+     "peso": 0.615
     },
-    "situacion": {
-     "n": 18,
-     "resto": 26,
-     "efecto": 0.56,
-     "se": 0.618,
+    "sangre": {
+     "n": 3,
+     "resto": 7,
+     "efecto": 1.316,
+     "se": 1.627,
      "estado": "provisoria",
-     "peso": 1.182
+     "peso": 1.15
     }
    },
-   "hora": {
-    "12:30": {
-     "n": 43,
-     "resto": 1,
-     "efecto": 0.726,
-     "se": 2.038,
+   "colores": {
+    "noche-nieve-dorado": {
+     "n": 3,
+     "resto": 7,
+     "efecto": -0.825,
+     "se": 1.627,
      "estado": "provisoria",
-     "peso": 1.27
+     "peso": 0.748
+    }
+   },
+   "fondo": {
+    "rayas": {
+     "n": 3,
+     "resto": 7,
+     "efecto": -0.476,
+     "se": 1.627,
+     "estado": "provisoria",
+     "peso": 0.898
+    },
+    "liso": {
+     "n": 3,
+     "resto": 7,
+     "efecto": 3.572,
+     "se": 1.627,
+     "estado": "provisoria",
+     "peso": 1.288
+    }
+   },
+   "titulo": {
+    "serif": {
+     "n": 3,
+     "resto": 7,
+     "efecto": 267.692,
+     "se": 1.627,
+     "estado": "provisoria",
+     "peso": 1.6
+    },
+    "impacto": {
+     "n": 3,
+     "resto": 7,
+     "efecto": -0.935,
+     "se": 1.627,
+     "estado": "provisoria",
+     "peso": 0.634
+    }
+   },
+   "gancho": {
+    "pregunta": {
+     "n": 19,
+     "resto": 24,
+     "efecto": -0.008,
+     "se": 0.724,
+     "estado": "provisoria",
+     "peso": 0.997
+    },
+    "situacion": {
+     "n": 20,
+     "resto": 23,
+     "efecto": -0.018,
+     "se": 0.721,
+     "estado": "provisoria",
+     "peso": 0.993
     }
    },
    "dia": {
     "jueves": {
      "n": 7,
-     "resto": 37,
-     "efecto": -0.27,
-     "se": 0.83,
+     "resto": 36,
+     "efecto": 0.172,
+     "se": 0.974,
      "estado": "provisoria",
-     "peso": 0.919
+     "peso": 1.044
     },
     "viernes": {
      "n": 7,
-     "resto": 37,
-     "efecto": -0.548,
-     "se": 0.83,
+     "resto": 36,
+     "efecto": -0.301,
+     "se": 0.974,
      "estado": "provisoria",
-     "peso": 0.807
+     "peso": 0.908
     },
     "sabado": {
-     "n": 8,
+     "n": 7,
      "resto": 36,
-     "efecto": -0.326,
-     "se": 0.787,
+     "efecto": -0.703,
+     "se": 0.974,
      "estado": "provisoria",
-     "peso": 0.893
+     "peso": 0.721
     },
     "domingo": {
      "n": 7,
-     "resto": 37,
-     "efecto": -0.254,
-     "se": 0.83,
+     "resto": 36,
+     "efecto": -0.289,
+     "se": 0.974,
      "estado": "provisoria",
-     "peso": 0.924
+     "peso": 0.912
     },
     "lunes": {
      "n": 5,
-     "resto": 39,
-     "efecto": 3.858,
-     "se": 0.957,
+     "resto": 38,
+     "efecto": 1.946,
+     "se": 1.122,
      "estado": "provisoria",
-     "peso": 1.432
+     "peso": 1.278
     },
     "martes": {
      "n": 5,
-     "resto": 39,
-     "efecto": 0.719,
-     "se": 0.957,
+     "resto": 38,
+     "efecto": 2.725,
+     "se": 1.122,
      "estado": "provisoria",
-     "peso": 1.131
+     "peso": 1.348
     },
     "miercoles": {
      "n": 5,
-     "resto": 39,
-     "efecto": 0.382,
-     "se": 0.957,
+     "resto": 38,
+     "efecto": -0.065,
+     "se": 1.122,
      "estado": "provisoria",
-     "peso": 1.076
+     "peso": 0.985
     }
    },
    "categoria": {
-    "accesorio": {
-     "n": 11,
-     "resto": 33,
-     "efecto": 0.26,
-     "se": 0.701,
-     "estado": "provisoria",
-     "peso": 1.078
-    },
-    "general": {
-     "n": 13,
-     "resto": 31,
-     "efecto": -0.664,
-     "se": 0.666,
-     "estado": "provisoria",
-     "peso": 0.689
-    },
-    "regalo": {
-     "n": 4,
-     "resto": 40,
-     "efecto": 0.909,
-     "se": 1.056,
-     "estado": "provisoria",
-     "peso": 1.138
-    },
     "entrenamiento": {
      "n": 13,
-     "resto": 31,
-     "efecto": -0.05,
-     "se": 0.666,
+     "resto": 30,
+     "efecto": -0.137,
+     "se": 0.783,
      "estado": "provisoria",
-     "peso": 0.983
+     "peso": 0.951
+    },
+    "general": {
+     "n": 11,
+     "resto": 32,
+     "efecto": -0.788,
+     "se": 0.824,
+     "estado": "provisoria",
+     "peso": 0.605
+    },
+    "regalo": {
+     "n": 8,
+     "resto": 35,
+     "efecto": 0.564,
+     "se": 0.924,
+     "estado": "provisoria",
+     "peso": 1.136
+    },
+    "accesorio": {
+     "n": 7,
+     "resto": 36,
+     "efecto": -0.053,
+     "se": 0.974,
+     "estado": "provisoria",
+     "peso": 0.985
     },
     "decoracion": {
-     "n": 3,
-     "resto": 41,
-     "efecto": 8.167,
-     "se": 1.205,
+     "n": 4,
+     "resto": 39,
+     "efecto": 22.517,
+     "se": 1.238,
      "estado": "provisoria",
-     "peso": 1.447
+     "peso": 1.6
     }
    },
    "carpi": {
     "False": {
-     "n": 41,
-     "resto": 3,
-     "efecto": -0.786,
-     "se": 1.205,
+     "n": 33,
+     "resto": 10,
+     "efecto": -0.655,
+     "se": 0.851,
      "estado": "provisoria",
-     "peso": 0.6
+     "peso": 0.638
     },
     "True": {
-     "n": 3,
-     "resto": 41,
-     "efecto": 3.664,
-     "se": 1.205,
+     "n": 10,
+     "resto": 33,
+     "efecto": 1.898,
+     "se": 0.851,
      "estado": "provisoria",
-     "peso": 1.293
+     "peso": 1.394
+    }
+   },
+   "plantilla+gancho": {
+    "sangre+situacion": {
+     "n": 3,
+     "resto": 7,
+     "efecto": 1.316,
+     "se": 1.627,
+     "estado": "provisoria",
+     "peso": 1.15
     }
    }
   },
@@ -476,192 +599,345 @@
    "plantilla": {
     "en-uso": {
      "n": 8,
-     "resto": 1,
-     "efecto": -0.975,
-     "se": 1.699,
+     "resto": 7,
+     "efecto": -0.729,
+     "se": 0.69,
      "estado": "provisoria",
-     "peso": 0.6
+     "peso": 0.688
+    },
+    "carpi-ia": {
+     "n": 7,
+     "resto": 8,
+     "efecto": 2.694,
+     "se": 0.69,
+     "estado": "provisoria",
+     "peso": 1.422
+    }
+   },
+   "transicion": {
+    "fundido": {
+     "n": 4,
+     "resto": 4,
+     "efecto": 0.034,
+     "se": 0.942,
+     "estado": "provisoria",
+     "peso": 1.007
+    }
+   },
+   "movimiento": {
+    "push_in": {
+     "n": 4,
+     "resto": 4,
+     "efecto": 0.034,
+     "se": 0.942,
+     "estado": "provisoria",
+     "peso": 1.007
+    }
+   },
+   "textos": {
+    "caja": {
+     "n": 4,
+     "resto": 4,
+     "efecto": 0.034,
+     "se": 0.942,
+     "estado": "provisoria",
+     "peso": 1.007
+    }
+   },
+   "ritmo": {
+    "medio": {
+     "n": 5,
+     "resto": 3,
+     "efecto": -0.545,
+     "se": 0.973,
+     "estado": "provisoria",
+     "peso": 0.836
+    }
+   },
+   "atmosfera": {
+    "tranquilo": {
+     "n": 5,
+     "resto": 3,
+     "efecto": -0.545,
+     "se": 0.973,
+     "estado": "provisoria",
+     "peso": 0.836
     }
    },
    "gancho": {
     "situacion": {
-     "n": 5,
-     "resto": 4,
-     "efecto": -0.856,
-     "se": 1.075,
+     "n": 6,
+     "resto": 9,
+     "efecto": -0.585,
+     "se": 0.702,
      "estado": "provisoria",
-     "peso": 0.644
+     "peso": 0.803
     },
     "pregunta": {
-     "n": 3,
-     "resto": 6,
-     "efecto": 0.671,
-     "se": 1.133,
+     "n": 8,
+     "resto": 7,
+     "efecto": -0.063,
+     "se": 0.69,
      "estado": "provisoria",
-     "peso": 1.089
+     "peso": 0.982
+    }
+   },
+   "hora": {
+    "19:00": {
+     "n": 14,
+     "resto": 1,
+     "efecto": -0.279,
+     "se": 1.379,
+     "estado": "provisoria",
+     "peso": 0.892
     }
    },
    "carpi": {
     "False": {
      "n": 8,
-     "resto": 1,
-     "efecto": -0.975,
-     "se": 1.699,
+     "resto": 7,
+     "efecto": -0.729,
+     "se": 0.69,
      "estado": "provisoria",
-     "peso": 0.6
+     "peso": 0.688
+    },
+    "True": {
+     "n": 7,
+     "resto": 8,
+     "efecto": 2.694,
+     "se": 0.69,
+     "estado": "provisoria",
+     "peso": 1.422
+    }
+   },
+   "voz": {
+    "False": {
+     "n": 9,
+     "resto": 6,
+     "efecto": -0.335,
+     "se": 0.702,
+     "estado": "provisoria",
+     "peso": 0.885
+    },
+    "True": {
+     "n": 6,
+     "resto": 9,
+     "efecto": 0.504,
+     "se": 0.702,
+     "estado": "provisoria",
+     "peso": 1.107
     }
    },
    "categoria": {
+    "entrenamiento": {
+     "n": 3,
+     "resto": 12,
+     "efecto": -0.58,
+     "se": 0.86,
+     "estado": "provisoria",
+     "peso": 0.865
+    },
+    "decoracion": {
+     "n": 4,
+     "resto": 11,
+     "efecto": 1.091,
+     "se": 0.778,
+     "estado": "provisoria",
+     "peso": 1.159
+    },
     "accesorio": {
      "n": 4,
-     "resto": 5,
-     "efecto": 5.003,
-     "se": 1.075,
+     "resto": 11,
+     "efecto": 0.724,
+     "se": 0.778,
      "estado": "provisoria",
-     "peso": 1.431
+     "peso": 1.115
+    },
+    "regalo": {
+     "n": 3,
+     "resto": 12,
+     "efecto": -0.659,
+     "se": 0.86,
+     "estado": "provisoria",
+     "peso": 0.836
+    }
+   },
+   "atmosfera+ritmo": {
+    "tranquilo+medio": {
+     "n": 5,
+     "resto": 3,
+     "efecto": -0.545,
+     "se": 0.973,
+     "estado": "provisoria",
+     "peso": 0.836
     }
    }
   },
   "historia": {
    "plantilla": {
     "producto": {
-     "n": 7,
-     "resto": 5,
-     "efecto": -0.005,
-     "se": 0.176,
+     "n": 21,
+     "resto": 12,
+     "efecto": -0.021,
+     "se": 0.109,
      "estado": "provisoria",
-     "peso": 0.999
+     "peso": 0.992
     },
     "texto": {
-     "n": 5,
-     "resto": 7,
-     "efecto": 0.005,
-     "se": 0.176,
+     "n": 12,
+     "resto": 21,
+     "efecto": 0.021,
+     "se": 0.109,
      "estado": "provisoria",
-     "peso": 1.001
+     "peso": 1.007
     }
    },
    "hora": {
     "10:00": {
-     "n": 4,
-     "resto": 8,
-     "efecto": 0.15,
-     "se": 0.184,
+     "n": 11,
+     "resto": 22,
+     "efecto": 0.111,
+     "se": 0.111,
      "estado": "provisoria",
-     "peso": 1.028
+     "peso": 1.035
     },
     "16:00": {
-     "n": 4,
-     "resto": 8,
-     "efecto": 0.055,
-     "se": 0.184,
+     "n": 11,
+     "resto": 22,
+     "efecto": 0.033,
+     "se": 0.111,
      "estado": "provisoria",
      "peso": 1.011
     },
     "20:30": {
-     "n": 4,
-     "resto": 8,
-     "efecto": -0.176,
-     "se": 0.184,
+     "n": 11,
+     "resto": 22,
+     "efecto": -0.129,
+     "se": 0.111,
      "estado": "provisoria",
-     "peso": 0.962
+     "peso": 0.956
     }
    },
    "carpi": {
     "False": {
      "n": 6,
-     "resto": 6,
-     "efecto": 0.024,
-     "se": 0.173,
+     "resto": 27,
+     "efecto": 0.087,
+     "se": 0.135,
      "estado": "provisoria",
-     "peso": 1.006
+     "peso": 1.021
     },
     "True": {
-     "n": 6,
+     "n": 27,
      "resto": 6,
-     "efecto": -0.023,
-     "se": 0.173,
+     "efecto": -0.08,
+     "se": 0.135,
      "estado": "provisoria",
-     "peso": 0.994
+     "peso": 0.966
     }
    },
    "categoria": {
     "general": {
-     "n": 5,
-     "resto": 7,
-     "efecto": 0.005,
-     "se": 0.176,
+     "n": 12,
+     "resto": 21,
+     "efecto": 0.021,
+     "se": 0.109,
      "estado": "provisoria",
-     "peso": 1.001
+     "peso": 1.007
     },
     "decoracion": {
-     "n": 4,
-     "resto": 8,
-     "efecto": -0.063,
-     "se": 0.184,
+     "n": 6,
+     "resto": 27,
+     "efecto": 0.027,
+     "se": 0.135,
      "estado": "provisoria",
-     "peso": 0.987
+     "peso": 1.007
+    },
+    "entrenamiento": {
+     "n": 4,
+     "resto": 29,
+     "efecto": 0.076,
+     "se": 0.16,
+     "estado": "provisoria",
+     "peso": 1.015
+    },
+    "regalo": {
+     "n": 10,
+     "resto": 23,
+     "efecto": -0.091,
+     "se": 0.114,
+     "estado": "provisoria",
+     "peso": 0.971
     }
    }
   }
  },
- "cambios": [],
+ "cambios": [
+  "En los posts, la plantilla «collage» rinde peor: lo uso menos (peso 1.00 → 0.61).",
+  "En los posts, la plantilla «sangre» rinde mejor: lo uso más seguido (peso 1.00 → 1.15).",
+  "En los posts, los colores «noche-nieve-dorado» rinde peor: lo uso menos (peso 1.00 → 0.75).",
+  "En los posts, el fondo «rayas» rinde peor: lo uso menos (peso 1.00 → 0.90).",
+  "En los posts, el fondo «liso» rinde mejor: lo uso más seguido (peso 1.00 → 1.29).",
+  "En los posts, la tipografía del título «serif» rinde mejor: lo uso más seguido (peso 1.00 → 1.60).",
+  "En los posts, la tipografía del título «impacto» rinde peor: lo uso menos (peso 1.00 → 0.63).",
+  "En los reels, el ritmo «medio» rinde peor: lo uso menos (peso 1.00 → 0.84)."
+ ],
  "ml": {
-  "fecha": "2026-12-15",
+  "fecha": "2026-12-23",
   "categorias": {
    "entrenamiento": {
-    "avisos": 14,
-    "visitas_7d": 4,
+    "avisos": 28,
+    "visitas_7d": 2,
     "preguntas": 0,
     "ventas": 0
    },
    "accesorio": {
-    "avisos": 14,
-    "visitas_7d": 5,
-    "preguntas": 0,
+    "avisos": 30,
+    "visitas_7d": 24,
+    "preguntas": 2,
     "ventas": 0
    },
    "decoracion": {
-    "avisos": 1,
-    "visitas_7d": 0,
-    "preguntas": 0,
+    "avisos": 8,
+    "visitas_7d": 5,
+    "preguntas": 1,
     "ventas": 0
    },
    "regalo": {
-    "avisos": 3,
-    "visitas_7d": 1,
+    "avisos": 10,
+    "visitas_7d": 5,
     "preguntas": 0,
     "ventas": 0
    }
   },
   "top": [
    {
-    "producto": "soporte-de-plano-de-swing",
+    "producto": "marcador-de-linea-para-pelota",
+    "visitas_7d": 9,
+    "preguntas": 2,
+    "ventas": 0
+   },
+   {
+    "producto": "porta-pelota-y-tees-para-la-bolsa",
     "visitas_7d": 3,
     "preguntas": 0,
     "ventas": 0
    },
    {
-    "producto": "arco-de-putting",
-    "visitas_7d": 1,
+    "producto": "portatees-con-argolla",
+    "visitas_7d": 2,
     "preguntas": 0,
     "ventas": 0
    },
    {
-    "producto": "arreglapiques-con-marcador",
-    "visitas_7d": 1,
+    "producto": "recogepelotas-para-el-putter",
+    "visitas_7d": 2,
     "preguntas": 0,
     "ventas": 0
    },
    {
-    "producto": "clip-de-gorra-para-tee",
-    "visitas_7d": 1,
-    "preguntas": 0,
-    "ventas": 0
-   },
-   {
-    "producto": "marcador-de-bola",
-    "visitas_7d": 1,
+    "producto": "trofeo-de-golf",
+    "visitas_7d": 2,
     "preguntas": 0,
     "ventas": 0
    }
@@ -669,8 +945,12 @@
  },
  "web": {
   "estado": "ok",
-  "total": 0,
-  "semana": {}
+  "total": 3,
+  "semana": {
+   "hoyo-de-putt-con-aro": 1,
+   "marcador-de-linea-para-pelota": 1,
+   "rampa-de-putt-con-retorno": 1
+  }
  },
  "historial": [
   {
@@ -680,6 +960,10 @@
   {
    "fecha": "2026-12-21",
    "resumen": "65 piezas medidas; 23 conclusiones (0 firmes); 0 cambios; prueba: portada-collage-vs-sangre"
+  },
+  {
+   "fecha": "2026-12-28",
+   "resumen": "91 piezas medidas; 26 conclusiones (0 firmes); 8 cambios; prueba: portada-collage-vs-sangre"
   }
  ]
 }

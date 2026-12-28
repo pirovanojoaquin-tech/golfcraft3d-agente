@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-27 15:36",
+ "actualizado": "2026-12-28 08:18",
  "ml": {
   "2026-12-15": {
    "anillo-de-precision-para-el-putt": {
@@ -796,7 +796,7 @@
  "permisos": {
   "detalle": "El token tiene el permiso de insights",
   "insights": true,
-  "probado": "2026-12-27 14:26",
+  "probado": "2026-12-28 08:16",
   "token": true
  },
  "piezas": {
@@ -5000,6 +5000,7 @@
     "voz": false
    },
    "fecha": "2026-12-19",
+   "final": true,
    "hora": "19:00",
    "ig": {
     "alcance": 123,
@@ -5098,7 +5099,7 @@
    "tipo": "STORY"
   },
   "2026-12-20-post": {
-   "edad_h": 170,
+   "edad_h": 188,
    "etiquetas": {
     "atmosfera": "navideno",
     "carpi": true,
@@ -5126,7 +5127,7 @@
     "me_gusta": 2,
     "vistas": 21
    },
-   "medido": "2026-12-27 14:26",
+   "medido": "2026-12-28 08:16",
    "tipo": "CAROUSEL"
   },
   "2026-12-21-historia-1": {
@@ -5211,7 +5212,7 @@
    "tipo": "STORY"
   },
   "2026-12-21-post": {
-   "edad_h": 146,
+   "edad_h": 164,
    "etiquetas": {
     "atmosfera": "navideno",
     "carpi": true,
@@ -5231,20 +5232,20 @@
    "fecha": "2026-12-21",
    "hora": "12:30",
    "ig": {
-    "alcance": 18,
+    "alcance": 19,
     "comentarios": 0,
     "compartidas": 0,
     "guardados": 0,
     "interacciones": 0,
     "me_gusta": 0,
-    "vistas": 45
+    "vistas": 58
    },
-   "medido": "2026-12-27 14:26",
+   "medido": "2026-12-28 08:16",
    "tipo": "CAROUSEL"
   },
   "2026-12-21-reel": {
    "duracion_s": 29.2,
-   "edad_h": 149,
+   "edad_h": 167,
    "etiquetas": {
     "ambiente": "living-navidad",
     "atmosfera": "navideno",
@@ -5275,12 +5276,12 @@
     "guardados": 0,
     "interacciones": 2,
     "me_gusta": 2,
-    "retencion": 0.264,
-    "tiempo_medio_ms": 7711,
-    "tiempo_total_ms": 670874,
+    "retencion": 0.261,
+    "tiempo_medio_ms": 7632,
+    "tiempo_total_ms": 671682,
     "vistas": 115
    },
-   "medido": "2026-12-27 14:26",
+   "medido": "2026-12-28 08:16",
    "tipo": "REEL"
   },
   "2026-12-22-historia-1": {
@@ -5365,7 +5366,7 @@
    "tipo": "STORY"
   },
   "2026-12-22-post": {
-   "edad_h": 121,
+   "edad_h": 139,
    "etiquetas": {
     "atmosfera": "navideno",
     "carpi": true,
@@ -5385,20 +5386,20 @@
    "fecha": "2026-12-22",
    "hora": "12:30",
    "ig": {
-    "alcance": 21,
+    "alcance": 23,
     "comentarios": 0,
     "compartidas": 0,
     "guardados": 0,
     "interacciones": 1,
     "me_gusta": 1,
-    "vistas": 51
+    "vistas": 55
    },
-   "medido": "2026-12-27 14:26",
+   "medido": "2026-12-28 08:16",
    "tipo": "CAROUSEL"
   },
   "2026-12-22-reel": {
    "duracion_s": 41.12,
-   "edad_h": 112,
+   "edad_h": 130,
    "etiquetas": {
     "ambiente": "green-atardecer",
     "carpi": true,
@@ -5423,11 +5424,11 @@
     "interacciones": 9,
     "me_gusta": 7,
     "retencion": 0.316,
-    "tiempo_medio_ms": 13008,
-    "tiempo_total_ms": 2367606,
-    "vistas": 193
+    "tiempo_medio_ms": 12988,
+    "tiempo_total_ms": 2402817,
+    "vistas": 194
    },
-   "medido": "2026-12-27 14:26",
+   "medido": "2026-12-28 08:16",
    "tipo": "REEL"
   },
   "2026-12-23-historia-1": {
@@ -5512,7 +5513,7 @@
    "tipo": "STORY"
   },
   "2026-12-23-post": {
-   "edad_h": 98,
+   "edad_h": 116,
    "etiquetas": {
     "atmosfera": "navideno",
     "carpi": true,
@@ -5532,15 +5533,15 @@
    "fecha": "2026-12-23",
    "hora": "12:30",
    "ig": {
-    "alcance": 17,
+    "alcance": 18,
     "comentarios": 0,
     "compartidas": 0,
     "guardados": 0,
     "interacciones": 0,
     "me_gusta": 0,
-    "vistas": 40
+    "vistas": 43
    },
-   "medido": "2026-12-27 14:26",
+   "medido": "2026-12-28 08:16",
    "tipo": "CAROUSEL"
   },
   "2026-12-24-historia-1": {
@@ -5625,7 +5626,7 @@
    "tipo": "STORY"
   },
   "2026-12-24-post": {
-   "edad_h": 74,
+   "edad_h": 92,
    "etiquetas": {
     "atmosfera": "navideno",
     "carpi": true,
@@ -5652,14 +5653,14 @@
     "guardados": 0,
     "interacciones": 1,
     "me_gusta": 1,
-    "vistas": 87
+    "vistas": 91
    },
-   "medido": "2026-12-27 14:26",
+   "medido": "2026-12-28 08:16",
    "tipo": "CAROUSEL"
   },
   "2026-12-24-reel": {
    "duracion_s": 20.0,
-   "edad_h": 67,
+   "edad_h": 85,
    "etiquetas": {
     "ambiente": "living",
     "atmosfera": "tranquilo",
@@ -5690,12 +5691,12 @@
     "guardados": 0,
     "interacciones": 0,
     "me_gusta": 0,
-    "retencion": 0.197,
-    "tiempo_medio_ms": 3935,
-    "tiempo_total_ms": 456472,
+    "retencion": 0.195,
+    "tiempo_medio_ms": 3902,
+    "tiempo_total_ms": 456646,
     "vistas": 135
    },
-   "medido": "2026-12-27 14:26",
+   "medido": "2026-12-28 08:16",
    "tipo": "REEL"
   },
   "2026-12-25-historia-1": {
@@ -5780,7 +5781,7 @@
    "tipo": "STORY"
   },
   "2026-12-25-post": {
-   "edad_h": 50,
+   "edad_h": 68,
    "etiquetas": {
     "atmosfera": "navideno",
     "carpi": true,
@@ -5801,20 +5802,20 @@
    "fecha": "2026-12-25",
    "hora": "12:30",
    "ig": {
-    "alcance": 22,
+    "alcance": 25,
     "comentarios": 0,
     "compartidas": 0,
     "guardados": 0,
     "interacciones": 0,
     "me_gusta": 0,
-    "vistas": 56
+    "vistas": 75
    },
-   "medido": "2026-12-27 14:26",
+   "medido": "2026-12-28 08:16",
    "tipo": "CAROUSEL"
   },
   "2026-12-25-reel": {
    "duracion_s": 20.6,
-   "edad_h": 43,
+   "edad_h": 61,
    "etiquetas": {
     "ambiente": "patio-navidad-verano",
     "atmosfera": "navideno",
@@ -5839,18 +5840,18 @@
    "fecha": "2026-12-25",
    "hora": "19:00",
    "ig": {
-    "alcance": 120,
+    "alcance": 121,
     "comentarios": 0,
     "compartidas": 0,
     "guardados": 0,
     "interacciones": 0,
     "me_gusta": 0,
-    "retencion": 0.177,
-    "tiempo_medio_ms": 3639,
-    "tiempo_total_ms": 436731,
-    "vistas": 135
+    "retencion": 0.182,
+    "tiempo_medio_ms": 3739,
+    "tiempo_total_ms": 456180,
+    "vistas": 136
    },
-   "medido": "2026-12-27 14:26",
+   "medido": "2026-12-28 08:16",
    "tipo": "REEL"
   },
   "2026-12-26-historia-1": {
@@ -5895,6 +5896,7 @@
     "temporada": "navidad"
    },
    "fecha": "2026-12-26",
+   "final": true,
    "hora": "16:00",
    "ig": {
     "alcance": 16,
@@ -5921,6 +5923,7 @@
     "temporada": "navidad"
    },
    "fecha": "2026-12-26",
+   "final": true,
    "hora": "20:30",
    "ig": {
     "alcance": 13,
@@ -5933,7 +5936,7 @@
    "tipo": "STORY"
   },
   "2026-12-26-post": {
-   "edad_h": 26,
+   "edad_h": 44,
    "etiquetas": {
     "atmosfera": "navideno",
     "carpi": true,
@@ -5954,20 +5957,20 @@
    "fecha": "2026-12-26",
    "hora": "12:30",
    "ig": {
-    "alcance": 13,
+    "alcance": 14,
     "comentarios": 0,
     "compartidas": 0,
     "guardados": 0,
     "interacciones": 0,
     "me_gusta": 0,
-    "vistas": 33
+    "vistas": 39
    },
-   "medido": "2026-12-27 14:26",
+   "medido": "2026-12-28 08:16",
    "tipo": "CAROUSEL"
   },
   "2026-12-26-reel": {
    "duracion_s": 22.6,
-   "edad_h": 19,
+   "edad_h": 37,
    "etiquetas": {
     "ambiente": "living",
     "atmosfera": "tranquilo",
@@ -5992,22 +5995,22 @@
    "fecha": "2026-12-26",
    "hora": "19:00",
    "ig": {
-    "alcance": 107,
+    "alcance": 108,
     "comentarios": 0,
     "compartidas": 0,
     "guardados": 0,
     "interacciones": 0,
     "me_gusta": 0,
-    "retencion": 0.151,
-    "tiempo_medio_ms": 3414,
-    "tiempo_total_ms": 365319,
-    "vistas": 125
+    "retencion": 0.156,
+    "tiempo_medio_ms": 3525,
+    "tiempo_total_ms": 384298,
+    "vistas": 126
    },
-   "medido": "2026-12-27 14:26",
+   "medido": "2026-12-28 08:16",
    "tipo": "REEL"
   },
   "2026-12-27-historia-1": {
-   "edad_h": 4,
+   "edad_h": 22,
    "etiquetas": {
     "atmosfera": "navideno",
     "carpi": true,
@@ -6023,17 +6026,69 @@
    "fecha": "2026-12-27",
    "hora": "10:00",
    "ig": {
-    "alcance": 6,
+    "alcance": 20,
     "compartidas": 0,
     "interacciones": 0,
     "respuestas": 0,
-    "vistas": 6
+    "vistas": 23
    },
-   "medido": "2026-12-27 14:26",
+   "medido": "2026-12-28 08:16",
+   "tipo": "STORY"
+  },
+  "2026-12-27-historia-2": {
+   "edad_h": 16,
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": true,
+    "categoria": "general",
+    "dia": "domingo",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-27",
+   "hora": "16:00",
+   "ig": {
+    "alcance": 11,
+    "compartidas": 0,
+    "interacciones": 0,
+    "respuestas": 0,
+    "vistas": 14
+   },
+   "medido": "2026-12-28 08:16",
+   "tipo": "STORY"
+  },
+  "2026-12-27-historia-3": {
+   "edad_h": 12,
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": true,
+    "categoria": "decoracion",
+    "dia": "domingo",
+    "formato": "historia",
+    "franja": "noche",
+    "hora": "20:30",
+    "plantilla": "producto",
+    "producto": "hoyo-flotante-con-bandera-para-pileta",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-27",
+   "hora": "20:30",
+   "ig": {
+    "alcance": 10,
+    "compartidas": 0,
+    "interacciones": 0,
+    "respuestas": 0,
+    "vistas": 12
+   },
+   "medido": "2026-12-28 08:16",
    "tipo": "STORY"
   },
   "2026-12-27-post": {
-   "edad_h": 2,
+   "edad_h": 20,
    "etiquetas": {
     "atmosfera": "navideno",
     "carpi": true,
@@ -6054,16 +6109,57 @@
    "fecha": "2026-12-27",
    "hora": "12:30",
    "ig": {
-    "alcance": 4,
+    "alcance": 9,
+    "comentarios": 2,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 2,
+    "me_gusta": 0,
+    "vistas": 28
+   },
+   "medido": "2026-12-28 08:16",
+   "tipo": "CAROUSEL"
+  },
+  "2026-12-27-reel": {
+   "duracion_s": 21.3,
+   "edad_h": 13,
+   "etiquetas": {
+    "ambiente": "verano-pileta",
+    "atmosfera": "gracioso",
+    "carpi": true,
+    "categoria": "decoracion",
+    "dia": "domingo",
+    "edicion": "zoom+paneo+banda+rapido",
+    "formato": "reel",
+    "franja": "noche",
+    "gancho": "pregunta",
+    "hora": "19:00",
+    "movimiento": "paneo",
+    "musica": "monkeys-spinning-monkeys",
+    "plantilla": "carpi-ia",
+    "producto": "hoyo-flotante-con-bandera-para-pileta",
+    "ritmo": "rapido",
+    "temporada": "navidad",
+    "textos": "banda",
+    "transicion": "zoom",
+    "voz": true
+   },
+   "fecha": "2026-12-27",
+   "hora": "19:00",
+   "ig": {
+    "alcance": 112,
     "comentarios": 0,
     "compartidas": 0,
     "guardados": 0,
-    "interacciones": 0,
-    "me_gusta": 0,
-    "vistas": 7
+    "interacciones": 1,
+    "me_gusta": 1,
+    "retencion": 0.226,
+    "tiempo_medio_ms": 4815,
+    "tiempo_total_ms": 549006,
+    "vistas": 136
    },
-   "medido": "2026-12-27 14:26",
-   "tipo": "CAROUSEL"
+   "medido": "2026-12-28 08:16",
+   "tipo": "REEL"
   }
  },
  "web": {
@@ -6119,6 +6215,14 @@
      "marcador-de-linea-para-pelota": 1,
      "rampa-de-putt-con-retorno": 1
     }
+   },
+   "2026-12-28": {
+    "nuevos": {},
+    "totales": {
+     "hoyo-de-putt-con-aro": 1,
+     "marcador-de-linea-para-pelota": 1,
+     "rampa-de-putt-con-retorno": 1
+    }
    }
   },
   "embudo": {
@@ -6126,8 +6230,8 @@
    "catalogo": 0,
    "ml": 0,
    "quedo": 0,
-   "visita": 174,
-   "visita-ig": 165
+   "visita": 180,
+   "visita-ig": 169
   },
   "embudo_dias": {
    "2026-12-27": {
@@ -6137,6 +6241,14 @@
     "quedo": 0,
     "visita": 174,
     "visita-ig": 165
+   },
+   "2026-12-28": {
+    "abre": 5,
+    "catalogo": 0,
+    "ml": 0,
+    "quedo": 0,
+    "visita": 180,
+    "visita-ig": 169
    }
   },
   "estado": "ok",

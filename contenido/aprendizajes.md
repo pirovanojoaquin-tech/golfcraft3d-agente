@@ -1,6 +1,6 @@
 # Aprendizajes del agente (GolfCraft3D)
 
-Actualizado: **2026-12-21** · ciclo semanal medir → etiquetar → analizar (lunes) → aplicar → avisar.
+Actualizado: **2026-12-28** · ciclo semanal medir → etiquetar → analizar (lunes) → aplicar → avisar.
 Cada conclusión trae la evidencia (piezas medidas) y su estado: **firme** (≥6 piezas por lado y diferencia mayor a 2 errores estándar), **provisoria** (≥3 piezas) o sin datos. Pocas muestras = conclusión provisoria.
 
 Cómo se mide: los posts: alcance + interacción (insights), los reels: alcance + interacción + retención (insights), las historias: alcance + interacción (insights).
@@ -8,33 +8,43 @@ Permiso de insights de Instagram: **sí**.
 
 ## Conclusiones
 
-- En los posts, sin Carpi rinde -79% (41 piezas, provisoria)
-- En los posts, el horario «12:30» rinde +73% que el resto (43 piezas, provisoria)
-- En los posts, la categoría «decoracion» rinde +817% que el resto (3 piezas, provisoria)
-- En los reels, la categoría «accesorio» rinde +500% que el resto (4 piezas, provisoria)
-- En los posts, el día «lunes» rinde +386% que el resto (5 piezas, provisoria)
-- En los posts, con Carpi rinde +366% (3 piezas, provisoria)
-- En los posts, el gancho «pregunta» rinde -46% que el resto (22 piezas, provisoria)
-- En los posts, el gancho «situacion» rinde +56% que el resto (18 piezas, provisoria)
-- En los posts, la categoría «general» rinde -66% que el resto (13 piezas, provisoria)
-- En los reels, la plantilla «en-uso» rinde -98% que el resto (8 piezas, provisoria)
-- En los reels, sin Carpi rinde -98% (8 piezas, provisoria)
-- En los reels, el gancho «situacion» rinde -86% que el resto (5 piezas, provisoria)
-- En los posts, el día «viernes» rinde -55% que el resto (7 piezas, provisoria)
-- En los posts, la categoría «regalo» rinde +91% que el resto (4 piezas, provisoria)
-- En los posts, el día «martes» rinde +72% que el resto (5 piezas, provisoria)
-- En los posts, la categoría «accesorio» rinde +26% que el resto (11 piezas, provisoria)
-- En los posts, el día «sabado» rinde -33% que el resto (8 piezas, provisoria)
-- En los reels, el gancho «pregunta» rinde +67% que el resto (3 piezas, provisoria)
-- En los posts, el día «miercoles» rinde +38% que el resto (5 piezas, provisoria)
-- En los posts, el día «jueves» rinde -27% que el resto (7 piezas, provisoria)
-- En los posts, el día «domingo» rinde -25% que el resto (7 piezas, provisoria)
-- En las historias, el horario «20:30» rinde -18% que el resto (4 piezas, provisoria)
-- En las historias, el horario «10:00» rinde +15% que el resto (4 piezas, provisoria)
+- En los posts, la tipografía del título «serif» rinde +26769% que el resto (3 piezas, provisoria) → **ajusto el peso**
+- En los posts, la categoría «decoracion» rinde +2252% que el resto (4 piezas, provisoria)
+- En los posts, sin Carpi rinde -66% (33 piezas, provisoria)
+- En los posts, con Carpi rinde +190% (10 piezas, provisoria)
+- En los reels, la plantilla «carpi-ia» rinde +269% que el resto (7 piezas, provisoria)
+- En los reels, con Carpi rinde +269% (7 piezas, provisoria)
+- En los posts, el día «martes» rinde +272% que el resto (5 piezas, provisoria)
+- En los posts, el fondo «liso» rinde +357% que el resto (3 piezas, provisoria) → **ajusto el peso**
+- En los posts, el día «lunes» rinde +195% que el resto (5 piezas, provisoria)
+- En los posts, la categoría «general» rinde -79% que el resto (11 piezas, provisoria)
+- En los reels, la plantilla «en-uso» rinde -73% que el resto (8 piezas, provisoria)
+- En los reels, sin Carpi rinde -73% (8 piezas, provisoria)
+- En los posts, el día «sabado» rinde -70% que el resto (7 piezas, provisoria)
+- En los posts, la categoría «regalo» rinde +56% que el resto (8 piezas, provisoria)
+- En los reels, la categoría «decoracion» rinde +109% que el resto (4 piezas, provisoria)
+- En los posts, la plantilla «sangre» rinde +132% que el resto (3 piezas, provisoria) → **ajusto el peso**
+- En los posts, la combinación plantilla + gancho «sangre+situacion» rinde +132% que el resto (3 piezas, provisoria)
+- En los reels, el horario «19:00» rinde -28% que el resto (14 piezas, provisoria)
+- En los reels, el gancho «situacion» rinde -58% que el resto (6 piezas, provisoria)
+- En los reels, con la voz rinde +50% (6 piezas, provisoria)
+- En los reels, sin la voz rinde -34% (9 piezas, provisoria)
+- En los reels, la categoría «accesorio» rinde +72% que el resto (4 piezas, provisoria)
+- En los posts, la plantilla «collage» rinde -95% que el resto (3 piezas, provisoria) → **ajusto el peso**
+- En los posts, la tipografía del título «impacto» rinde -94% que el resto (3 piezas, provisoria) → **ajusto el peso**
+- En los reels, el ritmo «medio» rinde -55% que el resto (5 piezas, provisoria) → **ajusto el peso**
+- En Mercado Libre, «accesorio» junta 0.8 visitas por aviso por semana contra 0.3 del resto (30 avisos, provisoria)
 
 ## Qué cambia esta semana
 
-- Nada: los pesos quedan como estaban.
+- En los posts, la plantilla «collage» rinde peor: lo uso menos (peso 1.00 → 0.61).
+- En los posts, la plantilla «sangre» rinde mejor: lo uso más seguido (peso 1.00 → 1.15).
+- En los posts, los colores «noche-nieve-dorado» rinde peor: lo uso menos (peso 1.00 → 0.75).
+- En los posts, el fondo «rayas» rinde peor: lo uso menos (peso 1.00 → 0.90).
+- En los posts, el fondo «liso» rinde mejor: lo uso más seguido (peso 1.00 → 1.29).
+- En los posts, la tipografía del título «serif» rinde mejor: lo uso más seguido (peso 1.00 → 1.60).
+- En los posts, la tipografía del título «impacto» rinde peor: lo uso menos (peso 1.00 → 0.63).
+- En los reels, el ritmo «medio» rinde peor: lo uso menos (peso 1.00 → 0.84).
 
 ## Prueba A/B de la semana
 
@@ -42,9 +52,9 @@ Permiso de insights de Instagram: **sí**.
 
 ## Mercado Libre y web
 
-- Reporte de ML del 2026-12-15, por categoría: entrenamiento: 4 visitas, 0 preguntas, 0 ventas (14 avisos); accesorio: 5 visitas, 0 preguntas, 0 ventas (14 avisos); decoracion: 0 visitas, 0 preguntas, 0 ventas (1 avisos); regalo: 1 visitas, 0 preguntas, 0 ventas (3 avisos).
-- Más vistos: soporte-de-plano-de-swing (3), arco-de-putting (1), arreglapiques-con-marcador (1), clip-de-gorra-para-tee (1), marcador-de-bola (1).
-- Clics en WhatsApp de la web: 0 en total, esta semana 0 (ok).
+- Reporte de ML del 2026-12-23, por categoría: entrenamiento: 2 visitas, 0 preguntas, 0 ventas (28 avisos); accesorio: 24 visitas, 2 preguntas, 0 ventas (30 avisos); decoracion: 5 visitas, 1 preguntas, 0 ventas (8 avisos); regalo: 5 visitas, 0 preguntas, 0 ventas (10 avisos).
+- Más vistos: marcador-de-linea-para-pelota (9), porta-pelota-y-tees-para-la-bolsa (3), portatees-con-argolla (2), recogepelotas-para-el-putter (2), trofeo-de-golf (2).
+- Clics en WhatsApp de la web: 3 en total, esta semana 3 (ok).
 
 ## Lo que nunca cambia solo
 
@@ -53,5 +63,6 @@ Las conclusiones marcadas «informa» (categoría, gancho, Carpi, voz, día) las
 
 ## Historial
 
+- 2026-12-28: 91 piezas medidas; 26 conclusiones (0 firmes); 8 cambios; prueba: portada-collage-vs-sangre
 - 2026-12-21: 65 piezas medidas; 23 conclusiones (0 firmes); 0 cambios; prueba: portada-collage-vs-sangre
 - 2026-12-18: 54 piezas medidas; 15 conclusiones (0 firmes); 0 cambios; prueba: portada-collage-vs-sangre

@@ -1,63 +1,13 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-27 14:27",
-   "hoy": "2026-12-27",
-   "commit": "f152405",
+   "actualizado": "2026-12-28 08:18",
+   "hoy": "2026-12-28",
+   "commit": "f7f45b1",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
    "publicados": [
-    {
-     "id": "2026-12-24-historia-1",
-     "fecha": "2026-12-24",
-     "hora": "10:00",
-     "tipo": "STORY",
-     "producto": "soporte-de-celular-caddie",
-     "nombre": "Soporte de celular Caddie",
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-24-post",
-     "fecha": "2026-12-24",
-     "hora": "12:30",
-     "tipo": "CAROUSEL",
-     "producto": "soporte-de-celular-caddie",
-     "nombre": "Soporte de celular Caddie",
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-24-historia-2",
-     "fecha": "2026-12-24",
-     "hora": "16:00",
-     "tipo": "STORY",
-     "producto": null,
-     "nombre": null,
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-24-reel",
-     "fecha": "2026-12-24",
-     "hora": "19:00",
-     "tipo": "REEL",
-     "producto": "soporte-de-celular-caddie",
-     "nombre": "Soporte de celular Caddie",
-     "estado": "publicado",
-     "mascota": "carpi"
-    },
-    {
-     "id": "2026-12-24-historia-3",
-     "fecha": "2026-12-24",
-     "hora": "20:30",
-     "tipo": "STORY",
-     "producto": "soporte-de-celular-caddie",
-     "nombre": "Soporte de celular Caddie",
-     "estado": "publicado",
-     "mascota": null
-    },
     {
      "id": "2026-12-25-historia-1",
      "fecha": "2026-12-25",
@@ -177,9 +127,7 @@
      "nombre": "Hoyo flotante con bandera para la pileta",
      "estado": "publicado",
      "mascota": null
-    }
-   ],
-   "proximos": [
+    },
     {
      "id": "2026-12-27-historia-2",
      "fecha": "2026-12-27",
@@ -187,7 +135,7 @@
      "tipo": "STORY",
      "producto": null,
      "nombre": null,
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
     },
     {
@@ -197,7 +145,7 @@
      "tipo": "REEL",
      "producto": "hoyo-flotante-con-bandera-para-pileta",
      "nombre": "Hoyo flotante con bandera para la pileta",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": "carpi"
     },
     {
@@ -207,9 +155,11 @@
      "tipo": "STORY",
      "producto": "hoyo-flotante-con-bandera-para-pileta",
      "nombre": "Hoyo flotante con bandera para la pileta",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
-    },
+    }
+   ],
+   "proximos": [
     {
      "id": "2026-12-28-historia-1",
      "fecha": "2026-12-28",
@@ -559,9 +509,174 @@
      "nombre": "Lapicero bolsa de golf compacta",
      "estado": "pendiente",
      "mascota": null
+    },
+    {
+     "id": "2027-01-04-historia-1",
+     "fecha": "2027-01-04",
+     "hora": "10:00",
+     "tipo": "STORY",
+     "producto": "hoyo-de-practica-con-bandera",
+     "nombre": "Hoyo de práctica con bandera para el jardín",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2027-01-04-post",
+     "fecha": "2027-01-04",
+     "hora": "12:30",
+     "tipo": "CAROUSEL",
+     "producto": "hoyo-de-practica-con-bandera",
+     "nombre": "Hoyo de práctica con bandera para el jardín",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2027-01-04-historia-2",
+     "fecha": "2027-01-04",
+     "hora": "16:00",
+     "tipo": "STORY",
+     "producto": null,
+     "nombre": null,
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2027-01-04-reel",
+     "fecha": "2027-01-04",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": "devolucion-de-bola-para-el-putt",
+     "nombre": "Devolución de bola para el putt",
+     "estado": "pendiente",
+     "mascota": "carpi"
+    },
+    {
+     "id": "2027-01-04-historia-3",
+     "fecha": "2027-01-04",
+     "hora": "20:30",
+     "tipo": "STORY",
+     "producto": "hoyo-de-practica-con-bandera",
+     "nombre": "Hoyo de práctica con bandera para el jardín",
+     "estado": "pendiente",
+     "mascota": null
     }
    ],
    "novedades": [
+    {
+     "fecha": "2026-12-28 08:18",
+     "tipo": "aprendizaje",
+     "texto": "🧠 En los posts, la plantilla «collage» rinde peor: lo uso menos (peso 1.00 → 0.61).\n• En los posts, la plantilla «sangre» rinde mejor: lo uso más seguido (peso 1.00 → 1.15).\n• En los posts, los colores «noche-nieve-dorado» rinde peor: lo uso menos (peso 1.00 → 0.75).\n• En los posts, el fondo «rayas» rinde peor: lo uso menos (peso 1.00 → 0.90).\n• En los posts, el fondo «liso» rinde mejor: lo uso más seguido (peso 1.00 → 1.29).\n• Prueba nueva de la semana: portada collage (foto en uso + 2 tomas) contra foto a sangre (alterno collage y sangre hasta el 30/12)."
+    },
+    {
+     "fecha": "2026-12-28 08:16",
+     "tipo": "reporte",
+     "texto": "Créditos de ElevenLabs (ciclo 30/11 al 29/12): gastados 32.206 de 25.000 · disponibles 0 (esta semana 0 de 6.000) · proyección del mes 33.317 · reels de Carpi con voz 1 de 2. Reserva intocable: 5.000. ⚠️ A este ritmo se pasa del tope: los próximos reels opcionales salen sin voz."
+    },
+    {
+     "fecha": "2026-12-28 08:16",
+     "tipo": "instagram",
+     "texto": "Destacada nueva: Regalos (te mandé la portada y los pasos)"
+    },
+    {
+     "fecha": "2026-12-27 20:38",
+     "tipo": "ml",
+     "texto": "20 productos pasaron a la categoría Golf > Otros en Mercado Libre: 81 avisos activos, ninguno frenado"
+    },
+    {
+     "fecha": "2026-12-27 18:02",
+     "tipo": "producto",
+     "texto": "Precio corregido: Soporte de alineación para launch monitor, 9.500 en la web y 19.000 en Mercado Libre (faltaban contar 2 tornillos)"
+    },
+    {
+     "fecha": "2026-12-27 17:13",
+     "tipo": "ml",
+     "texto": "Pack de entrada en ML: Marcador de línea para pelota x2 a $12.900 · ver aviso"
+    },
+    {
+     "fecha": "2026-12-27 17:10",
+     "tipo": "ml",
+     "texto": "Pack de entrada en ML: Marcadores de bola con tu inicial (x4) x5 a $10.100 · ver aviso"
+    },
+    {
+     "fecha": "2026-12-27 17:10",
+     "tipo": "producto",
+     "texto": "Publicado en Mercado Libre: Marcadores de bola con tu inicial (x4) x10 a $19.100 (te quedan ~$10.904) · ver aviso"
+    },
+    {
+     "fecha": "2026-12-27 17:08",
+     "tipo": "instagram",
+     "texto": "Respuesta automática encendida: quien comenta GOLF recibe el catálogo por privado"
+    },
+    {
+     "fecha": "2026-12-27 17:07",
+     "tipo": "producto",
+     "texto": "Publicado en Mercado Libre: Soporte de alineación para launch monitor x1 a $16.200 (te quedan ~$8.700) · ver aviso"
+    },
+    {
+     "fecha": "2026-12-27 16:30",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Exhibidor de pared para 12 pelotas (tomas en uso corregidas)"
+    },
+    {
+     "fecha": "2026-12-27 16:26",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Soporte de alineación para launch monitor (tomas en uso corregidas)"
+    },
+    {
+     "fecha": "2026-12-27 16:23",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Marcador de línea para pelota (tomas en uso corregidas)"
+    },
+    {
+     "fecha": "2026-12-27 16:19",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Marcadores de bola con tu inicial (x4) (tomas en uso corregidas)"
+    },
+    {
+     "fecha": "2026-12-27 16:14",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Porta guante de golf (tomas en uso corregidas)"
+    },
+    {
+     "fecha": "2026-12-27 16:10",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Marcador de bola (tomas en uso corregidas)"
+    },
+    {
+     "fecha": "2026-12-27 16:06",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Pelota de golf articulada (tomas en uso corregidas)"
+    },
+    {
+     "fecha": "2026-12-27 16:03",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Portalápices pelota de golf con agujeros (tomas en uso corregidas)"
+    },
+    {
+     "fecha": "2026-12-27 16:00",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Portaútiles bolsa de golf grande (tomas en uso corregidas)"
+    },
+    {
+     "fecha": "2026-12-27 15:57",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Portaútiles pelota de golf abierto (tomas en uso corregidas)"
+    },
+    {
+     "fecha": "2026-12-27 15:39",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Contador de golpes de bolsillo (tomas en uso corregidas)"
+    },
+    {
+     "fecha": "2026-12-27 15:36",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Porta pelota y tees para la bolsa (tomas en uso corregidas)"
+    },
+    {
+     "fecha": "2026-12-27 15:33",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Posavasos de golf x4 (tomas en uso corregidas)"
+    },
     {
      "fecha": "2026-12-27 12:57",
      "tipo": "ml",
@@ -596,121 +711,6 @@
      "fecha": "2026-12-27 01:04",
      "tipo": "reporte",
      "texto": "Clientes: 20 mensajes listos en el Panel, pestaña Clientes. Mandá hasta 5 por día."
-    },
-    {
-     "fecha": "2026-12-27 00:36",
-     "tipo": "ml",
-     "texto": "Aviso pausado en Mercado Libre: Guía de salida para putt ajustable (lo descartó el dueño)"
-    },
-    {
-     "fecha": "2026-12-26 20:16",
-     "tipo": "venta",
-     "texto": "Venta en ML: Hoyo Practica Putt Golf Alfombra Copa Aro Portatil Entrenami"
-    },
-    {
-     "fecha": "2026-12-26 19:17",
-     "tipo": "pregunta",
-     "texto": "Pregunta en ML sobre Hoyo Practica Putt Golf Alfombra Copa Aro Portatil Entrenami"
-    },
-    {
-     "fecha": "2026-12-26 13:43",
-     "tipo": "ml",
-     "texto": "Fotos nuevas en Mercado Libre: Tees de aletas x10 (tomas en uso corregidas)"
-    },
-    {
-     "fecha": "2026-12-26 13:37",
-     "tipo": "ml",
-     "texto": "Fotos nuevas en Mercado Libre: Herramienta de golf 5 en 1 (tomas en uso corregidas)"
-    },
-    {
-     "fecha": "2026-12-26 12:48",
-     "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Rampa de putt con retorno de bola x1 a $81.000 (te quedan ~$57.017) · ver aviso"
-    },
-    {
-     "fecha": "2026-12-26 12:45",
-     "tipo": "producto",
-     "texto": "Estreno en Instagram y en la web: Rampa de putt con retorno de bola (Mercado Libre se publica solo enseguida)"
-    },
-    {
-     "fecha": "2026-12-26 12:06",
-     "tipo": "ml",
-     "texto": "Fotos nuevas en Mercado Libre: Clip de gorra para tee (tomas en uso corregidas)"
-    },
-    {
-     "fecha": "2026-12-26 01:02",
-     "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Portalatas bolsa de golf x1 a $42.800 (te quedan ~$30.318) · ver aviso"
-    },
-    {
-     "fecha": "2026-12-26 00:04",
-     "tipo": "falla",
-     "texto": "Tu publicación cambió a «under_review»: Clip De Gorra Para Tee Golf Pack X10 Impreso 3d Verde\nMotivo: waiting_for_patch\nVer publicación"
-    },
-    {
-     "fecha": "2026-12-25 23:56",
-     "tipo": "ml",
-     "texto": "Fotos nuevas en Mercado Libre: Clip de gorra para tee (tomas en uso corregidas)"
-    },
-    {
-     "fecha": "2026-12-25 21:08",
-     "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Soporte de celular Caddie x1 a $22.000 (te quedan ~$10.317) · ver aviso"
-    },
-    {
-     "fecha": "2026-12-25 12:38",
-     "tipo": "producto",
-     "texto": "Estreno en Instagram y en la web: Portalatas bolsa de golf (Mercado Libre se publica solo enseguida)"
-    },
-    {
-     "fecha": "2026-12-25 08:17",
-     "tipo": "promo",
-     "texto": "Terminó Navidad: los precios volvieron a la normalidad en ML y en la web."
-    },
-    {
-     "fecha": "2026-12-25 08:17",
-     "tipo": "falla",
-     "texto": "No pude terminar la promo Navidad en MLA2295703885: PUT /items/MLA2295703885 -> 400: Cannot update item MLA2295703885 [status:inactive, has_bids:false] (price is not modifiable. [error item.price.not_modifiable])"
-    },
-    {
-     "fecha": "2026-12-25 08:17",
-     "tipo": "falla",
-     "texto": "No pude terminar la promo Navidad en MLA4206051028: PUT /items/MLA4206051028 -> 400: Cannot update item MLA4206051028 [status:inactive, has_bids:false] (price is not modifiable. [error item.price.not_modifiable])"
-    },
-    {
-     "fecha": "2026-12-25 08:17",
-     "tipo": "falla",
-     "texto": "No pude terminar la promo Navidad en MLA2268431899: PUT /items/MLA2268431899 -> 400: Cannot update item MLA2268431899 [status:inactive, has_bids:false] (price is not modifiable. [error item.price.not_modifiable])"
-    },
-    {
-     "fecha": "2026-12-25 08:17",
-     "tipo": "falla",
-     "texto": "No pude terminar la promo Navidad en MLA2268444869: PUT /items/MLA2268444869 -> 400: Cannot update item MLA2268444869 [status:inactive, has_bids:false] (price is not modifiable. [error item.price.not_modifiable])"
-    },
-    {
-     "fecha": "2026-12-25 08:17",
-     "tipo": "falla",
-     "texto": "No pude terminar la promo Navidad en MLA4178264356: PUT /items/MLA4178264356 -> 400: Cannot update item MLA4178264356 [status:inactive, has_bids:false] (price is not modifiable. [error item.price.not_modifiable])"
-    },
-    {
-     "fecha": "2026-12-25 08:17",
-     "tipo": "falla",
-     "texto": "No pude terminar la promo Navidad en MLA2274894393: PUT /items/MLA2274894393 -> 400: Cannot update item MLA2274894393 [status:inactive, has_bids:false] (price is not modifiable. [error item.price.not_modifiable])"
-    },
-    {
-     "fecha": "2026-12-25 08:17",
-     "tipo": "falla",
-     "texto": "No pude terminar la promo Navidad en MLA4139817578: PUT /items/MLA4139817578 -> 400: Cannot update item MLA4139817578 [status:inactive, has_bids:false] (price is not modifiable. [error item.price.not_modifiable])"
-    },
-    {
-     "fecha": "2026-12-24 12:44",
-     "tipo": "producto",
-     "texto": "Estreno en Instagram y en la web: Soporte de celular Caddie (Mercado Libre se publica solo enseguida)"
-    },
-    {
-     "fecha": "2026-12-24 08:54",
-     "tipo": "precios",
-     "texto": "Exhibidor de pared para 12 pelotas: $19.800 → $23.100 en la web y $39.600 → $46.200 en Mercado Libre (vale al terminar la promo de Navidad). Por qué: el diseño corregido lleva más plástico (180 g)."
     }
    ],
    "fallas": [
@@ -775,57 +775,6 @@
     "url": "/_blob/6863a74cd3ad2fee6dd8d5de3377deb4"
    },
    "proximos": [
-    {
-     "id": "2026-12-27-historia-2",
-     "fecha": "2026-12-27",
-     "hora": "16:00",
-     "tipo": "STORY",
-     "producto": null,
-     "nombre": null,
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-27/historia-2.jpg",
-       "url": "/_blob/3f30a3e54602abe2f63d80c80526e654"
-      }
-     ],
-     "caption": ""
-    },
-    {
-     "id": "2026-12-27-reel",
-     "fecha": "2026-12-27",
-     "hora": "19:00",
-     "tipo": "REEL",
-     "producto": "hoyo-flotante-con-bandera-para-pileta",
-     "nombre": "Hoyo flotante con bandera para la pileta",
-     "estado": "pendiente",
-     "mascota": "carpi",
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-27/reel.mp4",
-       "url": "/_blob/420b46765e8e302da197b6270bbfe939"
-      }
-     ],
-     "caption": "¿Un hoyo de golf en tu pileta? 🏌️\n\nEste verano no me alcanza con la cancha... así que puse un hoyo en la pileta. Es un flotador de cloro: le ponés la pastilla, le enroscás la bandera, y va clorando de a poco mientras flota. El swing se hace con calma.\n\nHoyo flotante con bandera para la pileta · Diseño original de thelightspd, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
-    },
-    {
-     "id": "2026-12-27-historia-3",
-     "fecha": "2026-12-27",
-     "hora": "20:30",
-     "tipo": "STORY",
-     "producto": "hoyo-flotante-con-bandera-para-pileta",
-     "nombre": "Hoyo flotante con bandera para la pileta",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-27/historia-3.jpg",
-       "url": "/_blob/b6fe54da9d27b64ed5b96189044ca084"
-      }
-     ],
-     "caption": ""
-    },
     {
      "id": "2026-12-28-historia-1",
      "fecha": "2026-12-28",
@@ -1380,6 +1329,57 @@
       }
      ],
      "caption": "Esa pelota del primer par merece algo mejor que el fondo de un cajón ⛳\nExhibidor apilable: con 3 estantes llenos y la tapa entran 12 pelotas. Se encastra, se apoya en un mueble o va a la pared con sus dos anclajes (tornillos no incluidos), y podés sumar módulos.\nPedilo en tu color 📩\nDiseño original de dusti, con permiso.\n#coleccionismo #pelotasdegolf #decogolf #regalogolf\n#golf #golfargentina #impresion3d #golfcraft3d"
+    },
+    {
+     "id": "2027-01-02-historia-2",
+     "fecha": "2027-01-02",
+     "hora": "16:00",
+     "tipo": "STORY",
+     "producto": null,
+     "nombre": null,
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-02/historia-2.jpg",
+       "url": "/_blob/87dc9c1b7b41729930a56a167918b0cd"
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "id": "2027-01-02-reel",
+     "fecha": "2027-01-02",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": "exhibidor-modular-de-pelotas",
+     "nombre": "Exhibidor modular de pelotas de golf",
+     "estado": "pendiente",
+     "mascota": "carpi",
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-02/reel.mp4",
+       "url": "/_blob/fd002834a79d5aef6eb89252de17deea"
+      }
+     ],
+     "caption": "¿Tus pelotas de recuerdo viven en un cajón? 🏌️\n\nTengo una pelota de cada cancha que jugué... y todas en un cajón. Ahora están en el exhibidor: estantes que se encastran, en la pared o en el mueble. Cada pelota, una historia a la vista. El swing se hace con calma.\n\nExhibidor modular de pelotas de golf · Diseño original de dusti, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
+    },
+    {
+     "id": "2027-01-02-historia-3",
+     "fecha": "2027-01-02",
+     "hora": "20:30",
+     "tipo": "STORY",
+     "producto": "exhibidor-modular-de-pelotas",
+     "nombre": "Exhibidor modular de pelotas de golf",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-02/historia-3.jpg",
+       "url": "/_blob/b919d3b4126b4479fd894c097cfa1bb6"
+      }
+     ],
+     "caption": ""
     }
    ],
    "destacadas": [
@@ -1387,8 +1387,15 @@
      "clave": "navidad",
      "nombre": "Navidad",
      "desde": "2026-12-21",
-     "historias": 9,
+     "historias": 21,
      "portada": "/_blob/2eb4aa454ea9af4942723c3a39c19632"
+    },
+    {
+     "clave": "regalos",
+     "nombre": "Regalos",
+     "desde": "2026-12-28",
+     "historias": 2,
+     "portada": null
     }
    ]
   },
@@ -3099,13 +3106,13 @@
     {
      "slug": "soporte-de-alineacion-para-launch-monitor",
      "nombre": "Soporte de alineación para launch monitor",
-     "precio": 8100,
-     "gramos": 54.2,
+     "precio": 9500,
+     "gramos": 66.6,
      "tiempo": "2 h 03 min",
      "origen": "printables",
      "ml": {
       "pack": 1,
-      "precio": 16200,
+      "precio": 19000,
       "entrada": null,
       "pack_entrada": null
      }
@@ -3291,6 +3298,28 @@
    "inflacion_aplicada_hasta": "2026-10",
    "historial": [
     {
+     "fecha": "2026-12-28",
+     "resultado": "sin cambios",
+     "motivos": null,
+     "filamento_kg": null,
+     "inflacion": [
+      [
+       "2026-08",
+       0.016592064235202875
+      ],
+      [
+       "2026-09",
+       0.01933610203208236
+      ],
+      [
+       "2026-10",
+       0.021717917926959984
+      ]
+     ],
+     "ig": null,
+     "ml": null
+    },
+    {
      "fecha": "2026-12-21",
      "resultado": "sin cambios",
      "motivos": null,
@@ -3348,7 +3377,7 @@
    "disponible_mes": 0,
    "gastado_semana": 0,
    "disponible_semana": 0,
-   "proyeccion_mes": 34506,
+   "proyeccion_mes": 33317,
    "restante_pct": 0.0,
    "reels_con_voz": 1,
    "reels_registrados": 2,
@@ -3386,52 +3415,59 @@
    ]
   },
   "aprendizajes": {
-   "fecha": "2026-12-21",
-   "piezas_medidas": 65,
+   "fecha": "2026-12-28",
+   "piezas_medidas": 91,
    "permiso_insights": "sí",
    "conclusiones": [
     {
-     "texto": "En los posts, sin Carpi rinde -79% (41 piezas, provisoria)",
+     "texto": "En los posts, la tipografía del título «serif» rinde +26769% que el resto (3 piezas, provisoria)",
+     "estado": "provisoria",
+     "aplica": "peso"
+    },
+    {
+     "texto": "En los posts, la categoría «decoracion» rinde +2252% que el resto (4 piezas, provisoria)",
      "estado": "provisoria",
      "aplica": "informa"
     },
     {
-     "texto": "En los posts, el horario «12:30» rinde +73% que el resto (43 piezas, provisoria)",
+     "texto": "En los posts, sin Carpi rinde -66% (33 piezas, provisoria)",
      "estado": "provisoria",
      "aplica": "informa"
     },
     {
-     "texto": "En los posts, la categoría «decoracion» rinde +817% que el resto (3 piezas, provisoria)",
+     "texto": "En los posts, con Carpi rinde +190% (10 piezas, provisoria)",
      "estado": "provisoria",
      "aplica": "informa"
     },
     {
-     "texto": "En los reels, la categoría «accesorio» rinde +500% que el resto (4 piezas, provisoria)",
+     "texto": "En los reels, la plantilla «carpi-ia» rinde +269% que el resto (7 piezas, provisoria)",
      "estado": "provisoria",
      "aplica": "informa"
     },
     {
-     "texto": "En los posts, el día «lunes» rinde +386% que el resto (5 piezas, provisoria)",
+     "texto": "En los reels, con Carpi rinde +269% (7 piezas, provisoria)",
      "estado": "provisoria",
      "aplica": "informa"
     },
     {
-     "texto": "En los posts, con Carpi rinde +366% (3 piezas, provisoria)",
+     "texto": "En los posts, el día «martes» rinde +272% que el resto (5 piezas, provisoria)",
      "estado": "provisoria",
      "aplica": "informa"
     },
     {
-     "texto": "En los posts, el gancho «pregunta» rinde -46% que el resto (22 piezas, provisoria)",
+     "texto": "En los posts, el fondo «liso» rinde +357% que el resto (3 piezas, provisoria)",
      "estado": "provisoria",
-     "aplica": "informa"
-    },
-    {
-     "texto": "En los posts, el gancho «situacion» rinde +56% que el resto (18 piezas, provisoria)",
-     "estado": "provisoria",
-     "aplica": "informa"
+     "aplica": "peso"
     }
    ],
-   "cambios": [],
+   "cambios": [
+    "En los posts, la plantilla «collage» rinde peor: lo uso menos (peso 1.00 → 0.61).",
+    "En los posts, la plantilla «sangre» rinde mejor: lo uso más seguido (peso 1.00 → 1.15).",
+    "En los posts, los colores «noche-nieve-dorado» rinde peor: lo uso menos (peso 1.00 → 0.75).",
+    "En los posts, el fondo «rayas» rinde peor: lo uso menos (peso 1.00 → 0.90).",
+    "En los posts, el fondo «liso» rinde mejor: lo uso más seguido (peso 1.00 → 1.29).",
+    "En los posts, la tipografía del título «serif» rinde mejor: lo uso más seguido (peso 1.00 → 1.60)."
+   ],
    "prueba": {
     "que": "portada collage (foto en uso + 2 tomas) contra foto a sangre",
     "desde": "2026-12-24",
@@ -3444,9 +3480,7 @@
  "medios_pedidos": [
   "contenido/grilla/2027-01-05.jpg",
   "contenido/media/destacadas/navidad.jpg",
-  "contenido/media/2026-12-27/historia-2.jpg",
-  "contenido/media/2026-12-27/reel.mp4",
-  "contenido/media/2026-12-27/historia-3.jpg",
+  "contenido/media/destacadas/regalos.jpg",
   "contenido/media/2026-12-28/historia-1.jpg",
   "contenido/media/2026-12-28/post-1.jpg",
   "contenido/media/2026-12-28/post-2.jpg",
@@ -3509,6 +3543,15 @@
   "contenido/media/2027-01-03/post-5.jpg",
   "contenido/media/2027-01-03/historia-2.jpg",
   "contenido/media/2027-01-03/reel.mp4",
-  "contenido/media/2027-01-03/historia-3.jpg"
+  "contenido/media/2027-01-03/historia-3.jpg",
+  "contenido/media/2027-01-04/historia-1.jpg",
+  "contenido/media/2027-01-04/post-1.jpg",
+  "contenido/media/2027-01-04/post-2.jpg",
+  "contenido/media/2027-01-04/post-3.jpg",
+  "contenido/media/2027-01-04/post-4.jpg",
+  "contenido/media/2027-01-04/post-5.jpg",
+  "contenido/media/2027-01-04/historia-2.jpg",
+  "contenido/media/2027-01-04/reel.mp4",
+  "contenido/media/2027-01-04/historia-3.jpg"
  ]
 }
