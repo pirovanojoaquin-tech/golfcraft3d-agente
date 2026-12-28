@@ -3609,44 +3609,23 @@
   "performance": {
    "entity_type": "USER_PRODUCT",
    "entity_id": "MLAU6405298595",
-   "score": 80,
+   "score": 93,
    "level": "good",
-   "calculated_at": "2026-12-28T23:06:26.681Z",
+   "calculated_at": "2026-12-27T23:30:55.463Z",
    "buckets": [
     {
      "key": "USER_PRODUCT",
      "type": "USER_PRODUCT",
      "status": "PENDING",
-     "score": 89.28571,
+     "score": 89.28572,
      "title": "Datos del producto",
-     "calculated_at": "2026-12-28T23:06:26Z",
+     "calculated_at": "2026-12-27T23:30:55Z",
      "variables": [
-      {
-       "key": "UP_TITLE",
-       "status": "COMPLETED",
-       "score": 100,
-       "calculated_at": "2026-12-28T23:06:26Z",
-       "title": "Mejorá el título o usá nuestra sugerencia para atraer a más compradores",
-       "rules": [
-        {
-         "key": "UP_TITLE_LENGTH_MIN",
-         "status": "COMPLETED",
-         "progress": 1,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:06:26Z",
-         "wordings": {
-          "title": "Sumá más detalles, el título debe tener al menos 3 palabras.",
-          "label": "Agregar detalles",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6405298595/modificar/omni/variation/dominio/title-default?item_id=MLA2423141379"
-         }
-        }
-       ]
-      },
       {
        "key": "UP_STOCK_DEPOSITO",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:06:26Z",
+       "calculated_at": "2026-12-27T23:30:55Z",
        "title": "Agregá más stock y evitá perder ventas",
        "rules": [
         {
@@ -3654,7 +3633,7 @@
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:06:26Z",
+         "calculated_at": "2026-12-27T23:30:55Z",
          "wordings": {
           "title": "Asegurate de que tu publicación tenga 2 o más unidades disponibles.",
           "label": "Agregar stock",
@@ -3664,73 +3643,10 @@
        ]
       },
       {
-       "key": "UP_GTIN",
-       "status": "COMPLETED",
-       "score": 100,
-       "calculated_at": "2026-12-28T23:06:26Z",
-       "title": "Indicá el código universal de tu producto para no perder exposición",
-       "rules": [
-        {
-         "key": "UP_HAS_GTIN",
-         "status": "COMPLETED",
-         "progress": 1,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:06:26Z",
-         "wordings": {
-          "title": "Asegurate de completar el código que pertenezca a este producto para estar más arriba en los resultados de búsqueda.",
-          "label": "Completar código",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6405298595/modificar/omni/variation/dominio/universal-code-default?item_id=MLA2423141379"
-         }
-        }
-       ]
-      },
-      {
-       "key": "UP_PICTURES",
-       "status": "COMPLETED",
-       "score": 100,
-       "calculated_at": "2026-12-28T23:06:26Z",
-       "title": "Mejorá las fotos para tener más visitas",
-       "rules": [
-        {
-         "key": "UP_PICTURES_QUANTITY_MIN",
-         "status": "COMPLETED",
-         "progress": 1,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:06:26Z",
-         "wordings": {
-          "title": "Agregá más fotos para mostrar tu producto desde diferentes ángulos, subí 3 como mínimo.",
-          "label": "Agregar fotos",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6405298595/modificar/omni/variation/dominio/picture-uploader-default"
-         }
-        }
-       ]
-      },
-      {
-       "key": "UP_STOCK_AVAILABILITY_TIME",
-       "status": "COMPLETED",
-       "score": 100,
-       "calculated_at": "2026-12-28T23:06:26Z",
-       "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
-       "rules": [
-        {
-         "key": "UP_BEST_STOCK_AVAILABILITY_TIME",
-         "status": "COMPLETED",
-         "progress": 1,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:06:26Z",
-         "wordings": {
-          "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
-          "label": "Quitar tiempo",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6405298595/modificar/omni/variation/dominio/stock-availability-default?item_id=MLA2423141379"
-         }
-        }
-       ]
-      },
-      {
        "key": "UP_TECHNICAL_SPECIFICATIONS_MAIN",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:06:26Z",
+       "calculated_at": "2026-12-27T23:30:55Z",
        "title": "Corregí las características para recibir menos preguntas y devoluciones",
        "rules": [
         {
@@ -3738,7 +3654,7 @@
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:06:26Z",
+         "calculated_at": "2026-12-27T23:30:55Z",
          "wordings": {
           "title": "Completa las características principales.",
           "label": "Completar",
@@ -3751,7 +3667,7 @@
        "key": "UP_SHORTS",
        "status": "PENDING",
        "score": 0,
-       "calculated_at": "2026-12-28T23:06:26Z",
+       "calculated_at": "2026-12-27T23:30:55Z",
        "title": "Creá un video para no perder ventas",
        "rules": [
         {
@@ -3759,11 +3675,95 @@
          "status": "PENDING",
          "progress": 0,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:06:26Z",
+         "calculated_at": "2026-12-27T23:30:55Z",
          "wordings": {
           "title": "Los videos tienen que ser de hasta un minuto, en formato vertical y se van a publicar en todas tus variantes.",
           "label": "Crear video",
           "link": "https://www.mercadolibre.com.ar/video/creator/upload?user_product_id=MLAU6405298595&item_id=MLA2423141379&item_syi=MLA2423141379&origin=quality#origin=quality"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_TITLE",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:30:55Z",
+       "title": "Mejorá el título o usá nuestra sugerencia para atraer a más compradores",
+       "rules": [
+        {
+         "key": "UP_TITLE_LENGTH_MIN",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:30:55Z",
+         "wordings": {
+          "title": "Sumá más detalles, el título debe tener al menos 3 palabras.",
+          "label": "Agregar detalles",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6405298595/modificar/omni/variation/dominio/title-default?item_id=MLA2423141379"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_STOCK_AVAILABILITY_TIME",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:30:55Z",
+       "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
+       "rules": [
+        {
+         "key": "UP_BEST_STOCK_AVAILABILITY_TIME",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:30:55Z",
+         "wordings": {
+          "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
+          "label": "Quitar tiempo",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6405298595/modificar/omni/variation/dominio/stock-availability-default?item_id=MLA2423141379"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_PICTURES",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:30:55Z",
+       "title": "Mejorá las fotos para tener más visitas",
+       "rules": [
+        {
+         "key": "UP_PICTURES_QUANTITY_MIN",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:30:55Z",
+         "wordings": {
+          "title": "Agregá más fotos para mostrar tu producto desde diferentes ángulos, subí 3 como mínimo.",
+          "label": "Agregar fotos",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6405298595/modificar/omni/variation/dominio/picture-uploader-default"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_GTIN",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:30:55Z",
+       "title": "Indicá el código universal de tu producto para no perder exposición",
+       "rules": [
+        {
+         "key": "UP_HAS_GTIN",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:30:55Z",
+         "wordings": {
+          "title": "Asegurate de completar el código que pertenezca a este producto para estar más arriba en los resultados de búsqueda.",
+          "label": "Completar código",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6405298595/modificar/omni/variation/dominio/universal-code-default?item_id=MLA2423141379"
          }
         }
        ]
@@ -3773,16 +3773,16 @@
     {
      "key": "MLA2423141379",
      "type": "ITEM",
-     "status": "PENDING",
-     "score": 67.44186,
+     "status": "COMPLETED",
+     "score": 100,
      "title": "Condiciones de venta",
-     "calculated_at": "2026-12-28T23:06:26Z",
+     "calculated_at": "2026-12-27T23:30:55Z",
      "variables": [
       {
        "key": "UP_PRICE",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:06:26Z",
+       "calculated_at": "2026-12-27T23:30:55Z",
        "title": "Optimizá el precio para que sea más competitivo",
        "rules": [
         {
@@ -3790,32 +3790,11 @@
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:06:26Z",
+         "calculated_at": "2026-12-27T23:30:55Z",
          "wordings": {
           "title": "Agregá precios mayoristas",
           "label": "Agregar precios mayoristas",
           "link": "https://www.mercadolibre.com.ar/syi/core/modify?taskId=prices_task&itemId=MLA2423141379"
-         }
-        }
-       ]
-      },
-      {
-       "key": "UP_FREE_SHIPPING",
-       "status": "PENDING",
-       "score": 0,
-       "calculated_at": "2026-12-28T23:06:26Z",
-       "title": "Ofrecé envío gratis para que tu publicación sea más competitiva",
-       "rules": [
-        {
-         "key": "UP_HAS_FREE_SHIPPING",
-         "status": "PENDING",
-         "progress": 0,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:06:26Z",
-         "wordings": {
-          "title": "Ofrecé envío gratis para que tu publicación sea más competitiva",
-          "label": "Ofrecer envío",
-          "link": "https://www.mercadolibre.com.ar/syi/core/modify?taskId=shipping_task&itemId=MLA2423141379"
          }
         }
        ]
@@ -3835,105 +3814,21 @@
    "entity_id": "MLAU6405300679",
    "score": 93,
    "level": "good",
-   "calculated_at": "2026-12-28T23:06:57.276Z",
+   "calculated_at": "2026-12-27T23:31:19.449Z",
    "buckets": [
     {
      "key": "USER_PRODUCT",
      "type": "USER_PRODUCT",
      "status": "PENDING",
-     "score": 89.28572,
+     "score": 89.28571,
      "title": "Datos del producto",
-     "calculated_at": "2026-12-28T23:06:56Z",
+     "calculated_at": "2026-12-27T23:31:19Z",
      "variables": [
-      {
-       "key": "UP_STOCK_DEPOSITO",
-       "status": "COMPLETED",
-       "score": 100,
-       "calculated_at": "2026-12-28T23:06:56Z",
-       "title": "Agregá más stock y evitá perder ventas",
-       "rules": [
-        {
-         "key": "UP_HAS_STOCK_DEPOSITO",
-         "status": "COMPLETED",
-         "progress": 1,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:06:56Z",
-         "wordings": {
-          "title": "Asegurate de que tu publicación tenga 2 o más unidades disponibles.",
-          "label": "Agregar stock",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6405300679/modificar/omni/variation/dominio/stock-sku-default?item_id=MLA2423204187"
-         }
-        }
-       ]
-      },
-      {
-       "key": "UP_SHORTS",
-       "status": "PENDING",
-       "score": 0,
-       "calculated_at": "2026-12-28T23:06:56Z",
-       "title": "Creá un video para no perder ventas",
-       "rules": [
-        {
-         "key": "UP_HAS_SHORTS",
-         "status": "PENDING",
-         "progress": 0,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:06:56Z",
-         "wordings": {
-          "title": "Los videos tienen que ser de hasta un minuto, en formato vertical y se van a publicar en todas tus variantes.",
-          "label": "Crear video",
-          "link": "https://www.mercadolibre.com.ar/video/creator/upload?user_product_id=MLAU6405300679&item_id=MLA2423204187&item_syi=MLA2423204187&origin=quality#origin=quality"
-         }
-        }
-       ]
-      },
-      {
-       "key": "UP_GTIN",
-       "status": "COMPLETED",
-       "score": 100,
-       "calculated_at": "2026-12-28T23:06:56Z",
-       "title": "Indicá el código universal de tu producto para no perder exposición",
-       "rules": [
-        {
-         "key": "UP_HAS_GTIN",
-         "status": "COMPLETED",
-         "progress": 1,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:06:56Z",
-         "wordings": {
-          "title": "Asegurate de completar el código que pertenezca a este producto para estar más arriba en los resultados de búsqueda.",
-          "label": "Completar código",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6405300679/modificar/omni/variation/dominio/universal-code-default?item_id=MLA2423204187"
-         }
-        }
-       ]
-      },
-      {
-       "key": "UP_TITLE",
-       "status": "COMPLETED",
-       "score": 100,
-       "calculated_at": "2026-12-28T23:06:56Z",
-       "title": "Mejorá el título o usá nuestra sugerencia para atraer a más compradores",
-       "rules": [
-        {
-         "key": "UP_TITLE_LENGTH_MIN",
-         "status": "COMPLETED",
-         "progress": 1,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:06:56Z",
-         "wordings": {
-          "title": "Sumá más detalles, el título debe tener al menos 3 palabras.",
-          "label": "Agregar detalles",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6405300679/modificar/omni/variation/dominio/title-default?item_id=MLA2423204187"
-         }
-        }
-       ]
-      },
       {
        "key": "UP_STOCK_AVAILABILITY_TIME",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:06:56Z",
+       "calculated_at": "2026-12-27T23:31:19Z",
        "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
        "rules": [
         {
@@ -3941,7 +3836,7 @@
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:06:56Z",
+         "calculated_at": "2026-12-27T23:31:19Z",
          "wordings": {
           "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
           "label": "Quitar tiempo",
@@ -3951,22 +3846,85 @@
        ]
       },
       {
-       "key": "UP_PICTURES",
+       "key": "UP_TITLE",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:06:56Z",
-       "title": "Mejorá las fotos para tener más visitas",
+       "calculated_at": "2026-12-27T23:31:19Z",
+       "title": "Mejorá el título o usá nuestra sugerencia para atraer a más compradores",
        "rules": [
         {
-         "key": "UP_PICTURES_QUANTITY_MIN",
+         "key": "UP_TITLE_LENGTH_MIN",
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:06:56Z",
+         "calculated_at": "2026-12-27T23:31:19Z",
          "wordings": {
-          "title": "Agregá más fotos para mostrar tu producto desde diferentes ángulos, subí 3 como mínimo.",
-          "label": "Agregar fotos",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6405300679/modificar/omni/variation/dominio/picture-uploader-default"
+          "title": "Sumá más detalles, el título debe tener al menos 3 palabras.",
+          "label": "Agregar detalles",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6405300679/modificar/omni/variation/dominio/title-default?item_id=MLA2423204187"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_GTIN",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:31:19Z",
+       "title": "Indicá el código universal de tu producto para no perder exposición",
+       "rules": [
+        {
+         "key": "UP_HAS_GTIN",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:31:19Z",
+         "wordings": {
+          "title": "Asegurate de completar el código que pertenezca a este producto para estar más arriba en los resultados de búsqueda.",
+          "label": "Completar código",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6405300679/modificar/omni/variation/dominio/universal-code-default?item_id=MLA2423204187"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_SHORTS",
+       "status": "PENDING",
+       "score": 0,
+       "calculated_at": "2026-12-27T23:31:19Z",
+       "title": "Creá un video para no perder ventas",
+       "rules": [
+        {
+         "key": "UP_HAS_SHORTS",
+         "status": "PENDING",
+         "progress": 0,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:31:19Z",
+         "wordings": {
+          "title": "Los videos tienen que ser de hasta un minuto, en formato vertical y se van a publicar en todas tus variantes.",
+          "label": "Crear video",
+          "link": "https://www.mercadolibre.com.ar/video/creator/upload?user_product_id=MLAU6405300679&item_id=MLA2423204187&item_syi=MLA2423204187&origin=quality#origin=quality"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_STOCK_DEPOSITO",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:31:19Z",
+       "title": "Agregá más stock y evitá perder ventas",
+       "rules": [
+        {
+         "key": "UP_HAS_STOCK_DEPOSITO",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:31:19Z",
+         "wordings": {
+          "title": "Asegurate de que tu publicación tenga 2 o más unidades disponibles.",
+          "label": "Agregar stock",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6405300679/modificar/omni/variation/dominio/stock-sku-default?item_id=MLA2423204187"
          }
         }
        ]
@@ -3975,7 +3933,7 @@
        "key": "UP_TECHNICAL_SPECIFICATIONS_MAIN",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:06:56Z",
+       "calculated_at": "2026-12-27T23:31:19Z",
        "title": "Corregí las características para recibir menos preguntas y devoluciones",
        "rules": [
         {
@@ -3983,11 +3941,32 @@
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:06:56Z",
+         "calculated_at": "2026-12-27T23:31:19Z",
          "wordings": {
           "title": "Completa las características principales.",
           "label": "Completar",
           "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6405300679/modificar/omni/variation/dominio/techspecs-primary?item_id=MLA2423204187"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_PICTURES",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:31:19Z",
+       "title": "Mejorá las fotos para tener más visitas",
+       "rules": [
+        {
+         "key": "UP_PICTURES_QUANTITY_MIN",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:31:19Z",
+         "wordings": {
+          "title": "Agregá más fotos para mostrar tu producto desde diferentes ángulos, subí 3 como mínimo.",
+          "label": "Agregar fotos",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6405300679/modificar/omni/variation/dominio/picture-uploader-default"
          }
         }
        ]
@@ -4000,13 +3979,13 @@
      "status": "COMPLETED",
      "score": 100,
      "title": "Condiciones de venta",
-     "calculated_at": "2026-12-28T23:06:56Z",
+     "calculated_at": "2026-12-27T23:31:19Z",
      "variables": [
       {
        "key": "UP_PRICE",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:06:56Z",
+       "calculated_at": "2026-12-27T23:31:19Z",
        "title": "Optimizá el precio para que sea más competitivo",
        "rules": [
         {
@@ -4014,7 +3993,7 @@
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:06:56Z",
+         "calculated_at": "2026-12-27T23:31:19Z",
          "wordings": {
           "title": "Agregá precios mayoristas",
           "label": "Agregar precios mayoristas",
@@ -4442,23 +4421,44 @@
   "performance": {
    "entity_type": "USER_PRODUCT",
    "entity_id": "MLAU6547529806",
-   "score": 53,
-   "level": "medium",
-   "calculated_at": "2026-12-28T23:12:43.722Z",
+   "score": 89,
+   "level": "good",
+   "calculated_at": "2026-12-27T20:26:40.88Z",
    "buckets": [
     {
      "key": "USER_PRODUCT",
      "type": "USER_PRODUCT",
      "status": "PENDING",
-     "score": 89.655174,
+     "score": 89.28571,
      "title": "Datos del producto",
-     "calculated_at": "2026-12-28T23:12:43Z",
+     "calculated_at": "2026-12-27T20:26:40Z",
      "variables": [
+      {
+       "key": "UP_GTIN",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T20:26:40Z",
+       "title": "Indicá el código universal de tu producto para no perder exposición",
+       "rules": [
+        {
+         "key": "UP_HAS_GTIN",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T20:26:40Z",
+         "wordings": {
+          "title": "Asegurate de completar el código que pertenezca a este producto para estar más arriba en los resultados de búsqueda.",
+          "label": "Completar código",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6547529806/modificar/omni/variation/dominio/universal-code-default?item_id="
+         }
+        }
+       ]
+      },
       {
        "key": "UP_TITLE",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:12:43Z",
+       "calculated_at": "2026-12-27T20:26:40Z",
        "title": "Mejorá el título o usá nuestra sugerencia para atraer a más compradores",
        "rules": [
         {
@@ -4466,11 +4466,32 @@
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:12:43Z",
+         "calculated_at": "2026-12-27T20:26:40Z",
          "wordings": {
           "title": "Sumá más detalles, el título debe tener al menos 3 palabras.",
           "label": "Agregar detalles",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6547529806/modificar/omni/variation/dominio/title-default?item_id=MLA4391936694"
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6547529806/modificar/omni/variation/dominio/title-default?item_id="
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_STOCK_AVAILABILITY_TIME",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T20:26:40Z",
+       "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
+       "rules": [
+        {
+         "key": "UP_BEST_STOCK_AVAILABILITY_TIME",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T20:26:40Z",
+         "wordings": {
+          "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
+          "label": "Quitar tiempo",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6547529806/modificar/omni/variation/dominio/stock-availability-default?item_id="
          }
         }
        ]
@@ -4479,7 +4500,7 @@
        "key": "UP_SHORTS",
        "status": "PENDING",
        "score": 0,
-       "calculated_at": "2026-12-28T23:12:43Z",
+       "calculated_at": "2026-12-27T20:26:40Z",
        "title": "Creá un video para no perder ventas",
        "rules": [
         {
@@ -4487,7 +4508,7 @@
          "status": "PENDING",
          "progress": 0,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:12:43Z",
+         "calculated_at": "2026-12-27T20:26:40Z",
          "wordings": {
           "title": "Los videos tienen que ser de hasta un minuto, en formato vertical y se van a publicar en todas tus variantes.",
           "label": "Crear video",
@@ -4497,31 +4518,10 @@
        ]
       },
       {
-       "key": "UP_TECHNICAL_SPECIFICATIONS_MAIN",
-       "status": "COMPLETED",
-       "score": 100,
-       "calculated_at": "2026-12-28T23:12:43Z",
-       "title": "Corregí las características para recibir menos preguntas y devoluciones",
-       "rules": [
-        {
-         "key": "UP_TS_MAIN_QUANTITY",
-         "status": "COMPLETED",
-         "progress": 1,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:12:43Z",
-         "wordings": {
-          "title": "Completa las características principales.",
-          "label": "Completar",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6547529806/modificar/omni/variation/dominio/techspecs-primary?item_id=MLA4391936694"
-         }
-        }
-       ]
-      },
-      {
        "key": "UP_PICTURES",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:12:43Z",
+       "calculated_at": "2026-12-27T20:26:40Z",
        "title": "Mejorá las fotos para tener más visitas",
        "rules": [
         {
@@ -4529,7 +4529,7 @@
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:12:43Z",
+         "calculated_at": "2026-12-27T20:26:40Z",
          "wordings": {
           "title": "Agregá más fotos para mostrar tu producto desde diferentes ángulos, subí 3 como mínimo.",
           "label": "Agregar fotos",
@@ -4542,7 +4542,7 @@
        "key": "UP_STOCK_DEPOSITO",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:12:43Z",
+       "calculated_at": "2026-12-27T20:26:40Z",
        "title": "Agregá más stock y evitá perder ventas",
        "rules": [
         {
@@ -4550,84 +4550,32 @@
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:12:43Z",
+         "calculated_at": "2026-12-27T20:26:40Z",
          "wordings": {
           "title": "Asegurate de que tu publicación tenga 2 o más unidades disponibles.",
           "label": "Agregar stock",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6547529806/modificar/omni/variation/dominio/stock-sku-default?item_id=MLA4391936694"
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6547529806/modificar/omni/variation/dominio/stock-sku-default?item_id="
          }
         }
        ]
       },
       {
-       "key": "UP_STOCK_AVAILABILITY_TIME",
+       "key": "UP_TECHNICAL_SPECIFICATIONS_MAIN",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:12:43Z",
-       "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
+       "calculated_at": "2026-12-27T20:26:40Z",
+       "title": "Corregí las características para recibir menos preguntas y devoluciones",
        "rules": [
         {
-         "key": "UP_BEST_STOCK_AVAILABILITY_TIME",
+         "key": "UP_TS_MAIN_QUANTITY",
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:12:43Z",
+         "calculated_at": "2026-12-27T20:26:40Z",
          "wordings": {
-          "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
-          "label": "Quitar tiempo",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6547529806/modificar/omni/variation/dominio/stock-availability-default?item_id=MLA4391936694"
-         }
-        }
-       ]
-      },
-      {
-       "key": "UP_GTIN",
-       "status": "COMPLETED",
-       "score": 100,
-       "calculated_at": "2026-12-28T23:12:43Z",
-       "title": "Indicá el código universal de tu producto para no perder exposición",
-       "rules": [
-        {
-         "key": "UP_HAS_GTIN",
-         "status": "COMPLETED",
-         "progress": 1,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:12:43Z",
-         "wordings": {
-          "title": "Asegurate de completar el código que pertenezca a este producto para estar más arriba en los resultados de búsqueda.",
-          "label": "Completar código",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6547529806/modificar/omni/variation/dominio/universal-code-default?item_id=MLA4391936694"
-         }
-        }
-       ]
-      }
-     ]
-    },
-    {
-     "key": "MLA4391936694",
-     "type": "ITEM",
-     "status": "PENDING",
-     "score": 0,
-     "title": "Condiciones de venta",
-     "calculated_at": "2026-12-28T23:12:43Z",
-     "variables": [
-      {
-       "key": "UP_FREE_SHIPPING",
-       "status": "PENDING",
-       "score": 0,
-       "calculated_at": "2026-12-28T23:12:43Z",
-       "title": "Ofrecé envío gratis para que tu publicación sea más competitiva",
-       "rules": [
-        {
-         "key": "UP_HAS_FREE_SHIPPING",
-         "status": "PENDING",
-         "progress": 0,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:12:43Z",
-         "wordings": {
-          "title": "Ofrecé envío gratis para que tu publicación sea más competitiva",
-          "label": "Ofrecer envío",
-          "link": "https://www.mercadolibre.com.ar/syi/core/modify?taskId=shipping_task&itemId=MLA4391936694"
+          "title": "Completa las características principales.",
+          "label": "Completar",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6547529806/modificar/omni/variation/dominio/techspecs-primary?item_id="
          }
         }
        ]
@@ -4635,7 +4583,7 @@
      ]
     }
    ],
-   "level_wording": "Estándar"
+   "level_wording": "Profesional"
   }
  },
  {
@@ -4647,126 +4595,21 @@
    "entity_id": "MLAU6547538894",
    "score": 89,
    "level": "good",
-   "calculated_at": "2026-12-28T23:13:13.544Z",
+   "calculated_at": "2026-12-27T20:26:41.367Z",
    "buckets": [
     {
      "key": "USER_PRODUCT",
      "type": "USER_PRODUCT",
      "status": "PENDING",
-     "score": 89.655174,
+     "score": 89.28571,
      "title": "Datos del producto",
-     "calculated_at": "2026-12-28T23:13:13Z",
+     "calculated_at": "2026-12-27T20:26:41Z",
      "variables": [
-      {
-       "key": "UP_STOCK_DEPOSITO",
-       "status": "COMPLETED",
-       "score": 100,
-       "calculated_at": "2026-12-28T23:13:13Z",
-       "title": "Agregá más stock y evitá perder ventas",
-       "rules": [
-        {
-         "key": "UP_HAS_STOCK_DEPOSITO",
-         "status": "COMPLETED",
-         "progress": 1,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:13:13Z",
-         "wordings": {
-          "title": "Asegurate de que tu publicación tenga 2 o más unidades disponibles.",
-          "label": "Agregar stock",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6547538894/modificar/omni/variation/dominio/stock-sku-default?item_id="
-         }
-        }
-       ]
-      },
-      {
-       "key": "UP_STOCK_AVAILABILITY_TIME",
-       "status": "COMPLETED",
-       "score": 100,
-       "calculated_at": "2026-12-28T23:13:13Z",
-       "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
-       "rules": [
-        {
-         "key": "UP_BEST_STOCK_AVAILABILITY_TIME",
-         "status": "COMPLETED",
-         "progress": 1,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:13:13Z",
-         "wordings": {
-          "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
-          "label": "Quitar tiempo",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6547538894/modificar/omni/variation/dominio/stock-availability-default?item_id="
-         }
-        }
-       ]
-      },
-      {
-       "key": "UP_TECHNICAL_SPECIFICATIONS_MAIN",
-       "status": "COMPLETED",
-       "score": 100,
-       "calculated_at": "2026-12-28T23:13:13Z",
-       "title": "Corregí las características para recibir menos preguntas y devoluciones",
-       "rules": [
-        {
-         "key": "UP_TS_MAIN_QUANTITY",
-         "status": "COMPLETED",
-         "progress": 1,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:13:13Z",
-         "wordings": {
-          "title": "Completa las características principales.",
-          "label": "Completar",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6547538894/modificar/omni/variation/dominio/techspecs-primary?item_id="
-         }
-        }
-       ]
-      },
-      {
-       "key": "UP_TITLE",
-       "status": "COMPLETED",
-       "score": 100,
-       "calculated_at": "2026-12-28T23:13:13Z",
-       "title": "Mejorá el título o usá nuestra sugerencia para atraer a más compradores",
-       "rules": [
-        {
-         "key": "UP_TITLE_LENGTH_MIN",
-         "status": "COMPLETED",
-         "progress": 1,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:13:13Z",
-         "wordings": {
-          "title": "Sumá más detalles, el título debe tener al menos 3 palabras.",
-          "label": "Agregar detalles",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6547538894/modificar/omni/variation/dominio/title-default?item_id="
-         }
-        }
-       ]
-      },
-      {
-       "key": "UP_SHORTS",
-       "status": "PENDING",
-       "score": 0,
-       "calculated_at": "2026-12-28T23:13:13Z",
-       "title": "Creá un video para no perder ventas",
-       "rules": [
-        {
-         "key": "UP_HAS_SHORTS",
-         "status": "PENDING",
-         "progress": 0,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:13:13Z",
-         "wordings": {
-          "title": "Los videos tienen que ser de hasta un minuto, en formato vertical y se van a publicar en todas tus variantes.",
-          "label": "Crear video",
-          "link": "https://www.mercadolibre.com.ar/video/creator/upload?user_product_id=MLAU6547538894&item_id=MLA4391924956&item_syi=MLA4391924956&origin=quality#origin=quality"
-         }
-        }
-       ]
-      },
       {
        "key": "UP_GTIN",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:13:13Z",
+       "calculated_at": "2026-12-27T20:26:41Z",
        "title": "Indicá el código universal de tu producto para no perder exposición",
        "rules": [
         {
@@ -4774,7 +4617,7 @@
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:13:13Z",
+         "calculated_at": "2026-12-27T20:26:41Z",
          "wordings": {
           "title": "Asegurate de completar el código que pertenezca a este producto para estar más arriba en los resultados de búsqueda.",
           "label": "Completar código",
@@ -4784,10 +4627,73 @@
        ]
       },
       {
+       "key": "UP_TITLE",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T20:26:41Z",
+       "title": "Mejorá el título o usá nuestra sugerencia para atraer a más compradores",
+       "rules": [
+        {
+         "key": "UP_TITLE_LENGTH_MIN",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T20:26:41Z",
+         "wordings": {
+          "title": "Sumá más detalles, el título debe tener al menos 3 palabras.",
+          "label": "Agregar detalles",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6547538894/modificar/omni/variation/dominio/title-default?item_id="
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_STOCK_AVAILABILITY_TIME",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T20:26:41Z",
+       "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
+       "rules": [
+        {
+         "key": "UP_BEST_STOCK_AVAILABILITY_TIME",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T20:26:41Z",
+         "wordings": {
+          "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
+          "label": "Quitar tiempo",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6547538894/modificar/omni/variation/dominio/stock-availability-default?item_id="
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_SHORTS",
+       "status": "PENDING",
+       "score": 0,
+       "calculated_at": "2026-12-27T20:26:41Z",
+       "title": "Creá un video para no perder ventas",
+       "rules": [
+        {
+         "key": "UP_HAS_SHORTS",
+         "status": "PENDING",
+         "progress": 0,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T20:26:41Z",
+         "wordings": {
+          "title": "Los videos tienen que ser de hasta un minuto, en formato vertical y se van a publicar en todas tus variantes.",
+          "label": "Crear video",
+          "link": "https://www.mercadolibre.com.ar/video/creator/upload?user_product_id=MLAU6547538894&item_id=MLA4391924956&item_syi=MLA4391924956&origin=quality#origin=quality"
+         }
+        }
+       ]
+      },
+      {
        "key": "UP_PICTURES",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:13:13Z",
+       "calculated_at": "2026-12-27T20:26:41Z",
        "title": "Mejorá las fotos para tener más visitas",
        "rules": [
         {
@@ -4795,11 +4701,459 @@
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:13:13Z",
+         "calculated_at": "2026-12-27T20:26:41Z",
          "wordings": {
           "title": "Agregá más fotos para mostrar tu producto desde diferentes ángulos, subí 3 como mínimo.",
           "label": "Agregar fotos",
           "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6547538894/modificar/omni/variation/dominio/picture-uploader-default"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_STOCK_DEPOSITO",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T20:26:41Z",
+       "title": "Agregá más stock y evitá perder ventas",
+       "rules": [
+        {
+         "key": "UP_HAS_STOCK_DEPOSITO",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T20:26:41Z",
+         "wordings": {
+          "title": "Asegurate de que tu publicación tenga 2 o más unidades disponibles.",
+          "label": "Agregar stock",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6547538894/modificar/omni/variation/dominio/stock-sku-default?item_id="
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_TECHNICAL_SPECIFICATIONS_MAIN",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T20:26:41Z",
+       "title": "Corregí las características para recibir menos preguntas y devoluciones",
+       "rules": [
+        {
+         "key": "UP_TS_MAIN_QUANTITY",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T20:26:41Z",
+         "wordings": {
+          "title": "Completa las características principales.",
+          "label": "Completar",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6547538894/modificar/omni/variation/dominio/techspecs-primary?item_id="
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "level_wording": "Profesional"
+  }
+ },
+ {
+  "producto": "arreglapiques-con-marcador",
+  "pack": "x10",
+  "item_id": "MLA2423242735",
+  "performance": {
+   "entity_type": "USER_PRODUCT",
+   "entity_id": "MLAU6405287551",
+   "score": 93,
+   "level": "good",
+   "calculated_at": "2026-12-27T23:25:47.615Z",
+   "buckets": [
+    {
+     "key": "USER_PRODUCT",
+     "type": "USER_PRODUCT",
+     "status": "PENDING",
+     "score": 89.28572,
+     "title": "Datos del producto",
+     "calculated_at": "2026-12-27T23:25:47Z",
+     "variables": [
+      {
+       "key": "UP_SHORTS",
+       "status": "PENDING",
+       "score": 0,
+       "calculated_at": "2026-12-27T23:25:47Z",
+       "title": "Creá un video para no perder ventas",
+       "rules": [
+        {
+         "key": "UP_HAS_SHORTS",
+         "status": "PENDING",
+         "progress": 0,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:25:47Z",
+         "wordings": {
+          "title": "Los videos tienen que ser de hasta un minuto, en formato vertical y se van a publicar en todas tus variantes.",
+          "label": "Crear video",
+          "link": "https://www.mercadolibre.com.ar/video/creator/upload?user_product_id=MLAU6405287551&item_id=MLA2423242735&item_syi=MLA2423242735&origin=quality#origin=quality"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_TITLE",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:25:47Z",
+       "title": "Mejorá el título o usá nuestra sugerencia para atraer a más compradores",
+       "rules": [
+        {
+         "key": "UP_TITLE_LENGTH_MIN",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:25:47Z",
+         "wordings": {
+          "title": "Sumá más detalles, el título debe tener al menos 3 palabras.",
+          "label": "Agregar detalles",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6405287551/modificar/omni/variation/dominio/title-default?item_id=MLA2423242735"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_PICTURES",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:25:47Z",
+       "title": "Mejorá las fotos para tener más visitas",
+       "rules": [
+        {
+         "key": "UP_PICTURES_QUANTITY_MIN",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:25:47Z",
+         "wordings": {
+          "title": "Agregá más fotos para mostrar tu producto desde diferentes ángulos, subí 3 como mínimo.",
+          "label": "Agregar fotos",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6405287551/modificar/omni/variation/dominio/picture-uploader-default"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_TECHNICAL_SPECIFICATIONS_MAIN",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:25:47Z",
+       "title": "Corregí las características para recibir menos preguntas y devoluciones",
+       "rules": [
+        {
+         "key": "UP_TS_MAIN_QUANTITY",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:25:47Z",
+         "wordings": {
+          "title": "Completa las características principales.",
+          "label": "Completar",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6405287551/modificar/omni/variation/dominio/techspecs-primary?item_id=MLA2423242735"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_STOCK_DEPOSITO",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:25:47Z",
+       "title": "Agregá más stock y evitá perder ventas",
+       "rules": [
+        {
+         "key": "UP_HAS_STOCK_DEPOSITO",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:25:47Z",
+         "wordings": {
+          "title": "Asegurate de que tu publicación tenga 2 o más unidades disponibles.",
+          "label": "Agregar stock",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6405287551/modificar/omni/variation/dominio/stock-sku-default?item_id=MLA2423242735"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_GTIN",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:25:47Z",
+       "title": "Indicá el código universal de tu producto para no perder exposición",
+       "rules": [
+        {
+         "key": "UP_HAS_GTIN",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:25:47Z",
+         "wordings": {
+          "title": "Asegurate de completar el código que pertenezca a este producto para estar más arriba en los resultados de búsqueda.",
+          "label": "Completar código",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6405287551/modificar/omni/variation/dominio/universal-code-default?item_id=MLA2423242735"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_STOCK_AVAILABILITY_TIME",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:25:47Z",
+       "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
+       "rules": [
+        {
+         "key": "UP_BEST_STOCK_AVAILABILITY_TIME",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:25:47Z",
+         "wordings": {
+          "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
+          "label": "Quitar tiempo",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6405287551/modificar/omni/variation/dominio/stock-availability-default?item_id=MLA2423242735"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "MLA2423242735",
+     "type": "ITEM",
+     "status": "COMPLETED",
+     "score": 100,
+     "title": "Condiciones de venta",
+     "calculated_at": "2026-12-27T23:25:47Z",
+     "variables": [
+      {
+       "key": "UP_PRICE",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:25:47Z",
+       "title": "Optimizá el precio para que sea más competitivo",
+       "rules": [
+        {
+         "key": "UP_PRICE_PER_QUANTITY",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:25:47Z",
+         "wordings": {
+          "title": "Agregá precios mayoristas",
+          "label": "Agregar precios mayoristas",
+          "link": "https://www.mercadolibre.com.ar/syi/core/modify?taskId=prices_task&itemId=MLA2423242735"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "level_wording": "Profesional"
+  }
+ },
+ {
+  "producto": "arreglapiques-con-marcador",
+  "pack": "x3",
+  "item_id": "MLA2423242741",
+  "performance": {
+   "entity_type": "USER_PRODUCT",
+   "entity_id": "MLAU6405287643",
+   "score": 93,
+   "level": "good",
+   "calculated_at": "2026-12-27T23:26:13.005Z",
+   "buckets": [
+    {
+     "key": "USER_PRODUCT",
+     "type": "USER_PRODUCT",
+     "status": "PENDING",
+     "score": 89.28571,
+     "title": "Datos del producto",
+     "calculated_at": "2026-12-27T23:26:12Z",
+     "variables": [
+      {
+       "key": "UP_TECHNICAL_SPECIFICATIONS_MAIN",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:26:12Z",
+       "title": "Corregí las características para recibir menos preguntas y devoluciones",
+       "rules": [
+        {
+         "key": "UP_TS_MAIN_QUANTITY",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:26:12Z",
+         "wordings": {
+          "title": "Completa las características principales.",
+          "label": "Completar",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6405287643/modificar/omni/variation/dominio/techspecs-primary?item_id=MLA2423242741"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_SHORTS",
+       "status": "PENDING",
+       "score": 0,
+       "calculated_at": "2026-12-27T23:26:12Z",
+       "title": "Creá un video para no perder ventas",
+       "rules": [
+        {
+         "key": "UP_HAS_SHORTS",
+         "status": "PENDING",
+         "progress": 0,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:26:12Z",
+         "wordings": {
+          "title": "Los videos tienen que ser de hasta un minuto, en formato vertical y se van a publicar en todas tus variantes.",
+          "label": "Crear video",
+          "link": "https://www.mercadolibre.com.ar/video/creator/upload?user_product_id=MLAU6405287643&item_id=MLA2423242741&item_syi=MLA2423242741&origin=quality#origin=quality"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_GTIN",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:26:12Z",
+       "title": "Indicá el código universal de tu producto para no perder exposición",
+       "rules": [
+        {
+         "key": "UP_HAS_GTIN",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:26:12Z",
+         "wordings": {
+          "title": "Asegurate de completar el código que pertenezca a este producto para estar más arriba en los resultados de búsqueda.",
+          "label": "Completar código",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6405287643/modificar/omni/variation/dominio/universal-code-default?item_id=MLA2423242741"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_STOCK_DEPOSITO",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:26:12Z",
+       "title": "Agregá más stock y evitá perder ventas",
+       "rules": [
+        {
+         "key": "UP_HAS_STOCK_DEPOSITO",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:26:12Z",
+         "wordings": {
+          "title": "Asegurate de que tu publicación tenga 2 o más unidades disponibles.",
+          "label": "Agregar stock",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6405287643/modificar/omni/variation/dominio/stock-sku-default?item_id=MLA2423242741"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_PICTURES",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:26:12Z",
+       "title": "Mejorá las fotos para tener más visitas",
+       "rules": [
+        {
+         "key": "UP_PICTURES_QUANTITY_MIN",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:26:12Z",
+         "wordings": {
+          "title": "Agregá más fotos para mostrar tu producto desde diferentes ángulos, subí 3 como mínimo.",
+          "label": "Agregar fotos",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6405287643/modificar/omni/variation/dominio/picture-uploader-default"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_TITLE",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:26:12Z",
+       "title": "Mejorá el título o usá nuestra sugerencia para atraer a más compradores",
+       "rules": [
+        {
+         "key": "UP_TITLE_LENGTH_MIN",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:26:12Z",
+         "wordings": {
+          "title": "Sumá más detalles, el título debe tener al menos 3 palabras.",
+          "label": "Agregar detalles",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6405287643/modificar/omni/variation/dominio/title-default?item_id=MLA2423242741"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_STOCK_AVAILABILITY_TIME",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:26:12Z",
+       "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
+       "rules": [
+        {
+         "key": "UP_BEST_STOCK_AVAILABILITY_TIME",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:26:12Z",
+         "wordings": {
+          "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
+          "label": "Quitar tiempo",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6405287643/modificar/omni/variation/dominio/stock-availability-default?item_id=MLA2423242741"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "MLA2423242741",
+     "type": "ITEM",
+     "status": "COMPLETED",
+     "score": 100,
+     "title": "Condiciones de venta",
+     "calculated_at": "2026-12-27T23:26:12Z",
+     "variables": [
+      {
+       "key": "UP_PRICE",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:26:12Z",
+       "title": "Optimizá el precio para que sea más competitivo",
+       "rules": [
+        {
+         "key": "UP_PRICE_PER_QUANTITY",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:26:12Z",
+         "wordings": {
+          "title": "Agregá precios mayoristas",
+          "label": "Agregar precios mayoristas",
+          "link": "https://www.mercadolibre.com.ar/syi/core/modify?taskId=prices_task&itemId=MLA2423242741"
          }
         }
        ]
@@ -5416,65 +5770,23 @@
   "performance": {
    "entity_type": "USER_PRODUCT",
    "entity_id": "MLAU6265058602",
-   "score": 53,
+   "score": 60,
    "level": "medium",
-   "calculated_at": "2026-12-28T23:04:58.885Z",
+   "calculated_at": "2026-12-25T11:19:02.732Z",
    "buckets": [
     {
      "key": "USER_PRODUCT",
      "type": "USER_PRODUCT",
-     "status": "PENDING",
-     "score": 89.28571,
+     "status": "COMPLETED",
+     "score": 100,
      "title": "Datos del producto",
-     "calculated_at": "2026-12-28T23:04:58Z",
+     "calculated_at": "2026-12-25T11:19:02Z",
      "variables": [
-      {
-       "key": "UP_TITLE",
-       "status": "COMPLETED",
-       "score": 100,
-       "calculated_at": "2026-12-28T23:04:58Z",
-       "title": "Mejorá el título o usá nuestra sugerencia para atraer a más compradores",
-       "rules": [
-        {
-         "key": "UP_TITLE_LENGTH_MIN",
-         "status": "COMPLETED",
-         "progress": 1,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:04:58Z",
-         "wordings": {
-          "title": "Sumá más detalles, el título debe tener al menos 3 palabras.",
-          "label": "Agregar detalles",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6265058602/modificar/omni/variation/dominio/title-default?item_id=MLA2368238333"
-         }
-        }
-       ]
-      },
-      {
-       "key": "UP_STOCK_DEPOSITO",
-       "status": "COMPLETED",
-       "score": 100,
-       "calculated_at": "2026-12-28T23:04:58Z",
-       "title": "Agregá más stock y evitá perder ventas",
-       "rules": [
-        {
-         "key": "UP_HAS_STOCK_DEPOSITO",
-         "status": "COMPLETED",
-         "progress": 1,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:04:58Z",
-         "wordings": {
-          "title": "Asegurate de que tu publicación tenga 2 o más unidades disponibles.",
-          "label": "Agregar stock",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6265058602/modificar/omni/variation/dominio/stock-sku-default?item_id=MLA2368238333"
-         }
-        }
-       ]
-      },
       {
        "key": "UP_GTIN",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:04:58Z",
+       "calculated_at": "2026-12-25T11:19:02Z",
        "title": "Indicá el código universal de tu producto para no perder exposición",
        "rules": [
         {
@@ -5482,7 +5794,7 @@
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:04:58Z",
+         "calculated_at": "2026-12-18T21:30:45Z",
          "wordings": {
           "title": "Asegurate de completar el código que pertenezca a este producto para estar más arriba en los resultados de búsqueda.",
           "label": "Completar código",
@@ -5492,52 +5804,10 @@
        ]
       },
       {
-       "key": "UP_PICTURES",
-       "status": "COMPLETED",
-       "score": 100,
-       "calculated_at": "2026-12-28T23:04:58Z",
-       "title": "Mejorá las fotos para tener más visitas",
-       "rules": [
-        {
-         "key": "UP_PICTURES_QUANTITY_MIN",
-         "status": "COMPLETED",
-         "progress": 1,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:04:58Z",
-         "wordings": {
-          "title": "Agregá más fotos para mostrar tu producto desde diferentes ángulos, subí 3 como mínimo.",
-          "label": "Agregar fotos",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6265058602/modificar/omni/variation/dominio/picture-uploader-default"
-         }
-        }
-       ]
-      },
-      {
-       "key": "UP_STOCK_AVAILABILITY_TIME",
-       "status": "COMPLETED",
-       "score": 100,
-       "calculated_at": "2026-12-28T23:04:58Z",
-       "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
-       "rules": [
-        {
-         "key": "UP_BEST_STOCK_AVAILABILITY_TIME",
-         "status": "COMPLETED",
-         "progress": 1,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:04:58Z",
-         "wordings": {
-          "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
-          "label": "Quitar tiempo",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6265058602/modificar/omni/variation/dominio/stock-availability-default?item_id=MLA2368238333"
-         }
-        }
-       ]
-      },
-      {
        "key": "UP_TECHNICAL_SPECIFICATIONS_MAIN",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:04:58Z",
+       "calculated_at": "2026-12-25T11:19:02Z",
        "title": "Corregí las características para recibir menos preguntas y devoluciones",
        "rules": [
         {
@@ -5545,7 +5815,7 @@
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:04:58Z",
+         "calculated_at": "2026-12-18T21:30:45Z",
          "wordings": {
           "title": "Completa las características principales.",
           "label": "Completar",
@@ -5555,22 +5825,85 @@
        ]
       },
       {
-       "key": "UP_SHORTS",
-       "status": "PENDING",
-       "score": 0,
-       "calculated_at": "2026-12-28T23:04:58Z",
-       "title": "Creá un video para no perder ventas",
+       "key": "UP_PICTURES",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-25T11:19:02Z",
+       "title": "Mejorá las fotos para tener más visitas",
        "rules": [
         {
-         "key": "UP_HAS_SHORTS",
-         "status": "PENDING",
-         "progress": 0,
+         "key": "UP_PICTURES_QUANTITY_MIN",
+         "status": "COMPLETED",
+         "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:04:58Z",
+         "calculated_at": "2026-12-18T21:30:45Z",
          "wordings": {
-          "title": "Los videos tienen que ser de hasta un minuto, en formato vertical y se van a publicar en todas tus variantes.",
-          "label": "Crear video",
-          "link": "https://www.mercadolibre.com.ar/video/creator/upload?user_product_id=MLAU6265058602&item_id=MLA2368238333&item_syi=MLA2368238333&origin=quality#origin=quality"
+          "title": "Agregá más fotos para mostrar tu producto desde diferentes ángulos, subí 3 como mínimo.",
+          "label": "Agregar fotos",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6265058602/modificar/omni/variation/dominio/picture-uploader-default"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_STOCK_DEPOSITO",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-25T11:19:02Z",
+       "title": "Agregá más stock y evitá perder ventas",
+       "rules": [
+        {
+         "key": "UP_HAS_STOCK_DEPOSITO",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-18T21:30:45Z",
+         "wordings": {
+          "title": "Asegurate de que tu publicación tenga 2 o más unidades disponibles.",
+          "label": "Agregar stock",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6265058602/modificar/omni/variation/dominio/stock-sku-default?item_id=MLA2368238333"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_STOCK_AVAILABILITY_TIME",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-25T11:19:02Z",
+       "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
+       "rules": [
+        {
+         "key": "UP_BEST_STOCK_AVAILABILITY_TIME",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-18T21:30:45Z",
+         "wordings": {
+          "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
+          "label": "Quitar tiempo",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6265058602/modificar/omni/variation/dominio/stock-availability-default?item_id=MLA2368238333"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_TITLE",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-25T11:19:02Z",
+       "title": "Mejorá el título o usá nuestra sugerencia para atraer a más compradores",
+       "rules": [
+        {
+         "key": "UP_TITLE_LENGTH_MIN",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-18T21:30:45Z",
+         "wordings": {
+          "title": "Sumá más detalles, el título debe tener al menos 3 palabras.",
+          "label": "Agregar detalles",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6265058602/modificar/omni/variation/dominio/title-default?item_id=MLA2368238333"
          }
         }
        ]
@@ -5583,13 +5916,13 @@
      "status": "PENDING",
      "score": 0,
      "title": "Condiciones de venta",
-     "calculated_at": "2026-12-28T23:04:58Z",
+     "calculated_at": "2026-12-25T11:19:02Z",
      "variables": [
       {
        "key": "UP_FREE_SHIPPING",
        "status": "PENDING",
        "score": 0,
-       "calculated_at": "2026-12-28T23:04:58Z",
+       "calculated_at": "2026-12-25T11:19:02Z",
        "title": "Ofrecé envío gratis para que tu publicación sea más competitiva",
        "rules": [
         {
@@ -5597,7 +5930,7 @@
          "status": "PENDING",
          "progress": 0,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:04:58Z",
+         "calculated_at": "2026-12-25T11:19:02Z",
          "wordings": {
           "title": "Ofrecé envío gratis para que tu publicación sea más competitiva",
           "label": "Ofrecer envío",
@@ -7893,23 +8226,44 @@
   "performance": {
    "entity_type": "USER_PRODUCT",
    "entity_id": "MLAU6407772417",
-   "score": 53,
-   "level": "medium",
-   "calculated_at": "2026-12-28T23:14:24.606Z",
+   "score": 49,
+   "level": "bad",
+   "calculated_at": "2026-12-26T16:37:18.024Z",
    "buckets": [
     {
      "key": "USER_PRODUCT",
      "type": "USER_PRODUCT",
      "status": "PENDING",
-     "score": 89.28572,
+     "score": 82.14285,
      "title": "Datos del producto",
-     "calculated_at": "2026-12-28T23:14:24Z",
+     "calculated_at": "2026-12-26T16:37:17Z",
      "variables": [
+      {
+       "key": "UP_STOCK_AVAILABILITY_TIME",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-26T16:37:17Z",
+       "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
+       "rules": [
+        {
+         "key": "UP_BEST_STOCK_AVAILABILITY_TIME",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-26T16:37:17Z",
+         "wordings": {
+          "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
+          "label": "Quitar tiempo",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6407772417/modificar/omni/variation/dominio/stock-availability-default?item_id=MLA4365241480"
+         }
+        }
+       ]
+      },
       {
        "key": "UP_TITLE",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:14:24Z",
+       "calculated_at": "2026-12-26T16:37:17Z",
        "title": "Mejorá el título o usá nuestra sugerencia para atraer a más compradores",
        "rules": [
         {
@@ -7917,7 +8271,7 @@
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:14:24Z",
+         "calculated_at": "2026-12-26T16:37:17Z",
          "wordings": {
           "title": "Sumá más detalles, el título debe tener al menos 3 palabras.",
           "label": "Agregar detalles",
@@ -7927,10 +8281,31 @@
        ]
       },
       {
+       "key": "UP_GTIN",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-26T16:37:17Z",
+       "title": "Indicá el código universal de tu producto para no perder exposición",
+       "rules": [
+        {
+         "key": "UP_HAS_GTIN",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-26T16:37:17Z",
+         "wordings": {
+          "title": "Asegurate de completar el código que pertenezca a este producto para estar más arriba en los resultados de búsqueda.",
+          "label": "Completar código",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6407772417/modificar/omni/variation/dominio/universal-code-default?item_id=MLA4365241480"
+         }
+        }
+       ]
+      },
+      {
        "key": "UP_SHORTS",
        "status": "PENDING",
        "score": 0,
-       "calculated_at": "2026-12-28T23:14:24Z",
+       "calculated_at": "2026-12-26T16:37:17Z",
        "title": "Creá un video para no perder ventas",
        "rules": [
         {
@@ -7938,7 +8313,7 @@
          "status": "PENDING",
          "progress": 0,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:14:24Z",
+         "calculated_at": "2026-12-26T16:37:17Z",
          "wordings": {
           "title": "Los videos tienen que ser de hasta un minuto, en formato vertical y se van a publicar en todas tus variantes.",
           "label": "Crear video",
@@ -7948,18 +8323,39 @@
        ]
       },
       {
-       "key": "UP_TECHNICAL_SPECIFICATIONS_MAIN",
+       "key": "UP_STOCK_DEPOSITO",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:14:24Z",
+       "calculated_at": "2026-12-26T16:37:17Z",
+       "title": "Agregá más stock y evitá perder ventas",
+       "rules": [
+        {
+         "key": "UP_HAS_STOCK_DEPOSITO",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-26T16:37:17Z",
+         "wordings": {
+          "title": "Asegurate de que tu publicación tenga 2 o más unidades disponibles.",
+          "label": "Agregar stock",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6407772417/modificar/omni/variation/dominio/stock-sku-default?item_id=MLA4365241480"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_TECHNICAL_SPECIFICATIONS_MAIN",
+       "status": "PENDING",
+       "score": 70,
+       "calculated_at": "2026-12-26T16:37:17Z",
        "title": "Corregí las características para recibir menos preguntas y devoluciones",
        "rules": [
         {
          "key": "UP_TS_MAIN_QUANTITY",
-         "status": "COMPLETED",
-         "progress": 1,
+         "status": "PENDING",
+         "progress": 0.7,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:14:24Z",
+         "calculated_at": "2026-12-26T16:37:17Z",
          "wordings": {
           "title": "Completa las características principales.",
           "label": "Completar",
@@ -7972,7 +8368,7 @@
        "key": "UP_PICTURES",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:14:24Z",
+       "calculated_at": "2026-12-26T16:37:17Z",
        "title": "Mejorá las fotos para tener más visitas",
        "rules": [
         {
@@ -7980,74 +8376,11 @@
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:14:24Z",
+         "calculated_at": "2026-12-26T16:37:17Z",
          "wordings": {
           "title": "Agregá más fotos para mostrar tu producto desde diferentes ángulos, subí 3 como mínimo.",
           "label": "Agregar fotos",
           "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6407772417/modificar/omni/variation/dominio/picture-uploader-default"
-         }
-        }
-       ]
-      },
-      {
-       "key": "UP_STOCK_DEPOSITO",
-       "status": "COMPLETED",
-       "score": 100,
-       "calculated_at": "2026-12-28T23:14:24Z",
-       "title": "Agregá más stock y evitá perder ventas",
-       "rules": [
-        {
-         "key": "UP_HAS_STOCK_DEPOSITO",
-         "status": "COMPLETED",
-         "progress": 1,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:14:24Z",
-         "wordings": {
-          "title": "Asegurate de que tu publicación tenga 2 o más unidades disponibles.",
-          "label": "Agregar stock",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6407772417/modificar/omni/variation/dominio/stock-sku-default?item_id=MLA4365241480"
-         }
-        }
-       ]
-      },
-      {
-       "key": "UP_STOCK_AVAILABILITY_TIME",
-       "status": "COMPLETED",
-       "score": 100,
-       "calculated_at": "2026-12-28T23:14:24Z",
-       "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
-       "rules": [
-        {
-         "key": "UP_BEST_STOCK_AVAILABILITY_TIME",
-         "status": "COMPLETED",
-         "progress": 1,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:14:24Z",
-         "wordings": {
-          "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
-          "label": "Quitar tiempo",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6407772417/modificar/omni/variation/dominio/stock-availability-default?item_id=MLA4365241480"
-         }
-        }
-       ]
-      },
-      {
-       "key": "UP_GTIN",
-       "status": "COMPLETED",
-       "score": 100,
-       "calculated_at": "2026-12-28T23:14:24Z",
-       "title": "Indicá el código universal de tu producto para no perder exposición",
-       "rules": [
-        {
-         "key": "UP_HAS_GTIN",
-         "status": "COMPLETED",
-         "progress": 1,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:14:24Z",
-         "wordings": {
-          "title": "Asegurate de completar el código que pertenezca a este producto para estar más arriba en los resultados de búsqueda.",
-          "label": "Completar código",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6407772417/modificar/omni/variation/dominio/universal-code-default?item_id=MLA4365241480"
          }
         }
        ]
@@ -8060,13 +8393,13 @@
      "status": "PENDING",
      "score": 0,
      "title": "Condiciones de venta",
-     "calculated_at": "2026-12-28T23:14:24Z",
+     "calculated_at": "2026-12-26T16:37:17Z",
      "variables": [
       {
        "key": "UP_FREE_SHIPPING",
        "status": "PENDING",
        "score": 0,
-       "calculated_at": "2026-12-28T23:14:24Z",
+       "calculated_at": "2026-12-26T16:37:17Z",
        "title": "Ofrecé envío gratis para que tu publicación sea más competitiva",
        "rules": [
         {
@@ -8074,7 +8407,7 @@
          "status": "PENDING",
          "progress": 0,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:14:24Z",
+         "calculated_at": "2026-12-26T16:37:17Z",
          "wordings": {
           "title": "Ofrecé envío gratis para que tu publicación sea más competitiva",
           "label": "Ofrecer envío",
@@ -8086,7 +8419,7 @@
      ]
     }
    ],
-   "level_wording": "Estándar"
+   "level_wording": "Básica"
   }
  },
  {
@@ -8299,86 +8632,23 @@
   "performance": {
    "entity_type": "USER_PRODUCT",
    "entity_id": "MLAU6476709920",
-   "score": 53,
-   "level": "medium",
-   "calculated_at": "2026-12-28T23:14:34.287Z",
+   "score": 49,
+   "level": "bad",
+   "calculated_at": "2026-12-24T07:49:08.102Z",
    "buckets": [
     {
      "key": "USER_PRODUCT",
      "type": "USER_PRODUCT",
      "status": "PENDING",
-     "score": 89.28572,
+     "score": 82.14287,
      "title": "Datos del producto",
-     "calculated_at": "2026-12-28T23:14:33Z",
+     "calculated_at": "2026-12-24T07:49:07Z",
      "variables": [
-      {
-       "key": "UP_TITLE",
-       "status": "COMPLETED",
-       "score": 100,
-       "calculated_at": "2026-12-28T23:14:33Z",
-       "title": "Mejorá el título o usá nuestra sugerencia para atraer a más compradores",
-       "rules": [
-        {
-         "key": "UP_TITLE_LENGTH_MIN",
-         "status": "COMPLETED",
-         "progress": 1,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:14:33Z",
-         "wordings": {
-          "title": "Sumá más detalles, el título debe tener al menos 3 palabras.",
-          "label": "Agregar detalles",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6476709920/modificar/omni/variation/dominio/title-default?item_id=MLA4365288594"
-         }
-        }
-       ]
-      },
-      {
-       "key": "UP_SHORTS",
-       "status": "PENDING",
-       "score": 0,
-       "calculated_at": "2026-12-28T23:14:33Z",
-       "title": "Creá un video para no perder ventas",
-       "rules": [
-        {
-         "key": "UP_HAS_SHORTS",
-         "status": "PENDING",
-         "progress": 0,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:14:33Z",
-         "wordings": {
-          "title": "Los videos tienen que ser de hasta un minuto, en formato vertical y se van a publicar en todas tus variantes.",
-          "label": "Crear video",
-          "link": "https://www.mercadolibre.com.ar/video/creator/upload?user_product_id=MLAU6476709920&item_id=MLA4365288594&item_syi=MLA4365288594&origin=quality#origin=quality"
-         }
-        }
-       ]
-      },
-      {
-       "key": "UP_TECHNICAL_SPECIFICATIONS_MAIN",
-       "status": "COMPLETED",
-       "score": 100,
-       "calculated_at": "2026-12-28T23:14:33Z",
-       "title": "Corregí las características para recibir menos preguntas y devoluciones",
-       "rules": [
-        {
-         "key": "UP_TS_MAIN_QUANTITY",
-         "status": "COMPLETED",
-         "progress": 1,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:14:33Z",
-         "wordings": {
-          "title": "Completa las características principales.",
-          "label": "Completar",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6476709920/modificar/omni/variation/dominio/techspecs-primary?item_id=MLA4365288594"
-         }
-        }
-       ]
-      },
       {
        "key": "UP_PICTURES",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:14:33Z",
+       "calculated_at": "2026-12-24T07:49:07Z",
        "title": "Mejorá las fotos para tener más visitas",
        "rules": [
         {
@@ -8386,7 +8656,7 @@
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:14:33Z",
+         "calculated_at": "2026-12-24T07:49:07Z",
          "wordings": {
           "title": "Agregá más fotos para mostrar tu producto desde diferentes ángulos, subí 3 como mínimo.",
           "label": "Agregar fotos",
@@ -8396,22 +8666,22 @@
        ]
       },
       {
-       "key": "UP_STOCK_DEPOSITO",
+       "key": "UP_TITLE",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:14:33Z",
-       "title": "Agregá más stock y evitá perder ventas",
+       "calculated_at": "2026-12-24T07:49:07Z",
+       "title": "Mejorá el título o usá nuestra sugerencia para atraer a más compradores",
        "rules": [
         {
-         "key": "UP_HAS_STOCK_DEPOSITO",
+         "key": "UP_TITLE_LENGTH_MIN",
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:14:33Z",
+         "calculated_at": "2026-12-24T07:49:07Z",
          "wordings": {
-          "title": "Asegurate de que tu publicación tenga 2 o más unidades disponibles.",
-          "label": "Agregar stock",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6476709920/modificar/omni/variation/dominio/stock-sku-default?item_id=MLA4365288594"
+          "title": "Sumá más detalles, el título debe tener al menos 3 palabras.",
+          "label": "Agregar detalles",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6476709920/modificar/omni/variation/dominio/title-default?item_id=MLA4365288594"
          }
         }
        ]
@@ -8420,7 +8690,7 @@
        "key": "UP_STOCK_AVAILABILITY_TIME",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:14:33Z",
+       "calculated_at": "2026-12-24T07:49:07Z",
        "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
        "rules": [
         {
@@ -8428,7 +8698,7 @@
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:14:33Z",
+         "calculated_at": "2026-12-24T07:49:07Z",
          "wordings": {
           "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
           "label": "Quitar tiempo",
@@ -8438,10 +8708,31 @@
        ]
       },
       {
+       "key": "UP_TECHNICAL_SPECIFICATIONS_MAIN",
+       "status": "PENDING",
+       "score": 70,
+       "calculated_at": "2026-12-24T07:49:07Z",
+       "title": "Corregí las características para recibir menos preguntas y devoluciones",
+       "rules": [
+        {
+         "key": "UP_TS_MAIN_QUANTITY",
+         "status": "PENDING",
+         "progress": 0.7,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-24T07:49:07Z",
+         "wordings": {
+          "title": "Completa las características principales.",
+          "label": "Completar",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6476709920/modificar/omni/variation/dominio/techspecs-primary?item_id=MLA4365288594"
+         }
+        }
+       ]
+      },
+      {
        "key": "UP_GTIN",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:14:33Z",
+       "calculated_at": "2026-12-24T07:49:07Z",
        "title": "Indicá el código universal de tu producto para no perder exposición",
        "rules": [
         {
@@ -8449,11 +8740,53 @@
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:14:33Z",
+         "calculated_at": "2026-12-24T07:49:07Z",
          "wordings": {
           "title": "Asegurate de completar el código que pertenezca a este producto para estar más arriba en los resultados de búsqueda.",
           "label": "Completar código",
           "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6476709920/modificar/omni/variation/dominio/universal-code-default?item_id=MLA4365288594"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_SHORTS",
+       "status": "PENDING",
+       "score": 0,
+       "calculated_at": "2026-12-24T07:49:07Z",
+       "title": "Creá un video para no perder ventas",
+       "rules": [
+        {
+         "key": "UP_HAS_SHORTS",
+         "status": "PENDING",
+         "progress": 0,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-24T07:49:07Z",
+         "wordings": {
+          "title": "Los videos tienen que ser de hasta un minuto, en formato vertical y se van a publicar en todas tus variantes.",
+          "label": "Crear video",
+          "link": "https://www.mercadolibre.com.ar/video/creator/upload?user_product_id=MLAU6476709920&item_id=MLA4365288594&item_syi=MLA4365288594&origin=quality#origin=quality"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_STOCK_DEPOSITO",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-24T07:49:07Z",
+       "title": "Agregá más stock y evitá perder ventas",
+       "rules": [
+        {
+         "key": "UP_HAS_STOCK_DEPOSITO",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-24T07:49:07Z",
+         "wordings": {
+          "title": "Asegurate de que tu publicación tenga 2 o más unidades disponibles.",
+          "label": "Agregar stock",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6476709920/modificar/omni/variation/dominio/stock-sku-default?item_id=MLA4365288594"
          }
         }
        ]
@@ -8466,13 +8799,13 @@
      "status": "PENDING",
      "score": 0,
      "title": "Condiciones de venta",
-     "calculated_at": "2026-12-28T23:14:33Z",
+     "calculated_at": "2026-12-24T07:49:07Z",
      "variables": [
       {
        "key": "UP_FREE_SHIPPING",
        "status": "PENDING",
        "score": 0,
-       "calculated_at": "2026-12-28T23:14:33Z",
+       "calculated_at": "2026-12-24T07:49:07Z",
        "title": "Ofrecé envío gratis para que tu publicación sea más competitiva",
        "rules": [
         {
@@ -8480,7 +8813,7 @@
          "status": "PENDING",
          "progress": 0,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:14:33Z",
+         "calculated_at": "2026-12-24T07:49:07Z",
          "wordings": {
           "title": "Ofrecé envío gratis para que tu publicación sea más competitiva",
           "label": "Ofrecer envío",
@@ -8492,7 +8825,7 @@
      ]
     }
    ],
-   "level_wording": "Estándar"
+   "level_wording": "Básica"
   }
  },
  {
@@ -9855,29 +10188,50 @@
   }
  },
  {
-  "producto": "marcador-de-gorra-con-contador",
+  "producto": "contador-de-golpes-de-bolsillo",
   "pack": "x1",
-  "item_id": "MLA2424600993",
+  "item_id": "MLA2424665503",
   "performance": {
    "entity_type": "USER_PRODUCT",
-   "entity_id": "MLAU6477113388",
-   "score": 80,
+   "entity_id": "MLAU6409057677",
+   "score": 93,
    "level": "good",
-   "calculated_at": "2026-12-28T23:07:25.59Z",
+   "calculated_at": "2026-12-27T23:20:10.583Z",
    "buckets": [
     {
      "key": "USER_PRODUCT",
      "type": "USER_PRODUCT",
      "status": "PENDING",
-     "score": 89.28571,
+     "score": 89.28572,
      "title": "Datos del producto",
-     "calculated_at": "2026-12-28T23:07:25Z",
+     "calculated_at": "2026-12-27T23:20:10Z",
      "variables": [
+      {
+       "key": "UP_STOCK_AVAILABILITY_TIME",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:20:10Z",
+       "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
+       "rules": [
+        {
+         "key": "UP_BEST_STOCK_AVAILABILITY_TIME",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:20:10Z",
+         "wordings": {
+          "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
+          "label": "Quitar tiempo",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6409057677/modificar/omni/variation/dominio/stock-availability-default?item_id=MLA2424665503"
+         }
+        }
+       ]
+      },
       {
        "key": "UP_TITLE",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:07:25Z",
+       "calculated_at": "2026-12-27T23:20:10Z",
        "title": "Mejorá el título o usá nuestra sugerencia para atraer a más compradores",
        "rules": [
         {
@@ -9885,7 +10239,189 @@
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:07:25Z",
+         "calculated_at": "2026-12-27T23:20:10Z",
+         "wordings": {
+          "title": "Sumá más detalles, el título debe tener al menos 3 palabras.",
+          "label": "Agregar detalles",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6409057677/modificar/omni/variation/dominio/title-default?item_id=MLA2424665503"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_TECHNICAL_SPECIFICATIONS_MAIN",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:20:10Z",
+       "title": "Corregí las características para recibir menos preguntas y devoluciones",
+       "rules": [
+        {
+         "key": "UP_TS_MAIN_QUANTITY",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:20:10Z",
+         "wordings": {
+          "title": "Completa las características principales.",
+          "label": "Completar",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6409057677/modificar/omni/variation/dominio/techspecs-primary?item_id=MLA2424665503"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_GTIN",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:20:10Z",
+       "title": "Indicá el código universal de tu producto para no perder exposición",
+       "rules": [
+        {
+         "key": "UP_HAS_GTIN",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:20:10Z",
+         "wordings": {
+          "title": "Asegurate de completar el código que pertenezca a este producto para estar más arriba en los resultados de búsqueda.",
+          "label": "Completar código",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6409057677/modificar/omni/variation/dominio/universal-code-default?item_id=MLA2424665503"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_STOCK_DEPOSITO",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:20:10Z",
+       "title": "Agregá más stock y evitá perder ventas",
+       "rules": [
+        {
+         "key": "UP_HAS_STOCK_DEPOSITO",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:20:10Z",
+         "wordings": {
+          "title": "Asegurate de que tu publicación tenga 2 o más unidades disponibles.",
+          "label": "Agregar stock",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6409057677/modificar/omni/variation/dominio/stock-sku-default?item_id=MLA2424665503"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_SHORTS",
+       "status": "PENDING",
+       "score": 0,
+       "calculated_at": "2026-12-27T23:20:10Z",
+       "title": "Creá un video para no perder ventas",
+       "rules": [
+        {
+         "key": "UP_HAS_SHORTS",
+         "status": "PENDING",
+         "progress": 0,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:20:10Z",
+         "wordings": {
+          "title": "Los videos tienen que ser de hasta un minuto, en formato vertical y se van a publicar en todas tus variantes.",
+          "label": "Crear video",
+          "link": "https://www.mercadolibre.com.ar/video/creator/upload?user_product_id=MLAU6409057677&item_id=MLA2424665503&item_syi=MLA2424665503&origin=quality#origin=quality"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_PICTURES",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:20:10Z",
+       "title": "Mejorá las fotos para tener más visitas",
+       "rules": [
+        {
+         "key": "UP_PICTURES_QUANTITY_MIN",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:20:10Z",
+         "wordings": {
+          "title": "Agregá más fotos para mostrar tu producto desde diferentes ángulos, subí 3 como mínimo.",
+          "label": "Agregar fotos",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6409057677/modificar/omni/variation/dominio/picture-uploader-default"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "MLA2424665503",
+     "type": "ITEM",
+     "status": "COMPLETED",
+     "score": 100,
+     "title": "Condiciones de venta",
+     "calculated_at": "2026-12-27T23:20:10Z",
+     "variables": [
+      {
+       "key": "UP_PRICE",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:20:10Z",
+       "title": "Optimizá el precio para que sea más competitivo",
+       "rules": [
+        {
+         "key": "UP_PRICE_PER_QUANTITY",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:20:10Z",
+         "wordings": {
+          "title": "Agregá precios mayoristas",
+          "label": "Agregar precios mayoristas",
+          "link": "https://www.mercadolibre.com.ar/syi/core/modify?taskId=prices_task&itemId=MLA2424665503"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "level_wording": "Profesional"
+  }
+ },
+ {
+  "producto": "marcador-de-gorra-con-contador",
+  "pack": "x1",
+  "item_id": "MLA2424600993",
+  "performance": {
+   "entity_type": "USER_PRODUCT",
+   "entity_id": "MLAU6477113388",
+   "score": 93,
+   "level": "good",
+   "calculated_at": "2026-12-27T23:21:27.519Z",
+   "buckets": [
+    {
+     "key": "USER_PRODUCT",
+     "type": "USER_PRODUCT",
+     "status": "PENDING",
+     "score": 89.28572,
+     "title": "Datos del producto",
+     "calculated_at": "2026-12-27T23:21:27Z",
+     "variables": [
+      {
+       "key": "UP_TITLE",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:21:27Z",
+       "title": "Mejorá el título o usá nuestra sugerencia para atraer a más compradores",
+       "rules": [
+        {
+         "key": "UP_TITLE_LENGTH_MIN",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:21:27Z",
          "wordings": {
           "title": "Sumá más detalles, el título debe tener al menos 3 palabras.",
           "label": "Agregar detalles",
@@ -9895,52 +10431,10 @@
        ]
       },
       {
-       "key": "UP_STOCK_DEPOSITO",
-       "status": "COMPLETED",
-       "score": 100,
-       "calculated_at": "2026-12-28T23:07:25Z",
-       "title": "Agregá más stock y evitá perder ventas",
-       "rules": [
-        {
-         "key": "UP_HAS_STOCK_DEPOSITO",
-         "status": "COMPLETED",
-         "progress": 1,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:07:25Z",
-         "wordings": {
-          "title": "Asegurate de que tu publicación tenga 2 o más unidades disponibles.",
-          "label": "Agregar stock",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6477113388/modificar/omni/variation/dominio/stock-sku-default?item_id=MLA2424600993"
-         }
-        }
-       ]
-      },
-      {
-       "key": "UP_GTIN",
-       "status": "COMPLETED",
-       "score": 100,
-       "calculated_at": "2026-12-28T23:07:25Z",
-       "title": "Indicá el código universal de tu producto para no perder exposición",
-       "rules": [
-        {
-         "key": "UP_HAS_GTIN",
-         "status": "COMPLETED",
-         "progress": 1,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:07:25Z",
-         "wordings": {
-          "title": "Asegurate de completar el código que pertenezca a este producto para estar más arriba en los resultados de búsqueda.",
-          "label": "Completar código",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6477113388/modificar/omni/variation/dominio/universal-code-default?item_id=MLA2424600993"
-         }
-        }
-       ]
-      },
-      {
        "key": "UP_PICTURES",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:07:25Z",
+       "calculated_at": "2026-12-27T23:21:27Z",
        "title": "Mejorá las fotos para tener más visitas",
        "rules": [
         {
@@ -9948,7 +10442,7 @@
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:07:25Z",
+         "calculated_at": "2026-12-27T23:21:27Z",
          "wordings": {
           "title": "Agregá más fotos para mostrar tu producto desde diferentes ángulos, subí 3 como mínimo.",
           "label": "Agregar fotos",
@@ -9958,22 +10452,22 @@
        ]
       },
       {
-       "key": "UP_STOCK_AVAILABILITY_TIME",
+       "key": "UP_GTIN",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:07:25Z",
-       "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
+       "calculated_at": "2026-12-27T23:21:27Z",
+       "title": "Indicá el código universal de tu producto para no perder exposición",
        "rules": [
         {
-         "key": "UP_BEST_STOCK_AVAILABILITY_TIME",
+         "key": "UP_HAS_GTIN",
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:07:25Z",
+         "calculated_at": "2026-12-27T23:21:27Z",
          "wordings": {
-          "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
-          "label": "Quitar tiempo",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6477113388/modificar/omni/variation/dominio/stock-availability-default?item_id=MLA2424600993"
+          "title": "Asegurate de completar el código que pertenezca a este producto para estar más arriba en los resultados de búsqueda.",
+          "label": "Completar código",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6477113388/modificar/omni/variation/dominio/universal-code-default?item_id=MLA2424600993"
          }
         }
        ]
@@ -9982,7 +10476,7 @@
        "key": "UP_TECHNICAL_SPECIFICATIONS_MAIN",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:07:25Z",
+       "calculated_at": "2026-12-27T23:21:27Z",
        "title": "Corregí las características para recibir menos preguntas y devoluciones",
        "rules": [
         {
@@ -9990,7 +10484,7 @@
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:07:25Z",
+         "calculated_at": "2026-12-27T23:21:27Z",
          "wordings": {
           "title": "Completa las características principales.",
           "label": "Completar",
@@ -10000,10 +10494,52 @@
        ]
       },
       {
+       "key": "UP_STOCK_AVAILABILITY_TIME",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:21:27Z",
+       "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
+       "rules": [
+        {
+         "key": "UP_BEST_STOCK_AVAILABILITY_TIME",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:21:27Z",
+         "wordings": {
+          "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
+          "label": "Quitar tiempo",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6477113388/modificar/omni/variation/dominio/stock-availability-default?item_id=MLA2424600993"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_STOCK_DEPOSITO",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:21:27Z",
+       "title": "Agregá más stock y evitá perder ventas",
+       "rules": [
+        {
+         "key": "UP_HAS_STOCK_DEPOSITO",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:21:27Z",
+         "wordings": {
+          "title": "Asegurate de que tu publicación tenga 2 o más unidades disponibles.",
+          "label": "Agregar stock",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6477113388/modificar/omni/variation/dominio/stock-sku-default?item_id=MLA2424600993"
+         }
+        }
+       ]
+      },
+      {
        "key": "UP_SHORTS",
        "status": "PENDING",
        "score": 0,
-       "calculated_at": "2026-12-28T23:07:25Z",
+       "calculated_at": "2026-12-27T23:21:27Z",
        "title": "Creá un video para no perder ventas",
        "rules": [
         {
@@ -10011,7 +10547,7 @@
          "status": "PENDING",
          "progress": 0,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:07:25Z",
+         "calculated_at": "2026-12-27T23:21:27Z",
          "wordings": {
           "title": "Los videos tienen que ser de hasta un minuto, en formato vertical y se van a publicar en todas tus variantes.",
           "label": "Crear video",
@@ -10025,16 +10561,16 @@
     {
      "key": "MLA2424600993",
      "type": "ITEM",
-     "status": "PENDING",
-     "score": 67.44186,
+     "status": "COMPLETED",
+     "score": 100,
      "title": "Condiciones de venta",
-     "calculated_at": "2026-12-28T23:07:25Z",
+     "calculated_at": "2026-12-27T23:21:27Z",
      "variables": [
       {
        "key": "UP_PRICE",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:07:25Z",
+       "calculated_at": "2026-12-27T23:21:27Z",
        "title": "Optimizá el precio para que sea más competitivo",
        "rules": [
         {
@@ -10042,32 +10578,11 @@
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:07:25Z",
+         "calculated_at": "2026-12-27T23:21:27Z",
          "wordings": {
           "title": "Agregá precios mayoristas",
           "label": "Agregar precios mayoristas",
           "link": "https://www.mercadolibre.com.ar/syi/core/modify?taskId=prices_task&itemId=MLA2424600993"
-         }
-        }
-       ]
-      },
-      {
-       "key": "UP_FREE_SHIPPING",
-       "status": "PENDING",
-       "score": 0,
-       "calculated_at": "2026-12-28T23:07:25Z",
-       "title": "Ofrecé envío gratis para que tu publicación sea más competitiva",
-       "rules": [
-        {
-         "key": "UP_HAS_FREE_SHIPPING",
-         "status": "PENDING",
-         "progress": 0,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:07:25Z",
-         "wordings": {
-          "title": "Ofrecé envío gratis para que tu publicación sea más competitiva",
-          "label": "Ofrecer envío",
-          "link": "https://www.mercadolibre.com.ar/syi/core/modify?taskId=shipping_task&itemId=MLA2424600993"
          }
         }
        ]
@@ -12522,44 +13037,23 @@
   "performance": {
    "entity_type": "USER_PRODUCT",
    "entity_id": "MLAU6477492248",
-   "score": 78,
+   "score": 93,
    "level": "good",
-   "calculated_at": "2026-12-28T23:12:14.722Z",
+   "calculated_at": "2026-12-27T23:21:53.75Z",
    "buckets": [
     {
      "key": "USER_PRODUCT",
      "type": "USER_PRODUCT",
      "status": "PENDING",
-     "score": 89.655174,
+     "score": 89.28572,
      "title": "Datos del producto",
-     "calculated_at": "2026-12-28T23:12:14Z",
+     "calculated_at": "2026-12-27T23:21:53Z",
      "variables": [
-      {
-       "key": "UP_STOCK_AVAILABILITY_TIME",
-       "status": "COMPLETED",
-       "score": 100,
-       "calculated_at": "2026-12-28T23:12:14Z",
-       "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
-       "rules": [
-        {
-         "key": "UP_BEST_STOCK_AVAILABILITY_TIME",
-         "status": "COMPLETED",
-         "progress": 1,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:12:14Z",
-         "wordings": {
-          "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
-          "label": "Quitar tiempo",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6477492248/modificar/omni/variation/dominio/stock-availability-default?item_id=MLA2424681361"
-         }
-        }
-       ]
-      },
       {
        "key": "UP_PICTURES",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:12:14Z",
+       "calculated_at": "2026-12-27T23:21:53Z",
        "title": "Mejorá las fotos para tener más visitas",
        "rules": [
         {
@@ -12567,7 +13061,7 @@
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:12:14Z",
+         "calculated_at": "2026-12-27T23:21:53Z",
          "wordings": {
           "title": "Agregá más fotos para mostrar tu producto desde diferentes ángulos, subí 3 como mínimo.",
           "label": "Agregar fotos",
@@ -12580,7 +13074,7 @@
        "key": "UP_TECHNICAL_SPECIFICATIONS_MAIN",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:12:14Z",
+       "calculated_at": "2026-12-27T23:21:53Z",
        "title": "Corregí las características para recibir menos preguntas y devoluciones",
        "rules": [
         {
@@ -12588,7 +13082,7 @@
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:12:14Z",
+         "calculated_at": "2026-12-27T23:21:53Z",
          "wordings": {
           "title": "Completa las características principales.",
           "label": "Completar",
@@ -12598,10 +13092,52 @@
        ]
       },
       {
+       "key": "UP_STOCK_DEPOSITO",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:21:53Z",
+       "title": "Agregá más stock y evitá perder ventas",
+       "rules": [
+        {
+         "key": "UP_HAS_STOCK_DEPOSITO",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:21:53Z",
+         "wordings": {
+          "title": "Asegurate de que tu publicación tenga 2 o más unidades disponibles.",
+          "label": "Agregar stock",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6477492248/modificar/omni/variation/dominio/stock-sku-default?item_id=MLA2424681361"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_STOCK_AVAILABILITY_TIME",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:21:53Z",
+       "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
+       "rules": [
+        {
+         "key": "UP_BEST_STOCK_AVAILABILITY_TIME",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:21:53Z",
+         "wordings": {
+          "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
+          "label": "Quitar tiempo",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6477492248/modificar/omni/variation/dominio/stock-availability-default?item_id=MLA2424681361"
+         }
+        }
+       ]
+      },
+      {
        "key": "UP_SHORTS",
        "status": "PENDING",
        "score": 0,
-       "calculated_at": "2026-12-28T23:12:14Z",
+       "calculated_at": "2026-12-27T23:21:53Z",
        "title": "Creá un video para no perder ventas",
        "rules": [
         {
@@ -12609,7 +13145,7 @@
          "status": "PENDING",
          "progress": 0,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:12:14Z",
+         "calculated_at": "2026-12-27T23:21:53Z",
          "wordings": {
           "title": "Los videos tienen que ser de hasta un minuto, en formato vertical y se van a publicar en todas tus variantes.",
           "label": "Crear video",
@@ -12619,31 +13155,10 @@
        ]
       },
       {
-       "key": "UP_GTIN",
-       "status": "COMPLETED",
-       "score": 100,
-       "calculated_at": "2026-12-28T23:12:14Z",
-       "title": "Indicá el código universal de tu producto para no perder exposición",
-       "rules": [
-        {
-         "key": "UP_HAS_GTIN",
-         "status": "COMPLETED",
-         "progress": 1,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:12:14Z",
-         "wordings": {
-          "title": "Asegurate de completar el código que pertenezca a este producto para estar más arriba en los resultados de búsqueda.",
-          "label": "Completar código",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6477492248/modificar/omni/variation/dominio/universal-code-default?item_id=MLA2424681361"
-         }
-        }
-       ]
-      },
-      {
        "key": "UP_TITLE",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:12:14Z",
+       "calculated_at": "2026-12-27T23:21:53Z",
        "title": "Mejorá el título o usá nuestra sugerencia para atraer a más compradores",
        "rules": [
         {
@@ -12651,7 +13166,7 @@
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:12:14Z",
+         "calculated_at": "2026-12-27T23:21:53Z",
          "wordings": {
           "title": "Sumá más detalles, el título debe tener al menos 3 palabras.",
           "label": "Agregar detalles",
@@ -12661,22 +13176,22 @@
        ]
       },
       {
-       "key": "UP_STOCK_DEPOSITO",
+       "key": "UP_GTIN",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:12:14Z",
-       "title": "Agregá más stock y evitá perder ventas",
+       "calculated_at": "2026-12-27T23:21:53Z",
+       "title": "Indicá el código universal de tu producto para no perder exposición",
        "rules": [
         {
-         "key": "UP_HAS_STOCK_DEPOSITO",
+         "key": "UP_HAS_GTIN",
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:12:14Z",
+         "calculated_at": "2026-12-27T23:21:53Z",
          "wordings": {
-          "title": "Asegurate de que tu publicación tenga 2 o más unidades disponibles.",
-          "label": "Agregar stock",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6477492248/modificar/omni/variation/dominio/stock-sku-default?item_id=MLA2424681361"
+          "title": "Asegurate de completar el código que pertenezca a este producto para estar más arriba en los resultados de búsqueda.",
+          "label": "Completar código",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6477492248/modificar/omni/variation/dominio/universal-code-default?item_id=MLA2424681361"
          }
         }
        ]
@@ -12686,16 +13201,16 @@
     {
      "key": "MLA2424681361",
      "type": "ITEM",
-     "status": "PENDING",
-     "score": 62.5,
+     "status": "COMPLETED",
+     "score": 100,
      "title": "Condiciones de venta",
-     "calculated_at": "2026-12-28T23:12:14Z",
+     "calculated_at": "2026-12-27T23:21:53Z",
      "variables": [
       {
        "key": "UP_PRICE",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:12:14Z",
+       "calculated_at": "2026-12-27T23:21:53Z",
        "title": "Optimizá el precio para que sea más competitivo",
        "rules": [
         {
@@ -12703,32 +13218,11 @@
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:12:14Z",
+         "calculated_at": "2026-12-27T23:21:53Z",
          "wordings": {
           "title": "Agregá precios mayoristas",
           "label": "Agregar precios mayoristas",
           "link": "https://www.mercadolibre.com.ar/syi/core/modify?taskId=prices_task&itemId=MLA2424681361"
-         }
-        }
-       ]
-      },
-      {
-       "key": "UP_FREE_SHIPPING",
-       "status": "PENDING",
-       "score": 0,
-       "calculated_at": "2026-12-28T23:12:14Z",
-       "title": "Ofrecé envío gratis para que tu publicación sea más competitiva",
-       "rules": [
-        {
-         "key": "UP_HAS_FREE_SHIPPING",
-         "status": "PENDING",
-         "progress": 0,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:12:14Z",
-         "wordings": {
-          "title": "Ofrecé envío gratis para que tu publicación sea más competitiva",
-          "label": "Ofrecer envío",
-          "link": "https://www.mercadolibre.com.ar/syi/core/modify?taskId=shipping_task&itemId=MLA2424681361"
          }
         }
        ]
@@ -12943,6 +13437,412 @@
   }
  },
  {
+  "producto": "varillas-de-alineacion-desmontables",
+  "pack": "x1",
+  "item_id": "MLA2424694885",
+  "performance": {
+   "entity_type": "USER_PRODUCT",
+   "entity_id": "MLAU6477574554",
+   "score": 93,
+   "level": "good",
+   "calculated_at": "2026-12-27T23:31:47.278Z",
+   "buckets": [
+    {
+     "key": "USER_PRODUCT",
+     "type": "USER_PRODUCT",
+     "status": "PENDING",
+     "score": 89.28571,
+     "title": "Datos del producto",
+     "calculated_at": "2026-12-27T23:31:46Z",
+     "variables": [
+      {
+       "key": "UP_STOCK_AVAILABILITY_TIME",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:31:46Z",
+       "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
+       "rules": [
+        {
+         "key": "UP_BEST_STOCK_AVAILABILITY_TIME",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:31:46Z",
+         "wordings": {
+          "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
+          "label": "Quitar tiempo",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6477574554/modificar/omni/variation/dominio/stock-availability-default?item_id=MLA2424694885"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_TITLE",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:31:46Z",
+       "title": "Mejorá el título o usá nuestra sugerencia para atraer a más compradores",
+       "rules": [
+        {
+         "key": "UP_TITLE_LENGTH_MIN",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:31:46Z",
+         "wordings": {
+          "title": "Sumá más detalles, el título debe tener al menos 3 palabras.",
+          "label": "Agregar detalles",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6477574554/modificar/omni/variation/dominio/title-default?item_id=MLA2424694885"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_GTIN",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:31:47Z",
+       "title": "Indicá el código universal de tu producto para no perder exposición",
+       "rules": [
+        {
+         "key": "UP_HAS_GTIN",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:31:47Z",
+         "wordings": {
+          "title": "Asegurate de completar el código que pertenezca a este producto para estar más arriba en los resultados de búsqueda.",
+          "label": "Completar código",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6477574554/modificar/omni/variation/dominio/universal-code-default?item_id=MLA2424694885"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_SHORTS",
+       "status": "PENDING",
+       "score": 0,
+       "calculated_at": "2026-12-27T23:31:47Z",
+       "title": "Creá un video para no perder ventas",
+       "rules": [
+        {
+         "key": "UP_HAS_SHORTS",
+         "status": "PENDING",
+         "progress": 0,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:31:47Z",
+         "wordings": {
+          "title": "Los videos tienen que ser de hasta un minuto, en formato vertical y se van a publicar en todas tus variantes.",
+          "label": "Crear video",
+          "link": "https://www.mercadolibre.com.ar/video/creator/upload?user_product_id=MLAU6477574554&item_id=MLA2424694885&item_syi=MLA2424694885&origin=quality#origin=quality"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_STOCK_DEPOSITO",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:31:47Z",
+       "title": "Agregá más stock y evitá perder ventas",
+       "rules": [
+        {
+         "key": "UP_HAS_STOCK_DEPOSITO",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:31:47Z",
+         "wordings": {
+          "title": "Asegurate de que tu publicación tenga 2 o más unidades disponibles.",
+          "label": "Agregar stock",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6477574554/modificar/omni/variation/dominio/stock-sku-default?item_id=MLA2424694885"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_TECHNICAL_SPECIFICATIONS_MAIN",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:31:47Z",
+       "title": "Corregí las características para recibir menos preguntas y devoluciones",
+       "rules": [
+        {
+         "key": "UP_TS_MAIN_QUANTITY",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:31:47Z",
+         "wordings": {
+          "title": "Completa las características principales.",
+          "label": "Completar",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6477574554/modificar/omni/variation/dominio/techspecs-primary?item_id=MLA2424694885"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_PICTURES",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:31:47Z",
+       "title": "Mejorá las fotos para tener más visitas",
+       "rules": [
+        {
+         "key": "UP_PICTURES_QUANTITY_MIN",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:31:47Z",
+         "wordings": {
+          "title": "Agregá más fotos para mostrar tu producto desde diferentes ángulos, subí 3 como mínimo.",
+          "label": "Agregar fotos",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6477574554/modificar/omni/variation/dominio/picture-uploader-default"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "MLA2424694885",
+     "type": "ITEM",
+     "status": "COMPLETED",
+     "score": 100,
+     "title": "Condiciones de venta",
+     "calculated_at": "2026-12-27T23:31:46Z",
+     "variables": [
+      {
+       "key": "UP_PRICE",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:31:47Z",
+       "title": "Optimizá el precio para que sea más competitivo",
+       "rules": [
+        {
+         "key": "UP_PRICE_PER_QUANTITY",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:31:47Z",
+         "wordings": {
+          "title": "Agregá precios mayoristas",
+          "label": "Agregar precios mayoristas",
+          "link": "https://www.mercadolibre.com.ar/syi/core/modify?taskId=prices_task&itemId=MLA2424694885"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "level_wording": "Profesional"
+  }
+ },
+ {
+  "producto": "varillas-de-alineacion-hexagonales",
+  "pack": "x1",
+  "item_id": "MLA2424708151",
+  "performance": {
+   "entity_type": "USER_PRODUCT",
+   "entity_id": "MLAU6477614614",
+   "score": 93,
+   "level": "good",
+   "calculated_at": "2026-12-27T23:32:11.846Z",
+   "buckets": [
+    {
+     "key": "USER_PRODUCT",
+     "type": "USER_PRODUCT",
+     "status": "PENDING",
+     "score": 89.28572,
+     "title": "Datos del producto",
+     "calculated_at": "2026-12-27T23:32:11Z",
+     "variables": [
+      {
+       "key": "UP_TITLE",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:32:11Z",
+       "title": "Mejorá el título o usá nuestra sugerencia para atraer a más compradores",
+       "rules": [
+        {
+         "key": "UP_TITLE_LENGTH_MIN",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:32:11Z",
+         "wordings": {
+          "title": "Sumá más detalles, el título debe tener al menos 3 palabras.",
+          "label": "Agregar detalles",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6477614614/modificar/omni/variation/dominio/title-default?item_id=MLA2424708151"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_STOCK_AVAILABILITY_TIME",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:32:11Z",
+       "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
+       "rules": [
+        {
+         "key": "UP_BEST_STOCK_AVAILABILITY_TIME",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:32:11Z",
+         "wordings": {
+          "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
+          "label": "Quitar tiempo",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6477614614/modificar/omni/variation/dominio/stock-availability-default?item_id=MLA2424708151"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_PICTURES",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:32:11Z",
+       "title": "Mejorá las fotos para tener más visitas",
+       "rules": [
+        {
+         "key": "UP_PICTURES_QUANTITY_MIN",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:32:11Z",
+         "wordings": {
+          "title": "Agregá más fotos para mostrar tu producto desde diferentes ángulos, subí 3 como mínimo.",
+          "label": "Agregar fotos",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6477614614/modificar/omni/variation/dominio/picture-uploader-default"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_GTIN",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:32:11Z",
+       "title": "Indicá el código universal de tu producto para no perder exposición",
+       "rules": [
+        {
+         "key": "UP_HAS_GTIN",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:32:11Z",
+         "wordings": {
+          "title": "Asegurate de completar el código que pertenezca a este producto para estar más arriba en los resultados de búsqueda.",
+          "label": "Completar código",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6477614614/modificar/omni/variation/dominio/universal-code-default?item_id=MLA2424708151"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_STOCK_DEPOSITO",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:32:11Z",
+       "title": "Agregá más stock y evitá perder ventas",
+       "rules": [
+        {
+         "key": "UP_HAS_STOCK_DEPOSITO",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:32:11Z",
+         "wordings": {
+          "title": "Asegurate de que tu publicación tenga 2 o más unidades disponibles.",
+          "label": "Agregar stock",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6477614614/modificar/omni/variation/dominio/stock-sku-default?item_id=MLA2424708151"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_SHORTS",
+       "status": "PENDING",
+       "score": 0,
+       "calculated_at": "2026-12-27T23:32:11Z",
+       "title": "Creá un video para no perder ventas",
+       "rules": [
+        {
+         "key": "UP_HAS_SHORTS",
+         "status": "PENDING",
+         "progress": 0,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:32:11Z",
+         "wordings": {
+          "title": "Los videos tienen que ser de hasta un minuto, en formato vertical y se van a publicar en todas tus variantes.",
+          "label": "Crear video",
+          "link": "https://www.mercadolibre.com.ar/video/creator/upload?user_product_id=MLAU6477614614&item_id=MLA2424708151&item_syi=MLA2424708151&origin=quality#origin=quality"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_TECHNICAL_SPECIFICATIONS_MAIN",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:32:11Z",
+       "title": "Corregí las características para recibir menos preguntas y devoluciones",
+       "rules": [
+        {
+         "key": "UP_TS_MAIN_QUANTITY",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:32:11Z",
+         "wordings": {
+          "title": "Completa las características principales.",
+          "label": "Completar",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6477614614/modificar/omni/variation/dominio/techspecs-primary?item_id=MLA2424708151"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "MLA2424708151",
+     "type": "ITEM",
+     "status": "COMPLETED",
+     "score": 100,
+     "title": "Condiciones de venta",
+     "calculated_at": "2026-12-27T23:32:11Z",
+     "variables": [
+      {
+       "key": "UP_PRICE",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:32:11Z",
+       "title": "Optimizá el precio para que sea más competitivo",
+       "rules": [
+        {
+         "key": "UP_PRICE_PER_QUANTITY",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:32:11Z",
+         "wordings": {
+          "title": "Agregá precios mayoristas",
+          "label": "Agregar precios mayoristas",
+          "link": "https://www.mercadolibre.com.ar/syi/core/modify?taskId=prices_task&itemId=MLA2424708151"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "level_wording": "Profesional"
+  }
+ },
+ {
   "producto": "bandera-de-golf-para-el-jardin",
   "pack": "x1",
   "item_id": "MLA2424630747",
@@ -13135,6 +14035,209 @@
           "title": "Agregá precios mayoristas",
           "label": "Agregar precios mayoristas",
           "link": "https://www.mercadolibre.com.ar/syi/core/modify?taskId=prices_task&itemId=MLA2424630747"
+         }
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "level_wording": "Profesional"
+  }
+ },
+ {
+  "producto": "anotador-de-golpes-9-hoyos",
+  "pack": "x1",
+  "item_id": "MLA2424695623",
+  "performance": {
+   "entity_type": "USER_PRODUCT",
+   "entity_id": "MLAU6409632449",
+   "score": 93,
+   "level": "good",
+   "calculated_at": "2026-12-27T23:16:45.729Z",
+   "buckets": [
+    {
+     "key": "USER_PRODUCT",
+     "type": "USER_PRODUCT",
+     "status": "PENDING",
+     "score": 89.28572,
+     "title": "Datos del producto",
+     "calculated_at": "2026-12-27T23:16:45Z",
+     "variables": [
+      {
+       "key": "UP_GTIN",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:16:45Z",
+       "title": "Indicá el código universal de tu producto para no perder exposición",
+       "rules": [
+        {
+         "key": "UP_HAS_GTIN",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:16:45Z",
+         "wordings": {
+          "title": "Asegurate de completar el código que pertenezca a este producto para estar más arriba en los resultados de búsqueda.",
+          "label": "Completar código",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6409632449/modificar/omni/variation/dominio/universal-code-default?item_id=MLA2424695623"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_TITLE",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:16:45Z",
+       "title": "Mejorá el título o usá nuestra sugerencia para atraer a más compradores",
+       "rules": [
+        {
+         "key": "UP_TITLE_LENGTH_MIN",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:16:45Z",
+         "wordings": {
+          "title": "Sumá más detalles, el título debe tener al menos 3 palabras.",
+          "label": "Agregar detalles",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6409632449/modificar/omni/variation/dominio/title-default?item_id=MLA2424695623"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_PICTURES",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:16:45Z",
+       "title": "Mejorá las fotos para tener más visitas",
+       "rules": [
+        {
+         "key": "UP_PICTURES_QUANTITY_MIN",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:16:45Z",
+         "wordings": {
+          "title": "Agregá más fotos para mostrar tu producto desde diferentes ángulos, subí 3 como mínimo.",
+          "label": "Agregar fotos",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6409632449/modificar/omni/variation/dominio/picture-uploader-default"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_SHORTS",
+       "status": "PENDING",
+       "score": 0,
+       "calculated_at": "2026-12-27T23:16:45Z",
+       "title": "Creá un video para no perder ventas",
+       "rules": [
+        {
+         "key": "UP_HAS_SHORTS",
+         "status": "PENDING",
+         "progress": 0,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:16:45Z",
+         "wordings": {
+          "title": "Los videos tienen que ser de hasta un minuto, en formato vertical y se van a publicar en todas tus variantes.",
+          "label": "Crear video",
+          "link": "https://www.mercadolibre.com.ar/video/creator/upload?user_product_id=MLAU6409632449&item_id=MLA2424695623&item_syi=MLA2424695623&origin=quality#origin=quality"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_STOCK_DEPOSITO",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:16:45Z",
+       "title": "Agregá más stock y evitá perder ventas",
+       "rules": [
+        {
+         "key": "UP_HAS_STOCK_DEPOSITO",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:16:45Z",
+         "wordings": {
+          "title": "Asegurate de que tu publicación tenga 2 o más unidades disponibles.",
+          "label": "Agregar stock",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6409632449/modificar/omni/variation/dominio/stock-sku-default?item_id=MLA2424695623"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_TECHNICAL_SPECIFICATIONS_MAIN",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:16:45Z",
+       "title": "Corregí las características para recibir menos preguntas y devoluciones",
+       "rules": [
+        {
+         "key": "UP_TS_MAIN_QUANTITY",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:16:45Z",
+         "wordings": {
+          "title": "Completa las características principales.",
+          "label": "Completar",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6409632449/modificar/omni/variation/dominio/techspecs-primary?item_id=MLA2424695623"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_STOCK_AVAILABILITY_TIME",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:16:45Z",
+       "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
+       "rules": [
+        {
+         "key": "UP_BEST_STOCK_AVAILABILITY_TIME",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:16:45Z",
+         "wordings": {
+          "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
+          "label": "Quitar tiempo",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6409632449/modificar/omni/variation/dominio/stock-availability-default?item_id=MLA2424695623"
+         }
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "key": "MLA2424695623",
+     "type": "ITEM",
+     "status": "COMPLETED",
+     "score": 100,
+     "title": "Condiciones de venta",
+     "calculated_at": "2026-12-27T23:16:45Z",
+     "variables": [
+      {
+       "key": "UP_PRICE",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:16:45Z",
+       "title": "Optimizá el precio para que sea más competitivo",
+       "rules": [
+        {
+         "key": "UP_PRICE_PER_QUANTITY",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:16:45Z",
+         "wordings": {
+          "title": "Agregá precios mayoristas",
+          "label": "Agregar precios mayoristas",
+          "link": "https://www.mercadolibre.com.ar/syi/core/modify?taskId=prices_task&itemId=MLA2424695623"
          }
         }
        ]
@@ -13378,54 +14481,33 @@
    "entity_id": "MLAU6486204388",
    "score": 93,
    "level": "good",
-   "calculated_at": "2026-12-28T23:04:28.886Z",
+   "calculated_at": "2026-12-27T23:35:48.274Z",
    "buckets": [
     {
      "key": "USER_PRODUCT",
      "type": "USER_PRODUCT",
      "status": "PENDING",
-     "score": 89.28572,
+     "score": 89.28571,
      "title": "Datos del producto",
-     "calculated_at": "2026-12-28T23:04:28Z",
+     "calculated_at": "2026-12-27T23:35:47Z",
      "variables": [
       {
-       "key": "UP_TITLE",
+       "key": "UP_GTIN",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:04:28Z",
-       "title": "Mejorá el título o usá nuestra sugerencia para atraer a más compradores",
+       "calculated_at": "2026-12-27T23:35:47Z",
+       "title": "Indicá el código universal de tu producto para no perder exposición",
        "rules": [
         {
-         "key": "UP_TITLE_LENGTH_MIN",
+         "key": "UP_HAS_GTIN",
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:04:28Z",
+         "calculated_at": "2026-12-27T23:35:47Z",
          "wordings": {
-          "title": "Sumá más detalles, el título debe tener al menos 3 palabras.",
-          "label": "Agregar detalles",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6486204388/modificar/omni/variation/dominio/title-default?item_id=MLA2427038625"
-         }
-        }
-       ]
-      },
-      {
-       "key": "UP_PICTURES",
-       "status": "COMPLETED",
-       "score": 100,
-       "calculated_at": "2026-12-28T23:04:28Z",
-       "title": "Mejorá las fotos para tener más visitas",
-       "rules": [
-        {
-         "key": "UP_PICTURES_QUANTITY_MIN",
-         "status": "COMPLETED",
-         "progress": 1,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:04:28Z",
-         "wordings": {
-          "title": "Agregá más fotos para mostrar tu producto desde diferentes ángulos, subí 3 como mínimo.",
-          "label": "Agregar fotos",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6486204388/modificar/omni/variation/dominio/picture-uploader-default"
+          "title": "Asegurate de completar el código que pertenezca a este producto para estar más arriba en los resultados de búsqueda.",
+          "label": "Completar código",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6486204388/modificar/omni/variation/dominio/universal-code-default?item_id=MLA2427038625"
          }
         }
        ]
@@ -13434,7 +14516,7 @@
        "key": "UP_STOCK_DEPOSITO",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:04:28Z",
+       "calculated_at": "2026-12-27T23:35:47Z",
        "title": "Agregá más stock y evitá perder ventas",
        "rules": [
         {
@@ -13442,7 +14524,7 @@
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:04:28Z",
+         "calculated_at": "2026-12-27T23:35:47Z",
          "wordings": {
           "title": "Asegurate de que tu publicación tenga 2 o más unidades disponibles.",
           "label": "Agregar stock",
@@ -13452,10 +14534,73 @@
        ]
       },
       {
+       "key": "UP_PICTURES",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:35:47Z",
+       "title": "Mejorá las fotos para tener más visitas",
+       "rules": [
+        {
+         "key": "UP_PICTURES_QUANTITY_MIN",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:35:47Z",
+         "wordings": {
+          "title": "Agregá más fotos para mostrar tu producto desde diferentes ángulos, subí 3 como mínimo.",
+          "label": "Agregar fotos",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6486204388/modificar/omni/variation/dominio/picture-uploader-default"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_TECHNICAL_SPECIFICATIONS_MAIN",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:35:47Z",
+       "title": "Corregí las características para recibir menos preguntas y devoluciones",
+       "rules": [
+        {
+         "key": "UP_TS_MAIN_QUANTITY",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:35:47Z",
+         "wordings": {
+          "title": "Completa las características principales.",
+          "label": "Completar",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6486204388/modificar/omni/variation/dominio/techspecs-primary?item_id=MLA2427038625"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_TITLE",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T23:35:47Z",
+       "title": "Mejorá el título o usá nuestra sugerencia para atraer a más compradores",
+       "rules": [
+        {
+         "key": "UP_TITLE_LENGTH_MIN",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-27T23:35:47Z",
+         "wordings": {
+          "title": "Sumá más detalles, el título debe tener al menos 3 palabras.",
+          "label": "Agregar detalles",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6486204388/modificar/omni/variation/dominio/title-default?item_id=MLA2427038625"
+         }
+        }
+       ]
+      },
+      {
        "key": "UP_STOCK_AVAILABILITY_TIME",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:04:28Z",
+       "calculated_at": "2026-12-27T23:35:47Z",
        "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
        "rules": [
         {
@@ -13463,7 +14608,7 @@
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:04:28Z",
+         "calculated_at": "2026-12-27T23:35:47Z",
          "wordings": {
           "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
           "label": "Quitar tiempo",
@@ -13476,7 +14621,7 @@
        "key": "UP_SHORTS",
        "status": "PENDING",
        "score": 0,
-       "calculated_at": "2026-12-28T23:04:28Z",
+       "calculated_at": "2026-12-27T23:35:47Z",
        "title": "Creá un video para no perder ventas",
        "rules": [
         {
@@ -13484,53 +14629,11 @@
          "status": "PENDING",
          "progress": 0,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:04:28Z",
+         "calculated_at": "2026-12-27T23:35:47Z",
          "wordings": {
           "title": "Los videos tienen que ser de hasta un minuto, en formato vertical y se van a publicar en todas tus variantes.",
           "label": "Crear video",
           "link": "https://www.mercadolibre.com.ar/video/creator/upload?user_product_id=MLAU6486204388&item_id=MLA2427038625&item_syi=MLA2427038625&origin=quality#origin=quality"
-         }
-        }
-       ]
-      },
-      {
-       "key": "UP_TECHNICAL_SPECIFICATIONS_MAIN",
-       "status": "COMPLETED",
-       "score": 100,
-       "calculated_at": "2026-12-28T23:04:28Z",
-       "title": "Corregí las características para recibir menos preguntas y devoluciones",
-       "rules": [
-        {
-         "key": "UP_TS_MAIN_QUANTITY",
-         "status": "COMPLETED",
-         "progress": 1,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:04:28Z",
-         "wordings": {
-          "title": "Completa las características principales.",
-          "label": "Completar",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6486204388/modificar/omni/variation/dominio/techspecs-primary?item_id=MLA2427038625"
-         }
-        }
-       ]
-      },
-      {
-       "key": "UP_GTIN",
-       "status": "COMPLETED",
-       "score": 100,
-       "calculated_at": "2026-12-28T23:04:28Z",
-       "title": "Indicá el código universal de tu producto para no perder exposición",
-       "rules": [
-        {
-         "key": "UP_HAS_GTIN",
-         "status": "COMPLETED",
-         "progress": 1,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:04:28Z",
-         "wordings": {
-          "title": "Asegurate de completar el código que pertenezca a este producto para estar más arriba en los resultados de búsqueda.",
-          "label": "Completar código",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6486204388/modificar/omni/variation/dominio/universal-code-default?item_id=MLA2427038625"
          }
         }
        ]
@@ -13543,13 +14646,13 @@
      "status": "COMPLETED",
      "score": 100,
      "title": "Condiciones de venta",
-     "calculated_at": "2026-12-28T23:04:28Z",
+     "calculated_at": "2026-12-27T23:35:47Z",
      "variables": [
       {
        "key": "UP_PRICE",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:04:28Z",
+       "calculated_at": "2026-12-27T23:35:48Z",
        "title": "Optimizá el precio para que sea más competitivo",
        "rules": [
         {
@@ -13557,7 +14660,7 @@
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:04:28Z",
+         "calculated_at": "2026-12-27T23:35:48Z",
          "wordings": {
           "title": "Agregá precios mayoristas",
           "label": "Agregar precios mayoristas",
@@ -13784,7 +14887,7 @@
    "entity_id": "MLAU6459246947",
    "score": 87,
    "level": "good",
-   "calculated_at": "2026-12-28T23:09:19.41Z",
+   "calculated_at": "2026-12-27T01:38:14.709Z",
    "buckets": [
     {
      "key": "USER_PRODUCT",
@@ -13792,118 +14895,13 @@
      "status": "PENDING",
      "score": 89.28572,
      "title": "Datos del producto",
-     "calculated_at": "2026-12-28T23:09:19Z",
+     "calculated_at": "2026-12-27T01:38:14Z",
      "variables": [
-      {
-       "key": "UP_TECHNICAL_SPECIFICATIONS_MAIN",
-       "status": "COMPLETED",
-       "score": 100,
-       "calculated_at": "2026-12-28T23:09:19Z",
-       "title": "Corregí las características para recibir menos preguntas y devoluciones",
-       "rules": [
-        {
-         "key": "UP_TS_MAIN_QUANTITY",
-         "status": "COMPLETED",
-         "progress": 1,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:09:19Z",
-         "wordings": {
-          "title": "Completa las características principales.",
-          "label": "Completar",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6459246947/modificar/omni/variation/dominio/techspecs-primary?item_id=MLA2441057945"
-         }
-        }
-       ]
-      },
-      {
-       "key": "UP_STOCK_AVAILABILITY_TIME",
-       "status": "COMPLETED",
-       "score": 100,
-       "calculated_at": "2026-12-28T23:09:19Z",
-       "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
-       "rules": [
-        {
-         "key": "UP_BEST_STOCK_AVAILABILITY_TIME",
-         "status": "COMPLETED",
-         "progress": 1,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:09:19Z",
-         "wordings": {
-          "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
-          "label": "Quitar tiempo",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6459246947/modificar/omni/variation/dominio/stock-availability-default?item_id=MLA2441057945"
-         }
-        }
-       ]
-      },
-      {
-       "key": "UP_GTIN",
-       "status": "COMPLETED",
-       "score": 100,
-       "calculated_at": "2026-12-28T23:09:19Z",
-       "title": "Indicá el código universal de tu producto para no perder exposición",
-       "rules": [
-        {
-         "key": "UP_HAS_GTIN",
-         "status": "COMPLETED",
-         "progress": 1,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:09:19Z",
-         "wordings": {
-          "title": "Asegurate de completar el código que pertenezca a este producto para estar más arriba en los resultados de búsqueda.",
-          "label": "Completar código",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6459246947/modificar/omni/variation/dominio/universal-code-default?item_id=MLA2441057945"
-         }
-        }
-       ]
-      },
-      {
-       "key": "UP_PICTURES",
-       "status": "COMPLETED",
-       "score": 100,
-       "calculated_at": "2026-12-28T23:09:19Z",
-       "title": "Mejorá las fotos para tener más visitas",
-       "rules": [
-        {
-         "key": "UP_PICTURES_QUANTITY_MIN",
-         "status": "COMPLETED",
-         "progress": 1,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:09:19Z",
-         "wordings": {
-          "title": "Agregá más fotos para mostrar tu producto desde diferentes ángulos, subí 3 como mínimo.",
-          "label": "Agregar fotos",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6459246947/modificar/omni/variation/dominio/picture-uploader-default"
-         }
-        }
-       ]
-      },
-      {
-       "key": "UP_STOCK_DEPOSITO",
-       "status": "COMPLETED",
-       "score": 100,
-       "calculated_at": "2026-12-28T23:09:19Z",
-       "title": "Agregá más stock y evitá perder ventas",
-       "rules": [
-        {
-         "key": "UP_HAS_STOCK_DEPOSITO",
-         "status": "COMPLETED",
-         "progress": 1,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:09:19Z",
-         "wordings": {
-          "title": "Asegurate de que tu publicación tenga 2 o más unidades disponibles.",
-          "label": "Agregar stock",
-          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6459246947/modificar/omni/variation/dominio/stock-sku-default?item_id=MLA2441057945"
-         }
-        }
-       ]
-      },
       {
        "key": "UP_TITLE",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:09:19Z",
+       "calculated_at": "2026-12-27T01:38:14Z",
        "title": "Mejorá el título o usá nuestra sugerencia para atraer a más compradores",
        "rules": [
         {
@@ -13911,7 +14909,7 @@
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:09:19Z",
+         "calculated_at": "2026-12-26T04:18:49Z",
          "wordings": {
           "title": "Sumá más detalles, el título debe tener al menos 3 palabras.",
           "label": "Agregar detalles",
@@ -13921,10 +14919,73 @@
        ]
       },
       {
+       "key": "UP_PICTURES",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T01:38:14Z",
+       "title": "Mejorá las fotos para tener más visitas",
+       "rules": [
+        {
+         "key": "UP_PICTURES_QUANTITY_MIN",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-26T04:18:48Z",
+         "wordings": {
+          "title": "Agregá más fotos para mostrar tu producto desde diferentes ángulos, subí 3 como mínimo.",
+          "label": "Agregar fotos",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6459246947/modificar/omni/variation/dominio/picture-uploader-default"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_TECHNICAL_SPECIFICATIONS_MAIN",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T01:38:14Z",
+       "title": "Corregí las características para recibir menos preguntas y devoluciones",
+       "rules": [
+        {
+         "key": "UP_TS_MAIN_QUANTITY",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-26T04:18:49Z",
+         "wordings": {
+          "title": "Completa las características principales.",
+          "label": "Completar",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6459246947/modificar/omni/variation/dominio/techspecs-primary?item_id=MLA2441057945"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_GTIN",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T01:38:14Z",
+       "title": "Indicá el código universal de tu producto para no perder exposición",
+       "rules": [
+        {
+         "key": "UP_HAS_GTIN",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-26T04:18:49Z",
+         "wordings": {
+          "title": "Asegurate de completar el código que pertenezca a este producto para estar más arriba en los resultados de búsqueda.",
+          "label": "Completar código",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6459246947/modificar/omni/variation/dominio/universal-code-default?item_id=MLA2441057945"
+         }
+        }
+       ]
+      },
+      {
        "key": "UP_SHORTS",
        "status": "PENDING",
        "score": 0,
-       "calculated_at": "2026-12-28T23:09:19Z",
+       "calculated_at": "2026-12-27T01:38:14Z",
        "title": "Creá un video para no perder ventas",
        "rules": [
         {
@@ -13932,11 +14993,53 @@
          "status": "PENDING",
          "progress": 0,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:09:19Z",
+         "calculated_at": "2026-12-26T04:18:48Z",
          "wordings": {
           "title": "Los videos tienen que ser de hasta un minuto, en formato vertical y se van a publicar en todas tus variantes.",
           "label": "Crear video",
           "link": "https://www.mercadolibre.com.ar/video/creator/upload?user_product_id=MLAU6459246947&item_id=MLA2441057945&item_syi=MLA2441057945&origin=quality#origin=quality"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_STOCK_AVAILABILITY_TIME",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T01:38:14Z",
+       "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
+       "rules": [
+        {
+         "key": "UP_BEST_STOCK_AVAILABILITY_TIME",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-26T04:18:48Z",
+         "wordings": {
+          "title": "Quitá el tiempo de disponibilidad para que tu publicación sea más competitiva",
+          "label": "Quitar tiempo",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6459246947/modificar/omni/variation/dominio/stock-availability-default?item_id=MLA2441057945"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_STOCK_DEPOSITO",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T01:38:14Z",
+       "title": "Agregá más stock y evitá perder ventas",
+       "rules": [
+        {
+         "key": "UP_HAS_STOCK_DEPOSITO",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-26T04:18:48Z",
+         "wordings": {
+          "title": "Asegurate de que tu publicación tenga 2 o más unidades disponibles.",
+          "label": "Agregar stock",
+          "link": "https://www.mercadolibre.com.ar/publicaciones/MLAU6459246947/modificar/omni/variation/dominio/stock-sku-default?item_id=MLA2441057945"
          }
         }
        ]
@@ -13949,34 +15052,13 @@
      "status": "PENDING",
      "score": 84.31372,
      "title": "Condiciones de venta",
-     "calculated_at": "2026-12-28T23:09:19Z",
+     "calculated_at": "2026-12-27T01:38:14Z",
      "variables": [
-      {
-       "key": "UP_PRICE",
-       "status": "COMPLETED",
-       "score": 100,
-       "calculated_at": "2026-12-28T23:09:19Z",
-       "title": "Optimizá el precio para que sea más competitivo",
-       "rules": [
-        {
-         "key": "UP_PRICE_PER_QUANTITY",
-         "status": "COMPLETED",
-         "progress": 1,
-         "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:09:19Z",
-         "wordings": {
-          "title": "Agregá precios mayoristas",
-          "label": "Agregar precios mayoristas",
-          "link": "https://www.mercadolibre.com.ar/syi/core/modify?taskId=prices_task&itemId=MLA2441057945"
-         }
-        }
-       ]
-      },
       {
        "key": "UP_FREE_SHIPPING",
        "status": "COMPLETED",
        "score": 100,
-       "calculated_at": "2026-12-28T23:09:19Z",
+       "calculated_at": "2026-12-27T01:38:14Z",
        "title": "Ofrecé envío gratis para que tu publicación sea más competitiva",
        "rules": [
         {
@@ -13984,7 +15066,7 @@
          "status": "COMPLETED",
          "progress": 1,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:09:19Z",
+         "calculated_at": "2026-12-27T01:38:14Z",
          "wordings": {
           "title": "Ofrecé envío gratis para que tu publicación sea más competitiva",
           "label": "Ofrecer envío",
@@ -13997,7 +15079,7 @@
        "key": "UP_FINANCING",
        "status": "PENDING",
        "score": 0,
-       "calculated_at": "2026-12-28T23:09:19Z",
+       "calculated_at": "2026-12-27T01:38:14Z",
        "title": "Agregá cuotas al mismo precio que publicaste para que tu publicación sea más competitiva",
        "rules": [
         {
@@ -14005,11 +15087,32 @@
          "status": "PENDING",
          "progress": 0,
          "mode": "OPPORTUNITY",
-         "calculated_at": "2026-12-28T23:09:19Z",
+         "calculated_at": "2026-12-27T01:38:14Z",
          "wordings": {
           "title": "Ofrecé cuotas en una nueva opción de venta para atraer compradores.",
           "label": "Agregar cuotas",
           "link": "https://www.mercadolibre.com.ar/publicar/bomni/opcion/MLA2441057945"
+         }
+        }
+       ]
+      },
+      {
+       "key": "UP_PRICE",
+       "status": "COMPLETED",
+       "score": 100,
+       "calculated_at": "2026-12-27T01:38:14Z",
+       "title": "Optimizá el precio para que sea más competitivo",
+       "rules": [
+        {
+         "key": "UP_PRICE_PER_QUANTITY",
+         "status": "COMPLETED",
+         "progress": 1,
+         "mode": "OPPORTUNITY",
+         "calculated_at": "2026-12-26T04:18:49Z",
+         "wordings": {
+          "title": "Agregá precios mayoristas",
+          "label": "Agregar precios mayoristas",
+          "link": "https://www.mercadolibre.com.ar/syi/core/modify?taskId=prices_task&itemId=MLA2441057945"
          }
         }
        ]
