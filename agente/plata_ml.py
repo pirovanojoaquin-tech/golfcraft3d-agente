@@ -6,6 +6,8 @@ compradores. El resultado va al Drive privado del dueño (vía el Apps Script) y
     python -m agente.plata_ml probar    # solo lectura: qué datos deja leer ML (imprime nombres de campos, no valores)
     python -m agente.plata_ml guardar   # arma los números y los deja en Drive: CARPETA/ficha.txt (JSON)
 
+    python -m agente.plata_ml avisar    # Telegram, una vez por día: cuánto pasar a la cuenta de ML por la publicidad
+
 La pestaña "Plata de ML" del Panel lee ese archivo con el conector de Google Drive del dueño cada vez que se abre.
 """
 import json
@@ -18,6 +20,7 @@ from datetime import datetime, timedelta
 import requests
 
 from . import mercadolibre as ml
+from . import telegram
 
 MP = "https://api.mercadopago.com"
 CARPETA = "Plata de Mercado Libre (la lee el Panel)"
@@ -236,6 +239,66 @@ def guardar():
     print("Plata de ML guardada en Drive")
 
 
+# ---------- aviso diario por Telegram: cuánto pasar a la cuenta de ML ----------
+
+PANEL = "https://claude.ai/artifact/L66djZPVVXBrujH1i7nDnH#plata"
+
+
+def a_pasar(gasto, pedido, hoy):
+    """Lo gastado hasta ayer que todavía no se le pidió al dueño. Va día por día: si un aviso se saltea, el próximo lo suma,
+    y si Mercado Ads corrige un día ya avisado, se pide solo la diferencia. Devuelve (monto, días con gasto nuevo, lo pedido al día)."""
+    ayer = {f: g for f, g in gasto.items() if f < hoy}
+    nuevos = sorted(f for f, g in ayer.items() if g > pedido.get(f, 0))
+    monto = round(sum(ayer.values()) - sum(v for f, v in pedido.items() if f in ayer))
+    if monto <= 0:  # nada que pedir: lo que haya de más queda a favor para el próximo aviso
+        return 0, [], pedido
+    return monto, nuevos, {f: round(g, 2) for f, g in ayer.items() if g}
+
+
+def texto_aviso(monto, nuevos, mes, por_dia):
+    dm = lambda f: f"{int(f[8:])}/{int(f[5:7])}"  # noqa: E731
+    if monto:
+        cuando = f"el {dm(nuevos[0])}" if len(nuevos) == 1 else f"del {dm(nuevos[0])} al {dm(nuevos[-1])}" if nuevos else "en estos días"
+        t = f"💸 <b>Pasá {ml.plata(monto)} a la cuenta de ML</b>\nEs lo que gastó la publicidad {cuando}."
+    else:
+        t = "✅ <b>Hoy no tenés que pasar nada a la cuenta de ML</b>\nLa publicidad no gastó desde el último aviso."
+    t += f"\n\nEste mes llevás {ml.plata(mes)}. Tope de tus campañas activas: {ml.plata(por_dia)} por día."
+    return t + (f'\nCuando la pases, anotala en el <a href="{PANEL}">Panel</a>.' if monto else "")
+
+
+def avisar():
+    hoy = datetime.now(ml.ARG)
+    dia = hoy.strftime("%Y-%m-%d")
+    try:
+        estado = json.loads(os.environ.get("PLATA_AVISADA") or "{}")
+    except ValueError:
+        raise SystemExit("PLATA_AVISADA no se entiende: no aviso para no pedir dos veces lo mismo")
+    if estado.get("aviso") == dia:
+        print("El aviso de hoy ya salió")
+        return
+    try:
+        pub, dias = publicidad(hoy, {"mes": periodos_de(hoy)["mes"]})
+    except ml.ErrorML as e:
+        print(f"Publicidad: {e}")
+        if hoy.hour >= 18:  # a la mañana se calla: la corrida de la noche vuelve a probar
+            telegram.enviar("⚠️ <b>Hoy no pude leer el gasto de publicidad de Mercado Libre.</b>\nMañana te sumo lo de hoy.")
+        return
+    gasto = {f: v["gasto"] for f, v in dias.items()}
+    # los días que Mercado Ads ya no muestra (más de 90) salen de la cuenta
+    pedido = {f: v for f, v in (estado.get("pedido") or {}).items() if f >= pub["desde"]}
+    monto, nuevos, pedido = a_pasar(gasto, pedido, dia)
+    mes = sum(g for f, g in gasto.items() if f[:7] == dia[:7])
+    por_dia = sum(c["por_dia"] or 0 for c in pub["campanias"].values() if c["activa"])
+    # se guarda como secreto de GitHub (el repo es público) y antes de avisar: así nunca se pide dos veces
+    ml._guardar_secreto("PLATA_AVISADA", json.dumps({"aviso": dia, "pedido": pedido}))
+    try:
+        telegram.enviar(texto_aviso(monto, nuevos, mes, por_dia))
+    except Exception:
+        ml._guardar_secreto("PLATA_AVISADA", json.dumps(estado))
+        raise
+    print("Aviso de publicidad enviado")
+
+
 # ---------- probar (solo nombres de campos) ----------
 
 SEGUROS = {"type", "name", "status", "status_detail", "operation_type", "detail_type", "detail_sub_type", "transaction_detail", "label",
@@ -331,4 +394,4 @@ def probar():
 
 
 if __name__ == "__main__":
-    {"probar": probar, "guardar": guardar}[sys.argv[1]]()
+    {"probar": probar, "guardar": guardar, "avisar": avisar}[sys.argv[1]]()

@@ -314,6 +314,8 @@ publicidad, lo que queda limpio, lo que falta liberar y cuánto pasar a la cuent
   abrir la pestaña y lo guarda en `plata/numeros` (`plata/notas` = lo que anota el dueño). No hace falta ninguna rutina de Claude.
 - **Nunca** imprimir montos ni datos de compradores en el registro (es público) ni commitear ese JSON. `accion=plata_probar` muestra solo nombres de campos.
 - El cargo de envío de la factura incluye lo que pagó el comprador: solo la diferencia es costo nuestro. El saldo de MP no se puede leer (403).
+- **Aviso diario por Telegram (pedido del dueño, 28/12):** la misma corrida (`agente.plata_ml avisar`) le dice cuánto pasar a la cuenta de ML: lo gastado hasta
+  ayer que todavía no se le pidió. Lo ya pedido queda en el secreto `PLATA_AVISADA` (no en el repo). Sale una vez por día; si falla a la mañana, a la noche.
 - Prueba: `node herramientas/panel/prueba-plata.js [carpeta]`.
 
 **Sincronizar el panel (lunes y miércoles, al final de la rutina; también al terminar cualquier tarea grande):**

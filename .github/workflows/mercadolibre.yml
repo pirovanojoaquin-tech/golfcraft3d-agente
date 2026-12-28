@@ -195,6 +195,12 @@ jobs:
         if: env.ACCION == 'plata'
         run: python -m agente.plata_ml guardar
 
+      - name: Cuánto pasar a la cuenta de ML (Telegram, una vez por día; no imprime montos)
+        if: always() && env.ACCION == 'plata'
+        env:
+          PLATA_AVISADA: ${{ secrets.PLATA_AVISADA }}
+        run: python -m agente.plata_ml avisar
+
       - name: Plata de ML, prueba (solo lectura; imprime nombres de campos, nunca montos)
         if: env.ACCION == 'plata_probar'
         run: python -m agente.plata_ml probar
