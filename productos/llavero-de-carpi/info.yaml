@@ -47,7 +47,7 @@ armado: Se imprime entero, en cuatro colores; solo se le pone la argolla de meta
 escala: null
 reel: false
 en_preparacion: true
-espera_prueba_de_impresion: true
+probar_con_el_primer_pedido: 'Color, detalle y que la argolla de metal (unos 25 mm, se compra con el pedido) pase por el agujero.'
 listo_para_planificar: false
 regalo: El dueño también lo regala con cada compra (28/12/2026). No prometerlo en
   la web, Instagram ni Mercado Libre hasta que haya stock impreso.

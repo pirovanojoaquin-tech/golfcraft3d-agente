@@ -21,10 +21,10 @@ sin_3d: true
 destacado: false
 escala: null
 reel: false
-en_preparacion: true
-espera_prueba_de_impresion: true
+en_web: true
+probar_con_el_primer_pedido: 'Encastrar la estaca, deslizar la ficha de papel y clavarlo en el pasto.'
 listo_para_planificar: false
-categoria: entrenamiento
+categoria: accesorio
 piezas:
 - archivo: cuerpo.stl
   ruta: disenos/carteles-de-torneo-x2/vista-cuerpo.stl
@@ -280,3 +280,4 @@ inspiracion: 'Los marcadores de aluminio o plástico para ''closest to the pin''
   se usan acá, y a pedido. Diseño propio.'
 uso_dificil_en_foto: false
 colores_png: *id001
+fotos_aprobadas: '2026-12-28'

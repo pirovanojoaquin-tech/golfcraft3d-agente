@@ -26,7 +26,8 @@ licencia: Permiso del autor para vender impresiones (informado por el dueño el 
   autor y comprobante pendientes)
 mencion: Diseño de un autor independiente, con su permiso.
 sin_3d: true
-en_preparacion: true
+en_web: true
+probar_con_el_primer_pedido: 'Deslizar el anclaje, poner la traba y cargar 4 pelotas: que no se caigan. Preguntarle al comprador el espesor del borde de su carro (hasta 6,4 mm).'
 printables_id: null
 url: null
 carpeta_zip: 30 - Portapelotas para carro
@@ -265,3 +266,4 @@ evaluacion:
   regalo: 6
   porque: Pelotas a mano; hay que confirmar que calce en el carro.
   fecha: 2026-12-23
+fotos_aprobadas: '2026-12-28'

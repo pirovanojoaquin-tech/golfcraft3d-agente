@@ -21,8 +21,8 @@ sin_3d: true
 destacado: false
 escala: null
 reel: false
-en_preparacion: true
-espera_prueba_de_impresion: true
+en_web: true
+probar_con_el_primer_pedido: 'Hacerlas rodar sobre una alfombra: derechas ruedan, torcidas se caen. Mirar que las caras planas no tengan rebabas.'
 listo_para_planificar: false
 categoria: entrenamiento
 piezas:
@@ -260,3 +260,4 @@ inspiracion: 'Las pelotas de práctica de putt con lados cortados, de plástico 
   quedan en el sentido del rodado, tres niveles numerados y colores a elección. Medidas y diseño propios.'
 uso_dificil_en_foto: true
 colores_png: *id001
+fotos_aprobadas: '2026-12-28'

@@ -12,7 +12,7 @@ colores:
 - rojo
 destacado: false
 notas: 'Gramos y tiempo: PrusaSlicer con agente/perfiles/bambu_pla.ini (agente.preparar.laminar),
-  pieza por pieza. PENDIENTE probar una impresión: que los tramos deslicen y traben,
+  pieza por pieza. Probar con el primer pedido: que los tramos deslicen y traben,
   y que el aro retenga la pelota. medidas_mm = plegado (los renders de catálogo lo
   muestran estirado a medias, 64 cm).'
 origen: tercero_con_permiso
@@ -25,7 +25,8 @@ licencia: Permiso del autor para vender impresiones (informado por el dueño el 
   autor y comprobante pendientes)
 mencion: Diseño de un autor independiente, con su permiso.
 sin_3d: true
-en_preparacion: true
+en_web: true
+probar_con_el_primer_pedido: 'Que los 8 tramos deslicen y traben, y que el aro levante y retenga una pelota.'
 printables_id: null
 url: null
 carpeta_zip: 13 - Recogepelotas telescópico
@@ -313,3 +314,4 @@ evaluacion:
   regalo: 6
   porque: Muy útil, falta probarlo impreso.
   fecha: 2026-12-23
+fotos_aprobadas: '2026-12-28'

@@ -3,7 +3,7 @@ descripcion: 'Va entre los antebrazos y ayuda a que los dos brazos se muevan jun
   se cae y te das cuenta al instante. Mide 14,6 cm y tiene dos canales inclinados como los antebrazos. Incluye cordón
   elástico. Diseño propio.'
 personalizable: Color de cada mitad a elección y tu nombre grabado en una de las dos.
-precio: 16700
+precio: 18000
 gramos: 127.3
 tiempo: 12 h 10 min
 colores: &id001
@@ -21,8 +21,8 @@ sin_3d: true
 destacado: false
 escala: null
 reel: false
-en_preparacion: true
-espera_prueba_de_impresion: true
+en_web: true
+probar_con_el_primer_pedido: 'Imprimir las dos mitades y la traba, ver que unan bien, pasar el cordón elástico de 4 a 5 mm (comprar unos 70 cm) y sostenerla entre los antebrazos: cómoda y sin resbalar.'
 listo_para_planificar: false
 categoria: entrenamiento
 piezas:
@@ -40,7 +40,7 @@ piezas:
   nota: 'Cordón elástico de 4 a 5 mm: se compra.'
 piezas_nota: 'Las vistas muestran la pelota armada, solo para las fotos. Para imprimir: mitad-izquierda.stl, mitad-derecha.stl
   y traba.stl (5,3 g, sumados en el total).'
-costo_extra: Falta sumar al precio el cordón elástico de 4 a 5 mm (unos 70 cm) cuando el dueño lo compre.
+costo_extra: Cordón elástico de 4 a 5 mm (unos 70 cm), estimado y ya sumado al precio. Ajustar cuando el dueño lo compre.
 armado: Dos mitades unidas con una traba hexagonal y pegamento; el cordón pasa por el agujero. Se entrega armada.
 combinaciones:
 - nombre: Rojo y negro
@@ -241,3 +241,4 @@ inspiracion: 'Las pelotas de conexión de espuma o inflables que se ponen entre 
   desinfla ni se marca. Forma propia. Idea del dueño, 28/12/2026.'
 uso_dificil_en_foto: true
 colores_png: *id001
+fotos_aprobadas: '2026-12-28'

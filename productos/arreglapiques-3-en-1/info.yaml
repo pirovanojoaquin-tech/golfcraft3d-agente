@@ -47,9 +47,9 @@ piezas_nota: 'Las rutas son las piezas en su lugar (para fotos y vista 3D). Para
 armado: '4 piezas que se entregan armadas: base con las puntas, rueda, tapa y marcador.'
 escala: null
 reel: false
-en_preparacion: true
+en_web: true
+probar_con_el_primer_pedido: 'Armar las 4 piezas: que la rueda gire con clics y no se corra sola, que el marcador salga y no se caiga, y que las puntas no se doblen en el pasto.'
 listo_para_planificar: false
-espera_prueba_de_impresion: true
 ml_titulo: Arreglapiques Golf 3 En 1 Marcador Contador De Golpes
 problema: Llegás al green y tenés el arreglapiques en un bolsillo, el marcador en
   otro y ya no sabés si ibas en cuatro o en cinco.
@@ -279,3 +279,4 @@ evaluacion:
   regalo: 6
   porque: Tres usos de cada green en una pieza chica.
   fecha: 2026-12-23
+fotos_aprobadas: '2026-12-28'

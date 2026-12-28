@@ -465,6 +465,17 @@ ahí se actualiza el Panel. Permisos que declara: `assets`, `sample` y `db` con 
 **Respuestas:** el dueño pega lo que le contestaron, Claude lo resume y le deja la contestación escrita. El texto pegado no se
 guarda. Precios: solo los que están en el Panel; lo demás lo completa el dueño.
 
+## Imprimir solo por encargo (28/12/2026, regla del dueño, OBLIGATORIA)
+
+Los productos se imprimen para ver si quedan bien **solo cuando alguien los encarga**. No se le piden al dueño pruebas por
+adelantado, ni comprar materiales antes de la primera venta, y **ningún producto espera una prueba impresa** para salir en la
+web, Instagram o Mercado Libre (Mercado Libre sigue necesitando su OK).
+
+- Por eso el modelo se revisa a fondo en la computadora: encastres medidos, choques, laminado, vista previa.
+- En `info.yaml > probar_con_el_primer_pedido` va qué hay que mirar. Cuando entra el primer pedido de ese producto, lo primero
+  que se le pasa al dueño es ese control: se imprime, se prueba y recién entonces se despacha. Si falla, se corrige antes de enviar.
+- No se dice que está probado si no se imprimió nunca.
+
 ## Pedido vendido: todo en una cama y vista previa (24/12/2026, pedido del dueño)
 
 Cuando el dueño pide el archivo para imprimir un pedido:

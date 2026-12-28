@@ -21,10 +21,10 @@ sin_3d: true
 destacado: false
 escala: null
 reel: false
-en_preparacion: true
-espera_prueba_de_impresion: true
+en_web: true
+probar_con_el_primer_pedido: 'Apoyarla en una pelota de verdad y marcar con fibrón de punta fina: que no baile y que la punta entre en todas las letras.'
 listo_para_planificar: false
-categoria: entrenamiento
+categoria: accesorio
 piezas:
 - archivo: cuerpo.stl
   ruta: disenos/plantilla-de-pelota-con-iniciales/vista-cuerpo.stl
@@ -233,3 +233,4 @@ inspiracion: 'Las plantillas metálicas para personalizar pelotas, que vienen co
   hace con las iniciales de cada cliente, suma la línea de alineación y tiene agarre. Diseño propio.'
 uso_dificil_en_foto: false
 colores_png: *id001
+fotos_aprobadas: '2026-12-28'
