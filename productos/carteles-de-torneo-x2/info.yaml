@@ -209,12 +209,12 @@ tomas:
       - 6365
     levantar_mm: -60.5
     encuadre_mm:
-    - 82
+    - 111
     - 0
     - 140
-    - 150
+    - 118
     - 60
-    - 175
+    - 180
   angulo: 14
   giro: 6
   margen: 1.12

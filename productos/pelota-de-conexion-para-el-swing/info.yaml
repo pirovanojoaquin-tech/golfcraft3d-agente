@@ -187,10 +187,10 @@ tomas:
     encuadre_mm:
     - 0
     - 45
-    - 66
+    - 70
     - 185
-    - 150
-    - 150
+    - 215
+    - 165
   angulo: 14
   giro: 62
   margen: 1.15
