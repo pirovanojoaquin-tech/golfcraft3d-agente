@@ -4,9 +4,15 @@ El repo y los registros de los workflows son públicos: acá NUNCA se imprimen m
 compradores. El resultado va al Drive privado del dueño (vía el Apps Script) y de ahí al Panel privado.
 
     python -m agente.plata_ml probar    # solo lectura: qué datos deja leer ML (imprime nombres de campos, no valores)
+    python -m agente.plata_ml guardar   # arma los números y los deja en Drive: CARPETA/ficha.txt (JSON)
+
+La pestaña "Plata de ML" del Panel lee ese archivo con el conector de Google Drive del dueño cada vez que se abre.
 """
+import json
+import os
 import re
 import sys
+from collections import defaultdict
 from datetime import datetime, timedelta
 
 import requests
@@ -14,6 +20,10 @@ import requests
 from . import mercadolibre as ml
 
 MP = "https://api.mercadopago.com"
+CARPETA = "Plata de Mercado Libre (la lee el Panel)"
+DIAS = 365          # hasta dónde se miran las ventas
+DIAS_ADS = 89       # Mercado Ads solo guarda 90 días; lo más viejo lo conserva el Panel
+METRICAS = "clicks,prints,cost,units_quantity,total_amount"
 
 
 def _get(url, cab=None, **params):
@@ -24,6 +34,193 @@ def _get(url, cab=None, **params):
         return r.status_code, r.json()
     except ValueError:
         return r.status_code, {"message": "respuesta sin JSON"}
+
+
+def _leer(url, cab=None, **params):
+    est, d = _get(url, cab, **params)
+    if est >= 400:
+        # sin el detalle: puede traer números de la cuenta y el registro es público
+        raise ml.ErrorML(f"no se pudo leer {re.sub(r'[0-9]{3,}', '#', url)}: {est}")
+    return d
+
+
+# ---------- ventas ----------
+
+def cobro(p):
+    """Un pago de Mercado Pago -> lo cobrado, cada descuento y lo que queda (todo ya sin lo devuelto)."""
+    r = defaultdict(float)
+    bruto, dev = p.get("transaction_amount") or 0, p.get("transaction_amount_refunded") or 0
+    r["cobrado"], r["devuelto"] = bruto - dev, dev
+    for c in p.get("charges_details") or []:
+        if (c.get("accounts") or {}).get("from") != "collector":
+            continue  # lo paga el comprador (cuotas, envío)
+        a = c.get("amounts") or {}
+        tipo = {"fee": "comision", "shipping": "envio", "tax": "impuestos"}.get(c.get("type"), "otros")
+        r[tipo] += (a.get("original") or 0) - (a.get("refunded") or 0)
+    # lo que MP dice que recibís manda: si hay un descuento que no conocemos, aparece en "otros"
+    neto = (p.get("transaction_details") or {}).get("net_received_amount")
+    if neto is not None and not dev:
+        r["otros"] += r["cobrado"] - r["comision"] - r["envio"] - r["impuestos"] - r["otros"] - neto
+    return r
+
+
+def ventas(desde):
+    estado, filas, envios = ml.cargar(), [], set()
+    ordenes, salto = [], 0
+    while True:
+        d = _leer("/orders/search", seller=estado["user_id"], sort="date_desc", limit=50, offset=salto,
+                  **{"order.date_created.from": f"{desde}T00:00:00.000-03:00"})
+        ordenes += d.get("results") or []
+        salto += 50
+        if salto >= (d.get("paging") or {}).get("total", 0):
+            break
+    for o in ordenes:
+        pagos = [x for x in o.get("payments") or [] if x.get("status") in ("approved", "refunded", "charged_back")]
+        if not pagos:
+            continue
+        r, libera, liberado = defaultdict(float), None, True
+        for x in pagos:
+            p = _leer(f"{MP}/v1/payments/{x['id']}")
+            for k, v in cobro(p).items():
+                r[k] += v
+            if p.get("status") == "approved":
+                libera = max(libera or "", str(p.get("money_release_date") or "")[:10]) or None
+                liberado = liberado and p.get("money_release_status") == "released"
+        envio = (o.get("shipping") or {}).get("id")
+        if envio and envio not in envios and r["cobrado"] > 0:
+            envios.add(envio)  # un envío puede llevar varias órdenes: se cuenta una sola vez
+            est, c = _get(f"/shipments/{envio}/costs")
+            if est < 400 and not r["envio"]:
+                r["envio"] += sum((x.get("cost") or 0) for x in c.get("senders") or [])
+        nombres, unidades, material, sin_costo = [], 0, 0, False
+        for it in o.get("order_items") or []:
+            slug, pack = ml.pack_de_item(estado, it["item"]["id"])
+            info = ml.info_producto(slug) if slug else {}
+            nombres.append(info.get("nombre") or it["item"]["title"])
+            unidades += it["quantity"] * pack
+            if slug:
+                material += ml.costo_filamento(info) * it["quantity"] * pack
+            else:
+                sin_costo = True
+        if r["cobrado"] <= 0:
+            material = 0
+        f = {"fecha": datetime.fromisoformat(o["date_created"]).astimezone(ml.ARG).strftime("%Y-%m-%d"),
+             "producto": " + ".join(nombres), "unidades": unidades, "libera": libera, "liberado": bool(liberado and libera)}
+        for k in ("cobrado", "comision", "envio", "impuestos", "otros", "devuelto"):
+            f[k] = round(r[k])
+        f["neto"] = f["cobrado"] - f["comision"] - f["envio"] - f["impuestos"] - f["otros"]
+        f["material"] = round(material)
+        if sin_costo:
+            f["material_falta"] = True
+        filas.append(f)
+    return filas
+
+
+# ---------- publicidad ----------
+
+def _campanias(base, desde, hasta, **extra):
+    return _leer(f"{base}/campaigns/search", {"Api-Version": "2"}, limit=50, offset=0, date_from=desde, date_to=hasta,
+                 metrics=METRICAS, **extra).get("results") or []
+
+
+def _m(x):
+    x = x.get("metrics", x)
+    return {"gasto": round(x.get("cost") or 0, 2), "clics": x.get("clicks") or 0, "vistas": x.get("prints") or 0,
+            "ventas": x.get("units_quantity") or 0, "vendido": round(x.get("total_amount") or 0)}
+
+
+def publicidad(hoy, periodos):
+    """Gasto por día y, en cada período, cada campaña y sus avisos con movimiento."""
+    cuentas = _leer("/advertising/advertisers", {"Api-Version": "1"}, product_id="PADS").get("advertisers") or []
+    desde = (hoy - timedelta(days=DIAS_ADS)).strftime("%Y-%m-%d")
+    hasta, dias, por_periodo, campanias = hoy.strftime("%Y-%m-%d"), defaultdict(lambda: defaultdict(float)), {}, {}
+    for a in cuentas:
+        base = f"/advertising/{a['site_id']}/advertisers/{a['advertiser_id']}/product_ads"
+        for x in _campanias(base, desde, hasta, aggregation_type="DAILY"):
+            for k, v in _m(x).items():
+                dias[x["date"][:10]][k] += v
+        for clave, (d1, d2) in periodos.items():
+            d1 = max(d1, desde)
+            if d2 < desde:
+                continue
+            camp = por_periodo.setdefault(clave, {"campanias": {}, "avisos": []})
+            for c in _campanias(base, d1, d2):
+                campanias[c["id"]] = {"nombre": c.get("name"), "activa": c.get("status") == "active",
+                                      "por_dia": c.get("daily_budget") or c.get("budget"), "roas": c.get("roas_target"),
+                                      "creada": str(c.get("date_created") or "")[:10]}
+                camp["campanias"][str(c["id"])] = _m(c)
+            salto = 0
+            while salto < 500:
+                d = _leer(f"{base}/ads/search", {"Api-Version": "2"}, limit=50, offset=salto, date_from=d1, date_to=d2, metrics=METRICAS)
+                for x in d.get("results") or []:
+                    if (x.get("metrics") or {}).get("prints") or (x.get("metrics") or {}).get("cost"):
+                        camp["avisos"].append({"titulo": x.get("title"), "campania": str(x.get("campaign_id")), **_m(x)})
+                salto += 50
+                if salto >= (d.get("paging") or {}).get("total", 0):
+                    break
+            camp["avisos"] = sorted(camp["avisos"], key=lambda x: (-x["gasto"], -x["clics"], -x["vistas"]))[:25]
+    return {"desde": desde, "campanias": {str(k): v for k, v in campanias.items()}, "periodos": por_periodo}, dias
+
+
+# ---------- facturas de ML (control) ----------
+
+def facturado():
+    """Lo que ML ya anotó en la factura del mes abierto y del anterior, sumado por concepto (sin datos de ventas)."""
+    out = []
+    for per in _leer("/billing/integration/monthly/periods", group="ML", document_type="BILL", limit=2).get("results") or []:
+        d = _leer(f"/billing/integration/periods/key/{per['key']}/group/ML/details", document_type="BILL", limit=1000)
+        suma = defaultdict(float)
+        for x in d.get("results") or []:
+            c = x.get("charge_info") or {}
+            suma[(c.get("transaction_detail") or "Otro").strip()] += (c.get("detail_amount") or 0) * (1 if c.get("detail_type") == "CHARGE" else -1)
+        out.append({"desde": str(per["period"]["date_from"])[:10], "hasta": str(per["period"]["date_to"])[:10],
+                    "abierto": per.get("period_status") == "OPEN", "total": round(per.get("amount") or 0),
+                    "deuda": round(per.get("unpaid_amount") or 0), "conceptos": {k: round(v) for k, v in suma.items()}})
+    return out
+
+
+# ---------- armar y guardar ----------
+
+def periodos_de(hoy):
+    f, uno = "%Y-%m-%d", hoy.replace(day=1)
+    fin = uno - timedelta(days=1)
+    return {"7d": ((hoy - timedelta(days=6)).strftime(f), hoy.strftime(f)), "mes": (uno.strftime(f), hoy.strftime(f)),
+            "pasado": (fin.replace(day=1).strftime(f), fin.strftime(f)),
+            "todo": ((hoy - timedelta(days=DIAS)).strftime(f), hoy.strftime(f))}
+
+
+def armar(hoy=None):
+    hoy = hoy or datetime.now(ml.ARG)
+    per = periodos_de(hoy)
+    doc = {"actualizado": hoy.strftime("%Y-%m-%d %H:%M"), "hoy": hoy.strftime("%Y-%m-%d"), "periodos": per, "avisos_error": [],
+           "ventas": ventas(per["todo"][0]), "publicidad": None, "publicidad_dias": [], "facturas": []}
+    try:
+        doc["publicidad"], dias = publicidad(hoy, per)
+        doc["publicidad_dias"] = [{"fecha": k, **{c: round(x, 2) for c, x in v.items()}} for k, v in sorted(dias.items())
+                                  if v["gasto"] or v["vistas"]]
+    except ml.ErrorML as e:  # sin la publicidad igual sirven las ventas; el panel lo dice en vez de mostrar $0
+        print(f"Publicidad: {e}")
+        doc["avisos_error"].append("publicidad")
+    try:
+        doc["facturas"] = facturado()
+    except ml.ErrorML as e:
+        print(f"Facturas: {e}")
+        doc["avisos_error"].append("facturas")
+    return doc
+
+
+def guardar():
+    doc = armar()
+    r = requests.post(os.environ["DRIVE_WEBAPP_URL"], timeout=120, json={
+        "carpeta": CARPETA, "archivos": [], "ficha": json.dumps(doc, ensure_ascii=False, separators=(",", ":")),
+        "secreto": os.environ.get("DRIVE_SECRETO", "")})
+    try:
+        d = r.json()
+    except ValueError:
+        raise SystemExit(f"Drive no contestó bien (HTTP {r.status_code})")
+    if not d.get("ok"):
+        raise SystemExit(f"Drive no lo guardó: {str(d.get('error'))[:120]}")
+    print("Plata de ML guardada en Drive")
 
 
 # ---------- probar (solo nombres de campos) ----------
@@ -121,4 +318,4 @@ def probar():
 
 
 if __name__ == "__main__":
-    {"probar": probar}[sys.argv[1]]()
+    {"probar": probar, "guardar": guardar}[sys.argv[1]]()
