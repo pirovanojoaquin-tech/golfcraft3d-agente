@@ -266,7 +266,13 @@ def token(margen=1800):
 
 def api(metodo, ruta, auth=True, **kw):
     cab = {"Authorization": f"Bearer {token()}"} if auth else {}
-    r = requests.request(metodo, API + ruta, headers=cab, timeout=60, **kw)
+    for espera in (5, 20, None):
+        r = requests.request(metodo, API + ruta, headers=cab, timeout=60, **kw)
+        # solo lecturas: ML a veces devuelve por un rato 429, 5xx o un 403 con una página web en vez de datos
+        pasajero = r.status_code == 429 or r.status_code >= 500 or (r.status_code == 403 and "html" in r.text[:200].lower())
+        if metodo != "GET" or not pasajero or espera is None:
+            break
+        time.sleep(espera)
     if r.status_code >= 400:
         d = {}
         try:
