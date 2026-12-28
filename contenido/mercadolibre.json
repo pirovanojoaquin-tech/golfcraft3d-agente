@@ -863,8 +863,8 @@
       "codigo": 15,
       "estado": "publicado",
       "pack": 3,
-      "categoria": "MLA429049",
-      "categoria_nombre": "Fútbol > Equipamiento y Entrenamiento > Estacas de Entrenamiento",
+      "categoria": "MLA1347",
+      "categoria_nombre": "Golf > Otros",
       "calculo": [
         {
           "pack": 1,
@@ -2625,8 +2625,8 @@
       "codigo": 45,
       "estado": "publicado",
       "pack": 1,
-      "categoria": "MLA372008",
-      "categoria_nombre": "Testers y Equipos de Medición > Cuenta Ganado",
+      "categoria": "MLA1347",
+      "categoria_nombre": "Golf > Otros",
       "calculo": [
         {
           "pack": 1,
