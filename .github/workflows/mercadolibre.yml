@@ -229,6 +229,12 @@ jobs:
           if [ "$ACCION" = entrada ]; then python -m agente.mercadolibre entrada "${PRODUCTO:-todos}"
           else python -m agente.mercadolibre "$ACCION"; fi
 
+      # regla del dueño (28/12/2026): buen puntaje en todos los avisos; solo lee y lista los que están abajo de 75
+      - name: Puntaje de los avisos (lunes)
+        if: github.event.schedule == '7 11 * * 1'
+        continue-on-error: true
+        run: python -m agente.mercadolibre calidad
+
       # solo lee; los lunes va después del reporte y, si falla, no lo rompe (26/12/2026)
       - name: Quejas y preguntas de clientes
         id: quejas

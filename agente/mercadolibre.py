@@ -52,6 +52,9 @@ class ErrorML(Exception):
         self.causas = list(causas)
 
 
+PUNTAJE_MINIMO = 75  # regla del dueño (28/12/2026): toda publicación con buen puntaje
+
+
 class SinEnvio(ErrorML):
     """El aviso quedaría sin Mercado Envíos: no se publica (pedido del dueño, 27/12/2026)."""
 
@@ -862,8 +865,8 @@ def armar_validado(slug, p, info):
     """Arma y valida el aviso. Todo aviso nuevo sale con Mercado Envíos (pedido del dueño, 27/12/2026): si la categoría
     no lo tiene, no se publica y hay que elegir otra que corresponda al producto (info.yaml > ml_categoria). La validación
     de ML dice que sí para categorías que después quedan sin envío: esas están en config > categorias_sin_envio.
-    Única excepción: `ml_envio: a_convenir` en info.yaml, con OK del dueño."""
-    if not a_convenir(info) and p["categoria"] in CFG.get("categorias_sin_envio", []):
+    Sin excepciones para avisos nuevos (regla del dueño, 28/12/2026): `ml_envio: a_convenir` solo describe avisos viejos."""
+    if a_convenir(info) or p["categoria"] in CFG.get("categorias_sin_envio", []):
         raise SinEnvio(f"La categoría {p.get('categoria_nombre') or p['categoria']} no tiene Mercado Envíos.")
     item, texto = armar_item(slug, p, info)
     try:
@@ -1187,6 +1190,9 @@ def calidad():
                     if r.get("status") != "COMPLETED":
                         w = r.get("wordings") or {}
                         print(f"  [{b.get('key')}/{v.get('key')}] {r.get('key')} {r.get('status')}: {w.get('title')} — {w.get('label')}")
+    bajos = sorted((x["performance"].get("score") or 0, x["producto"], x["pack"]) for x in salida
+                   if (x["performance"].get("score") or 0) < PUNTAJE_MINIMO)
+    print(f"\nBAJO {PUNTAJE_MINIMO}: {len(bajos)} de {len(salida)} avisos: " + ", ".join(f"{s} {e} ({n})" for n, s, e in bajos))
     (RAIZ / "contenido" / "ml-calidad.json").write_text(json.dumps(salida, ensure_ascii=False, indent=1) + "\n",
                                                        encoding="utf-8")
 
