@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 72,
+  "siguiente": 73,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -4156,6 +4156,63 @@
       "item_id": "MLA2445847927",
       "link": "http://articulo.mercadolibre.com.ar/MLA-2445847927-dosificador-flotante-cloro-pileta-green-golf-con-bandera-verde-_JM",
       "status_ml": "active"
+    },
+    "lapicero-bolsa-de-golf-clasica": {
+      "codigo": 72,
+      "estado": "propuesto",
+      "pack": 1,
+      "categoria": "MLA388338",
+      "categoria_nombre": "Librería > Comercial y Oficina > Organización de Escritorio > Organizadores de Escritorio",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 41600,
+          "comision": 6240,
+          "envio": 6790,
+          "envio_sumado": 8000,
+          "filamento": 4328,
+          "ganancia": 24242
+        },
+        {
+          "pack": 2,
+          "precio": 77000,
+          "comision": 11550,
+          "envio": 8290,
+          "envio_sumado": 9800,
+          "filamento": 8656,
+          "ganancia": 48504
+        },
+        {
+          "pack": 3,
+          "precio": 106000,
+          "comision": 15900,
+          "envio": 8590,
+          "envio_sumado": 10200,
+          "filamento": 12985,
+          "ganancia": 68525
+        },
+        {
+          "pack": 5,
+          "precio": 161600,
+          "comision": 24240,
+          "envio": 8790,
+          "envio_sumado": 10400,
+          "filamento": 21641,
+          "ganancia": 106929
+        },
+        {
+          "pack": 10,
+          "precio": 298500,
+          "comision": 44775,
+          "envio": 10890,
+          "envio_sumado": 12900,
+          "filamento": 43282,
+          "ganancia": 199553
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2026-12-28"
     }
   },
   "avisados": {
