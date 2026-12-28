@@ -4159,7 +4159,7 @@
     },
     "lapicero-bolsa-de-golf-clasica": {
       "codigo": 72,
-      "estado": "propuesto",
+      "estado": "publicado",
       "pack": 1,
       "categoria": "MLA388338",
       "categoria_nombre": "Librería > Comercial y Oficina > Organización de Escritorio > Organizadores de Escritorio",
@@ -4212,7 +4212,11 @@
       ],
       "referencia": null,
       "envio_estimado": [],
-      "fecha": "2026-12-28"
+      "fecha": "2026-12-28",
+      "sha_fotos": "cdd55fc2b00e62a4318cf5afa9369c77577aab96",
+      "item_id": "MLA2449874697",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-2449874697-lapicero-escritorio-bolsa-de-golf-portalapices-regalo-golf-_JM",
+      "status_ml": "paused"
     }
   },
   "avisados": {
