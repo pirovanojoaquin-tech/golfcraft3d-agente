@@ -2,14 +2,7 @@
   "ultimo_diario": "2026-12-28",
   "ultimo_precios": "2026-12-28",
   "temporada": "navidad",
-  "tienda": false,
-  "avisos_post": [
-    {
-      "texto": "📌 <b>Destacadas de Instagram (2 minutos desde el celular)</b>\n\n<b>Destacada nueva: Regalos</b> → <a href=\"https://raw.githubusercontent.com/pirovanojoaquin-tech/golfcraft3d-agente/main/contenido/media/destacadas/regalos.jpg\">portada</a> (guardala en el celu)\nCreala desde tu perfil: «+» → Historia destacada → elegí <a href=\"https://raw.githubusercontent.com/pirovanojoaquin-tech/golfcraft3d-agente/main/contenido/media/2026-12-23/historia-1.jpg\">23/12</a>, <a href=\"https://raw.githubusercontent.com/pirovanojoaquin-tech/golfcraft3d-agente/main/contenido/media/2026-12-23/historia-3.jpg\">23/12</a> → Editar portada → la imagen que guardaste.\n• Sumá a <b>Navidad</b>: <a href=\"https://raw.githubusercontent.com/pirovanojoaquin-tech/golfcraft3d-agente/main/contenido/media/2026-12-22/historia-1.jpg\">historia del 22/12</a>, <a href=\"https://raw.githubusercontent.com/pirovanojoaquin-tech/golfcraft3d-agente/main/contenido/media/2026-12-22/historia-3.jpg\">historia del 22/12</a>, <a href=\"https://raw.githubusercontent.com/pirovanojoaquin-tech/golfcraft3d-agente/main/contenido/media/2026-12-23/historia-1.jpg\">historia del 23/12</a>, <a href=\"https://raw.githubusercontent.com/pirovanojoaquin-tech/golfcraft3d-agente/main/contenido/media/2026-12-23/historia-3.jpg\">historia del 23/12</a>, <a href=\"https://raw.githubusercontent.com/pirovanojoaquin-tech/golfcraft3d-agente/main/contenido/media/2026-12-24/historia-1.jpg\">historia del 24/12</a>, <a href=\"https://raw.githubusercontent.com/pirovanojoaquin-tech/golfcraft3d-agente/main/contenido/media/2026-12-24/historia-3.jpg\">historia del 24/12</a>",
-      "fotos": [
-        "https://raw.githubusercontent.com/pirovanojoaquin-tech/golfcraft3d-agente/main/contenido/media/destacadas/regalos.jpg"
-      ]
-    }
-  ],
+  "tienda": true,
+  "avisos_post": [],
   "ultimo_aprendizaje": "2026-12-28"
 }

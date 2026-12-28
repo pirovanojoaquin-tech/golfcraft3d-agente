@@ -1,5 +1,29 @@
 {
-  "activas": [],
+  "activas": [
+    {
+      "clave": "chica-hoyo-de-putt-con-aro-2026-12-28",
+      "nombre": "Mejor precio por mayor en Hoyo de putt con aro para alfombra",
+      "tamanio": "chica",
+      "tipo": "mayorista",
+      "descuento": 0.1,
+      "productos": [
+        "hoyo-de-putt-con-aro"
+      ],
+      "desde": "2026-12-28",
+      "hasta": "2027-01-03",
+      "frase": "Llevando 2 o más, 10% off",
+      "motivo": "ya se vende: probamos subir el ticket con precio por cantidad",
+      "avisos": [
+        {
+          "slug": "hoyo-de-putt-con-aro",
+          "pack": 1,
+          "item_id": "MLA4365289910",
+          "precio_base": 14200,
+          "modo": "mayorista"
+        }
+      ]
+    }
+  ],
   "historial": [
     {
       "clave": "navidad-2026",

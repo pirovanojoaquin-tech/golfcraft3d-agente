@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-28 08:18",
+ "actualizado": "2026-12-28 18:36",
  "ml": {
   "2026-12-15": {
    "anillo-de-precision-para-el-putt": {
@@ -790,13 +790,477 @@
     "ventas": 0,
     "visitas_7d": 0
    }
+  },
+  "2026-12-28": {
+   "anillo-de-precision-para-el-putt": {
+    "avisos": 2,
+    "categoria": "entrenamiento",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "anotador-de-golpes-9-hoyos": {
+    "avisos": 1,
+    "categoria": "accesorio",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 3
+   },
+   "arbol-de-navidad-de-pelotas-de-golf": {
+    "avisos": 1,
+    "categoria": "decoracion",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 1
+   },
+   "arco-de-putting": {
+    "avisos": 1,
+    "categoria": "entrenamiento",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "arreglapiques-con-marcador": {
+    "avisos": 2,
+    "categoria": "accesorio",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "bandera-de-golf-para-el-jardin": {
+    "avisos": 1,
+    "categoria": "entrenamiento",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "base-de-tee-para-pasto-sintetico-x3": {
+    "avisos": 1,
+    "categoria": "entrenamiento",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "capsula-roscada-para-tees": {
+    "avisos": 1,
+    "categoria": "accesorio",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 1
+   },
+   "cartel-golf": {
+    "avisos": 1,
+    "categoria": "decoracion",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "cesto-pelota-de-golf": {
+    "avisos": 1,
+    "categoria": "decoracion",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "cesto-pelota-de-golf-grande": {
+    "avisos": 1,
+    "categoria": "decoracion",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 1
+   },
+   "clip-de-gorra-para-tee": {
+    "avisos": 2,
+    "categoria": "accesorio",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 1
+   },
+   "conos-de-distancia-para-putt-x5": {
+    "avisos": 1,
+    "categoria": "entrenamiento",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 1
+   },
+   "contador-de-golpes-de-bolsillo": {
+    "avisos": 1,
+    "categoria": "accesorio",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 3
+   },
+   "devolucion-de-bola-para-el-putt": {
+    "avisos": 1,
+    "categoria": "entrenamiento",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "dispensador-de-pelotas-para-practicar-putt": {
+    "avisos": 1,
+    "categoria": "entrenamiento",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 2
+   },
+   "entrenador-de-alineacion-zwing": {
+    "avisos": 1,
+    "categoria": "entrenamiento",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 1
+   },
+   "entrenador-de-presion-para-el-putt": {
+    "avisos": 1,
+    "categoria": "entrenamiento",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 1
+   },
+   "escultura-de-golfista": {
+    "avisos": 1,
+    "categoria": "decoracion",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "etiqueta-de-bolsa-con-tu-nombre": {
+    "avisos": 2,
+    "categoria": "accesorio",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 2
+   },
+   "exhibidor-de-pared-para-12-pelotas": {
+    "avisos": 1,
+    "categoria": "decoracion",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "exhibidor-hoyo-en-uno-con-tu-nombre": {
+    "avisos": 1,
+    "categoria": "regalo",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 1
+   },
+   "gorro-de-papa-noel-para-tu-pelota-de-golf": {
+    "avisos": 1,
+    "categoria": "regalo",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "guia-de-agarre-para-el-palo": {
+    "avisos": 2,
+    "categoria": "entrenamiento",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "herramienta-de-golf-5-en-1": {
+    "avisos": 1,
+    "categoria": "accesorio",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "hoyo-de-practica-con-bandera": {
+    "avisos": 1,
+    "categoria": "entrenamiento",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 2
+   },
+   "hoyo-de-putt-con-aro": {
+    "avisos": 1,
+    "categoria": "entrenamiento",
+    "preguntas": 1,
+    "ventas": 2,
+    "visitas_7d": 3
+   },
+   "hoyo-de-putt-con-banderin": {
+    "avisos": 1,
+    "categoria": "entrenamiento",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 1
+   },
+   "hoyo-de-putt-con-rampa-y-flecha": {
+    "avisos": 1,
+    "categoria": "entrenamiento",
+    "preguntas": 3,
+    "ventas": 0,
+    "visitas_7d": 6
+   },
+   "hoyo-flotante-con-bandera-para-pileta": {
+    "avisos": 1,
+    "categoria": "decoracion",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "lapicero-bolsa-de-golf-clasica": {
+    "avisos": 1,
+    "categoria": "regalo",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "marcador-de-bola": {
+    "avisos": 2,
+    "categoria": "accesorio",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 1
+   },
+   "marcador-de-gorra-con-contador": {
+    "avisos": 1,
+    "categoria": "accesorio",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 2
+   },
+   "marcador-de-linea-para-pelota": {
+    "avisos": 2,
+    "categoria": "accesorio",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 7
+   },
+   "marcadores-de-bola-con-tu-inicial-x4": {
+    "avisos": 2,
+    "categoria": "regalo",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "marcadores-de-bola-navidenos-x4": {
+    "avisos": 1,
+    "categoria": "regalo",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 1
+   },
+   "marcadores-de-green-x5": {
+    "avisos": 1,
+    "categoria": "accesorio",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 1
+   },
+   "pack-de-8-tees-de-golf": {
+    "avisos": 2,
+    "categoria": "accesorio",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 1
+   },
+   "pelota-de-golf-articulada": {
+    "avisos": 1,
+    "categoria": "decoracion",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 1
+   },
+   "porta-guante-de-golf": {
+    "avisos": 2,
+    "categoria": "accesorio",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 2
+   },
+   "porta-pelota-y-tees-para-la-bolsa": {
+    "avisos": 1,
+    "categoria": "accesorio",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 1
+   },
+   "portabebidas-bolsa-de-golf": {
+    "avisos": 1,
+    "categoria": "regalo",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "portalapices-pelota-con-agujeros": {
+    "avisos": 1,
+    "categoria": "regalo",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "portatees-colgante": {
+    "avisos": 1,
+    "categoria": "accesorio",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "portatees-con-argolla": {
+    "avisos": 1,
+    "categoria": "accesorio",
+    "preguntas": 1,
+    "ventas": 0,
+    "visitas_7d": 3
+   },
+   "portautiles-bolsa-de-golf-grande": {
+    "avisos": 1,
+    "categoria": "regalo",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "portautiles-pelota-de-golf": {
+    "avisos": 1,
+    "categoria": "regalo",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "posa-palos-para-el-green": {
+    "avisos": 2,
+    "categoria": "accesorio",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "posavasos-de-golf-x4": {
+    "avisos": 1,
+    "categoria": "regalo",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 1
+   },
+   "puertas-de-putt-x3": {
+    "avisos": 1,
+    "categoria": "entrenamiento",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "rampa-de-putt-con-retorno": {
+    "avisos": 1,
+    "categoria": "entrenamiento",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "rampa-de-velocidad-para-putt": {
+    "avisos": 1,
+    "categoria": "entrenamiento",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "recogepelotas-para-el-putter": {
+    "avisos": 2,
+    "categoria": "accesorio",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 1
+   },
+   "riel-de-golpe-para-el-putt": {
+    "avisos": 1,
+    "categoria": "entrenamiento",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "soporte-de-alineacion-para-launch-monitor": {
+    "avisos": 1,
+    "categoria": "entrenamiento",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "soporte-de-celular-caddie": {
+    "avisos": 1,
+    "categoria": "regalo",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "soporte-de-pared-para-3-palos": {
+    "avisos": 1,
+    "categoria": "decoracion",
+    "preguntas": 1,
+    "ventas": 0,
+    "visitas_7d": 1
+   },
+   "soporte-de-plano-de-swing": {
+    "avisos": 2,
+    "categoria": "entrenamiento",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 1
+   },
+   "soporte-para-guante-con-forma-de-mano": {
+    "avisos": 1,
+    "categoria": "accesorio",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "tee-calado-para-alfombra-x3": {
+    "avisos": 1,
+    "categoria": "entrenamiento",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 1
+   },
+   "tees-de-aletas-x10": {
+    "avisos": 1,
+    "categoria": "accesorio",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "trofeo-de-golf": {
+    "avisos": 1,
+    "categoria": "regalo",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 2
+   },
+   "union-en-t-para-varillas-de-alineacion": {
+    "avisos": 2,
+    "categoria": "entrenamiento",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 1
+   },
+   "valija-para-6-pelotas-de-golf": {
+    "avisos": 1,
+    "categoria": "accesorio",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 1
+   },
+   "varillas-de-alineacion-desmontables": {
+    "avisos": 1,
+    "categoria": "entrenamiento",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   },
+   "varillas-de-alineacion-hexagonales": {
+    "avisos": 1,
+    "categoria": "entrenamiento",
+    "preguntas": 0,
+    "ventas": 0,
+    "visitas_7d": 0
+   }
   }
  },
  "no_soportadas": {},
  "permisos": {
   "detalle": "El token tiene el permiso de insights",
   "insights": true,
-  "probado": "2026-12-28 08:16",
+  "probado": "2026-12-28 18:34",
   "token": true
  },
  "piezas": {
@@ -5117,6 +5581,7 @@
     "titulo": "serif"
    },
    "fecha": "2026-12-20",
+   "final": true,
    "hora": "12:30",
    "ig": {
     "alcance": 11,
@@ -5212,7 +5677,7 @@
    "tipo": "STORY"
   },
   "2026-12-21-post": {
-   "edad_h": 164,
+   "edad_h": 174,
    "etiquetas": {
     "atmosfera": "navideno",
     "carpi": true,
@@ -5232,20 +5697,20 @@
    "fecha": "2026-12-21",
    "hora": "12:30",
    "ig": {
-    "alcance": 19,
+    "alcance": 20,
     "comentarios": 0,
     "compartidas": 0,
     "guardados": 0,
     "interacciones": 0,
     "me_gusta": 0,
-    "vistas": 58
+    "vistas": 60
    },
-   "medido": "2026-12-28 08:16",
+   "medido": "2026-12-28 18:34",
    "tipo": "CAROUSEL"
   },
   "2026-12-21-reel": {
    "duracion_s": 29.2,
-   "edad_h": 167,
+   "edad_h": 177,
    "etiquetas": {
     "ambiente": "living-navidad",
     "atmosfera": "navideno",
@@ -5281,7 +5746,7 @@
     "tiempo_total_ms": 671682,
     "vistas": 115
    },
-   "medido": "2026-12-28 08:16",
+   "medido": "2026-12-28 18:34",
    "tipo": "REEL"
   },
   "2026-12-22-historia-1": {
@@ -5366,7 +5831,7 @@
    "tipo": "STORY"
   },
   "2026-12-22-post": {
-   "edad_h": 139,
+   "edad_h": 150,
    "etiquetas": {
     "atmosfera": "navideno",
     "carpi": true,
@@ -5386,20 +5851,20 @@
    "fecha": "2026-12-22",
    "hora": "12:30",
    "ig": {
-    "alcance": 23,
+    "alcance": 24,
     "comentarios": 0,
     "compartidas": 0,
     "guardados": 0,
     "interacciones": 1,
     "me_gusta": 1,
-    "vistas": 55
+    "vistas": 57
    },
-   "medido": "2026-12-28 08:16",
+   "medido": "2026-12-28 18:34",
    "tipo": "CAROUSEL"
   },
   "2026-12-22-reel": {
    "duracion_s": 41.12,
-   "edad_h": 130,
+   "edad_h": 141,
    "etiquetas": {
     "ambiente": "green-atardecer",
     "carpi": true,
@@ -5417,18 +5882,18 @@
    "fecha": "2026-12-22",
    "hora": "19:00",
    "ig": {
-    "alcance": 153,
+    "alcance": 154,
     "comentarios": 0,
     "compartidas": 0,
     "guardados": 0,
     "interacciones": 9,
     "me_gusta": 7,
-    "retencion": 0.316,
-    "tiempo_medio_ms": 12988,
-    "tiempo_total_ms": 2402817,
-    "vistas": 194
+    "retencion": 0.314,
+    "tiempo_medio_ms": 12924,
+    "tiempo_total_ms": 2403982,
+    "vistas": 195
    },
-   "medido": "2026-12-28 08:16",
+   "medido": "2026-12-28 18:34",
    "tipo": "REEL"
   },
   "2026-12-23-historia-1": {
@@ -5513,7 +5978,7 @@
    "tipo": "STORY"
   },
   "2026-12-23-post": {
-   "edad_h": 116,
+   "edad_h": 126,
    "etiquetas": {
     "atmosfera": "navideno",
     "carpi": true,
@@ -5541,7 +6006,7 @@
     "me_gusta": 0,
     "vistas": 43
    },
-   "medido": "2026-12-28 08:16",
+   "medido": "2026-12-28 18:34",
    "tipo": "CAROUSEL"
   },
   "2026-12-24-historia-1": {
@@ -5626,7 +6091,7 @@
    "tipo": "STORY"
   },
   "2026-12-24-post": {
-   "edad_h": 92,
+   "edad_h": 102,
    "etiquetas": {
     "atmosfera": "navideno",
     "carpi": true,
@@ -5655,12 +6120,12 @@
     "me_gusta": 1,
     "vistas": 91
    },
-   "medido": "2026-12-28 08:16",
+   "medido": "2026-12-28 18:34",
    "tipo": "CAROUSEL"
   },
   "2026-12-24-reel": {
    "duracion_s": 20.0,
-   "edad_h": 85,
+   "edad_h": 95,
    "etiquetas": {
     "ambiente": "living",
     "atmosfera": "tranquilo",
@@ -5696,7 +6161,7 @@
     "tiempo_total_ms": 456646,
     "vistas": 135
    },
-   "medido": "2026-12-28 08:16",
+   "medido": "2026-12-28 18:34",
    "tipo": "REEL"
   },
   "2026-12-25-historia-1": {
@@ -5781,7 +6246,7 @@
    "tipo": "STORY"
   },
   "2026-12-25-post": {
-   "edad_h": 68,
+   "edad_h": 78,
    "etiquetas": {
     "atmosfera": "navideno",
     "carpi": true,
@@ -5802,20 +6267,20 @@
    "fecha": "2026-12-25",
    "hora": "12:30",
    "ig": {
-    "alcance": 25,
+    "alcance": 26,
     "comentarios": 0,
     "compartidas": 0,
     "guardados": 0,
     "interacciones": 0,
     "me_gusta": 0,
-    "vistas": 75
+    "vistas": 79
    },
-   "medido": "2026-12-28 08:16",
+   "medido": "2026-12-28 18:34",
    "tipo": "CAROUSEL"
   },
   "2026-12-25-reel": {
    "duracion_s": 20.6,
-   "edad_h": 61,
+   "edad_h": 71,
    "etiquetas": {
     "ambiente": "patio-navidad-verano",
     "atmosfera": "navideno",
@@ -5851,7 +6316,7 @@
     "tiempo_total_ms": 456180,
     "vistas": 136
    },
-   "medido": "2026-12-28 08:16",
+   "medido": "2026-12-28 18:34",
    "tipo": "REEL"
   },
   "2026-12-26-historia-1": {
@@ -5936,7 +6401,7 @@
    "tipo": "STORY"
   },
   "2026-12-26-post": {
-   "edad_h": 44,
+   "edad_h": 54,
    "etiquetas": {
     "atmosfera": "navideno",
     "carpi": true,
@@ -5957,20 +6422,20 @@
    "fecha": "2026-12-26",
    "hora": "12:30",
    "ig": {
-    "alcance": 14,
+    "alcance": 16,
     "comentarios": 0,
     "compartidas": 0,
     "guardados": 0,
-    "interacciones": 0,
-    "me_gusta": 0,
-    "vistas": 39
+    "interacciones": 1,
+    "me_gusta": 1,
+    "vistas": 43
    },
-   "medido": "2026-12-28 08:16",
+   "medido": "2026-12-28 18:34",
    "tipo": "CAROUSEL"
   },
   "2026-12-26-reel": {
    "duracion_s": 22.6,
-   "edad_h": 37,
+   "edad_h": 47,
    "etiquetas": {
     "ambiente": "living",
     "atmosfera": "tranquilo",
@@ -6006,7 +6471,7 @@
     "tiempo_total_ms": 384298,
     "vistas": 126
    },
-   "medido": "2026-12-28 08:16",
+   "medido": "2026-12-28 18:34",
    "tipo": "REEL"
   },
   "2026-12-27-historia-1": {
@@ -6024,6 +6489,7 @@
     "temporada": "navidad"
    },
    "fecha": "2026-12-27",
+   "final": true,
    "hora": "10:00",
    "ig": {
     "alcance": 20,
@@ -6050,6 +6516,7 @@
     "temporada": "navidad"
    },
    "fecha": "2026-12-27",
+   "final": true,
    "hora": "16:00",
    "ig": {
     "alcance": 11,
@@ -6062,7 +6529,7 @@
    "tipo": "STORY"
   },
   "2026-12-27-historia-3": {
-   "edad_h": 12,
+   "edad_h": 22,
    "etiquetas": {
     "atmosfera": "navideno",
     "carpi": true,
@@ -6078,17 +6545,17 @@
    "fecha": "2026-12-27",
    "hora": "20:30",
    "ig": {
-    "alcance": 10,
+    "alcance": 15,
     "compartidas": 0,
     "interacciones": 0,
     "respuestas": 0,
-    "vistas": 12
+    "vistas": 21
    },
-   "medido": "2026-12-28 08:16",
+   "medido": "2026-12-28 18:34",
    "tipo": "STORY"
   },
   "2026-12-27-post": {
-   "edad_h": 20,
+   "edad_h": 30,
    "etiquetas": {
     "atmosfera": "navideno",
     "carpi": true,
@@ -6109,20 +6576,20 @@
    "fecha": "2026-12-27",
    "hora": "12:30",
    "ig": {
-    "alcance": 9,
+    "alcance": 11,
     "comentarios": 2,
     "compartidas": 0,
     "guardados": 0,
     "interacciones": 2,
     "me_gusta": 0,
-    "vistas": 28
+    "vistas": 33
    },
-   "medido": "2026-12-28 08:16",
+   "medido": "2026-12-28 18:34",
    "tipo": "CAROUSEL"
   },
   "2026-12-27-reel": {
    "duracion_s": 21.3,
-   "edad_h": 13,
+   "edad_h": 23,
    "etiquetas": {
     "ambiente": "verano-pileta",
     "atmosfera": "gracioso",
@@ -6147,19 +6614,104 @@
    "fecha": "2026-12-27",
    "hora": "19:00",
    "ig": {
-    "alcance": 112,
+    "alcance": 115,
     "comentarios": 0,
     "compartidas": 0,
     "guardados": 0,
     "interacciones": 1,
     "me_gusta": 1,
-    "retencion": 0.226,
-    "tiempo_medio_ms": 4815,
-    "tiempo_total_ms": 549006,
-    "vistas": 136
+    "retencion": 0.235,
+    "tiempo_medio_ms": 5002,
+    "tiempo_total_ms": 590307,
+    "vistas": 140
    },
-   "medido": "2026-12-28 08:16",
+   "medido": "2026-12-28 18:34",
    "tipo": "REEL"
+  },
+  "2026-12-28-historia-1": {
+   "edad_h": 8,
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": true,
+    "categoria": "regalo",
+    "dia": "lunes",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "lapicero-bolsa-de-golf-clasica",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-28",
+   "hora": "10:00",
+   "ig": {
+    "alcance": 12,
+    "compartidas": 0,
+    "interacciones": 0,
+    "respuestas": 0,
+    "vistas": 16
+   },
+   "medido": "2026-12-28 18:34",
+   "tipo": "STORY"
+  },
+  "2026-12-28-historia-2": {
+   "edad_h": 2,
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": true,
+    "categoria": "general",
+    "dia": "lunes",
+    "formato": "historia",
+    "franja": "tarde",
+    "hora": "16:00",
+    "plantilla": "texto",
+    "producto": "general",
+    "temporada": "navidad"
+   },
+   "fecha": "2026-12-28",
+   "hora": "16:00",
+   "ig": {
+    "alcance": 0,
+    "compartidas": 0,
+    "interacciones": 0,
+    "respuestas": 0,
+    "vistas": 5
+   },
+   "medido": "2026-12-28 18:34",
+   "tipo": "STORY"
+  },
+  "2026-12-28-post": {
+   "edad_h": 6,
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": true,
+    "categoria": "regalo",
+    "colores": "marca-nieve-rojo",
+    "dia": "lunes",
+    "fondo": "puntos",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "situacion",
+    "hora": "12:30",
+    "plantilla": "collage",
+    "producto": "lapicero-bolsa-de-golf-clasica",
+    "prueba": "portada-collage-vs-sangre:a",
+    "temporada": "navidad",
+    "titulo": "serif"
+   },
+   "fecha": "2026-12-28",
+   "hora": "12:30",
+   "ig": {
+    "alcance": 8,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 1,
+    "me_gusta": 1,
+    "vistas": 21
+   },
+   "medido": "2026-12-28 18:34",
+   "tipo": "CAROUSEL"
   }
  },
  "web": {
@@ -6217,8 +6769,11 @@
     }
    },
    "2026-12-28": {
-    "nuevos": {},
+    "nuevos": {
+     "entrenador-de-presion-para-el-putt": 1
+    },
     "totales": {
+     "entrenador-de-presion-para-el-putt": 1,
      "hoyo-de-putt-con-aro": 1,
      "marcador-de-linea-para-pelota": 1,
      "rampa-de-putt-con-retorno": 1
@@ -6226,12 +6781,12 @@
    }
   },
   "embudo": {
-   "abre": 5,
-   "catalogo": 0,
+   "abre": 8,
+   "catalogo": 3,
    "ml": 0,
-   "quedo": 0,
-   "visita": 180,
-   "visita-ig": 169
+   "quedo": 2,
+   "visita": 191,
+   "visita-ig": 170
   },
   "embudo_dias": {
    "2026-12-27": {
@@ -6243,18 +6798,19 @@
     "visita-ig": 165
    },
    "2026-12-28": {
-    "abre": 5,
-    "catalogo": 0,
+    "abre": 8,
+    "catalogo": 3,
     "ml": 0,
-    "quedo": 0,
-    "visita": 180,
-    "visita-ig": 169
+    "quedo": 2,
+    "visita": 191,
+    "visita-ig": 170
    }
   },
   "estado": "ok",
   "fuente": "https://abacus.jasoncameron.dev (golfcraft3d-web)",
-  "total": 3,
+  "total": 4,
   "totales": {
+   "entrenador-de-presion-para-el-putt": 1,
    "hoyo-de-putt-con-aro": 1,
    "marcador-de-linea-para-pelota": 1,
    "rampa-de-putt-con-retorno": 1
