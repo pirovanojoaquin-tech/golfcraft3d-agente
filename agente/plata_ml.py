@@ -64,7 +64,9 @@ def cobro(p):
     return r
 
 
-def ventas(desde):
+def ventas(desde, cargos_envio=None):
+    """`cargos_envio`: {orden: lo que ML facturó por envío}. El número de orden no sale de esta función."""
+    cargos_envio = cargos_envio or {}
     estado, filas, envios = ml.cargar(), [], set()
     ordenes, salto = [], 0
     while True:
@@ -90,8 +92,11 @@ def ventas(desde):
         if envio and envio not in envios and r["cobrado"] > 0:
             envios.add(envio)  # un envío puede llevar varias órdenes: se cuenta una sola vez
             est, c = _get(f"/shipments/{envio}/costs")
-            if est < 400 and not r["envio"]:
-                r["envio"] += sum((x.get("cost") or 0) for x in c.get("senders") or [])
+            if est < 400:
+                r["envio_comprador"] = (c.get("receiver") or {}).get("cost") or 0
+                if not r["envio"]:
+                    r["envio"] += sum((x.get("cost") or 0) for x in c.get("senders") or [])
+        r["envio_facturado"] = cargos_envio.get(str(o["id"]), 0)
         nombres, unidades, material, sin_costo = [], 0, 0, False
         for it in o.get("order_items") or []:
             slug, pack = ml.pack_de_item(estado, it["item"]["id"])
@@ -106,7 +111,7 @@ def ventas(desde):
             material = 0
         f = {"fecha": datetime.fromisoformat(o["date_created"]).astimezone(ml.ARG).strftime("%Y-%m-%d"),
              "producto": " + ".join(nombres), "unidades": unidades, "libera": libera, "liberado": bool(liberado and libera)}
-        for k in ("cobrado", "comision", "envio", "impuestos", "otros", "devuelto"):
+        for k in ("cobrado", "comision", "envio", "impuestos", "otros", "devuelto", "envio_comprador", "envio_facturado"):
             f[k] = round(r[k])
         f["neto"] = f["cobrado"] - f["comision"] - f["envio"] - f["impuestos"] - f["otros"]
         f["material"] = round(material)
@@ -165,18 +170,24 @@ def publicidad(hoy, periodos):
 # ---------- facturas de ML (control) ----------
 
 def facturado():
-    """Lo que ML ya anotó en la factura del mes abierto y del anterior, sumado por concepto (sin datos de ventas)."""
-    out = []
+    """(facturas, cargos de envío por orden): lo que ML anotó en la factura abierta y en la anterior, sumado por concepto."""
+    out, envios = [], defaultdict(float)
     for per in _leer("/billing/integration/monthly/periods", group="ML", document_type="BILL", limit=2).get("results") or []:
         d = _leer(f"/billing/integration/periods/key/{per['key']}/group/ML/details", document_type="BILL", limit=1000)
-        suma = defaultdict(float)
+        suma, cargos = defaultdict(float), []
         for x in d.get("results") or []:
             c = x.get("charge_info") or {}
-            suma[(c.get("transaction_detail") or "Otro").strip()] += (c.get("detail_amount") or 0) * (1 if c.get("detail_type") == "CHARGE" else -1)
+            monto = (c.get("detail_amount") or 0) * (1 if c.get("detail_type") == "CHARGE" else -1)
+            suma[(c.get("transaction_detail") or "Otro").strip()] += monto
+            if "env" in str(c.get("transaction_detail")).lower():
+                ordenes = [y.get("order_id") for y in x.get("sales_info") or []] or [y.get("order_id") for y in x.get("items_info") or []]
+                envios[str(ordenes[0]) if ordenes else "?"] += monto
+                cargos.append({"monto": round(monto), "pago_comprador": (x.get("shipping_info") or {}).get("receiver_shipping_cost"),
+                               "debitado": c.get("debited_from_operation"), "con_orden": bool(ordenes), "ordenes": len(ordenes)})
         out.append({"desde": str(per["period"]["date_from"])[:10], "hasta": str(per["period"]["date_to"])[:10],
                     "abierto": per.get("period_status") == "OPEN", "total": round(per.get("amount") or 0),
-                    "deuda": round(per.get("unpaid_amount") or 0), "conceptos": {k: round(v) for k, v in suma.items()}})
-    return out
+                    "deuda": round(per.get("unpaid_amount") or 0), "conceptos": {k: round(v) for k, v in suma.items()}, "envios": cargos})
+    return out, envios
 
 
 # ---------- armar y guardar ----------
@@ -192,20 +203,21 @@ def periodos_de(hoy):
 def armar(hoy=None):
     hoy = hoy or datetime.now(ml.ARG)
     per = periodos_de(hoy)
-    doc = {"actualizado": hoy.strftime("%Y-%m-%d %H:%M"), "hoy": hoy.strftime("%Y-%m-%d"), "periodos": per, "avisos_error": [],
-           "ventas": ventas(per["todo"][0]), "publicidad": None, "publicidad_dias": [], "facturas": []}
+    errores, facturas, cargos = [], [], {}
+    try:
+        facturas, cargos = facturado()
+    except ml.ErrorML as e:
+        print(f"Facturas: {e}")
+        errores.append("facturas")
+    doc = {"actualizado": hoy.strftime("%Y-%m-%d %H:%M"), "hoy": hoy.strftime("%Y-%m-%d"), "periodos": per, "avisos_error": errores,
+           "ventas": ventas(per["todo"][0], cargos), "publicidad": None, "publicidad_dias": [], "facturas": facturas}
     try:
         doc["publicidad"], dias = publicidad(hoy, per)
         doc["publicidad_dias"] = [{"fecha": k, **{c: round(x, 2) for c, x in v.items()}} for k, v in sorted(dias.items())
                                   if v["gasto"] or v["vistas"]]
     except ml.ErrorML as e:  # sin la publicidad igual sirven las ventas; el panel lo dice en vez de mostrar $0
         print(f"Publicidad: {e}")
-        doc["avisos_error"].append("publicidad")
-    try:
-        doc["facturas"] = facturado()
-    except ml.ErrorML as e:
-        print(f"Facturas: {e}")
-        doc["avisos_error"].append("facturas")
+        errores.append("publicidad")
     return doc
 
 
