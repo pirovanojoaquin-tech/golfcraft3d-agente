@@ -54,7 +54,8 @@ def cartel(cual, l1, l2):
     hueco = caja(-ENC[0] / 2, -1, 1.8, ENC[0] / 2, PROF, 1.8 + ENC[1])
     boca = trimesh.creation.extrude_polygon(Polygon([(-ENC[0] / 2 - 1, -0.1), (ENC[0] / 2 + 1, -0.1), (ENC[0] / 2, 1.4), (-ENC[0] / 2, 1.4)]), ENC[1])
     lapiz = cilindro(4.1, -1, 30, X - 9.5, PIE - 1.5 - 9)      # agujero para el lápiz con hilo
-    cuerpo = restar(base, hueco, mover(boca, 0, 0, 1.8), lapiz, cilindro(4.1, ESP_PIE - 0.8, ESP_PIE + 0.1, X - 9.5, PIE - 10.5, r2=5))
+    cuerpo = restar(base, hueco, mover(boca, 0, 0, 1.8), lapiz, cilindro(4.1, ESP_PIE - 0.8, ESP_PIE + 0.1, X - 9.5, PIE - 10.5, r2=5),
+                    extruir(affinity.translate(affinity.scale(texto('GOLFCRAFT3D', 8, ancho_max=80), -1, 1, origin=(0, 0)), 0, ALTO - 30), 1.4, -1))
     t = unary_union([affinity.translate(texto(l1, 11.5, ancho_max=72), 17.5, ALTO - 14.5),
                      affinity.translate(texto(l2, 11.5, ancho_max=72), 17.5, ALTO - 31)])
     ic = affinity.translate(affinity.scale(dibujo(cual), 1.12, 1.12, origin=(0, 0)), -X + 24, ALTO - 23)

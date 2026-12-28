@@ -1,0 +1,243 @@
+nombre: Pelota de conexión para el swing
+descripcion: 'Va entre los antebrazos y ayuda a que los dos brazos se muevan juntos en el swing: si se separan,
+  se cae y te das cuenta al instante. Mide 14,6 cm y tiene dos canales inclinados como los antebrazos. Incluye cordón
+  elástico. Diseño propio.'
+personalizable: Color de cada mitad a elección y tu nombre grabado en una de las dos.
+precio: 16700
+gramos: 127.3
+tiempo: 12 h 10 min
+colores: &id001
+- rojo
+- amarillo
+- azul
+notas: 'Gramos y tiempo: PrusaSlicer con el relleno que dice cada pieza.'
+origen: propio
+diseno: pelota-de-conexion-para-el-swing
+printables_id: null
+url: null
+autor: GolfCraft3D
+licencia: Diseño propio
+sin_3d: true
+destacado: false
+escala: null
+reel: false
+en_preparacion: true
+espera_prueba_de_impresion: true
+listo_para_planificar: false
+categoria: entrenamiento
+piezas:
+- archivo: derecha.stl
+  ruta: disenos/pelota-de-conexion-para-el-swing/vista-derecha.stl
+  gramos: 61.0
+- archivo: izquierda.stl
+  ruta: disenos/pelota-de-conexion-para-el-swing/vista-izquierda.stl
+  gramos: 61.0
+  color: negro
+- archivo: cordon.stl
+  ruta: disenos/pelota-de-conexion-para-el-swing/vista-cordon.stl
+  gramos: 0
+  color: gris
+  nota: 'Cordón elástico de 4 a 5 mm: se compra.'
+piezas_nota: 'Las vistas muestran la pelota armada, solo para las fotos. Para imprimir: mitad-izquierda.stl, mitad-derecha.stl
+  y traba.stl (5,3 g, sumados en el total).'
+costo_extra: Falta sumar al precio el cordón elástico de 4 a 5 mm (unos 70 cm) cuando el dueño lo compre.
+armado: Dos mitades unidas con una traba hexagonal y pegamento; el cordón pasa por el agujero. Se entrega armada.
+combinaciones:
+- nombre: Rojo y negro
+  colores:
+    derecha: rojo
+    izquierda: negro
+    cordon: gris
+- nombre: Amarillo y negro
+  colores:
+    derecha: amarillo
+    izquierda: negro
+    cordon: gris
+- nombre: Azul y negro
+  colores:
+    derecha: azul
+    izquierda: negro
+    cordon: gris
+ml_titulo: Pelota Entrenador De Swing Golf Conexion Brazos Practica
+problema: En el swing los brazos se separan y la pelota sale para cualquier lado.
+palabra: CONEXION
+ficha:
+  que_es: Una pelota de 14,6 cm con dos canales donde apoyan los antebrazos.
+  para_que_sirve: Sentir si los dos brazos se mueven juntos durante el swing.
+  como_se_usa:
+  - Se pasa el cordón por el cuello.
+  - Se toma el palo y se apoya la pelota entre los antebrazos.
+  - Se hacen medios swings suaves sin que se caiga.
+  - Si se cae, los brazos se separaron.
+  donde_y_cuando: En casa sin pelota o en el driving, con golpes cortos.
+  escenas:
+  - Sobre una mesa, con el cordón y los dos colores a la vista.
+  - En el pasto del driving, con un palo al lado.
+  - De costado, para ver el canal donde apoya el brazo.
+  errores_a_evitar:
+  - Brazos o manos inventados o deformados.
+  - 'Mostrarla sin el cordón: viene incluido.'
+  - Prometer que baja el handicap o que reemplaza al profesor.
+  - Usarla con el driver a toda velocidad.
+  uso_dificil_en_foto: true
+  uso_dificil_en_foto_motivo: 'Se entiende puesta entre los brazos y en movimiento: va con reel animado.'
+  publico: Golfistas que toman clases o practican en casa; profesores.
+  ocasion: Todo el año; Día del Padre.
+  colores_motivo: 'Dos colores fuertes: se ve qué brazo se separó.'
+medidas_mm:
+  largo: 146
+  ancho: 121
+  alto: 146
+tomas:
+- nombre: uso-1
+  escena: real
+  params:
+    exposicion: -0.2
+    hdri: cayley_interior
+    hdri_color: 0.6
+    madera: white_oak_veneer
+    madera_mm: 1500
+    mesa_centro:
+    - 0
+    - -100
+    mesa_mm:
+    - 2600
+    - 1800
+    ventana: 0.4
+    fstop: 8
+    encuadre_mm:
+    - 0
+    - 45
+    - 66
+    - 185
+    - 150
+    - 150
+  angulo: 18
+  giro: 20
+  margen: 1.15
+  color: rojo
+- nombre: uso-2
+  escena: real
+  params:
+    exposicion: 0.1
+    hdri: limpopo_golf_course
+    hdri_giro: 48
+    fstop: 6
+    pasto:
+    - alto: 4.5
+      ancho: 0.6
+      claro: '#8DBB4C'
+      oscuro: '#34661F'
+      por_cm2: 110
+      silueta: true
+      tam:
+      - 4000
+      - 4000
+      z: -3
+      centro:
+      - 563
+      - 1060
+    - alto: 22
+      ancho: 3
+      baldosa: 300
+      por_cm2: 2.5
+      tam:
+      - 5000
+      - 5000
+      z: -4
+      centro:
+      - 3005
+      - 5651
+    encuadre_mm:
+    - 0
+    - 45
+    - 66
+    - 185
+    - 150
+    - 150
+    props:
+    - tipo: pelota
+      pos:
+      - 74
+      - -98
+    - tipo: pelota
+      pos:
+      - 14
+      - -128
+  angulo: 16
+  giro: -28
+  margen: 1.2
+  color: rojo
+- nombre: uso-3
+  escena: real
+  params:
+    exposicion: -0.7
+    hdri: wooden_lounge
+    hdri_color: 0.55
+    madera: walnut_veneer
+    madera_mm: 1500
+    mesa_centro:
+    - 0
+    - -100
+    mesa_mm:
+    - 2600
+    - 1800
+    ventana: 0.4
+    fstop: 8
+    encuadre_mm:
+    - 0
+    - 45
+    - 66
+    - 185
+    - 150
+    - 150
+  angulo: 14
+  giro: 62
+  margen: 1.15
+  color: amarillo
+- nombre: colores
+  escena: real
+  params:
+    exposicion: -0.25
+    hdri: lythwood_room
+    hdri_color: 0.5
+    madera: wood_table_001
+    madera_brillo: 1.1
+    madera_color: 0.6
+    madera_mm: 1100
+    mesa_centro:
+    - 0
+    - -100
+    mesa_mm:
+    - 2600
+    - 1800
+    ventana: 0.4
+    fstop: 8
+    encuadre_mm:
+    - 0
+    - 45
+    - 66
+    - 185
+    - 150
+    - 150
+  angulo: 18
+  giro: 20
+  margen: 1.15
+  colores:
+  - rojo
+  - amarillo
+  - azul
+evaluacion:
+  compra: 8
+  funcion: 8
+  lindo: 8
+  innovador: 8
+  publico: 7
+  regalo: 7
+  porque: 'La idea del dueño: conocida en espuma, acá en tus colores y con tu nombre.'
+  fecha: 2026-12-28
+inspiracion: 'Las pelotas de conexión de espuma o inflables que se ponen entre los brazos (15 a 19 cm, unos 10 cm
+  entre brazos). En 3D mejora: canales con la inclinación real de los antebrazos, dos colores a elección, no se
+  desinfla ni se marca. Forma propia. Idea del dueño, 28/12/2026.'
+uso_dificil_en_foto: true
+colores_png: *id001

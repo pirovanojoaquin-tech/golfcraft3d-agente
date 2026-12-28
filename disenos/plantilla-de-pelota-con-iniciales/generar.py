@@ -41,7 +41,8 @@ agarre = [cilindro(2.0, 4, ALTO + 1, (RE + 1.05) * np.cos(np.radians(a)), (RE + 
           for a in range(0, 360, 12) if min(a % 180, 180 - a % 180) > 14]
 tapa = Point(0, 0).buffer(RE - 5, 64)
 cuerpo = restar(cuerpo, bola, *agarre, *calado, extruir(tapa, 1.8, -1))
-acento = restar(extruir(tapa, 0.8), *calado)
+marca = affinity.translate(affinity.scale(texto('GOLFCRAFT3D', 2.6, ancho_max=26), -1, 1, origin=(0, 0)), 0, -13)
+acento = restar(extruir(tapa, 0.8), *calado, extruir(marca, 3, -1))
 guardar(cuerpo, AQUI / "cuerpo.stl"); guardar(acento, AQUI / "acento.stl")
 # apoyada sobre la pelota, con las letras hacia arriba
 v = lambda m: mover(girar(m, 180, (0, 1, 0)), 0, 0, PISO + R + 42.67 / 2)

@@ -1,0 +1,235 @@
+nombre: Plantilla para marcar tu pelota con tus iniciales
+descripcion: 'Se apoya sobre la pelota y pasás el fibrón por las letras: marca tus iniciales y una línea para alinear
+  el putt, siempre iguales. Se hace con tus iniciales (hasta tres letras). Mide 5,2 cm de diámetro. Usar fibrón
+  permanente de punta fina (no incluido). Diseño propio.'
+personalizable: Tus iniciales (hasta tres letras) y los dos colores a elección.
+precio: 7000
+gramos: 19.2
+tiempo: 1 h 30 min
+colores: &id001
+- negro
+- azul
+- rojo
+notas: 'Gramos y tiempo: PrusaSlicer con el relleno que dice cada pieza.'
+origen: propio
+diseno: plantilla-de-pelota-con-iniciales
+printables_id: null
+url: null
+autor: GolfCraft3D
+licencia: Diseño propio
+sin_3d: true
+destacado: false
+escala: null
+reel: false
+en_preparacion: true
+espera_prueba_de_impresion: true
+listo_para_planificar: false
+categoria: entrenamiento
+piezas:
+- archivo: cuerpo.stl
+  ruta: disenos/plantilla-de-pelota-con-iniciales/vista-cuerpo.stl
+  gramos: 18.1
+- archivo: acento.stl
+  ruta: disenos/plantilla-de-pelota-con-iniciales/vista-acento.stl
+  gramos: 1.1
+  color: amarillo
+piezas_nota: 'La vista está dada vuelta, apoyada sobre la pelota, solo para las fotos. Para imprimir cada pedido:
+  python disenos/plantilla-de-pelota-con-iniciales/generar.py INICIALES'
+armado: Se imprime entera, en dos colores. No hay nada que armar.
+combinaciones:
+- nombre: Clásico
+  colores:
+    cuerpo: negro
+    acento: amarillo
+- nombre: Club
+  colores:
+    cuerpo: azul
+    acento: blanco
+- nombre: Rojo
+  colores:
+    cuerpo: rojo
+    acento: blanco
+ml_titulo: Marcador De Pelotas De Golf Personalizado Con Tus Iniciales
+problema: En la cancha dos pelotas iguales se confunden, y jugar la equivocada son dos golpes de penalidad.
+palabra: INICIALES
+ficha:
+  que_es: Una plantilla con tus iniciales caladas y dos ranuras para una línea.
+  para_que_sirve: Reconocer tu pelota y tener una línea para apuntar el putt.
+  como_se_usa:
+  - Se apoya la plantilla sobre la pelota.
+  - Se pasa el fibrón por las letras y por las dos ranuras.
+  - Se levanta y se deja secar unos segundos.
+  donde_y_cuando: En casa, antes de salir a jugar.
+  escenas:
+  - Apoyada sobre una pelota en una mesa de madera, con el fibrón al lado.
+  - Desde arriba, con las letras bien legibles.
+  - Junto a una pelota con la línea marcada.
+  errores_a_evitar:
+  - Mostrar el fibrón como incluido.
+  - Letras espejadas.
+  - Mostrar iniciales que parezcan de una marca.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Con la pelota abajo y el fibrón se entiende.
+  publico: Todo golfista; regalo personalizado.
+  ocasion: Todo el año; Día del Padre, cumpleaños.
+  colores_motivo: Las letras contrastan con la tapa de color.
+medidas_mm:
+  largo: 52
+  ancho: 52
+  alto: 26
+tomas:
+- nombre: uso-1
+  escena: real
+  params:
+    exposicion: -0.2
+    hdri: cayley_interior
+    hdri_color: 0.6
+    madera: white_oak_veneer
+    madera_mm: 1500
+    mesa_centro:
+    - 0
+    - -100
+    mesa_mm:
+    - 2600
+    - 1800
+    ventana: 0.4
+    fstop: 8
+    levantar_mm: 18.85
+    pelotas:
+    - - 0
+      - 0
+      - 0
+    encuadre_mm:
+    - 14
+    - 4
+    - 50
+    - 72
+    - 60
+    - 72
+    props:
+    - tipo: fibron
+      desde:
+      - 62
+      - 18
+      - 128
+      hacia:
+      - 4.5
+      - -3.6
+      - 44.9
+  angulo: 42
+  giro: -14
+  margen: 1.25
+  color: negro
+- nombre: uso-2
+  escena: real
+  params:
+    exposicion: -0.7
+    hdri: wooden_lounge
+    hdri_color: 0.55
+    madera: walnut_veneer
+    madera_mm: 1500
+    mesa_centro:
+    - 0
+    - -100
+    mesa_mm:
+    - 2600
+    - 1800
+    ventana: 0.4
+    fstop: 8
+    levantar_mm: 18.85
+    pelotas:
+    - - 0
+      - 0
+      - 0
+    props:
+    - tipo: pelota
+      pos:
+      - -62
+      - 22
+      linea: true
+      giro_linea: 70
+  angulo: 58
+  giro: 10
+  margen: 1.3
+  color: negro
+- nombre: uso-3
+  escena: real
+  params:
+    exposicion: -0.95
+    hdri: kiara_interior
+    hdri_color: 0.35
+    madera: marble_01
+    madera_mm: 1500
+    mesa_centro:
+    - 0
+    - -100
+    mesa_mm:
+    - 2600
+    - 1800
+    ventana: 0.4
+    fstop: 8
+    levantar_mm: 18.85
+    pelotas:
+    - - 0
+      - 0
+      - 0
+    props:
+    - tipo: pelota
+      pos:
+      - 58
+      - 34
+      linea: true
+      giro_linea: 60
+    - tipo: pelota
+      pos:
+      - -64
+      - 26
+      linea: true
+      giro_linea: -50
+  angulo: 34
+  giro: -30
+  margen: 1.25
+  color: negro
+- nombre: colores
+  escena: real
+  params:
+    exposicion: -0.25
+    hdri: lythwood_room
+    hdri_color: 0.5
+    madera: wood_table_001
+    madera_brillo: 1.1
+    madera_color: 0.6
+    madera_mm: 1100
+    mesa_centro:
+    - 0
+    - -100
+    mesa_mm:
+    - 2600
+    - 1800
+    ventana: 0.4
+    fstop: 8
+    levantar_mm: 18.85
+    pelotas:
+    - - 0
+      - 0
+      - 0
+  angulo: 46
+  giro: -14
+  margen: 1.25
+  colores:
+  - negro
+  - azul
+  - rojo
+evaluacion:
+  compra: 8
+  funcion: 8
+  lindo: 7
+  innovador: 7
+  publico: 9
+  regalo: 8
+  porque: Barato, personalizado y le sirve a cualquier golfista.
+  fecha: 2026-12-28
+inspiracion: 'Las plantillas metálicas para personalizar pelotas, que vienen con dibujos fijos. En 3D mejora: se
+  hace con las iniciales de cada cliente, suma la línea de alineación y tiene agarre. Diseño propio.'
+uso_dificil_en_foto: false
+colores_png: *id001

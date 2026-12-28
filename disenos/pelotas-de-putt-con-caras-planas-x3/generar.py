@@ -26,7 +26,8 @@ for i, w in enumerate(ANCHOS):
     num = texto(str(i + 1), 15)
     disco = Point(0, 0).buffer(r - BORDE, 64).difference(num)
     tapa = extruir(disco, HONDO, w - HONDO)
-    p = restar(p, extruir(disco, HONDO + 1, w - HONDO))
+    marca = affinity.scale(texto('GOLFCRAFT3D', 3.2, ancho_max=2 * r - 6), -1, 1, origin=(0, 0))      # atrás, contra la cama
+    p = restar(p, extruir(disco, HONDO + 1, w - HONDO), extruir(marca, 1.5, -1))
     x = (i - 1) * 52
     cuerpos.append(mover(p, x)); tapas.append(mover(tapa, x))
     # parada como rueda, con la cara de color al frente (-y)

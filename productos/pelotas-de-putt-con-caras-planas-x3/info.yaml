@@ -1,0 +1,224 @@
+nombre: Pelotas de putt con caras planas (x3)
+descripcion: 'Tres pelotas de práctica cortadas a los costados. Si le pegás derecho y al centro, ruedan; si le pegás
+  torcido, se caen de costado. Tienen el diámetro de una pelota de golf (4,27 cm) y tres niveles: 29, 24 y 19 mm
+  de ancho. Diseño propio.'
+personalizable: Color de las pelotas y de los números a elección.
+precio: 14800
+gramos: 111.4
+tiempo: 5 h 10 min
+colores: &id001
+- blanco
+- amarillo
+- azul
+notas: 'Gramos y tiempo: PrusaSlicer con el relleno que dice cada pieza.'
+origen: propio
+diseno: pelotas-de-putt-con-caras-planas-x3
+printables_id: null
+url: null
+autor: GolfCraft3D
+licencia: Diseño propio
+sin_3d: true
+destacado: false
+escala: null
+reel: false
+en_preparacion: true
+espera_prueba_de_impresion: true
+listo_para_planificar: false
+categoria: entrenamiento
+piezas:
+- archivo: cuerpo.stl
+  ruta: disenos/pelotas-de-putt-con-caras-planas-x3/vista-cuerpo.stl
+  gramos: 109.5
+- archivo: acento.stl
+  ruta: disenos/pelotas-de-putt-con-caras-planas-x3/vista-acento.stl
+  gramos: 1.9
+  color: rojo
+piezas_nota: 'Las vistas están paradas, solo para las fotos. Para imprimir: cuerpo.stl y acento.stl, acostadas y
+  al 100 % de relleno.'
+armado: Se imprimen enteras, en dos colores. No hay nada que armar.
+combinaciones:
+- nombre: Clásico
+  colores:
+    cuerpo: blanco
+    acento: rojo
+- nombre: Alta visibilidad
+  colores:
+    cuerpo: amarillo
+    acento: negro
+- nombre: Azul
+  colores:
+    cuerpo: azul
+    acento: blanco
+ml_titulo: Pelotas De Practica Putt Entrenador Golf Caras Planas X3
+problema: Errás putts cortos y no sabés si le pegaste torcido o apuntaste mal.
+palabra: DERECHO
+ficha:
+  que_es: Tres pelotas de práctica con los costados planos, numeradas del 1 al 3.
+  para_que_sirve: Saber al instante si la cara del putter llegó derecha a la pelota.
+  como_se_usa:
+  - Se apoya la pelota parada, con las caras planas a los costados.
+  - Se le pega un putt corto, de 1 a 2 metros.
+  - Si rueda, el golpe fue derecho; si se cae, llegó torcido.
+  - Cuando sale bien con la 1, se pasa a la 2 y a la 3.
+  donde_y_cuando: En la alfombra de casa o en el green de práctica, antes de jugar.
+  escenas:
+  - Las tres en fila sobre la alfombra de putt.
+  - Una delante del putter en el green, lista para pegarle.
+  - Las tres sobre una mesa, con los números a la vista.
+  errores_a_evitar:
+  - Apoyarlas acostadas sobre la cara plana en una foto de uso.
+  - 'Pelota orientada con la cara plana hacia el hoyo: rueda sobre el canto redondo.'
+  - Prometer que baja el handicap.
+  - 'Decir que sirven para golpes largos: son solo para putt.'
+  uso_dificil_en_foto: true
+  uso_dificil_en_foto_motivo: 'Hay que ver que rueda o se cae: va con reel animado.'
+  publico: Golfistas que practican putt en casa; profesores.
+  ocasion: Todo el año; Día del Padre.
+  colores_motivo: Blanco con rojo se ve bien sobre el pasto; nunca verde.
+medidas_mm:
+  largo: 147
+  ancho: 29
+  alto: 43
+tomas:
+- nombre: uso-1
+  escena: real
+  params:
+    exposicion: -0.4
+    hdri: reading_room
+    hdri_color: 0.7
+    hdri_giro: 180
+    madera: laminate_floor_02
+    madera_mm: 1400
+    madera_z: -4.2
+    mesa_centro:
+    - 0
+    - 0
+    mesa_mm:
+    - 4200
+    - 3600
+    ventana: 0.6
+    fstop: 8
+    pasto:
+    - alto: 6
+      ancho: 0.8
+      claro: '#79B455'
+      inclina: 0.6
+      oscuro: '#2F7A2C'
+      por_cm2: 55
+      silueta: true
+      z: -4
+      tam:
+      - 2500
+      - 1500
+      despejar_producto: true
+  angulo: 20
+  giro: 24
+  margen: 1.15
+  color: blanco
+- nombre: uso-2
+  escena: real
+  params:
+    exposicion: 0.1
+    hdri: limpopo_golf_course
+    hdri_giro: 44
+    fstop: 6
+    pasto:
+    - alto: 4.5
+      ancho: 0.6
+      claro: '#8DBB4C'
+      oscuro: '#34661F'
+      por_cm2: 110
+      silueta: true
+      tam:
+      - 4000
+      - 4000
+      z: -3
+      centro:
+      - 488
+      - 1096
+    - alto: 22
+      ancho: 3
+      baldosa: 300
+      por_cm2: 2.5
+      tam:
+      - 5000
+      - 5000
+      z: -4
+      centro:
+      - 2603
+      - 5847
+  angulo: 16
+  giro: -24
+  margen: 1.2
+  color: blanco
+- nombre: uso-3
+  escena: real
+  params:
+    exposicion: -0.2
+    hdri: cayley_interior
+    hdri_color: 0.6
+    madera: white_oak_veneer
+    madera_mm: 1500
+    mesa_centro:
+    - 0
+    - -100
+    mesa_mm:
+    - 2600
+    - 1800
+    ventana: 0.4
+    fstop: 8
+  angulo: 24
+  giro: 18
+  margen: 1.15
+  color: amarillo
+- nombre: colores
+  escena: real
+  params:
+    exposicion: -0.4
+    hdri: reading_room
+    hdri_color: 0.7
+    hdri_giro: 180
+    madera: laminate_floor_02
+    madera_mm: 1400
+    madera_z: -4.2
+    mesa_centro:
+    - 0
+    - 0
+    mesa_mm:
+    - 4200
+    - 3600
+    ventana: 0.6
+    fstop: 8
+    pasto:
+    - alto: 6
+      ancho: 0.8
+      claro: '#79B455'
+      inclina: 0.6
+      oscuro: '#2F7A2C'
+      por_cm2: 55
+      silueta: true
+      z: -4
+      tam:
+      - 2500
+      - 1500
+      despejar_producto: true
+  angulo: 20
+  giro: 24
+  margen: 1.15
+  colores:
+  - blanco
+  - amarillo
+  - azul
+evaluacion:
+  compra: 8
+  funcion: 8
+  lindo: 7
+  innovador: 8
+  publico: 8
+  regalo: 7
+  porque: Muestra el error al instante y casi no se consigue acá.
+  fecha: 2026-12-28
+inspiracion: 'Las pelotas de práctica de putt con lados cortados, de plástico inyectado. En 3D mejora: las capas
+  quedan en el sentido del rodado, tres niveles numerados y colores a elección. Medidas y diseño propios.'
+uso_dificil_en_foto: true
+colores_png: *id001

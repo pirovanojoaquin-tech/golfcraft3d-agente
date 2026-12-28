@@ -1,0 +1,282 @@
+nombre: Carteles de torneo Long Drive y Best Approach (x2)
+descripcion: Dos carteles con estaca para los hoyos de premio. Llevan el nombre de tu club, una ficha de papel de
+  10,5 × 7,4 cm (A7) donde cada jugador anota su marca y un agujero para atar el lápiz. Cada cartel mide 12,6 ×
+  14,3 cm. Se usan torneo tras torneo. Papel y lápiz no incluidos. Diseño propio.
+personalizable: Nombre del club o del torneo y los dos colores a elección.
+precio: 16400
+gramos: 124.1
+tiempo: 12 h 20 min
+colores: &id001
+- negro
+- azul
+- rojo
+notas: 'Gramos y tiempo: PrusaSlicer con el relleno que dice cada pieza.'
+origen: propio
+diseno: carteles-de-torneo-x2
+printables_id: null
+url: null
+autor: GolfCraft3D
+licencia: Diseño propio
+sin_3d: true
+destacado: false
+escala: null
+reel: false
+en_preparacion: true
+espera_prueba_de_impresion: true
+listo_para_planificar: false
+categoria: entrenamiento
+piezas:
+- archivo: cuerpo.stl
+  ruta: disenos/carteles-de-torneo-x2/vista-cuerpo.stl
+  gramos: 122.0
+- archivo: acento.stl
+  ruta: disenos/carteles-de-torneo-x2/vista-acento.stl
+  gramos: 2.1
+  color: amarillo
+- archivo: ficha.stl
+  ruta: disenos/carteles-de-torneo-x2/vista-ficha.stl
+  gramos: 0
+  color: blanco
+  nota: 'Ficha de papel A7, solo para las fotos: no está incluida.'
+piezas_nota: 'Las vistas muestran los carteles armados. Para imprimir cada pedido: python disenos/carteles-de-torneo-x2/generar.py
+  "NOMBRE DEL CLUB"'
+armado: La estaca encastra desde abajo, a mano. Se clava unos 6 cm.
+combinaciones:
+- nombre: Clásico
+  colores:
+    cuerpo: negro
+    acento: amarillo
+    ficha: blanco
+- nombre: Club
+  colores:
+    cuerpo: azul
+    acento: blanco
+    ficha: blanco
+- nombre: Rojo
+  colores:
+    cuerpo: rojo
+    acento: blanco
+    ficha: blanco
+ml_titulo: Carteles Torneo Golf Long Drive Best Approach Con Tu Club X2
+problema: En los hoyos de premio se termina usando un papelito clavado en el pasto.
+palabra: TORNEO
+ficha:
+  que_es: Dos carteles con estaca, uno para Long Drive y otro para Best Approach.
+  para_que_sirve: Marcar la mejor pelota del hoyo y anotar de quién es.
+  como_se_usa:
+  - Se desliza la ficha de papel en el cartel.
+  - Se clava la estaca donde quedó la mejor pelota.
+  - El jugador anota su nombre y su marca.
+  - Si otro lo supera, mueve el cartel y anota abajo.
+  donde_y_cuando: En los hoyos de premio de un torneo, de empresa, de club o entre amigos.
+  escenas:
+  - Los dos clavados en el pasto, con la cancha de fondo.
+  - De cerca, con la ficha en blanco.
+  - En tres combinaciones de color.
+  errores_a_evitar:
+  - Usar el nombre o el escudo de un club real sin permiso.
+  - 'Clavarlos sobre el green: van al costado o en el fairway.'
+  - Mostrar papel o lápiz como incluidos.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Clavado en el pasto se entiende solo.
+  publico: Clubes, organizadores de torneos y empresas.
+  ocasion: Todo el año; torneos de verano.
+  colores_motivo: 'Letras amarillas o blancas sobre fondo oscuro: se leen de lejos.'
+medidas_mm:
+  largo: 143
+  ancho: 126
+  alto: 348
+tomas:
+- nombre: uso-1
+  escena: real
+  params:
+    exposicion: 0.1
+    hdri: limpopo_golf_course
+    hdri_giro: 6
+    fstop: 6
+    pasto:
+    - alto: 4.5
+      ancho: 0.6
+      claro: '#8DBB4C'
+      oscuro: '#34661F'
+      por_cm2: 110
+      silueta: true
+      tam:
+      - 4000
+      - 4000
+      z: -3
+      centro:
+      - -290
+      - 1164
+    - alto: 22
+      ancho: 3
+      baldosa: 300
+      por_cm2: 2.5
+      tam:
+      - 5000
+      - 5000
+      z: -4
+      centro:
+      - -1548
+      - 6210
+    levantar_mm: -60.5
+    encuadre_mm:
+    - 0
+    - 0
+    - 112
+    - 300
+    - 60
+    - 232
+  angulo: 10
+  giro: 14
+  margen: 1.15
+  color: negro
+- nombre: uso-2
+  escena: real
+  params:
+    exposicion: 0.1
+    hdri: limpopo_golf_course
+    hdri_giro: 40
+    fstop: 6
+    pasto:
+    - alto: 4.5
+      ancho: 0.6
+      claro: '#8DBB4C'
+      oscuro: '#34661F'
+      por_cm2: 110
+      silueta: true
+      tam:
+      - 4000
+      - 4000
+      z: -3
+      centro:
+      - 410
+      - 1128
+    - alto: 22
+      ancho: 3
+      baldosa: 300
+      por_cm2: 2.5
+      tam:
+      - 5000
+      - 5000
+      z: -4
+      centro:
+      - 2189
+      - 6014
+    levantar_mm: -60.5
+    encuadre_mm:
+    - 0
+    - 0
+    - 112
+    - 300
+    - 60
+    - 232
+  angulo: 8
+  giro: -20
+  margen: 1.15
+  color: azul
+- nombre: uso-3
+  escena: real
+  params:
+    exposicion: 0.1
+    hdri: limpopo_golf_course
+    hdri_giro: 14
+    fstop: 6
+    pasto:
+    - alto: 4.5
+      ancho: 0.6
+      claro: '#8DBB4C'
+      oscuro: '#34661F'
+      por_cm2: 110
+      silueta: true
+      tam:
+      - 4000
+      - 4000
+      z: -3
+      centro:
+      - -125
+      - 1193
+    - alto: 22
+      ancho: 3
+      baldosa: 300
+      por_cm2: 2.5
+      tam:
+      - 5000
+      - 5000
+      z: -4
+      centro:
+      - -669
+      - 6365
+    levantar_mm: -60.5
+    encuadre_mm:
+    - 82
+    - 0
+    - 140
+    - 150
+    - 60
+    - 175
+  angulo: 14
+  giro: 6
+  margen: 1.12
+  color: negro
+- nombre: colores
+  escena: real
+  params:
+    exposicion: 0.1
+    hdri: limpopo_golf_course
+    hdri_giro: 6
+    fstop: 6
+    pasto:
+    - alto: 4.5
+      ancho: 0.6
+      claro: '#8DBB4C'
+      oscuro: '#34661F'
+      por_cm2: 110
+      silueta: true
+      tam:
+      - 4000
+      - 4000
+      z: -3
+      centro:
+      - -290
+      - 1164
+    - alto: 22
+      ancho: 3
+      baldosa: 300
+      por_cm2: 2.5
+      tam:
+      - 5000
+      - 5000
+      z: -4
+      centro:
+      - -1548
+      - 6210
+    levantar_mm: -60.5
+    encuadre_mm:
+    - 0
+    - 0
+    - 112
+    - 300
+    - 60
+    - 232
+  angulo: 10
+  giro: 14
+  margen: 1.15
+  colores:
+  - negro
+  - azul
+  - rojo
+evaluacion:
+  compra: 7
+  funcion: 8
+  lindo: 8
+  innovador: 7
+  publico: 7
+  regalo: 5
+  porque: Se le vende a clubes y empresas, con su nombre; pedidos repetidos.
+  fecha: 2026-12-28
+inspiracion: 'Los marcadores de aluminio o plástico para ''closest to the pin'' y ''longest drive'' de los torneos
+  (unos 38 a 55 dólares el juego de 4). En 3D mejora: con el nombre y los colores del club, en los términos que
+  se usan acá, y a pedido. Diseño propio.'
+uso_dificil_en_foto: false
+colores_png: *id001
