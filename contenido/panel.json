@@ -1,9 +1,9 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-28 08:58",
+   "actualizado": "2026-12-28 18:36",
    "hoy": "2026-12-28",
-   "commit": "ccbd45b",
+   "commit": "19ac288",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
@@ -157,9 +157,7 @@
      "nombre": "Hoyo flotante con bandera para la pileta",
      "estado": "publicado",
      "mascota": null
-    }
-   ],
-   "proximos": [
+    },
     {
      "id": "2026-12-28-historia-1",
      "fecha": "2026-12-28",
@@ -167,7 +165,7 @@
      "tipo": "STORY",
      "producto": "lapicero-bolsa-de-golf-clasica",
      "nombre": "Lapicero bolsa de golf clásica",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
     },
     {
@@ -177,7 +175,7 @@
      "tipo": "CAROUSEL",
      "producto": "lapicero-bolsa-de-golf-clasica",
      "nombre": "Lapicero bolsa de golf clásica",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
     },
     {
@@ -187,9 +185,11 @@
      "tipo": "STORY",
      "producto": null,
      "nombre": null,
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
-    },
+    }
+   ],
+   "proximos": [
     {
      "id": "2026-12-28-reel",
      "fecha": "2026-12-28",
@@ -563,6 +563,31 @@
    ],
    "novedades": [
     {
+     "fecha": "2026-12-28 18:34",
+     "tipo": "promo",
+     "texto": "Arranca Mejor precio por mayor en Hoyo de putt con aro para alfombra: 10% llevando 2 o más y 15% llevando 4 o más. Por qué: ya se vende: probamos subir el ticket con precio por cantidad. Termina el 03/01. En ML y en la web (precio tachado y cinta promo)."
+    },
+    {
+     "fecha": "2026-12-28 18:29",
+     "tipo": "reporte",
+     "texto": "Mercado Libre, últimos 7 días: 59 visitas, 6 preguntas, 2 vendidos en total. Más vistos: Marcador de línea para pelota x3 (7), Hoyo de putt con rampa y flecha x1 (6), Hoyo de putt con aro para alfombra x1 (3)"
+    },
+    {
+     "fecha": "2026-12-28 12:48",
+     "tipo": "producto",
+     "texto": "Publicado en Mercado Libre: Lapicero bolsa de golf clásica x1 a $41.600 (te quedan ~$24.242) · ver aviso"
+    },
+    {
+     "fecha": "2026-12-28 12:45",
+     "tipo": "producto",
+     "texto": "Estreno en Instagram y en la web: Lapicero bolsa de golf clásica (Mercado Libre se publica solo enseguida)"
+    },
+    {
+     "fecha": "2026-12-28 08:58",
+     "tipo": "reporte",
+     "texto": "Mercado Libre, últimos 7 días: 59 visitas, 6 preguntas, 2 vendidos en total. Más vistos: Marcador de línea para pelota x3 (7), Hoyo de putt con rampa y flecha x1 (6), Hoyo de putt con aro para alfombra x1 (3)"
+    },
+    {
      "fecha": "2026-12-28 08:18",
      "tipo": "aprendizaje",
      "texto": "🧠 En los posts, la plantilla «collage» rinde peor: lo uso menos (peso 1.00 → 0.61).\n• En los posts, la plantilla «sangre» rinde mejor: lo uso más seguido (peso 1.00 → 1.15).\n• En los posts, los colores «noche-nieve-dorado» rinde peor: lo uso menos (peso 1.00 → 0.75).\n• En los posts, el fondo «rayas» rinde peor: lo uso menos (peso 1.00 → 0.90).\n• En los posts, el fondo «liso» rinde mejor: lo uso más seguido (peso 1.00 → 1.29).\n• Prueba nueva de la semana: portada collage (foto en uso + 2 tomas) contra foto a sangre (alterno collage y sangre hasta el 30/12)."
@@ -686,31 +711,6 @@
      "fecha": "2026-12-27 12:50",
      "tipo": "ml",
      "texto": "Fotos nuevas en Mercado Libre: Portatees colgante para la bolsa (tomas en uso corregidas)"
-    },
-    {
-     "fecha": "2026-12-27 12:48",
-     "tipo": "ml",
-     "texto": "Fotos nuevas en Mercado Libre: Portatees largo con argolla (tomas en uso corregidas)"
-    },
-    {
-     "fecha": "2026-12-27 12:46",
-     "tipo": "ml",
-     "texto": "Fotos nuevas en Mercado Libre: Tee calado para alfombra y simulador x3 (tomas en uso corregidas)"
-    },
-    {
-     "fecha": "2026-12-27 12:42",
-     "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Hoyo flotante con bandera para la pileta x1 a $135.900 (te quedan ~$86.719) · ver aviso"
-    },
-    {
-     "fecha": "2026-12-27 12:39",
-     "tipo": "producto",
-     "texto": "Estreno en Instagram y en la web: Hoyo flotante con bandera para la pileta (Mercado Libre se publica solo enseguida)"
-    },
-    {
-     "fecha": "2026-12-27 01:04",
-     "tipo": "reporte",
-     "texto": "Clientes: 20 mensajes listos en el Panel, pestaña Clientes. Mandá hasta 5 por día."
     }
    ],
    "fallas": [
@@ -775,73 +775,6 @@
     "url": "/_blob/6863a74cd3ad2fee6dd8d5de3377deb4"
    },
    "proximos": [
-    {
-     "id": "2026-12-28-historia-1",
-     "fecha": "2026-12-28",
-     "hora": "10:00",
-     "tipo": "STORY",
-     "producto": "lapicero-bolsa-de-golf-clasica",
-     "nombre": "Lapicero bolsa de golf clásica",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-28/historia-1.jpg",
-       "url": "/_blob/7f8cffc16563e2302888c7d279368139"
-      }
-     ],
-     "caption": ""
-    },
-    {
-     "id": "2026-12-28-post",
-     "fecha": "2026-12-28",
-     "hora": "12:30",
-     "tipo": "CAROUSEL",
-     "producto": "lapicero-bolsa-de-golf-clasica",
-     "nombre": "Lapicero bolsa de golf clásica",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-28/post-1.jpg",
-       "url": "/_blob/0a47a6c3c1ec5a394964fc36b7af43f6"
-      },
-      {
-       "ruta": "contenido/media/2026-12-28/post-2.jpg",
-       "url": "/_blob/00d01a0d29e474eae7bc313805da4932"
-      },
-      {
-       "ruta": "contenido/media/2026-12-28/post-3.jpg",
-       "url": "/_blob/bef06d58b141d28b5dcd435b53686261"
-      },
-      {
-       "ruta": "contenido/media/2026-12-28/post-4.jpg",
-       "url": "/_blob/8b2c5e6d04150274e9b5fef429974bd7"
-      },
-      {
-       "ruta": "contenido/media/2026-12-28/post-5.jpg",
-       "url": "/_blob/f233674e68c6394c00183d9dbeba5dd8"
-      }
-     ],
-     "caption": "Lunes en la oficina y la única birome que anda la tiene otro 🖊️\nEsta bolsa de golf de escritorio tiene 4 compartimentos, como los separadores de una bolsa de verdad: lápices, biromes, tijera y resaltadores, cada uno en su lugar.\nPedila en tu color 📩\nDiseño original de BUZZ3D, con permiso.\n#oficina #escritorio #regalogolf #portalapices\n#golf #golfargentina #impresion3d #golfcraft3d"
-    },
-    {
-     "id": "2026-12-28-historia-2",
-     "fecha": "2026-12-28",
-     "hora": "16:00",
-     "tipo": "STORY",
-     "producto": null,
-     "nombre": null,
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-28/historia-2.jpg",
-       "url": "/_blob/220ecc7bac2610b70920b7abe5ff4006"
-      }
-     ],
-     "caption": ""
-    },
     {
      "id": "2026-12-28-reel",
      "fecha": "2026-12-28",
@@ -1380,6 +1313,73 @@
       }
      ],
      "caption": ""
+    },
+    {
+     "id": "2027-01-03-historia-1",
+     "fecha": "2027-01-03",
+     "hora": "10:00",
+     "tipo": "STORY",
+     "producto": "lapicero-bolsa-de-golf-compacta",
+     "nombre": "Lapicero bolsa de golf compacta",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-03/historia-1.jpg",
+       "url": "/_blob/b5287e20e93a59988652bd0b7562ca13"
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "id": "2027-01-03-post",
+     "fecha": "2027-01-03",
+     "hora": "12:30",
+     "tipo": "CAROUSEL",
+     "producto": "lapicero-bolsa-de-golf-compacta",
+     "nombre": "Lapicero bolsa de golf compacta",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-03/post-1.jpg",
+       "url": "/_blob/27b57d137d4bd790566d2e970512bcfb"
+      },
+      {
+       "ruta": "contenido/media/2027-01-03/post-2.jpg",
+       "url": "/_blob/19b1832cfb446f1ec11cd146f9a6399d"
+      },
+      {
+       "ruta": "contenido/media/2027-01-03/post-3.jpg",
+       "url": "/_blob/977dcd7ff02bef363e9f080018608d39"
+      },
+      {
+       "ruta": "contenido/media/2027-01-03/post-4.jpg",
+       "url": "/_blob/3e407e3a3fad08bff96d5ed2773c6f5b"
+      },
+      {
+       "ruta": "contenido/media/2027-01-03/post-5.jpg",
+       "url": "/_blob/c57f52b424c43fff17a16639391f95df"
+      }
+     ],
+     "caption": "Entran cuatro o cinco biromes y ni un palo de más 🏌️\nUna bolsa de golf de 10 cm para el escritorio: las biromes quedan paradas como palos y ocupa muy poco lugar. Un detalle chico para quien juega y trabaja sentado.\nPedila en tu color por DM.\nDiseño original de BourneToPrint3D, con permiso.\n#escritorio #regalogolf #portalapices #golfista\n#golf #golfargentina #impresion3d #golfcraft3d"
+    },
+    {
+     "id": "2027-01-03-historia-2",
+     "fecha": "2027-01-03",
+     "hora": "16:00",
+     "tipo": "STORY",
+     "producto": null,
+     "nombre": null,
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-03/historia-2.jpg",
+       "url": "/_blob/117fe2ec4871c60707b70b4f19954dda"
+      }
+     ],
+     "caption": ""
     }
    ],
    "destacadas": [
@@ -1400,13 +1400,13 @@
    ]
   },
   "ventas": {
-   "fecha": "2026-12-23",
+   "fecha": "2026-12-28",
    "totales": {
-    "vendidos": 0,
-    "visitas_7d": 36,
-    "preguntas": 3,
-    "avisos": 76,
-    "activos": 76
+    "vendidos": 2,
+    "visitas_7d": 59,
+    "preguntas": 6,
+    "avisos": 80,
+    "activos": 80
    },
    "avisos": [
     {
@@ -1414,7 +1414,7 @@
      "nombre": "Guía de agarre para el palo",
      "pack": "x5",
      "estado": "active",
-     "precio": 16200,
+     "precio": 25200,
      "vendidos": 0,
      "visitas_7d": 0,
      "preguntas": 0
@@ -1424,7 +1424,7 @@
      "nombre": "Guía de agarre para el palo",
      "pack": "x2",
      "estado": "active",
-     "precio": 7200,
+     "precio": 11200,
      "vendidos": 0,
      "visitas_7d": 0,
      "preguntas": 0
@@ -1434,7 +1434,7 @@
      "nombre": "Clip de gorra para tee",
      "pack": "x10",
      "estado": "active",
-     "precio": 11500,
+     "precio": 18000,
      "vendidos": 0,
      "visitas_7d": 0,
      "preguntas": 0
@@ -1444,9 +1444,9 @@
      "nombre": "Clip de gorra para tee",
      "pack": "x5",
      "estado": "active",
-     "precio": 6100,
+     "precio": 9600,
      "vendidos": 0,
-     "visitas_7d": 0,
+     "visitas_7d": 1,
      "preguntas": 0
     },
     {
@@ -1454,7 +1454,7 @@
      "nombre": "Marcador de bola",
      "pack": "x10",
      "estado": "active",
-     "precio": 11500,
+     "precio": 18000,
      "vendidos": 0,
      "visitas_7d": 0,
      "preguntas": 0
@@ -1464,9 +1464,9 @@
      "nombre": "Marcador de bola",
      "pack": "x5",
      "estado": "active",
-     "precio": 6100,
+     "precio": 9600,
      "vendidos": 0,
-     "visitas_7d": 0,
+     "visitas_7d": 1,
      "preguntas": 0
     },
     {
@@ -1474,7 +1474,7 @@
      "nombre": "Arco de putting",
      "pack": "x5",
      "estado": "active",
-     "precio": 16200,
+     "precio": 25200,
      "vendidos": 0,
      "visitas_7d": 0,
      "preguntas": 0
@@ -1484,9 +1484,9 @@
      "nombre": "Pack de 8 tees de golf",
      "pack": "x5",
      "estado": "active",
-     "precio": 12100,
+     "precio": 18900,
      "vendidos": 0,
-     "visitas_7d": 1,
+     "visitas_7d": 0,
      "preguntas": 0
     },
     {
@@ -1494,9 +1494,9 @@
      "nombre": "Pack de 8 tees de golf",
      "pack": "x3",
      "estado": "active",
-     "precio": 7700,
+     "precio": 12100,
      "vendidos": 0,
-     "visitas_7d": 0,
+     "visitas_7d": 1,
      "preguntas": 0
     },
     {
@@ -1506,7 +1506,7 @@
      "estado": "active",
      "precio": 84200,
      "vendidos": 0,
-     "visitas_7d": 0,
+     "visitas_7d": 1,
      "preguntas": 0
     },
     {
@@ -1514,7 +1514,7 @@
      "nombre": "Trofeo de golf",
      "pack": "x1",
      "estado": "active",
-     "precio": 49600,
+     "precio": 68700,
      "vendidos": 0,
      "visitas_7d": 2,
      "preguntas": 0
@@ -1524,7 +1524,7 @@
      "nombre": "Riel de golpe para el putt",
      "pack": "x2",
      "estado": "active",
-     "precio": 11800,
+     "precio": 18500,
      "vendidos": 0,
      "visitas_7d": 0,
      "preguntas": 0
@@ -1534,9 +1534,9 @@
      "nombre": "Marcador de línea para pelota",
      "pack": "x3",
      "estado": "active",
-     "precio": 11800,
+     "precio": 18500,
      "vendidos": 0,
-     "visitas_7d": 5,
+     "visitas_7d": 7,
      "preguntas": 0
     },
     {
@@ -1544,10 +1544,10 @@
      "nombre": "Marcador de línea para pelota",
      "pack": "x2",
      "estado": "active",
-     "precio": 8200,
+     "precio": 12900,
      "vendidos": 0,
-     "visitas_7d": 4,
-     "preguntas": 2
+     "visitas_7d": 0,
+     "preguntas": 0
     },
     {
      "producto": "soporte-de-plano-de-swing",
@@ -1566,7 +1566,7 @@
      "estado": "active",
      "precio": 12600,
      "vendidos": 0,
-     "visitas_7d": 0,
+     "visitas_7d": 1,
      "preguntas": 0
     },
     {
@@ -1606,7 +1606,7 @@
      "estado": "active",
      "precio": 7900,
      "vendidos": 0,
-     "visitas_7d": 0,
+     "visitas_7d": 1,
      "preguntas": 0
     },
     {
@@ -1614,7 +1614,7 @@
      "nombre": "Devolución de bola para el putt",
      "pack": "x1",
      "estado": "active",
-     "precio": 55800,
+     "precio": 75300,
      "vendidos": 0,
      "visitas_7d": 0,
      "preguntas": 0
@@ -1626,7 +1626,7 @@
      "estado": "active",
      "precio": 19200,
      "vendidos": 0,
-     "visitas_7d": 0,
+     "visitas_7d": 1,
      "preguntas": 0
     },
     {
@@ -1634,7 +1634,7 @@
      "nombre": "Marcadores de bola con tu inicial (x4)",
      "pack": "x10",
      "estado": "active",
-     "precio": 12200,
+     "precio": 19100,
      "vendidos": 0,
      "visitas_7d": 0,
      "preguntas": 0
@@ -1644,7 +1644,7 @@
      "nombre": "Marcadores de bola con tu inicial (x4)",
      "pack": "x5",
      "estado": "active",
-     "precio": 6400,
+     "precio": 10100,
      "vendidos": 0,
      "visitas_7d": 0,
      "preguntas": 0
@@ -1676,7 +1676,7 @@
      "estado": "active",
      "precio": 22400,
      "vendidos": 0,
-     "visitas_7d": 0,
+     "visitas_7d": 1,
      "preguntas": 0
     },
     {
@@ -1684,9 +1684,9 @@
      "nombre": "Porta guante de golf",
      "pack": "x2",
      "estado": "active",
-     "precio": 10000,
+     "precio": 15700,
      "vendidos": 0,
-     "visitas_7d": 0,
+     "visitas_7d": 1,
      "preguntas": 0
     },
     {
@@ -1694,9 +1694,9 @@
      "nombre": "Exhibidor de pared para 12 pelotas",
      "pack": "x1",
      "estado": "active",
-     "precio": 32900,
+     "precio": 56500,
      "vendidos": 0,
-     "visitas_7d": 1,
+     "visitas_7d": 0,
      "preguntas": 0
     },
     {
@@ -1704,9 +1704,9 @@
      "nombre": "Conos de distancia para putt (x5)",
      "pack": "x2",
      "estado": "active",
-     "precio": 11300,
+     "precio": 17400,
      "vendidos": 0,
-     "visitas_7d": 0,
+     "visitas_7d": 1,
      "preguntas": 0
     },
     {
@@ -1716,7 +1716,7 @@
      "estado": "active",
      "precio": 12800,
      "vendidos": 0,
-     "visitas_7d": 3,
+     "visitas_7d": 1,
      "preguntas": 0
     },
     {
@@ -1724,7 +1724,7 @@
      "nombre": "Etiqueta de bolsa con tu nombre",
      "pack": "x5",
      "estado": "active",
-     "precio": 15500,
+     "precio": 24000,
      "vendidos": 0,
      "visitas_7d": 1,
      "preguntas": 0
@@ -1734,9 +1734,9 @@
      "nombre": "Etiqueta de bolsa con tu nombre",
      "pack": "x2",
      "estado": "active",
-     "precio": 6800,
+     "precio": 10700,
      "vendidos": 0,
-     "visitas_7d": 0,
+     "visitas_7d": 1,
      "preguntas": 0
     },
     {
@@ -1744,7 +1744,7 @@
      "nombre": "Soporte de alineación para launch monitor",
      "pack": "x1",
      "estado": "active",
-     "precio": 11800,
+     "precio": 19000,
      "vendidos": 0,
      "visitas_7d": 0,
      "preguntas": 0
@@ -1754,7 +1754,7 @@
      "nombre": "Exhibidor \"Hoyo en uno\" con tu nombre",
      "pack": "x1",
      "estado": "active",
-     "precio": 12900,
+     "precio": 17400,
      "vendidos": 0,
      "visitas_7d": 1,
      "preguntas": 0
@@ -1764,7 +1764,7 @@
      "nombre": "Posa palos para el green",
      "pack": "x3",
      "estado": "active",
-     "precio": 13400,
+     "precio": 20900,
      "vendidos": 0,
      "visitas_7d": 0,
      "preguntas": 0
@@ -1774,9 +1774,9 @@
      "nombre": "Posa palos para el green",
      "pack": "x2",
      "estado": "active",
-     "precio": 9300,
+     "precio": 14600,
      "vendidos": 0,
-     "visitas_7d": 1,
+     "visitas_7d": 0,
      "preguntas": 0
     },
     {
@@ -1786,7 +1786,7 @@
      "estado": "active",
      "precio": 28000,
      "vendidos": 0,
-     "visitas_7d": 1,
+     "visitas_7d": 0,
      "preguntas": 0
     },
     {
@@ -1816,7 +1816,7 @@
      "estado": "active",
      "precio": 30000,
      "vendidos": 0,
-     "visitas_7d": 1,
+     "visitas_7d": 2,
      "preguntas": 0
     },
     {
@@ -1824,7 +1824,7 @@
      "nombre": "Árbol de Navidad de pelotas de golf",
      "pack": "x1",
      "estado": "active",
-     "precio": 63400,
+     "precio": 77600,
      "vendidos": 0,
      "visitas_7d": 1,
      "preguntas": 0
@@ -1885,9 +1885,9 @@
      "pack": "x1",
      "estado": "active",
      "precio": 14200,
-     "vendidos": 0,
-     "visitas_7d": 1,
-     "preguntas": 0
+     "vendidos": 2,
+     "visitas_7d": 3,
+     "preguntas": 1
     },
     {
      "producto": "posavasos-de-golf-x4",
@@ -1936,7 +1936,7 @@
      "estado": "active",
      "precio": 28200,
      "vendidos": 0,
-     "visitas_7d": 0,
+     "visitas_7d": 1,
      "preguntas": 0
     },
     {
@@ -1946,7 +1946,7 @@
      "estado": "active",
      "precio": 14000,
      "vendidos": 0,
-     "visitas_7d": 1,
+     "visitas_7d": 3,
      "preguntas": 0
     },
     {
@@ -1956,7 +1956,7 @@
      "estado": "active",
      "precio": 14000,
      "vendidos": 0,
-     "visitas_7d": 1,
+     "visitas_7d": 2,
      "preguntas": 0
     },
     {
@@ -1966,7 +1966,7 @@
      "estado": "active",
      "precio": 55400,
      "vendidos": 0,
-     "visitas_7d": 0,
+     "visitas_7d": 2,
      "preguntas": 0
     },
     {
@@ -1984,7 +1984,7 @@
      "nombre": "Cesto pelota de golf grande",
      "pack": "x1",
      "estado": "active",
-     "precio": 110400,
+     "precio": 121500,
      "vendidos": 0,
      "visitas_7d": 1,
      "preguntas": 0
@@ -2004,7 +2004,7 @@
      "nombre": "Portaútiles bolsa de golf grande",
      "pack": "x1",
      "estado": "active",
-     "precio": 42200,
+     "precio": 52000,
      "vendidos": 0,
      "visitas_7d": 0,
      "preguntas": 0
@@ -2014,7 +2014,7 @@
      "nombre": "Portalápices pelota de golf con agujeros",
      "pack": "x1",
      "estado": "active",
-     "precio": 37000,
+     "precio": 45000,
      "vendidos": 0,
      "visitas_7d": 0,
      "preguntas": 0
@@ -2036,8 +2036,8 @@
      "estado": "active",
      "precio": 19800,
      "vendidos": 0,
-     "visitas_7d": 0,
-     "preguntas": 0
+     "visitas_7d": 6,
+     "preguntas": 3
     },
     {
      "producto": "pelota-de-golf-articulada",
@@ -2066,8 +2066,8 @@
      "estado": "active",
      "precio": 14000,
      "vendidos": 0,
-     "visitas_7d": 2,
-     "preguntas": 0
+     "visitas_7d": 3,
+     "preguntas": 1
     },
     {
      "producto": "tee-calado-para-alfombra-x3",
@@ -2076,7 +2076,7 @@
      "estado": "active",
      "precio": 14000,
      "vendidos": 0,
-     "visitas_7d": 0,
+     "visitas_7d": 1,
      "preguntas": 0
     },
     {
@@ -2136,7 +2136,7 @@
      "estado": "active",
      "precio": 14800,
      "vendidos": 0,
-     "visitas_7d": 1,
+     "visitas_7d": 3,
      "preguntas": 0
     },
     {
@@ -2144,19 +2144,9 @@
      "nombre": "Valija para 6 pelotas de golf",
      "pack": "x1",
      "estado": "active",
-     "precio": 43400,
+     "precio": 53300,
      "vendidos": 0,
-     "visitas_7d": 0,
-     "preguntas": 0
-    },
-    {
-     "producto": "guia-de-salida-para-putt",
-     "nombre": "Guía de salida para putt ajustable",
-     "pack": "x1",
-     "estado": "active",
-     "precio": 32200,
-     "vendidos": 0,
-     "visitas_7d": 0,
+     "visitas_7d": 1,
      "preguntas": 0
     },
     {
@@ -2168,10 +2158,70 @@
      "vendidos": 0,
      "visitas_7d": 0,
      "preguntas": 0
+    },
+    {
+     "producto": "soporte-de-celular-caddie",
+     "nombre": "Soporte de celular Caddie",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 22000,
+     "vendidos": 0,
+     "visitas_7d": 0,
+     "preguntas": 0
+    },
+    {
+     "producto": "portabebidas-bolsa-de-golf",
+     "nombre": "Portalatas bolsa de golf",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 52500,
+     "vendidos": 0,
+     "visitas_7d": 0,
+     "preguntas": 0
+    },
+    {
+     "producto": "rampa-de-putt-con-retorno",
+     "nombre": "Rampa de putt con retorno de bola",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 81000,
+     "vendidos": 0,
+     "visitas_7d": 0,
+     "preguntas": 0
+    },
+    {
+     "producto": "hoyo-flotante-con-bandera-para-pileta",
+     "nombre": "Hoyo flotante con bandera para la pileta",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 135900,
+     "vendidos": 0,
+     "visitas_7d": 0,
+     "preguntas": 0
+    },
+    {
+     "producto": "lapicero-bolsa-de-golf-clasica",
+     "nombre": "Lapicero bolsa de golf clásica",
+     "pack": "x1",
+     "estado": "active",
+     "precio": 41600,
+     "vendidos": 0,
+     "visitas_7d": 0,
+     "preguntas": 0
     }
    ],
-   "promos": [],
-   "ml_publicados": 65
+   "promos": [
+    {
+     "nombre": "Mejor precio por mayor en Hoyo de putt con aro para alfombra",
+     "tamanio": "chica",
+     "descuento": 0.1,
+     "desde": "2026-12-28",
+     "hasta": "2027-01-03",
+     "motivo": "ya se vende: probamos subir el ticket con precio por cantidad",
+     "productos": 1
+    }
+   ],
+   "ml_publicados": 66
   },
   "precios": {
    "produccion": {
@@ -2319,6 +2369,15 @@
       "entrada": null,
       "pack_entrada": null
      }
+    },
+    {
+     "slug": "carteles-de-torneo-x2",
+     "nombre": "Carteles de torneo Long Drive y Best Approach (x2)",
+     "precio": 16400,
+     "gramos": 124.1,
+     "tiempo": "12 h 20 min",
+     "origen": "propio",
+     "ml": null
     },
     {
      "slug": "cesto-pelota-de-golf",
@@ -2680,7 +2739,12 @@
      "gramos": 127.3,
      "tiempo": "4 h 40 min",
      "origen": "tercero_con_permiso",
-     "ml": null
+     "ml": {
+      "pack": 1,
+      "precio": 41600,
+      "entrada": null,
+      "pack_entrada": null
+     }
     },
     {
      "slug": "lapicero-bolsa-de-golf-compacta",
@@ -2835,6 +2899,15 @@
      }
     },
     {
+     "slug": "pelota-de-conexion-para-el-swing",
+     "nombre": "Pelota de conexión para el swing",
+     "precio": 18000,
+     "gramos": 127.3,
+     "tiempo": "12 h 10 min",
+     "origen": "propio",
+     "ml": null
+    },
+    {
      "slug": "pelota-de-golf-articulada",
      "nombre": "Pelota de golf articulada",
      "precio": 7000,
@@ -2855,6 +2928,24 @@
      "gramos": 16.4,
      "tiempo": "47 min",
      "origen": null,
+     "ml": null
+    },
+    {
+     "slug": "pelotas-de-putt-con-caras-planas-x3",
+     "nombre": "Pelotas de putt con caras planas (x3)",
+     "precio": 14800,
+     "gramos": 111.4,
+     "tiempo": "5 h 10 min",
+     "origen": "propio",
+     "ml": null
+    },
+    {
+     "slug": "plantilla-de-pelota-con-iniciales",
+     "nombre": "Plantilla para marcar tu pelota con tus iniciales",
+     "precio": 7000,
+     "gramos": 19.2,
+     "tiempo": "1 h 30 min",
+     "origen": "propio",
      "ml": null
     },
     {
@@ -3490,13 +3581,6 @@
   "contenido/grilla/2027-01-05.jpg",
   "contenido/media/destacadas/navidad.jpg",
   "contenido/media/destacadas/regalos.jpg",
-  "contenido/media/2026-12-28/historia-1.jpg",
-  "contenido/media/2026-12-28/post-1.jpg",
-  "contenido/media/2026-12-28/post-2.jpg",
-  "contenido/media/2026-12-28/post-3.jpg",
-  "contenido/media/2026-12-28/post-4.jpg",
-  "contenido/media/2026-12-28/post-5.jpg",
-  "contenido/media/2026-12-28/historia-2.jpg",
   "contenido/media/2026-12-28/reel.mp4",
   "contenido/media/2026-12-28/historia-3.jpg",
   "contenido/media/2026-12-29/historia-1.jpg",
