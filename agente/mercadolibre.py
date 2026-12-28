@@ -1935,7 +1935,7 @@ def arbol_envio():
         except ErrorML as e:
             log, extra = str(e)[-60:], {}
         return c, (f"modos={st.get('shipping_modes')} opciones={st.get('shipping_options')} perfil={st.get('shipping_profile')} "
-                   f"dominio={st.get('catalog_domain')} publica={st.get('listing_allowed')} | {log} {json.dumps(extra)[:200]}")
+                   f"dominio={st.get('catalog_domain')} publica={st.get('listing_allowed')} | {log} {json.dumps(extra)[:900]}")
 
     vistos = {}
     for slug, etiqueta, item_id, n in avisos_publicados(cargar()):
