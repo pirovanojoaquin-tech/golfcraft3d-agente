@@ -410,7 +410,9 @@ publicidad, lo que queda limpio, lo que falta liberar y cuánto pasar a la cuent
 4b-bis. **Regla del dueño (28/12/2026): toda publicación de ML va con Mercado Envíos y buen puntaje.** Antes de publicar, la categoría tiene que
    tener `me2` en `accion=arbol_envio` (`producto`="MLA… MLA…", solo lectura; el árbol completo se baja de `/sites/MLA/categories/all`). Las "Otros" de
    dominio genérico (Golf > Otros, Deportes > Otros, Juegos > Otros) **no lo dan**; casi todas las que tienen dominio propio, sí. La categoría igual tiene que describir el
-   producto. Pasar avisos ya publicados: `ml_categoria` en `info.yaml`, sin `ml_envio`, y `accion=pasar_con_envio` (de a uno; corta si ML frena alguno).
+   producto **y ser la primera que ML sugiere para ese título**: el 28/12/2026 ML dio de baja 6 avisos (`DOMAIN_WRONG_CATEG_V2`, a los 5 minutos, no al
+   instante) por pasarlos a Contadores, Estacas y Tees; los quiere en Golf > Otros, que no da envío. Lo que ML manda ahí **no puede** tener Mercado
+   Envíos: esos productos no se publican nuevos en ML y los ya publicados no se mueven. Pasar avisos ya publicados: `ml_categoria` en `info.yaml`, sin `ml_envio`, y `accion=pasar_con_envio` (de a uno; corta si ML frena alguno).
    Después de publicar: `accion=envios` y `accion=calidad`; menos de 75 puntos se corrige. Lo que más baja el puntaje: falta de envío gratis, video y cuotas.
 4c. **Envío gratis a cargo del dueño = se suma al precio (dueño, 27/12/2026).** Desde `umbral_envio_gratis` ML obliga a
    dar envío gratis y lo paga el vendedor. El agente lo cotiza y lo suma solo al proponer (`envio_sumado` en el cálculo).

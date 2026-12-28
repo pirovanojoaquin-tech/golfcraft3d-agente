@@ -868,7 +868,9 @@ def armar_validado(slug, p, info):
     no lo tiene, no se publica y hay que elegir otra que corresponda al producto (info.yaml > ml_categoria). La validación
     de ML dice que sí para categorías que después quedan sin envío: esas están en config > categorias_sin_envio.
     Sin excepciones para avisos nuevos (regla del dueño, 28/12/2026): `ml_envio: a_convenir` solo describe avisos viejos."""
-    if a_convenir(info) or p["categoria"] in CFG.get("categorias_sin_envio", []):
+    # `repone`: reemplaza un aviso que ML dio de baja (republicar, siempre con OK del dueño); ahí sí puede ir sin envío
+    if p["categoria"] in CFG.get("categorias_sin_envio", []) and not (p.get("repone") and a_convenir(info)) \
+            or a_convenir(info) and not p.get("repone"):
         raise SinEnvio(f"La categoría {p.get('categoria_nombre') or p['categoria']} no tiene Mercado Envíos.")
     item, texto = armar_item(slug, p, info)
     try:
@@ -1087,6 +1089,7 @@ def republicar(slug):
         nueva = comision(f["precio"], p["categoria"])
         f["ganancia"] += f["comision"] - nueva
         f["comision"] = nueva
+    p["repone"] = True
     armar_validado(slug, p, info)
     print(f"{slug}: aviso nuevo válido en {p['categoria_nombre']}")
     for item_id in viejos:
@@ -1971,6 +1974,13 @@ def cambiar_categoria(slug, nueva):
         _cambiar_categoria(slug, nueva, ent["item_id"])  # el pack de entrada, solo si el principal aceptó
 
 
+def sugeridas(it):
+    """Categorías que ML sugiere hoy para el título del aviso, en orden. Es lo que usa para moderar: si la primera es otra,
+    a los 5 minutos da de baja el aviso (28/12/2026: 6 avisos por pasarlos a categorías que ML no ponía primero)."""
+    return [c["category_id"] for c in api("GET", f"/sites/{CFG['sitio']}/domain_discovery/search", auth=False,
+                                          params={"q": it.get("title"), "limit": 4})]
+
+
 def cambiar_categorias(nueva, slugs):
     """Varios productos a la misma categoría, de a uno. Después de cada uno espera y mira si ML lo frenó: si alguno no
     acepta o queda sin estar activo, corta ahí y no toca los siguientes."""
@@ -1996,8 +2006,12 @@ def pasar_con_envio(slugs):
         for item_id, n in ((p["item_id"], p["pack"]), ((p.get("entrada") or {}).get("item_id"), (p.get("entrada") or {}).get("pack"))):
             if not item_id:
                 continue
-            if api("GET", f"/items/{item_id}").get("status") != "active":
+            it = api("GET", f"/items/{item_id}")
+            if it.get("status") != "active":
                 print(f"PASE {slug} {item_id}: no está activo, no se toca")
+                continue
+            if sugeridas(it)[:1] != [nueva]:
+                print(f"PASE {slug} {item_id}: ML no pone {nueva} primera para este título; no se toca (la daría de baja)")
                 continue
             if not _cambiar_categoria(slug, nueva, item_id):
                 print(f"PASE {slug} {item_id}: ML no aceptó la categoría {nueva}; queda como estaba")
@@ -2017,7 +2031,7 @@ def pasar_con_envio(slugs):
                     api("PUT", f"/items/{item_id}", json={"attributes": extra})
                 except ErrorML as e:
                     print(f"PASE {slug} {item_id}: ficha no se pudo: {str(e)[:300]}")
-            time.sleep(20)
+            time.sleep(330)  # ML modera unos 5 minutos después, no al instante
             it = api("GET", f"/items/{item_id}")
             print(f"PASE {slug} x{n} {item_id}: [{it.get('status')} {it.get('sub_status')}] {it.get('category_id')} "
                   f"${it.get('price')} envío={(it.get('shipping') or {}).get('mode')}")
