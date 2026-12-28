@@ -1,9 +1,9 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-28 08:18",
+   "actualizado": "2026-12-28 08:58",
    "hoy": "2026-12-28",
-   "commit": "f7f45b1",
+   "commit": "ccbd45b",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
@@ -1395,7 +1395,7 @@
      "nombre": "Regalos",
      "desde": "2026-12-28",
      "historias": 2,
-     "portada": null
+     "portada": "/_blob/a0c7b62c04cd1d78db4f0293810e0a73"
     }
    ]
   },
@@ -2692,6 +2692,15 @@
      "ml": null
     },
     {
+     "slug": "llavero-de-carpi",
+     "nombre": "Llavero de Carpi (x2)",
+     "precio": 7000,
+     "gramos": 9.2,
+     "tiempo": "22 min",
+     "origen": "propio",
+     "ml": null
+    },
+    {
      "slug": "maceta-pelota-de-golf",
      "nombre": "Maceta pelota de golf",
      "precio": 15700,
@@ -3387,7 +3396,7 @@
    "tope_semana": 6000,
    "reserva": 5000,
    "elevenlabs": {
-    "fecha": "2026-12-17 03:27",
+    "fecha": "2026-12-28 11:56",
     "usados": 32206,
     "limite": 32287
    },
