@@ -105,8 +105,7 @@ orden_estreno: 24
 ig_permalink: https://www.instagram.com/p/DbMaNPhDTe-/
 giro_dir: null
 modelo_vista: disenos/marcadores-de-green-x5/modelo-privado/vista.stl
-ml_categoria: MLA1347  # Golf > Otros, sin Mercado Envíos: OK del dueño 27/12/2026
-ml_envio: a_convenir
+ml_categoria: MLA10056  # Souvenirs; con Mercado Envíos, 28/12/2026
 tomas:
 - nombre: uso-1
   escena: real

@@ -55,8 +55,7 @@ en_uso:
   - 0
   - 2140
   - 1600
-ml_categoria: MLA1347  # Golf > Otros, sin Mercado Envíos: OK del dueño 27/12/2026 (ML dio de baja la anterior)
-ml_envio: a_convenir
+ml_categoria: MLA10056  # Souvenirs (en Pelotas ML lo dio de baja); con Mercado Envíos, 28/12/2026
 palabra: "INICIAL"
 categoria: regalo  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
 combinaciones:

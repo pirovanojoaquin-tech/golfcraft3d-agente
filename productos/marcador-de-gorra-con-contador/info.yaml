@@ -255,8 +255,7 @@ tomas:
   angulo: 25
   giro: 35
   margen: 1.6
-ml_categoria: MLA1347  # Golf > Otros, sin Mercado Envíos: OK del dueño 27/12/2026
-ml_envio: a_convenir
+ml_categoria: MLA372008  # Testers y medición > Contadores manuales; con Mercado Envíos, 28/12/2026
 fotos_aprobadas: '2026-12-22'
 evaluacion:
   compra: 6

@@ -1978,6 +1978,46 @@ def cambiar_categorias(nueva, slugs):
                 raise SystemExit(f"CORTO en {slug}: {item_id} quedó {it.get('status')}")
 
 
+def pasar_con_envio(slugs):
+    """Pasa cada producto a la categoría de su info.yaml > ml_categoria, le pide Mercado Envíos, completa la ficha de la
+    categoría nueva y corrige el renglón de envío (OK del dueño 28/12/2026: todo aviso con Mercado Envíos). De a un aviso:
+    si ML frena uno, corta ahí. Si la categoría no le da envío, lo devuelve a la que tenía."""
+    for slug in slugs:
+        info, p = info_producto(slug), cargar()["productos"][slug]
+        nueva, vieja = info["ml_categoria"], p["categoria"]
+        for item_id, n in ((p["item_id"], p["pack"]), ((p.get("entrada") or {}).get("item_id"), (p.get("entrada") or {}).get("pack"))):
+            if not item_id:
+                continue
+            if api("GET", f"/items/{item_id}").get("status") != "active":
+                print(f"PASE {slug} {item_id}: no está activo, no se toca")
+                continue
+            if not _cambiar_categoria(slug, nueva, item_id):
+                print(f"PASE {slug} {item_id}: ML no aceptó la categoría {nueva}; queda como estaba")
+                break
+            time.sleep(8)
+            it = api("GET", f"/items/{item_id}")
+            if (it.get("shipping") or {}).get("mode") != "me2":
+                print(f"PASE {slug} {item_id}: {nueva} no le dio Mercado Envíos; vuelve a {vieja}")
+                _cambiar_categoria(slug, vieja, item_id)
+                break
+            atributos = {a["id"]: a for a in api("GET", f"/categories/{nueva}/attributes", auth=False)}
+            ya = {a["id"] for a in it.get("attributes") or [] if a.get("value_name") or a.get("value_id")}
+            ficha = [{"id": k, "value_name": str(v)} for k, v in (info.get("ml_ficha") or {}).items() if k in atributos]
+            extra = ficha + atributos_principales(info, n, atributos, ya | {a["id"] for a in ficha})
+            if extra:
+                try:
+                    api("PUT", f"/items/{item_id}", json={"attributes": extra})
+                except ErrorML as e:
+                    print(f"PASE {slug} {item_id}: ficha no se pudo: {str(e)[:300]}")
+            time.sleep(20)
+            it = api("GET", f"/items/{item_id}")
+            print(f"PASE {slug} x{n} {item_id}: [{it.get('status')} {it.get('sub_status')}] {it.get('category_id')} "
+                  f"${it.get('price')} envío={(it.get('shipping') or {}).get('mode')}")
+            if it.get("status") != "active":
+                raise SystemExit(f"CORTO en {slug}: {item_id} quedó {it.get('status')}")
+    explicar_envio(slugs)
+
+
 def _cambiar_categoria(slug, nueva, item_id):
     estado = cargar()
     p = estado["productos"][slug]
@@ -2145,6 +2185,7 @@ def main():
     sub.add_parser("republicar").add_argument("slugs", nargs="+")
     sub.add_parser("activar_envios").add_argument("slugs", nargs="+")
     sub.add_parser("sumar_envio").add_argument("slugs", nargs="+")
+    sub.add_parser("pasar_con_envio").add_argument("slugs", nargs="+")
     varias = sub.add_parser("cambiar_categorias")
     varias.add_argument("nueva")
     varias.add_argument("slugs", nargs="+")
@@ -2213,6 +2254,8 @@ def main():
         actualizar_precio(a.slug)
     elif a.cmd == "sumar_envio":
         sumar_envio(a.slugs)
+    elif a.cmd == "pasar_con_envio":
+        pasar_con_envio(a.slugs)
     elif a.cmd == "activar_envios":
         activar_envios(a.slugs)
     elif a.cmd == "corregir_titulo":
