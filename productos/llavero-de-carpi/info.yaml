@@ -1,10 +1,10 @@
-nombre: Llavero de Carpi (x2)
-descripcion: Dos llaveros de Carpi, el carpincho golfista de GolfCraft3D, con su gorra
-  verde y el logo de la marca en el frente. Cada uno mide 4,2 × 6 cm y viene con
-  su argolla de metal. Diseño propio.
+nombre: Llavero de Carpi
+descripcion: 'Carpi, el carpincho golfista de GolfCraft3D, con su gorra verde y el
+  logo de la marca. Mide 4,2 × 6 cm y viene con mosquetón y argolla de metal: se engancha
+  en la bolsa o en las llaves. Diseño propio.'
 personalizable: 'Viene en los colores de Carpi: marrón, verde, negro y blanco.'
 precio: 7000
-gramos: 9.2
+gramos: 20
 tiempo: 22 min
 colores:
 - marroncito
@@ -31,52 +31,159 @@ piezas:
   ruta: disenos/llavero-de-carpi/modelo-privado/cara.stl
   gramos: 0.3
   color: negro
-- archivo: pelota.stl
-  ruta: disenos/llavero-de-carpi/modelo-privado/pelota.stl
+- archivo: logo.stl
+  ruta: disenos/llavero-de-carpi/modelo-privado/logo.stl
   gramos: 0.0
   color: blanco
-- archivo: argolla.stl
-  ruta: disenos/llavero-de-carpi/modelo-privado/argolla.stl
+- archivo: herraje.stl
+  ruta: disenos/llavero-de-carpi/modelo-privado/herraje.stl
   gramos: 0.0
-  color: gris
-  nota: 'Argolla de metal de 25 mm: se compra, está solo para las fotos.'
-piezas_nota: 'Cada STL trae los dos llaveros parados en su lugar, solo para las fotos.
-  Para imprimir y para cambiar el diseño: bóveda, Productos/Llavero Carpi. PENDIENTE
-  antes de la web: rehacer estos STL y las fotos, la gorra ahora lleva el logo real (28/12/2026).'
-armado: Se imprime entero, en cuatro colores; solo se le pone la argolla de metal
-  (la compra el dueño).
+  color: metal
+  nota: 'Mosquetón, giratorio y argolla de 30 mm: se compran. Modelo hecho de la foto
+    del dueño, solo para las fotos.'
+piezas_nota: 'Los STL de modelo-privado traen el llavero parado con su herraje de
+  metal, solo para las fotos. Para imprimir y cambiar el diseño: bóveda, Productos/Llavero
+  Carpi.'
+armado: Se imprime entero, en cuatro colores. La argolla chata pasa por el agujero
+  de la gorra; el mosquetón ya viene unido a la argolla.
 escala: null
 reel: false
-en_preparacion: true
-probar_con_el_primer_pedido: 'Color, detalle y que la argolla de metal (unos 25 mm, se compra con el pedido) pase por el agujero.'
+probar_con_el_primer_pedido: Color, detalle del logo y que la argolla chata del herraje
+  pase por el agujero (4,8 mm).
 listo_para_planificar: false
-regalo: El dueño también lo regala con cada compra (28/12/2026). No prometerlo en
-  la web, Instagram ni Mercado Libre hasta que haya stock impreso.
-ml_titulo: Llavero Carpincho Golf Pack X2 Regalo Golfista Souvenir
+ml_titulo: Llavero Carpincho Golf Con Mosquetón Regalo Golfista Souvenir
 problema: Buscar un detalle de golf para regalar que no sea otra caja de pelotas.
 palabra: CARPI
 categoria: accesorio
 ficha:
-  que_es: Un llavero plano con la cara de Carpi en relieve, en cuatro colores.
+  que_es: Un llavero plano con la cara de Carpi en relieve, en cuatro colores, con
+    mosquetón y argolla de metal.
   para_que_sirve: Llevar las llaves o identificar la bolsa de golf.
   como_se_usa:
-  - Se pasa la argolla de metal por el agujero de la gorra.
-  - Se cuelga de las llaves o del cierre de la bolsa.
+  - Se abre el mosquetón y se engancha en la bolsa de golf, la mochila o las llaves.
+  - La argolla sirve para sumar las llaves.
   donde_y_cuando: Todos los días; también colgado de la bolsa en la cancha.
   escenas:
   - Con las llaves sobre una mesa de madera.
   - Colgado del cierre de una bolsa de golf.
   errores_a_evitar:
-  - 'Mostrarlo sin la argolla: el producto la incluye.'
+  - 'Mostrarlo sin el mosquetón y la argolla: el producto los incluye.'
   - Cambiarle los colores a Carpi.
   uso_dificil_en_foto: false
   uso_dificil_en_foto_motivo: Con llaves se entiende solo.
   publico: Golfistas y quien busca un regalo chico.
   ocasion: Todo el año.
   colores_motivo: Son los colores de la mascota.
-medidas_mm:
-  largo: 92
-  ancho: 28
-  alto: 71
 colores_png:
 - marroncito
+tomas:
+- nombre: uso-1
+  escena: real
+  modelo: disenos/llavero-de-carpi/modelo-privado/base.stl
+  acentos:
+  - ruta: disenos/llavero-de-carpi/modelo-privado/gorra.stl
+    color: verde
+  - ruta: disenos/llavero-de-carpi/modelo-privado/cara.stl
+    color: negro
+  - ruta: disenos/llavero-de-carpi/modelo-privado/logo.stl
+    color: blanco
+  - ruta: disenos/llavero-de-carpi/modelo-privado/herraje.stl
+    color: metal
+  color: marroncito
+  angulo: 6
+  giro: -20
+  margen: 1.1
+  params:
+    hdri: limpopo_golf_course
+    hdri_giro: 0
+    exposicion: 0.1
+    levantar_mm: 90
+    fstop: 5
+    encuadre_mm:
+    - 0
+    - 0
+    - 150
+    - 64
+    - 20
+    - 124
+    props:
+    - tipo: varilla
+      desde:
+      - -400.0
+      - -0.4
+      - 209.4
+      hacia:
+      - 400.0
+      - -0.4
+      - 209.4
+      color: '#1C1C1C'
+      diam: 8
+- nombre: uso-2
+  escena: real
+  modelo: disenos/llavero-de-carpi/modelo-privado/colgado-base.stl
+  acentos:
+  - ruta: disenos/llavero-de-carpi/modelo-privado/colgado-gorra.stl
+    color: verde
+  - ruta: disenos/llavero-de-carpi/modelo-privado/colgado-cara.stl
+    color: negro
+  - ruta: disenos/llavero-de-carpi/modelo-privado/colgado-logo.stl
+    color: blanco
+  - ruta: disenos/llavero-de-carpi/modelo-privado/colgado-herraje.stl
+    color: metal
+  color: marroncito
+  angulo: 4
+  giro: -22
+  margen: 1.1
+  params:
+    hdri: limpopo_golf_course
+    hdri_giro: 20
+    exposicion: 0.1
+    levantar_mm: 90
+    fstop: 5
+    encuadre_mm:
+    - 0
+    - 0
+    - 152
+    - 100
+    - 20
+    - 134
+    pasto:
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -900
+      baldosa: 300
+      centro:
+      - 0
+      - 2400
+    props:
+    - tipo: varilla
+      desde:
+      - -400.0
+      - -0.4
+      - 209.4
+      hacia:
+      - 400.0
+      - -0.4
+      - 209.4
+      color: '#1C1C1C'
+      diam: 8
+packs_web:
+  2: 11100
+  4: 20700
+  10: 49500
+en_web: true
+fotos_aprobadas: '2026-12-28'
+costo_extra: 'Mosquetón con argolla: $2.400 cada uno (dato del dueño, 28/12/2026).
+  Con 20 g de PLA, cada llavero cuesta unos $3.080. Los packs salen de la fórmula:
+  gramos x $120 + $1.500 + $2.400 por llavero. Al cambiar el precio del PLA, recalcular
+  packs_web a mano.'
+medidas_mm:
+  largo: 42
+  ancho: 60
+  alto: 4
+giro_estudio: -55
+giro_frente: 55

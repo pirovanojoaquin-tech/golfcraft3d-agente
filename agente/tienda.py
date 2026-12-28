@@ -256,6 +256,8 @@ def productos(salida, previa=False):
             # variantes (21/12/2026, pedido del dueño): el mismo producto en otro tamaño es UNA publicación con
             # selector ("Compacto" / "Grande"). En info.yaml: variante_de: <slug principal>, variante: "Grande".
             "grupo": info.get("variante_de") or slug, "variante": info.get("variante"),
+            # precio propio por cantidad, en lugar del descuento general: [[2, 11100], [4, 20700]] (llavero de Carpi, 28/12/2026)
+            "packs": sorted([int(k), int(v)] for k, v in (info.get("packs_web") or {}).items()) or None,
         })
         con_promo(lista[-1], p if en_ml else {}, fila)
     return sellos(ordenar(agrupar_variantes(lista)))
@@ -531,6 +533,22 @@ def extras(salida):
             "contacto_tipo": "WhatsApp" if whatsapp else "Instagram"}
 
 
+def regalo_web(datos):
+    """El llavero de Carpi de regalo (config.yaml > regalo_web): None si venció o el llavero no está en la web."""
+    r = CONFIG.get("regalo_web") or {}
+    por_slug = {p["slug"]: p for p in datos}
+    hoy = time.strftime("%Y-%m-%d", time.gmtime(time.time() - 3 * 3600))
+    if r.get("producto") not in por_slug or str(r.get("vence") or "") < hoy:
+        return None
+    # un producto dado de baja no deja un combo roto; el precio lo suma la página
+    combos = [c for c in r.get("combos") or [] if all(s in por_slug for s in c["productos"])]
+    vence = str(r["vence"])
+    return {"slug": r["producto"], "suelto": int(r["suelto"]), "vence": vence,
+            "hasta": time.strftime("%d/%m", time.strptime(vence, "%Y-%m-%d")),
+            "niveles": sorted([int(a), int(b)] for a, b in r["niveles"]), "combos": combos,
+            "sugeridos": {k: [s for s in v if s in por_slug] for k, v in (r.get("sugeridos") or {}).items()}}
+
+
 def precios_publicos(datos):
     """precios.json: el precio de hoy de cada producto, el mismo que muestra la web. Lo lee la app del Club cada
     algunas horas (24/12/2026), así nunca muestra un precio distinto. Solo precios que ya son públicos."""
@@ -588,6 +606,7 @@ def generar(salida, previa=False):
     t = extra["temporada"]
     extra["colores_parte"] = {c: CONFIG["colores"][c] for c in COLORES_PARTE}
     extra["heroe"] = heroe(datos, t["clave"])
+    extra["regalo"] = regalo_web(datos)
     categorias = paginas.generar(salida, datos, extra)  # una página por producto y por categoría
     pie = " · ".join(f'<a href="c/{c}/">{paginas.CATEGORIAS[c][0]}</a>' for c in categorias)
     html = html.replace("{{CONTAR}}", paginas.CONTAR)

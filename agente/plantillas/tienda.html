@@ -343,6 +343,41 @@ section { padding: 96px 0; }
 .combo .boton { width: auto; background: #fff; color: var(--acento); position: relative; }
 @media (max-width: 760px) { .combo { grid-template-columns: 1fr; text-align: center; } .combo .fotos { justify-content: center; } }
 
+/* llavero de Carpi de regalo (28/12/2026) */
+.regalo { margin-top: 14px; border-radius: 18px; padding: 12px 14px; background: rgba(255, 255, 255, .12); font-size: 13.5px; line-height: 1.35; }
+.regalo .estado { display: grid; grid-template-columns: 46px 1fr; gap: 10px; align-items: center; }
+.regalo .estado img { width: 46px; height: 46px; object-fit: contain; background: #fff; border-radius: 12px; }
+.regalo .estado b { display: block; font-size: 14px; }
+.regalo .riel { grid-column: 1 / -1; height: 6px; border-radius: 6px; background: rgba(255, 255, 255, .22); overflow: hidden; }
+.regalo .riel i { display: block; height: 100%; border-radius: 6px; background: #f2c200; transition: width .4s; }
+.regalo .sumar { display: grid; gap: 6px; margin-top: 10px; }
+.regalo .sumar button { display: grid; grid-template-columns: 38px 1fr auto; gap: 10px; align-items: center; text-align: left; min-height: 48px; padding: 4px 12px 4px 5px;
+  border: 1.5px solid rgba(255, 255, 255, .35); border-radius: 14px; background: transparent; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
+.regalo .sumar button:hover { border-color: #fff; }
+.regalo .sumar button.activo { background: #fff; color: var(--fondo); border-color: #fff; }
+.regalo .sumar img { width: 38px; height: 38px; object-fit: cover; border-radius: 10px; background: #fff; }
+@media (min-width: 901px) { .regalo .sumar button:nth-child(2):not(.activo):not(:last-child) { display: none; } .regalo { padding: 10px 12px; } .regalo .sumar button { min-height: 42px; padding: 2px 10px 2px 3px; font-size: 13px; } .regalo .sumar img { width: 34px; height: 34px; } }   /* en PC, que el botón de pedir no quede tan abajo */
+.regalo .sumar em { font-style: normal; font-weight: 800; white-space: nowrap; }
+.carpi-regalo { margin-top: 34px; background: var(--verde); color: #fff; border-radius: 28px; padding: clamp(22px, 4vw, 44px); }
+.carpi-regalo .cabeza { display: grid; grid-template-columns: 130px 1fr; gap: 22px; align-items: center; }
+.carpi-regalo .cabeza img { width: 130px; height: 130px; object-fit: cover; border-radius: 22px; background: #fff; }
+.carpi-regalo h3 { font-family: var(--serif); font-weight: 400; font-size: clamp(26px, 3.4vw, 40px); line-height: 1.05; }
+.carpi-regalo .cabeza p { margin-top: 8px; opacity: .9; font-size: 15px; line-height: 1.45; }
+.carpi-regalo .grupos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 22px; }
+.carpi-regalo .pack { background: #fff; color: var(--tinta); border-radius: 22px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.carpi-regalo .pack .fotos { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.carpi-regalo .pack .fotos span { position: relative; aspect-ratio: 1; border-radius: 14px; overflow: hidden; background: #f3efe6; }
+.carpi-regalo .pack .fotos img { width: 100%; height: 100%; object-fit: cover; }
+.carpi-regalo .pack .fotos small { position: absolute; left: 0; right: 0; top: 0; background: #f2c200; color: #2b2300; font-weight: 800; font-size: 11px; text-align: center; padding: 3px 0; }
+.carpi-regalo .pack h4 { font-size: 18px; font-weight: 800; }
+.carpi-regalo .pack p { font-size: 13.5px; line-height: 1.4; color: var(--gris); }
+.carpi-regalo .pack strong { font-size: 22px; margin-top: auto; }
+.carpi-regalo .pack .boton { background: var(--verde); color: #fff; }
+.carpi-regalo .sueltos { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; justify-content: space-between; font-size: 15px; }
+.carpi-regalo .sueltos .boton { width: auto; background: #fff; color: var(--verde); }
+@media (max-width: 860px) { .carpi-regalo .grupos { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .carpi-regalo .cabeza { grid-template-columns: 84px 1fr; gap: 14px; } .carpi-regalo .cabeza img { width: 84px; height: 84px; } .carpi-regalo .sueltos .boton { width: 100%; } }
+
 /* cómo comprar (23/12/2026): lo primero que pregunta un cliente que llega de un anuncio */
 .compra { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .compra .paso { background: #fff; border-radius: 24px; padding: 24px 22px; }
@@ -470,9 +505,10 @@ body.en-hero .flotante { opacity: 0; pointer-events: none; transform: translateY
       <aside class="panel anim" style="--i:2" aria-label="Opciones de compra">
         <div class="grupo" id="g-tamano" hidden><h2>Tamaño</h2><div class="opciones" id="p-tamano" role="radiogroup" aria-label="Tamaño"></div></div>
         <div class="grupo" id="g-combos" hidden><h2>Armalo a tu gusto</h2><div class="combos" id="p-combos" role="group" aria-label="Combinaciones de colores"></div></div>
-        <div class="grupo"><h2><b id="p-color-parte">Color</b> <span id="p-color-nombre"></span></h2><div class="puntos-color" id="p-colores" role="radiogroup" aria-label="Color"></div></div>
+        <div class="grupo" id="g-colores"><h2><b id="p-color-parte">Color</b> <span id="p-color-nombre"></span></h2><div class="puntos-color" id="p-colores" role="radiogroup" aria-label="Color"></div></div>
         <div id="p-partes"></div>
         <div class="grupo"><h2>Cantidad</h2><div class="opciones" id="p-cantidad" role="radiogroup" aria-label="Cantidad"></div></div>
+        <div class="regalo" id="p-regalo" hidden></div>
         <div class="total"><div><small id="p-unidad"></small><s id="p-antes"></s><strong id="p-total"></strong></div></div>
         <a class="boton wa" id="p-wa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.4-.2z"/></svg><span>Pedir por WhatsApp</span></a>
         <a class="boton ml" id="p-ml" target="_blank" rel="noopener" hidden>Comprar en Mercado Libre</a>
@@ -501,6 +537,7 @@ body.en-hero .flotante { opacity: 0; pointer-events: none; transform: translateY
       <div class="menu" id="menu"></div>
       <div class="vacio" id="vacio">Uy, acá todavía no hay nada. Escribinos y lo diseñamos.</div>
       <div id="combo"></div>
+      <div id="carpi-regalo"></div>
     </div>
   </section>
 
@@ -547,7 +584,7 @@ body.en-hero .flotante { opacity: 0; pointer-events: none; transform: translateY
         <details><summary>¿Puedo retirar en persona?</summary><p>No hacemos retiro en persona: todos los pedidos salen por correo.</p></details>
         <details><summary>¿Puedo pagar con tarjeta?</summary><p>En los productos que tienen el botón “Comprar en Mercado Libre” pagás con los medios de Mercado Libre. Por WhatsApp o Instagram cobramos por transferencia a Mercado Pago.</p></details>
         <details><summary>¿De qué material son?</summary><p>De PLA, un plástico rígido. Aguanta bien el uso normal, pero no lo dejes al sol dentro del auto: con mucho calor se puede deformar.</p></details>
-        <details><summary>¿Hacen precio por cantidad?</summary><p>Sí, hay descuento desde 2 unidades y más desde 4. Para clubes, torneos o reventa, contanos la cantidad y te pasamos un presupuesto.</p></details>
+        <details><summary>¿Hacen precio por cantidad?</summary><p>Sí: en los productos de más de $7.000 hay descuento desde 2 unidades y más desde 4. Para clubes, torneos o reventa, contanos la cantidad y te pasamos un presupuesto.</p></details>
         <details><summary>¿Y si llega roto o me arrepiento?</summary><p>Si llega dañado o con una falla, mandanos una foto dentro de los 10 días y lo reponemos o te devolvemos el dinero. También tenés 10 días para arrepentirte, salvo en los productos personalizados. Más en <a href="/terminos.html">términos y condiciones</a>.</p></details>
       </div>
     </div>
@@ -592,6 +629,7 @@ const EXTRA = {{EXTRA}};
 // Promos vencidas: se apagan solas con la fecha de Argentina, aunque la página no se haya vuelto a armar (24/12/2026).
 const HOY = new Date().toLocaleDateString("en-CA", { timeZone: "America/Argentina/Buenos_Aires" });
 if (EXTRA.promo && EXTRA.promo.vence < HOY) EXTRA.promo = null;
+if (EXTRA.regalo && EXTRA.regalo.vence < HOY) EXTRA.regalo = null;
 PRODUCTOS.forEach(p => {
   if (!p.promo || !(p.promo.vence < HOY)) return;
   if (p.precio_antes) { p.precio = p.precio_antes; delete p.precio_antes; }
@@ -612,7 +650,10 @@ const MAYOR = Object.entries(EXTRA.mayorista).map(([k, v]) => [+k, +v]).sort((a,
 const toast = t => { const el = $("#toast"); el.textContent = t; el.classList.add("visible"); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove("visible"), 3800); };
 
 // ---------- precios (nunca debajo del mínimo) ----------
+const cantidadesDe = p => [1, ...(p.packs || MAYOR).map(([c]) => c)];
 function precioUnidad(p, cant) {
+  const pack = p.packs?.findLast(([c]) => cant >= c);   // el llavero de Carpi tiene precio propio por cantidad
+  if (pack) return { unidad: pack[1] / pack[0], lista: p.precio_web };
   const dMayor = MAYOR.filter(([c]) => cant >= c).map(([, d]) => d).pop() || 0;
   const dPromo = p.promo?.descuento || 0;
   const conDesc = Math.ceil(p.precio_web * (1 - dPromo) * (1 - dMayor) / 100) * 100;
@@ -624,7 +665,7 @@ const porSlug = Object.fromEntries(PRODUCTOS.map(p => [p.slug, p]));
 let slides = EXTRA.heroe.map(s => porSlug[s]).filter(Boolean);
 if (!slides.length) slides = PRODUCTOS.filter(p => !p.oculto).slice(0, 6);
 const fondoDe = i => FONDOS[i % FONDOS.length];
-let actual = -1, estado = { color: null, cant: 1, partes: [] };
+let actual = -1, estado = { color: null, cant: 1, partes: [], suma: [] };
 
 // ---------- elementos flotantes de golf ----------
 const SVG = {
@@ -756,32 +797,70 @@ function pintar(p, nombreColor) {
 function actualizarPanel() {
   const p = slides[actual], { unidad, lista } = precioUnidad(p, estado.cant);
   const total = unidad * estado.cant;
-  $("#p-total").textContent = plata(total);
-  $("#p-antes").textContent = unidad < lista ? plata(lista * estado.cant) : "";
-  $("#p-unidad").textContent = estado.cant > 1 ? `${estado.cant} unidades · ${plata(unidad)} c/u` : "Precio por unidad";
+  const { suma, regalos } = regaloDe(p, total), sumado = suma.reduce((t, x) => t + x.precio, 0), final = total + sumado;
+  $("#p-total").textContent = plata(final);
+  $("#p-antes").textContent = unidad < lista ? plata(lista * estado.cant + sumado) : "";
+  $("#p-unidad").textContent = suma.length ? `Tu pedido: ${suma.length + 1} productos` : estado.cant > 1 ? `${estado.cant} unidades · ${plata(unidad)} c/u` : "Precio por unidad";
   $("#p-color-nombre").textContent = estado.color || "";
   const colores = p.armar ? `Colores → ${[[p.armar.cuerpo, estado.color], ...p.armar.partes.map((x, i) => [x.nombre, estado.partes[i]])].map(([n, c]) => `${n}: ${c}`).join(" · ")}` : `Color: ${estado.color || "a elección"}`;
-  const texto = `¡Hola! Vi en la web de GolfCraft3D el ${p.nombre} y lo quiero pedir 🙂\n• ${colores}\n• Cantidad: ${estado.cant}\n• Precio: ${plata(total)}${estado.cant > 1 ? ` (${plata(unidad)} c/u)` : ""}`;
+  const texto = `¡Hola! Vi en la web de GolfCraft3D el ${p.nombre} y lo quiero pedir 🙂${p.colores.length > 1 ? `\n• ${colores}` : ""}\n• Cantidad: ${estado.cant}\n• Precio: ${plata(total)}${estado.cant > 1 ? ` (${plata(unidad)} c/u)` : ""}`
+    + suma.map(x => `\n• Sumo: ${x.nombre} (${plata(x.precio)})`).join("") + (suma.length ? `\n• Total: ${plata(final)}` : "")
+    + (regalos ? `\n• De regalo: ${regalos === 1 ? "1 llavero" : regalos + " llaveros"} de Carpi 🎁` : "");
   $("#p-wa").href = $("#b-wa").href = wa(texto);
-  $("#b-nombre").textContent = estado.cant > 1 ? `${estado.cant} unidades` : p.nombre; $("#b-precio").textContent = plata(total);
+  $("#b-nombre").textContent = suma.length ? `${suma.length + 1} productos` : estado.cant > 1 ? `${estado.cant} unidades` : p.nombre; $("#b-precio").textContent = plata(final);
   $("#p-wa span").textContent = `Pedir por ${POR}`;
 }
+// ---------- llavero de Carpi de regalo (28/12/2026) ----------
+const LLAVERO = EXTRA.regalo && porSlug[EXTRA.regalo.slug];
+const cuantosRegala = total => LLAVERO ? EXTRA.regalo.niveles.filter(([desde]) => total >= desde).map(([, n]) => n).pop() || 0 : 0;
+/** Lo que se sumó al pedido y cuántos llaveros van de regalo. Los llaveros comprados no cuentan para llegar al regalo. */
+function regaloDe(p, total) {
+  if (!LLAVERO || p === LLAVERO) return { suma: [], regalos: 0 };
+  const otros = estado.suma.filter(s => s !== LLAVERO.slug).map(s => ({ slug: s, nombre: porSlug[s].nombre, precio: precioUnidad(porSlug[s], 1).unidad }));
+  const enProductos = total + otros.reduce((t, x) => t + x.precio, 0), regalos = cuantosRegala(enProductos);
+  if (!regalos && estado.suma.includes(LLAVERO.slug)) otros.push({ slug: LLAVERO.slug, nombre: "1 llavero de Carpi", precio: EXTRA.regalo.suelto });
+  pintarRegalo(p, enProductos, regalos);
+  return { suma: otros, regalos };
+}
+function pintarRegalo(p, enProductos, regalos) {
+  const caja = $("#p-regalo"), sigue = EXTRA.regalo.niveles.find(([desde]) => enProductos < desde), falta = sigue ? sigue[0] - enProductos : 0;
+  const titulo = regalos ? `Te llevás ${regalos === 1 ? "un llavero" : regalos + " llaveros"} de Carpi de regalo` : `Te faltan ${plata(falta)} para llevarte un Carpi gratis`;
+  const detalle = `Pidiendo por WhatsApp, hasta el ${EXTRA.regalo.hasta}.` + (sigue && regalos ? ` Con ${plata(falta)} más, te llevás ${sigue[1]}.` : "");
+  const foto = s => porSlug[s].en_uso ? `img/${s}/en-uso.webp` : posterDe(porSlug[s]);
+  const boton = (s, nombre, precio) => { const on = estado.suma.includes(s);
+    return `<button type="button" data-suma="${s}" aria-pressed="${on}" class="${on ? "activo" : ""}"><img src="${foto(s)}" alt="" width="38" height="38" loading="lazy"><span>${on ? "Sumado: " : "Sumar "}${esc(nombre)}</span><em>${plata(precio)}</em></button>`; };
+  const sugeridos = (EXTRA.regalo.sugeridos[p.categoria] || EXTRA.regalo.sugeridos.accesorio).filter(s => s !== p.slug && (p.grupo !== porSlug[s].grupo));
+  // sin regalo: dos opciones para llegar y el llavero suelto (con el segundo producto conviene más). Con regalo: solo lo ya sumado
+  const ver = regalos ? estado.suma.filter(s => s !== LLAVERO.slug) : [...new Set([...estado.suma.filter(s => s !== LLAVERO.slug), ...sugeridos])].slice(0, 2);
+  caja.innerHTML = `<div class="estado"><img src="${posterDe(LLAVERO)}" alt="Llavero de Carpi" width="46" height="46"><div aria-live="polite"><b>${titulo}</b>${detalle}</div>
+    <div class="riel"><i style="width:${Math.min(100, Math.round(enProductos / (sigue ? sigue[0] : enProductos) * 100))}%"></i></div></div>
+    <div class="sumar">${ver.map(s => boton(s, porSlug[s].nombre, precioUnidad(porSlug[s], 1).unidad)).join("")}${regalos ? "" : boton(LLAVERO.slug, "solo el llavero", EXTRA.regalo.suelto)}</div>`;
+}
+$("#p-regalo").addEventListener("click", e => {
+  const b = e.target.closest("[data-suma]"); if (!b) return;
+  const s = b.dataset.suma;
+  estado.suma = estado.suma.includes(s) ? estado.suma.filter(x => x !== s) : [...estado.suma, s];
+  actualizarPanel(); $(`#p-regalo [data-suma="${s}"]`)?.focus({ preventScroll: true }); pausar();
+});
+
 function notaPanel(p) {
   const notas = [];
   if (!fotoIgual(p)) notas.push("La foto no muestra todos los colores que elegiste: te lo imprimimos con los que marcaste acá.");
   if (p.promo?.descuento && precioUnidad(p, 1).unidad < p.precio_web) notas.push(`${p.promo.nombre}: -${Math.round(p.promo.descuento * 100)}% hasta el ${p.promo.hasta}.`);
-  if (MAYOR.length) notas.push("Llevando más, pagás menos por unidad.");
+  if (cantidadesDe(p).some(c => precioUnidad(p, c).unidad < precioUnidad(p, 1).unidad)) notas.push("Llevando más, pagás menos por unidad.");
   notas.push("Se imprime a pedido: normalmente entre 1 y 5 días hábiles.");
   $("#p-nota").textContent = notas.join(" ");
 }
 function armarPanel(p) {
   $("#g-tamano").hidden = !p.variantes;
   $("#p-tamano").innerHTML = (p.variantes || []).map(v => `<button type="button" role="radio" aria-checked="${v.slug === p.slug}" class="${v.slug === p.slug ? "activo" : ""}" data-slug="${esc(v.slug)}">${esc(v.nombre)}<small>${plata(precioUnidad(porSlug[v.slug] || p, 1).unidad)}</small></button>`).join("");
+  $("#g-colores").hidden = p.colores.length < 2;   // un solo color: no hay nada para elegir
   $("#p-colores").innerHTML = p.colores.map(c => `<button type="button" role="radio" aria-checked="${c.nombre === estado.color}" class="${c.nombre === estado.color ? "activo" : ""}"
     style="background:${c.hex}" data-color="${c.nombre}" aria-label="${c.nombre}" title="${c.nombre}"></button>`).join("");
-  const cants = [1, ...MAYOR.map(([c]) => c)];
+  $("#p-regalo").hidden = !LLAVERO || p === LLAVERO;
+  const cants = cantidadesDe(p);
   $("#p-cantidad").innerHTML = cants.map(c => {
-    const d = MAYOR.find(([n]) => n === c)?.[1];
+    const d = 1 - precioUnidad(p, c).unidad / precioUnidad(p, 1).unidad;   // el descuento de verdad: los de precio mínimo no bajan
     return `<button type="button" role="radio" aria-checked="${c === estado.cant}" class="${c === estado.cant ? "activo" : ""}" data-cant="${c}">${c === 1 ? "1 unidad" : c + (c === cants.at(-1) ? "+" : "")}${d ? `<small>-${Math.round(d * 100)}%</small>` : ""}</button>`;
   }).join("");
   const ml = $("#p-ml"); ml.hidden = !p.ml; if (p.ml) { ml.href = p.ml; ml.textContent = p.precio ? `Comprar en Mercado Libre (${p.pack > 1 ? "pack x" + p.pack + " · " : ""}${p.precio})` : "Comprar en Mercado Libre"; }
@@ -853,7 +932,7 @@ function ir(i, dir = 1) {
   if (i === actual) return;
   const p = slides[i], f = fondoDe(i), primera = actual < 0;
   actual = i;
-  estado = { color: p.colores[0]?.nombre || null, cant: 1, partes: basePartes(p) }; acomodarPartes(p);
+  estado = { color: p.colores[0]?.nombre || null, cant: 1, partes: basePartes(p), suma: [] }; acomodarPartes(p);
   document.querySelectorAll("#puntos button").forEach((b, j) => { b.classList.toggle("activo", j === i); b.setAttribute("aria-selected", j === i); });
   hero.style.setProperty("--fondo", f.fondo); hero.style.setProperty("--sombra-fondo", f.sombra);
   document.documentElement.style.setProperty("--fondo", f.fondo);
@@ -870,7 +949,7 @@ function ir(i, dir = 1) {
     // los tamaños ocultos comparten la ficha del principal
     const conFicha = p.oculto ? (p.variantes || []).map(v => porSlug[v.slug]).find(x => x && !x.oculto) || p : p;
     $("#h-ficha").href = `p/${conFicha.slug}/`;
-    const pills = [p.sello ? "★ " + p.sello : "", "Impreso en 3D", `${p.colores.length} colores`, p.medidas.length ? p.medidas.join(" × ") + " mm" : "", p.personalizable ? "Con tu nombre" : "",
+    const pills = [p.sello ? "★ " + p.sello : "", "Impreso en 3D", p.colores.length > 1 ? `${p.colores.length} colores` : "", p.medidas.length ? p.medidas.join(" × ") + " mm" : "", p.personalizable ? "Con tu nombre" : "",
                    p.navideno && NAVIDAD ? "Ideal para regalar" : ""].filter(Boolean).slice(0, 4);
     $("#h-pildoras").innerHTML = pills.map(t => `<span class="pildora">${esc(t)}</span>`).join("");
     const u = precioUnidad(p, 1);
@@ -994,10 +1073,32 @@ if (EXTRA.promo) {
     <a class="boton" href="${wa(`¡Hola! Quiero el combo regalo: ${combo[0].nombre} + ${combo[1].nombre} 🎁`)}" target="_blank" rel="noopener">Quiero el combo</a></div>`;
 }
 
+if (LLAVERO) {
+  const r = EXTRA.regalo, [desde] = r.niveles[0], doble = r.niveles[1];
+  // precio de hoy: si un producto está de promo y el combo ya no llega al regalo, no se muestra
+  r.combos = r.combos.map(c => ({ ...c, precio: c.productos.reduce((t, s) => t + precioUnidad(porSlug[s], 1).unidad, 0) })).filter(c => cuantosRegala(c.precio));
+  if (!EXTRA.promo) {
+    const a = $("#aviso-promo"); a.hidden = false;
+    a.innerHTML = `Desde ${plata(desde)}, un llavero de Carpi de regalo <b>hasta el ${esc(r.hasta)}</b>`;
+    const alto = () => document.documentElement.style.setProperty("--aviso", a.offsetHeight + "px");
+    alto(); addEventListener("resize", alto);
+  }
+  const foto = s => porSlug[s].en_uso ? `img/${s}/en-uso.webp` : posterDe(porSlug[s]);
+  const packs = cantidadesDe(LLAVERO).map(c => `${c} por <b>${plata(precioUnidad(LLAVERO, c).unidad * c)}</b>`).join(" · ");
+  $("#carpi-regalo").innerHTML = `<div class="carpi-regalo aparecer">
+    <div class="cabeza"><img src="${foto(LLAVERO.slug)}" alt="Llavero de Carpi" width="130" height="130" loading="lazy"><div><h3>Llevate a Carpi de regalo</h3>
+      <p>Con tu pedido desde ${plata(desde)} va un llavero de Carpi sin cargo, con mosquetón de metal para engancharlo en la bolsa.${doble ? ` Desde ${plata(doble[0])}, van ${doble[1]}: uno para vos y otro para tu compañero.` : ""}</p></div></div>
+    <div class="grupos">${r.combos.map(c => `<div class="pack"><div class="fotos">${c.productos.map(s => `<span><img src="${foto(s)}" alt="${esc(porSlug[s].nombre)}" loading="lazy"></span>`).join("")}<span><img src="${foto(LLAVERO.slug)}" alt="Llavero de Carpi" loading="lazy" style="object-position:50% 100%"><small>GRATIS</small></span></div>
+      <h4>${esc(c.nombre)}</h4><p>${c.productos.map(s => esc(porSlug[s].nombre)).join(" + ")}. ${esc(c.para)}</p><strong>${plata(c.precio)}</strong>
+      <a class="boton" href="${wa(`¡Hola! Quiero el ${c.nombre} de la web 🙂\n${c.productos.map(s => "• " + porSlug[s].nombre).join("\n")}\n• Precio: ${plata(c.precio)}\n• De regalo: 1 llavero de Carpi 🎁`)}" target="_blank" rel="noopener">Pedir el combo</a></div>`).join("")}</div>
+    <div class="sueltos"><span>¿Querés solo los llaveros? ${packs}</span><a class="boton" href="p/${LLAVERO.slug}/">Ver el llavero</a></div></div>`;
+  $(".dudas").insertAdjacentHTML("afterbegin", `<details><summary>¿Cómo es lo del llavero de regalo?</summary><p>En los pedidos por la web desde ${plata(desde)} va un llavero de Carpi sin cargo${doble ? `, y desde ${plata(doble[0])}, ${doble[1]}` : ""}. Se cuenta el total en productos, sin el envío ni otros llaveros. Vale hasta el ${esc(r.hasta)} y no se aplica en Mercado Libre.</p></details>`);
+}
+
 // ---------- promos y reseñas ----------
 const tiras = [];
 if (EXTRA.promo) tiras.push(`<div class="tira color aparecer"><div class="grande">${esc(EXTRA.promo.nombre)}</div><p>${esc(EXTRA.promo.frase)}. Vale hasta el ${esc(EXTRA.promo.hasta)}.</p></div>`);
-if (MAYOR.length) tiras.push(`<div class="tira aparecer"><div class="grande">-${Math.round(MAYOR.at(-1)[1] * 100)}%</div><p>Llevando ${MAYOR.at(-1)[0]} o más unidades (y -${Math.round(MAYOR[0][1] * 100)}% desde ${MAYOR[0][0]}). Ideal para el grupo de amigos o el club.</p></div>`);
+if (MAYOR.length) tiras.push(`<div class="tira aparecer"><div class="grande">-${Math.round(MAYOR.at(-1)[1] * 100)}%</div><p>Hasta ese descuento llevando ${MAYOR.at(-1)[0]} o más unidades, en productos de más de ${plata(MIN)}. Ideal para el grupo de amigos o el club.</p></div>`);
 tiras.push(`<div class="tira aparecer"><div class="grande">10</div><p>colores de PLA para elegir, y diseños en 2 a 4 colores impresos de una con AMS.</p></div>`);
 tiras.push(`<div class="tira aparecer"><div class="grande">3D</div><p>Miralo girando, pintalo del color que quieras y probalo en tu casa con realidad aumentada antes de pedirlo.</p></div>`);
 EXTRA.resenas.forEach(r => tiras.push(`<div class="tira aparecer"><div class="estrellas">${"★".repeat(r.estrellas || 5)}</div><p>${esc(r.texto)}</p><small>${esc(r.producto || "")}</small></div>`));

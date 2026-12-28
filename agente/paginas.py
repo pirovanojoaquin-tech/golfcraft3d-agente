@@ -202,6 +202,7 @@ class Sitio:
         info = yaml.safe_load((RAIZ / "productos" / slug / "info.yaml").read_text(encoding="utf-8")) or {}
         ficha = info.get("ficha") if isinstance(info.get("ficha"), dict) else {}
         colores = [c["nombre"] for c in p["colores"]]
+        from .tienda import precio_unidad
         final, base, vence = precio_hoy(p)
         pedir = f"/?p={slug}"
         ml = url_ml(p.get("ml"))
@@ -237,7 +238,9 @@ class Sitio:
             nota = (f'<small data-vence="{e(vence)}">{e(promo["nombre"])}: -{round(promo["descuento"] * 100)}% '
                     f'hasta el {e(promo["hasta"])}</small>')
         mayor = sorted((int(k), v) for k, v in (self.extra.get("mayorista") or {}).items())
-        if mayor:
+        if p.get("packs"):   # precio propio por cantidad (llavero de Carpi)
+            nota += "<small>" + " · ".join(f"{c} por {plata(t)}" for c, t in p["packs"]) + "</small>"
+        elif mayor and precio_unidad(final, mayor[-1][1]) < final:   # los de precio mínimo no bajan: no prometerlo
             nota += f"<small>Desde {mayor[0][0]} unidades pagás menos cada una.</small>"
         tamanos = ""
         if p.get("variantes"):
@@ -245,9 +248,10 @@ class Sitio:
                 f'<li><a href="/?p={e(v["slug"])}"{" aria-current=" + chr(34) + "true" + chr(34) if v["slug"] == slug else ""}>'
                 f'{e(v["nombre"])}{precio_html(self.por_slug.get(v["slug"], p))}</a></li>' for v in p["variantes"])
             tamanos = f'<div class="tamanos"><h2>Tamaños</h2><ul>{chips}</ul></div>'
+        elegir = "Elegir color y pedir" if len(colores) > 1 else "Elegir cantidad y pedir"
         consulta = self.contacto(f"¡Hola! Vi en la web el {nombre} y quiero consultar 🙂")
         por = "WhatsApp" if self.extra.get("whatsapp") else "Instagram"
-        botones = (f'<a class="boton principal" id="pedir" href="{e(pedir)}">Elegir color y pedir</a>'
+        botones = (f'<a class="boton principal" id="pedir" href="{e(pedir)}">{elegir}</a>'
                    f'<a class="boton segundo" href="{e(consulta)}" data-cuenta="wa-{e(slug)}" target="_blank" rel="noopener">Preguntar por {por}</a>')
         if ml:
             botones += f'<a class="boton ml" href="{e(ml)}" data-cuenta="ml" target="_blank" rel="noopener">Comprar en Mercado Libre</a>'
@@ -256,11 +260,25 @@ class Sitio:
             cual = "Los palos son de muestra: no vienen incluidos" if "palos" in slug else \
                 "Las pelotas son de muestra: no vienen incluidas"
             muestra = f'<p class="aviso">{cual}.</p>'
+        regalo, aviso_regalo = self.extra.get("regalo"), ""
+        if regalo and slug != regalo["slug"]:
+            desde, cuantos = next(((d, n) for d, n in reversed(regalo["niveles"]) if final >= d), (0, 0))
+            primero = regalo["niveles"][0][0]
+            titulo_r = (f"Viene con {'un llavero' if cuantos == 1 else f'{cuantos} llaveros'} de Carpi de regalo" if cuantos
+                        else "Sumá otro producto y llevate un llavero de Carpi de regalo")
+            texto_r = (f"En pedidos por la web, hasta el {regalo['hasta']}." if cuantos else
+                       f"Va sin cargo desde {plata(primero)}: te faltan {plata(primero - final)}. Hasta el {regalo['hasta']}.")
+            aviso_regalo = (f'<a class="regalo" href="{e(pedir)}" data-vence="{e(regalo["vence"])}"><img src="/img/{e(regalo["slug"])}/en-uso.webp" '
+                            f'alt="Llavero de Carpi" width="64" height="64" loading="lazy"><span><b>{titulo_r}</b>{texto_r}</span></a>')
+        elif regalo:
+            aviso_regalo = (f'<p class="aviso" data-vence="{e(regalo["vence"])}">¿Lo querés gratis? Va uno de regalo en los pedidos de otros '
+                            f'productos desde {plata(regalo["niveles"][0][0])}, hasta el {regalo["hasta"]}.</p>')
         informacion = f"""<div class="info">
 <p class="linea">{e(linda)} · Impreso en 3D</p>
 <h1>{e(nombre)}</h1>
 <div class="hoy">{precio_html(p)}{nota}</div>
 <div class="botones">{botones}</div>
+{aviso_regalo}
 {muestra}{tamanos}
 <p class="entradilla">{e(p["descripcion"])}</p>
 <div class="envio"><h2 class="rotulo">Pago, envío y plazos</h2><ul>
@@ -273,7 +291,7 @@ class Sitio:
 </div>"""
 
         vistas = ""
-        if colores:
+        if len(colores) > 1:
             items = "".join(
                 f'<li><div><img src="/img/{e(slug)}/{e(c)}.webp" alt="{e(nombre)} visto en {e(c)}" width="720" height="720" '
                 f'loading="lazy"></div>{e(c)}</li>' for c in colores)
@@ -315,7 +333,7 @@ class Sitio:
         self.imagen_og(p)
         cabeza = self.cabeza(titulo, descripcion, ruta, f"/img/og/{slug}.jpg", f"{nombre}, de GolfCraft3D", "product")
         pie = (f'<div class="barra-fija">{precio_html(p)}'
-               f'<a class="boton principal" href="{e(pedir)}">Elegir color y pedir</a></div>')
+               f'<a class="boton principal" href="{e(pedir)}">{elegir}</a></div>')
         self.escribir(f"p/{slug}/index.html", cabeza + "\n" + jsonld(ld) + "\n" + migas_ld,
                       f'{migas}<div class="ficha"><div class="izquierda">{galeria}{vistas}</div>'
                       f'<div class="derecha">{informacion}<div class="bloques">{cuerpo_bloques}</div></div></div>'

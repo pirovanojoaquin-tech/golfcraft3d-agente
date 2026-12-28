@@ -159,6 +159,67 @@ async function cambiaDeNombre(page, selector) {
 const valores = (page, selector, atributo) =>
   page.locator(selector).evaluateAll((els, a) => els.filter(e => e.getClientRects().length).map(e => e.dataset[a]), atributo);
 
+/** El llavero de Carpi de regalo (config.yaml > regalo_web): sumar productos cambia el total, el aviso y el mensaje de WhatsApp. */
+async function regaloDeCarpi(vista, page) {
+  const r = await page.evaluate(() => EXTRA.regalo);
+  if (!r) return noAplica(vista, "/", "regalo de Carpi");
+  const ver = async () => ({
+    total: numero(await total(page)), aviso: (await page.locator("#p-regalo").innerText()).trim(),
+    wa: textoWa(await page.locator("#p-wa").getAttribute("href") || ""), barra: textoWa(await page.locator("#b-wa").getAttribute("href") || ""),
+  });
+  const cuantos = t => r.niveles.filter(([d]) => t >= d).map(([, n]) => n).pop() || 0;
+  const cumple = (v, enProductos, final, que) => {
+    const n = cuantos(enProductos), dice = Number((v.wa.match(/De regalo: (\d+) llavero/) || [])[1] || 0);
+    exigir(v.total === final, `${que}: el total es $${v.total} y debía ser $${final}`);
+    exigir(dice === n, `${que}: el mensaje regala ${dice} y corresponden ${n} (productos $${enProductos})`);
+    exigir(v.wa === v.barra, `${que}: el botón y la barra mandan mensajes distintos`);
+    exigir(/Te faltan|Te llevás/.test(v.aviso) && (n > 0) === /Te llevás/.test(v.aviso), `${que}: el aviso no coincide: "${v.aviso.slice(0, 90)}"`);
+  };
+  // uno del precio mínimo por categoría, y uno que ya pasa cada nivel
+  const elegidos = await page.evaluate(r => {
+    const l = PRODUCTOS.filter(p => !p.oculto && p.slug !== r.slug && !p.promo), s = [];
+    for (const c of Object.keys(r.sugeridos)) s.push(l.filter(p => p.categoria === c).sort((a, b) => a.precio_web - b.precio_web)[0]);
+    for (const [d] of r.niveles) s.push(l.filter(p => p.precio_web >= d).sort((a, b) => a.precio_web - b.precio_web)[0]);
+    return [...new Set(s.filter(Boolean).map(p => p.slug))];
+  }, r);
+  for (const slug of elegidos) await probar(vista, page, `regalo de Carpi con ${slug}`, async () => {
+    await abrir(page, base + "/?p=" + slug);
+    const solo = await ver(); cumple(solo, solo.total, solo.total, "solo");
+    if (cuantos(solo.total)) return `ya viene con ${cuantos(solo.total)}`;
+    const suelto = page.locator(`#p-regalo [data-suma="${r.slug}"]`);
+    await suelto.click();
+    let v = await ver(); cumple(v, solo.total, solo.total + r.suelto, "con el llavero pago");
+    const otro = page.locator(`#p-regalo [data-suma]:not([data-suma="${r.slug}"])`).first(), s = await otro.getAttribute("data-suma");
+    const precio = await page.evaluate(s => precioUnidad(porSlug[s], 1).unidad, s);
+    await otro.click();
+    v = await ver();   // al llegar al regalo, el llavero pago deja de cobrarse
+    const junto = solo.total + precio;
+    exigir(cuantos(junto) > 0, `sumar ${s} no alcanza para el regalo ($${junto})`);
+    cumple(v, junto, junto, "con el segundo producto");
+    await page.locator(`#p-regalo [data-suma="${s}"]`).click();
+    await suelto.click();
+    v = await ver(); cumple(v, solo.total, solo.total, "al sacarlo todo");
+    return `$${solo.total} + $${precio} → 1 de regalo`;
+  });
+  await probar(vista, page, "el llavero de Carpi no se regala a sí mismo", async () => {
+    await abrir(page, base + "/?p=" + r.slug);
+    await page.locator("#p-cantidad button").last().click();
+    exigir(!(await page.locator("#p-regalo").isVisible()), "muestra el aviso de regalo");
+    exigir(!/regalo/i.test(textoWa(await page.locator("#p-wa").getAttribute("href"))), "el mensaje promete un regalo");
+    return "pack de 10: total " + await total(page);
+  });
+  await abrir(page, base + "/");
+  const combos = page.locator("#carpi-regalo .pack a.boton");
+  for (let i = 0; i < await combos.count(); i++) await probar(vista, page, `combo con regalo ${i + 1}`, async () => {
+    const texto = textoWa(await combos.nth(i).getAttribute("href")), precio = await page.evaluate(i => {
+      const c = EXTRA.regalo.combos[i]; return [c.precio, c.productos.reduce((t, s) => t + precioUnidad(porSlug[s], 1).unidad, 0)]; }, i);
+    exigir(precio[0] === precio[1], `el combo dice $${precio[0]} y los productos suman $${precio[1]}`);
+    exigir(cuantos(precio[0]) === 1 && /De regalo: 1 llavero/.test(texto), "el combo no llega al regalo");
+    exigir(!/NaN|undefined|null/.test(texto), "mensaje roto");
+    return "$" + precio[0];
+  });
+}
+
 async function opcionesDelProducto(vista, page, visto) {
   const quien = await nombre(page);
   const q = t => `${quien}: ${t}`;
@@ -185,12 +246,16 @@ async function opcionesDelProducto(vista, page, visto) {
 
   const cants = await valores(page, "#p-cantidad button", "cant");
   if (cants.length > 1) {
-    let anterior = 0;
+    let anterior = 0, primero = null;
     for (const c of cants) await probar(vista, page, q(`cantidad ${c}`), async () => {
       const r = await marcar(page, `#p-cantidad button[data-cant="${c}"]`);
       const t = numero(await total(page));
       const antes = anterior; anterior = t;
       exigir(t > antes, `con más cantidad el total no subió ($${antes} → $${t})`);
+      // un descuento anunciado en el botón tiene que existir (28/12/2026: los de precio mínimo decían -5% y no bajaban)
+      const baja = await page.locator(`#p-cantidad button[data-cant="${c}"] small`).count();
+      if (primero === null) primero = t / Number(c);
+      exigir(!baja || t / Number(c) < primero, `el botón promete descuento y la unidad sale igual ($${primero})`);
       return r;
     });
   } else noAplica(vista, ruta(page), q("cantidades"));
@@ -340,6 +405,7 @@ async function inicio(vista, ctx) {
     });
   }
 
+  await regaloDeCarpi(vista, page);
   await internos(vista, ctx, page);
   await sinErrores(vista, ctx, page, "/");
 

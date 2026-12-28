@@ -465,6 +465,17 @@ ahí se actualiza el Panel. Permisos que declara: `assets`, `sample` y `db` con 
 **Respuestas:** el dueño pega lo que le contestaron, Claude lo resume y le deja la contestación escrita. El texto pegado no se
 guarda. Precios: solo los que están en el Panel; lo demás lo completa el dueño.
 
+## Llavero de Carpi: regalo y ofertas de la web (28/12/2026, pedido del dueño)
+- **Costo real:** 20 g de PLA ($680) + mosquetón con argolla ($2.400, dato y foto del dueño) = unos **$3.080** cada uno.
+- **Precios web:** 1 por $7.000 (el mínimo) · x2 $11.100 · x4 $20.700 · x10 $49.500 (`info.yaml > packs_web`) · sumado a otro pedido $6.300.
+- **Regalo:** 1 llavero desde $14.000 en productos y 2 desde $35.000, sin contar envío ni otros llaveros. Reemplaza a "uno con cada
+  compra". Solo en la web, no en Mercado Libre. Se imprime con el pedido.
+- **Todo sale de `config.yaml > regalo_web`** (montos, sugeridos, combos y `vence`). Al vencer, la web lo saca sola: unos días antes,
+  preguntarle al dueño si sigue. Si cambia el precio de un producto sugerido, revisar que siga alcanzando para el regalo.
+- El regalo se prueba solo: `pruebas/probar_tienda.cjs` controla total, aviso y mensaje de WhatsApp. En piezas compradas, `color: metal`
+  las muestra cromadas en las fotos.
+- Nunca decir "últimos", "por hoy" ni poner un contador falso: la única urgencia es la fecha de fin real.
+
 ## Imprimir solo por encargo (28/12/2026, regla del dueño, OBLIGATORIA)
 
 Los productos se imprimen para ver si quedan bien **solo cuando alguien los encarga**. No se le piden al dueño pruebas por

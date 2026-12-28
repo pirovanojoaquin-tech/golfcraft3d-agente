@@ -224,7 +224,8 @@ def precio(gramos):
 
 def acentos_arg(acentos):
     """[(stl, nombre de color)] -> argumento --acentos de render.py (piezas de otro color, impresas con AMS)."""
-    return ";".join(f"{ruta}|{CONFIG['colores'][color]}" for ruta, color in acentos or [])
+    # "metal" (28/12/2026): herrajes comprados que vienen con el producto (mosquetón y argolla del llavero de Carpi)
+    return ";".join(f"{ruta}|{'#metal' if color == 'metal' else CONFIG['colores'][color]}" for ruta, color in acentos or [])
 
 
 def renderizar(modelo, destino, color, angulo, giro, vertical, muestras, acentos=None):

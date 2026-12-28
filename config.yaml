@@ -128,6 +128,23 @@ produccion:
   impresoras: ["Bambu Lab P2S (con AMS)", "Bambu Lab A2L"]
   material: PLA
 
+# Llavero de Carpi de regalo en la web (28/12/2026, pedido del dueño). Cada uno cuesta ~$3.080 (20 g de PLA + $2.400 de mosquetón y argolla).
+# No vale en Mercado Libre. Pasada la fecha `vence` la web lo saca sola; para seguir, correr la fecha.
+regalo_web:
+  producto: llavero-de-carpi
+  suelto: 6300                 # sumado a otro pedido: 20 g x $40 x 3 + $1.500 + $2.400 de herraje
+  vence: "2027-01-31"
+  niveles: [[14000, 1], [35000, 2]]   # desde este total en productos (sin envío ni llaveros), cuántos van de regalo
+  sugeridos:                   # segundo producto que se ofrece para llegar al regalo, según qué está mirando
+    entrenamiento: [conos-de-distancia-para-putt-x5, marcador-de-linea-para-pelota, arco-de-putting]
+    accesorio: [marcador-de-linea-para-pelota, arreglapiques-con-marcador, etiqueta-de-bolsa-con-tu-nombre]
+    regalo: [etiqueta-de-bolsa-con-tu-nombre, marcadores-de-bola-con-tu-inicial-x4, arreglapiques-con-marcador]
+    decoracion: [marcadores-de-bola-con-tu-inicial-x4, etiqueta-de-bolsa-con-tu-nombre, arreglapiques-con-marcador]
+  combos:
+    - {nombre: Combo Green, para: "Arreglá el pique y alineá el putt.", productos: [arreglapiques-con-marcador, marcador-de-linea-para-pelota]}
+    - {nombre: Combo Putt, para: "Para practicar en casa.", productos: [arco-de-putting, conos-de-distancia-para-putt-x5]}
+    - {nombre: Combo Regalo, para: "Con su nombre y sus iniciales.", productos: [etiqueta-de-bolsa-con-tu-nombre, marcadores-de-bola-con-tu-inicial-x4]}
+
 # Colores de PLA en stock (nombre: color para los renders)
 colores:
   negro: "#1E1E1E"

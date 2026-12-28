@@ -170,6 +170,20 @@ def es_claro(color):
     return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.45
 
 
+def material_metal(obj):
+    """Metal cromado de verdad, para las piezas compradas que vienen con el producto."""
+    m = bpy.data.materials.new("Metal")
+    m.use_nodes = True
+    p = m.node_tree.nodes["Principled BSDF"]
+    p.inputs["Base Color"].default_value = hex_a_lineal("#C9CDD2")
+    p.inputs["Metallic"].default_value = 1.0
+    p.inputs["Roughness"].default_value = 0.2
+    obj.data.materials.clear()
+    obj.data.materials.append(m)
+    for cara in obj.data.polygons:
+        cara.use_smooth = True
+
+
 def material_pla(obj, color):
     m = bpy.data.materials.new("PLA")
     m.use_nodes = True
@@ -325,7 +339,10 @@ def main():
     for parte in filter(None, a.acentos.split(";")):
         ruta, color = parte.rsplit("|", 1)
         extra = importar(ruta)
-        material_pla(extra, color)
+        if color == "#metal":
+            material_metal(extra)
+        else:
+            material_pla(extra, color)
         bpy.ops.object.select_all(action="DESELECT")
         extra.select_set(True)
         obj.select_set(True)
