@@ -1,12 +1,12 @@
 {
-  "fecha": "2026-12-28",
+  "fecha": "2026-12-23",
   "avisos": [
     {
       "producto": "guia-de-agarre-para-el-palo",
       "pack": "x5",
       "item_id": "MLA2232924659",
       "estado_ml": "active",
-      "precio": 25200,
+      "precio": 16200,
       "vendidos": 0,
       "visitas_7d": 0,
       "preguntas": 0
@@ -16,7 +16,7 @@
       "pack": "x2",
       "item_id": "MLA4128844806",
       "estado_ml": "active",
-      "precio": 11200,
+      "precio": 7200,
       "vendidos": 0,
       "visitas_7d": 0,
       "preguntas": 0
@@ -26,7 +26,7 @@
       "pack": "x10",
       "item_id": "MLA4123281448",
       "estado_ml": "active",
-      "precio": 18000,
+      "precio": 11500,
       "vendidos": 0,
       "visitas_7d": 0,
       "preguntas": 0
@@ -36,9 +36,9 @@
       "pack": "x5",
       "item_id": "MLA4128894236",
       "estado_ml": "active",
-      "precio": 9600,
+      "precio": 6100,
       "vendidos": 0,
-      "visitas_7d": 1,
+      "visitas_7d": 0,
       "preguntas": 0
     },
     {
@@ -46,7 +46,7 @@
       "pack": "x10",
       "item_id": "MLA2233219441",
       "estado_ml": "active",
-      "precio": 18000,
+      "precio": 11500,
       "vendidos": 0,
       "visitas_7d": 0,
       "preguntas": 0
@@ -56,9 +56,9 @@
       "pack": "x5",
       "item_id": "MLA4128968448",
       "estado_ml": "active",
-      "precio": 9600,
+      "precio": 6100,
       "vendidos": 0,
-      "visitas_7d": 1,
+      "visitas_7d": 0,
       "preguntas": 0
     },
     {
@@ -66,7 +66,7 @@
       "pack": "x5",
       "item_id": "MLA4132599720",
       "estado_ml": "active",
-      "precio": 25200,
+      "precio": 16200,
       "vendidos": 0,
       "visitas_7d": 0,
       "preguntas": 0
@@ -76,9 +76,9 @@
       "pack": "x5",
       "item_id": "MLA4132643832",
       "estado_ml": "active",
-      "precio": 18900,
+      "precio": 12100,
       "vendidos": 0,
-      "visitas_7d": 0,
+      "visitas_7d": 1,
       "preguntas": 0
     },
     {
@@ -86,9 +86,9 @@
       "pack": "x3",
       "item_id": "MLA4132599748",
       "estado_ml": "active",
-      "precio": 12100,
+      "precio": 7700,
       "vendidos": 0,
-      "visitas_7d": 1,
+      "visitas_7d": 0,
       "preguntas": 0
     },
     {
@@ -98,7 +98,7 @@
       "estado_ml": "active",
       "precio": 84200,
       "vendidos": 0,
-      "visitas_7d": 1,
+      "visitas_7d": 0,
       "preguntas": 0
     },
     {
@@ -106,7 +106,7 @@
       "pack": "x1",
       "item_id": "MLA4145712510",
       "estado_ml": "active",
-      "precio": 68700,
+      "precio": 49600,
       "vendidos": 0,
       "visitas_7d": 2,
       "preguntas": 0
@@ -116,7 +116,7 @@
       "pack": "x2",
       "item_id": "MLA2255796127",
       "estado_ml": "active",
-      "precio": 18500,
+      "precio": 11800,
       "vendidos": 0,
       "visitas_7d": 0,
       "preguntas": 0
@@ -126,20 +126,20 @@
       "pack": "x3",
       "item_id": "MLA4160369160",
       "estado_ml": "active",
-      "precio": 18500,
+      "precio": 11800,
       "vendidos": 0,
-      "visitas_7d": 7,
+      "visitas_7d": 5,
       "preguntas": 0
     },
     {
       "producto": "marcador-de-linea-para-pelota",
       "pack": "x2",
-      "item_id": "MLA4392026028",
+      "item_id": "MLA4160394822",
       "estado_ml": "active",
-      "precio": 12900,
+      "precio": 8200,
       "vendidos": 0,
-      "visitas_7d": 0,
-      "preguntas": 0
+      "visitas_7d": 4,
+      "preguntas": 2
     },
     {
       "producto": "soporte-de-plano-de-swing",
@@ -158,7 +158,7 @@
       "estado_ml": "active",
       "precio": 12600,
       "vendidos": 0,
-      "visitas_7d": 1,
+      "visitas_7d": 0,
       "preguntas": 0
     },
     {
@@ -198,7 +198,7 @@
       "estado_ml": "active",
       "precio": 7900,
       "vendidos": 0,
-      "visitas_7d": 1,
+      "visitas_7d": 0,
       "preguntas": 0
     },
     {
@@ -206,7 +206,7 @@
       "pack": "x1",
       "item_id": "MLA2276229777",
       "estado_ml": "active",
-      "precio": 75300,
+      "precio": 55800,
       "vendidos": 0,
       "visitas_7d": 0,
       "preguntas": 0
@@ -218,15 +218,15 @@
       "estado_ml": "active",
       "precio": 19200,
       "vendidos": 0,
-      "visitas_7d": 1,
+      "visitas_7d": 0,
       "preguntas": 0
     },
     {
       "producto": "marcadores-de-bola-con-tu-inicial-x4",
       "pack": "x10",
-      "item_id": "MLA4391936694",
+      "item_id": "MLA2294229737",
       "estado_ml": "active",
-      "precio": 19100,
+      "precio": 12200,
       "vendidos": 0,
       "visitas_7d": 0,
       "preguntas": 0
@@ -234,9 +234,9 @@
     {
       "producto": "marcadores-de-bola-con-tu-inicial-x4",
       "pack": "x5",
-      "item_id": "MLA4391924956",
+      "item_id": "MLA2294229755",
       "estado_ml": "active",
-      "precio": 10100,
+      "precio": 6400,
       "vendidos": 0,
       "visitas_7d": 0,
       "preguntas": 0
@@ -268,7 +268,7 @@
       "estado_ml": "active",
       "precio": 22400,
       "vendidos": 0,
-      "visitas_7d": 1,
+      "visitas_7d": 0,
       "preguntas": 0
     },
     {
@@ -276,9 +276,9 @@
       "pack": "x2",
       "item_id": "MLA2295598347",
       "estado_ml": "active",
-      "precio": 15700,
+      "precio": 10000,
       "vendidos": 0,
-      "visitas_7d": 1,
+      "visitas_7d": 0,
       "preguntas": 0
     },
     {
@@ -286,9 +286,9 @@
       "pack": "x1",
       "item_id": "MLA2295703847",
       "estado_ml": "active",
-      "precio": 56500,
+      "precio": 32900,
       "vendidos": 0,
-      "visitas_7d": 0,
+      "visitas_7d": 1,
       "preguntas": 0
     },
     {
@@ -296,9 +296,9 @@
       "pack": "x2",
       "item_id": "MLA2368238333",
       "estado_ml": "active",
-      "precio": 17400,
+      "precio": 11300,
       "vendidos": 0,
-      "visitas_7d": 1,
+      "visitas_7d": 0,
       "preguntas": 0
     },
     {
@@ -308,7 +308,7 @@
       "estado_ml": "active",
       "precio": 12800,
       "vendidos": 0,
-      "visitas_7d": 1,
+      "visitas_7d": 3,
       "preguntas": 0
     },
     {
@@ -316,7 +316,7 @@
       "pack": "x5",
       "item_id": "MLA4334232282",
       "estado_ml": "active",
-      "precio": 24000,
+      "precio": 15500,
       "vendidos": 0,
       "visitas_7d": 1,
       "preguntas": 0
@@ -326,17 +326,17 @@
       "pack": "x2",
       "item_id": "MLA4334232392",
       "estado_ml": "active",
-      "precio": 10700,
+      "precio": 6800,
       "vendidos": 0,
-      "visitas_7d": 1,
+      "visitas_7d": 0,
       "preguntas": 0
     },
     {
       "producto": "soporte-de-alineacion-para-launch-monitor",
       "pack": "x1",
-      "item_id": "MLA4391974404",
+      "item_id": "MLA4334207282",
       "estado_ml": "active",
-      "precio": 19000,
+      "precio": 11800,
       "vendidos": 0,
       "visitas_7d": 0,
       "preguntas": 0
@@ -346,7 +346,7 @@
       "pack": "x1",
       "item_id": "MLA2398064059",
       "estado_ml": "active",
-      "precio": 17400,
+      "precio": 12900,
       "vendidos": 0,
       "visitas_7d": 1,
       "preguntas": 0
@@ -356,7 +356,7 @@
       "pack": "x3",
       "item_id": "MLA2398064027",
       "estado_ml": "active",
-      "precio": 20900,
+      "precio": 13400,
       "vendidos": 0,
       "visitas_7d": 0,
       "preguntas": 0
@@ -366,9 +366,9 @@
       "pack": "x2",
       "item_id": "MLA2398156513",
       "estado_ml": "active",
-      "precio": 14600,
+      "precio": 9300,
       "vendidos": 0,
-      "visitas_7d": 0,
+      "visitas_7d": 1,
       "preguntas": 0
     },
     {
@@ -378,7 +378,7 @@
       "estado_ml": "active",
       "precio": 28000,
       "vendidos": 0,
-      "visitas_7d": 0,
+      "visitas_7d": 1,
       "preguntas": 0
     },
     {
@@ -408,7 +408,7 @@
       "estado_ml": "active",
       "precio": 30000,
       "vendidos": 0,
-      "visitas_7d": 2,
+      "visitas_7d": 1,
       "preguntas": 0
     },
     {
@@ -416,7 +416,7 @@
       "pack": "x1",
       "item_id": "MLA4356998918",
       "estado_ml": "active",
-      "precio": 77600,
+      "precio": 63400,
       "vendidos": 0,
       "visitas_7d": 1,
       "preguntas": 0
@@ -477,9 +477,9 @@
       "item_id": "MLA4365289910",
       "estado_ml": "active",
       "precio": 14200,
-      "vendidos": 2,
-      "visitas_7d": 3,
-      "preguntas": 1
+      "vendidos": 0,
+      "visitas_7d": 1,
+      "preguntas": 0
     },
     {
       "producto": "posavasos-de-golf-x4",
@@ -528,7 +528,7 @@
       "estado_ml": "active",
       "precio": 28200,
       "vendidos": 0,
-      "visitas_7d": 1,
+      "visitas_7d": 0,
       "preguntas": 0
     },
     {
@@ -538,7 +538,7 @@
       "estado_ml": "active",
       "precio": 14000,
       "vendidos": 0,
-      "visitas_7d": 3,
+      "visitas_7d": 1,
       "preguntas": 0
     },
     {
@@ -548,7 +548,7 @@
       "estado_ml": "active",
       "precio": 14000,
       "vendidos": 0,
-      "visitas_7d": 2,
+      "visitas_7d": 1,
       "preguntas": 0
     },
     {
@@ -558,7 +558,7 @@
       "estado_ml": "active",
       "precio": 55400,
       "vendidos": 0,
-      "visitas_7d": 2,
+      "visitas_7d": 0,
       "preguntas": 0
     },
     {
@@ -576,7 +576,7 @@
       "pack": "x1",
       "item_id": "MLA2424640233",
       "estado_ml": "active",
-      "precio": 121500,
+      "precio": 110400,
       "vendidos": 0,
       "visitas_7d": 1,
       "preguntas": 0
@@ -596,7 +596,7 @@
       "pack": "x1",
       "item_id": "MLA2424658167",
       "estado_ml": "active",
-      "precio": 52000,
+      "precio": 42200,
       "vendidos": 0,
       "visitas_7d": 0,
       "preguntas": 0
@@ -606,7 +606,7 @@
       "pack": "x1",
       "item_id": "MLA2424684025",
       "estado_ml": "active",
-      "precio": 45000,
+      "precio": 37000,
       "vendidos": 0,
       "visitas_7d": 0,
       "preguntas": 0
@@ -628,8 +628,8 @@
       "estado_ml": "active",
       "precio": 19800,
       "vendidos": 0,
-      "visitas_7d": 6,
-      "preguntas": 3
+      "visitas_7d": 0,
+      "preguntas": 0
     },
     {
       "producto": "pelota-de-golf-articulada",
@@ -658,8 +658,8 @@
       "estado_ml": "active",
       "precio": 14000,
       "vendidos": 0,
-      "visitas_7d": 3,
-      "preguntas": 1
+      "visitas_7d": 2,
+      "preguntas": 0
     },
     {
       "producto": "tee-calado-para-alfombra-x3",
@@ -668,7 +668,7 @@
       "estado_ml": "active",
       "precio": 14000,
       "vendidos": 0,
-      "visitas_7d": 1,
+      "visitas_7d": 0,
       "preguntas": 0
     },
     {
@@ -728,7 +728,7 @@
       "estado_ml": "active",
       "precio": 14800,
       "vendidos": 0,
-      "visitas_7d": 3,
+      "visitas_7d": 1,
       "preguntas": 0
     },
     {
@@ -736,9 +736,19 @@
       "pack": "x1",
       "item_id": "MLA2424643969",
       "estado_ml": "active",
-      "precio": 53300,
+      "precio": 43400,
       "vendidos": 0,
-      "visitas_7d": 1,
+      "visitas_7d": 0,
+      "preguntas": 0
+    },
+    {
+      "producto": "guia-de-salida-para-putt",
+      "pack": "x1",
+      "item_id": "MLA2424683087",
+      "estado_ml": "active",
+      "precio": 32200,
+      "vendidos": 0,
+      "visitas_7d": 0,
       "preguntas": 0
     },
     {
@@ -747,46 +757,6 @@
       "item_id": "MLA2427038625",
       "estado_ml": "active",
       "precio": 14000,
-      "vendidos": 0,
-      "visitas_7d": 0,
-      "preguntas": 0
-    },
-    {
-      "producto": "soporte-de-celular-caddie",
-      "pack": "x1",
-      "item_id": "MLA4384872648",
-      "estado_ml": "active",
-      "precio": 22000,
-      "vendidos": 0,
-      "visitas_7d": 0,
-      "preguntas": 0
-    },
-    {
-      "producto": "portabebidas-bolsa-de-golf",
-      "pack": "x1",
-      "item_id": "MLA2441057945",
-      "estado_ml": "active",
-      "precio": 52500,
-      "vendidos": 0,
-      "visitas_7d": 0,
-      "preguntas": 0
-    },
-    {
-      "producto": "rampa-de-putt-con-retorno",
-      "pack": "x1",
-      "item_id": "MLA4388320248",
-      "estado_ml": "active",
-      "precio": 81000,
-      "vendidos": 0,
-      "visitas_7d": 0,
-      "preguntas": 0
-    },
-    {
-      "producto": "hoyo-flotante-con-bandera-para-pileta",
-      "pack": "x1",
-      "item_id": "MLA2445847927",
-      "estado_ml": "active",
-      "precio": 135900,
       "vendidos": 0,
       "visitas_7d": 0,
       "preguntas": 0
