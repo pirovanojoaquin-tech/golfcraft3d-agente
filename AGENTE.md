@@ -307,6 +307,15 @@ para conservar las que tiene: `db` con reglas de escritura solo para editores y 
   `respuesta` corta.
 - Toda escritura sobre un documento que ya existe lleva `if_version` (leé antes con `list`/`get`).
 
+**Plata de ML (28/12/2026, pedido del dueño):** pestaña "Plata de ML" del Panel: lo vendido, comisiones, envíos a cargo, impuestos,
+publicidad, lo que queda limpio, lo que falta liberar y cuánto pasar a la cuenta de ML por la publicidad.
+- `mercadolibre.yml` con `accion=plata` (cron 7:31 y 19:31 de Argentina) corre `python -m agente.plata_ml guardar` y deja un JSON en el Drive
+  de la cuenta vendedora: "Plata de Mercado Libre (la lee el Panel)/ficha.txt". El Panel lo lee con el conector de Google Drive del dueño al
+  abrir la pestaña y lo guarda en `plata/numeros` (`plata/notas` = lo que anota el dueño). No hace falta ninguna rutina de Claude.
+- **Nunca** imprimir montos ni datos de compradores en el registro (es público) ni commitear ese JSON. `accion=plata_probar` muestra solo nombres de campos.
+- El cargo de envío de la factura incluye lo que pagó el comprador: solo la diferencia es costo nuestro. El saldo de MP no se puede leer (403).
+- Prueba: `node herramientas/panel/prueba-plata.js [carpeta]`.
+
 **Sincronizar el panel (lunes y miércoles, al final de la rutina; también al terminar cualquier tarea grande):**
 1. `negocio.yml` arma todos los días `contenido/panel.json` (`python -m agente.panel armar`). En la rutina:
    `git pull` y `python -m agente.panel armar --miniaturas .panel/medios` (achica a 540 px las imágenes nuevas

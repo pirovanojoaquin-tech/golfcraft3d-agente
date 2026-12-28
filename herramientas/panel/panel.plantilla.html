@@ -181,6 +181,23 @@ dialog.hoja::backdrop{background:rgba(10,25,18,.45)}
 .arco{background:conic-gradient(#C62828,#F2C200,#1B7A3E,#00A3C4,#1E4FBF,#C62828)}
 .note{font-size:13px;color:var(--mute)}
 a{color:var(--verde2)}
+/* Plata de ML */
+.pl-top{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));align-items:start;margin-top:14px}
+.pl-gran{font-size:clamp(38px,8vw,60px);font-weight:800;line-height:1.05;color:var(--verde2);font-variant-numeric:tabular-nums}
+.pl-gran.neg{color:var(--rojo)}
+.pl-cuenta{list-style:none;margin:0;padding:0}
+.pl-cuenta li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;padding:9px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.pl-cuenta li:last-child{border-bottom:0}
+.pl-cuenta b{font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+.pl-cuenta small{grid-column:1/-1;color:var(--mute);font-size:13px}
+.pl-cuenta .tot{font-weight:800;font-size:18px}.pl-cuenta .tot b{font-weight:800;color:var(--verde2)}
+.pl-cuenta .tot b.neg{color:var(--rojo)}
+.pl-pasar .n{font-size:clamp(28px,5vw,38px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.pl-form{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:12px}
+.pl-form label{flex:1 1 210px}
+#plata .linkbtn{min-height:44px}
+.pl-aviso{background:light-dark(#FFF1CC,#3F3416);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:14px}
+.pl-aviso:empty{display:none}
 /* Clientes */
 .cli-aviso{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px;margin-bottom:12px;padding:10px 16px;text-decoration:none;color:var(--ink);font-weight:600;font-size:14px;border-left:6px solid var(--verde2)}
 .cli-aviso[hidden]{display:none}
@@ -224,7 +241,7 @@ a{color:var(--verde2)}
   <div class="wrap">
     <div class="bar"><img src="__LOGO__" alt=""><b>GolfCraft3D · Panel</b><span class="est" id="estado">Conectando…</span></div>
     <nav id="tabs" aria-label="Secciones">
-      <a href="#hoy">Hoy</a><a href="#clientes">Clientes</a><a href="#contenido">Contenido</a><a href="#ventas">Ventas y ML</a><a href="#precios">Precios</a><a href="#creditos">Créditos de IA</a><a href="#disenos">Mis diseños</a>
+      <a href="#hoy">Hoy</a><a href="#clientes">Clientes</a><a href="#plata">Plata de ML</a><a href="#contenido">Contenido</a><a href="#ventas">Ventas y ML</a><a href="#precios">Precios</a><a href="#creditos">Créditos de IA</a><a href="#disenos">Mis diseños</a>
     </nav>
   </div>
 </header>
@@ -278,6 +295,29 @@ a{color:var(--verde2)}
     <label class="cli-fin" for="cli-buscar" style="max-width:420px;margin-bottom:10px">Buscar cuenta<input type="text" id="cli-buscar" placeholder="Nombre, usuario o zona"></label>
     <div class="chips cli-fin" id="cli-filtro" role="group" aria-label="Filtrar por estado" style="margin-bottom:10px"></div>
     <div id="cli-lista" class="cli-fin"></div>
+  </section>
+
+  <section id="plata" aria-labelledby="h-plata" hidden>
+    <h2 id="h-plata">Plata de Mercado Libre</h2>
+    <p class="sub" id="pl-fecha" role="status"></p>
+    <p class="pl-aviso" id="pl-aviso" role="status"></p>
+    <div class="chips" id="pl-per" role="group" aria-label="Período"></div>
+    <div class="pl-top">
+      <div class="card"><div id="pl-limpio"></div><ul class="pl-cuenta" id="pl-cuenta"></ul></div>
+      <div>
+        <div class="card pl-pasar" id="pl-pasar"></div>
+        <div class="card" style="margin-top:14px" id="pl-cobrar"></div>
+      </div>
+    </div>
+    <h3>Publicidad en Mercado Libre</h3>
+    <div class="scroll"><table class="stack" id="pl-camp"><thead><tr><th>Campaña</th><th class="num">Gasto</th><th class="num">Tope por día</th><th class="num">Vistas</th><th class="num">Clics</th><th class="num">Ventas</th><th class="num">Vendido</th><th class="num">ROAS</th></tr></thead><tbody></tbody></table></div>
+    <h3>Avisos que más gastan</h3>
+    <div class="scroll"><table class="stack" id="pl-avisos"><thead><tr><th>Aviso</th><th class="num">Gasto</th><th class="num">Vistas</th><th class="num">Clics</th><th class="num">Ventas</th><th class="num">Vendido</th></tr></thead><tbody></tbody></table></div>
+    <h3>Venta por venta</h3>
+    <div class="scroll"><table class="stack" id="pl-ventas"><thead><tr><th>Fecha</th><th>Producto</th><th class="num">Cobrado</th><th class="num">Comisión</th><th class="num">Envío</th><th class="num">Te queda</th><th>Se libera</th></tr></thead><tbody></tbody></table></div>
+    <h3>Anotados por vos</h3>
+    <ul class="list" id="pl-notas"></ul>
+    <p class="note" id="pl-nota"></p>
   </section>
 
   <section id="contenido" aria-labelledby="h-cont" hidden>
@@ -387,7 +427,7 @@ const SIN_DATOS = "Todavía no hay datos acá: el agente los publica en su próx
 const D = {};
 
 /* ---------- pestañas ---------- */
-const SECS = ["hoy","clientes","contenido","ventas","precios","creditos","disenos"];
+const SECS = ["hoy","clientes","plata","contenido","ventas","precios","creditos","disenos"];
 function ir() {
   const h = location.hash.slice(1); const s = SECS.includes(h) ? h : "hoy";
   for (const id of SECS) document.getElementById(id).hidden = id !== s;
@@ -1364,8 +1404,147 @@ CLI.addEventListener("click", e => {
 });
 document.addEventListener("visibilitychange", () => { if (!document.hidden) pintarClientes(); });   // cambió el día: "Hoy: X de 5" arranca de cero
 
+/* ---------- Plata de ML: el agente deja los números en el Drive del dueño dos veces por día; esta página los lee de ahí ---------- */
+const PL_CARPETA = "Plata de Mercado Libre (la lee el Panel)", PL_DRIVE = "Google Drive";
+const PL_PER = [["7d","7 días"],["mes","Este mes"],["pasado","Mes pasado"],["todo","Todo"]];
+const PL_TIPO = {pase: "Pasé plata a ML", instagram: "Publicidad de Instagram"};
+let PL = null, PLN = null, plPer = "mes", plTipo = "pase", plSeguro = "", plGuardando = false;
+const suma = (l, k) => l.reduce((t, x) => t + (Number(x[k]) || 0), 0);
+const resta = n => n > 0 ? "− " + plata(n) : plata(0);
+const conSigno = n => (n < 0 ? "−" : "") + plata(Math.abs(n));
+const fechaDM = f => { const [y, m, d] = String(f || "").slice(0, 10).split("-"); return d ? `${+d}/${+m}/${y}` : "—"; };
+const roasDe = x => x.gasto > 0 ? (x.vendido / x.gasto).toLocaleString("es-AR", {maximumFractionDigits: 1}) : "—";
+const plNotas = () => (PLN?.lista || []).filter(n => PL_TIPO[n.tipo] && Number(n.monto) > 0);
+function plDatos(p, per) {   // todo sale de acá: sumas del período elegido
+  const [d1, d2] = p.periodos?.[per] || ["", ""], en = f => f >= d1 && f <= d2;
+  const v = (p.ventas || []).filter(x => en(x.fecha)), a = (p.publicidad_dias || []).filter(x => en(x.fecha));
+  const primero = [...v, ...a].map(x => x.fecha).sort()[0];
+  const r = {v, d1: per === "todo" && primero ? primero : d1, d2, n: v.filter(x => x.cobrado > 0).length, ads: suma(a, "gasto"), otros: suma(v, "otros")};
+  for (const k of ["cobrado","comision","envio","impuestos","devuelto","material"]) r[k] = suma(v, k);
+  r.limpio = suma(v, "neto") - r.ads; r.ganancia = r.limpio - r.material;
+  r.falta = v.some(x => x.material_falta && x.cobrado > 0);
+  r.ig = suma(plNotas().filter(n => n.tipo === "instagram" && en(n.fecha)), "monto");
+  return r;
+}
+function pintarPlata() {
+  const p = PL;
+  $("#pl-per").innerHTML = PL_PER.map(([k, t]) => `<button type="button" data-per="${k}" aria-pressed="${k === plPer}">${t}</button>`).join("");
+  pintarPlNotas();
+  if (!p) { $("#pl-fecha").textContent = ""; $("#pl-limpio").innerHTML = vacio("Todavía no llegaron los números de Mercado Libre."); return; }
+  const r = plDatos(p, plPer), sinAds = (p.avisos_error || []).includes("publicidad");
+  $("#pl-fecha").textContent = "Actualizado el " + fechaDM(p.actualizado) + " a las " + String(p.actualizado || "").slice(11, 16) + ". Se actualiza solo a la mañana y a la noche.";
+  const viejo = diasDesde(p.hoy) > 1;
+  $("#pl-aviso").textContent = [viejo ? "Ojo: estos números tienen " + diasDesde(p.hoy) + " días. " + plEstado : plEstado, sinAds ? "Mercado Libre no pasó los datos de publicidad: el gasto no está sumado." : ""].filter(Boolean).join(" ");
+  $("#pl-limpio").innerHTML = `<p class="note" style="margin:0">Te queda limpio · del ${esc(fechaDM(r.d1))} al ${esc(fechaDM(r.d2))}</p><div class="pl-gran ${r.limpio < 0 ? "neg" : ""}">${esc(conSigno(r.limpio))}</div>`;
+  const li = (t, n, nota, cls) => `<li class="${cls || ""}"><span>${esc(t)}</span><b class="${cls && String(n).startsWith("−") ? "neg" : ""}">${esc(n)}</b>${nota ? `<small>${esc(nota)}</small>` : ""}</li>`;
+  $("#pl-cuenta").innerHTML = [
+    li("Vendiste", plata(r.cobrado), r.n === 1 ? "1 venta" : r.n + " ventas"),
+    li("Comisiones de ML", resta(r.comision)), li("Envíos a tu cargo", resta(r.envio)), li("Impuestos retenidos", resta(r.impuestos)),
+    Math.abs(r.otros) >= 1 ? li("Otros descuentos", r.otros > 0 ? resta(r.otros) : "+ " + plata(-r.otros)) : "",
+    li("Publicidad en ML", sinAds ? "sin datos" : resta(r.ads)),
+    li("Te queda limpio", conSigno(r.limpio), "", "tot"),
+    li("Filamento (estimado)", resta(r.material), r.falta ? "Falta sumar el de los pedidos a medida." : ""),
+    li("Ganancia", conSigno(r.ganancia), "", "tot"),
+    r.devuelto ? li("Devoluciones", plata(r.devuelto), "Ya están restadas de lo vendido.") : "",
+    r.ig ? li("Aparte: publicidad en Instagram", plata(r.ig), "La anotaste vos. No está restada arriba.") : ""].join("");
+  // lo que hay que pasar: todo el gasto registrado menos lo que el dueño anotó que ya pasó
+  const gasto = suma(p.publicidad_dias || [], "gasto"), pasado = suma(plNotas().filter(n => n.tipo === "pase"), "monto"), falta = gasto - pasado;
+  const camp = Object.entries(p.publicidad?.campanias || {}), porDia = suma(camp.filter(c => c[1].activa).map(c => c[1]), "por_dia");
+  const escrito = $("#pl-monto")?.value || "", conFoco = document.activeElement?.id === "pl-monto";
+  $("#pl-pasar").innerHTML = `<p class="note" style="margin:0">${falta >= 0 ? "Para pasar a la cuenta de ML" : "Tenés a favor en la cuenta de ML"}</p><div class="n">${sinAds ? "Sin datos" : esc(plata(Math.abs(falta)))}</div>
+    <p style="margin:8px 0 0;font-size:14px">Gastaste ${esc(plata(gasto))} en publicidad y anotaste ${esc(plata(pasado))} pasados.</p>
+    ${porDia ? `<p style="margin:6px 0 0;font-size:14px">Con tus campañas activas podés gastar unos <b>${esc(plata(porDia))}</b> por día: <b>${esc(plata(porDia * 7))}</b> por semana.</p>` : ""}
+    <form class="pl-form" id="pl-form"><label for="pl-tipo">Anotar<select id="pl-tipo">${Object.entries(PL_TIPO).map(([k, t]) => `<option value="${k}"${k === plTipo ? " selected" : ""}>${t}</option>`).join("")}</select></label><label for="pl-monto">Monto en pesos<input type="text" id="pl-monto" inputmode="numeric" autocomplete="off" placeholder="Ej: 10000"></label><button class="btn" type="submit" id="pl-btn">Anotar</button></form><p class="msg" id="pl-msg" role="status"></p>`;
+  $("#pl-monto").value = escrito; if (conFoco) $("#pl-monto").focus();   // si llegan datos nuevos mientras escribe, no se pierde
+  const pend = (p.ventas || []).filter(x => x.cobrado > 0 && x.libera && !x.liberado).sort((a, b) => a.libera.localeCompare(b.libera));
+  $("#pl-cobrar").innerHTML = `<p class="note" style="margin:0">Todavía no te lo liberaron</p><div class="n" style="font-size:26px;font-weight:800">${esc(plata(suma(pend, "neto")))}</div>` + (pend.length ? `<ul class="pl-cuenta">${pend.slice(0, 6).map(x => `<li><span>${esc(x.producto)}</span><b>${esc(plata(x.neto))}</b><small>${esc("Fecha prevista: " + fechaDM(x.libera))}</small></li>`).join("")}</ul>` : `<p class="note">No tenés cobros pendientes.</p>`);
+  const pp = p.publicidad?.periodos?.[plPer] || {campanias: {}, avisos: []};
+  $("#pl-camp tbody").innerHTML = camp.map(([id, c]) => { const m = pp.campanias?.[id] || {gasto: 0, vistas: 0, clics: 0, ventas: 0, vendido: 0}; return `<tr><td>${esc(c.nombre)} <span class="tag ${c.activa ? "ok" : ""}">${c.activa ? "activa" : "pausada"}</span></td><td class="num">${esc(plata(m.gasto))}</td><td class="num">${esc(plata(c.por_dia))}</td><td class="num">${esc(num(m.vistas))}</td><td class="num">${esc(num(m.clics))}</td><td class="num">${esc(num(m.ventas))}</td><td class="num">${esc(plata(m.vendido))}</td><td class="num">${esc(roasDe(m))}</td></tr>`; }).join("") || `<tr><td colspan="8">${sinAds ? "Sin datos de publicidad." : "No hay campañas."}</td></tr>`;
+  $("#pl-avisos tbody").innerHTML = (pp.avisos || []).map(m => `<tr><td>${esc(m.titulo)}</td><td class="num">${esc(plata(m.gasto))}</td><td class="num">${esc(num(m.vistas))}</td><td class="num">${esc(num(m.clics))}</td><td class="num">${esc(num(m.ventas))}</td><td class="num">${esc(plata(m.vendido))}</td></tr>`).join("") || `<tr><td colspan="6">Todavía no se mostró ningún aviso en este período.</td></tr>`;
+  $("#pl-ventas tbody").innerHTML = r.v.map(x => `<tr><td>${esc(fechaDM(x.fecha))}</td><td>${esc(x.producto)}${x.unidades > 1 ? esc(" · " + x.unidades + " u.") : ""}${x.devuelto ? ` <span class="tag falla">devuelta</span>` : ""}</td><td class="num">${esc(plata(x.cobrado))}</td><td class="num">${esc(plata(x.comision))}</td><td class="num">${esc(plata(x.envio))}</td><td class="num"><b>${esc(plata(x.neto))}</b></td><td>${x.liberado ? `<span class="tag ok">ya liberado</span>` : esc(fechaDM(x.libera))}</td></tr>`).join("") || `<tr><td colspan="7">No hubo ventas en este período.</td></tr>`;
+  const f = (p.facturas || [])[0];
+  $("#pl-nota").textContent = "Cada venta cuenta el día que se hizo. El gasto en publicidad es el que muestra Mercado Ads; la factura puede sumar impuestos." + (f ? " Factura de ML abierta (del " + fechaDM(f.desde) + " al " + fechaDM(f.hasta) + "): " + plata(f.total) + ", con " + plata(f.deuda) + " sin pagar." : "") + " El saldo de tu cuenta de Mercado Pago no lo podemos leer.";
+}
+function pintarPlNotas() {
+  const l = plNotas().slice().sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
+  $("#pl-notas").innerHTML = l.length ? l.map(n => `<li class="row"><span class="t">${esc(fechaDM(n.fecha))}</span><p>${esc(PL_TIPO[n.tipo])} · <b>${esc(plata(n.monto))}</b></p><button class="linkbtn chico" type="button" data-borrar="${esc(n.id)}">${plSeguro === n.id ? "¿Seguro? Tocá de nuevo" : "Borrar"}</button></li>`).join("") : `<li class="note">Todavía no anotaste nada. Usá el formulario de arriba cuando pases plata.</li>`;
+}
+const guardarNotas = lista => db.doc("plata/notas").set({lista});
+$("#plata").addEventListener("click", async e => {
+  const per = e.target.closest("[data-per]"), b = e.target.closest("[data-borrar]");
+  if (per) { plPer = per.dataset.per; pintarPlata(); $(`[data-per="${plPer}"]`).focus(); }
+  if (b) {
+    const id = b.dataset.borrar;
+    if (plSeguro !== id) { plSeguro = id; pintarPlNotas(); $(`[data-borrar="${CSS.escape(id)}"]`)?.focus(); return; }
+    plSeguro = "";
+    try { await guardarNotas((PLN?.lista || []).filter(n => n.id !== id)); } catch { pintarPlNotas(); const m = $("#pl-msg"); if (m) { m.className = "msg err"; m.textContent = "No se pudo borrar. Probá de nuevo."; } }
+  }
+});
+$("#plata").addEventListener("change", e => { if (e.target.id === "pl-tipo") plTipo = e.target.value; });
+$("#plata").addEventListener("submit", async e => {
+  e.preventDefault(); if (plGuardando) return;
+  const crudo = $("#pl-monto").value.trim().replace(/^\$\s*/, "").replace(/,\d{1,2}$/, ""), m = $("#pl-msg");
+  const monto = /^(\d+|\d{1,3}(\.\d{3})+)$/.test(crudo) ? Number(crudo.replace(/\./g, "")) : 0;   // acepta 10000, 10.000 y $10.000,00
+  if (!(monto > 0 && monto < 1e9)) { m.className = "msg err"; m.textContent = "Escribí un monto, por ejemplo 10000."; return; }
+  if (!db) { m.className = "msg err"; m.textContent = "Abrí el Panel con tu cuenta para anotar."; return; }
+  plGuardando = true; $("#pl-btn").disabled = true;
+  try {
+    await guardarNotas([...(PLN?.lista || []), {id: nid("n"), tipo: plTipo, monto, fecha: hoyLocal()}]);
+    $("#pl-msg").className = "msg ok"; $("#pl-msg").textContent = "Anotado."; $("#pl-monto").value = "";
+  } catch { $("#pl-msg").className = "msg err"; $("#pl-msg").textContent = "No se pudo guardar. Probá de nuevo."; }
+  plGuardando = false; $("#pl-btn").disabled = false;
+});
+/* lee el archivo de Drive; si está más nuevo que lo guardado, lo guarda (así queda para la próxima y sin conexión) */
+let plEstado = "", plLeyendo = false, plataPedida = false;
+function plTexto(r) {   // la respuesta del conector puede venir como texto, JSON o bloques
+  const vistos = [], ver = (x, n = 0) => { if (x == null || n > 5) return; if (typeof x === "string") { vistos.push(x); try { const j = JSON.parse(x); if (j && typeof j === "object") ver(j, n + 1); } catch {} } else if (typeof x === "object") { vistos.push(x); for (const v of Object.values(x)) ver(v, n + 1); } };
+  ver(r?.payload); ver(r?.content); return vistos;
+}
+async function traerPlata() {
+  if (plLeyendo || !db) return; plLeyendo = true;
+  const conv = await window.claude.use("mcp").catch(() => null);
+  const fin = t => { plEstado = t; plLeyendo = false; pintarPlata(); };
+  if (!conv) return fin("");
+  try {
+    const buscar = async q => {   // Drive puede devolver una página vacía con "sigue": hay que pedir la próxima
+      const out = []; let sigue = "";
+      for (let i = 0; i < 6; i++) {
+        const v = plTexto(await conv.callTool(PL_DRIVE, "search_files", {query: q, excludeContentSnippets: true, pageSize: 10, ...(sigue ? {pageToken: sigue} : {})}));
+        for (const x of v) if (Array.isArray(x?.files)) for (const f of x.files) if (!out.some(o => o.id === f.id)) out.push(f);
+        sigue = v.find(x => typeof x?.nextPageToken === "string" && x.nextPageToken)?.nextPageToken || "";
+        if (!sigue) break;
+      }
+      return out;
+    };
+    const carpeta = (await buscar(`title contains 'Plata de Mercado Libre' and mimeType = 'application/vnd.google-apps.folder'`)).find(f => f.title === PL_CARPETA);
+    if (!carpeta) return fin("No encontré el archivo de los números en tu Google Drive.");
+    const archivo = (await buscar(`parentId = '${carpeta.id}' and title contains 'ficha'`)).sort((a, b) => String(b.createdTime).localeCompare(String(a.createdTime)))[0];
+    if (!archivo) return fin(PL && diasDesde(PL.hoy) <= 1 ? "" : "No encontré el archivo de los números en tu Google Drive.");   // Drive tarda unos minutos en listar el recién reemplazado
+    const res = plTexto(await conv.callTool(PL_DRIVE, "download_file_content", {fileId: archivo.id}));
+    let doc = null;
+    for (const x of res) {
+      if (x && typeof x === "object" && Array.isArray(x.ventas)) { doc = x; break; }
+      const b = typeof x === "string" ? x : null; if (!b || !/^[A-Za-z0-9+/=\s]{40,}$/.test(b)) continue;
+      try { const j = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, "")), c => c.charCodeAt(0)))); if (Array.isArray(j?.ventas)) { doc = j; break; } } catch {}
+    }
+    if (!doc) return fin("El archivo de los números no se pudo leer.");
+    const viejo = PL;
+    if (!viejo || String(doc.actualizado) > String(viejo.actualizado)) {
+      const desde = doc.publicidad?.desde || (doc.publicidad ? "" : "9999");   // Mercado Ads olvida a los 90 días: lo más viejo se conserva
+      doc.publicidad_dias = [...(viejo?.publicidad_dias || []).filter(x => x.fecha < desde), ...(doc.publicidad_dias || [])];
+      if (!doc.publicidad && viejo?.publicidad) doc.publicidad = viejo.publicidad;
+      PL = doc;
+      db.doc("plata/numeros").set(doc).catch(() => {});
+    }
+    fin("");
+  } catch (e) {
+    fin(["user_denied","consent_denied","permission_denied","server_not_connected","not_connected"].includes(e?.code) ? "Para que se actualice solo, permitile al Panel leer tu Google Drive cuando te lo pregunte." : "No pude leer los números nuevos de Google Drive. Probá recargar.");
+  }
+}
+addEventListener("hashchange", () => { if (location.hash === "#plata") traerPlata(); });
+
 /* ---------- datos ---------- */
-const PINTAR = {aprendio: pintarAprendio, hoy: pintarHoy, contenido: pintarContenido, ventas: pintarVentas, precios: pintarPrecios, creditos: pintarCreditos};
+const PINTAR = {plata: pintarPlata, aprendio: pintarAprendio, hoy: pintarHoy, contenido: pintarContenido, ventas: pintarVentas, precios: pintarPrecios, creditos: pintarCreditos};
 for (const k in PINTAR) PINTAR[k]();
 pintarDisenos();
 pintarClientes();
@@ -1381,6 +1560,10 @@ const espera = setTimeout(() => { est.textContent = "Sin conexión a los datos";
     for (const k in PINTAR) PINTAR[k]();
     const m = D.meta; est.textContent = m && m.actualizado ? "Datos del " + m.actualizado : "Esperando la primera sincronización";
   }, err => { clearTimeout(espera); est.textContent = "No se pudieron leer los datos"; });
+  db.collection("plata").onSnapshot(snap => {   // solo la puede leer el dueño, aunque un día comparta el Panel
+    PL = snap.docs.find(d => d.id === "numeros")?.data() || PL; PLN = snap.docs.find(d => d.id === "notas")?.data() || null; pintarPlata();
+    if (!plataPedida) { plataPedida = true; if (location.hash === "#plata") traerPlata(); }
+  }, () => { plEstado = "Estos números solo los puede ver el dueño del Panel."; $("#pl-aviso").textContent = plEstado; });
   db.collection("disenos").onSnapshot(snap => {
     disenos = snap.docs.map(d => ({...d.data(), _id: d.id})).sort((a, b) => String(b.creado).localeCompare(String(a.creado)));
     pintarDisenos();
