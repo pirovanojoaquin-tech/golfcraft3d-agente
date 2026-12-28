@@ -1,0 +1,75 @@
+nombre: Llavero de Carpi (x2)
+descripcion: Dos llaveros de Carpi, el carpincho golfista de GolfCraft3D, con su gorra
+  verde y una pelota de golf en el frente. Cada uno mide 4,2 × 5,6 cm y viene con
+  su argolla de metal. Diseño propio.
+personalizable: 'Viene en los colores de Carpi: marrón, verde, negro y blanco.'
+precio: 7000
+gramos: 9.2
+tiempo: 22 min
+colores:
+- marroncito
+colores_cerrados: true
+destacado: false
+notas: null
+origen: propio
+diseno: llavero-de-carpi
+inspiracion: Carpi, la mascota de la marca. Diseño propio.
+printables_id: null
+url: null
+autor: GolfCraft3D
+licencia: Diseño propio
+sin_3d: true
+piezas:
+- archivo: base.stl
+  ruta: disenos/llavero-de-carpi/modelo-privado/base.stl
+  gramos: 8.2
+- archivo: gorra.stl
+  ruta: disenos/llavero-de-carpi/modelo-privado/gorra.stl
+  gramos: 0.7
+  color: verde
+- archivo: cara.stl
+  ruta: disenos/llavero-de-carpi/modelo-privado/cara.stl
+  gramos: 0.3
+  color: negro
+- archivo: pelota.stl
+  ruta: disenos/llavero-de-carpi/modelo-privado/pelota.stl
+  gramos: 0.0
+  color: blanco
+- archivo: argolla.stl
+  ruta: disenos/llavero-de-carpi/modelo-privado/argolla.stl
+  gramos: 0.0
+  color: gris
+  nota: 'Argolla de metal de 25 mm: se compra, está solo para las fotos.'
+piezas_nota: 'Cada STL trae los dos llaveros parados en su lugar, solo para las fotos.
+  Para imprimir y para cambiar el diseño: bóveda, Productos/Llavero Carpi.'
+armado: Se imprime entero, en cuatro colores; solo se le pone la argolla de metal
+  (la compra el dueño).
+escala: null
+reel: false
+en_preparacion: true
+espera_prueba_de_impresion: true
+listo_para_planificar: false
+regalo: El dueño también lo regala con cada compra (28/12/2026). No prometerlo en
+  la web, Instagram ni Mercado Libre hasta que haya stock impreso.
+ml_titulo: Llavero Carpincho Golf Pack X2 Regalo Golfista Souvenir
+problema: Buscar un detalle de golf para regalar que no sea otra caja de pelotas.
+palabra: CARPI
+categoria: accesorio
+ficha:
+  que_es: Un llavero plano con la cara de Carpi en relieve, en cuatro colores.
+  para_que_sirve: Llevar las llaves o identificar la bolsa de golf.
+  como_se_usa:
+  - Se pasa la argolla de metal por el agujero de la gorra.
+  - Se cuelga de las llaves o del cierre de la bolsa.
+  donde_y_cuando: Todos los días; también colgado de la bolsa en la cancha.
+  escenas:
+  - Con las llaves sobre una mesa de madera.
+  - Colgado del cierre de una bolsa de golf.
+  errores_a_evitar:
+  - 'Mostrarlo sin la argolla: el producto la incluye.'
+  - Cambiarle los colores a Carpi.
+  uso_dificil_en_foto: false
+  uso_dificil_en_foto_motivo: Con llaves se entiende solo.
+  publico: Golfistas y quien busca un regalo chico.
+  ocasion: Todo el año.
+  colores_motivo: Son los colores de la mascota.
