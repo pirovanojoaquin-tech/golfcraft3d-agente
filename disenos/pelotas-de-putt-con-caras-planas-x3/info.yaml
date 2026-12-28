@@ -1,0 +1,6 @@
+nombre: Pelotas de putt con caras planas (x3)
+descripcion: Tres pelotas cortadas a los costados. Si le pegás derecho y al centro, ruedan; si le pegás torcido, se caen de costado. Tres niveles, de la más ancha a la más angosta.
+inspiracion: "Las pelotas de práctica de putt con lados cortados, de plástico inyectado. En 3D mejora: las capas quedan en el sentido del rodado, tres niveles numerados y colores a elección. Medidas y diseño propios."
+piezas: [cuerpo.stl, {archivo: acento.stl, color: rojo}]
+impresion: "Apoyadas en la cara plana, sin soportes, relleno 100 % para que pesen (32 a 44 g cada una; una pelota pesa 46). 111 g el juego."
+falta: "Imprimir una de prueba: que ruede derecho en el green y que se caiga con un golpe torcido."

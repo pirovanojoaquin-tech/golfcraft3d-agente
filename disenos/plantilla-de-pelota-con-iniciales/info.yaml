@@ -1,0 +1,6 @@
+nombre: Plantilla para marcar tu pelota con tus iniciales
+descripcion: Se apoya sobre la pelota como un sombrero y pasás el fibrón por las letras. Marca tus iniciales y una línea para alinear el putt, siempre iguales. Hasta tres letras.
+inspiracion: "Las plantillas metálicas para personalizar pelotas, que vienen con dibujos fijos. En 3D mejora: se hace con las iniciales de cada cliente, suma la línea de alineación y tiene agarre. Diseño propio."
+piezas: [cuerpo.stl, {archivo: acento.stl, color: amarillo}]
+impresion: "Con la abertura hacia arriba, sin soportes, 3 paredes, relleno 15 %. 19 g. Las letras se cambian con: python generar.py JM"
+falta: "Imprimir una de prueba con una pelota y un fibrón de punta fina (los trazos dejan pasar 2 mm)."

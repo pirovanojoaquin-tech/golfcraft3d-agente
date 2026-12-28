@@ -955,6 +955,14 @@ en la web, giro 360°, autor en la ficha). Los 40 ya los había publicado el due
 
 Objetivo: productos originales de GolfCraft3D, sin depender de licencias de terceros.
 
+> **Regla del dueño (28/12/2026), manda sobre lo demás:** cada diseño propio parte de **un producto que ya existe y se vende
+> hecho en otro material** (espuma, goma, metal, madera, tela, acrílico) **y que en 3D queda mejor**: personalizado, a medida,
+> en los colores que elige el cliente, más liviano o con una función que el original no tiene. Su ejemplo: la pelota de espuma
+> que va entre los antebrazos para que se muevan juntos en el swing. Antes de modelar, buscá el original (WebSearch) y anotá en
+> `info.yaml > inspiracion` qué es, de qué material se vende, sus medidas y **por qué el nuestro mejora en 3D**. Si no podés
+> escribir esa última parte, no va (así se descartaron los banderines de distancia: los de tela ya funcionan igual).
+> Se toma la función, nunca la forma exacta, el nombre ni la marca.
+
 1. **Investigá** (WebSearch, 1-2 búsquedas) qué problemas tienen los golfistas al practicar y qué ayudas de entrenamiento se usan: gates de putting,
    guías de alineación, entrenadores de muñeca o de plano de swing, marcadores de distancia para chipping,
    soportes para varillas de alineación, etc. Elegí **cuatro ideas distintas entre sí que no estén ya en `disenos/`** (al menos una de putt y una de juego largo) y que se
@@ -962,7 +970,7 @@ Objetivo: productos originales de GolfCraft3D, sin depender de licencias de terc
 2. **Inspirate en la función, no copies el producto.** Nada de logos, nombres comerciales ni la forma
    exacta de un producto de otra marca (muchos tienen diseño registrado o patente). Diseño nuestro,
    simple y funcional, con `GOLFCRAFT3D` grabado en alguna cara visible.
-3. Creá `disenos/<carpeta>/modelo.scad` (OpenSCAD, con parámetros arriba y comentarios) e
+3. Creá `disenos/<carpeta>/generar.py` con las ayudas de `disenos/solido.py` (Python, segundos en vez de minutos), o `modelo.scad` (OpenSCAD, con parámetros arriba y comentarios) e
    `disenos/<carpeta>/info.yaml` con `nombre`, `descripcion` (español, verdadera), `inspiracion` y
    `piezas: [modelo.scad]`. Mirá `disenos/arco-de-putting/` como ejemplo.
 4. Reglas de diseño: base plana y ancha, **sin soportes** (voladizos ≤ 45°, puentes ≤ 60 mm), paredes

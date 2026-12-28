@@ -1,0 +1,6 @@
+nombre: Pelota de conexión para el swing
+descripcion: Va entre los antebrazos y ayuda a que los dos brazos se muevan juntos en el swing. Si se separan, se cae y te das cuenta al instante. Canales inclinados como los antebrazos y cada mitad en el color que elijas.
+inspiracion: "Las pelotas de conexión de espuma o inflables que se ponen entre los brazos (15 a 19 cm, unos 10 cm entre brazos). En 3D mejora: canales con la inclinación real de los antebrazos, dos colores a elección, no se desinfla ni se marca. Forma propia. Idea del dueño, 28/12/2026."
+piezas: [mitad-izquierda.stl, {archivo: mitad-derecha.stl, color: naranja}, traba.stl]
+impresion: "Mitades con la cara plana en la cama, sin soportes: capa 0,20, 2 paredes, 3 capas arriba, 2 abajo, relleno rayo (lightning) 10 %. Traba al 15 %. 127 g en total. Se unen con la traba y pegamento. Lleva un cordón elástico de 4 a 5 mm (agujero de 6,4 mm)."
+falta: "Imprimir una de prueba: comodidad en los brazos, encastre de la traba y largo del cordón."

@@ -1,0 +1,6 @@
+nombre: Carteles de torneo Long Drive y Best Approach (x2)
+descripcion: Dos carteles con estaca para los hoyos de premio. Llevan el nombre del club, una ficha donde cada jugador anota su marca y lugar para el lápiz. Se usan torneo tras torneo.
+inspiracion: "Los marcadores de aluminio o plástico para 'closest to the pin' y 'longest drive' de los torneos (unos 38 a 55 dólares el juego de 4). En 3D mejora: con el nombre y los colores del club, en los términos que se usan acá, y a pedido. Diseño propio."
+piezas: [cuerpo.stl, {archivo: acento.stl, color: amarillo}]
+impresion: "Acostados, sin soportes, 2 paredes, relleno 15 %. 124 g el juego. Ficha A7 acostada (105 x 74 mm). El nombre se cambia con: python generar.py 'NOMBRE DEL CLUB'"
+falta: "Imprimir uno de prueba: encastre de la estaca (0,2 mm de juego por lado), ficha y firmeza en el pasto."
