@@ -689,8 +689,10 @@ def completar_ficha(slug, simular=False):
             if a.get("relevance") == 1 and not tags.get("hidden") and not tags.get("read_only") and not tiene.get(a["id"]):
                 print(f"   vacío {item_id} {a['id']} ({a['name']}, {a.get('value_type')}) {[t for t in tags]} "
                       f"opciones: {[v['name'] for v in a.get('values') or []][:25]}")
-        cambios = [{"id": k, "value_name": str(v)} for k, v in ficha.items() if str(tiene.get(k)) != str(v)]
-        print(f"{slug} {etiqueta} {item_id}: a completar {[(c['id'], c['value_name']) for c in cambios]}")
+        # "No aplica" se manda como value_id -1: ML lo cuenta como completo
+        cambios = [{"id": k, "value_id": "-1", "value_name": None} if v == "No aplica" else {"id": k, "value_name": str(v)}
+                   for k, v in ficha.items() if str(tiene.get(k)) != str(v)]
+        print(f"{slug} {etiqueta} {item_id}: a completar {[(c['id'], c['value_name'] or 'No aplica') for c in cambios]}")
         if cambios and not simular:
             it = api("PUT", f"/items/{item_id}", json={"attributes": cambios})
             ahora = {a["id"]: a.get("value_name") for a in it.get("attributes") or []}

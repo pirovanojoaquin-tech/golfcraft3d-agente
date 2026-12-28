@@ -302,3 +302,12 @@ evaluacion:
   regalo: 6
   porque: "Prolija y útil, pero cuesta más que lo que guarda."
   fecha: 2026-12-23
+ml_ficha:
+  COLOR: Negro
+  MAIN_COLOR: Negro
+  MATERIAL: Plástico
+  LENGTH: 75 mm
+  SHAPE: Sin forma
+  GOLF_TEE_SIZE: No aplica
+  HEAD_DIAMETER: No aplica
+  UNITS_PER_PACKAGE: No aplica

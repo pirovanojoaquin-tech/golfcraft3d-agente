@@ -267,3 +267,12 @@ evaluacion:
   regalo: 7
   porque: "Cinco usos por $7.000, cabe en el bolsillo."
   fecha: 2026-12-23
+ml_ficha:
+  COLOR: Blanco
+  MAIN_COLOR: Blanco
+  MATERIAL: Plástico
+  LENGTH: 66 mm
+  SHAPE: Sin forma
+  GOLF_TEE_SIZE: No aplica
+  HEAD_DIAMETER: No aplica
+  UNITS_PER_PACKAGE: No aplica
