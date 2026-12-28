@@ -10,6 +10,7 @@ compradores. El resultado va al Drive privado del dueño (vía el Apps Script) y
 
 La pestaña "Plata de ML" del Panel lee ese archivo con el conector de Google Drive del dueño cada vez que se abre.
 """
+import html
 import json
 import os
 import re
@@ -161,7 +162,9 @@ def publicidad(hoy, periodos):
                 d = _leer(f"{base}/ads/search", {"Api-Version": "2"}, limit=50, offset=salto, date_from=d1, date_to=d2, metrics=METRICAS)
                 for x in d.get("results") or []:
                     if (x.get("metrics") or {}).get("prints") or (x.get("metrics") or {}).get("cost"):
-                        camp["avisos"].append({"titulo": x.get("title"), "campania": str(x.get("campaign_id")), **_m(x)})
+                        camp["avisos"].append({"titulo": x.get("title"), "campania": str(x.get("campaign_id")),
+                                               "item": x.get("item_id"), "precio": x.get("price") or 0,
+                                               "activo": x.get("status") == "active", **_m(x)})
                 salto += 50
                 if salto >= (d.get("paging") or {}).get("total", 0):
                     break
@@ -266,6 +269,63 @@ def texto_aviso(monto, nuevos, mes, por_dia):
     return t + (f'\nCuando la pases, anotala en el <a href="{PANEL}">Panel</a>.' if monto else "")
 
 
+# Cuándo conviene pausar (reglas que se le explicaron al dueño el 28/12/2026; están en AGENTE.md)
+ROAS_BUENO = 3
+GASTO_MINIMO = 8000   # con menos gasto que esto, el ROAS de una campaña todavía no dice nada
+DIAS_PRUEBA = 14
+REPETIR = 7           # días hasta volver a avisar lo mismo
+
+
+def margen_de_items(estado):
+    """{item_id: parte del precio que queda después de comisión, envío y filamento}, del cálculo guardado de cada aviso."""
+    out = {}
+    for s, p in estado["productos"].items():
+        for item, pack in ((p.get("item_id"), p.get("pack")), ((p.get("entrada") or {}).get("item_id"), (p.get("entrada") or {}).get("pack"))):
+            c = next((x for x in p.get("calculo") or [] if x["pack"] == (pack or 1)), None)
+            if item and c and c.get("precio"):
+                gana = c["precio"] - c["comision"] - (c.get("envio") or 0) - ml.costo_filamento(ml.info_producto(s)) * c["pack"]
+                out[item] = gana / c["precio"]
+    return out
+
+
+def pausas(pub, margenes, hoy):
+    """[(clave, renglón)] con lo que conviene pausar, sacar o bajar. Lo que ya está pausado no aparece."""
+    out, pausar = [], set()
+    d14, d30 = pub["periodos"]["14d"], pub["periodos"]["30d"]
+    limite = (hoy - timedelta(days=DIAS_PRUEBA)).strftime("%Y-%m-%d")
+    nombre = lambda i: html.escape(str(pub["campanias"][i]["nombre"]))  # noqa: E731
+    for i, c in pub["campanias"].items():
+        m = d14["campanias"].get(i) or {}
+        gasto = m.get("gasto") or 0
+        if not c["activa"] or not c["creada"] or c["creada"] > limite or gasto < GASTO_MINIMO:
+            continue
+        # a qué ROAS sale empatada: depende del margen de los productos en los que gastó
+        pesos = [(a["gasto"], margenes.get(a["item"], 0.6)) for a in d14["avisos"] if a["campania"] == i and a["gasto"]]
+        margen = sum(g * k for g, k in pesos) / sum(g for g, _ in pesos) if pesos else 0.6
+        roas = m["vendido"] / gasto
+        n = lambda x: f"{x:.1f}".replace(".", ",")  # noqa: E731
+        datos = f"en {DIAS_PRUEBA} días gastó {ml.plata(gasto)} y vendió {ml.plata(m['vendido'])} (ROAS {n(roas)})."
+        if roas * margen < 1:
+            pausar.add(i)
+            out.append((f"pausar:{i}", f"• <b>Pausá la campaña «{nombre(i)}»</b>: {datos} Por debajo de {n(1 / margen)} perdés plata."))
+        elif roas < ROAS_BUENO:
+            out.append((f"bajar:{i}", f"• <b>Bajale el presupuesto a «{nombre(i)}»</b> y revisá foto y precio: {datos} Lo bueno es de {ROAS_BUENO} para arriba."))
+    for a in d30["avisos"]:
+        c = pub["campanias"].get(a["campania"])
+        if not a["activo"] or not c or not c["activa"] or a["campania"] in pausar or a["ventas"]:
+            continue
+        gana = a["precio"] * margenes.get(a["item"], 0.6)
+        if gana > 0 and a["gasto"] >= gana:
+            out.append((f"sacar:{a['item']}", f"• <b>Sacá «{html.escape(str(a['titulo']))}»</b> de «{nombre(a['campania'])}»: gastó {ml.plata(a['gasto'])} "
+                                              f"en 30 días y no vendió. Es más de lo que te deja una venta ({ml.plata(gana)})."))
+    return out
+
+
+def periodos_pausas(hoy):
+    f, ayer = "%Y-%m-%d", hoy - timedelta(days=1)  # hasta ayer: el día en curso está a medias
+    return {k: ((hoy - timedelta(days=d)).strftime(f), ayer.strftime(f)) for k, d in (("14d", DIAS_PRUEBA), ("30d", 30))}
+
+
 def avisar():
     hoy = datetime.now(ml.ARG)
     dia = hoy.strftime("%Y-%m-%d")
@@ -277,7 +337,7 @@ def avisar():
         print("El aviso de hoy ya salió")
         return
     try:
-        pub, dias = publicidad(hoy, {"mes": periodos_de(hoy)["mes"]})
+        pub, dias = publicidad(hoy, periodos_pausas(hoy))
     except ml.ErrorML as e:
         print(f"Publicidad: {e}")
         if hoy.hour >= 18:  # a la mañana se calla: la corrida de la noche vuelve a probar
@@ -289,10 +349,21 @@ def avisar():
     monto, nuevos, pedido = a_pasar(gasto, pedido, dia)
     mes = sum(g for f, g in gasto.items() if f[:7] == dia[:7])
     por_dia = sum(c["por_dia"] or 0 for c in pub["campanias"].values() if c["activa"])
-    # se guarda como secreto de GitHub (el repo es público) y antes de avisar: así nunca se pide dos veces
-    ml._guardar_secreto("PLATA_AVISADA", json.dumps({"aviso": dia, "pedido": pedido}))
+    texto = texto_aviso(monto, nuevos, mes, por_dia)
+    desde = (hoy - timedelta(days=REPETIR)).strftime("%Y-%m-%d")
+    dichas = {k: f for k, f in (estado.get("pausas") or {}).items() if f > desde}
     try:
-        telegram.enviar(texto_aviso(monto, nuevos, mes, por_dia))
+        decir = [(k, t) for k, t in pausas(pub, margen_de_items(ml.cargar()), hoy) if k not in dichas]
+    except Exception as e:  # si esto falla, el aviso de cuánto pasar sale igual
+        print(f"Pausas: {type(e).__name__}")
+        decir = []
+    if decir:
+        texto += "\n\n⏸ <b>Conviene tocar la publicidad</b>\n" + "\n".join(t for _, t in decir[:5])
+        dichas.update({k: dia for k, _ in decir[:5]})
+    # se guarda como secreto de GitHub (el repo es público) y antes de avisar: así nunca se pide dos veces
+    ml._guardar_secreto("PLATA_AVISADA", json.dumps({"aviso": dia, "pedido": pedido, "pausas": dichas}))
+    try:
+        telegram.enviar(texto)
     except Exception:
         ml._guardar_secreto("PLATA_AVISADA", json.dumps(estado))
         raise
@@ -338,6 +409,17 @@ def _mostrar(titulo, est, d):
     print(f"PRUEBA {titulo}: {est}")
     for k, v in _forma(d).items():
         print(f"   {k}{' = ' + ' | '.join(sorted(v)) if v else ''}")
+
+
+def probar_pausas():
+    """Con datos reales y sin avisar ni mostrar montos: cuántos avisos se reconocen y cuántas pausas saldrían hoy."""
+    hoy = datetime.now(ml.ARG)
+    pub, _ = publicidad(hoy, periodos_pausas(hoy))
+    margenes, av = margen_de_items(ml.cargar()), pub["periodos"]["30d"]["avisos"]
+    print(f"PRUEBA pausas: {len(pub['campanias'])} campañas ({sum(c['activa'] for c in pub['campanias'].values())} activas, "
+          f"{sum(bool(c['creada']) for c in pub['campanias'].values())} con fecha); {len(av)} avisos con movimiento, "
+          f"{sum(a['activo'] for a in av)} activos, {sum(a['item'] in margenes for a in av)} con margen, "
+          f"{sum(a['precio'] > 0 for a in av)} con precio; saldrían {len(pausas(pub, margenes, hoy))} pausas")
 
 
 def probar():
@@ -394,4 +476,4 @@ def probar():
 
 
 if __name__ == "__main__":
-    {"probar": probar, "guardar": guardar, "avisar": avisar}[sys.argv[1]]()
+    {"probar": probar, "guardar": guardar, "avisar": avisar, "probar_pausas": probar_pausas}[sys.argv[1]]()

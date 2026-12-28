@@ -203,7 +203,9 @@ jobs:
 
       - name: Plata de ML, prueba (solo lectura; imprime nombres de campos, nunca montos)
         if: env.ACCION == 'plata_probar'
-        run: python -m agente.plata_ml probar
+        run: |
+          python -m agente.plata_ml probar_pausas
+          python -m agente.plata_ml probar
 
       - name: Cotizar un pedido (paquete, precio y categoría en "producto")
         if: env.ACCION == 'cotizar'

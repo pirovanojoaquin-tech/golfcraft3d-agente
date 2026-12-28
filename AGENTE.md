@@ -316,6 +316,9 @@ publicidad, lo que queda limpio, lo que falta liberar y cuánto pasar a la cuent
 - El cargo de envío de la factura incluye lo que pagó el comprador: solo la diferencia es costo nuestro. El saldo de MP no se puede leer (403).
 - **Aviso diario por Telegram (pedido del dueño, 28/12):** la misma corrida (`agente.plata_ml avisar`) le dice cuánto pasar a la cuenta de ML: lo gastado hasta
   ayer que todavía no se le pidió. Lo ya pedido queda en el secreto `PLATA_AVISADA` (no en el repo). Sale una vez por día; si falla a la mañana, a la noche.
+- **Cuándo pausar (pedido del dueño, 28/12):** el mismo mensaje lo dice, y repite cada 7 días si sigue igual. Producto que en 30 días gastó más de lo que deja
+  una venta y no vendió: sacarlo. Campaña de 14 días o más con $8.000 o más de gasto: por debajo del ROAS de equilibrio (sale del margen de sus productos), pausarla;
+  hasta 3, bajar el presupuesto. El agente avisa; **el que pausa es el dueño**. Prueba: `python3 pruebas/probar_pausas.py`.
 - Prueba: `node herramientas/panel/prueba-plata.js [carpeta]`.
 
 **Sincronizar el panel (lunes y miércoles, al final de la rutina; también al terminar cualquier tarea grande):**
