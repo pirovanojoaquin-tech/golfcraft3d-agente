@@ -73,3 +73,9 @@ ficha:
   publico: Golfistas y quien busca un regalo chico.
   ocasion: Todo el año.
   colores_motivo: Son los colores de la mascota.
+medidas_mm:
+  largo: 92
+  ancho: 28
+  alto: 71
+colores_png:
+- marroncito
