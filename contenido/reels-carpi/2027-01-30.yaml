@@ -1,0 +1,12 @@
+# 30/1: puertas de putt x3 (grande, mediana y chica)
+producto: puertas-de-putt-x3
+modelo: {piezas: [vista], colores: [[blanco], [amarillo], [rojo], [negro], [naranja]]}
+musica: monkeys-spinning-monkeys
+tema: petroleo
+rincon: fondos/palo-pasto-2.jpg
+escenas:
+  - {escena: puertas.gancho, pantalla: partida, dice: "Yo no le *pego* torcido. Es la pelota, que quiere *conocer* lugares."}
+  - {escena: puertas.uso, pantalla: entera, aire: 0.45, dice: "Tres *puertas*, que se clavan con *tees*. Primero la *ancha*, y pateás."}
+  - {pantalla: entera, aire: 1.3, dice: "¿Pasó *limpia*? Vas por la *mediana*. Y después, la *chica*."}
+  - {escena: comunes.chiste, pantalla: carpi, dice: "La chica todavía no la *pasé*. Pero ya nos *saludamos*.", chapas: [{x: "Cerrada", chico: "La puerta chica", en: "pasé"}, {x: "Buenas", chico: "Cada mañana", en: saludamos, or: true}]}
+  - {escena: comunes.cierre, pantalla: partida, dice: "Pedilas por *mensaje*.", titulo: "Puertas de putt x3", baja: "Elegí tu color", tam: 8, giro: 0.12, inclina: 0}

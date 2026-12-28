@@ -81,5 +81,8 @@ export const COSAS = {
 };
 function lienzoBandera(n, c) { const q = document.createElement("canvas"); q.width = 380; q.height = 230; const x = q.getContext("2d"); x.fillStyle = new T.Color(c).getStyle(); x.fillRect(0, 0, 380, 230); x.fillStyle = "#fff"; x.font = "900 190px M"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(n, 190, 126); const t = new T.CanvasTexture(q); t.colorSpace = T.SRGBColorSpace; return t; }
 
+/* tee de madera de 54 mm: el eje es +y y la punta está en 0 (la cabeza, de 12 mm, arriba) */
+export const teeMadera = (p, e, c = 0xe2c9a0) => { const g = new T.Group(); p.add(g); const m = malla(new T.LatheGeometry([[0, 0], [2.2, 5], [2.2, 42], [6, 53], [6, 54], [4.5, 54], [0, 52.5]].map(([x, y]) => new T.Vector2(x * e, y * e)), 28), plast(c, { roughness: 0.7, clearcoat: 0 }), g); m.castShadow = true; return g; };
+
 /* salto corto de un punto a otro (para volver a poner la pelota) */
 export const salto = (a, b, k, alto = 2.4) => a.clone().lerp(b, suave(k)).add(V(0, Math.sin(lim(k) * Math.PI) * alto, 0));

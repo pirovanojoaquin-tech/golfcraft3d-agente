@@ -1,0 +1,12 @@
+# 1/2: portatees colgante para la bolsa
+producto: portatees-colgante
+modelo: {piezas: [portatees], colores: [[negro], [blanco], [amarillo], [rojo], [azul]]}
+musica: hyperfun
+tema: vino
+rincon: fondos/hormigon-claro.jpg
+escenas:
+  - {escena: portatees.gancho, pantalla: partida, dice: "Buscando un *tee* en la bolsa encontré una *banana*. Del torneo *pasado*."}
+  - {escena: portatees.uso, pantalla: entera, aire: 1.1, dice: "*Seis* tees en fila, colgados de la *bolsa*. Sacás uno y *salís*."}
+  - {escena: portatees.atras, pantalla: entera, aire: 0.6, dice: "Y los de *atrás* dejan de *suspirar*."}
+  - {escena: comunes.chiste, pantalla: carpi, dice: "La banana la *guardé*. Por si hay *desempate*.", chapas: [{x: "Guardada", chico: "La banana", en: "guardé"}, {x: "Por si acaso", chico: "Desempate", en: desempate, or: true}]}
+  - {escena: comunes.cierre, pantalla: partida, dice: "Pedilo por *mensaje*.", titulo: "Portatees colgante", baja: "Elegí tu color", tam: 6.4, giro: 0.25, inclina: 0.95, alza: 1.3, mira: 1.6}
