@@ -3482,24 +3482,24 @@
       "codigo": 60,
       "estado": "publicado",
       "pack": 1,
-      "categoria": "MLA429049",
-      "categoria_nombre": "Fútbol > Equipamiento y Entrenamiento > Estacas de Entrenamiento",
+      "categoria": "MLA1347",
+      "categoria_nombre": "Golf > Otros",
       "calculo": [
         {
           "pack": 1,
           "precio": 20000,
-          "comision": 5100,
+          "comision": 5940,
           "envio": 0,
           "filamento": 1056,
-          "ganancia": 13844
+          "ganancia": 13004
         },
         {
           "pack": 2,
           "precio": 40000,
-          "comision": 11143,
+          "comision": 6400,
           "envio": 0,
           "filamento": 2112,
-          "ganancia": 26745
+          "ganancia": 31488
         },
         {
           "pack": 3,
@@ -3529,10 +3529,14 @@
       "referencia": null,
       "envio_estimado": [],
       "fecha": "2026-12-22",
-      "sha_fotos": "093fcef8c409990d6de6d0fc03f56327d3947937",
-      "item_id": "MLA2424694885",
-      "link": "http://articulo.mercadolibre.com.ar/MLA-2424694885-varilla-alineacion-golf-desmontable-tramos-conector-setup-_JM",
-      "status_ml": "active"
+      "sha_fotos": "22e63dd366819e4c5fd53bf3442500bfe4d2b52f",
+      "repone": true,
+      "anteriores": [
+        "MLA2424694885"
+      ],
+      "item_id": "MLA4396987994",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-4396987994-varilla-alineacion-golf-desmontable-tramos-conector-setup-_JM",
+      "status_ml": "paused"
     },
     "varillas-de-alineacion-hexagonales": {
       "codigo": 61,
