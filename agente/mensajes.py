@@ -71,6 +71,11 @@ def subir(mensaje):
         time.sleep(3 * (intento + 1))
 
 
+def es_automatico(texto):
+    """Lo mandó el agente (respuesta en ausencia o el catálogo por comentar GOLF), no el dueño."""
+    return "asistente automático de GolfCraft3D" in (texto or "") or (texto or "").startswith("¡Hola! Soy Carpi 👋 Acá tenés el catálogo")
+
+
 def conversaciones(ig):
     datos = ig._req("GET", "me/conversations", platform="instagram", limit=50,
                     fields="id,updated_time,messages.limit(10){id,created_time,from,message}")
@@ -110,7 +115,9 @@ def revisar(simular=False):
     avisos = []
 
     for c in convs:
-        msgs = sorted(c.get("messages", {}).get("data", []), key=lambda m: m["created_time"])
+        # lo que contestó el agente no cuenta: si la persona sigue esperando al dueño, el recordatorio sale igual
+        msgs = [m for m in sorted(c.get("messages", {}).get("data", []), key=lambda m: m["created_time"])
+                if not es_automatico(m.get("message"))]
         if not msgs:
             continue
         de_cliente = [m for m in msgs if not ({str(m.get("from", {}).get("id")),
