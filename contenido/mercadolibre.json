@@ -4240,7 +4240,7 @@
     },
     "maceta-pelota-de-golf": {
       "codigo": 73,
-      "estado": "propuesto",
+      "estado": "publicado",
       "pack": 1,
       "categoria": "MLA11034",
       "categoria_nombre": "Jardin y Aire Libre > Decoración de Exterior > Macetas y Maceteros > Macetas",
@@ -4293,7 +4293,11 @@
       ],
       "referencia": null,
       "envio_estimado": [],
-      "fecha": "2026-12-29"
+      "fecha": "2026-12-29",
+      "sha_fotos": "5690dec437a347f5e88d495e9e79cb08432f0a21",
+      "item_id": "MLA2453281449",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-2453281449-maceta-pelota-de-golf-suculentas-cactus-deco-regalo-golfista-blanco-_JM",
+      "status_ml": "paused"
     }
   },
   "avisados": {
