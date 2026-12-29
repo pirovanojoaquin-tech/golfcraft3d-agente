@@ -1,9 +1,9 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-29 08:03",
+   "actualizado": "2026-12-29 15:58",
    "hoy": "2026-12-29",
-   "commit": "e1a7d31",
+   "commit": "99e1d91",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
@@ -157,9 +157,7 @@
      "nombre": "Lapicero bolsa de golf clásica",
      "estado": "publicado",
      "mascota": null
-    }
-   ],
-   "proximos": [
+    },
     {
      "id": "2026-12-29-historia-1",
      "fecha": "2026-12-29",
@@ -167,7 +165,7 @@
      "tipo": "STORY",
      "producto": "maceta-pelota-de-golf",
      "nombre": "Maceta pelota de golf",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
     },
     {
@@ -177,9 +175,11 @@
      "tipo": "CAROUSEL",
      "producto": "maceta-pelota-de-golf",
      "nombre": "Maceta pelota de golf",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
-    },
+    }
+   ],
+   "proximos": [
     {
      "id": "2026-12-29-historia-2",
      "fecha": "2026-12-29",
@@ -563,6 +563,26 @@
    ],
    "novedades": [
     {
+     "fecha": "2026-12-29 15:48",
+     "tipo": "web",
+     "texto": "Marcador de bola, clip de gorra, arreglapiques y tees ahora se venden en la web de a varios por $10.000 (5, 5, 3 y 16)"
+    },
+    {
+     "fecha": "2026-12-29 12:34",
+     "tipo": "producto",
+     "texto": "Publicado en Mercado Libre: Maceta pelota de golf x1 a $51.700 (te quedan ~$32.163) · ver aviso"
+    },
+    {
+     "fecha": "2026-12-29 12:31",
+     "tipo": "producto",
+     "texto": "Estreno en Instagram y en la web: Maceta pelota de golf (Mercado Libre se publica solo enseguida)"
+    },
+    {
+     "fecha": "2026-12-29 08:43",
+     "tipo": "reporte",
+     "texto": "Clientes: 16 mensajes listos en el Panel"
+    },
+    {
      "fecha": "2026-12-28 22:14",
      "tipo": "ml",
      "texto": "Fotos nuevas en Mercado Libre: Varilla de alineación desmontable (tramos de 28, 28 y 22 cm) (tomas en uso corregidas)"
@@ -691,26 +711,6 @@
      "fecha": "2026-12-27 16:23",
      "tipo": "ml",
      "texto": "Fotos nuevas en Mercado Libre: Marcador de línea para pelota (tomas en uso corregidas)"
-    },
-    {
-     "fecha": "2026-12-27 16:19",
-     "tipo": "ml",
-     "texto": "Fotos nuevas en Mercado Libre: Marcadores de bola con tu inicial (x4) (tomas en uso corregidas)"
-    },
-    {
-     "fecha": "2026-12-27 16:14",
-     "tipo": "ml",
-     "texto": "Fotos nuevas en Mercado Libre: Porta guante de golf (tomas en uso corregidas)"
-    },
-    {
-     "fecha": "2026-12-27 16:10",
-     "tipo": "ml",
-     "texto": "Fotos nuevas en Mercado Libre: Marcador de bola (tomas en uso corregidas)"
-    },
-    {
-     "fecha": "2026-12-27 16:06",
-     "tipo": "ml",
-     "texto": "Fotos nuevas en Mercado Libre: Pelota de golf articulada (tomas en uso corregidas)"
     }
    ],
    "fallas": [
@@ -775,56 +775,6 @@
     "url": "/_blob/5089aa285854689f477544563fc9c1c6"
    },
    "proximos": [
-    {
-     "id": "2026-12-29-historia-1",
-     "fecha": "2026-12-29",
-     "hora": "10:00",
-     "tipo": "STORY",
-     "producto": "maceta-pelota-de-golf",
-     "nombre": "Maceta pelota de golf",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-29/historia-1.jpg",
-       "url": "/_blob/5db771b70064511f5113dbcc7797bcab"
-      }
-     ],
-     "caption": ""
-    },
-    {
-     "id": "2026-12-29-post",
-     "fecha": "2026-12-29",
-     "hora": "12:30",
-     "tipo": "CAROUSEL",
-     "producto": "maceta-pelota-de-golf",
-     "nombre": "Maceta pelota de golf",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-29/post-1.jpg",
-       "url": "/_blob/ee4f2f810f2b4568dafd5f75ff4854b4"
-      },
-      {
-       "ruta": "contenido/media/2026-12-29/post-2.jpg",
-       "url": "/_blob/04ff5ddfc4f473b5b14001dc977f974a"
-      },
-      {
-       "ruta": "contenido/media/2026-12-29/post-3.jpg",
-       "url": "/_blob/7b4505927088caefb7b57867439f5be1"
-      },
-      {
-       "ruta": "contenido/media/2026-12-29/post-4.jpg",
-       "url": "/_blob/de9d88656caeba405ebf08725fc7acc5"
-      },
-      {
-       "ruta": "contenido/media/2026-12-29/post-5.jpg",
-       "url": "/_blob/a76e6c349ab8865ab6c7f234a667bb0b"
-      }
-     ],
-     "caption": "La pelota más grande de tu colección no se pierde nunca 🌵\nMaceta con hoyuelos en toda la superficie y boca de 9 cm para una suculenta o un cactus chico. Queda bien en el escritorio, la repisa o el club house. No tiene agujero de drenaje, así que regá poco.\nElegí tu color por DM.\nDiseño original de Jake Bartlett, con permiso.\n#decoracion #suculentas #regalogolf #decogolf\n#golf #golfargentina #impresion3d #golfcraft3d"
-    },
     {
      "id": "2026-12-29-historia-2",
      "fecha": "2026-12-29",
@@ -1380,6 +1330,56 @@
       }
      ],
      "caption": ""
+    },
+    {
+     "id": "2027-01-04-historia-1",
+     "fecha": "2027-01-04",
+     "hora": "10:00",
+     "tipo": "STORY",
+     "producto": "hoyo-de-practica-con-bandera",
+     "nombre": "Hoyo de práctica con bandera para el jardín",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-04/historia-1.jpg",
+       "url": "/_blob/2a8fd73139d5dec6e90f6117985e389a"
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "id": "2027-01-04-post",
+     "fecha": "2027-01-04",
+     "hora": "12:30",
+     "tipo": "CAROUSEL",
+     "producto": "hoyo-de-practica-con-bandera",
+     "nombre": "Hoyo de práctica con bandera para el jardín",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-04/post-1.jpg",
+       "url": "/_blob/88dce846f375c9b0f8b5c21527785bd5"
+      },
+      {
+       "ruta": "contenido/media/2027-01-04/post-2.jpg",
+       "url": "/_blob/6c1c90b24890996edbdbe8042e6c034a"
+      },
+      {
+       "ruta": "contenido/media/2027-01-04/post-3.jpg",
+       "url": "/_blob/a5f1a85c23e1d90db828bc40995c66e7"
+      },
+      {
+       "ruta": "contenido/media/2027-01-04/post-4.jpg",
+       "url": "/_blob/adec07aea563d49a02b057a774666808"
+      },
+      {
+       "ruta": "contenido/media/2027-01-04/post-5.jpg",
+       "url": "/_blob/6bde20e253b37f495532631588cbc8aa"
+      }
+     ],
+     "caption": "Vacaciones, pasto corto y ganas de embocar algo en serio ⛳\nCopa de 11 cm que se entierra al ras, mástil de dos tramos (45 cm sobre el pasto) y banderín. Para practicar chips y putts en el jardín, y se desarma para guardarlo.\nElegí el color del banderín por DM.\nDiseño de un autor independiente, con su permiso.\n#chipping #golfencasa #vacaciones #practicadegolf\n#golf #golfargentina #impresion3d #golfcraft3d"
     }
    ],
    "destacadas": [
@@ -2221,7 +2221,7 @@
      "productos": 1
     }
    ],
-   "ml_publicados": 66
+   "ml_publicados": 67
   },
   "precios": {
    "produccion": {
@@ -2307,10 +2307,10 @@
     },
     {
      "slug": "arreglapiques-con-marcador",
-     "nombre": "Arreglapiques con marcador",
+     "nombre": "Arreglapiques con marcador x3",
      "precio": 10000,
-     "gramos": 4.8,
-     "tiempo": "10 min",
+     "gramos": 14.4,
+     "tiempo": "10 min × 3",
      "origen": "makerworld",
      "ml": {
       "pack": 10,
@@ -2409,10 +2409,10 @@
     },
     {
      "slug": "clip-de-gorra-para-tee",
-     "nombre": "Clip de gorra para tee",
+     "nombre": "Clip de gorra para tee x5",
      "precio": 10000,
-     "gramos": 2.8,
-     "tiempo": "8 min",
+     "gramos": 14.0,
+     "tiempo": "8 min × 5",
      "origen": null,
      "ml": {
       "pack": 10,
@@ -2771,20 +2771,11 @@
      "gramos": 117.9,
      "tiempo": "4 h 00 min",
      "origen": "tercero_con_permiso",
-     "ml": null
-    },
-    {
-     "slug": "marcador-de-bola",
-     "nombre": "Marcador de bola",
-     "precio": 10000,
-     "gramos": 0.3,
-     "tiempo": "1 min",
-     "origen": null,
      "ml": {
-      "pack": 10,
-      "precio": 25800,
-      "entrada": 13800,
-      "pack_entrada": 5
+      "pack": 1,
+      "precio": 51700,
+      "entrada": null,
+      "pack_entrada": null
      }
     },
     {
@@ -2795,6 +2786,20 @@
      "tiempo": null,
      "origen": null,
      "ml": null
+    },
+    {
+     "slug": "marcador-de-bola",
+     "nombre": "Marcador de bola x5",
+     "precio": 10000,
+     "gramos": 1.5,
+     "tiempo": "1 min × 5",
+     "origen": null,
+     "ml": {
+      "pack": 10,
+      "precio": 25800,
+      "entrada": 13800,
+      "pack_entrada": 5
+     }
     },
     {
      "slug": "marcador-de-gorra-con-contador",
@@ -2886,10 +2891,10 @@
     },
     {
      "slug": "pack-de-8-tees-de-golf",
-     "nombre": "Pack de 8 tees de golf",
+     "nombre": "Pack de 16 tees de golf",
      "precio": 10000,
-     "gramos": 12.3,
-     "tiempo": "54 min",
+     "gramos": 24.6,
+     "tiempo": "54 min × 2",
      "origen": null,
      "ml": {
       "pack": 5,
@@ -3608,12 +3613,6 @@
   "contenido/grilla/2027-02-13.jpg",
   "contenido/media/destacadas/navidad.jpg",
   "contenido/media/destacadas/regalos.jpg",
-  "contenido/media/2026-12-29/historia-1.jpg",
-  "contenido/media/2026-12-29/post-1.jpg",
-  "contenido/media/2026-12-29/post-2.jpg",
-  "contenido/media/2026-12-29/post-3.jpg",
-  "contenido/media/2026-12-29/post-4.jpg",
-  "contenido/media/2026-12-29/post-5.jpg",
   "contenido/media/2026-12-29/historia-2.jpg",
   "contenido/media/2026-12-29/reel.mp4",
   "contenido/media/2026-12-29/historia-3.jpg",
