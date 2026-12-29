@@ -488,8 +488,8 @@ guarda. Precios: solo los que están en el Panel; lo demás lo completa el dueñ
 
 ## Llavero de Carpi: regalo y ofertas de la web (28/12/2026, pedido del dueño)
 - **Costo real:** 20 g de PLA ($680) + mosquetón con argolla ($2.400, dato y foto del dueño) = unos **$3.080** cada uno.
-- **Precios web:** 1 por $7.000 (el mínimo) · x2 $11.100 · x4 $20.700 · x10 $49.500 (`info.yaml > packs_web`) · sumado a otro pedido $6.300.
-- **Regalo:** 1 llavero desde $14.000 en productos y 2 desde $35.000, sin contar envío ni otros llaveros. Reemplaza a "uno con cada
+- **Precios web:** 1 por $10.100 · x2 $15.200 · x4 $25.400 · x10 $56.000 (`info.yaml > packs_web`) · sumado a otro pedido $9.100 (28/12/2026).
+- **Regalo:** 1 llavero desde $20.000 en productos y 2 desde $50.000, sin contar envío ni otros llaveros. Reemplaza a "uno con cada
   compra". Solo en la web, no en Mercado Libre. Se imprime con el pedido.
 - **Todo sale de `config.yaml > regalo_web`** (montos, sugeridos, combos y `vence`). Al vencer, la web lo saca sola: unos días antes,
   preguntarle al dueño si sigue. Si cambia el precio de un producto sugerido, revisar que siga alcanzando para el regalo.
@@ -634,6 +634,10 @@ una pieza de 5 g no deja una ganancia razonable. `preparar.py` y `precios.py` ya
 producto aparece por debajo, corregilo. En ML el precio por unidad tampoco baja de $5.000
 (`precio_minimo_unidad`) y cada venta deja al menos la ganancia mínima. Con la inflación, subí también este
 mínimo en la misma proporción.
+
+**Suba del 28/12/2026 (OK del dueño), la que vale hoy:** mínimo **$10.000**, cargo fijo **$5.000** (su tiempo, mano de obra, packaging y suscripciones) y
+`multiplicador: 3.375` (gramo a $135, desgaste de máquinas). Van a mano, porque la fórmula no los cubre: `packs_web` del llavero, `regalo_web`
+(suelto y niveles) y la pelota de conexión (+$1.200 de cordón).
 
 **Suba del 19/12/2026 (pedido del dueño: "los precios son muy bajos, más que nada los que dejan poca plata"):**
 el mínimo pasó a **$7.000** y cada producto suma un **cargo fijo de $1.500** (packaging, luz, tiempo):
