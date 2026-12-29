@@ -371,8 +371,8 @@ def cotizar_envio(precio, dims, user_id):
     return (d.get("coverage") or {}).get("all_country", {}).get("list_cost") or 0
 
 
-def envio_a_cargo(precio, info, n, user_id):
-    if precio < CFG["umbral_envio_gratis"] or a_convenir(info):
+def envio_a_cargo(precio, info, n, user_id, siempre=False):
+    if (precio < CFG["umbral_envio_gratis"] and not siempre) or a_convenir(info):
         return 0  # lo paga el comprador
     try:
         costo = cotizar_envio(precio, dimensiones(info, n), user_id)
@@ -387,10 +387,11 @@ def envio_a_cargo(precio, info, n, user_id):
     return CFG.get("envio_estimado", 9000)
 
 
-def con_envio_sumado(precio, cat, info, n, user_id):
+def con_envio_sumado(precio, cat, info, n, user_id, siempre=False):
     """(precio final, comisión, envío a cargo). Cuando el envío gratis lo paga el dueño, se suma al precio para que le
-    quede lo mismo que sin envío (pedido del dueño, 27/12/2026)."""
-    com, env = comision(precio, cat), envio_a_cargo(precio, info, n, user_id)
+    quede lo mismo que sin envío (pedido del dueño, 27/12/2026). `siempre`: también por debajo del umbral, donde el envío
+    gratis es opcional."""
+    com, env = comision(precio, cat), envio_a_cargo(precio, info, n, user_id, siempre)
     neto = precio - com
     final = precio
     for _ in range(5):  # al subir el precio suben un poco la comisión y, a veces, el envío
@@ -398,7 +399,7 @@ def con_envio_sumado(precio, cat, info, n, user_id):
         if falta <= 0:
             break
         final = redondear(final + falta / (1 - com / final))
-        com, env = comision(final, cat), envio_a_cargo(final, info, n, user_id)
+        com, env = comision(final, cat), envio_a_cargo(final, info, n, user_id, siempre)
     return final, com, env
 
 
@@ -1643,11 +1644,15 @@ def envios():
 
 def envio_propio():
     """Solo lectura: avisos a la venta donde el envío gratis lo paga el dueño, cuánto le cuesta y qué precio tendrían con
-    el envío sumado. No cambia nada."""
+    el envío sumado. Al final, los que hoy cobran el envío aparte: qué precio tendrían con envío gratis (es lo que ML pide
+    para subirles el puntaje). No cambia nada."""
+    opcionales = []
     estado, uid = cargar(), api("GET", "/users/me")["id"]
     for slug, etiqueta, item_id, n in avisos_publicados(estado):
         it = api("GET", f"/items/{item_id}")
         sh, precio = it.get("shipping") or {}, it.get("price") or 0
+        if it.get("status") == "active" and sh.get("mode") == "me2" and not sh.get("free_shipping"):
+            opcionales.append((slug, etiqueta, item_id, n, it["category_id"], precio))
         if it.get("status") != "active" or not (sh.get("free_shipping") or precio >= CFG["umbral_envio_gratis"] * 0.9):
             continue
         info, cat = info_producto(slug), it["category_id"]
@@ -1659,6 +1664,10 @@ def envio_propio():
         final, com, env = con_envio_sumado(precio, cat, info, n, uid)
         print(f"AVISO {slug} {etiqueta} x{n} {item_id} {cat} | {sh.get('mode')} gratis={sh.get('free_shipping')} | hoy {plata(precio)} "
               f"| paquete {dims} | envío ML {costo} | con envío sumado {plata(final)} (comisión {plata(com)}, envío {plata(env)})")
+    for slug, etiqueta, item_id, n, cat, precio in opcionales:
+        final, com, env = con_envio_sumado(precio, cat, info_producto(slug), n, uid, siempre=True)
+        print(f"OPCIONAL {slug} {etiqueta} {item_id} | hoy {plata(precio)} | con envío gratis incluido {plata(final)} "
+              f"(+{(final / precio - 1) * 100:.0f}%, envío {plata(env)})")
 
 
 def sumar_envio(slugs):
