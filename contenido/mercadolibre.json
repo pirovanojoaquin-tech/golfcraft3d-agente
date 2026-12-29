@@ -2569,24 +2569,24 @@
       "codigo": 44,
       "estado": "publicado",
       "pack": 1,
-      "categoria": "MLA372008",
-      "categoria_nombre": "Testers y Equipos de Medición > Cuenta Ganado",
+      "categoria": "MLA1347",
+      "categoria_nombre": "Golf > Otros",
       "calculo": [
         {
           "pack": 1,
           "precio": 20000,
-          "comision": 5100,
+          "comision": 5940,
           "envio": 0,
           "filamento": 716,
-          "ganancia": 14184
+          "ganancia": 13344
         },
         {
           "pack": 2,
           "precio": 40000,
-          "comision": 11143,
+          "comision": 6400,
           "envio": 0,
           "filamento": 1432,
-          "ganancia": 27425
+          "ganancia": 32168
         },
         {
           "pack": 3,
@@ -2616,10 +2616,14 @@
       "referencia": null,
       "envio_estimado": [],
       "fecha": "2026-12-22",
-      "sha_fotos": "62241054f013a3b0fc6229e0e57847849c828a9c",
-      "item_id": "MLA2424665503",
-      "link": "http://articulo.mercadolibre.com.ar/MLA-2424665503-contador-de-golpes-golf-bolsillo-score-ruedas-numeradas-_JM",
-      "status_ml": "active"
+      "sha_fotos": "978bf96711b986dbac43ddd2ec0849def298475f",
+      "repone": true,
+      "anteriores": [
+        "MLA2424665503"
+      ],
+      "item_id": "MLA2450642927",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-2450642927-contador-de-golpes-golf-bolsillo-score-ruedas-numeradas-_JM",
+      "status_ml": "paused"
     },
     "marcador-de-gorra-con-contador": {
       "codigo": 45,
