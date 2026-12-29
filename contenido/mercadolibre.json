@@ -3542,24 +3542,24 @@
       "codigo": 61,
       "estado": "publicado",
       "pack": 1,
-      "categoria": "MLA429049",
-      "categoria_nombre": "Fútbol > Equipamiento y Entrenamiento > Estacas de Entrenamiento",
+      "categoria": "MLA1347",
+      "categoria_nombre": "Golf > Otros",
       "calculo": [
         {
           "pack": 1,
           "precio": 20000,
-          "comision": 5100,
+          "comision": 5940,
           "envio": 0,
           "filamento": 604,
-          "ganancia": 14296
+          "ganancia": 13456
         },
         {
           "pack": 2,
           "precio": 40000,
-          "comision": 11143,
+          "comision": 6400,
           "envio": 0,
           "filamento": 1208,
-          "ganancia": 27649
+          "ganancia": 32392
         },
         {
           "pack": 3,
@@ -3589,10 +3589,14 @@
       "referencia": null,
       "envio_estimado": [],
       "fecha": "2026-12-22",
-      "sha_fotos": "0802eeeb292a7b983c8338ba34fd392b8de6c2b3",
-      "item_id": "MLA2424708151",
-      "link": "http://articulo.mercadolibre.com.ar/MLA-2424708151-varillas-alineacion-golf-cortas-34-y-15-cm-hexagonales-setup-_JM",
-      "status_ml": "active"
+      "sha_fotos": "3d1cb01dbf867504f7e057b75a2a76a1ff9e5b30",
+      "repone": true,
+      "anteriores": [
+        "MLA2424708151"
+      ],
+      "item_id": "MLA2450557133",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-2450557133-varillas-alineacion-golf-cortas-34-y-15-cm-hexagonales-setup-_JM",
+      "status_ml": "paused"
     },
     "bandera-de-golf-para-el-jardin": {
       "codigo": 62,
