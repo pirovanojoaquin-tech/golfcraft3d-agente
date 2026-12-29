@@ -333,6 +333,9 @@ def avisar():
         estado = json.loads(os.environ.get("PLATA_AVISADA") or "{}")
     except ValueError:
         raise SystemExit("PLATA_AVISADA no se entiende: no aviso para no pedir dos veces lo mismo")
+    if hoy.hour < 7:   # el cron de GitHub a veces se atrasa y lo mandaba de madrugada (29/12/2026): espera a la corrida de la mañana
+        print("Es de madrugada: el aviso sale a la mañana")
+        return
     if estado.get("aviso") == dia:
         print("El aviso de hoy ya salió")
         return

@@ -309,7 +309,7 @@ para conservar las que tiene: `db` con reglas de escritura solo para editores y 
 
 **Plata de ML (28/12/2026, pedido del dueño):** pestaña "Plata de ML" del Panel: lo vendido, comisiones, envíos a cargo, impuestos,
 publicidad, lo que queda limpio, lo que falta liberar y cuánto pasar a la cuenta de ML por la publicidad.
-- `mercadolibre.yml` con `accion=plata` (cron 7:31 y 19:31 de Argentina) corre `python -m agente.plata_ml guardar` y deja un JSON en el Drive
+- `mercadolibre.yml` con `accion=plata` (la lanza `publicar.yml` a las 7:30, 8:30 y 19:30 de Argentina, con el reloj de Google; el cron propio queda de respaldo y antes de las 7 no avisa) corre `python -m agente.plata_ml guardar` y deja un JSON en el Drive
   de la cuenta vendedora: "Plata de Mercado Libre (la lee el Panel)/ficha.txt". El Panel lo lee con el conector de Google Drive del dueño al
   abrir la pestaña y lo guarda en `plata/numeros` (`plata/notas` = lo que anota el dueño). No hace falta ninguna rutina de Claude.
 - **Nunca** imprimir montos ni datos de compradores en el registro (es público) ni commitear ese JSON. `accion=plata_probar` muestra solo nombres de campos.
