@@ -2,6 +2,7 @@
 
 Docs: https://developers.facebook.com/docs/instagram-platform/content-publishing
 """
+import re
 import time
 
 import requests
@@ -66,8 +67,8 @@ class Instagram:
                 return self._req("POST", f"{self.user_id}/media_publish", creation_id=contenedor_id)["id"]
             except ErrorInstagram as e:
                 # Instagram a veces responde "The requested resource does not exist" (code 24) si se publica
-                # apenas el contenedor quedó listo: esperamos y reintentamos.
-                if "'code': 24" not in str(e) or n == intentos - 1:
+                # apenas el contenedor quedó listo, o "The media is not ready" (code 9007, 28/12/2026): esperamos y reintentamos.
+                if not re.search(r"'code': (24|9007)\b", str(e)) or n == intentos - 1:
                     raise
                 time.sleep(15 * (n + 1))
 

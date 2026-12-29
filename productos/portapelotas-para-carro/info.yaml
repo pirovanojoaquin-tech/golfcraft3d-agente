@@ -256,6 +256,48 @@ tomas:
   - negro
   - blanco
   - azul
+- nombre: combo
+  escena: real
+  params:
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
+    ventana: 0.4
+    hdri: cayley_interior
+    hdri_color: 0.6
+    exposicion: -0.2
+    madera: white_oak_veneer
+    madera_mm: 1500
+    pelotas:
+    - - 0
+      - 11.93
+      - 18.1
+    - - 0
+      - 11.93
+      - 60.8
+    - - 0
+      - 11.93
+      - 103.5
+    - - 0
+      - 11.93
+      - 146.2
+    fstop: 8
+  angulo: 14
+  giro: 68
+  margen: 1.15
+  combos:
+  - nombre: Negro y rojo
+    cuerpo: negro
+    parte: rojo
+  - nombre: Blanco y rojo
+    cuerpo: blanco
+    parte: rojo
+  - nombre: Azul y blanco
+    cuerpo: azul
+    parte: blanco
 ml_categoria: MLA1358
 evaluacion:
   compra: 6

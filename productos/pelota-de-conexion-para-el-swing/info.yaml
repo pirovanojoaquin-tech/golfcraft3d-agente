@@ -227,6 +227,44 @@ tomas:
   - rojo
   - amarillo
   - azul
+- nombre: combo
+  escena: real
+  params:
+    exposicion: -0.25
+    hdri: lythwood_room
+    hdri_color: 0.5
+    madera: wood_table_001
+    madera_brillo: 1.1
+    madera_color: 0.6
+    madera_mm: 1100
+    mesa_centro:
+    - 0
+    - -100
+    mesa_mm:
+    - 2600
+    - 1800
+    ventana: 0.4
+    fstop: 8
+    encuadre_mm:
+    - 0
+    - 45
+    - 66
+    - 185
+    - 150
+    - 150
+  angulo: 18
+  giro: 20
+  margen: 1.15
+  combos:
+  - nombre: Rojo y negro
+    cuerpo: rojo
+    parte: negro
+  - nombre: Amarillo y negro
+    cuerpo: amarillo
+    parte: negro
+  - nombre: Azul y negro
+    cuerpo: azul
+    parte: negro
 evaluacion:
   compra: 8
   funcion: 8

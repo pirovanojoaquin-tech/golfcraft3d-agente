@@ -270,6 +270,58 @@ tomas:
       - 0
     props: []
     fstop: 8
+- nombre: combo
+  escena: real
+  angulo: 55
+  giro: 0
+  margen: 3.2
+  tam:
+  - 1200
+  - 460
+  params:
+    hdri: limpopo_golf_course
+    hdri_giro: 110
+    exposicion: 0.1
+    pasto:
+    - tam:
+      - 4000
+      - 4000
+      alto: 4.5
+      por_cm2: 110
+      ancho: 0.6
+      z: -3
+      oscuro: '#34661F'
+      claro: '#8DBB4C'
+      silueta: true
+      centro:
+      - 1200
+      - 0
+    - tam:
+      - 5000
+      - 5000
+      alto: 22
+      por_cm2: 2.5
+      ancho: 3
+      z: -4
+      baldosa: 300
+      centro:
+      - 5700
+      - 0
+    props: []
+    fstop: 8
+  combos:
+  - nombre: Negro y rojo
+    cuerpo: negro
+    partes:
+      marcador.stl: rojo
+  - nombre: Azul y amarillo
+    cuerpo: azul
+    partes:
+      marcador.stl: amarillo
+  - nombre: Rojo y negro
+    cuerpo: rojo
+    partes:
+      marcador.stl: negro
 evaluacion:
   compra: 7
   funcion: 7

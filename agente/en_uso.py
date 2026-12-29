@@ -283,13 +283,15 @@ def generar_tomas(slug, muestras=24, solo=None, prueba=None, revisar=False):
 
 
 def _combos(slug, carpeta, info, toma, muestras, prueba, revisar):
-    """Cada combo: {nombre, cuerpo: color, parte: color}. `parte` pinta las piezas que tienen `color:` propio, las
+    """Cada combo: {nombre, cuerpo: color, parte: color}, o `partes: {archivo: color}` si cambian varias piezas. `parte` pinta las piezas que tienen `color:` propio, las
     mismas que la web deja elegir (tienda.partes_color): nunca un relieve de la misma pieza."""
     hechas = []
     for n, c in enumerate(toma["combos"], 1):
         otra = copy.deepcopy(info)
         for pieza in otra["piezas"][1:]:
-            if pieza.get("color") and not pieza.get("foto"):
+            if c.get("partes"):
+                pieza["color"] = c["partes"].get(pieza["archivo"], pieza.get("color"))
+            elif pieza.get("color") and not pieza.get("foto") and pieza.get("gramos") != 0:   # 0 g: se compra o es papel
                 pieza["color"] = c["parte"]
         de_toma = dict(toma, acentos=[dict(x, color=c["parte"]) for x in toma["acentos"]]) if toma.get("acentos") else toma
         nombre, tam = f"{toma['nombre']}-{n}", tuple(toma.get("tam", (1080, 1350)))

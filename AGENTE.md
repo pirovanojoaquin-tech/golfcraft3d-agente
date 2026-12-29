@@ -626,20 +626,18 @@ Cuando el dueño pide el archivo para imprimir un pedido:
    calendario: `ia: true`). Si no hay créditos, `planificar.py` lo anota solo en `contenido/reels_ia_pendientes.json`
    ("pendiente de reel con IA", ElevenLabs se renueva el 30/12) y mientras tanto va el reel "en uso" gratis.
 
-## Precio mínimo (17/12/2026, pedido del dueño, OBLIGATORIO)
+## Precio mínimo (pedido del dueño, OBLIGATORIO)
 
-Ningún producto vale menos de **$5.000** en Instagram y la web (`config.yaml > produccion > precio_minimo`),
-aunque pese pocos gramos: en las piezas chicas el filamento se multiplica por 5 o más, porque cobrar $1.000 por
-una pieza de 5 g no deja una ganancia razonable. `preparar.py` y `precios.py` ya lo aplican solos; si un
-producto aparece por debajo, corregilo. En ML el precio por unidad tampoco baja de $5.000
-(`precio_minimo_unidad`) y cada venta deja al menos la ganancia mínima. Con la inflación, subí también este
-mínimo en la misma proporción.
+Ningún producto vale menos de **$10.000** en Instagram y la web (`config.yaml > produccion > precio_minimo`), aunque pese
+pocos gramos. `preparar.py` y `precios.py` lo aplican solos; si uno aparece por debajo, corregilo. En ML el precio por unidad
+dentro de un pack no baja de `precio_minimo_unidad` y cada venta deja al menos la ganancia mínima. Con la inflación, subí
+también este mínimo en la misma proporción.
 
 **Suba del 28/12/2026 (OK del dueño), la que vale hoy:** mínimo **$10.000**, cargo fijo **$5.000** (su tiempo, mano de obra, packaging y suscripciones) y
 `multiplicador: 3.375` (gramo a $135, desgaste de máquinas). Van a mano, porque la fórmula no los cubre: `packs_web` del llavero, `regalo_web`
 (suelto y niveles) y la pelota de conexión (+$1.200 de cordón).
 
-**Suba del 19/12/2026 (pedido del dueño: "los precios son muy bajos, más que nada los que dejan poca plata"):**
+**Historia, suba del 19/12/2026 (ya reemplazada; pedido del dueño: "los precios son muy bajos, más que nada los que dejan poca plata"):**
 el mínimo pasó a **$7.000** y cada producto suma un **cargo fijo de $1.500** (packaging, luz, tiempo):
 `precio = gramos × precio_kg_filamento/1000 × 3 + cargo_fijo`, redondeado hacia arriba, nunca menos de
 `precio_minimo`. Así las piezas chicas suben ~40 % y las grandes ~2-5 %. Un producto con `precio_fijo: true`
@@ -850,7 +848,7 @@ caption y la descripción de ML y la web) sale de esa ficha y tiene que ser cohe
 **Filtro de boludeces** (para lo que buscás vos; lo que sube el dueño siempre se publica, salvo que el archivo
 no sirva): descartá todo lo que sea un adorno sin función, un chiste que no se entiende, una pieza que no
 resuelve nada real, algo que un golfista no compraría ni regalaría, o que en una foto parece un juguete o un
-prototipo. Preguntate: "¿un golfista desconocido pagaría $5.000 o más por esto y se lo mostraría a un amigo?"
+prototipo. Preguntate: "¿un golfista desconocido pagaría $10.000 o más por esto y se lo mostraría a un amigo?"
 Si la respuesta no es un sí claro, no va. Anotá el motivo del descarte en la bóveda (Decisiones) para no
 volver a proponerlo.
 

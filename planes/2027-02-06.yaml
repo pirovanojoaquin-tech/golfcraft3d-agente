@@ -1,0 +1,168 @@
+# Del 6 al 13/2/2027: carrusel 12:30 y 3 historias por día. Los 8 productos de la web que nunca salieron en Instagram.
+# Pelota de conexión, pelotas de putt y recogepelotas: su uso se ve mejor en movimiento, falta el reel animado (se suma cuando esté).
+dias:
+  - fecha: 2027-02-06
+    estilo: {portada: collage}
+    post:
+      producto: pelotas-de-putt-con-caras-planas-x3
+      caption: |
+        ¿Apuntaste mal o le pegaste torcido? Esta pelota te lo dice en el momento 👀
+        Tiene los costados planos. Si el putter llega derecho, rueda. Si llega torcido, se cae de costado. Son tres, cada una más angosta que la anterior: empezá por la 1.
+        Elegí el color de la pelota y el del número 📩
+        Diseño propio.
+        #putt #puttencasa #practicadegolf #golfargentina
+      slides:
+        - {tipo: "portada", foto: "uso-1.jpg", titulo: "La pelota que no miente", subtitulo: "Pelotas de putt x3", etiqueta: "Putt"}
+        - {tipo: "uso", foto: "uso-2.jpg", titulo: "Rueda o se cae", texto: "Derecho, rueda. Torcido, se cae", pose: "senala"}
+        - {tipo: "pasos", foto: "uso-3.jpg", titulo: "Cómo se usa", pasos: ["Parala con las caras a los costados", "Pateá un putt de 1 a 2 metros", "Si rueda con la 1, pasá a la 2"], foco: [0.5, 0.55]}
+        - {tipo: "combinaciones"}
+        - {tipo: "cta_producto", foto: "uso-1.jpg", nombre_corto: "las pelotas", estilo: "dividido"}
+    historias:
+      - {tipo: "foto", producto: "pelotas-de-putt-con-caras-planas-x3", foto: "uso-3.jpg", etiqueta: "Putt en casa", titulo: "Tres niveles", subtitulo: "29, 24 y 19 mm de ancho", carpi_alto: 380}
+      - {tipo: "texto", etiqueta: "Ejercicio", titulo: "Primero cerca", texto: "Empezá a un metro del hoyo. Cuando emboques tres seguidos, alejate un paso.", mascota: "pulgar"}
+      - {tipo: "votacion", producto: "pelotas-de-putt-con-caras-planas-x3"}
+
+  - fecha: 2027-02-07
+    estilo: {portada: tarjeta}
+    post:
+      producto: plantilla-de-pelota-con-iniciales
+      caption: |
+        "¿Esta es la tuya o la mía?" Dos pelotas iguales, a dos metros, en el mismo rough 😅
+        Apoyás la plantilla, pasás el fibrón y tu pelota queda con tus iniciales y una línea para apuntar el putt. Siempre iguales.
+        Mandanos tus iniciales, hasta tres letras 📩 El fibrón no viene incluido.
+        Diseño propio.
+        #accesoriosdegolf #pelotasdegolf #regalogolf #golfargentina
+      slides:
+        - {tipo: "portada", foto: "uso-2.jpg", titulo: "Esta es la mía", subtitulo: "Plantilla con tus iniciales", etiqueta: "Personalizado"}
+        - {tipo: "pasos", foto: "uso-1.jpg", titulo: "Cómo se usa", pasos: ["Apoyala sobre la pelota", "Pasá el fibrón por letras y ranuras", "Levantala y dejá secar"], foco: [0.45, 0.6]}
+        - {tipo: "uso", foto: "uso-3.jpg", titulo: "Y una línea para apuntar", texto: "Sale por las dos ranuras", pose: "senala"}
+        - {tipo: "combinaciones"}
+        - {tipo: "cta_producto", foto: "uso-3.jpg", nombre_corto: "la plantilla", estilo: "centro"}
+    historias:
+      - {tipo: "foto", producto: "plantilla-de-pelota-con-iniciales", foto: "uso-1.jpg", etiqueta: "Domingo de golf", titulo: "Marcá la caja entera", subtitulo: "Con tus iniciales", carpi_alto: 380}
+      - {tipo: "texto", etiqueta: "Regla de golf", titulo: "No era la tuya", texto: "Jugar una pelota equivocada cuesta dos golpes en juego por golpes, y hay que corregirlo.", mascota: "sorprendido"}
+      - {tipo: "foto", producto: "plantilla-de-pelota-con-iniciales", foto: "uso-3.jpg", etiqueta: "Pedila por DM", titulo: "¿Tus iniciales?", subtitulo: "Por DM o en el link de la bio", pose: "presenta", carpi_alto: 380, carpi_lado: "izquierda"}
+
+  - fecha: 2027-02-08
+    estilo: {portada: revista}
+    post:
+      producto: pelota-de-conexion-para-el-swing
+      caption: |
+        Los brazos por un lado, el cuerpo por el otro, la pelota a cualquier parte 🌪️
+        Esta va entre los antebrazos. Hacés medios swings suaves y, si los brazos se separan, se cae. Ahí te das cuenta solo.
+        Cada mitad en el color que quieras y tu nombre grabado en una. Viene con cordón elástico 📩
+        Diseño propio.
+        #swingdegolf #practicadegolf #driving #golfargentina
+      slides:
+        - {tipo: "portada", foto: "uso-1.jpg", titulo: "Si se cae, te avisa", subtitulo: "Pelota de conexión", etiqueta: "Swing"}
+        - {tipo: "pasos", foto: "uso-2.jpg", titulo: "Cómo se usa", pasos: ["Pasate el cordón por el cuello", "Apoyala entre los antebrazos", "Medios swings suaves, sin que se caiga"], foco: [0.45, 0.3]}
+        - {tipo: "uso", foto: "uso-3.jpg", titulo: "Un canal para cada brazo", texto: "14,6 cm, con la inclinación del antebrazo", pose: "senala"}
+        - {tipo: "combinaciones"}
+        - {tipo: "cta_producto", foto: "uso-1.jpg", nombre_corto: "la pelota", estilo: "dividido"}
+    historias:
+      - {tipo: "foto", producto: "pelota-de-conexion-para-el-swing", foto: "uso-2.jpg", etiqueta: "En el driving", titulo: "Brazos juntos", subtitulo: "Pelota de conexión", carpi_alto: 380, carpi_lado: "izquierda"}
+      - {tipo: "texto", etiqueta: "Ejercicio", titulo: "Medio swing", texto: "Hacé diez swings de cintura a cintura, despacio, antes de pegar la primera pelota.", mascota: "tranquilo"}
+      - {tipo: "votacion", producto: "pelota-de-conexion-para-el-swing"}
+
+  - fecha: 2027-02-09
+    estilo: {portada: arco}
+    post:
+      producto: portapelotas-para-carro
+      caption: |
+        Una al agua. Y la de repuesto, en el fondo de la bolsa, abajo del paraguas ☔
+        Cuatro pelotas a la vista en el carro, con traba para que no se salgan. Se engancha en un borde plano de hasta 6,4 mm: medí el tuyo antes de pedirlo.
+        Elegí el color del tubo y el de la traba 📩
+        Diseño de un autor independiente, con su permiso.
+        #carrodegolf #accesoriosdegolf #pelotasdegolf #golfargentina
+      slides:
+        - {tipo: "portada", foto: "uso-1.jpg", titulo: "Cuatro vidas a mano", subtitulo: "Portapelotas para carro", etiqueta: "En la cancha"}
+        - {tipo: "uso", foto: "uso-3.jpg", titulo: "Las ves siempre", texto: "Sabés cuántas te quedan", pose: "senala"}
+        - {tipo: "uso", foto: "uso-2.jpg", titulo: "Medí tu carro", texto: "Entra en un borde plano de hasta 6,4 mm", pose: "senala"}
+        - {tipo: "combinaciones"}
+        - {tipo: "cta_producto", nombre_corto: "el portapelotas", estilo: "centro"}
+    historias:
+      - {tipo: "foto", producto: "portapelotas-para-carro", foto: "uso-3.jpg", etiqueta: "En el carro", titulo: "Repuesto a la vista", subtitulo: "Para 4 pelotas", carpi_alto: 380, carpi_lado: "izquierda"}
+      - {tipo: "texto", etiqueta: "Hoyo 19", titulo: "¿En qué hoyo se te van?", texto: "Contanos por DM cuál es el hoyo de tu cancha que más pelotas se queda.", mascota: "contento"}
+      - {tipo: "votacion", producto: "portapelotas-para-carro"}
+
+  - fecha: 2027-02-10
+    estilo: {portada: collage}
+    post:
+      producto: carteles-de-torneo-x2
+      caption: |
+        El premio al long drive, anotado en un papelito clavado con un tee. Y se voló 🌬️
+        Dos carteles con estaca: Long Drive y Best Approach. Llevan el nombre de tu club o de tu torneo, una ficha de papel para anotar y un agujero para atar el lápiz. Sirven torneo tras torneo.
+        ¿Organizás uno? Escribinos con el nombre y los colores 📩 Papel y lápiz no incluidos.
+        Diseño propio.
+        #torneodegolf #clubdegolf #longdrive #golfargentina
+      slides:
+        - {tipo: "portada", foto: "uso-1.jpg", titulo: "Tu torneo, con tu nombre", subtitulo: "Carteles de torneo x2", etiqueta: "Torneos"}
+        - {tipo: "uso", foto: "uso-3.jpg", titulo: "Ficha de papel", texto: "10,5 × 7,4 cm, se cambia en cada torneo", pose: "senala", marca: false}
+        - {tipo: "uso", foto: "uso-2.jpg", titulo: "Va donde quedó la mejor", texto: "Anotás nombre y marca. Si otro lo supera, mueve el cartel", pose: "senala", carpi_alto: 440}
+        - {tipo: "combinaciones"}
+        - {tipo: "cta_producto", foto: "uso-1.jpg", nombre_corto: "los carteles", estilo: "cinta", foco: [0.5, 0.2]}
+    historias:
+      - {tipo: "foto", producto: "carteles-de-torneo-x2", foto: "uso-2.jpg", etiqueta: "Para tu torneo", titulo: "En tus colores", subtitulo: "Con el nombre del club", carpi_alto: 300, marca: false}
+      - {tipo: "texto", etiqueta: "Torneos", titulo: "¿Long drive o approach?", texto: "Si pudieras ganar uno solo de los dos premios, ¿cuál elegís? Contanos por DM.", mascota: "contento"}
+      - {tipo: "foto", producto: "carteles-de-torneo-x2", foto: "uso-1.jpg", etiqueta: "Pedilos por DM", titulo: "Se usan todo el año", subtitulo: "Por DM o en el link de la bio", pose: "presenta", carpi_alto: 300, carpi_lado: "izquierda", marca: false}
+
+  - fecha: 2027-02-11
+    estilo: {portada: polaroid}
+    post:
+      producto: recogepelotas-telescopico
+      caption: |
+        La ves. Está ahí, a un metro, abajo del arbusto. Y te mira 🌿
+        Recogepelotas con mango de ocho tramos: unos 29 cm plegado y cerca de 1,5 m estirado. Apoyás el aro sobre la pelota y la levantás.
+        Elegí el color del mango y el del aro 📩
+        Diseño de un autor independiente, con su permiso.
+        #recogepelotas #accesoriosdegolf #pelotasdegolf #golfargentina
+      slides:
+        - {tipo: "portada", foto: "uso-1.jpg", titulo: "Llegás sin agacharte", subtitulo: "Recogepelotas telescópico", etiqueta: "En la cancha"}
+        - {tipo: "uso", foto: "uso-3.jpg", titulo: "Plegado, 29 cm", texto: "Entra en la bolsa", pose: "senala"}
+        - {tipo: "pasos", foto: "uso-2.jpg", titulo: "Cómo se usa", pasos: ["Estirá los tramos que necesites", "Apoyá el aro sobre la pelota", "Levantala y volvé a plegarlo"], foco: [0.5, 0.5]}
+        - {tipo: "colores", titulo: "Elegí tu color"}
+        - {tipo: "cta_producto", foto: "uso-3.jpg", nombre_corto: "el recogepelotas", estilo: "dividido"}
+    historias:
+      - {tipo: "foto", producto: "recogepelotas-telescopico", foto: "uso-3.jpg", etiqueta: "En la bolsa", titulo: "Ocho tramos", subtitulo: "Cerca de 1,5 m estirado", carpi_alto: 380, carpi_lado: "izquierda"}
+      - {tipo: "texto", etiqueta: "Regla de golf", titulo: "Tocar no es mover", texto: "Buscando tu pelota, si la movés sin querer no hay penalidad: la volvés a su lugar.", mascota: "tranquilo"}
+      - {tipo: "foto", producto: "recogepelotas-telescopico", foto: "uso-1.jpg", etiqueta: "Pedilo por DM", titulo: "Menos agacharse", subtitulo: "Por DM o en el link de la bio", pose: "presenta", carpi_alto: 380}
+
+  - fecha: 2027-02-12
+    estilo: {portada: tarjeta}
+    post:
+      producto: arreglapiques-3-en-1
+      caption: |
+        ¿Ibas en cuatro o en cinco? Y encima no encontrás el marcador 🤹
+        Una sola herramienta para el green: dos puntas para el pique, un marcador con tus iniciales que se saca de la tapa y una rueda que cuenta los golpes.
+        Elegí el color y mandanos tus iniciales 📩
+        Diseño propio.
+        #arreglapiques #green #accesoriosdegolf #golfargentina
+      slides:
+        - {tipo: "portada", foto: "uso-3.jpg", titulo: "Tres cosas, un bolsillo", subtitulo: "Arreglapiques 3 en 1", etiqueta: "Green"}
+        - {tipo: "uso", foto: "uso-1.jpg", titulo: "Tus iniciales", texto: "El marcador se saca y vuelve a la tapa", pose: "senala", carpi_alto: 400}
+        - {tipo: "uso", foto: "uso-2.jpg", titulo: "La rueda cuenta", texto: "El número aparece en la ventana", pose: "senala"}
+        - {tipo: "combinaciones"}
+        - {tipo: "cta_producto", foto: "uso-3.jpg", nombre_corto: "el arreglapiques", estilo: "dividido"}
+    historias:
+      - {tipo: "foto", producto: "arreglapiques-3-en-1", foto: "uso-2.jpg", etiqueta: "En el green", titulo: "Pique, marca y cuenta", subtitulo: "Todo en 9 cm", carpi_alto: 380, marca: false}
+      - {tipo: "texto", etiqueta: "Etiqueta", titulo: "Hacia el centro", texto: "Para arreglar un pique, empujá el pasto de los bordes hacia el centro. No hagas palanca hacia arriba.", mascota: "pulgar"}
+      - {tipo: "votacion", producto: "arreglapiques-3-en-1"}
+
+  - fecha: 2027-02-13
+    estilo: {portada: polaroid}
+    post:
+      producto: llavero-de-carpi
+      caption: |
+        Mañana es 14 y tu regalo ideal juega al golf 💚
+        Llavero de Carpi, nuestro carpincho golfista, con su gorra verde. Mide 4,2 × 6 cm y viene con mosquetón y argolla de metal: va en la bolsa, la mochila o las llaves.
+        Llevate uno para vos y otro para tu compañero de salida 📩
+        Diseño propio.
+        #carpincho #llavero #regalogolf #golfargentina
+      slides:
+        - {tipo: "portada", foto: "uso-1.jpg", titulo: "Carpi va con vos", subtitulo: "Llavero de Carpi", etiqueta: "Regalo"}
+        - {tipo: "uso", foto: "uso-2.jpg", titulo: "De a dos", texto: "Con mosquetón y argolla", pose: "senala", carpi_alto: 400}
+        - {tipo: "cta_producto", foto: "uso-2.jpg", nombre_corto: "el llavero", estilo: "cinta", foco: [0.5, 0.46]}
+    historias:
+      - {tipo: "foto", producto: "llavero-de-carpi", foto: "uso-1.jpg", etiqueta: "Nuevo", titulo: "Me hicieron llavero", subtitulo: "4,2 × 6 cm", carpi_alto: 340, degradado: 1010}
+      - {tipo: "texto", etiqueta: "14 de febrero", titulo: "¿Con quién salís mañana?", texto: "Etiquetá a la persona que te aguanta cinco horas de cancha. Y el relato después.", mascota: "contento"}
+      - {tipo: "foto", producto: "llavero-de-carpi", foto: "uso-2.jpg", etiqueta: "Pedilo por DM", titulo: "Uno para cada uno", subtitulo: "Por DM o en el link de la bio", pose: "presenta", carpi_alto: 340, carpi_lado: "izquierda", degradado: 1010, marca: false}

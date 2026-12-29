@@ -266,6 +266,59 @@ tomas:
   - negro
   - azul
   - rojo
+- nombre: combo
+  escena: real
+  params:
+    exposicion: 0.1
+    hdri: limpopo_golf_course
+    hdri_giro: 6
+    fstop: 6
+    pasto:
+    - alto: 4.5
+      ancho: 0.6
+      claro: '#8DBB4C'
+      oscuro: '#34661F'
+      por_cm2: 110
+      silueta: true
+      tam:
+      - 4000
+      - 4000
+      z: -3
+      centro:
+      - -290
+      - 1164
+    - alto: 22
+      ancho: 3
+      baldosa: 300
+      por_cm2: 2.5
+      tam:
+      - 5000
+      - 5000
+      z: -4
+      centro:
+      - -1548
+      - 6210
+    levantar_mm: -60.5
+    encuadre_mm:
+    - 0
+    - 0
+    - 112
+    - 300
+    - 60
+    - 232
+  angulo: 10
+  giro: 14
+  margen: 1.15
+  combos:
+  - nombre: Negro y amarillo
+    cuerpo: negro
+    parte: amarillo
+  - nombre: Azul y blanco
+    cuerpo: azul
+    parte: blanco
+  - nombre: Rojo y blanco
+    cuerpo: rojo
+    parte: blanco
 evaluacion:
   compra: 7
   funcion: 8

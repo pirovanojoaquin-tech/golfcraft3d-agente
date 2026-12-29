@@ -1,0 +1,12 @@
+# 8/2: pelotas de putt con caras planas x3. BORRADOR sin voz: falta OK del dueño y créditos
+producto: pelotas-de-putt-con-caras-planas-x3
+modelo: {piezas: ["../vista-cuerpo", "../vista-acento"], colores: [[blanco, rojo], [amarillo, negro], [azul, blanco]]}
+musica: wallpaper
+tema: grafito
+rincon: fondos/palo-pasto-1.jpg
+escenas:
+  - {escena: pelotas-planas.gancho, pantalla: partida, dice: "Yo le dije *derecho*. El putter *entendió* otra cosa."}
+  - {escena: pelotas-planas.uso, pantalla: entera, aire: 0.75, dice: "Pelotas con los *costados* planos. Le pegás *derecho*, y *rueda*. *Torcido*, y se *cae*."}
+  - {pantalla: entera, aire: 0.9, dice: "La *uno* es la más *ancha*. Y la *tres* no *perdona*."}
+  - {escena: comunes.chiste, pantalla: carpi, dice: "La tres se *acuesta* apenas me ve. Yo también estoy *cansado*.", chapas: [{x: "Durmiendo", chico: "La tres", en: acuesta}, {x: "También", chico: "Yo", en: cansado, or: true}]}
+  - {escena: comunes.cierre, pantalla: partida, dice: "Pedilas por *mensaje*.", titulo: "Pelotas de putt", baja: "Tres niveles", tam: 7.4, giro: 0.1, inclina: 0}

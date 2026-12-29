@@ -247,6 +247,50 @@ tomas:
   acentos:
   - ruta: disenos/pelotas-de-putt-con-caras-planas-x3/vista-acento.stl
     color: blanco
+- nombre: combo
+  escena: real
+  params:
+    exposicion: -0.4
+    hdri: reading_room
+    hdri_color: 0.7
+    hdri_giro: 180
+    madera: laminate_floor_02
+    madera_mm: 1400
+    madera_z: -4.2
+    mesa_centro:
+    - 0
+    - 0
+    mesa_mm:
+    - 4200
+    - 3600
+    ventana: 0.6
+    fstop: 8
+    pasto:
+    - alto: 6
+      ancho: 0.8
+      claro: '#79B455'
+      inclina: 0.6
+      oscuro: '#2F7A2C'
+      por_cm2: 55
+      silueta: true
+      z: -4
+      tam:
+      - 2500
+      - 1500
+      despejar_producto: true
+  angulo: 20
+  giro: 24
+  margen: 1.15
+  combos:
+  - nombre: Blanco y rojo
+    cuerpo: blanco
+    parte: rojo
+  - nombre: Amarillo y negro
+    cuerpo: amarillo
+    parte: negro
+  - nombre: Azul y blanco
+    cuerpo: azul
+    parte: blanco
 evaluacion:
   compra: 8
   funcion: 8

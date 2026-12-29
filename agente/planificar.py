@@ -147,7 +147,8 @@ def render_slide(s, slug_default, dia=None):
     if tipo == "uso":
         # foto en uso a sangre; `carpi:` = lo que dice Carpi en un globo; `pose:` = Carpi de cuerpo entero señalando
         return disenio.slide_uso(foto(slug, s["foto"]), s.get("titulo"), s.get("texto"), s.get("etiqueta"),
-                                 s.get("carpi"), s.get("expresion", "pulgar"), s.get("pose"), s.get("carpi_alto", 560))
+                                 s.get("carpi"), s.get("expresion", "pulgar"), s.get("pose"), s.get("carpi_alto", 560),
+                                 s.get("marca", True))
     if tipo == "info":
         return disenio.slide_info(s["titulo"], s["items"], png_opcional(slug, s.get("png", "detalle.png"))
                                   or png_opcional(slug, "hero.png"))
@@ -190,6 +191,8 @@ def render_slide(s, slug_default, dia=None):
                                    s.get("tono", "verde"))
     if tipo == "cta_producto":
         en_uso = PRODUCTOS / slug / "fotos" / s.get("foto", "en-uso.jpg")
+        if s.get("foco"):   # recorte propio de la foto del cierre
+            disenio.FOCO["valor"] = tuple(s["foco"])
         return disenio.slide_cta_producto(png(slug, s.get("png", "hero.png")), s.get("nombre_corto"), en_ml(slug),
                                           disenio.cargar_foto(en_uso) if en_uso.exists() else None, s.get("estilo"))
     sys.exit(f"Tipo de slide desconocido: {tipo}")
@@ -205,7 +208,8 @@ def render_historia(h):
         pose = h.get("pose", "senala")
         return disenio.historia_foto(foto(h["producto"], h["foto"]), h["titulo"], h.get("subtitulo"), h.get("etiqueta"),
                                      None if pose in (False, "no") else pose, h.get("carpi"),
-                                     int(h.get("carpi_alto", 520)), h.get("carpi_lado", "derecha"))
+                                     int(h.get("carpi_alto", 520)), h.get("carpi_lado", "derecha"),
+                                     int(h.get("degradado", 700)), h.get("marca", True))
     if tipo == "votacion":   # "¿cuál combinación te gusta más?": se responde con la letra
         return disenio.historia_combos(fotos_combos(h["producto"]), h.get("titulo", "¿Cuál te gusta más?"),
                                        h.get("subtitulo", "Respondé con la letra"), tuple(h.get("foco", (0.5, 0.5))),

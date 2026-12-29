@@ -1661,9 +1661,11 @@ def envio_propio():
             costo = cotizar_envio(precio, dims, uid)
         except ErrorML as e:
             costo = str(e)[-120:]
+        fila = next((f for f in estado["productos"][slug].get("calculo") or [] if f["pack"] == n), {})
+        ya = f" | OJO: el precio de hoy YA incluye {plata(fila['envio_sumado'])} de envío" if fila.get("envio_sumado") else ""
         final, com, env = con_envio_sumado(precio, cat, info, n, uid)
         print(f"AVISO {slug} {etiqueta} x{n} {item_id} {cat} | {sh.get('mode')} gratis={sh.get('free_shipping')} | hoy {plata(precio)} "
-              f"| paquete {dims} | envío ML {costo} | con envío sumado {plata(final)} (comisión {plata(com)}, envío {plata(env)})")
+              f"| paquete {dims} | envío ML {costo} | con envío sumado {plata(final)} (comisión {plata(com)}, envío {plata(env)}){ya}")
     for slug, etiqueta, item_id, n, cat, precio in opcionales:
         final, com, env = con_envio_sumado(precio, cat, info_producto(slug), n, uid, siempre=True)
         print(f"OPCIONAL {slug} {etiqueta} {item_id} | hoy {plata(precio)} | con envío gratis incluido {plata(final)} "

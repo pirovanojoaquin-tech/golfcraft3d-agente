@@ -16,5 +16,23 @@
     "desde": "2027-01-08",
     "motivo": "El giro del puntero se entiende mejor en movimiento.",
     "estado": "pendiente de reel con IA"
+  },
+  {
+    "producto": "pelotas-de-putt-con-caras-planas-x3",
+    "desde": "2027-02-06",
+    "motivo": "Hay que ver que rueda o se cae: va con reel animado.",
+    "estado": "borrador animado hecho sin IA (contenido/reels-carpi/2027-02-08.yaml); falta voz con OK del dueño"
+  },
+  {
+    "producto": "pelota-de-conexion-para-el-swing",
+    "desde": "2027-02-08",
+    "motivo": "Se entiende puesta entre los brazos y en movimiento: va con reel animado.",
+    "estado": "borrador animado hecho sin IA (contenido/reels-carpi/2027-02-11.yaml); falta voz con OK del dueño"
+  },
+  {
+    "producto": "recogepelotas-telescopico",
+    "desde": "2027-02-11",
+    "motivo": "Se estira y junta la pelota: se entiende mejor en movimiento.",
+    "estado": "pendiente de reel con IA"
   }
 ]

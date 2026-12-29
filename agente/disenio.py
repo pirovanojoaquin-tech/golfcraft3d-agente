@@ -1089,10 +1089,11 @@ def slide_cta_producto(png, producto=None, en_ml=False, foto=None, estilo=None):
 # Regla: el producto se muestra SIEMPRE en uso (fotos de agente/en_uso.py > tomas), nunca el render solo sobre un
 # fondo liso; y Carpi aparece en la portada y en al menos un slide más de cada carrusel.
 
-def slide_uso(foto, titulo=None, texto=None, etiqueta=None, carpi_dice=None, expresion="pulgar", pose=None, carpi_alto=560):
+def slide_uso(foto, titulo=None, texto=None, etiqueta=None, carpi_dice=None, expresion="pulgar", pose=None, carpi_alto=560,
+              marca=True):
     """Foto en uso a sangre con un título corto abajo. `carpi_dice`: Carpi (busto con `expresion`) abajo a la
     izquierda con un globo de diálogo. `pose`: Carpi de cuerpo entero abajo a la derecha, señalando la foto
-    (`carpi_alto`: achicarlo cuando taparía el producto)."""
+    (`carpi_alto`: achicarlo cuando taparía el producto). `marca`: False saca el logo de arriba si pisa el producto."""
     c = combo("verde")
     im = llenar(foto, POST).convert("RGBA")
     oscuro = tuple(round(v * 0.5) for v in c["fondo"])
@@ -1102,7 +1103,8 @@ def slide_uso(foto, titulo=None, texto=None, etiqueta=None, carpi_dice=None, exp
     else:
         im = _degradado(im, 900 if (titulo or texto) else 1100, oscuro, 230).convert("RGBA")
         im = _degradado(im, 180, (0, 0, 0), 90, "arriba").convert("RGBA")
-    _marca_chica(im, 60, 50, BLANCO)
+    if marca:
+        _marca_chica(im, 60, 50, BLANCO)
     d = ImageDraw.Draw(im)
     if etiqueta:
         _etiqueta(d, (1020 - d.textlength(limpiar(etiqueta).upper(), font=fuente(30, 800)) - 56, 58), etiqueta)
@@ -1214,13 +1216,15 @@ def slide_colores_fotos(items, titulo="Elegí tu color", subtitulo="10 colores d
 # Zonas seguras: Instagram tapa ~250px arriba y ~300px abajo.
 
 def historia_foto(foto, titulo, subtitulo=None, etiqueta=None, carpi_pose="senala", carpi_dice=None,
-                  carpi_alto=520, carpi_lado="derecha"):
+                  carpi_alto=520, carpi_lado="derecha", degradado=700, marca=True):
     """Historia con el producto en uso y Carpi señalándolo (o diciendo algo, con `carpi_dice`).
-    `carpi_alto` y `carpi_lado`: para achicarlo o pasarlo a la izquierda cuando taparía el producto."""
+    `carpi_alto` y `carpi_lado`: para achicarlo o pasarlo a la izquierda cuando taparía el producto.
+    `degradado`: desde qué altura se funde la foto con el color (bajarlo si el producto llega abajo).
+    `marca`: False saca el logo de arriba cuando pisa el producto (el usuario ya figura en el botón)."""
     c = combo("verde")
     im = Image.new("RGBA", HISTORIA, c["fondo"] + (255,))
     im.paste(llenar(foto, (1080, 1250)), (0, 0))
-    im = _degradado(im, 700, c["fondo"], 255).convert("RGBA")
+    im = _degradado(im, degradado, c["fondo"], 255).convert("RGBA")
     im = _adornos(im, 0.5, (0, 1150, 1080, 1920))
     if carpi_dice:
         caja = pegar_carpi(im, "pulgar", 380, 1080 - 360, 1255)
@@ -1231,7 +1235,8 @@ def historia_foto(foto, titulo, subtitulo=None, etiqueta=None, carpi_pose="senal
         x = -40 if izq else 1080 - carpi(carpi_pose, carpi_alto).width + 40
         pegar_carpi(im, carpi_pose, carpi_alto, x, 1240, espejo=not izq)
     d = ImageDraw.Draw(im)
-    _marca_chica(im, 70, 260, BLANCO, 80)
+    if marca:
+        _marca_chica(im, 70, 260, BLANCO, 80)
     if etiqueta:
         _etiqueta(d, (540, 1180), etiqueta, centro=True)
     titulo = _titulo_txt(titulo)
