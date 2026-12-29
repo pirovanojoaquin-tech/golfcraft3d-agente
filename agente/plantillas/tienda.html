@@ -651,6 +651,7 @@ const toast = t => { const el = $("#toast"); el.textContent = t; el.classList.ad
 
 // ---------- precios (nunca debajo del mínimo) ----------
 const cantidadesDe = p => [1, ...(p.packs || MAYOR).map(([c]) => c)];
+const enCant = (p, n) => p.piezas ? `${n} ${n === 1 ? "pack" : "packs"} de ${p.piezas}` : `${n} ${n === 1 ? "unidad" : "unidades"}`;   // los chicos se venden de a varios
 function precioUnidad(p, cant) {
   const pack = p.packs?.findLast(([c]) => cant >= c);   // el llavero de Carpi tiene precio propio por cantidad
   if (pack) return { unidad: pack[1] / pack[0], lista: p.precio_web };
@@ -800,14 +801,14 @@ function actualizarPanel() {
   const { suma, regalos } = regaloDe(p, total), sumado = suma.reduce((t, x) => t + x.precio, 0), final = total + sumado;
   $("#p-total").textContent = plata(final);
   $("#p-antes").textContent = unidad < lista ? plata(lista * estado.cant + sumado) : "";
-  $("#p-unidad").textContent = suma.length ? `Tu pedido: ${suma.length + 1} productos` : estado.cant > 1 ? `${estado.cant} unidades · ${plata(unidad)} c/u` : "Precio por unidad";
+  $("#p-unidad").textContent = suma.length ? `Tu pedido: ${suma.length + 1} productos` : estado.cant > 1 ? `${enCant(p, estado.cant)} · ${plata(unidad)} c/u` : p.piezas ? `Vienen ${p.piezas} · ${plata(unidad / p.piezas)} cada uno` : "Precio por unidad";
   $("#p-color-nombre").textContent = estado.color || "";
   const colores = p.armar ? `Colores → ${[[p.armar.cuerpo, estado.color], ...p.armar.partes.map((x, i) => [x.nombre, estado.partes[i]])].map(([n, c]) => `${n}: ${c}`).join(" · ")}` : `Color: ${estado.color || "a elección"}`;
-  const texto = `¡Hola! Vi en la web de GolfCraft3D el ${p.nombre} y lo quiero pedir 🙂${p.colores.length > 1 ? `\n• ${colores}` : ""}\n• Cantidad: ${estado.cant}\n• Precio: ${plata(total)}${estado.cant > 1 ? ` (${plata(unidad)} c/u)` : ""}`
+  const texto = `¡Hola! Vi en la web de GolfCraft3D el ${p.nombre} y lo quiero pedir 🙂${p.colores.length > 1 ? `\n• ${colores}` : ""}\n• Cantidad: ${p.piezas ? enCant(p, estado.cant) : estado.cant}\n• Precio: ${plata(total)}${estado.cant > 1 ? ` (${plata(unidad)} c/u)` : ""}`
     + suma.map(x => `\n• Sumo: ${x.nombre} (${plata(x.precio)})`).join("") + (suma.length ? `\n• Total: ${plata(final)}` : "")
     + (regalos ? `\n• De regalo: ${regalos === 1 ? "1 llavero" : regalos + " llaveros"} de Carpi 🎁` : "");
   $("#p-wa").href = $("#b-wa").href = wa(texto);
-  $("#b-nombre").textContent = suma.length ? `${suma.length + 1} productos` : estado.cant > 1 ? `${estado.cant} unidades` : p.nombre; $("#b-precio").textContent = plata(final);
+  $("#b-nombre").textContent = suma.length ? `${suma.length + 1} productos` : estado.cant > 1 ? enCant(p, estado.cant) : p.nombre; $("#b-precio").textContent = plata(final);
   $("#p-wa span").textContent = `Pedir por ${POR}`;
 }
 // ---------- llavero de Carpi de regalo (28/12/2026) ----------
@@ -861,7 +862,7 @@ function armarPanel(p) {
   const cants = cantidadesDe(p);
   $("#p-cantidad").innerHTML = cants.map(c => {
     const d = 1 - precioUnidad(p, c).unidad / precioUnidad(p, 1).unidad;   // el descuento de verdad: los de precio mínimo no bajan
-    return `<button type="button" role="radio" aria-checked="${c === estado.cant}" class="${c === estado.cant ? "activo" : ""}" data-cant="${c}">${c === 1 ? "1 unidad" : c + (c === cants.at(-1) ? "+" : "")}${d ? `<small>-${Math.round(d * 100)}%</small>` : ""}</button>`;
+    return `<button type="button" role="radio" aria-checked="${c === estado.cant}" class="${c === estado.cant ? "activo" : ""}" data-cant="${c}">${c === 1 ? enCant(p, 1) : c + (c === cants.at(-1) ? "+" : "")}${d ? `<small>-${Math.round(d * 100)}%</small>` : ""}</button>`;
   }).join("");
   const ml = $("#p-ml"); ml.hidden = !p.ml; if (p.ml) { ml.href = p.ml; ml.textContent = p.precio ? `Comprar en Mercado Libre (${p.pack > 1 ? "pack x" + p.pack + " · " : ""}${p.precio})` : "Comprar en Mercado Libre"; }
   $("#p-ar").hidden = !p.modelo;
@@ -949,7 +950,7 @@ function ir(i, dir = 1) {
     // los tamaños ocultos comparten la ficha del principal
     const conFicha = p.oculto ? (p.variantes || []).map(v => porSlug[v.slug]).find(x => x && !x.oculto) || p : p;
     $("#h-ficha").href = `p/${conFicha.slug}/`;
-    const pills = [p.sello ? "★ " + p.sello : "", "Impreso en 3D", p.colores.length > 1 ? `${p.colores.length} colores` : "", p.medidas.length ? p.medidas.join(" × ") + " mm" : "", p.personalizable ? "Con tu nombre" : "",
+    const pills = [p.sello ? "★ " + p.sello : "", p.piezas ? `Vienen ${p.piezas}` : "", "Impreso en 3D", p.colores.length > 1 ? `${p.colores.length} colores` : "", p.medidas.length ? p.medidas.join(" × ") + " mm" : "", p.personalizable ? "Con tu nombre" : "",
                    p.navideno && NAVIDAD ? "Ideal para regalar" : ""].filter(Boolean).slice(0, 4);
     $("#h-pildoras").innerHTML = pills.map(t => `<span class="pildora">${esc(t)}</span>`).join("");
     const u = precioUnidad(p, 1);

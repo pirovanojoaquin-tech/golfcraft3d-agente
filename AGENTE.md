@@ -645,6 +645,14 @@ pocos gramos. `preparar.py` y `precios.py` lo aplican solos; si uno aparece por 
 dentro de un pack no baja de `precio_minimo_unidad` y cada venta deja al menos la ganancia mínima. Con la inflación, subí
 también este mínimo en la misma proporción.
 
+**Packs de la web (29/12/2026, OK del dueño):** los productos de pocos gramos no valen $10.000 de a uno, así que en la web se venden de a varios
+por ese precio: marcador de bola x5, clip de gorra x5, arreglapiques x3 y 16 tees. Va en `info.yaml > pack_en_la_web` (`unidades`, `nombre`,
+`descripcion`, `incluye`; `piezas` y `medidas` si hacen falta). **Mercado Libre no lo lee:** sigue con `nombre`, `gramos`, `precio` y sus propios
+packs, así que nunca cambies esos tres para armar un pack de la web. La primera foto es `fotos/uso-pack.jpg` y muestra **todas** las piezas: el
+modelo sale de `herramientas/packs/armar.py`, y la toma `uso-pack` va **última** en `tomas` (la primera se copia a `en-uso.jpg`, que usa
+Mercado Libre). `precios.json` lleva el nombre, lo que incluye y cuántas piezas son: la app del Club y las respuestas de Instagram dicen lo mismo.
+Un producto nuevo que por la fórmula quede muy por debajo de $10.000 se propone así desde el estreno.
+
 **Suba del 28/12/2026 (OK del dueño), la que vale hoy:** mínimo **$10.000**, cargo fijo **$5.000** (su tiempo, mano de obra, packaging y suscripciones) y
 `multiplicador: 3.375` (gramo a $135, desgaste de máquinas). Van a mano, porque la fórmula no los cubre: `packs_web` del llavero, `regalo_web`
 (suelto y niveles) y la pelota de conexión (+$1.200 de cordón).

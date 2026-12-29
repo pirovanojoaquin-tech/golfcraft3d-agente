@@ -36,9 +36,12 @@ def datos(html):
     for p in variable(html, "PRODUCTOS"):
         info = yaml.safe_load((RAIZ / "productos" / p["slug"] / "info.yaml").read_text(encoding="utf-8"))
         promo = p.get("promo") or {}
-        nombre = info["nombre"]  # igual que en la hoja Productos de la planilla: con eso calcula las horas
-        filas.append([nombre, p["precio_web"], horas(info.get("tiempo")), promo.get("descuento") or 0, promo.get("hasta") or "",
-                      p.get("ml") or ""])
+        pack = info.get("pack_en_la_web") or {}   # al cliente se le dice el pack; en la planilla se anotan las unidades sueltas
+        n = pack.get("unidades") or 1
+        fila = [p["nombre"] if pack else info["nombre"], p["precio_web"], round(horas(info.get("tiempo")) * n, 2),
+                promo.get("descuento") or 0, promo.get("hasta") or "", p.get("ml") or ""]
+        # el nombre va igual que en la hoja Productos de la planilla: con eso calcula las horas
+        filas.append(fila + [[info["nombre"], n]] if pack else fila)
     return {"min": extra["precio_minimo"], "mayor": sorted([int(k), v] for k, v in extra["mayorista"].items()),
             "p": sorted(filas, key=lambda f: f[0].lower())}
 

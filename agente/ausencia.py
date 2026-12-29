@@ -112,7 +112,7 @@ def catalogo(conf, precios=None):
     for slug, p in precios.items():
         f = RAIZ / "productos" / slug / "info.yaml"
         if f.exists():
-            nombre = yaml.safe_load(f.read_text(encoding="utf-8"))["nombre"]
+            nombre = p.get("nombre") or yaml.safe_load(f.read_text(encoding="utf-8"))["nombre"]   # los packs de la web dicen cuántos vienen
             otros = " ".join((conf.get("otros_nombres") or {}).get(slug, []))
             out[slug] = (nombre, int(p["precio"]), set(palabras(nombre)), set(palabras(otros)))
     return out

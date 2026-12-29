@@ -203,6 +203,14 @@ def productos(salida, previa=False):
         motivo = control_fotos.problema(en_uso) if en_uso.exists() else "no existe"
         if motivo and en_uso.exists():   # sin sello del control: la tarjeta abre con el render de catálogo
             print(f"AVISO {slug}: la web no muestra la foto en uso: {motivo}")
+        # productos chicos que en la web se venden de a varios (29/12/2026): la primera foto muestra todo lo que viene
+        pack = info.get("pack_en_la_web") or {}
+        if pack:
+            foto_pack = info_yaml.parent / "fotos" / "uso-pack.jpg"
+            if mal := control_fotos.problema(foto_pack) if foto_pack.exists() else "no existe":
+                print(f"AVISO {slug}: la web abre sin la foto de todo lo que viene en el pack: {mal}")
+            else:
+                en_uso, motivo = foto_pack, None
         if not motivo:
             foto_cuadrada(en_uso, salida / "img" / slug / "en-uso.webp")
         # las otras tomas en uso (galería de la página del producto), con el mismo control de calidad
@@ -238,7 +246,9 @@ def productos(salida, previa=False):
             medidas = {}
         base = precio_unidad(float(info.get("precio") or 0))
         lista.append({
-            "slug": slug, "nombre": info["nombre"], "descripcion": (info.get("descripcion") or "").strip(),
+            "slug": slug, "nombre": pack.get("nombre") or info["nombre"],
+            "descripcion": (pack.get("descripcion") or info.get("descripcion") or "").strip(),
+            "piezas": pack.get("piezas") or pack.get("unidades"), "incluye": pack.get("incluye"),   # solo los packs de la web
             "categoria": categoria(slug, info),
             "colores": [{"nombre": c, "hex": CONFIG["colores"][c]} for c in colores],
             "armar": partes_color(slug, info, colores),
@@ -250,7 +260,8 @@ def productos(salida, previa=False):
             "problema": (info.get("problema") or "").strip(), "palabra": palabra(slug, info),
             "modelo": modelo, "giro": giro, "giro_color": giro_color, "muestra": muestra, "precio_web": base,
             "autor": credito.linea(info),
-            "medidas": [round(medidas[k]) for k in ("largo", "ancho", "alto") if medidas.get(k)],
+            "medidas": pack["medidas"] if "medidas" in pack else
+                       [round(medidas[k]) for k in ("largo", "ancho", "alto") if medidas.get(k)],
             "navideno": any(k in slug for k in NAVIDENOS),
             "personalizable": "nombre" in slug or "inicial" in slug,
             # variantes (21/12/2026, pedido del dueño): el mismo producto en otro tamaño es UNA publicación con
@@ -561,6 +572,8 @@ def precios_publicos(datos):
         desc = (p.get("promo") or {}).get("descuento")
         final = precio_unidad(base, desc) if desc else base
         r[p["slug"]] = {"precio": final}
+        if p.get("incluye"):   # pack de la web: quien muestre este precio tiene que decir por cuántos es
+            r[p["slug"]].update(nombre=p["nombre"], incluye=p["incluye"], piezas=p["piezas"])
         if final < base:
             r[p["slug"]].update(antes=base, hasta=activa_para(p["slug"])["hasta"])
     return {"version": 1, "actualizado": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "precios": r}

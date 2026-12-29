@@ -222,6 +222,7 @@ class Sitio:
         figuras = []
         for i, f in enumerate(fotos):
             alt = (f"{nombre} en color {colores[0]}" if render and colores else
+                   f"{nombre}: todo lo que viene" if not i and p.get("piezas") else
                    f"{nombre} en uso" if not i else f"{nombre}: otra toma en uso ({i + 1} de {len(fotos)})")
             carga = 'fetchpriority="high"' if not i else 'loading="lazy"'
             figuras.append(f'<figure><img{" class=" + chr(34) + "render" + chr(34) if render else ""} src="{e(f)}" '
@@ -237,6 +238,8 @@ class Sitio:
             promo = p["promo"]
             nota = (f'<small data-vence="{e(vence)}">{e(promo["nombre"])}: -{round(promo["descuento"] * 100)}% '
                     f'hasta el {e(promo["hasta"])}</small>')
+        if p.get("piezas"):
+            nota += f'<small>Vienen {p["piezas"]}: {plata(final / p["piezas"])} cada uno.</small>'
         mayor = sorted((int(k), v) for k, v in (self.extra.get("mayorista") or {}).items())
         if p.get("packs"):   # precio propio por cantidad (llavero de Carpi)
             nota += "<small>" + " · ".join(f"{c} por {plata(t)}" for c, t in p["packs"]) + "</small>"
@@ -302,6 +305,8 @@ class Sitio:
             bloques.append(("El problema", f'<p>{e(p["problema"])}</p>'))
         if ficha.get("que_es"):
             bloques.append(("Qué es", f'<p>{e(ficha["que_es"])}</p>'))
+        if p.get("incluye"):
+            bloques.append(("Qué incluye", f'<p>{e(p["incluye"])}</p>'))
         pasos = ficha.get("como_se_usa")
         if isinstance(pasos, list) and pasos:
             bloques.append(("Cómo se usa", "<ol>" + "".join(f"<li>{e(x)}</li>" for x in pasos) + "</ol>"))

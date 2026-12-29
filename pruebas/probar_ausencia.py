@@ -18,7 +18,10 @@ CONF = dict(A.ajustes(), activo=True)
 A.ajustes = lambda: CONF
 PRECIOS = {s: {"precio": p} for s, p in (("escultura-de-golfista", 12400), ("marcador-de-bola", 10000),
            ("arreglapiques-con-marcador", 10000), ("soporte-de-celular-caddie", 15700), ("llavero-de-carpi", 10100))}
+# los que en la web se venden de a varios: precios.json trae el nombre del pack
+PRECIOS["marcador-de-bola"].update(nombre="Marcador de bola x5", incluye="Cinco marcadores iguales.", piezas=5)
 CAT = A.catalogo(CONF, PRECIOS)
+assert CAT["marcador-de-bola"][0] == "Marcador de bola x5" and CAT["arreglapiques-con-marcador"][0] == "Arreglapiques con marcador"
 A.catalogo = lambda conf, precios=None: CAT
 avisos = []
 A.telegram.enviar = avisos.append

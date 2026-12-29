@@ -4,6 +4,12 @@ descripcion: 'Arreglapiques con marcador de bola que se encastra en el mango. Ar
   que necesitás en el green, en una sola pieza.'
 personalizable: Color a elección (10 colores de PLA)
 precio: 10000
+pack_en_la_web:   # 29/12/2026, OK del dueño: en la web se vende así. No cambia nombre, gramos ni precio de Mercado Libre
+  unidades: 3
+  nombre: Arreglapiques con marcador x3
+  descripcion: Tres arreglapiques, cada uno con su marcador de bola que se encastra en el mango. Arreglás el pique que dejó la bola en el green y tenés el marcador siempre a mano. Uno para la bolsa, otro para el auto y otro para un amigo.
+  incluye: Tres arreglapiques iguales, cada uno con su marcador, en los colores que elijas.
+  medidas: [68, 30, 6]
 gramos: 4.8
 tiempo: 10 min
 colores:
@@ -318,6 +324,27 @@ tomas:
     - 90
     - 12
   modelo: descargas/497253/Divot_Tool_Mk2(3).stl
+- nombre: uso-pack   # las 3 unidades del pack de la web (herramientas/packs/armar.py)
+  escena: real
+  tam: [1080, 1080]   # solo para la web, que es cuadrada
+  modelo: descargas/packs/arreglapiques-con-marcador.stl
+  acentos:
+  - {ruta: descargas/packs/arreglapiques-con-marcador-marcadores.stl, color: blanco}
+  color: rojo
+  angulo: 50
+  giro: -12
+  margen: 0.98
+  params:
+    hdri: limpopo_golf_course
+    hdri_giro: 44
+    exposicion: 0.1
+    pasto:
+    - {tam: [4000, 4000], alto: 4.5, por_cm2: 110, ancho: 0.6, z: -3, oscuro: '#34661F', claro: '#8DBB4C', silueta: true, centro: [250, 1173]}
+    - {tam: [5000, 5000], alto: 22, por_cm2: 2.5, ancho: 3, z: -4, baldosa: 300, centro: [1247, 5673]}
+    props:
+    - {tipo: pelota, pos: [4, 62]}
+    fstop: 9
+    encuadre_mm: [0, 16, 10, 124, 112, 20]
 evaluacion:
   compra: 7
   funcion: 8

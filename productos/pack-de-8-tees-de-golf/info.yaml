@@ -3,6 +3,13 @@ descripcion: Pack de 8 tees de golf de distintas alturas. Para no quedarte nunca
   tee cuando se rompe uno.
 personalizable: Color a elección (10 colores de PLA)
 precio: 10000
+pack_en_la_web:   # 29/12/2026, OK del dueño: en la web se vende así. No cambia nombre, gramos ni precio de Mercado Libre
+  unidades: 2   # dos juegos de 8
+  piezas: 16
+  nombre: Pack de 16 tees de golf
+  descripcion: Dieciséis tees de golf, dos de cada una de las ocho alturas. Para no quedarte nunca sin tee cuando se rompe uno.
+  incluye: Dieciséis tees, dos de cada altura, del color que elijas. El más largo mide 7 cm.
+  medidas: []   # las de la ficha son del juego acostado, no de un tee
 gramos: 12.3
 tiempo: 54 min
 colores:
@@ -274,6 +281,26 @@ tomas:
     - 90
     - 0
     - 0
+- nombre: uso-pack   # los 16 tees del pack de la web (herramientas/packs/armar.py)
+  escena: real
+  tam: [1080, 1080]   # solo para la web, que es cuadrada
+  modelo: descargas/packs/pack-de-8-tees-de-golf.stl
+  color: amarillo
+  angulo: 44
+  giro: -15
+  margen: 0.98
+  params:
+    hdri: limpopo_golf_course
+    hdri_giro: 35
+    exposicion: 0.1
+    pasto:
+    - {tam: [4000, 4000], alto: 4.5, por_cm2: 110, ancho: 0.6, z: -3, oscuro: '#34661F', claro: '#8DBB4C', silueta: true, centro: [311, 1159]}
+    - {tam: [5000, 5000], alto: 22, por_cm2: 2.5, ancho: 3, z: -4, baldosa: 300, centro: [1517, 5659]}
+    props: []
+    pelotas:
+    - [84, 106]
+    fstop: 8
+    encuadre_mm: [0, 14, 10, 166, 176, 20]
 evaluacion:
   compra: 5
   funcion: 6

@@ -166,8 +166,11 @@ def armar(hoy=None):
                                 "pack_entrada": (v.get("entrada") or {}).get("pack")}
     lista = []
     for slug, d in prods.items():
-        lista.append({"slug": slug, "nombre": d.get("nombre") or slug, "precio": d.get("precio"),
-                      "gramos": d.get("gramos"), "tiempo": d.get("tiempo"), "origen": d.get("origen"),
+        pack = d.get("pack_en_la_web") or {}   # el precio de la web es por el pack: los gramos también
+        n = pack.get("unidades") or 1
+        lista.append({"slug": slug, "nombre": pack.get("nombre") or d.get("nombre") or slug, "precio": d.get("precio"),
+                      "gramos": round((d.get("gramos") or 0) * n, 1) or None,
+                      "tiempo": f"{d.get('tiempo')} × {n}" if pack else d.get("tiempo"), "origen": d.get("origen"),
                       "ml": precios_ml.get(slug)})
     hist = _json("contenido/precios.json", {"historial": []})
     doc_precios = {"produccion": cfg.get("produccion", {}), "mercadolibre": {k: v for k, v in (cfg.get("mercadolibre")

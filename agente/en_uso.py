@@ -244,6 +244,9 @@ def generar_tomas(slug, muestras=24, solo=None, prueba=None, revisar=False):
     for k, toma in enumerate(tomas):
         if solo and toma["nombre"] != solo:
             continue
+        if toma.get("modelo") and not (RAIZ / toma["modelo"]).exists():   # ej: herramientas/packs/armar.py, que arma en descargas/
+            print(f"AVISO {slug} {toma['nombre']}: salteada, falta {toma['modelo']}", file=sys.stderr)
+            continue
         info_toma = info
         if toma.get("con_extras"):   # piezas `foto: true` unidas al producto: control de choques con trimesh
             if info_extras is None:

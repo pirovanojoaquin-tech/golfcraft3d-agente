@@ -3,6 +3,11 @@ descripcion: Clip que se engancha en la visera de la gorra y te deja el tee siem
   a mano. Liviano y discreto.
 personalizable: Color a elección (10 colores de PLA)
 precio: 10000
+pack_en_la_web:   # 29/12/2026, OK del dueño: en la web se vende así. No cambia nombre, gramos ni precio de Mercado Libre
+  unidades: 5
+  nombre: Clip de gorra para tee x5
+  descripcion: Cinco clips que se enganchan en la visera de la gorra y te dejan el tee siempre a mano. Uno para cada gorra, o para repartir con tu grupo.
+  incluye: Cinco clips iguales, del color que elijas. La gorra y los tees no vienen.
 gramos: 2.8
 tiempo: 8 min
 colores:
@@ -262,6 +267,27 @@ tomas:
     - 56
     - 56
     - 22
+- nombre: uso-pack   # las 5 unidades del pack de la web (herramientas/packs/armar.py)
+  escena: real
+  tam: [1080, 1080]   # solo para la web, que es cuadrada
+  modelo: descargas/packs/clip-de-gorra-para-tee.stl
+  color: azul
+  angulo: 44
+  giro: -30
+  margen: 0.98
+  params:
+    mesa_mm: [2600, 1800]
+    mesa_centro: [0, -100]
+    ventana: 0.4
+    hdri: photo_studio_loft_hall
+    hdri_color: 0.5
+    exposicion: -0.7
+    madera: oak_veneer_01
+    madera_mm: 1500
+    props:
+    - {tipo: pelota, pos: [8, 52]}
+    fstop: 9
+    encuadre_mm: [0, 10, 10, 104, 104, 20]
 evaluacion:
   compra: 6
   funcion: 6

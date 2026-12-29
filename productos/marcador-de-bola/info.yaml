@@ -2,6 +2,11 @@ nombre: Marcador de bola
 descripcion: Marcador de bola liviano para el green, con flecha calada de alineación.
 personalizable: Color a elección (10 colores de PLA)
 precio: 10000
+pack_en_la_web:   # 29/12/2026, OK del dueño: en la web se vende así. No cambia nombre, gramos ni precio de Mercado Libre
+  unidades: 5
+  nombre: Marcador de bola x5
+  descripcion: Cinco marcadores de bola livianos para el green, con flecha calada de alineación. Si perdés uno, te quedan cuatro.
+  incluye: Cinco marcadores iguales, del color que elijas.
 gramos: 0.3
 tiempo: 1 min
 colores:
@@ -278,6 +283,27 @@ tomas:
     - -90
     - 0
     - 0
+- nombre: uso-pack   # las 5 unidades del pack de la web (herramientas/packs/armar.py)
+  escena: real
+  tam: [1080, 1080]   # solo para la web, que es cuadrada
+  modelo: descargas/packs/marcador-de-bola.stl
+  color: rojo
+  angulo: 38
+  giro: -20
+  margen: 0.98
+  params:
+    hdri: limpopo_golf_course
+    hdri_giro: 40
+    exposicion: 0.1
+    pasto:
+    - {tam: [4000, 4000], alto: 4.5, por_cm2: 110, ancho: 0.6, z: -3, oscuro: '#34661F', claro: '#8DBB4C', silueta: true, centro: [410, 1128]}
+    - {tam: [5000, 5000], alto: 22, por_cm2: 2.5, ancho: 3, z: -4, baldosa: 300, centro: [2048, 5628]}
+    props: []
+    pelotas:
+    - [6, 40]
+    fstop: 11
+    levantar_mm: -6.15
+    encuadre_mm: [0, 12, 10, 74, 76, 24]
 evaluacion:
   compra: 5
   funcion: 6
