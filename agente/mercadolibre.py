@@ -1623,12 +1623,16 @@ def diagnostico():
 
 
 def envios():
-    """Solo lectura: qué avisos a la venta no tienen Mercado Envíos (al comprador le sale "coordinar con el vendedor")."""
+    """Solo lectura: qué avisos a la venta no tienen Mercado Envíos (al comprador le sale "coordinar con el vendedor"),
+    y si el precio publicado es el calculado."""
     con = 0
     for slug, p in cargar()["productos"].items():
         for item_id in [i for i in (p.get("item_id"), (p.get("entrada") or {}).get("item_id")) if i]:
             it = api("GET", f"/items/{item_id}")
             sh = it.get("shipping") or {}
+            n = p["pack"] if item_id == p.get("item_id") else p["entrada"]["pack"]
+            fila = next((f["precio"] for f in p.get("calculo") or [] if f["pack"] == n), None)
+            print(f"  {slug} x{n} ${it.get('price')} {'ok' if it.get('price') == fila else f'PRECIO DISTINTO, esperado {fila}'}")
             if sh.get("mode") == "me2":
                 con += 1
                 continue
