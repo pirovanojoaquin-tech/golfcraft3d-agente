@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 73,
+  "siguiente": 74,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -4237,6 +4237,63 @@
       "item_id": "MLA2449874697",
       "link": "http://articulo.mercadolibre.com.ar/MLA-2449874697-lapicero-escritorio-bolsa-de-golf-portalapices-regalo-golf-_JM",
       "status_ml": "active"
+    },
+    "maceta-pelota-de-golf": {
+      "codigo": 73,
+      "estado": "propuesto",
+      "pack": 1,
+      "categoria": "MLA11034",
+      "categoria_nombre": "Jardin y Aire Libre > Decoración de Exterior > Macetas y Maceteros > Macetas",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 51700,
+          "comision": 7238,
+          "envio": 8290,
+          "envio_sumado": 9700,
+          "filamento": 4009,
+          "ganancia": 32163
+        },
+        {
+          "pack": 2,
+          "precio": 94000,
+          "comision": 13160,
+          "envio": 8590,
+          "envio_sumado": 10000,
+          "filamento": 8017,
+          "ganancia": 64233
+        },
+        {
+          "pack": 3,
+          "precio": 130000,
+          "comision": 18200,
+          "envio": 8790,
+          "envio_sumado": 10300,
+          "filamento": 12026,
+          "ganancia": 90984
+        },
+        {
+          "pack": 5,
+          "precio": 200200,
+          "comision": 28028,
+          "envio": 9590,
+          "envio_sumado": 11200,
+          "filamento": 20043,
+          "ganancia": 142539
+        },
+        {
+          "pack": 10,
+          "precio": 372300,
+          "comision": 52122,
+          "envio": 13090,
+          "envio_sumado": 15300,
+          "filamento": 40086,
+          "ganancia": 267002
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2026-12-29"
     }
   },
   "avisados": {
