@@ -17,6 +17,9 @@ async function sueltas(p, e, colores) {
 /* caída de costado: primero cabecea y después se acuesta, con un rebotito */
 const vuelca = (t, t0) => { const u = t - t0; if (u < 0) return 0; const k = lim(u / 0.42); return (Math.PI / 2) * (k < 1 ? k * k * k : 1 - Math.abs(Math.sin((u - 0.42) * 15)) * Math.exp(-(u - 0.42) * 9) * 0.22); };
 
+/* el putter entra deslizando desde el lado de la cámara, no desde arriba: con la cámara alta, al bajar cruzaba por delante de las pelotas */
+const entra = (p, t, t0, antes, e) => { const k = 1 - suave((t - t0 + antes) / 0.28); if (p.visible && k > 0) { const c = p.children[0].position; c.y += k * (0.6 - 600 * e); c.z += k * 7; } };
+
 /* "yo le dije derecho": la línea va al hoyo, la pelota se va para el otro lado y se cae del borde */
 export async function gancho(g, ln) {
   await piso(g, "pasto", { ancho: 7.4, largo: 11.4 }); const r = 0.42, e = r / RADIO, I = 3.9, Z = -3.7, b = COSAS.bandera(g, "", 0xc9211e), td = dice(ln, "derecho"), tP = td + 0.35, te = dice(ln, "entendio"), BX = -3.7, tB = tP + 1.05; b.position.z = Z; b.scale.setScalar(0.85);
@@ -40,7 +43,7 @@ export async function uso(g, ln) {
     pinta: (t) => { const u = t < a - 0.12, pasa = t >= tD;
       P[0].visible = u && t > tp - 0.35; if (P[0].visible) { const k = lim((t - tp + 0.32) / 0.37), al = (1 - k * k) * 7; if (!pasa) P[0].pose(X1, I - 0.6, { alto: al, yaw: 0 }); else { const q = sale1(t); P[0].pose(X1, q.p.z, { gira: q.gira }); } }
       q2.visible = u && t > tD + 0.35; if (q2.visible) { const k = suave((t - tD - 0.35) / 0.35), w = Math.max(0, t - tT), f = tQ + 0.1 - tT, s = v2 * (w < f ? w : f + (1 - Math.exp(-(w - f) * 5)) / 5), an = vuelca(t, tQ - 0.02); q2.pose(X2 - Math.sin(TOR) * s, I - 0.6 - Math.cos(TOR) * s, { alto: (1 - k) * 6, yaw: TOR * suave(w / 0.2), gira: s / r, a: an, s: 1 }); }
-      if (u) { p1.pinta(t, tD, X1, I - 0.6, { amp: 60, antes: 0.6, dura: 0.55 }); p2.pinta(t, tT, X2, I - 0.6, { amp: 60, antes: 0.5, dura: 0.55 }); } else p1.visible = p2.visible = false;
+      if (u) { p1.pinta(t, tD, X1, I - 0.6, { amp: 60, antes: 0.6, dura: 0.55 }); p2.pinta(t, tT, X2, I - 0.6, { amp: 60, antes: 0.5, dura: 0.55 }); entra(p2, t, tT, 0.5, e); } else p1.visible = p2.visible = false;
       D.forEach((d, i) => { d.visible = !u; const k = lim((t - a + 0.2 - i * 0.08) / 0.3), y = 0.5 * (1 - (i === 2 ? suave((t - t3) / 0.35) : 0)); let s = 0, an = 0; if (i === 2 && t > tG) { const w = t - tG; s = w < 0.33 ? w * 4 : 1.32 + (1 - Math.exp(-(w - 0.33) * 5)) * 0.7; an = vuelca(t, tG + 0.33); } d.pose(L[i], 0.4 - s, { alto: (1 - k * k) * 6, yaw: -y, gira: s / r, a: an, s: 1 }); });
       if (!u) p3.pinta(t, tG, L[2], 0.4, { amp: 60, antes: 0.5, dura: 0.6 }); else p3.visible = false;
       const G = g.position.x; junto(eC, V(G + X1 + 0.6, r * 2, I - 0.6), -120, -110, vive(t, tc, tD + 0.1)); junto(e1, V(G + X1, r * 2, -1.5), -140, -110, vive(t, tr, tT + 0.1)); junto(e2, V(G + 0.6, 0.9, 0.6), 150, -170, vive(t, tQ + 0.35, a - 0.14), 3);
