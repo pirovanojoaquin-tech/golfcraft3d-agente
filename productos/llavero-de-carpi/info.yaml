@@ -3,7 +3,7 @@ descripcion: 'Carpi, el carpincho golfista de GolfCraft3D, con su gorra verde y 
   logo de la marca. Mide 4,2 × 6 cm y viene con mosquetón y argolla de metal: se engancha
   en la bolsa o en las llaves. Diseño propio.'
 personalizable: 'Viene en los colores de Carpi: marrón, verde, negro y blanco.'
-precio: 7000
+precio: 10100
 gramos: 20
 tiempo: 22 min
 colores:
@@ -172,14 +172,14 @@ tomas:
       color: '#1C1C1C'
       diam: 8
 packs_web:
-  2: 11100
-  4: 20700
-  10: 49500
+  2: 15200
+  4: 25400
+  10: 56000
 en_web: true
 fotos_aprobadas: '2026-12-28'
 costo_extra: 'Mosquetón con argolla: $2.400 cada uno (dato del dueño, 28/12/2026).
   Con 20 g de PLA, cada llavero cuesta unos $3.080. Los packs salen de la fórmula:
-  gramos x $120 + $1.500 + $2.400 por llavero. Al cambiar el precio del PLA, recalcular
+  gramos x $135 + $5.000 + $2.400 por llavero. Al cambiar el precio del PLA, recalcular
   packs_web a mano.'
 medidas_mm:
   largo: 42

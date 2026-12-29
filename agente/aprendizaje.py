@@ -65,7 +65,7 @@ AJUSTABLES = {"post": {"plantilla", "fondo", "titulo", "colores"},
               "reel": {"transicion", "movimiento", "textos", "ritmo", "musica"},
               "historia": set()}
 # El horario no va como peso: se cambia solo con una conclusión firme (horarios_aprendidos).
-REGLAS_DEL_DUENO = ["precio mínimo $5.000 y fórmula de precios", "Carpi en todas las portadas y ≥1 de cada 3 reels",
+REGLAS_DEL_DUENO = ["precio mínimo $10.000 y fórmula de precios", "Carpi en todas las portadas y ≥1 de cada 3 reels",
                     "identidad visual (logo, verde #016040, crema, tipografías)", "licencias", "foco en golf",
                     "publicidad paga (la decide el dueño)"]
 NOMBRE_DIM = {"plantilla": "la plantilla", "colores": "los colores", "fondo": "el fondo", "titulo": "la tipografía del título",

@@ -119,12 +119,12 @@ instagram:
 
 # Producción
 produccion:
-  precio_kg_filamento: 40000   # ARS · referencia para calcular precios (gramos x esto x 3); la indexa precios.py
+  precio_kg_filamento: 40000   # ARS · referencia para calcular precios (gramos x esto x multiplicador); la indexa precios.py
   costo_kg_filamento: 34000    # ARS · lo que realmente le sale el PLA al dueño (17/12/2026); se usa para la ganancia
-  multiplicador: 3             # precio final = costo de filamento x 3 + cargo_fijo (mínimo precio_minimo)
+  multiplicador: 3.375         # 28/12/2026, suba general del dueño (antes 3): el gramo queda en $135; cubre desgaste de máquinas
   redondeo: 100                # se redondea hacia arriba a la centena
-  precio_minimo: 7000          # 19/12/2026, pedido del dueño (antes 5000): ningún producto vale menos que esto en IG y la web
-  cargo_fijo: 1500             # 19/12/2026, pedido del dueño: se suma a cada producto (packaging, luz, tiempo); sube más a los que dejaban poca plata
+  precio_minimo: 10000         # 28/12/2026, suba general del dueño (antes 7000): ningún producto vale menos que esto en IG y la web
+  cargo_fijo: 5000             # 28/12/2026, suba general del dueño (antes 1500): mano de obra, tiempo, packaging y suscripciones, por producto
   impresoras: ["Bambu Lab P2S (con AMS)", "Bambu Lab A2L"]
   material: PLA
 
@@ -132,9 +132,9 @@ produccion:
 # No vale en Mercado Libre. Pasada la fecha `vence` la web lo saca sola; para seguir, correr la fecha.
 regalo_web:
   producto: llavero-de-carpi
-  suelto: 6300                 # sumado a otro pedido: 20 g x $40 x 3 + $1.500 + $2.400 de herraje
+  suelto: 9100                 # sumado a otro pedido: 10 % menos que solo ($10.100)
   vence: "2027-01-31"
-  niveles: [[14000, 1], [35000, 2]]   # desde este total en productos (sin envío ni llaveros), cuántos van de regalo
+  niveles: [[20000, 1], [50000, 2]]   # desde este total en productos (sin envío ni llaveros), cuántos van de regalo
   sugeridos:                   # segundo producto que se ofrece para llegar al regalo, según qué está mirando
     entrenamiento: [conos-de-distancia-para-putt-x5, marcador-de-linea-para-pelota, arco-de-putting]
     accesorio: [marcador-de-linea-para-pelota, arreglapiques-con-marcador, etiqueta-de-bolsa-con-tu-nombre]
