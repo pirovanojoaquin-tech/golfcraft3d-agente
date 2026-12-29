@@ -1,9 +1,9 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-28 18:36",
+   "actualizado": "2026-12-28 21:28",
    "hoy": "2026-12-28",
-   "commit": "19ac288",
+   "commit": "8f40518",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
@@ -187,9 +187,7 @@
      "nombre": null,
      "estado": "publicado",
      "mascota": null
-    }
-   ],
-   "proximos": [
+    },
     {
      "id": "2026-12-28-reel",
      "fecha": "2026-12-28",
@@ -197,7 +195,7 @@
      "tipo": "REEL",
      "producto": "lapicero-bolsa-de-golf-clasica",
      "nombre": "Lapicero bolsa de golf clásica",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": "carpi"
     },
     {
@@ -207,9 +205,11 @@
      "tipo": "STORY",
      "producto": "lapicero-bolsa-de-golf-clasica",
      "nombre": "Lapicero bolsa de golf clásica",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
-    },
+    }
+   ],
+   "proximos": [
     {
      "id": "2026-12-29-historia-1",
      "fecha": "2026-12-29",
@@ -563,6 +563,11 @@
    ],
    "novedades": [
     {
+     "fecha": "2026-12-28 21:28",
+     "tipo": "precios",
+     "texto": "Precios actualizados. Por qué: suba pedida por el dueño: mínimo $10.000 y $5.000 fijos por producto (packaging, luz, tiempo).\nInstagram y web: 87 productos; Mercado Libre: 73 avisos (6 no los aceptó ML).\n• Adaptador de varilla para el grip: $7.000 → $10.000\n• Anillo de precisión para el putt: $7.000 → $10.000\n• Anotador de golpes de 9 hoyos: $7.400 → $11.700\n• Árbol de Navidad de pelotas de golf: $31.700 → $38.900\n• Arco de putting: $7.000 → $10.000\n• Arreglapiques 3 en 1 con contador y marcador: $7.000 → $10.000\n• … y 81 más"
+    },
+    {
      "fecha": "2026-12-28 18:34",
      "tipo": "promo",
      "texto": "Arranca Mejor precio por mayor en Hoyo de putt con aro para alfombra: 10% llevando 2 o más y 15% llevando 4 o más. Por qué: ya se vende: probamos subir el ticket con precio por cantidad. Termina el 03/01. En ML y en la web (precio tachado y cinta promo)."
@@ -706,11 +711,6 @@
      "fecha": "2026-12-27 12:57",
      "tipo": "ml",
      "texto": "Fotos nuevas en Mercado Libre: Tee calado para alfombra y simulador x3 (tomas en uso corregidas)"
-    },
-    {
-     "fecha": "2026-12-27 12:50",
-     "tipo": "ml",
-     "texto": "Fotos nuevas en Mercado Libre: Portatees colgante para la bolsa (tomas en uso corregidas)"
     }
    ],
    "fallas": [
@@ -775,40 +775,6 @@
     "url": "/_blob/6863a74cd3ad2fee6dd8d5de3377deb4"
    },
    "proximos": [
-    {
-     "id": "2026-12-28-reel",
-     "fecha": "2026-12-28",
-     "hora": "19:00",
-     "tipo": "REEL",
-     "producto": "lapicero-bolsa-de-golf-clasica",
-     "nombre": "Lapicero bolsa de golf clásica",
-     "estado": "pendiente",
-     "mascota": "carpi",
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-28/reel.mp4",
-       "url": "/_blob/ae933c4bedc704339e0bca272bd063fb"
-      }
-     ],
-     "caption": "¿Tu escritorio es un caos de biromes? 🏌️\n\nEn la oficina las biromes desaparecen. Por eso tengo el lapicero bolsa de golf: cuatro compartimentos, como los separadores de una bolsa de verdad. Cada lápiz en su lugar, como cada palo. El swing se hace con calma.\n\nLapicero bolsa de golf clásica · Diseño original de BUZZ3D, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
-    },
-    {
-     "id": "2026-12-28-historia-3",
-     "fecha": "2026-12-28",
-     "hora": "20:30",
-     "tipo": "STORY",
-     "producto": "lapicero-bolsa-de-golf-clasica",
-     "nombre": "Lapicero bolsa de golf clásica",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-28/historia-3.jpg",
-       "url": "/_blob/017d909425e0488db571407c0aef17b6"
-      }
-     ],
-     "caption": ""
-    },
     {
      "id": "2026-12-29-historia-1",
      "fecha": "2026-12-29",
@@ -1377,6 +1343,40 @@
       {
        "ruta": "contenido/media/2027-01-03/historia-2.jpg",
        "url": "/_blob/117fe2ec4871c60707b70b4f19954dda"
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "id": "2027-01-03-reel",
+     "fecha": "2027-01-03",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": "lapicero-bolsa-de-golf-compacta",
+     "nombre": "Lapicero bolsa de golf compacta",
+     "estado": "pendiente",
+     "mascota": "carpi",
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-03/reel.mp4",
+       "url": "/_blob/e71ab3d305fba0aa43921073d04a79d8"
+      }
+     ],
+     "caption": "Un regalo chico para el golfista 🏌️\n\n¿Buscás un regalo chiquito para un golfista? Este lapicero es una bolsa de golf en miniatura: las biromes quedan paradas, como los palos. Entra en cualquier escritorio.\n\nLapicero bolsa de golf compacta · Diseño original de BourneToPrint3D, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
+    },
+    {
+     "id": "2027-01-03-historia-3",
+     "fecha": "2027-01-03",
+     "hora": "20:30",
+     "tipo": "STORY",
+     "producto": "lapicero-bolsa-de-golf-compacta",
+     "nombre": "Lapicero bolsa de golf compacta",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-03/historia-3.jpg",
+       "url": "/_blob/ca598b1b713096bf711426e7facb831a"
       }
      ],
      "caption": ""
@@ -2227,10 +2227,10 @@
    "produccion": {
     "precio_kg_filamento": 40000,
     "costo_kg_filamento": 34000,
-    "multiplicador": 3,
+    "multiplicador": 3.375,
     "redondeo": 100,
-    "precio_minimo": 7000,
-    "cargo_fijo": 1500,
+    "precio_minimo": 10000,
+    "cargo_fijo": 5000,
     "impresoras": [
      "Bambu Lab P2S (con AMS)",
      "Bambu Lab A2L"
@@ -2248,7 +2248,7 @@
     {
      "slug": "adaptador-de-varilla-para-el-grip",
      "nombre": "Adaptador de varilla para el grip",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 7.6,
      "tiempo": "18 min",
      "origen": "printables",
@@ -2257,27 +2257,27 @@
     {
      "slug": "anillo-de-precision-para-el-putt",
      "nombre": "Anillo de precisión para el putt",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 30.5,
      "tiempo": "53 min",
      "origen": "makerworld",
      "ml": {
       "pack": 2,
-      "precio": 20200,
-      "entrada": 10100,
+      "precio": 28900,
+      "entrada": 14500,
       "pack_entrada": 1
      }
     },
     {
      "slug": "anotador-de-golpes-9-hoyos",
      "nombre": "Anotador de golpes de 9 hoyos",
-     "precio": 7400,
+     "precio": 11700,
      "gramos": 49.1,
      "tiempo": "2 h 07 min",
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 14800,
+      "precio": 23400,
       "entrada": null,
       "pack_entrada": null
      }
@@ -2285,13 +2285,13 @@
     {
      "slug": "arco-de-putting",
      "nombre": "Arco de putting",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 16.1,
      "tiempo": "42 min",
      "origen": "propio",
      "ml": {
       "pack": 5,
-      "precio": 25200,
+      "precio": 32900,
       "entrada": null,
       "pack_entrada": null
      }
@@ -2299,7 +2299,7 @@
     {
      "slug": "arreglapiques-3-en-1",
      "nombre": "Arreglapiques 3 en 1 con contador y marcador",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 14.1,
      "tiempo": "36 min",
      "origen": "propio",
@@ -2308,27 +2308,27 @@
     {
      "slug": "arreglapiques-con-marcador",
      "nombre": "Arreglapiques con marcador",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 4.8,
      "tiempo": "10 min",
      "origen": "makerworld",
      "ml": {
       "pack": 10,
-      "precio": 21500,
-      "entrada": 7300,
+      "precio": 30800,
+      "entrada": 10500,
       "pack_entrada": 3
      }
     },
     {
      "slug": "bandera-de-golf-para-el-jardin",
      "nombre": "Bandera de golf para el jardín",
-     "precio": 17400,
+     "precio": 22900,
      "gramos": 131.9,
      "tiempo": "4 h 20 min",
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 34800,
+      "precio": 45800,
       "entrada": null,
       "pack_entrada": null
      }
@@ -2336,13 +2336,13 @@
     {
      "slug": "base-de-tee-para-pasto-sintetico-x3",
      "nombre": "Base de tee para pasto sintético x3",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 30.3,
      "tiempo": "1 h 22 min",
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 14000,
+      "precio": 20000,
       "entrada": null,
       "pack_entrada": null
      }
@@ -2350,7 +2350,7 @@
     {
      "slug": "caja-de-regalo-para-3-pelotas-de-golf",
      "nombre": "Caja de regalo para 3 pelotas de golf",
-     "precio": 15400,
+     "precio": 20600,
      "gramos": 115.1,
      "tiempo": "2 h 55 min",
      "origen": "propio",
@@ -2359,13 +2359,13 @@
     {
      "slug": "cartel-golf",
      "nombre": "Cartel GOLF para el escritorio o la pared",
-     "precio": 9400,
+     "precio": 13800,
      "gramos": 65.1,
      "tiempo": "1 h 58 min",
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 18800,
+      "precio": 27600,
       "entrada": null,
       "pack_entrada": null
      }
@@ -2373,7 +2373,7 @@
     {
      "slug": "carteles-de-torneo-x2",
      "nombre": "Carteles de torneo Long Drive y Best Approach (x2)",
-     "precio": 16400,
+     "precio": 21800,
      "gramos": 124.1,
      "tiempo": "12 h 20 min",
      "origen": "propio",
@@ -2382,13 +2382,13 @@
     {
      "slug": "cesto-pelota-de-golf",
      "nombre": "Cesto pelota de golf",
-     "precio": 16400,
+     "precio": 21800,
      "gramos": 124.0,
      "tiempo": "6 h 18 min",
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 32800,
+      "precio": 32900,
       "entrada": null,
       "pack_entrada": null
      }
@@ -2396,13 +2396,13 @@
     {
      "slug": "cesto-pelota-de-golf-grande",
      "nombre": "Cesto pelota de golf grande",
-     "precio": 55200,
+     "precio": 65400,
      "gramos": 447.4,
      "tiempo": "16 h 33 min",
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 121500,
+      "precio": 141900,
       "entrada": null,
       "pack_entrada": null
      }
@@ -2410,27 +2410,27 @@
     {
      "slug": "clip-de-gorra-para-tee",
      "nombre": "Clip de gorra para tee",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 2.8,
      "tiempo": "8 min",
      "origen": null,
      "ml": {
       "pack": 10,
-      "precio": 18000,
-      "entrada": 9600,
+      "precio": 25800,
+      "entrada": 13800,
       "pack_entrada": 5
      }
     },
     {
      "slug": "conos-de-distancia-para-putt-x5",
      "nombre": "Conos de distancia para putt (x5)",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 25.7,
      "tiempo": "57 min",
      "origen": "propio",
      "ml": {
       "pack": 2,
-      "precio": 17400,
+      "precio": 24900,
       "entrada": null,
       "pack_entrada": null
      }
@@ -2438,13 +2438,13 @@
     {
      "slug": "contador-de-golpes-de-bolsillo",
      "nombre": "Contador de golpes de bolsillo",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 17.9,
      "tiempo": "0 h 45 min",
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 14000,
+      "precio": 20000,
       "entrada": null,
       "pack_entrada": null
      }
@@ -2452,7 +2452,7 @@
     {
      "slug": "cuenco-green",
      "nombre": "Cuenco green para pelotas y llaves",
-     "precio": 15300,
+     "precio": 20500,
      "gramos": 114.7,
      "tiempo": "3 h 43 min",
      "origen": "tercero_con_permiso",
@@ -2461,13 +2461,13 @@
     {
      "slug": "capsula-roscada-para-tees",
      "nombre": "Cápsula roscada para tees y marcadores",
-     "precio": 12600,
+     "precio": 17500,
      "gramos": 92.5,
      "tiempo": "4 h 09 min",
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 25200,
+      "precio": 32900,
       "entrada": null,
       "pack_entrada": null
      }
@@ -2475,13 +2475,13 @@
     {
      "slug": "devolucion-de-bola-para-el-putt",
      "nombre": "Devolución de bola para el putt",
-     "precio": 32500,
+     "precio": 39900,
      "gramos": 258.2,
      "tiempo": "8 h 07 min",
      "origen": "printables",
      "ml": {
       "pack": 1,
-      "precio": 75300,
+      "precio": 90100,
       "entrada": null,
       "pack_entrada": null
      }
@@ -2489,13 +2489,13 @@
     {
      "slug": "dispensador-de-pelotas-para-practicar-putt",
      "nombre": "Dispensador de pelotas para practicar putt",
-     "precio": 15000,
+     "precio": 20200,
      "gramos": 112.1,
      "tiempo": "3 h 19 min",
      "origen": "propio",
      "ml": {
       "pack": 1,
-      "precio": 30000,
+      "precio": 32900,
       "entrada": null,
       "pack_entrada": null
      }
@@ -2503,13 +2503,13 @@
     {
      "slug": "entrenador-de-alineacion-zwing",
      "nombre": "Entrenador de alineación para el swing",
-     "precio": 42100,
+     "precio": 50700,
      "gramos": 338.2,
      "tiempo": "10 h 24 min",
      "origen": null,
      "ml": {
       "pack": 1,
-      "precio": 84200,
+      "precio": 101400,
       "entrada": null,
       "pack_entrada": null
      }
@@ -2517,7 +2517,7 @@
     {
      "slug": "entrenador-de-linea-de-putt",
      "nombre": "Entrenador de línea de putt con 3 niveles",
-     "precio": 7200,
+     "precio": 11400,
      "gramos": 47.4,
      "tiempo": "1 h 35 min",
      "origen": "propio",
@@ -2526,177 +2526,10 @@
     {
      "slug": "entrenador-de-presion-para-el-putt",
      "nombre": "Entrenador de presión para el putt",
-     "precio": 9600,
+     "precio": 14100,
      "gramos": 67.4,
      "tiempo": "2 h 10 min",
      "origen": "propio",
-     "ml": {
-      "pack": 1,
-      "precio": 19200,
-      "entrada": null,
-      "pack_entrada": null
-     }
-    },
-    {
-     "slug": "escultura-de-golfista",
-     "nombre": "Escultura de golfista low poly",
-     "precio": 8100,
-     "gramos": 54.4,
-     "tiempo": "2 h 28 min",
-     "origen": "tercero_con_permiso",
-     "ml": {
-      "pack": 1,
-      "precio": 16200,
-      "entrada": null,
-      "pack_entrada": null
-     }
-    },
-    {
-     "slug": "estuche-de-cartas-con-cierre",
-     "nombre": "Estuche para cartas con cierre",
-     "precio": 14800,
-     "gramos": 110.2,
-     "tiempo": "3 h 06 min",
-     "origen": "tercero_con_permiso",
-     "ml": null
-    },
-    {
-     "slug": "etiqueta-de-bolsa-con-tu-nombre",
-     "nombre": "Etiqueta de bolsa con tu nombre",
-     "precio": 7000,
-     "gramos": 15.1,
-     "tiempo": "30 min",
-     "origen": "propio",
-     "ml": {
-      "pack": 5,
-      "precio": 24000,
-      "entrada": 10700,
-      "pack_entrada": 2
-     }
-    },
-    {
-     "slug": "exhibidor-hoyo-en-uno-con-tu-nombre",
-     "nombre": "Exhibidor \"Hoyo en uno\" con tu nombre",
-     "precio": 8700,
-     "gramos": 59.4,
-     "tiempo": "2 h 14 min",
-     "origen": "propio",
-     "ml": {
-      "pack": 1,
-      "precio": 17400,
-      "entrada": null,
-      "pack_entrada": null
-     }
-    },
-    {
-     "slug": "exhibidor-de-pared-para-12-pelotas",
-     "nombre": "Exhibidor de pared para 12 pelotas",
-     "precio": 23100,
-     "gramos": 179.8,
-     "tiempo": "5 h 26 min",
-     "origen": "propio",
-     "ml": {
-      "pack": 1,
-      "precio": 56500,
-      "entrada": null,
-      "pack_entrada": null
-     }
-    },
-    {
-     "slug": "exhibidor-modular-de-pelotas",
-     "nombre": "Exhibidor modular de pelotas de golf",
-     "precio": 19600,
-     "gramos": 150.7,
-     "tiempo": "5 h 34 min",
-     "origen": "tercero_con_permiso",
-     "ml": null
-    },
-    {
-     "slug": "gorro-de-papa-noel-para-tu-pelota-de-golf",
-     "nombre": "Gorro de Papá Noel para tu pelota de golf",
-     "precio": 7000,
-     "gramos": 19.0,
-     "tiempo": "53 min",
-     "origen": "propio",
-     "ml": {
-      "pack": 1,
-      "precio": 14000,
-      "entrada": null,
-      "pack_entrada": null
-     }
-    },
-    {
-     "slug": "guia-de-agarre-para-el-palo",
-     "nombre": "Guía de agarre para el palo",
-     "precio": 7000,
-     "gramos": 16.2,
-     "tiempo": "33 min",
-     "origen": null,
-     "ml": {
-      "pack": 5,
-      "precio": 25200,
-      "entrada": 11200,
-      "pack_entrada": 2
-     }
-    },
-    {
-     "slug": "guia-de-salida-para-putt",
-     "nombre": "Guía de salida para putt ajustable",
-     "precio": 16100,
-     "gramos": 121.3,
-     "tiempo": "3 h 33 min",
-     "origen": "tercero_con_permiso",
-     "ml": null
-    },
-    {
-     "slug": "herramienta-de-golf-5-en-1",
-     "nombre": "Herramienta de golf 5 en 1",
-     "precio": 7000,
-     "gramos": 5.1,
-     "tiempo": "0 h 13 min",
-     "origen": "tercero_con_permiso",
-     "ml": {
-      "pack": 1,
-      "precio": 14000,
-      "entrada": null,
-      "pack_entrada": null
-     }
-    },
-    {
-     "slug": "hoyo-de-practica-con-bandera",
-     "nombre": "Hoyo de práctica con bandera para el jardín",
-     "precio": 27700,
-     "gramos": 217.7,
-     "tiempo": "8 h 44 min",
-     "origen": "tercero_con_permiso",
-     "ml": {
-      "pack": 1,
-      "precio": 55400,
-      "entrada": null,
-      "pack_entrada": null
-     }
-    },
-    {
-     "slug": "hoyo-de-putt-con-aro",
-     "nombre": "Hoyo de putt con aro para alfombra",
-     "precio": 7100,
-     "gramos": 46.6,
-     "tiempo": "1 h 23 min",
-     "origen": "tercero_con_permiso",
-     "ml": {
-      "pack": 1,
-      "precio": 14200,
-      "entrada": null,
-      "pack_entrada": null
-     }
-    },
-    {
-     "slug": "hoyo-de-putt-con-banderin",
-     "nombre": "Hoyo de putt con banderín",
-     "precio": 14100,
-     "gramos": 104.8,
-     "tiempo": "3 h 51 min",
-     "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
       "precio": 28200,
@@ -2705,15 +2538,182 @@
      }
     },
     {
+     "slug": "escultura-de-golfista",
+     "nombre": "Escultura de golfista low poly",
+     "precio": 12400,
+     "gramos": 54.4,
+     "tiempo": "2 h 28 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 24800,
+      "entrada": null,
+      "pack_entrada": null
+     }
+    },
+    {
+     "slug": "estuche-de-cartas-con-cierre",
+     "nombre": "Estuche para cartas con cierre",
+     "precio": 19900,
+     "gramos": 110.2,
+     "tiempo": "3 h 06 min",
+     "origen": "tercero_con_permiso",
+     "ml": null
+    },
+    {
+     "slug": "etiqueta-de-bolsa-con-tu-nombre",
+     "nombre": "Etiqueta de bolsa con tu nombre",
+     "precio": 10000,
+     "gramos": 15.1,
+     "tiempo": "30 min",
+     "origen": "propio",
+     "ml": {
+      "pack": 5,
+      "precio": 32900,
+      "entrada": 15300,
+      "pack_entrada": 2
+     }
+    },
+    {
+     "slug": "exhibidor-hoyo-en-uno-con-tu-nombre",
+     "nombre": "Exhibidor \"Hoyo en uno\" con tu nombre",
+     "precio": 13100,
+     "gramos": 59.4,
+     "tiempo": "2 h 14 min",
+     "origen": "propio",
+     "ml": {
+      "pack": 1,
+      "precio": 26200,
+      "entrada": null,
+      "pack_entrada": null
+     }
+    },
+    {
+     "slug": "exhibidor-de-pared-para-12-pelotas",
+     "nombre": "Exhibidor de pared para 12 pelotas",
+     "precio": 29300,
+     "gramos": 179.8,
+     "tiempo": "5 h 26 min",
+     "origen": "propio",
+     "ml": {
+      "pack": 1,
+      "precio": 68900,
+      "entrada": null,
+      "pack_entrada": null
+     }
+    },
+    {
+     "slug": "exhibidor-modular-de-pelotas",
+     "nombre": "Exhibidor modular de pelotas de golf",
+     "precio": 25400,
+     "gramos": 150.7,
+     "tiempo": "5 h 34 min",
+     "origen": "tercero_con_permiso",
+     "ml": null
+    },
+    {
+     "slug": "gorro-de-papa-noel-para-tu-pelota-de-golf",
+     "nombre": "Gorro de Papá Noel para tu pelota de golf",
+     "precio": 10000,
+     "gramos": 19.0,
+     "tiempo": "53 min",
+     "origen": "propio",
+     "ml": {
+      "pack": 1,
+      "precio": 20000,
+      "entrada": null,
+      "pack_entrada": null
+     }
+    },
+    {
+     "slug": "guia-de-agarre-para-el-palo",
+     "nombre": "Guía de agarre para el palo",
+     "precio": 10000,
+     "gramos": 16.2,
+     "tiempo": "33 min",
+     "origen": null,
+     "ml": {
+      "pack": 5,
+      "precio": 32900,
+      "entrada": 16000,
+      "pack_entrada": 2
+     }
+    },
+    {
+     "slug": "guia-de-salida-para-putt",
+     "nombre": "Guía de salida para putt ajustable",
+     "precio": 21400,
+     "gramos": 121.3,
+     "tiempo": "3 h 33 min",
+     "origen": "tercero_con_permiso",
+     "ml": null
+    },
+    {
+     "slug": "herramienta-de-golf-5-en-1",
+     "nombre": "Herramienta de golf 5 en 1",
+     "precio": 10000,
+     "gramos": 5.1,
+     "tiempo": "0 h 13 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 20000,
+      "entrada": null,
+      "pack_entrada": null
+     }
+    },
+    {
+     "slug": "hoyo-de-practica-con-bandera",
+     "nombre": "Hoyo de práctica con bandera para el jardín",
+     "precio": 34400,
+     "gramos": 217.7,
+     "tiempo": "8 h 44 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 68800,
+      "entrada": null,
+      "pack_entrada": null
+     }
+    },
+    {
+     "slug": "hoyo-de-putt-con-aro",
+     "nombre": "Hoyo de putt con aro para alfombra",
+     "precio": 11300,
+     "gramos": 46.6,
+     "tiempo": "1 h 23 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 22600,
+      "entrada": null,
+      "pack_entrada": null
+     }
+    },
+    {
+     "slug": "hoyo-de-putt-con-banderin",
+     "nombre": "Hoyo de putt con banderín",
+     "precio": 19200,
+     "gramos": 104.8,
+     "tiempo": "3 h 51 min",
+     "origen": "tercero_con_permiso",
+     "ml": {
+      "pack": 1,
+      "precio": 32900,
+      "entrada": null,
+      "pack_entrada": null
+     }
+    },
+    {
      "slug": "hoyo-de-putt-con-rampa-y-flecha",
      "nombre": "Hoyo de putt con rampa y flecha",
-     "precio": 9900,
+     "precio": 14500,
      "gramos": 70.0,
      "tiempo": "2 h 24 min",
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 19800,
+      "precio": 29100,
       "entrada": null,
       "pack_entrada": null
      }
@@ -2735,13 +2735,13 @@
     {
      "slug": "lapicero-bolsa-de-golf-clasica",
      "nombre": "Lapicero bolsa de golf clásica",
-     "precio": 16800,
+     "precio": 22200,
      "gramos": 127.3,
      "tiempo": "4 h 40 min",
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 41600,
+      "precio": 52400,
       "entrada": null,
       "pack_entrada": null
      }
@@ -2749,7 +2749,7 @@
     {
      "slug": "lapicero-bolsa-de-golf-compacta",
      "nombre": "Lapicero bolsa de golf compacta",
-     "precio": 7000,
+     "precio": 10600,
      "gramos": 41.3,
      "tiempo": "1 h 38 min",
      "origen": "tercero_con_permiso",
@@ -2757,9 +2757,9 @@
     },
     {
      "slug": "llavero-de-carpi",
-     "nombre": "Llavero de Carpi (x2)",
-     "precio": 7000,
-     "gramos": 9.2,
+     "nombre": "Llavero de Carpi",
+     "precio": 10100,
+     "gramos": 20,
      "tiempo": "22 min",
      "origen": "propio",
      "ml": null
@@ -2767,7 +2767,7 @@
     {
      "slug": "maceta-pelota-de-golf",
      "nombre": "Maceta pelota de golf",
-     "precio": 15700,
+     "precio": 21000,
      "gramos": 117.9,
      "tiempo": "4 h 00 min",
      "origen": "tercero_con_permiso",
@@ -2776,14 +2776,14 @@
     {
      "slug": "marcador-de-bola",
      "nombre": "Marcador de bola",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 0.3,
      "tiempo": "1 min",
      "origen": null,
      "ml": {
       "pack": 10,
-      "precio": 18000,
-      "entrada": 9600,
+      "precio": 25800,
+      "entrada": 13800,
       "pack_entrada": 5
      }
     },
@@ -2799,13 +2799,13 @@
     {
      "slug": "marcador-de-gorra-con-contador",
      "nombre": "Marcador de gorra con contador de golpes",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 9.7,
      "tiempo": "0 h 29 min",
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 14000,
+      "precio": 20000,
       "entrada": null,
       "pack_entrada": null
      }
@@ -2813,21 +2813,21 @@
     {
      "slug": "marcador-de-linea-para-pelota",
      "nombre": "Marcador de línea para pelota",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 18.8,
      "tiempo": "52 min",
      "origen": "propio",
      "ml": {
       "pack": 3,
-      "precio": 18500,
-      "entrada": 12900,
+      "precio": 26500,
+      "entrada": 18500,
       "pack_entrada": 2
      }
     },
     {
      "slug": "marcador-giratorio-de-linea",
      "nombre": "Marcador giratorio de línea",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 6.8,
      "tiempo": "0 h 22 min",
      "origen": "tercero_con_permiso",
@@ -2836,27 +2836,27 @@
     {
      "slug": "marcadores-de-bola-con-tu-inicial-x4",
      "nombre": "Marcadores de bola con tu inicial (x4)",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 6.0,
      "tiempo": "19 min",
      "origen": "propio",
      "ml": {
       "pack": 10,
-      "precio": 19100,
-      "entrada": 10100,
+      "precio": 27300,
+      "entrada": 14500,
       "pack_entrada": 5
      }
     },
     {
      "slug": "marcadores-de-bola-navidenos-x4",
      "nombre": "Marcadores de bola navideños x4",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 5.5,
      "tiempo": "12 min",
      "origen": "propio",
      "ml": {
       "pack": 1,
-      "precio": 14000,
+      "precio": 20000,
       "entrada": null,
       "pack_entrada": null
      }
@@ -2864,13 +2864,13 @@
     {
      "slug": "marcadores-de-green-x5",
      "nombre": "Marcadores de green con dibujos x5",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 8.8,
      "tiempo": "0 h 17 min",
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 14000,
+      "precio": 20000,
       "entrada": null,
       "pack_entrada": null
      }
@@ -2878,7 +2878,7 @@
     {
      "slug": "mini-hoyo-de-golf-de-escritorio",
      "nombre": "Mini hoyo de golf de escritorio",
-     "precio": 9600,
+     "precio": 14100,
      "gramos": 67.3,
      "tiempo": "1 h 56 min",
      "origen": "makerworld",
@@ -2887,21 +2887,21 @@
     {
      "slug": "pack-de-8-tees-de-golf",
      "nombre": "Pack de 8 tees de golf",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 12.3,
      "tiempo": "54 min",
      "origen": null,
      "ml": {
       "pack": 5,
-      "precio": 18900,
-      "entrada": 12100,
+      "precio": 27000,
+      "entrada": 17300,
       "pack_entrada": 3
      }
     },
     {
      "slug": "pelota-de-conexion-para-el-swing",
      "nombre": "Pelota de conexión para el swing",
-     "precio": 18000,
+     "precio": 23400,
      "gramos": 127.3,
      "tiempo": "12 h 10 min",
      "origen": "propio",
@@ -2910,13 +2910,13 @@
     {
      "slug": "pelota-de-golf-articulada",
      "nombre": "Pelota de golf articulada",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 19.8,
      "tiempo": "1 h 02 min",
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 14000,
+      "precio": 20000,
       "entrada": null,
       "pack_entrada": null
      }
@@ -2924,7 +2924,7 @@
     {
      "slug": "pelota-de-golf-con-compartimento-secreto",
      "nombre": "Pelota de golf con compartimento secreto",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 16.4,
      "tiempo": "47 min",
      "origen": null,
@@ -2933,7 +2933,7 @@
     {
      "slug": "pelotas-de-putt-con-caras-planas-x3",
      "nombre": "Pelotas de putt con caras planas (x3)",
-     "precio": 14800,
+     "precio": 20100,
      "gramos": 111.4,
      "tiempo": "5 h 10 min",
      "origen": "propio",
@@ -2942,7 +2942,7 @@
     {
      "slug": "plantilla-de-pelota-con-iniciales",
      "nombre": "Plantilla para marcar tu pelota con tus iniciales",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 19.2,
      "tiempo": "1 h 30 min",
      "origen": "propio",
@@ -2951,27 +2951,27 @@
     {
      "slug": "porta-guante-de-golf",
      "nombre": "Porta guante de golf",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 23.2,
      "tiempo": "40 min",
      "origen": "propio",
      "ml": {
       "pack": 3,
-      "precio": 22400,
-      "entrada": 15700,
+      "precio": 32000,
+      "entrada": 22500,
       "pack_entrada": 2
      }
     },
     {
      "slug": "porta-pelota-y-tees-para-la-bolsa",
      "nombre": "Porta pelota y tees para la bolsa",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 25.9,
      "tiempo": "1 h 06 min",
      "origen": "propio",
      "ml": {
       "pack": 2,
-      "precio": 18000,
+      "precio": 25800,
       "entrada": null,
       "pack_entrada": null
      }
@@ -2979,13 +2979,13 @@
     {
      "slug": "portabebidas-bolsa-de-golf",
      "nombre": "Portalatas bolsa de golf",
-     "precio": 21400,
+     "precio": 27400,
      "gramos": 165.7,
      "tiempo": "6 h 10 min",
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 52500,
+      "precio": 64500,
       "entrada": null,
       "pack_entrada": null
      }
@@ -2993,7 +2993,7 @@
     {
      "slug": "portabebidas-pelota-con-asa",
      "nombre": "Portalatas pelota de golf con asa de tee",
-     "precio": 34100,
+     "precio": 41600,
      "gramos": 270.9,
      "tiempo": "10 h 26 min",
      "origen": "tercero_con_permiso",
@@ -3002,13 +3002,13 @@
     {
      "slug": "portalapices-pelota-con-agujeros",
      "nombre": "Portalápices pelota de golf con agujeros",
-     "precio": 18500,
+     "precio": 24200,
      "gramos": 141.6,
      "tiempo": "6 h 12 min",
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 45000,
+      "precio": 56400,
       "entrada": null,
       "pack_entrada": null
      }
@@ -3016,7 +3016,7 @@
     {
      "slug": "portapelotas-para-carro",
      "nombre": "Portapelotas para carro",
-     "precio": 13000,
+     "precio": 17900,
      "gramos": 95.2,
      "tiempo": "2 h 50 min",
      "origen": "tercero_con_permiso",
@@ -3025,13 +3025,13 @@
     {
      "slug": "portatees-colgante",
      "nombre": "Portatees colgante para la bolsa",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 8.6,
      "tiempo": "0 h 17 min",
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 14000,
+      "precio": 20000,
       "entrada": null,
       "pack_entrada": null
      }
@@ -3039,7 +3039,7 @@
     {
      "slug": "portatees-curvo-para-la-bolsa",
      "nombre": "Portatees curvo para la bolsa",
-     "precio": 7000,
+     "precio": 10700,
      "gramos": 42.1,
      "tiempo": "2 h 17 min",
      "origen": "tercero_con_permiso",
@@ -3048,13 +3048,13 @@
     {
      "slug": "portatees-con-argolla",
      "nombre": "Portatees largo con argolla",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 16.8,
      "tiempo": "0 h 35 min",
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 14000,
+      "precio": 20000,
       "entrada": null,
       "pack_entrada": null
      }
@@ -3062,13 +3062,13 @@
     {
      "slug": "portautiles-bolsa-de-golf-grande",
      "nombre": "Portaútiles bolsa de golf grande",
-     "precio": 21100,
+     "precio": 27000,
      "gramos": 162.6,
      "tiempo": "5 h 56 min",
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 52000,
+      "precio": 63800,
       "entrada": null,
       "pack_entrada": null
      }
@@ -3076,13 +3076,13 @@
     {
      "slug": "portautiles-pelota-de-golf",
      "nombre": "Portaútiles pelota de golf abierto",
-     "precio": 14700,
+     "precio": 19900,
      "gramos": 109.9,
      "tiempo": "4 h 24 min",
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 29400,
+      "precio": 32900,
       "entrada": null,
       "pack_entrada": null
      }
@@ -3090,27 +3090,27 @@
     {
      "slug": "posa-palos-para-el-green",
      "nombre": "Posa palos para el green",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 21.7,
      "tiempo": "43 min",
      "origen": "propio",
      "ml": {
       "pack": 3,
-      "precio": 20900,
-      "entrada": 14600,
+      "precio": 29900,
+      "entrada": 20900,
       "pack_entrada": 2
      }
     },
     {
      "slug": "posavasos-de-golf-x4",
      "nombre": "Posavasos de golf x4",
-     "precio": 11300,
+     "precio": 16100,
      "gramos": 81.6,
      "tiempo": "2 h 08 min",
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 22600,
+      "precio": 32200,
       "entrada": null,
       "pack_entrada": null
      }
@@ -3118,13 +3118,13 @@
     {
      "slug": "puertas-de-putt-x3",
      "nombre": "Puertas de precisión para putt x3",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 18.0,
      "tiempo": "0 h 38 min",
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 14000,
+      "precio": 20000,
       "entrada": null,
       "pack_entrada": null
      }
@@ -3132,13 +3132,13 @@
     {
      "slug": "rampa-de-putt-con-retorno",
      "nombre": "Rampa de putt con retorno de bola",
-     "precio": 40500,
+     "precio": 48800,
      "gramos": 324.2,
      "tiempo": "10 h 20 min",
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 81000,
+      "precio": 97700,
       "entrada": null,
       "pack_entrada": null
      }
@@ -3146,13 +3146,13 @@
     {
      "slug": "rampa-de-velocidad-para-putt",
      "nombre": "Rampa de velocidad para putt",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 32.4,
      "tiempo": "1 h 13 min",
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 14000,
+      "precio": 20000,
       "entrada": null,
       "pack_entrada": null
      }
@@ -3160,21 +3160,21 @@
     {
      "slug": "recogepelotas-para-el-putter",
      "nombre": "Recogepelotas para el putter",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 23.6,
      "tiempo": "51 min",
      "origen": "propio",
      "ml": {
       "pack": 2,
-      "precio": 28000,
-      "entrada": 14000,
+      "precio": 32900,
+      "entrada": 20000,
       "pack_entrada": 1
      }
     },
     {
      "slug": "recogepelotas-telescopico",
      "nombre": "Recogepelotas telescópico",
-     "precio": 27700,
+     "precio": 34500,
      "gramos": 218.3,
      "tiempo": "8 h 46 min",
      "origen": "tercero_con_permiso",
@@ -3183,7 +3183,7 @@
     {
      "slug": "regulador-de-altura-de-tee",
      "nombre": "Regulador de altura de tee",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 8.9,
      "tiempo": "19 min",
      "origen": null,
@@ -3192,13 +3192,13 @@
     {
      "slug": "riel-de-golpe-para-el-putt",
      "nombre": "Riel de golpe para el putt",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 27.1,
      "tiempo": "46 min",
      "origen": "propio",
      "ml": {
       "pack": 2,
-      "precio": 18500,
+      "precio": 26500,
       "entrada": null,
       "pack_entrada": null
      }
@@ -3206,13 +3206,13 @@
     {
      "slug": "soporte-de-alineacion-para-launch-monitor",
      "nombre": "Soporte de alineación para launch monitor",
-     "precio": 9500,
+     "precio": 14000,
      "gramos": 66.6,
      "tiempo": "2 h 03 min",
      "origen": "printables",
      "ml": {
       "pack": 1,
-      "precio": 19000,
+      "precio": 28000,
       "entrada": null,
       "pack_entrada": null
      }
@@ -3220,13 +3220,13 @@
     {
      "slug": "soporte-de-celular-caddie",
      "nombre": "Soporte de celular Caddie",
-     "precio": 11000,
+     "precio": 15700,
      "gramos": 78.9,
      "tiempo": "2 h 59 min",
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 22000,
+      "precio": 31400,
       "entrada": null,
       "pack_entrada": null
      }
@@ -3234,7 +3234,7 @@
     {
      "slug": "soporte-de-celular-para-varilla",
      "nombre": "Soporte de celular para varilla",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 15.7,
      "tiempo": "26 min",
      "origen": "printables",
@@ -3243,13 +3243,13 @@
     {
      "slug": "soporte-de-pared-para-3-palos",
      "nombre": "Soporte de pared para 3 palos",
-     "precio": 7700,
+     "precio": 11900,
      "gramos": 50.9,
      "tiempo": "1 h 48 min",
      "origen": "propio",
      "ml": {
       "pack": 1,
-      "precio": 15400,
+      "precio": 23800,
       "entrada": null,
       "pack_entrada": null
      }
@@ -3257,27 +3257,27 @@
     {
      "slug": "soporte-de-plano-de-swing",
      "nombre": "Soporte de plano de swing",
-     "precio": 7000,
+     "precio": 10100,
      "gramos": 37.2,
      "tiempo": "1 h 22 min",
      "origen": "propio",
      "ml": {
       "pack": 2,
-      "precio": 25200,
-      "entrada": 12600,
+      "precio": 32900,
+      "entrada": 18200,
       "pack_entrada": 1
      }
     },
     {
      "slug": "soporte-para-guante-con-forma-de-mano",
      "nombre": "Soporte para guante con forma de mano",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 34.0,
      "tiempo": "1 h 03 min",
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 14000,
+      "precio": 20000,
       "entrada": null,
       "pack_entrada": null
      }
@@ -3285,13 +3285,13 @@
     {
      "slug": "tee-calado-para-alfombra-x3",
      "nombre": "Tee calado para alfombra y simulador x3",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 24.3,
      "tiempo": "1 h 54 min",
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 14000,
+      "precio": 20000,
       "entrada": null,
       "pack_entrada": null
      }
@@ -3299,13 +3299,13 @@
     {
      "slug": "tees-de-aletas-x10",
      "nombre": "Tees de aletas x10",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 20.0,
      "tiempo": "4 h 36 min",
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 14000,
+      "precio": 20000,
       "entrada": null,
       "pack_entrada": null
      }
@@ -3313,13 +3313,13 @@
     {
      "slug": "trofeo-de-golf",
      "nombre": "Trofeo de golf",
-     "precio": 29100,
+     "precio": 36000,
      "gramos": 229.2,
      "tiempo": "8 h 24 min",
      "origen": null,
      "ml": {
       "pack": 1,
-      "precio": 68700,
+      "precio": 82500,
       "entrada": null,
       "pack_entrada": null
      }
@@ -3327,27 +3327,27 @@
     {
      "slug": "union-en-t-para-varillas-de-alineacion",
      "nombre": "Unión en T para varillas de alineación",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 22.9,
      "tiempo": "43 min",
      "origen": "propio",
      "ml": {
       "pack": 3,
-      "precio": 22400,
-      "entrada": 7900,
+      "precio": 32000,
+      "entrada": 11300,
       "pack_entrada": 1
      }
     },
     {
      "slug": "valija-para-6-pelotas-de-golf",
      "nombre": "Valija para 6 pelotas de golf",
-     "precio": 21700,
+     "precio": 27700,
      "gramos": 167.7,
      "tiempo": "5 h 02 min",
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 53300,
+      "precio": 65300,
       "entrada": null,
       "pack_entrada": null
      }
@@ -3355,13 +3355,13 @@
     {
      "slug": "varillas-de-alineacion-desmontables",
      "nombre": "Varilla de alineación desmontable (tramos de 28, 28 y 22 cm)",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 26.4,
      "tiempo": "0 h 54 min",
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 14000,
+      "precio": 20000,
       "entrada": null,
       "pack_entrada": null
      }
@@ -3369,13 +3369,13 @@
     {
      "slug": "varillas-de-alineacion-hexagonales",
      "nombre": "Varillas de alineación cortas (34 y 15 cm)",
-     "precio": 7000,
+     "precio": 10000,
      "gramos": 15.1,
      "tiempo": "0 h 23 min",
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 14000,
+      "precio": 20000,
       "entrada": null,
       "pack_entrada": null
      }
@@ -3383,13 +3383,13 @@
     {
      "slug": "arbol-de-navidad-de-pelotas-de-golf",
      "nombre": "Árbol de Navidad de pelotas de golf",
-     "precio": 31700,
+     "precio": 38900,
      "gramos": 251.1,
      "tiempo": "7 h 22 min",
      "origen": "propio",
      "ml": {
       "pack": 1,
-      "precio": 77600,
+      "precio": 92000,
       "entrada": null,
       "pack_entrada": null
      }
@@ -3397,6 +3397,33 @@
    ],
    "inflacion_aplicada_hasta": "2026-10",
    "historial": [
+    {
+     "fecha": "2026-12-28",
+     "resultado": "actualizado",
+     "motivos": [
+      "suba pedida por el dueño: mínimo $10.000 y $5.000 fijos por producto (packaging, luz, tiempo)"
+     ],
+     "filamento_kg": [
+      40000,
+      40000
+     ],
+     "inflacion": [
+      [
+       "2026-08",
+       0.016592064235202875
+      ],
+      [
+       "2026-09",
+       0.01933610203208236
+      ],
+      [
+       "2026-10",
+       0.021717917926959984
+      ]
+     ],
+     "ig": 87,
+     "ml": 79
+    },
     {
      "fecha": "2026-12-28",
      "resultado": "sin cambios",
@@ -3581,8 +3608,6 @@
   "contenido/grilla/2027-01-05.jpg",
   "contenido/media/destacadas/navidad.jpg",
   "contenido/media/destacadas/regalos.jpg",
-  "contenido/media/2026-12-28/reel.mp4",
-  "contenido/media/2026-12-28/historia-3.jpg",
   "contenido/media/2026-12-29/historia-1.jpg",
   "contenido/media/2026-12-29/post-1.jpg",
   "contenido/media/2026-12-29/post-2.jpg",
