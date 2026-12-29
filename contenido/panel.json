@@ -1,9 +1,9 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-28 22:07",
+   "actualizado": "2026-12-28 22:21",
    "hoy": "2026-12-28",
-   "commit": "2611ffb",
+   "commit": "c29884f",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
@@ -563,6 +563,11 @@
    ],
    "novedades": [
     {
+     "fecha": "2026-12-28 22:14",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Varilla de alineación desmontable (tramos de 28, 28 y 22 cm) (tomas en uso corregidas)"
+    },
+    {
      "fecha": "2026-12-28 21:54",
      "tipo": "ml",
      "texto": "Pack de entrada en ML: Arreglapiques con marcador x3 a $10.500 · ver aviso"
@@ -706,11 +711,6 @@
      "fecha": "2026-12-27 16:06",
      "tipo": "ml",
      "texto": "Fotos nuevas en Mercado Libre: Pelota de golf articulada (tomas en uso corregidas)"
-    },
-    {
-     "fecha": "2026-12-27 16:03",
-     "tipo": "ml",
-     "texto": "Fotos nuevas en Mercado Libre: Portalápices pelota de golf con agujeros (tomas en uso corregidas)"
     }
    ],
    "fallas": [
