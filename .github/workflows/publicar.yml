@@ -142,7 +142,7 @@ jobs:
           if [ "$(python -m agente.negocio pendiente)" = si ]; then
             gh workflow run negocio.yml --repo "$GITHUB_REPOSITORY" --ref main || true
           fi
-          # plata de ML: 7:30, 8:30 y 19:30 de Argentina (el aviso de cuánto pasar sale una sola vez por día). El cron propio
+          # plata de ML: 7:30, 8:30 y 19:30 de Argentina (el aviso de cuánto pasar sale el día 1 de cada mes; el de pausar, cuando hace falta). El cron propio
           # de mercadolibre.yml llegó a correr a la 1:25 de la madrugada (29/12/2026)
           m=$(date -u +%-M)
           case "$(date -u +%H)" in

@@ -307,19 +307,17 @@ para conservar las que tiene: `db` con reglas de escritura solo para editores y 
   `respuesta` corta.
 - Toda escritura sobre un documento que ya existe lleva `if_version` (leé antes con `list`/`get`).
 
-**Plata de ML (28/12/2026, pedido del dueño):** pestaña "Plata de ML" del Panel: lo vendido, comisiones, envíos a cargo, impuestos,
-publicidad, lo que queda limpio, lo que falta liberar y cuánto pasar a la cuenta de ML por la publicidad.
-- `mercadolibre.yml` con `accion=plata` (la lanza `publicar.yml` a las 7:30, 8:30 y 19:30 de Argentina, con el reloj de Google; el cron propio queda de respaldo y antes de las 7 no avisa) corre `python -m agente.plata_ml guardar` y deja un JSON en el Drive
-  de la cuenta vendedora: "Plata de Mercado Libre (la lee el Panel)/ficha.txt". El Panel lo lee con el conector de Google Drive del dueño al
-  abrir la pestaña y lo guarda en `plata/numeros` (`plata/notas` = lo que anota el dueño). No hace falta ninguna rutina de Claude.
+**Plata de ML (el dueño sacó la pestaña del Panel el 29/12/2026: prefiere un solo mensaje por mes):**
+- `mercadolibre.yml` con `accion=plata` la lanza `publicar.yml` a las 7:30, 8:30 y 19:30 de Argentina, con el reloj de Google; el cron propio queda de respaldo y antes de las 7 no avisa.
+- **Aviso mensual por Telegram** (`agente.plata_ml avisar`): el día 1 le dice cuánto pasar a la cuenta de ML, que es lo que gastó la publicidad hasta fin del mes anterior y
+  todavía no se le pidió (Mercado Ads cierra la factura a fin de mes y la debita sola). Lo ya pedido queda en el secreto `PLATA_AVISADA` (no en el repo). Si ese día falla, sale al siguiente.
+- `agente.plata_ml guardar` deja ventas, comisiones, envíos y publicidad en el Drive de la cuenta vendedora ("Plata de Mercado Libre (la lee el Panel)/ficha.txt"), para cuando el agente
+  tenga que revisar los números.
 - **Nunca** imprimir montos ni datos de compradores en el registro (es público) ni commitear ese JSON. `accion=plata_probar` muestra solo nombres de campos.
 - El cargo de envío de la factura incluye lo que pagó el comprador: solo la diferencia es costo nuestro. El saldo de MP no se puede leer (403).
-- **Aviso diario por Telegram (pedido del dueño, 28/12):** la misma corrida (`agente.plata_ml avisar`) le dice cuánto pasar a la cuenta de ML: lo gastado hasta
-  ayer que todavía no se le pidió. Lo ya pedido queda en el secreto `PLATA_AVISADA` (no en el repo). Sale una vez por día; si falla a la mañana, a la noche.
-- **Cuándo pausar (pedido del dueño, 28/12):** el mismo mensaje lo dice, y repite cada 7 días si sigue igual. Producto que en 30 días gastó más de lo que deja
+- **Cuándo pausar (pedido del dueño, 28/12):** se revisa todos los días y el mensaje sale solo si hay algo para tocar; repite a los 7 días si sigue igual. Producto que en 30 días gastó más de lo que deja
   una venta y no vendió: sacarlo. Campaña de 14 días o más con $8.000 o más de gasto: por debajo del ROAS de equilibrio (sale del margen de sus productos), pausarla;
   hasta 3, bajar el presupuesto. El agente avisa; **el que pausa es el dueño**. Prueba: `python3 pruebas/probar_pausas.py`.
-- Prueba: `node herramientas/panel/prueba-plata.js [carpeta]`.
 
 **Sincronizar el panel (lunes y miércoles, al final de la rutina; también al terminar cualquier tarea grande):**
 1. `negocio.yml` arma todos los días `contenido/panel.json` (`python -m agente.panel armar`). En la rutina:

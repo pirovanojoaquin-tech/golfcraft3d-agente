@@ -1,4 +1,4 @@
-"""Prueba (sin red ni montos reales) del aviso diario de publicidad: python3 pruebas/probar_pausas.py"""
+"""Prueba (sin red ni montos reales) del aviso mensual de publicidad: python3 pruebas/probar_pausas.py"""
 import json
 import os
 import sys
@@ -46,12 +46,13 @@ assert claves(camp(), 9000, 90000, [aviso("A", 9000, campania="99")]) == []  # c
 assert claves(camp(creada="2027-01-30"), 9000, 0, [aviso("A", 9000)]) == ["sacar:A"]  # producto: no espera 14 días
 assert claves(camp(), 9000, 0, [aviso("A", 9000)]) == ["pausar:1"]        # si se pausa toda, no repite el producto
 
-# el mensaje completo: sale una vez, no repite al otro día y vuelve a los 7
+# cuánto pasar: una vez por mes. Pausas: salen cuando hacen falta, no repiten al otro día y vuelven a los 7
 mandados = []
 p.telegram.enviar = lambda t, **k: mandados.append(t)
 p.ml._guardar_secreto = lambda n, v: os.environ.__setitem__(n, v)
 p.ml.cargar = lambda: {"productos": {}}
-p.publicidad = lambda h, per: (pub(camp(), 10000, 15000), {"2027-01-31": defaultdict(float, gasto=1000.0)})
+GASTO = {"2027-01-10": 700.0, "2027-01-31": 1000.0, "2027-02-01": 50.0, "2027-02-20": 400.0}
+p.publicidad = lambda h, per: (pub(camp(), 10000, 15000), {f: defaultdict(float, gasto=g) for f, g in GASTO.items() if f <= h.strftime("%Y-%m-%d")})
 os.environ.pop("PLATA_AVISADA", None)
 
 
@@ -64,16 +65,32 @@ class Reloj(datetime):
 
 
 p.datetime = Reloj
-for dia, cuantos, pausa in ((1, 1, True), (1, 1, True), (2, 2, False), (7, 3, False), (8, 4, True)):
+for dia, cuantos in ((1, 1), (1, 1), (2, 1), (7, 1), (8, 2), (9, 2)):
     Reloj.ahora = HOY.replace(day=dia)
     p.avisar()
-    assert len(mandados) == cuantos and ("⏸" in mandados[-1]) == pausa, (dia, mandados[-1])
-assert "&lt;1&gt;" in mandados[0]
+    assert len(mandados) == cuantos and "⏸" in mandados[-1] and ("Pasá" in mandados[-1]) == (dia < 8), (dia, mandados[-1])
+assert "&lt;1&gt;" in mandados[0] and "$1.700" in mandados[0].replace(" ", "") and "fin de enero" in mandados[0], mandados[0]
 print(mandados[0])
 
-# si la revisión de pausas falla, el aviso de cuánto pasar sale igual
+# si la revisión de pausas falla, el de cuánto pasar sale igual; aunque el mes arranque tarde, pide solo lo de febrero
 p.pausas = lambda *a: 1 / 0
 Reloj.ahora = HOY.replace(day=20)
 p.avisar()
-assert len(mandados) == 5 and "⏸" not in mandados[-1] and json.loads(os.environ["PLATA_AVISADA"])["aviso"] == "2027-02-20"
+assert len(mandados) == 2
+Reloj.ahora = HOY.replace(month=3, day=3)
+p.avisar()
+assert len(mandados) == 3 and "$450" in mandados[-1].replace(" ", "") and "fin de febrero" in mandados[-1], mandados[-1]
+assert json.loads(os.environ["PLATA_AVISADA"])["mes"] == "2027-03"
+
+# el estado que quedó del aviso diario (sin "mes"): en diciembre no avisa, el 1 de enero sí; de madrugada, nunca
+os.environ["PLATA_AVISADA"] = json.dumps({"aviso": "2026-12-29", "pedido": {}, "pausas": {}})
+GASTO = {"2026-12-29": 900.0}
+Reloj.ahora = datetime(2026, 12, 30, 7, 31, tzinfo=p.ml.ARG)
+p.avisar()
+Reloj.ahora = datetime(2027, 1, 1, 1, 25, tzinfo=p.ml.ARG)
+p.avisar()
+assert len(mandados) == 3
+Reloj.ahora = Reloj.ahora.replace(hour=7)
+p.avisar()
+assert len(mandados) == 4 and "$900" in mandados[-1].replace(" ", "") and "diciembre" in mandados[-1], mandados[-1]
 print("ok")

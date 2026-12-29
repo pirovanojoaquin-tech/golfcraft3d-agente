@@ -14,7 +14,7 @@ name: Mercado Libre
 on:
   schedule:
     - cron: "17 * * * *"
-    - cron: "31 10,22 * * *"   # 7:31 y 19:31 (Argentina): números de la pestaña "Plata de ML" del Panel, a Drive
+    - cron: "31 10,22 * * *"   # 7:31 y 19:31 (Argentina): ventas y publicidad de ML, a Drive
     - cron: "7 11 * * 1"   # lunes 8:07 (Argentina): reporte semanal de visitas, preguntas y ventas
   workflow_dispatch:
     inputs:
@@ -201,7 +201,7 @@ jobs:
         if: env.ACCION == 'plata'
         run: python -m agente.plata_ml guardar
 
-      - name: Cuánto pasar a la cuenta de ML (Telegram, una vez por día; no imprime montos)
+      - name: Cuánto pasar a la cuenta de ML (Telegram, el día 1 de cada mes; no imprime montos)
         if: always() && env.ACCION == 'plata'
         env:
           PLATA_AVISADA: ${{ secrets.PLATA_AVISADA }}

@@ -6,9 +6,7 @@ compradores. El resultado va al Drive privado del dueño (vía el Apps Script) y
     python -m agente.plata_ml probar    # solo lectura: qué datos deja leer ML (imprime nombres de campos, no valores)
     python -m agente.plata_ml guardar   # arma los números y los deja en Drive: CARPETA/ficha.txt (JSON)
 
-    python -m agente.plata_ml avisar    # Telegram, una vez por día: cuánto pasar a la cuenta de ML por la publicidad
-
-La pestaña "Plata de ML" del Panel lee ese archivo con el conector de Google Drive del dueño cada vez que se abre.
+    python -m agente.plata_ml avisar    # Telegram, una vez por mes (el día 1): cuánto pasar a la cuenta de ML por la publicidad
 """
 import html
 import json
@@ -26,7 +24,7 @@ from . import telegram
 MP = "https://api.mercadopago.com"
 CARPETA = "Plata de Mercado Libre (la lee el Panel)"
 DIAS = 365          # hasta dónde se miran las ventas
-DIAS_ADS = 89       # Mercado Ads solo guarda 90 días; lo más viejo lo conserva el Panel
+DIAS_ADS = 89       # Mercado Ads solo guarda 90 días; lo más viejo no se puede leer
 METRICAS = "clicks,prints,cost,units_quantity,total_amount"
 
 
@@ -242,14 +240,14 @@ def guardar():
     print("Plata de ML guardada en Drive")
 
 
-# ---------- aviso diario por Telegram: cuánto pasar a la cuenta de ML ----------
+# ---------- aviso mensual por Telegram: cuánto pasar a la cuenta de ML ----------
 
-PANEL = "https://claude.ai/artifact/L66djZPVVXBrujH1i7nDnH#plata"
+MESES = "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre".split()
 
 
 def a_pasar(gasto, pedido, hoy):
-    """Lo gastado hasta ayer que todavía no se le pidió al dueño. Va día por día: si un aviso se saltea, el próximo lo suma,
-    y si Mercado Ads corrige un día ya avisado, se pide solo la diferencia. Devuelve (monto, días con gasto nuevo, lo pedido al día)."""
+    """Lo gastado antes de `hoy` que todavía no se le pidió al dueño. Va día por día: si un aviso se saltea, el próximo lo suma,
+    y si Mercado Ads corrige un día ya avisado, se pide solo la diferencia. Devuelve (monto, días con gasto nuevo, lo ya pedido)."""
     ayer = {f: g for f, g in gasto.items() if f < hoy}
     nuevos = sorted(f for f, g in ayer.items() if g > pedido.get(f, 0))
     monto = round(sum(ayer.values()) - sum(v for f, v in pedido.items() if f in ayer))
@@ -258,15 +256,14 @@ def a_pasar(gasto, pedido, hoy):
     return monto, nuevos, {f: round(g, 2) for f, g in ayer.items() if g}
 
 
-def texto_aviso(monto, nuevos, mes, por_dia):
-    dm = lambda f: f"{int(f[8:])}/{int(f[5:7])}"  # noqa: E731
+def texto_aviso(monto, dia, por_dia):
+    antes = MESES[int(dia[5:7]) - 2]  # en enero da -1: diciembre
     if monto:
-        cuando = f"el {dm(nuevos[0])}" if len(nuevos) == 1 else f"del {dm(nuevos[0])} al {dm(nuevos[-1])}" if nuevos else "en estos días"
-        t = f"💸 <b>Pasá {ml.plata(monto)} a la cuenta de ML</b>\nEs lo que gastó la publicidad {cuando}."
+        t = (f"💸 <b>Pasá {ml.plata(monto)} a la cuenta de ML</b>\nEs lo que gastó la publicidad hasta fin de {antes}. "
+             "Mercado Libre la cobra sola a principio de mes, así que pasala hoy.")
     else:
-        t = "✅ <b>Hoy no tenés que pasar nada a la cuenta de ML</b>\nLa publicidad no gastó desde el último aviso."
-    t += f"\n\nEste mes llevás {ml.plata(mes)}. Tope de tus campañas activas: {ml.plata(por_dia)} por día."
-    return t + (f'\nCuando la pases, anotala en el <a href="{PANEL}">Panel</a>.' if monto else "")
+        t = f"✅ <b>Este mes no tenés que pasar nada a la cuenta de ML</b>\nLa publicidad no gastó en {antes}."
+    return t + f"\n\nTope de tus campañas activas: {ml.plata(por_dia)} por día."
 
 
 # Cuándo conviene pausar (reglas que se le explicaron al dueño el 28/12/2026; están en AGENTE.md)
@@ -337,22 +334,24 @@ def avisar():
         print("Es de madrugada: el aviso sale a la mañana")
         return
     if estado.get("aviso") == dia:
-        print("El aviso de hoy ya salió")
+        print("Hoy ya se revisó")
         return
+    # el dueño pidió un solo aviso por mes (29/12/2026): Mercado Ads cierra la factura a fin de mes y la debita sola
+    toca = dia[:7] > (estado.get("mes") or estado.get("aviso") or "")[:7]
     try:
         pub, dias = publicidad(hoy, periodos_pausas(hoy))
     except ml.ErrorML as e:
         print(f"Publicidad: {e}")
-        if hoy.hour >= 18:  # a la mañana se calla: la corrida de la noche vuelve a probar
-            telegram.enviar("⚠️ <b>Hoy no pude leer el gasto de publicidad de Mercado Libre.</b>\nMañana te sumo lo de hoy.")
+        if toca and hoy.hour >= 18:  # a la mañana se calla: la corrida de la noche vuelve a probar
+            telegram.enviar("⚠️ <b>Hoy no pude leer el gasto de publicidad de Mercado Libre.</b>\nMañana vuelvo a probar y te digo cuánto pasar.")
         return
     gasto = {f: v["gasto"] for f, v in dias.items()}
     # los días que Mercado Ads ya no muestra (más de 90) salen de la cuenta
     pedido = {f: v for f, v in (estado.get("pedido") or {}).items() if f >= pub["desde"]}
-    monto, nuevos, pedido = a_pasar(gasto, pedido, dia)
-    mes = sum(g for f, g in gasto.items() if f[:7] == dia[:7])
-    por_dia = sum(c["por_dia"] or 0 for c in pub["campanias"].values() if c["activa"])
-    texto = texto_aviso(monto, nuevos, mes, por_dia)
+    partes = []
+    if toca:  # hasta el último día del mes pasado, aunque el aviso salga unos días tarde
+        monto, _, pedido = a_pasar(gasto, pedido, dia[:7] + "-01")
+        partes.append(texto_aviso(monto, dia, sum(c["por_dia"] or 0 for c in pub["campanias"].values() if c["activa"])))
     desde = (hoy - timedelta(days=REPETIR)).strftime("%Y-%m-%d")
     dichas = {k: f for k, f in (estado.get("pausas") or {}).items() if f > desde}
     try:
@@ -361,12 +360,15 @@ def avisar():
         print(f"Pausas: {type(e).__name__}")
         decir = []
     if decir:
-        texto += "\n\n⏸ <b>Conviene tocar la publicidad</b>\n" + "\n".join(t for _, t in decir[:5])
+        partes.append("⏸ <b>Conviene tocar la publicidad</b>\n" + "\n".join(t for _, t in decir[:5]))
         dichas.update({k: dia for k, _ in decir[:5]})
     # se guarda como secreto de GitHub (el repo es público) y antes de avisar: así nunca se pide dos veces
-    ml._guardar_secreto("PLATA_AVISADA", json.dumps({"aviso": dia, "pedido": pedido, "pausas": dichas}))
+    ml._guardar_secreto("PLATA_AVISADA", json.dumps({"aviso": dia, "mes": dia[:7], "pedido": pedido, "pausas": dichas}))
+    if not partes:
+        print("Hoy no hay nada para avisar")
+        return
     try:
-        telegram.enviar(texto)
+        telegram.enviar("\n\n".join(partes))
     except Exception:
         ml._guardar_secreto("PLATA_AVISADA", json.dumps(estado))
         raise
