@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       accion:
-        description: "revisar | diagnostico | diagnostico-comentarios (solo lee) | probar-comentarios (contesta solo a la palabra de prueba) | listar (todas las publicaciones de IG)"
+        description: "revisar | diagnostico | diagnostico-comentarios (solo lee) | probar-comentarios / probar-ausencia (contestan solo a la palabra de prueba) | listar (todas las publicaciones de IG)"
         default: revisar
 
 permissions:
@@ -49,8 +49,10 @@ jobs:
             exit 0
           fi
           if [ "$ACCION_IN" = "diagnostico-comentarios" ]; then python -m agente.comentarios diagnostico; exit 0; fi
+          if [ "$ACCION_IN" = "probar-ausencia" ]; then python -m agente.ausencia probar --subir; exit 0; fi
           if [ "$ACCION_IN" = "probar-comentarios" ]; then python -m agente.comentarios probar --subir; exit 0; fi
           fallo=0
           python -m agente.comentarios responder --subir || fallo=1   # comentarios con GOLF: el catálogo por privado
-          python -m agente.mensajes revisar --subir
+          python -m agente.mensajes revisar --subir || fallo=1
+          python -m agente.ausencia responder --subir || fallo=1     # contesta si el dueño no está (config.yaml > respuesta_dm)
           exit $fallo

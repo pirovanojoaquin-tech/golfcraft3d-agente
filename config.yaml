@@ -32,6 +32,25 @@ respuesta_comentarios:
     - "¡Gracias! Ya tenés el catálogo en tus mensajes 📩"
   publico_sin_privado: "¡Gracias! El catálogo completo está en el link de la bio ⛳"
 
+# Contesta los mensajes de Instagram cuando el dueño no está (agente/ausencia.py, 29/12/2026). Apagada hasta que él la pruebe.
+respuesta_dm:
+  activo: false
+  espera_min: 30               # de día espera esto por si contesta el dueño
+  noche: [22, 8]               # de 22 a 8 (Argentina) contesta enseguida
+  palabra_prueba: carpiprueba  # accion=probar-ausencia contesta solo a mensajes con esta palabra
+  otros_nombres:               # cómo le dice la gente a cada producto, además de su nombre
+    escultura-de-golfista: [jugador, muñeco, estatua, estatuilla, figura, golfista, escultura]
+    trofeo-de-golf: [trofeo, copa, premio]
+    portabebidas-bolsa-de-golf: [portalata, lata, cerveza, bebida]
+    portabebidas-pelota-con-asa: [portalata, lata, cerveza, bebida, vaso, jarra]
+    soporte-de-celular-caddie: [celular, celu, telefono]
+    lapicero-bolsa-de-golf-clasica: [portalapices, lapices, lapicera]
+    lapicero-bolsa-de-golf-compacta: [portalapices, lapices, lapicera]
+    hoyo-flotante-con-bandera-para-pileta: [pileta, cloro]
+    porta-guante-de-golf: [guante, portaguante]
+    posavasos-de-golf-x4: [posavaso]
+    llavero-de-carpi: [carpincho, capibara]
+
 # Paletas de temporada (17/12/2026, pedido del dueño): el diseño de cada post toma la de su fecha.
 # El logo y el nombre de la marca no cambian. `combos`: [fondo, texto, acento] con nombres de `colores`
 # (o marca / crema / blanco). Cada día se elige una combinación distinta a la del día anterior.

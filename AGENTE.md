@@ -82,6 +82,20 @@ respuesta_comentarios` (`activo`). Si la persona contesta, sigue el dueño. Perm
   `accion=probar-comentarios` (contesta solo a esa palabra) → el dueño confirma que le llegó → `activo: true`.
 - Cambio de código: `python pruebas/probar_comentarios.py`. En el repo van solo códigos y fechas.
 
+### Respuesta de mensajes de Instagram cuando el dueño no está (29/12/2026, pedido del dueño)
+
+`agente/ausencia.py` (corre dentro de `mensajes.yml`, cada 15 min). **Apagada hasta que el dueño la pruebe** (`config.yaml >
+respuesta_dm > activo`). Solo a quien escribió primero y dentro de las 24 horas (regla de Instagram). De día espera 30 min por si
+contesta el dueño; de 22 a 8 contesta enseguida. Son respuestas fijas, sin IA: precio (sale de `precios.json`, el de la web),
+catálogo, colores, envío, pago, demora y retiro. Reclamos, pedidos hechos, pagos, descuentos, mayoristas, personalizados, código
+postal o lo que no entiende: avisa que sigue una persona. Nunca pasa el alias, ni promete fechas, ni calcula envíos. Siempre dice
+que es automático. Si el dueño habló con esa persona en las últimas 48 h, o la charla la abrió él, no contesta el tema. Cada
+respuesta le llega a Telegram con lo que preguntaron.
+- Ver qué contestaría: `python -m agente.ausencia ver "cuánto sale el llavero"`. Cambio de código: `python pruebas/probar_ausencia.py`.
+- Para encender: el dueño escribe **carpiprueba** más una pregunta desde otra cuenta → `accion=probar-ausencia` → confirma que le
+  llegó → `activo: true`.
+- Producto nuevo con un nombre que la gente dice distinto: sumalo en `respuesta_dm > otros_nombres`.
+
 ### Videos en Mercado Libre (27/12/2026)
 
 ML pide un video corto en 60 avisos. **No se sube el reel de Instagram tal cual:** lo rechazan si muestra precio, promo, logo o
