@@ -41,7 +41,9 @@ def datos(html):
         fila = [p["nombre"] if pack else info["nombre"], p["precio_web"], round(horas(info.get("tiempo")) * n, 2),
                 promo.get("descuento") or 0, promo.get("hasta") or "", p.get("ml") or ""]
         # el nombre va igual que en la hoja Productos de la planilla: con eso calcula las horas
-        filas.append(fila + [[info["nombre"], n]] if pack else fila)
+        if pack or p.get("packs"):
+            fila += [[info["nombre"], n], p.get("packs")]   # `packs`: precio propio por cantidad (llavero de Carpi)
+        filas.append(fila)
     return {"min": extra["precio_minimo"], "mayor": sorted([int(k), v] for k, v in extra["mayorista"].items()),
             "p": sorted(filas, key=lambda f: f[0].lower())}
 

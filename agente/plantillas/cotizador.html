@@ -52,7 +52,7 @@ const P={"min":7000,"mayor":[[2,0.05],[4,0.1]],"p":[["Anillo de precisión para 
 const $=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),num=s=>+String(s||'').replace(/[^\d]/g,'')||0,pesos=n=>'$'+n.toLocaleString('es-AR');
 const nuevo=()=>({p:'',n:1,c:'',o:'',v:''});let S={it:[nuevo()],env:'',dia:''};
 const vale=h=>{if(!h)return false;const[d,m]=h.split('/').map(Number),a=new Date(),f=new Date(a.getFullYear(),m-1,d,23,59);return f>=a&&f-a<40*864e5};
-const unidad=i=>{if(i.p==='otro')return num(i.v);const p=P.p[+i.p],may=P.mayor.filter(([k])=>i.n>=k).map(x=>x[1]).pop()||0,pr=vale(p[4])?p[3]:0;return Math.max(P.min,Math.ceil(Math.round(p[1]*(1-pr)*(1-may))/100)*100)};
+const unidad=i=>{if(i.p==='otro')return num(i.v);const p=P.p[+i.p],pk=p[7]?.findLast(([k])=>i.n>=k);if(pk)return pk[1]/pk[0];const may=P.mayor.filter(([k])=>i.n>=k).map(x=>x[1]).pop()||0,pr=vale(p[4])?p[3]:0;return Math.max(P.min,Math.ceil(Math.round(p[1]*(1-pr)*(1-may))/100)*100)};
 const nombre=i=>i.p==='otro'?i.o||'Pedido especial':P.p[+i.p][0],hoja=i=>i.p!=='otro'&&P.p[+i.p][6]||[nombre(i),1],listos=()=>S.it.filter(i=>i.p!==''&&i.n>0&&(i.p!=='otro'||num(i.v)));
 const copiar=async(b,t)=>{const a=b.textContent;let ok=true;try{await navigator.clipboard.writeText(t)}catch{ok=false}b.textContent=ok?'Copiado':'No se pudo copiar: seleccionalo a mano';setTimeout(()=>b.textContent=a,2200)};
 function mensaje(){const l=listos();if(!l.length)return'Elegí un producto y acá aparece el mensaje.';const sub=l.reduce((a,i)=>a+unidad(i)*i.n,0),en=num(S.env);
@@ -69,7 +69,7 @@ for(const c of['env','dia'])$(c).addEventListener('input',v=>{S[c]=v.target.valu
 $('mas').addEventListener('click',()=>{S.it.push(nuevo());filas();$('p'+(S.it.length-1)).focus();guardar()});
 $('cero').addEventListener('click',()=>{S={it:[nuevo()],env:'',dia:''};filas();guardar()});
 $('cm').addEventListener('click',v=>copiar(v.target,mensaje()));
-$('cp').addEventListener('click',v=>{const d=new Date().toLocaleDateString('sv');copiar(v.target,listos().map((i,k)=>[d,'','','',hoja(i)[0],i.c,i.n*hoja(i)[1],unidad(i)/hoja(i)[1],k?0:num(S.env)].map(x=>String(x).replace(/[\t\n]/g,' ')).join('\t')).join('\n'))});
+$('cp').addEventListener('click',v=>{const d=new Date().toLocaleDateString('sv');copiar(v.target,listos().map((i,k)=>[d,'','','',hoja(i)[0],i.c,i.n*hoja(i)[1],String(Math.round(unidad(i)/hoja(i)[1]*100)/100).replace('.',','),k?0:num(S.env)].map(x=>String(x).replace(/[\t\n]/g,' ')).join('\t')).join('\n'))});
 const abrir=d=>{let g=d;if(!g?.it)try{g=JSON.parse(localStorage.getItem('cotizacion'))}catch{}if(g?.it?.length)S={it:g.it.map(i=>({...nuevo(),...i,p:i.p==='otro'||P.p[+i.p]?i.p:''})),env:g.env||'',dia:g.dia||''};filas()};
 const hot=self.claude?.hot;hot?.snapshot?.(()=>S);if(hot?.ready)hot.ready(abrir);else abrir(hot?.data);
 }</script></body></html>
