@@ -3650,24 +3650,24 @@
       "codigo": 63,
       "estado": "publicado",
       "pack": 1,
-      "categoria": "MLA372008",
-      "categoria_nombre": "Testers y Equipos de Medición > Cuenta Ganado",
+      "categoria": "MLA1347",
+      "categoria_nombre": "Golf > Otros",
       "calculo": [
         {
           "pack": 1,
           "precio": 23400,
-          "comision": 5847,
+          "comision": 6484,
           "envio": 0,
           "filamento": 1964,
-          "ganancia": 15589
+          "ganancia": 14952
         },
         {
           "pack": 2,
           "precio": 46800,
-          "comision": 12737,
+          "comision": 7488,
           "envio": 0,
           "filamento": 3928,
-          "ganancia": 30135
+          "ganancia": 35384
         },
         {
           "pack": 3,
@@ -3697,10 +3697,14 @@
       "referencia": null,
       "envio_estimado": [],
       "fecha": "2026-12-22",
-      "sha_fotos": "82730b6d1d9b9ad66dfc9b535de4ad1b1be93239",
-      "item_id": "MLA2424695623",
-      "link": "http://articulo.mercadolibre.com.ar/MLA-2424695623-anotador-golf-tarjeta-score-9-hoyos-contador-golpes-sin-lapi-_JM",
-      "status_ml": "active"
+      "sha_fotos": "88be5e52b84abbb76dda54407fcab251c58a1e31",
+      "repone": true,
+      "anteriores": [
+        "MLA2424695623"
+      ],
+      "item_id": "MLA2450643563",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-2450643563-anotador-golf-tarjeta-score-9-hoyos-contador-golpes-sin-lapi-_JM",
+      "status_ml": "paused"
     },
     "valija-para-6-pelotas-de-golf": {
       "codigo": 64,
