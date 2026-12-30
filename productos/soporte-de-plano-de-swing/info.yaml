@@ -1,9 +1,9 @@
 nombre: Soporte de plano de swing
-descripcion: 'Sostiene una varilla inclinada a 45° o 55° para marcar el plano del swing, en
-  alfombras o tapetes donde no se puede clavar. Se usa con dos varillas estándar de 3/8" (9,5 mm):
-  la segunda va apoyada en el piso y hace de pata, para que no se vuelque. Las varillas no vienen
-  incluidas. Si lo querés para nuestra varilla desmontable, avisanos y te lo hacemos a medida.
-  Diseño propio.'
+descripcion: 'Sostiene una varilla inclinada a 45° o 55° para marcar el plano del
+  swing, en alfombras o tapetes donde no se puede clavar. Se usa con dos varillas
+  estándar de 3/8" (9,5 mm): la segunda va apoyada en el piso y hace de pata, para
+  que no se vuelque. Las varillas no vienen incluidas. Si lo querés para nuestra varilla
+  desmontable, avisanos y te lo hacemos a medida. Diseño propio.'
 personalizable: Color a elección (10 colores de PLA)
 precio: 12900
 gramos: 57.9
@@ -35,14 +35,15 @@ colores_png:
 - rojo
 - negro
 - amarillo
-- verde
 - blanco
 - azul
-ml_categoria: MLA1347  # Golf > Otros, sin Mercado Envíos: OK del dueño 27/12/2026
+- verde
+ml_categoria: MLA1347
 ml_envio: a_convenir
-problema: "Practicás el swing sin una referencia y no te das cuenta de que salís del plano."
-palabra: "SWING"
-categoria: entrenamiento  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+problema: Practicás el swing sin una referencia y no te das cuenta de que salís del
+  plano.
+palabra: SWING
+categoria: entrenamiento
 combinaciones:
 - nombre: Alta visibilidad
   colores:
@@ -53,30 +54,38 @@ combinaciones:
     cuerpo: negro
     logo: amarillo
 uso_dificil_en_foto: false
-probar_con_el_primer_pedido: Que las dos varillas de 9,5 mm entren y salgan sin forzar, y que parado con una de 120 cm
-  a 45° no se vuelque (30/12/2026, rediseño con pata; está calculado, no impreso).
+probar_con_el_primer_pedido: Que las dos varillas de 9,5 mm entren y salgan sin forzar,
+  y que parado con una de 120 cm a 45° no se vuelque (30/12/2026, rediseño con pata;
+  está calculado, no impreso).
 ficha:
-  colores_motivo: 'Rojo primero: se clava en el pasto del range y tiene que verse en el swing; el verde no se veía.'
-  que_es: Una base con dos tubos inclinados (45° y 55°) para una varilla y un canal en el medio para la segunda, que hace de pata.
-  para_que_sirve: Marca el plano del swing con una varilla inclinada al ángulo justo, en alfombras o tapetes donde
-    no se puede clavar nada. Si en el swing tocás la varilla o pasás muy lejos, saliste del plano. Para el que practica
-    el swing en el driving o en casa.
+  colores_motivo: 'Rojo primero: se clava en el pasto del range y tiene que verse
+    en el swing; el verde no se veía.'
+  que_es: Una base con dos tubos inclinados (45° y 55°) para una varilla y un canal
+    en el medio para la segunda, que hace de pata.
+  para_que_sirve: Marca el plano del swing con una varilla inclinada al ángulo justo,
+    en alfombras o tapetes donde no se puede clavar nada. Si en el swing tocás la
+    varilla o pasás muy lejos, saliste del plano. Para el que practica el swing en
+    el driving o en casa.
   como_se_usa:
   - Apoyás la base detrás de la bola, apuntando al objetivo.
   - 'Metés una varilla en el canal del medio, apoyada en el piso: es la pata.'
   - Calzás la otra en el tubo de 45° (hierros) o en el de 55° (wedges y hierros cortos).
   - Hacés el swing por debajo de la varilla sin tocarla.
-  donde_y_cuando: En la alfombra del driving range, en el tapete de práctica de casa o en el pasto, durante la práctica.
+  donde_y_cuando: En la alfombra del driving range, en el tapete de práctica de casa
+    o en el pasto, durante la práctica.
   escenas:
-  - 'Alfombra de práctica: el soporte rojo con una varilla a 55°, la otra en el piso y la bola adelante.'
-  - 'Detalle de cerca: la varilla entrando en el tubo y los ángulos grabados en la base.'
+  - 'Alfombra de práctica: el soporte rojo con una varilla a 55°, la otra en el piso
+    y la bola adelante.'
+  - 'Detalle de cerca: la varilla entrando en el tubo y los ángulos grabados en la
+    base.'
   - Desde atrás del jugador, la varilla a 45° marcando el plano con la bola.
   errores_a_evitar:
   - El soporte sin varilla (no se entiende) o sin la segunda en el piso (se vuelca).
   - La varilla atravesando el soporte o fuera del tubo.
   - Soporte verde sobre la alfombra verde.
   - En una mesa o repisa.
-  publico: Golfista que trabaja el swing en la práctica; regalo para el que entrena en casa.
+  publico: Golfista que trabaja el swing en la práctica; regalo para el que entrena
+    en casa.
   ocasion: Uso en cada práctica; Navidad y Día del Padre.
 tomas:
 - nombre: uso-1
@@ -348,5 +357,5 @@ evaluacion:
   innovador: 6
   publico: 6
   regalo: 4
-  porque: "Buena referencia para practicar; pide explicación."
+  porque: Buena referencia para practicar; pide explicación.
   fecha: 2026-12-23
