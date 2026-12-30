@@ -11091,6 +11091,37 @@
     }
   },
   {
+    "id": "2027-02-11-reel",
+    "fecha": "2027-02-11",
+    "hora": "19:00",
+    "tipo": "REEL",
+    "producto": "pelota-de-conexion-para-el-swing",
+    "imagenes": [
+      "contenido/media/2027-02-11/reel.mp4"
+    ],
+    "caption": "¿Un brazo se te va de vacaciones en el swing? 😄\n\nVa entre los antebrazos, colgada del cuello. Hacés medio swing: si sigue ahí, los brazos van juntos. Si se cae, uno se escapó.\n\nPedila por mensaje 📩 Diseño propio.\n#swingdegolf #driving #practicadegolf #carpincho\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "mascota": "carpi",
+    "fuente": "reel-explica",
+    "guion": "2027-02-11",
+    "musica": "lobby-time",
+    "voz": true,
+    "etiquetas": {
+      "formato": "reel",
+      "producto": "pelota-de-conexion-para-el-swing",
+      "categoria": "entrenamiento",
+      "hora": "19:00",
+      "franja": "noche",
+      "dia": "jueves",
+      "temporada": "verano",
+      "gancho": "pregunta",
+      "plantilla": "explica",
+      "musica": "lobby-time",
+      "carpi": true,
+      "voz": true
+    }
+  },
+  {
     "id": "2027-02-11-historia-3",
     "fecha": "2027-02-11",
     "hora": "20:30",
