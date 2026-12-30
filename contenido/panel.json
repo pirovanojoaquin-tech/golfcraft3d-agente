@@ -1,9 +1,9 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-30 08:19",
+   "actualizado": "2026-12-30 15:32",
    "hoy": "2026-12-30",
-   "commit": "9fac660",
+   "commit": "01e6d59",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
@@ -157,9 +157,7 @@
      "nombre": "Maceta pelota de golf",
      "estado": "publicado",
      "mascota": null
-    }
-   ],
-   "proximos": [
+    },
     {
      "id": "2026-12-30-historia-1",
      "fecha": "2026-12-30",
@@ -167,7 +165,7 @@
      "tipo": "STORY",
      "producto": "cuenco-green",
      "nombre": "Cuenco green para pelotas y llaves",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
     },
     {
@@ -177,9 +175,11 @@
      "tipo": "CAROUSEL",
      "producto": "cuenco-green",
      "nombre": "Cuenco green para pelotas y llaves",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
-    },
+    }
+   ],
+   "proximos": [
     {
      "id": "2026-12-30-historia-2",
      "fecha": "2026-12-30",
@@ -553,6 +553,16 @@
    ],
    "novedades": [
     {
+     "fecha": "2026-12-30 12:49",
+     "tipo": "producto",
+     "texto": "Publicado en Mercado Libre: Cuenco green para pelotas y llaves x1 a $50.800 (te quedan ~$30.990) · ver aviso"
+    },
+    {
+     "fecha": "2026-12-30 12:45",
+     "tipo": "producto",
+     "texto": "Estreno en Instagram y en la web: Cuenco green para pelotas y llaves (Mercado Libre se publica solo enseguida)"
+    },
+    {
      "fecha": "2026-12-29 15:48",
      "tipo": "web",
      "texto": "Marcador de bola, clip de gorra, arreglapiques y tees ahora se venden en la web de a varios por $10.000 (5, 5, 3 y 16)"
@@ -691,16 +701,6 @@
      "fecha": "2026-12-27 16:30",
      "tipo": "ml",
      "texto": "Fotos nuevas en Mercado Libre: Exhibidor de pared para 12 pelotas (tomas en uso corregidas)"
-    },
-    {
-     "fecha": "2026-12-27 16:26",
-     "tipo": "ml",
-     "texto": "Fotos nuevas en Mercado Libre: Soporte de alineación para launch monitor (tomas en uso corregidas)"
-    },
-    {
-     "fecha": "2026-12-27 16:23",
-     "tipo": "ml",
-     "texto": "Fotos nuevas en Mercado Libre: Marcador de línea para pelota (tomas en uso corregidas)"
     }
    ],
    "fallas": [
@@ -765,56 +765,6 @@
     "url": "/_blob/5089aa285854689f477544563fc9c1c6"
    },
    "proximos": [
-    {
-     "id": "2026-12-30-historia-1",
-     "fecha": "2026-12-30",
-     "hora": "10:00",
-     "tipo": "STORY",
-     "producto": "cuenco-green",
-     "nombre": "Cuenco green para pelotas y llaves",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-30/historia-1.jpg",
-       "url": "/_blob/4fcedd0f527b2efd5c75cbef1c4f6372"
-      }
-     ],
-     "caption": ""
-    },
-    {
-     "id": "2026-12-30-post",
-     "fecha": "2026-12-30",
-     "hora": "12:30",
-     "tipo": "CAROUSEL",
-     "producto": "cuenco-green",
-     "nombre": "Cuenco green para pelotas y llaves",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-30/post-1.jpg",
-       "url": "/_blob/821452c4720413b5f8831c5330025f34"
-      },
-      {
-       "ruta": "contenido/media/2026-12-30/post-2.jpg",
-       "url": "/_blob/f0c124f2dcc07098e840ac4b936a9071"
-      },
-      {
-       "ruta": "contenido/media/2026-12-30/post-3.jpg",
-       "url": "/_blob/45b028a24c38fd651408fe6c343230e9"
-      },
-      {
-       "ruta": "contenido/media/2026-12-30/post-4.jpg",
-       "url": "/_blob/b90445c0f858f37d39da1e2f35d3c5c5"
-      },
-      {
-       "ruta": "contenido/media/2026-12-30/post-5.jpg",
-       "url": "/_blob/4eeb60759a16c1411136aa745a61f77f"
-      }
-     ],
-     "caption": "Último repaso del año: las llaves, el marcador y los tees, todos desaparecidos 🔑\nEl cuenco green, con hoyuelos de pelota y 17 cm de diámetro, junta todo en la entrada o el escritorio. Llegás, vaciás los bolsillos y la próxima salida ya está armada.\nPedilo en tu color 📩\nDiseño original de Dominik´s 3D druck, con permiso.\n#orden #regalogolf #accesoriosdegolf #decogolf\n#golf #golfargentina #impresion3d #golfcraft3d"
-    },
     {
      "id": "2026-12-30-historia-2",
      "fecha": "2026-12-30",
@@ -1370,6 +1320,56 @@
       }
      ],
      "caption": ""
+    },
+    {
+     "id": "2027-01-05-historia-1",
+     "fecha": "2027-01-05",
+     "hora": "10:00",
+     "tipo": "STORY",
+     "producto": "herramienta-de-golf-5-en-1",
+     "nombre": "Herramienta de golf 5 en 1",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-05/historia-1.jpg",
+       "url": null
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "id": "2027-01-05-post",
+     "fecha": "2027-01-05",
+     "hora": "12:30",
+     "tipo": "CAROUSEL",
+     "producto": "herramienta-de-golf-5-en-1",
+     "nombre": "Herramienta de golf 5 en 1",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-05/post-1.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2027-01-05/post-2.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2027-01-05/post-3.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2027-01-05/post-4.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2027-01-05/post-5.jpg",
+       "url": null
+      }
+     ],
+     "caption": "El pique en el green, el tee en el otro bolsillo y las ranuras llenas de tierra 😅\nEsta herramienta de 6,6 cm junta cinco cosas en una pieza: arregla piques, lleva un tee, limpia las ranuras del palo, alinea la bola y sirve de apoyo para el palo.\nPedila en tu color 📩\nDiseño de un autor independiente, con su permiso.\n#arreglapiques #green #accesoriosdegolf #regalogolf\n#golf #golfargentina #impresion3d #golfcraft3d"
     }
    ],
    "destacadas": [
@@ -2211,7 +2211,7 @@
      "productos": 1
     }
    ],
-   "ml_publicados": 67
+   "ml_publicados": 68
   },
   "precios": {
    "produccion": {
@@ -2446,7 +2446,12 @@
      "gramos": 114.7,
      "tiempo": "3 h 43 min",
      "origen": "tercero_con_permiso",
-     "ml": null
+     "ml": {
+      "pack": 1,
+      "precio": 50800,
+      "entrada": null,
+      "pack_entrada": null
+     }
     },
     {
      "slug": "capsula-roscada-para-tees",
@@ -3495,44 +3500,128 @@
   "creditos": {
    "ciclo": "30/12 al 29/01",
    "renueva": "30/01",
-   "gastado_mes": 0,
-   "disponible_mes": 25000,
-   "gastado_semana": 0,
-   "disponible_semana": 6000,
-   "proyeccion_mes": 0,
-   "restante_pct": 1.0,
-   "reels_con_voz": 0,
-   "reels_registrados": 0,
-   "plan_restante": 81,
+   "gastado_mes": 2332,
+   "disponible_mes": 22668,
+   "gastado_semana": 2332,
+   "disponible_semana": 3668,
+   "proyeccion_mes": 72292,
+   "restante_pct": 0.90672,
+   "reels_con_voz": 13,
+   "reels_registrados": 13,
+   "plan_restante": 27749,
    "plan_mensual": 30000,
    "tope_mes": 25000,
    "tope_semana": 6000,
    "reserva": 5000,
    "elevenlabs": {
-    "fecha": "2026-12-28 11:56",
-    "usados": 32206,
-    "limite": 32287
+    "fecha": "2026-12-30 18:15",
+    "usados": 2332,
+    "limite": 30081
    },
    "movimientos": [
+    {
+     "fecha": "2026-12-30 18:15",
+     "concepto": "Voz de Carpi: bienvenida de la app",
+     "creditos": 207,
+     "voz": true
+    },
+    {
+     "fecha": "2026-12-30 18:15",
+     "concepto": "Voz de Carpi: 4 reels del Club",
+     "creditos": 512,
+     "reel": "club-lanzamiento",
+     "voz": true
+    },
+    {
+     "fecha": "2026-12-30 18:15",
+     "concepto": "Voz de Carpi: reel 2027-02-11",
+     "creditos": 116,
+     "reel": "2027-02-11",
+     "voz": true
+    },
+    {
+     "fecha": "2026-12-30 18:15",
+     "concepto": "Voz de Carpi: reel 2027-02-08",
+     "creditos": 125,
+     "reel": "2027-02-08",
+     "voz": true
+    },
+    {
+     "fecha": "2026-12-30 18:15",
+     "concepto": "Voz de Carpi: reel 2027-02-01",
+     "creditos": 110,
+     "reel": "2027-02-01",
+     "voz": true
+    },
+    {
+     "fecha": "2026-12-30 18:15",
+     "concepto": "Voz de Carpi: reel 2027-01-30",
+     "creditos": 127,
+     "reel": "2027-01-30",
+     "voz": true
+    },
+    {
+     "fecha": "2026-12-30 18:15",
+     "concepto": "Voz de Carpi: reel 2027-01-27",
+     "creditos": 140,
+     "reel": "2027-01-27",
+     "voz": true
+    },
+    {
+     "fecha": "2026-12-30 18:15",
+     "concepto": "Voz de Carpi: reel 2027-01-22",
+     "creditos": 150,
+     "reel": "2027-01-22",
+     "voz": true
+    },
+    {
+     "fecha": "2026-12-30 18:15",
+     "concepto": "Voz de Carpi: reel 2027-01-19",
+     "creditos": 114,
+     "reel": "2027-01-19",
+     "voz": true
+    },
+    {
+     "fecha": "2026-12-30 18:15",
+     "concepto": "Voz de Carpi: reel 2027-01-16",
+     "creditos": 102,
+     "reel": "2027-01-16",
+     "voz": true
+    },
+    {
+     "fecha": "2026-12-30 18:15",
+     "concepto": "Voz de Carpi: reel 2027-01-13",
+     "creditos": 142,
+     "reel": "2027-01-13",
+     "voz": true
+    },
+    {
+     "fecha": "2026-12-30 18:15",
+     "concepto": "Voz de Carpi: reel 2027-01-10",
+     "creditos": 135,
+     "reel": "2027-01-10",
+     "voz": true
+    },
+    {
+     "fecha": "2026-12-30 18:15",
+     "concepto": "Voz de Carpi: reel 2027-01-07",
+     "creditos": 138,
+     "reel": "2027-01-07",
+     "voz": true
+    },
+    {
+     "fecha": "2026-12-30 18:15",
+     "concepto": "Voz de Carpi: reel explica-marca",
+     "creditos": 214,
+     "reel": "explica-marca",
+     "voz": true
+    },
     {
      "fecha": "2026-12-17 03:05",
      "concepto": "Voz de Carpi reel 21/12 (2 tomas, eleven_v4)",
      "creditos": 372,
      "reel": "2026-12-21-reel",
      "voz": true
-    },
-    {
-     "fecha": "2026-12-17 03:05",
-     "concepto": "Diseño de la voz de Carpi (3 muestras)",
-     "creditos": 300,
-     "estimado": true
-    },
-    {
-     "fecha": "2026-12-17 03:05",
-     "concepto": "Reel de prueba de Carpi 19/12: 1 clip Kling 2.5 Turbo",
-     "creditos": 1060,
-     "reel": "2026-12-19-reel",
-     "estimado": true
     }
    ]
   },
@@ -3603,12 +3692,6 @@
   "contenido/grilla/2027-02-13.jpg",
   "contenido/media/destacadas/navidad.jpg",
   "contenido/media/destacadas/regalos.jpg",
-  "contenido/media/2026-12-30/historia-1.jpg",
-  "contenido/media/2026-12-30/post-1.jpg",
-  "contenido/media/2026-12-30/post-2.jpg",
-  "contenido/media/2026-12-30/post-3.jpg",
-  "contenido/media/2026-12-30/post-4.jpg",
-  "contenido/media/2026-12-30/post-5.jpg",
   "contenido/media/2026-12-30/historia-2.jpg",
   "contenido/media/2026-12-30/reel.mp4",
   "contenido/media/2026-12-30/historia-3.jpg",
