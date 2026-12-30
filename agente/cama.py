@@ -10,8 +10,10 @@ no se pierden al elegir otra impresora. Si no entra todo, arma `salida-2.3mf`, `
 Con `+planchado` la cara de arriba sale lisa; con `+borde` lleva un borde
 de 3 mm para que no se despegue (piezas largas y finas o paradas). Van en este orden: `+soportes+planchado+borde`.
 
-`--impresora p2s` (256 x 256, por defecto) o `--impresora a2l` (330 x 320, un solo color: un archivo por color, y se cambia
-el rollo entre uno y otro; `--color "#FFFFFF"` lo muestra en su color). Las piezas se apoyan como vienen en el archivo: mirar siempre la imagen `salida.png` y la
+Todo en un solo archivo con varias placas: `"= 1 BLANCO" pieza pieza "= 2 GRIS" pieza` (se imprimen de a una).
+
+`--impresora p2s` (256 x 256, por defecto) o `--impresora a2l` (330 x 320, un solo color: una placa por color, y se cambia
+el rollo entre una y otra; `--color "#FFFFFF"` lo muestra en su color). Las piezas se apoyan como vienen en el archivo: mirar siempre la imagen `salida.png` y la
 vista previa de Bambu Studio antes de imprimir. OJO: los modelos con permiso no se pueden publicar; la salida va a la
 bóveda privada (`Modelos con permiso/Pedidos/`) o a una carpeta fuera de este repo."""
 import argparse
@@ -191,14 +193,22 @@ def ajustes_generales():
     return json.dumps({**json.loads(texto), "filament_colour": [COLOR]}, indent=1, ensure_ascii=False) if COLOR else texto
 
 
-def guardar(salida, puestos, datos):
-    """Proyecto de Bambu Studio con los ajustes de cada pieza."""
+def corrida(n, total):
+    """Dónde pone Bambu Studio la placa n: en cuadrícula, con un 20 % de aire, hacia la derecha y hacia adelante."""
+    columnas = int(np.ceil(np.sqrt(total)))
+    return n % columnas * ANCHO * 1.2, -(n // columnas) * FONDO * 1.2
+
+
+def guardar(salida, placas, datos):
+    """Proyecto de Bambu Studio con los ajustes de cada pieza. placas: [(nombre, puestos)], una al lado de la otra."""
     def u():
         return str(uuid.uuid4())
-    objetos, armado, ajustes, copias, montaje, rels, ident = [], [], [], [], [], [], 100
-    im = dibujo(puestos, datos)
+    objetos, armado, ajustes, montaje, rels, ident = [], [], [], [], [], 100
+    copias = [[] for _ in placas]
+    ims = [dibujo(p, datos) for _, p in placas]
+    todos = [(p, n) for n, (_, puestos) in enumerate(placas) for p in puestos]
     with zipfile.ZipFile(salida, "w", zipfile.ZIP_DEFLATED) as z:
-        for i, k in enumerate(dict.fromkeys(p[0] for p in puestos)):
+        for i, k in enumerate(dict.fromkeys(p[0] for p, _ in todos)):
             dato, malla_id, obj_id = datos[k], 2 * i + 1, 2 * i + 2
             m, medio, nombre = dato["malla"], dato["malla"].extents[2] / 2, escape(dato["nombre"], {'"': "&quot;"})
             ruta = f"/3D/Objects/object_{i + 1}.model"
@@ -225,12 +235,12 @@ def guardar(salida, puestos, datos):
                            f'value="{nombre}"/><metadata key="matrix" value="1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 1"/><mesh_stat face_count='
                            f'"{len(m.faces)}" edges_fixed="0" degenerate_facets="0" facets_removed="0" facets_reversed="0" '
                            'backwards_edges="0"/></part></object>')
-            for j, (_, x, y, g) in enumerate(p for p in puestos if p[0] == k):
+            for j, ((_, x, y, g), n) in enumerate(t for t in todos if t[0][0] == k):
                 ident += 20
                 giro = "0 1 0 -1 0 0" if g else "1 0 0 0 1 0"
-                donde = f"{giro} 0 0 1 {x:.3f} {y:.3f} {medio:.5f}"
+                donde = f"{giro} 0 0 1 {x + corrida(n, len(placas))[0]:.3f} {y + corrida(n, len(placas))[1]:.3f} {medio:.5f}"
                 armado.append(f'<item objectid="{obj_id}" p:UUID="{u()}" transform="{donde}" printable="1"/>')
-                copias.append(f'<model_instance><metadata key="object_id" value="{obj_id}"/><metadata key="instance_id" value="{j}"/>'
+                copias[n].append(f'<model_instance><metadata key="object_id" value="{obj_id}"/><metadata key="instance_id" value="{j}"/>'
                               f'<metadata key="identify_id" value="{ident}"/></model_instance>')
                 montaje.append(f'<assemble_item object_id="{obj_id}" instance_id="{j}" transform="{donde}" offset="0 0 0"/>')
         z.writestr("3D/3dmodel.model", f'<?xml version="1.0" encoding="UTF-8"?>\n<model {NS}><metadata name="Application">'
@@ -238,36 +248,41 @@ def guardar(salida, puestos, datos):
                    f'Pedido</metadata><resources>{"".join(objetos)}</resources><build p:UUID="{u()}">{"".join(armado)}</build></model>')
         z.writestr("3D/_rels/3dmodel.model.rels", RELS.format("".join(rels)))
         z.writestr("Metadata/model_settings.config", '<?xml version="1.0" encoding="UTF-8"?>\n<config>' + "".join(ajustes)
-                   + '<plate><metadata key="plater_id" value="1"/><metadata key="plater_name" value="Pedido"/><metadata key="locked" '
-                   'value="false"/><metadata key="thumbnail_file" value="Metadata/plate_1.png"/>' + "".join(copias) + "</plate><assemble>"
+                   + "".join(f'<plate><metadata key="plater_id" value="{n + 1}"/><metadata key="plater_name" value="{escape(nombre)}"/>'
+                             '<metadata key="locked" value="false"/><metadata key="thumbnail_file" value="Metadata/plate_'
+                             f'{n + 1}.png"/>{"".join(copias[n])}</plate>' for n, (nombre, _) in enumerate(placas)) + "<assemble>"
                    + "".join(montaje) + "</assemble></config>")
         z.writestr("Metadata/project_settings.config", ajustes_generales())
         z.writestr("[Content_Types].xml", CONTENIDO)
-        chica = io.BytesIO()
-        im.resize((512, 512)).save(chica, "PNG")
-        z.writestr("Metadata/plate_1.png", chica.getvalue())
+        for n, im in enumerate(ims):
+            chica = io.BytesIO()
+            im.resize((512, 512)).save(chica, "PNG")
+            z.writestr(f"Metadata/plate_{n + 1}.png", chica.getvalue())
         z.writestr("_rels/.rels", RELS.format(
             f'<Relationship Target="/3D/3dmodel.model" Id="rel-1" Type="{MODELO_3D}"/><Relationship Target="/Metadata/plate_1.png" '
             'Id="rel-2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/thumbnail"/>'))
-    im.save(Path(salida).with_suffix(".png"))
+    for n, im in enumerate(ims):
+        im.save(Path(salida).with_suffix(".png" if not n else f".{n + 1}.png"))
 
 
-def controlar(salida, cantidad):
+def controlar(salida, cantidad, total=1):
     """Relee el 3MF: todas las piezas, dentro de la cama, apoyadas y sin tocarse."""
     import trimesh
     s = trimesh.load(str(salida))
-    ocupado = np.zeros((FONDO + 2, ANCHO + 2), int)
+    ocupado = np.zeros((total, FONDO + 2, ANCHO + 2), int)
     nodos = list(s.graph.nodes_geometry)
     assert len(nodos) == cantidad, f"quedaron {len(nodos)} piezas de {cantidad}"
     for n in nodos:
         T, g = s.graph[n]
         m = s.geometry[g].copy()
         m.apply_transform(T)
+        k = min(range(total), key=lambda k: np.hypot(*(m.bounds.mean(axis=0)[:2] - corrida(k, total) - np.array([ANCHO, FONDO]) / 2)))
+        m.apply_translation([-corrida(k, total)[0], -corrida(k, total)[1], 0])
         assert abs(m.bounds[0][2]) < 0.01, "una pieza no apoya en la cama"
         assert (m.bounds[0][:2] >= MARGEN - 1).all() and (m.bounds[1][:2] <= np.array([ANCHO, FONDO]) - MARGEN + 1).all(), "una pieza se sale de la cama"
         h, mn = huella(m)
         x, y = np.floor(mn).astype(int)
-        ocupado[y:y + h.shape[0], x:x + h.shape[1]] += h
+        ocupado[k, y:y + h.shape[0], x:x + h.shape[1]] += h
     assert ocupado.max() <= 1, "hay piezas encimadas"
 
 
@@ -280,22 +295,31 @@ def main():
     a = ap.parse_args()
     global ANCHO, FONDO, ESQUINA, PLANTILLA, COLOR
     (ANCHO, FONDO, ESQUINA, PLANTILLA), COLOR = IMPRESORAS[a.impresora], a.color
-    datos, unidades = {}, []
+    datos, grupos = {}, [("Pedido", [])]
     for texto in a.piezas:
+        if texto.startswith("="):                     # "= 1 BLANCO": las piezas que siguen van en otra placa del mismo archivo
+            grupos.append((texto.lstrip("= "), []))
+            continue
         que, n, cant, capa, paredes, relleno, trama, soportes, planchado, borde = leer(texto)
         for nombre, m in mallas(que, n):
             k = f"{len(datos) + 1}. {nombre}"
             datos[k] = dict(nombre=nombre, malla=m, capa=capa, paredes=paredes, relleno=relleno, dibujo=trama,
                             soportes=soportes, planchado=planchado, borde=borde)
-            unidades += [(k, m)] * cant
-    camas = acomodar(unidades)
-    for i, puestos in enumerate(camas):
+            grupos[-1][1].extend([(k, m)] * cant)
+    placas = []
+    for nombre, unidades in grupos:
+        camas = acomodar(unidades)
+        placas += [(nombre if len(camas) == 1 else f"{nombre} ({i + 1})", c) for i, c in enumerate(camas)]
+    juntas = len(grupos) > 1
+    for i, tanda in enumerate([placas] if juntas else [[p] for p in placas]):
         s = a.salida if not i else a.salida.with_stem(f"{a.salida.stem}-{i + 1}")
-        guardar(s, puestos, datos)
-        controlar(s, len(puestos))
-        print(f"{s}: {len(puestos)} piezas")
-        for k in dict.fromkeys(p[0] for p in puestos):
-            print(f"   {sum(p[0] == k for p in puestos)} x {datos[k]['nombre']} (capa {datos[k]['capa']}, {datos[k]['paredes']} paredes, relleno {datos[k]['relleno']} % {datos[k]['dibujo']})")
+        guardar(s, tanda, datos)
+        controlar(s, sum(len(p) for _, p in tanda), len(tanda))
+        print(f"{s}: {len(tanda)} placa(s)")
+        for nombre, puestos in tanda:
+            print(f"  {nombre}: {len(puestos)} piezas")
+            for k in dict.fromkeys(p[0] for p in puestos):
+                print(f"   {sum(p[0] == k for p in puestos)} x {datos[k]['nombre']} (capa {datos[k]['capa']}, {datos[k]['paredes']} paredes, relleno {datos[k]['relleno']} % {datos[k]['dibujo']})")
 
 
 if __name__ == "__main__":

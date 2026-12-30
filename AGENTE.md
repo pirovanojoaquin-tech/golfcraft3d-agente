@@ -529,7 +529,7 @@ Cuando el dueño pide el archivo para imprimir un pedido:
 2. `python -m agente.cama salida.3mf "molde.3mf*4@0.16" "soporte.stl*1@0.20/3" un-slug*5` acomoda todo en 256 x 256, con capa y
    paredes por pieza, y controla que nada se encime ni se salga. Si no entra, arma más camas. Mirá siempre el `.png`. Bambu Studio
    no corre acá: decíselo al dueño y pedile que mire la vista previa antes de imprimir.
-   Para la A2L (330 x 320, un solo color): `--impresora a2l --color "#FFFFFF"`, un archivo por color; `+borde` en piezas largas o paradas.
+   Para la A2L (330 x 320, un solo color): `--impresora a2l --color "#FFFFFF"`, y todo en un solo archivo con una placa por color (`"= 1 BLANCO" piezas "= 2 GRIS" piezas`); `+borde` en piezas largas o paradas.
 3. Medí lo que tiene que encajar (la pelota mide 42,7 mm) y avisá si entra justo.
 4. Los archivos con permiso y el 3MF van a la bóveda privada (`Modelos con permiso/Pedidos/`), **nunca a este repo**.
 5. Vista previa para el cliente: un render de la escena `real` con los modelos y cantidades del pedido juntos, en su color, más la
