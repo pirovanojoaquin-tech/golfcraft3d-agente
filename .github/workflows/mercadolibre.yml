@@ -19,7 +19,7 @@ on:
   workflow_dispatch:
     inputs:
       accion:
-        description: "proponer | publicar | rechazar | evento | revisar | autorizar | link | diagnostico | calidad | titulos (CAMBIA los títulos publicados) | entrada | reporte | fotos | pausar | reactivar | activar_envios | explicar_envio | explicar_envio_simular (solo lectura) | corregir_titulo | completar_ficha | completar_ficha_simular (solo lectura) | corregir_texto | corregir_texto_simular (solo lectura) | sacar_retiro | cambiar_categoria | cambiar_categorias | pasar_con_envio | republicar | moderaciones | por_corregir (solo lectura) | probar_categorias | envios | preguntas | cobros (solo lectura) | clips_ver (solo lectura) | categorias_envio (solo lectura) | arbol_envio (solo lectura) | envio_propio (solo lectura) | comisiones (solo lectura) | plata (números al Drive privado, para el Panel) | plata_probar (solo lectura) | recalcular_comisiones | sumar_envio | actualizar_precio | cotizar | pedido_probar | pedido_publicar | notificaciones (solo lectura) | quejas (solo lectura) | avisos"
+        description: "proponer | publicar | rechazar | evento | revisar | autorizar | link | diagnostico | calidad | titulos (CAMBIA los títulos publicados) | titulos_simular (solo lectura) | entrada | reporte | fotos | pausar | reactivar | activar_envios | explicar_envio | explicar_envio_simular (solo lectura) | corregir_titulo | completar_ficha | completar_ficha_simular (solo lectura) | corregir_texto | corregir_texto_simular (solo lectura) | sacar_retiro | cambiar_categoria | cambiar_categorias | pasar_con_envio | republicar | moderaciones | por_corregir (solo lectura) | probar_categorias | envios | preguntas | cobros (solo lectura) | clips_ver (solo lectura) | categorias_envio (solo lectura) | arbol_envio (solo lectura) | envio_propio (solo lectura) | comisiones (solo lectura) | plata (números al Drive privado, para el Panel) | plata_probar (solo lectura) | recalcular_comisiones | sumar_envio | actualizar_precio | cotizar | pedido_probar | pedido_publicar | notificaciones (solo lectura) | quejas (solo lectura) | avisos"
         required: true
         default: revisar
       producto:
@@ -224,7 +224,7 @@ jobs:
       - name: Calidad, títulos, pack de entrada, mayoristas y reporte
         env:
           ML_DEBUG: "1"
-        if: contains(fromJSON('["calidad","mejorar_calidad","mayoristas_todos","titulos","reporte","entrada"]'), env.ACCION)
+        if: contains(fromJSON('["calidad","mejorar_calidad","mayoristas_todos","titulos","titulos_simular","reporte","entrada"]'), env.ACCION)
         run: |
           if [ "$ACCION" = entrada ]; then python -m agente.mercadolibre entrada "${PRODUCTO:-todos}"
           else python -m agente.mercadolibre "$ACCION"; fi

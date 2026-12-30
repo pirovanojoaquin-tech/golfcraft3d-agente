@@ -715,8 +715,10 @@ def completar_ficha(slug, simular=False):
 
 
 def corregir_texto(slug, simular=False):
-    """Pasa la descripción corregida de info.yaml al aviso publicado (con OK del dueño). Cambia solo ese párrafo, el primero después del título."""
-    nuevo = " ".join(info_producto(slug)["descripcion"].split())
+    """Pasa la descripción corregida de info.yaml al aviso publicado (con OK del dueño). Cambia ese párrafo, el primero después del título, y los renglones de peso y medidas."""
+    info = info_producto(slug)
+    nuevo = " ".join(info["descripcion"].split())
+    datos = {l.split(":")[0]: l for l in descripcion(info, 1, ["negro"], False).split("\n") if l.startswith(("Peso ", "Medidas "))}
     for s, etiqueta, item_id, n in avisos_publicados(cargar()):
         if s != slug:
             continue
@@ -726,7 +728,7 @@ def corregir_texto(slug, simular=False):
             print(f"TEXTO {slug} {etiqueta}: no se reconoce la descripción, no se toca")
             continue
         partes[1] = nuevo
-        texto = "\n\n".join(partes)
+        texto = "\n".join(datos.get(l.split(":")[0], l) for l in "\n\n".join(partes).split("\n"))
         if texto == antes or simular:
             print(f"TEXTO {slug} {etiqueta} {item_id}: {'ya estaba' if texto == antes else 'se cambiaría a:'}\n{texto}")
             continue
@@ -1273,23 +1275,37 @@ def mayoristas_todos():
             print(f"{slug} {etiqueta}: precios mayoristas no se pudo ({e})")
 
 
-def titulos():
-    """Actualiza el título de los avisos con `ml_titulo` (palabras que más se buscan) si cambió."""
-    estado = cargar()
-    for slug, etiqueta, item_id, n in avisos_publicados(estado):
+def titulos_simular():
+    """Solo lectura: qué títulos cambiaría `titulos`."""
+    titulos(simular=True)
+
+
+def titulos(simular=False):
+    """CAMBIA en ML el título de los avisos publicados cuyo `titulo()` cambió (solo con OK del dueño). Saltea los de
+    config.yaml > mercadolibre > titulos_en_espera (ventas sin entregar)."""
+    fallas = []
+    for slug, etiqueta, item_id, n in avisos_publicados(cargar()):
         nuevo = titulo(info_producto(slug), n)
-        actual = api("GET", f"/items/{item_id}").get("title")
-        if (actual or "").lower() == nuevo.lower():  # ML capitaliza cada palabra
+        it = api("GET", f"/items/{item_id}")
+        actual = it.get("family_name") or it.get("title") or ""
+        if actual.lower() == nuevo.lower() or slug in (CFG.get("titulos_en_espera") or []):  # ML capitaliza cada palabra
             continue
-        for campo in ("title", "family_name"):  # en los "productos de usuario" el título sale de family_name
+        if simular:
+            print(f"TITULO {slug} {etiqueta} {item_id}: se cambiaría {actual} -> {nuevo}")
+            continue
+        # en los "productos de usuario" el título sale de family_name, que tiene su propia ruta
+        for ruta, campo in (("/family_name", "family_name"), ("", "family_name"), ("", "title")):
             try:
-                api("PUT", f"/items/{item_id}", json={campo: nuevo})
-                print(f"{slug} {etiqueta}: {actual} -> {nuevo} ({campo})")
+                api("PUT", f"/items/{item_id}{ruta}", json={campo: nuevo})
+                it = api("GET", f"/items/{item_id}")
+                print(f"TITULO {slug} {etiqueta} {item_id}: {actual} -> {it.get('title')} [{it.get('status')} {it.get('sub_status')}]")
                 break
             except ErrorML as e:
                 error = e
         else:
-            print(f"{slug} {etiqueta}: ML no dejó cambiar el título ({error})")
+            fallas.append(slug)
+            print(f"TITULO {slug} {etiqueta} {item_id}: ML no dejó cambiarlo ({str(error)[:200]})")
+    print(f"TITULO fallas: {fallas or 'ninguna'}")
 
 
 def reporte():
@@ -2231,7 +2247,7 @@ def probar_categorias():
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for c in ("pendientes", "aprobaciones", "revisar", "link", "diagnostico", "titulos", "reporte", "calidad", "mejorar_calidad", "mayoristas_todos", "moderaciones", "por_corregir", "probar_categorias", "envios", "preguntas", "cobros", "clips_ver", "categorias_envio", "arbol_envio", "envio_propio", "comisiones", "recalcular_comisiones", "avisos", "notificaciones"):
+    for c in ("pendientes", "aprobaciones", "revisar", "link", "diagnostico", "titulos", "titulos_simular", "reporte", "calidad", "mejorar_calidad", "mayoristas_todos", "moderaciones", "por_corregir", "probar_categorias", "envios", "preguntas", "cobros", "clips_ver", "categorias_envio", "arbol_envio", "envio_propio", "comisiones", "recalcular_comisiones", "avisos", "notificaciones"):
         sub.add_parser(c)
     for c in ("proponer", "publicar", "fallo", "rechazar", "probar", "entrada", "fotos", "pausar", "sacar_retiro", "pedido_probar", "pedido_publicar", "pedido_corregir"):
         sub.add_parser(c).add_argument("slug")
@@ -2279,7 +2295,7 @@ def main():
         link_autorizacion()
     elif a.cmd == "diagnostico":
         diagnostico()
-    elif a.cmd in ("pendientes", "aprobaciones", "revisar", "titulos", "reporte", "calidad", "mejorar_calidad",
+    elif a.cmd in ("pendientes", "aprobaciones", "revisar", "titulos", "titulos_simular", "reporte", "calidad", "mejorar_calidad",
                    "mayoristas_todos", "moderaciones", "por_corregir", "probar_categorias", "envios", "preguntas", "cobros", "clips_ver", "categorias_envio", "arbol_envio", "envio_propio", "comisiones", "recalcular_comisiones", "avisos", "notificaciones"):
         globals()[a.cmd]()
     elif a.cmd == "entrada" and a.slug == "todos":
