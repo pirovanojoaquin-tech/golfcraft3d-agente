@@ -10668,6 +10668,37 @@
     }
   },
   {
+    "id": "2027-02-08-reel",
+    "fecha": "2027-02-08",
+    "hora": "19:00",
+    "tipo": "REEL",
+    "producto": "pelotas-de-putt-con-caras-planas-x3",
+    "imagenes": [
+      "contenido/media/2027-02-08/reel.mp4"
+    ],
+    "caption": "¿Le pegaste derecho? Esta pelota no te miente ⛳\n\nTiene los costados planos: si le pegás derecho, rueda. Torcido, se cae. Son tres, y la tres no perdona.\n\nPedilas por mensaje 📩 Diseño propio.\n#putt #practicadegolf #entrenamientodegolf #carpincho\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "mascota": "carpi",
+    "fuente": "reel-explica",
+    "guion": "2027-02-08",
+    "musica": "wallpaper",
+    "voz": true,
+    "etiquetas": {
+      "formato": "reel",
+      "producto": "pelotas-de-putt-con-caras-planas-x3",
+      "categoria": "entrenamiento",
+      "hora": "19:00",
+      "franja": "noche",
+      "dia": "lunes",
+      "temporada": "verano",
+      "gancho": "pregunta",
+      "plantilla": "explica",
+      "musica": "wallpaper",
+      "carpi": true,
+      "voz": true
+    }
+  },
+  {
     "id": "2027-02-08-historia-3",
     "fecha": "2027-02-08",
     "hora": "20:30",
