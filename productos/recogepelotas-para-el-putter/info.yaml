@@ -351,3 +351,6 @@ evaluacion:
   regalo: 7
   porque: "Al dueño no le parece un buen producto (23/12/2026): no promocionarlo."
   fecha: 2026-12-23
+ml_ficha:  # el color de la portada del aviso: si no coincide, ML lo frena (30/12/2026)
+  COLOR: Blanco
+  MAIN_COLOR: Blanco
