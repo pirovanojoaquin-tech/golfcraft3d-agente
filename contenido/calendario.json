@@ -9650,6 +9650,37 @@
     }
   },
   {
+    "id": "2027-02-01-reel",
+    "fecha": "2027-02-01",
+    "hora": "19:00",
+    "tipo": "REEL",
+    "producto": "portatees-colgante",
+    "imagenes": [
+      "contenido/media/2027-02-01/reel.mp4"
+    ],
+    "caption": "¿Qué hay en el fondo de tu bolsa cuando buscás un tee? 🍌\n\nSeis tees en fila, colgados de la bolsa. Sacás uno y salís.\n\nPedilo en tu color por mensaje 📩\nDiseño de un autor independiente, con su permiso.\n#tees #bolsadegolf #accesoriosdegolf #carpincho\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "mascota": "carpi",
+    "fuente": "reel-explica",
+    "guion": "2027-02-01",
+    "musica": "hyperfun",
+    "voz": true,
+    "etiquetas": {
+      "formato": "reel",
+      "producto": "portatees-colgante",
+      "categoria": "accesorio",
+      "hora": "19:00",
+      "franja": "noche",
+      "dia": "lunes",
+      "temporada": "verano",
+      "gancho": "pregunta",
+      "plantilla": "explica",
+      "musica": "hyperfun",
+      "carpi": true,
+      "voz": true
+    }
+  },
+  {
     "id": "2027-02-01-historia-3",
     "fecha": "2027-02-01",
     "hora": "20:30",
