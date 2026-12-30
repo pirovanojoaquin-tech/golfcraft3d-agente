@@ -182,7 +182,7 @@ def render_slide(s, slug_default, dia=None):
         info = producto(slug)
         if "medidas_mm" not in info:
             sys.exit(f"{slug} no tiene medidas_mm (renders.yml)")
-        return disenio.slide_medidas(png(slug, s.get("png", "detalle.png")), info["medidas_mm"], info["gramos"],
+        return disenio.slide_medidas(png(slug, s.get("png", "detalle.png")), info["medidas_mm"], info.get("gramos_pieza") or info["gramos"],
                                      s.get("tono", "crema"), s.get("titulo", "Medidas reales"))
     if tipo == "pasos" and s.get("foto"):
         return disenio.slide_pasos_foto(s["titulo"], s["pasos"], foto(slug, s["foto"]), s.get("carpi"))

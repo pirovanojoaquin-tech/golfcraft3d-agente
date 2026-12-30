@@ -743,7 +743,7 @@ def descripcion(info, n, colores, con_variantes):
     lineas = [info["nombre"].upper(), "", info.get("descripcion", "").strip(), ""]
     if n > 1:
         lineas.append(f"Pack de {n} unidades.")
-    lineas += [f"Material: {CONFIG['produccion']['material']} (impreso en 3D).", f"{'Peso del juego' if info.get('medidas_unidad') else 'Peso por unidad'}: {round(info['gramos'])} g."]
+    lineas += [f"Material: {CONFIG['produccion']['material']} (impreso en 3D).", f"{'Peso del juego' if info.get('medidas_unidad') else 'Peso por unidad'}: {round(info.get('gramos_pieza') or info['gramos'])} g."]
     if info.get("medidas_unidad"):   # packs: lo que mide cada unidad, no el conjunto de la foto
         m = info["medidas_unidad"]
         lineas.append(f"Medidas aproximadas de cada unidad: {m['largo']} x {m['ancho']} x {m['alto']} mm.")
@@ -809,7 +809,7 @@ def atributos_principales(info, n, atributos, ya):
         "LENGTH": f"{m['largo']} mm" if m.get("largo") else None,
         "WIDTH": f"{m['ancho']} mm" if m.get("ancho") else None,
         "HEIGHT": f"{m['alto']} mm" if m.get("alto") else None,
-        "WEIGHT": f"{round(info['gramos'])} g" if info.get("gramos") else None,
+        "WEIGHT": f"{round(info.get('gramos_pieza') or info['gramos'])} g" if info.get("gramos") else None,
     }
     extra = []
     for a in atributos.values():

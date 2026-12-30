@@ -433,7 +433,8 @@ para conservar las que tiene: `db` con reglas de escritura solo para editores y 
    Si cambiaron los gramos o el precio de un solo producto: corregí `info.yaml` y corré `accion=actualizar_precio` (también con OK). Si el dueño aprobó un
    precio exacto: `producto="carpeta 1=23300 2=42200"`. Las acciones que escriben en ML van de a una: juntas, una pisa el registro de la otra.
    Títulos: primero `titulos_simular`, y lo que no se aprobó va en `config.yaml > titulos_en_espera`.
-   En las piezas que van repetidas, `gramos` del producto suma TODAS las copias (el soporte de launch monitor contaba 1 de 3 tornillos).
+   En las piezas que van repetidas, `gramos` del producto suma TODAS las copias (el soporte de launch monitor contaba 1 de 3 tornillos). También suma los soportes de impresión; lo que pesa
+   la pieza terminada va en `gramos_pieza` y es lo que se le dice al cliente.
    **Avisos frenados (27/12/2026):** `accion=por_corregir` lista todo lo que la web de ML muestra como "Pendientes por corregir"
    o "Inactivas", con el motivo. "El título y/o las fotos no coinciden con el producto" se arregla así: la portada tiene que
    decir sola qué es (tee calado: pelota apoyada arriba, `ml_portada_pelota`), y el título no puede terminar en una pieza de otro
