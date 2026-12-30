@@ -325,6 +325,8 @@ def actualizar(simular=False, repreciar=False):
         if not info_path.exists():
             continue
         info = yaml.safe_load(info_path.read_text(encoding="utf-8"))
+        if info.get("ml_precios_fijos"):
+            continue  # precio de ML puesto a mano por el dueño (30/12/2026, llavero): no se toca solo
         precio_unidad = cambios_ig.get(slug, (0, info.get("precio") or 0))[1]
         if repreciar:
             # Suba del dueño: los avisos de ML suben en la MISMA proporción que el precio de IG de ese producto

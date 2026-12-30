@@ -335,7 +335,8 @@ def plata(x):
 
 def costo_filamento(info):
     prod = CONFIG["produccion"]
-    return info["gramos"] * prod.get("costo_kg_filamento", prod["precio_kg_filamento"]) / 1000
+    # `costo_extra_unidad`: lo que se compra para cada unidad (el herraje del llavero)
+    return info["gramos"] * prod.get("costo_kg_filamento", prod["precio_kg_filamento"]) / 1000 + (info.get("costo_extra_unidad") or 0)
 
 
 def dimensiones(info, n):
@@ -437,6 +438,9 @@ def calcular(info, user_id):
         precio = redondear(unidad * n * (1 - CFG["descuento_pack"].get(n, 0)))
         base = precio
         precio, com, env = con_envio_sumado(base, cat, info, n, user_id)
+        if n in (info.get("ml_precios_fijos") or {}):   # precio puesto a mano por el dueño: no pasa por la fórmula
+            precio = base = info["ml_precios_fijos"][n]
+            com, env = comision(precio, cat), envio_a_cargo(precio, info, n, user_id)
         fil = costo_filamento(info) * n
         filas.append({"pack": n, "precio": precio, "comision": round(com), "envio": round(env), "envio_sumado": precio - base,
                       "filamento": round(fil), "ganancia": round(precio - com - env - fil)})
@@ -718,7 +722,6 @@ def completar_ficha(slug, simular=False):
 def corregir_texto(slug, simular=False):
     """Pasa la descripción corregida de info.yaml al aviso publicado (con OK del dueño). Cambia ese párrafo, el primero después del título, y los renglones de peso y medidas."""
     info = info_producto(slug)
-    nuevo = " ".join(info["descripcion"].split())
     datos = {l.split(":")[0]: l for l in descripcion(info, 1, ["negro"], False).split("\n") if l.startswith(("Peso ", "Medidas "))}
     for s, etiqueta, item_id, n in avisos_publicados(cargar()):
         if s != slug:
@@ -728,7 +731,7 @@ def corregir_texto(slug, simular=False):
         if len(partes) < 3:
             print(f"TEXTO {slug} {etiqueta}: no se reconoce la descripción, no se toca")
             continue
-        partes[1] = nuevo
+        partes[1] = nuevo = " ".join(parrafo(info, n).split())
         texto = "\n".join(datos.get(l.split(":")[0], l) for l in "\n\n".join(partes).split("\n"))
         if texto == antes or simular:
             print(f"TEXTO {slug} {etiqueta} {item_id}: {'ya estaba' if texto == antes else 'se cambiaría a:'}\n{texto}")
@@ -738,9 +741,16 @@ def corregir_texto(slug, simular=False):
         print(f"TEXTO {slug} {etiqueta} {item_id}: {'cambiado' if nuevo[:60] in quedo else 'NO QUEDÓ'}")
 
 
+def parrafo(info, n):
+    """El texto de info.yaml y, en el aviso de una unidad, el dato de que existe un pack (`ml_pack_entrada`)."""
+    texto = info.get("descripcion", "").strip()
+    pack = info.get("ml_pack_entrada") or 0
+    return texto + (f" También está el pack de {pack} unidades: lo encontrás en nuestras publicaciones." if pack > n else "")
+
+
 def descripcion(info, n, colores, con_variantes):
     m = info.get("medidas_mm")
-    lineas = [info["nombre"].upper(), "", info.get("descripcion", "").strip(), ""]
+    lineas = [info["nombre"].upper(), "", parrafo(info, n), ""]
     if n > 1:
         lineas.append(f"Pack de {n} unidades.")
     lineas += [f"Material: {CONFIG['produccion']['material']} (impreso en 3D).", f"{'Peso del juego' if info.get('medidas_unidad') else 'Peso por unidad'}: {round(info.get('gramos_pieza') or info['gramos'])} g."]
@@ -967,6 +977,11 @@ def entrada(slug, frenado=None):
     from . import fotos_ml
     estado = cargar()
     p = estado["productos"].get(slug) or {}
+    info = info_producto(slug)
+    fijo = info.get("ml_pack_entrada")
+    if fijo and p.get("calculo"):   # pack y precio elegidos por el dueño (ml_precios_fijos), aunque sea más grande que el principal
+        p["pack_entrada"] = fijo
+        p["calculo"] = calcular({**info, "ml_categoria": p["categoria"]}, estado["user_id"])["filas"]
     if p.get("estado") != "publicado" or (p.get("entrada") or {}).get("item_id") != frenado:
         print(f"{slug}: no publicado o ya tiene pack de entrada")
         return
@@ -979,7 +994,6 @@ def entrada(slug, frenado=None):
     n, carpeta = f["pack"], f"ml-x{f['pack']}"
     fotos_ml.generar(slug, n, carpeta)
     sha = subir(f"Mercado Libre: fotos del pack x{n} de {slug}", [f"productos/{slug}/fotos/{carpeta}"])
-    info = info_producto(slug)
     propio = info.get("ml_entrada") or {}  # si el pack chico va en otra categoría que el principal (ml_categoria, ml_envio)
     info = {**info, **propio}
     cat = propio.get("ml_categoria", p["categoria"])
@@ -990,10 +1004,13 @@ def entrada(slug, frenado=None):
     nuevo = api("POST", "/items", json=item)
     api("POST", f"/items/{nuevo['id']}/description", json={"plain_text": con_envio(texto, api("GET", f"/items/{nuevo['id']}"))})
     try:
-        mayoristas(nuevo["id"])
+        if n not in (info.get("ml_precios_fijos") or {}):   # sin descuento por cantidad encima del precio del dueño
+            mayoristas(nuevo["id"])
     except ErrorML as e:
         print(f"Precios mayoristas del pack de entrada: {e}")
+    print(f"{slug}: pack x{n} publicado {nuevo['id']} [{nuevo.get('status')} {nuevo.get('sub_status')}] {f}")
     estado = cargar()
+    estado["productos"][slug]["calculo"] = p["calculo"]
     estado["productos"][slug]["entrada"] = {"pack": n, "item_id": nuevo["id"], "link": nuevo.get("permalink", ""),
                                              "precio": f["precio"], "ganancia": f["ganancia"]}
     guardar(estado)
@@ -1272,6 +1289,8 @@ def mayoristas(item_id):
 
 def mayoristas_todos():
     for slug, etiqueta, item_id, n in avisos_publicados(cargar()):
+        if n in (info_producto(slug).get("ml_precios_fijos") or {}):
+            continue
         try:
             print(f"{slug} {etiqueta}: {mayoristas(item_id)}")
         except ErrorML as e:
