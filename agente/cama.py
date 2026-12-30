@@ -4,7 +4,7 @@ Uso: python -m agente.cama salida.3mf "molde.3mf*4@0.16" "portapelotas.stl*1@0.2
 
 Cada pieza: archivo .stl/.3mf (o el slug de un producto) * cantidad @ altura de capa / paredes. Sin nada: 1 unidad, 0,20 y 2
 paredes. Relleno: 15 % gyroid, o el que se pida al final (`@0.20/2%10lightning`, `@0.20/3%100rectilinear`; con lightning la
-pieza va casi hueca: 3 capas arriba y 2 abajo). De un 3MF con varias piezas se toma la primera; `archivo.3mf#2` toma la segunda. Los ajustes van por pieza, así
+pieza va casi hueca: 3 capas arriba y 2 abajo). Con `+soportes` al final lleva soportes de árbol (`figura.stl*1@0.20/2+soportes`). De un 3MF con varias piezas se toma la primera; `archivo.3mf#2` toma la segunda. Los ajustes van por pieza, así
 no se pierden al elegir otra impresora. Si no entra todo, arma `salida-2.3mf`, `salida-3.3mf`...
 
 La cama es de 256 x 256 (P2S). Las piezas se apoyan como vienen en el archivo: mirar siempre la imagen `salida.png` y la
@@ -24,7 +24,7 @@ import numpy as np
 RAIZ = Path(__file__).resolve().parent.parent
 CAMA, MARGEN, AIRE = 256, 7, 7           # mm; AIRE: lugar entre piezas (entra el borde automático)
 ESQUINA = (20, 30)                       # adelante a la izquierda no se imprime: ahí purga la boquilla
-ITEM = re.compile(r"^(?P<que>.+?)(?:#(?P<n>\d+))?(?:\*(?P<cant>\d+))?(?:@(?P<capa>0?\.\d+)(?:/(?P<paredes>\d))?(?:%(?P<relleno>\d+)(?P<dibujo>[a-z]+)?)?)?$")
+ITEM = re.compile(r"^(?P<que>.+?)(?:#(?P<n>\d+))?(?:\*(?P<cant>\d+))?(?:@(?P<capa>0?\.\d+)(?:/(?P<paredes>\d))?(?:%(?P<relleno>\d+)(?P<dibujo>[a-z]+)?)?)?(?P<soportes>\+soportes)?$")
 CONTENIDO = ('<?xml version="1.0" encoding="UTF-8"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
              '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
              '<Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/>'
@@ -41,7 +41,7 @@ def leer(texto):
     cant = int(m["cant"] or 1)
     if cant < 1:
         raise SystemExit(f"Cantidad inválida en {texto}")
-    return m["que"], int(m["n"] or 1), cant, float(m["capa"] or 0.2), int(m["paredes"] or 2), int(m["relleno"] or 15), m["dibujo"] or "gyroid"
+    return m["que"], int(m["n"] or 1), cant, float(m["capa"] or 0.2), int(m["paredes"] or 2), int(m["relleno"] or 15), m["dibujo"] or "gyroid", bool(m["soportes"])
 
 
 def mallas(que, n):
@@ -189,6 +189,8 @@ def guardar(salida, puestos, datos):
                            f'objectid="{malla_id}" p:UUID="{u()}" transform="1 0 0 0 1 0 0 0 1 0 0 0"/></components></object>')
             claves = dict(name=nombre, extruder=1, layer_height=dato["capa"], wall_loops=dato["paredes"],
                           sparse_infill_density=f"{dato['relleno']}%", sparse_infill_pattern=dato["dibujo"], enable_support=0)
+            if dato.get("soportes"):
+                claves.update(enable_support=1, support_type="tree(auto)", support_threshold_angle=30, support_on_build_plate_only=0)
             if dato["dibujo"] == "lightning":
                 claves.update(top_shell_layers=3, bottom_shell_layers=2)
             ajustes.append(f'<object id="{obj_id}">' + "".join(f'<metadata key="{a}" value="{b}"/>' for a, b in claves.items())
@@ -249,10 +251,11 @@ def main():
     a = ap.parse_args()
     datos, unidades = {}, []
     for texto in a.piezas:
-        que, n, cant, capa, paredes, relleno, trama = leer(texto)
+        que, n, cant, capa, paredes, relleno, trama, soportes = leer(texto)
         for nombre, m in mallas(que, n):
             k = f"{len(datos) + 1}. {nombre}"
-            datos[k] = dict(nombre=nombre, malla=m, capa=capa, paredes=paredes, relleno=relleno, dibujo=trama)
+            datos[k] = dict(nombre=nombre, malla=m, capa=capa, paredes=paredes, relleno=relleno, dibujo=trama,
+                            soportes=soportes)
             unidades += [(k, m)] * cant
     camas = acomodar(unidades)
     for i, puestos in enumerate(camas):
