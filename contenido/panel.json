@@ -1,9 +1,9 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-30 16:25",
+   "actualizado": "2026-12-30 18:50",
    "hoy": "2026-12-30",
-   "commit": "3b9bcf3",
+   "commit": "67937b5",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
@@ -563,6 +563,26 @@
    ],
    "novedades": [
     {
+     "fecha": "2026-12-30 18:34",
+     "tipo": "ml",
+     "texto": "18 títulos corregidos y varilla desmontable con texto y fotos nuevas en Mercado Libre"
+    },
+    {
+     "fecha": "2026-12-30 18:34",
+     "tipo": "precios",
+     "texto": "Soporte de plano de swing rediseñado (lleva una segunda varilla de pata): web $12.900, Mercado Libre $23.300 y x2 $42.200"
+    },
+    {
+     "fecha": "2026-12-30 18:32",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Soporte de plano de swing (tomas en uso corregidas)"
+    },
+    {
+     "fecha": "2026-12-30 18:11",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Varilla de alineación desmontable (tramos de 28, 28 y 22 cm) (tomas en uso corregidas)"
+    },
+    {
      "fecha": "2026-12-30 16:25",
      "tipo": "instagram",
      "texto": "Los 12 reels con la voz de Carpi (6/1 al 11/2) quedaron revisados y agendados"
@@ -691,26 +711,6 @@
      "fecha": "2026-12-27 17:13",
      "tipo": "ml",
      "texto": "Pack de entrada en ML: Marcador de línea para pelota x2 a $12.900 · ver aviso"
-    },
-    {
-     "fecha": "2026-12-27 17:10",
-     "tipo": "ml",
-     "texto": "Pack de entrada en ML: Marcadores de bola con tu inicial (x4) x5 a $10.100 · ver aviso"
-    },
-    {
-     "fecha": "2026-12-27 17:10",
-     "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Marcadores de bola con tu inicial (x4) x10 a $19.100 (te quedan ~$10.904) · ver aviso"
-    },
-    {
-     "fecha": "2026-12-27 17:08",
-     "tipo": "instagram",
-     "texto": "Respuesta automática encendida: quien comenta GOLF recibe el catálogo por privado"
-    },
-    {
-     "fecha": "2026-12-27 17:07",
-     "tipo": "producto",
-     "texto": "Publicado en Mercado Libre: Soporte de alineación para launch monitor x1 a $16.200 (te quedan ~$8.700) · ver aviso"
     }
    ],
    "fallas": [
@@ -3589,14 +3589,14 @@
     {
      "slug": "soporte-de-plano-de-swing",
      "nombre": "Soporte de plano de swing",
-     "precio": 10100,
-     "gramos": 37.2,
-     "tiempo": "1 h 22 min",
+     "precio": 12900,
+     "gramos": 57.9,
+     "tiempo": "1 h 57 min",
      "origen": "propio",
      "ml": {
       "pack": 2,
-      "precio": 32900,
-      "entrada": 18200,
+      "precio": 42200,
+      "entrada": 23300,
       "pack_entrada": 1
      }
     },
@@ -3688,7 +3688,7 @@
      "slug": "varillas-de-alineacion-desmontables",
      "nombre": "Varilla de alineación desmontable (tramos de 28, 28 y 22 cm)",
      "precio": 10000,
-     "gramos": 26.4,
+     "gramos": 28.6,
      "tiempo": "0 h 54 min",
      "origen": "tercero_con_permiso",
      "ml": {
