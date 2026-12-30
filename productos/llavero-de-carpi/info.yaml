@@ -51,7 +51,9 @@ reel: false
 probar_con_el_primer_pedido: Color, detalle del logo y que la argolla chata del herraje
   pase por el agujero (4,8 mm).
 listo_para_planificar: false
-ml_titulo: Llavero Carpincho Golf Con Mosquetón Regalo Golfista Souvenir
+ml_titulo: Llavero Carpincho Golf Con Mosquetón Regalo Golfista
+ml_categoria: MLA412060  # Accesorios de Moda > Llaveros: es lo que es y tiene Mercado Envíos (30/12/2026)
+ml_sin_fotos: [1c, 4, 7]  # muestra dos llaveros, vista de arriba que no se entiende y un solo color
 problema: Buscar un detalle de golf para regalar que no sea otra caja de pelotas.
 palabra: CARPI
 categoria: accesorio

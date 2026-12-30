@@ -752,6 +752,8 @@ def descripcion(info, n, colores, con_variantes):
     lineas.append("")
     if con_variantes:
         lineas.append("Elegí el color al comprar.")
+    elif info.get("colores_cerrados") and info.get("personalizable"):   # viene en colores fijos: no se ofrece elegir
+        lineas.append(info["personalizable"])
     else:
         lineas.append(f"Colores disponibles: {', '.join(c.capitalize() for c in colores)}{'' if info.get('colores_cerrados') else ' y más'}. "
                       "Después de la compra indicanos por mensaje el color que querés.")
@@ -763,7 +765,7 @@ def descripcion(info, n, colores, con_variantes):
     if permiso and credito.linea(info):   # con permiso del autor: `licencia` es una nota interna, nunca va al aviso (25/12/2026)
         if credito.linea(info) not in info.get("descripcion", ""):
             lineas.append(credito.linea(info) + ".")
-    elif info.get("autor") and info.get("licencia"):
+    elif info.get("autor") and info.get("licencia") and info.get("origen") != "propio":
         lineas.append(f"Diseño original: {info['autor']} (licencia {info['licencia']}).")
     return "\n".join(lineas)
 

@@ -206,6 +206,11 @@ def generar(slug, pack=1, carpeta_salida="ml", color=None):
                                      info.get("ml_medidas") or info["medidas_mm"]),
                              salida / "6-medidas.jpg"))
     rutas.append(guardar(colores([(png / f"{c}.png", c) for c in lista]), salida / "7-colores.jpg"))
+    # `ml_sin_fotos: [1c, 4]`: vistas que en este producto no ayudan (de un solo color, muestran más unidades de las que van...)
+    fuera = [str(x) for x in info.get("ml_sin_fotos") or []]
+    for r in [r for r in rutas if Path(r).name.split("-")[0] in fuera]:
+        Path(r).unlink()
+        rutas.remove(r)
     variantes = {c: guardar(portada(png / f"{c}.png", pack), salida / f"color-{c}.jpg") for c in lista}
     return rutas, variantes
 
