@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 74,
+  "siguiente": 75,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -4297,6 +4297,67 @@
       "sha_fotos": "5690dec437a347f5e88d495e9e79cb08432f0a21",
       "item_id": "MLA2453281449",
       "link": "http://articulo.mercadolibre.com.ar/MLA-2453281449-maceta-pelota-de-golf-suculentas-cactus-deco-regalo-golfista-blanco-_JM",
+      "status_ml": "active"
+    },
+    "cuenco-green": {
+      "codigo": 74,
+      "estado": "publicado",
+      "pack": 1,
+      "categoria": "MLA388338",
+      "categoria_nombre": "Librería > Comercial y Oficina > Organización de Escritorio > Organizadores de Escritorio",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 50800,
+          "comision": 7620,
+          "envio": 8290,
+          "envio_sumado": 9800,
+          "filamento": 3900,
+          "ganancia": 30990
+        },
+        {
+          "pack": 2,
+          "precio": 92200,
+          "comision": 13830,
+          "envio": 8590,
+          "envio_sumado": 10200,
+          "filamento": 7800,
+          "ganancia": 61980
+        },
+        {
+          "pack": 3,
+          "precio": 127300,
+          "comision": 19095,
+          "envio": 8790,
+          "envio_sumado": 10400,
+          "filamento": 11699,
+          "ganancia": 87716
+        },
+        {
+          "pack": 5,
+          "precio": 195800,
+          "comision": 29370,
+          "envio": 9590,
+          "envio_sumado": 11300,
+          "filamento": 19499,
+          "ganancia": 137341
+        },
+        {
+          "pack": 10,
+          "precio": 363900,
+          "comision": 54585,
+          "envio": 13090,
+          "envio_sumado": 15400,
+          "filamento": 38998,
+          "ganancia": 257227
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2026-12-30",
+      "sha_fotos": "8a03ac1340248db6e622a92716938c4779c2604d",
+      "item_id": "MLA4404104898",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-4404104898-cuenco-pelota-de-golf-vacia-bolsillos-organizador-pelotas-te-_JM",
       "status_ml": "active"
     }
   },
