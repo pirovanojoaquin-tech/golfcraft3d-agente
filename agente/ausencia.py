@@ -296,6 +296,14 @@ def responder(simular=False, prueba=False):
         raise SystemExit("Ningún mensaje salió")
 
 
+def suscribir():
+    """Suscribe la app a los mensajes de la cuenta. Sin esto Instagram contesta "outside of allowed window" (30/12/2026).
+    Se deshace con DELETE me/subscribed_apps."""
+    ig = Instagram(os.environ["IG_ACCESS_TOKEN"])
+    print("suscripción:", ig._req("POST", "me/subscribed_apps", intentos=1, subscribed_fields="messages"))
+    print("quedó:", [x.get("subscribed_fields") for x in ig._req("GET", "me/subscribed_apps").get("data") or []])
+
+
 def diagnostico():
     """Solo lee. Por qué no sale un mensaje: edades, quién escribió último y permisos. Sin nombres, textos ni ids."""
     ig, conf = Instagram(os.environ["IG_ACCESS_TOKEN"]), ajustes()
@@ -325,11 +333,13 @@ def diagnostico():
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("accion", choices=["responder", "probar", "ver", "diagnostico"])
+    p.add_argument("accion", choices=["responder", "probar", "ver", "diagnostico", "suscribir"])
     p.add_argument("texto", nargs="*")
     p.add_argument("--simular", action="store_true")
     p.add_argument("--subir", action="store_true")
     a = p.parse_args()
+    if a.accion == "suscribir":
+        return suscribir()
     if a.accion == "diagnostico":
         return diagnostico()
     if a.accion == "ver":

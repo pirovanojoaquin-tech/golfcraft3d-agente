@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       accion:
-        description: "revisar | diagnostico | diagnostico-comentarios / diagnostico-ausencia (solo leen) | probar-comentarios / probar-ausencia (contestan solo a la palabra de prueba) | listar (todas las publicaciones de IG)"
+        description: "revisar | diagnostico | diagnostico-comentarios / diagnostico-ausencia (solo leen) | suscribir-mensajes | probar-comentarios / probar-ausencia (contestan solo a la palabra de prueba) | listar (todas las publicaciones de IG)"
         default: revisar
 
 permissions:
@@ -58,6 +58,7 @@ jobs:
             exit 0
           fi
           if [ "$ACCION_IN" = "diagnostico-comentarios" ]; then python -m agente.comentarios diagnostico; exit 0; fi
+          if [ "$ACCION_IN" = "suscribir-mensajes" ]; then python -m agente.ausencia suscribir; exit 0; fi
           if [ "$ACCION_IN" = "diagnostico-ausencia" ]; then python -m agente.ausencia diagnostico; exit 0; fi
           if [ "$ACCION_IN" = "probar-ausencia" ]; then python -m agente.ausencia probar --subir; exit 0; fi
           if [ "$ACCION_IN" = "probar-comentarios" ]; then python -m agente.comentarios probar --subir; exit 0; fi
