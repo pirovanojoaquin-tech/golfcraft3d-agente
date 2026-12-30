@@ -584,8 +584,21 @@ def titulo(info, n):
     base = info.get("ml_titulo") or info["nombre"]
     if "golf" not in base.lower():
         base += " Golf"
-    t = f"{base} Pack x{n}" if n > 1 else base
-    return (t + " Impreso 3D" if len(t) <= 49 else t)[:60]
+    fin = ""
+    if n > 1:
+        fin = f" Pack x{n}"
+        # varios juegos: "(x4) Pack x10" no deja claro cuántas unidades son
+        juego = re.search(r"\s*\(x(\d+)\)|^Pack de (\d+) ", base, re.I)
+        if juego:
+            k = int(juego[1] or juego[2])
+            base = (base[:juego.start()] + base[juego.end():]).strip()
+            base, fin = base[0].upper() + base[1:], f" {n} Juegos x{k} ({n * k} u.)"
+    while len(base) + len(fin) > 60:   # se acorta el nombre, nunca la cantidad
+        base = base.rsplit(" ", 1)[0]
+        while base.rsplit(" ", 1)[-1].lower() in ("a", "con", "de", "del", "el", "en", "la", "para", "sin", "x", "y"):
+            base = base.rsplit(" ", 1)[0]
+    t = base + fin
+    return t + " Impreso 3D" if len(t) <= 49 else t
 
 
 # Lo que más preguntaban los clientes (26/12/2026, agente/quejas.py). Cuál va depende de cómo quedó el aviso: en Otros
