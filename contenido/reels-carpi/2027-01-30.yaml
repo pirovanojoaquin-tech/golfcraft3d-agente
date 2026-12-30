@@ -1,6 +1,6 @@
 # 30/1: puertas de putt x3 (grande, mediana y chica)
 producto: puertas-de-putt-x3
-modelo: {piezas: [vista], colores: [[blanco], [amarillo], [rojo], [negro], [naranja]]}
+modelo: {piezas: [vista], colores: [[blanco], [amarillo], [rojo], [negro], [cian]]}
 musica: monkeys-spinning-monkeys
 tema: petroleo
 rincon: fondos/palo-pasto-2.jpg
@@ -10,3 +10,11 @@ escenas:
   - {pantalla: entera, aire: 1.3, dice: "¿Pasó *limpia*? Vas por la *mediana*. Y después, la *chica*."}
   - {escena: comunes.chiste, pantalla: carpi, dice: "La chica todavía no la *pasé*. Pero ya nos *saludamos*.", chapas: [{x: "Cerrada", chico: "La puerta chica", en: "pasé"}, {x: "Buenas", chico: "Cada mañana", en: saludamos, or: true}]}
   - {escena: comunes.cierre, pantalla: partida, dice: "Pedilas por *mensaje*.", titulo: "Puertas de putt x3", baja: "Elegí tu color", tam: 8, giro: 0.12, inclina: 0}
+caption: |
+  ¿Tu pelota también quiere conocer lugares? 😄
+
+  Tres puertas que se clavan con tees. Empezás por la ancha, seguís con la mediana y después la chica.
+
+  Pedilas en tu color por mensaje 📩
+  Diseño de un autor independiente, con su permiso.
+  #putt #puttinggreen #practicadegolf #carpincho

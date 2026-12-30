@@ -11,3 +11,10 @@ escenas:
   - {pantalla: entera, dice: "¿Pasa limpia? Vas al *nivel* *tres*, que es más *angosto*."}
   - {escena: comunes.chiste, pantalla: carpi, dice: "Yo ya voy por la tercera. *Excusa*, digo. El nivel es el *uno*.", chapas: [{x: "La tercera", chico: "Excusa", en: excusa}, {x: "Nivel 1", chico: "Yo", en: uno, or: true}]}
   - {escena: comunes.cierre, pantalla: partida, dice: "Pedilo por *mensaje*.", titulo: "Entrenador de putt", baja: "Tres niveles", tam: 7, giro: 0.7}
+caption: |
+  ¿El putt salió derecho o el hoyo se corrió? 😏
+
+  Ponés la placa, la bola en el aro y la pateás entre los dos topes. Si toca uno, salió torcida. Si pasa limpia, vas al nivel que sigue.
+
+  Pedilo por mensaje 📩 Diseño propio.
+  #putt #entrenamientodegolf #practicadegolf #carpincho

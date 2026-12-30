@@ -9,3 +9,11 @@ escenas:
   - {pantalla: entera, dice: "Parado en la *repisa*, o colgado en el *quincho*."}
   - {escena: comunes.chiste, pantalla: carpi, dice: "Me preguntaron si pensaba dejarlo ahí para *siempre*. No, les dije. Falta el del *baño*.", chapas: [{x: "Para siempre", chico: "¿Lo vas a dejar?", en: siempre}, {x: "El del baño", chico: "Falta", en: "baño", or: true}]}
   - {escena: comunes.cierre, pantalla: partida, dice: "Pedilo por *mensaje*.", titulo: "Cartel GOLF", baja: "Elegí tu color", tam: 6.6, inclina: 1.35, alza: 1.15, giro: 0.0}
+caption: |
+  ¿En tu casa ya se nota que te gusta el golf? 😄
+
+  Cartel GOLF en dos colores y con relieve. Va parado en la repisa o colgado en el quincho.
+
+  Elegí el color de la base y pedilo por mensaje 📩
+  Diseño de un autor independiente, con su permiso.
+  #decogolf #quincho #regalogolf #carpincho

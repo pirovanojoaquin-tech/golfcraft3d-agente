@@ -9,3 +9,11 @@ escenas:
   - {pantalla: entera, dice: "Todo con el *pulgar*, y al *bolsillo*."}
   - {escena: comunes.chiste, pantalla: carpi, dice: "Y se terminó la *discusión*. Eran *nueve*.", chapas: [{x: "9", chico: "Hoyo 7", en: nueve, or: true, px: 790}]}
   - {escena: comunes.cierre, pantalla: partida, dice: "Pedilo por *mensaje*.", titulo: "Contador de golpes", baja: "Armalo a tu gusto", tam: 5.4, inclina: 0.6, alza: 0.9, giro: 0.1}
+caption: |
+  ¿Cuántos hiciste en el siete? Cinco... ¿o fueron ocho? 😄
+
+  Girás las dos ruedas con el pulgar y tu score queda en la ventanita. Después, al bolsillo.
+
+  Pedilo por mensaje 📩
+  Diseño de un autor independiente, con su permiso.
+  #scoregolf #accesoriosdegolf #regalogolf #carpincho

@@ -5,9 +5,9 @@
   "reserva": 5000,
   "renovacion_dia": 30,
   "elevenlabs": {
-    "fecha": "2026-12-28 11:56",
-    "usados": 32206,
-    "limite": 32287
+    "fecha": "2026-12-30 18:15",
+    "usados": 2332,
+    "limite": 30081
   },
   "alerta_enviada": "30/11 al 29/12",
   "movimientos": [
@@ -29,6 +29,103 @@
       "concepto": "Voz de Carpi reel 21/12 (2 tomas, eleven_v4)",
       "creditos": 372,
       "reel": "2026-12-21-reel",
+      "voz": true
+    },
+    {
+      "fecha": "2026-12-30 18:15",
+      "concepto": "Voz de Carpi: reel explica-marca",
+      "creditos": 214,
+      "reel": "explica-marca",
+      "voz": true
+    },
+    {
+      "fecha": "2026-12-30 18:15",
+      "concepto": "Voz de Carpi: reel 2027-01-07",
+      "creditos": 138,
+      "reel": "2027-01-07",
+      "voz": true
+    },
+    {
+      "fecha": "2026-12-30 18:15",
+      "concepto": "Voz de Carpi: reel 2027-01-10",
+      "creditos": 135,
+      "reel": "2027-01-10",
+      "voz": true
+    },
+    {
+      "fecha": "2026-12-30 18:15",
+      "concepto": "Voz de Carpi: reel 2027-01-13",
+      "creditos": 142,
+      "reel": "2027-01-13",
+      "voz": true
+    },
+    {
+      "fecha": "2026-12-30 18:15",
+      "concepto": "Voz de Carpi: reel 2027-01-16",
+      "creditos": 102,
+      "reel": "2027-01-16",
+      "voz": true
+    },
+    {
+      "fecha": "2026-12-30 18:15",
+      "concepto": "Voz de Carpi: reel 2027-01-19",
+      "creditos": 114,
+      "reel": "2027-01-19",
+      "voz": true
+    },
+    {
+      "fecha": "2026-12-30 18:15",
+      "concepto": "Voz de Carpi: reel 2027-01-22",
+      "creditos": 150,
+      "reel": "2027-01-22",
+      "voz": true
+    },
+    {
+      "fecha": "2026-12-30 18:15",
+      "concepto": "Voz de Carpi: reel 2027-01-27",
+      "creditos": 140,
+      "reel": "2027-01-27",
+      "voz": true
+    },
+    {
+      "fecha": "2026-12-30 18:15",
+      "concepto": "Voz de Carpi: reel 2027-01-30",
+      "creditos": 127,
+      "reel": "2027-01-30",
+      "voz": true
+    },
+    {
+      "fecha": "2026-12-30 18:15",
+      "concepto": "Voz de Carpi: reel 2027-02-01",
+      "creditos": 110,
+      "reel": "2027-02-01",
+      "voz": true
+    },
+    {
+      "fecha": "2026-12-30 18:15",
+      "concepto": "Voz de Carpi: reel 2027-02-08",
+      "creditos": 125,
+      "reel": "2027-02-08",
+      "voz": true
+    },
+    {
+      "fecha": "2026-12-30 18:15",
+      "concepto": "Voz de Carpi: reel 2027-02-11",
+      "creditos": 116,
+      "reel": "2027-02-11",
+      "voz": true
+    },
+    {
+      "fecha": "2026-12-30 18:15",
+      "concepto": "Voz de Carpi: 4 reels del Club",
+      "creditos": 512,
+      "reel": "club-lanzamiento",
+      "voz": true
+    },
+    {
+      "fecha": "2026-12-30 18:15",
+      "concepto": "Voz de Carpi: bienvenida de la app",
+      "creditos": 207,
       "voz": true
     }
   ]

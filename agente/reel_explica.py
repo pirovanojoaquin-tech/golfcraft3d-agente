@@ -6,11 +6,15 @@ la voz de Carpi (ElevenLabs), que se pone igual que en agente/reel_carpi.py. Usa
 
     python -m agente.reel_explica contenido/reels-carpi/explica-marca.yaml --hoja DIR [--tiempos 1,2.5,9]
     python -m agente.reel_explica contenido/reels-carpi/explica-marca.yaml --salida X.mp4
+    python -m agente.reel_explica contenido/reels-carpi/2027-01-07.yaml --agendar 2027-01-07 --video X.mp4
+
+--agendar pone el video ya revisado en contenido/media/<fecha>/reel.mp4 y en el calendario, con el `caption` del guion.
 """
 import argparse
 import json
 import os
 import re
+import shutil
 import subprocess
 import tempfile
 import wave
@@ -19,6 +23,8 @@ from pathlib import Path
 import numpy as np
 import yaml
 
+from . import calendario, etiquetas
+from .planificar import armar_caption
 from .reel_carpi import DESPUES, MOTOR, RAIZ, _correr, _volumen_medio, leer_voz, palabras
 
 PAGINA = "repo/herramientas/reel-explica/escena.html"
@@ -31,6 +37,7 @@ def armar(guion, nombre, base=None):
     faltan = [v.name for v in voces if not v.exists()]
     if faltan and len(faltan) < len(voces):
         raise SystemExit(f"{nombre}: faltan voces: {', '.join(faltan)}")
+    exactos = json.loads((carpeta / "palabras.json").read_text(encoding="utf-8")) if (carpeta / "palabras.json").exists() else {}
     t, escenas, pals, pista, vol = 0.0, [], [], [], []
     for n, e in enumerate(guion["escenas"]):
         claves = [bool(re.match(r"[¿¡]?\*", p)) for p in e["dice"].split()]
@@ -44,6 +51,11 @@ def armar(guion, nombre, base=None):
             vol.append((t + antes, v))
             pista.append({"mp3": str(voces[n]), "desde": round(corre, 3), "dura": round(d, 3), "en": round(t + antes, 3)})
         ps = palabras(x, n, t + antes, d, v)
+        ts = exactos.get(str(n + 1)) if v is not None else None
+        if ts and len(ts) == len(ps):  # los segundos en que de verdad arranca y termina cada palabra en el mp3
+            for k, (p, (de, a)) in enumerate(zip(ps, ts)):
+                p["t"] = round(t + antes + max(0, de - corre), 3)
+                p["f"] = round(max(p["t"] + 0.12, t + antes + min(d, (a if k + 1 == len(ts) else min(a, ts[k + 1][0])) - corre)), 3)
         for p, c in zip(ps, claves):
             p["clave"] = c
         pals += ps
@@ -154,17 +166,43 @@ def huecos(video):
     return res
 
 
+def agendar(guion, nombre, video, fecha, base):
+    """Pone el video con voz en el calendario, a las 19:00 de esa fecha."""
+    if not base.is_relative_to(RAIZ):
+        raise SystemExit("Los guiones privados (Club) no van al calendario: los sube el dueño cuando haya fecha")
+    pistas = _correr(["ffprobe", "-v", "error", "-show_entries", "stream=codec_type", "-of", "csv=p=0", str(video)])
+    if not (base / "voz" / nombre / "1.mp3").exists() or "audio" not in (pistas.stdout if isinstance(pistas.stdout, str) else pistas.stdout.decode()):
+        raise SystemExit(f"{nombre}: sin voz no se agenda")
+    items, clave = calendario.cargar(), f"{fecha}-reel"
+    ya = next((i for i in items if i["id"] == clave), None)
+    if ya and (ya["estado"] != "pendiente" or ya.get("fuente") != "reel-explica"):
+        raise SystemExit(f"{clave}: ya hay otro reel ese día")
+    destino = RAIZ / "contenido" / "media" / fecha / "reel.mp4"
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy(video, destino)
+    e = {"id": clave, "fecha": fecha, "hora": "19:00", "tipo": "REEL", "producto": guion.get("producto"),
+         "imagenes": [str(destino.relative_to(RAIZ))], "caption": armar_caption(guion["caption"]), "estado": "pendiente",
+         "mascota": "carpi", "fuente": "reel-explica", "guion": nombre, "musica": guion["musica"], "voz": True}
+    e["etiquetas"] = etiquetas.para_nueva(e, {"plantilla": "explica", "carpi": True, "voz": True})
+    calendario.guardar([i for i in items if i["id"] != clave] + [e])
+    print(f"{clave}: agendado")
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("guion")
     ap.add_argument("--hoja", help="solo cuadros sueltos, en esta carpeta")
     ap.add_argument("--tiempos", help="con --hoja: segundos separados por coma")
     ap.add_argument("--salida")
+    ap.add_argument("--agendar", metavar="AAAA-MM-DD", help="con --video: lo pone en el calendario ese día")
+    ap.add_argument("--video")
     a = ap.parse_args()
-    if not a.hoja and not a.salida:
-        ap.error("falta --salida o --hoja")
+    if not a.hoja and not a.salida and not (a.agendar and a.video):
+        ap.error("falta --salida, --hoja, o --agendar con --video")
     guion, nombre = yaml.safe_load(Path(a.guion).read_text(encoding="utf-8")), Path(a.guion).stem
     base = Path(a.guion).resolve().parent
+    if a.agendar:
+        return agendar(guion, nombre, Path(a.video), a.agendar, base)
     r, pista = armar(guion, nombre, base)
     env = {**os.environ, "PAGINA": PAGINA}
     if not base.is_relative_to(RAIZ):      # guion privado (Club): sus escenas y pantallas se sirven desde su carpeta, sin copiarlas acá

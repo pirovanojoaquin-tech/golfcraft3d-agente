@@ -9,3 +9,11 @@ escenas:
   - {pantalla: entera, dice: "Y cuando terminás, va abajo del *sillón*. Con mis *medias*."}
   - {escena: comunes.chiste, pantalla: carpi, dice: "Volví a tomar *café*. Las *medias*, todavía no las *encontré*.", chapas: [{x: "Recuperado", chico: "El café", en: "café"}, {x: "Perdidas", chico: "Las medias", en: medias, or: true}]}
   - {escena: comunes.cierre, pantalla: partida, dice: "Pedilo por *mensaje*.", titulo: "Hoyo de putt con aro", baja: "Elegí tu color", tam: 5.6, giro: 0.6, inclina: 0}
+caption: |
+  ¿Todavía practicás el putt con una taza? ☕⛳
+
+  Este aro tiene rampa en toda la vuelta: le pateás desde cualquier lado y entra. Cuando terminás, va abajo del sillón.
+
+  Elegí el color del aro y el de la copa 📩
+  Diseño de un autor independiente, con su permiso.
+  #golfencasa #putt #practicadegolf #carpincho

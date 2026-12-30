@@ -28,7 +28,7 @@ const pm = new T.PMREMGenerator(rend); esc.environment = pm.fromScene(new RoomEn
 export const sol = new T.DirectionalLight(0xfff1d6, 2.1), contra = new T.DirectionalLight(fContra, 0.9); sol.castShadow = true; sol.shadow.mapSize.set(1536, 1536); sol.shadow.radius = 5; sol.shadow.bias = -0.0006; sol.shadow.normalBias = 0.03; Object.assign(sol.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 60 }); esc.add(sol, sol.target, contra, contra.target);
 export const PASO = 60;
 export const plast = (c, o = {}) => new T.MeshPhysicalMaterial({ color: c, roughness: 0.46, clearcoat: 0.25, clearcoatRoughness: 0.5, envMapIntensity: 0.9, ...o });
-export const C = { amarillo: 0xf8c400, rojo: 0xc9211e, azul: 0x1450b8, negro: 0x1b1d1f, blanco: 0xf1eee6, verde: 0x0b7a4b, naranja: 0xf06a12 };
+export const C = { amarillo: 0xf8c400, rojo: 0xc9211e, azul: 0x1450b8, negro: 0x1b1d1f, blanco: 0xf1eee6, verde: 0x0b7a4b, cian: 0x14aad2 };
 export const malla = (g, m, p) => { const x = new T.Mesh(g, m); x.castShadow = x.receiveShadow = true; p?.add(x); return x; };
 export const cargador = new STLLoader(), guarda = new Map();
 /* pieza real del catálogo: apoyada en y=0, centrada, con su lado más largo = tam */

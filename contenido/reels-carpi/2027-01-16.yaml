@@ -9,3 +9,11 @@ escenas:
   - {pantalla: entera, dice: "Uno *más*, y voy a comer."}
   - {escena: comunes.chiste, pantalla: carpi, dice: "Eso lo dije el *martes*.", chapas: [{x: "Viernes", chico: "Hoy es", en: martes, or: true, px: 780}]}
   - {escena: comunes.cierre, pantalla: partida, dice: "Pedilo por *mensaje*.", titulo: "Hoyo con banderín", baja: "Elegí tu color", tam: 3.8, giro: -0.5, mira: 1.2}
+caption: |
+  ¿Uno más y voy a comer? Eso lo dije el martes 😅⛳
+
+  Rampa, copa y banderín, todo en una pieza. Lo apoyás en el piso y ya estás jugando.
+
+  Pedilo en tu color por mensaje 📩
+  Diseño de un autor independiente, con su permiso.
+  #golfencasa #puttinggreen #regalogolf #carpincho

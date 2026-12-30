@@ -10,3 +10,10 @@ escenas:
   - {pantalla: entera, aire: 0.9, dice: "La *uno* es la más *ancha*. Y la *tres* no *perdona*."}
   - {escena: comunes.chiste, pantalla: carpi, dice: "La tres se *acuesta* apenas me ve. Yo también estoy *cansado*.", chapas: [{x: "Durmiendo", chico: "La tres", en: acuesta}, {x: "También", chico: "Yo", en: cansado, or: true}]}
   - {escena: comunes.cierre, pantalla: partida, dice: "Pedilas por *mensaje*.", titulo: "Pelotas de putt", baja: "Tres niveles", tam: 7.4, giro: 0.1, inclina: 0}
+caption: |
+  ¿Le pegaste derecho? Esta pelota no te miente ⛳
+
+  Tiene los costados planos: si le pegás derecho, rueda. Torcido, se cae. Son tres, y la tres no perdona.
+
+  Pedilas por mensaje 📩 Diseño propio.
+  #putt #practicadegolf #entrenamientodegolf #carpincho

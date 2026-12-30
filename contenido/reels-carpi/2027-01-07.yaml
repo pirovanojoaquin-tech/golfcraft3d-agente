@@ -10,3 +10,11 @@ escenas:
   - {pantalla: entera, dice: "Va en la *alfombra*, en el *patio*, o en el *pasto* sintético."}
   - {escena: comunes.chiste, pantalla: carpi, dice: "Y cuando no entra, la culpa es de la alfombra. Está *torcida*. Lo sabe toda mi *familia*.", chapas: [{x: "Torcida", chico: "La alfombra", en: torcida}, {x: "Perfecto", chico: "Mi putt", en: familia, or: true}]}
   - {escena: comunes.cierre, pantalla: partida, dice: "Pedilo por *mensaje*.", titulo: "Hoyo con rampa", baja: "Elegí tu color", tam: 5.6, giro: 0.6}
+caption: |
+  ¿No tenés dónde patear en casa? Apoyás este hoyo, seguís la flecha y pateás ⛳
+
+  La pelota sube la rampa y cae adentro. Va en la alfombra, en el patio o en el pasto sintético.
+
+  Pedilo en tu color por mensaje 📩
+  Diseño de un autor independiente, con su permiso.
+  #golfencasa #putt #practicadegolf #carpincho

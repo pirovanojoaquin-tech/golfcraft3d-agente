@@ -1251,6 +1251,13 @@ Al menos 1 de las 3 historias del día tiene que ser de producto.
 >   estos momentos", algo desaparece y vuelve: hay que arreglarlo o comprobar que es a propósito). Sin voz es un
 >   borrador y no se publica. Voz: mp3 por línea en `contenido/reels-carpi/voz/<guion>/`, misma de siempre, solo con OK de
 >   créditos. Después se lo mandás al dueño y, con su aprobación, va a `contenido/media/<fecha>/reel.mp4` y al calendario.
+> - **Voz de los reels, paso a paso (30/12/2026):** en ElevenLabs, un nodo de lista con todas las frases (sin asteriscos) conectado
+>   en modo `each` a un nodo `tts` (`eleven_v4`, voz de Carpi, `generations_count: 1`): graba todo de una vez y cuesta **medio
+>   crédito por carácter** (12 reels + 4 del Club + la bienvenida = 2.332). El estado devuelve hasta 20 enlaces por
+>   sesión: el resto, con `creative_get_generations` de a cuatro. Guardá en la misma carpeta `palabras.json`
+>   (`{"1": [[desde, hasta], …]}`, los `words` de cada frase o los de `faster-whisper`): con eso los subtítulos caen justo; sin ese
+>   archivo el reparto es a ojo y en las pausas se corre hasta medio segundo.
+> - **Agendar:** el guion lleva su `caption`, y `--agendar <fecha> --video X.mp4` lo copia y lo pone a las 19:00.
 > - **Guiones privados (Club):** viven en la bóveda, `Negocio/Lanzamiento reels/formato-nuevo/`, con sus escenas y pantallas;
 >   se arman con el mismo comando pasando esa ruta (la carpeta se sirve en `/priv/`). Nunca se copian a este repo.
 > - **Antes de animar el uso, comprobá que el producto se arma y funciona así:** encastres contra agujeros, qué lado va para

@@ -9,3 +9,11 @@ escenas:
   - {pantalla: entera, dice: "Si *vuelve*, te faltó. Si se *pasa*, te sobró."}
   - {escena: comunes.chiste, pantalla: carpi, dice: "El primer día la mandé a la *cocina*. Ayer, a la *heladera*. Es otro *control*.", chapas: [{x: "La cocina", chico: "Día 1", en: cocina}, {x: "La heladera", chico: "Ayer", en: heladera, or: true}]}
   - {escena: comunes.cierre, pantalla: partida, dice: "Pedila por *mensaje*.", titulo: "Rampa de velocidad", baja: "Elegí tu color", tam: 6, giro: 0.9}
+caption: |
+  ¿Tus putts quedan cortos o se pasan? Esta rampa te lo dice en cada tiro ⛳
+
+  Si la pelota vuelve, te faltó. Si se pasa, te sobró. Si se queda en el cuenco, esa es la fuerza.
+
+  Pedila en tu color por mensaje 📩
+  Diseño de un autor independiente, con su permiso.
+  #putt #practicadegolf #golfencasa #carpincho

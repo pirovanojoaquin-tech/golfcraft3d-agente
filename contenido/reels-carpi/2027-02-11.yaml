@@ -10,3 +10,10 @@ escenas:
   - {pantalla: entera, aire: 0.9, dice: "Medio *swing*: si sigue ahí, los brazos van *juntos*. Si se *cae*, uno se *escapó*."}
   - {escena: comunes.chiste, pantalla: carpi, dice: "El derecho ya *volvió*. Trajo *alfajores*.", chapas: [{x: "Volvió", chico: "El derecho", en: "volvió"}, {x: "Alfajores", chico: "Trajo", en: alfajores, or: true}]}
   - {escena: comunes.cierre, pantalla: partida, dice: "Pedila por *mensaje*.", titulo: "Pelota de conexión", baja: "Para practicar el swing", tam: 5.6, giro: -0.6, inclina: 0}
+caption: |
+  ¿Un brazo se te va de vacaciones en el swing? 😄
+
+  Va entre los antebrazos, colgada del cuello. Hacés medio swing: si sigue ahí, los brazos van juntos. Si se cae, uno se escapó.
+
+  Pedila por mensaje 📩 Diseño propio.
+  #swingdegolf #driving #practicadegolf #carpincho
