@@ -42,7 +42,7 @@ if __name__ == "__main__":
     S.mkdir(parents=True, exist_ok=True)
     guardar("marcador-de-bola", juntar(cargar("210934/BallMark.STL", -90), [
         (0, 0, 0), (25, 5, 38), (-24, 7, -25), (13, -21, 70), (-12, -20, 15)]))
-    guardar("clip-de-gorra-para-tee", juntar(cargar("73309/hat tee clip.stl"), [
+    guardar("clip-de-gorra-para-tee", juntar(cargar("../disenos/clip-de-gorra-para-tee/modelo-privado/clip-logo.stl"), [
         (0, 0, 0), (37, 15, 28), (-36, 11, -24), (22, -31, -12), (-20, -33, 16)]))
     # arreglapiques: los marcadores van en otro archivo porque se ven de otro color, ya calzados en el mango
     cuerpo, marcador = trimesh.load(D / "497253/Divot_Tool_Mk2(3).stl", force="mesh").split(only_watertight=False)

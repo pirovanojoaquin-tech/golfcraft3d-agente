@@ -1,12 +1,14 @@
 nombre: Clip de gorra para tee
 descripcion: Clip que se engancha en la visera de la gorra y te deja el tee siempre
-  a mano. Liviano y discreto.
+  a mano. Liviano y discreto. Lleva grabado el logo de GolfCraft3D.
 personalizable: Color a elección (10 colores de PLA)
 precio: 10000
-pack_en_la_web:   # 29/12/2026, OK del dueño: en la web se vende así. No cambia nombre, gramos ni precio de Mercado Libre
+pack_en_la_web:
   unidades: 5
   nombre: Clip de gorra para tee x5
-  descripcion: Cinco clips que se enganchan en la visera de la gorra y te dejan el tee siempre a mano. Uno para cada gorra, o para repartir con tu grupo.
+  descripcion: Cinco clips que se enganchan en la visera de la gorra y te dejan el
+    tee siempre a mano. Uno para cada gorra, o para repartir con tu grupo. Llevan
+    grabado el logo de GolfCraft3D.
   incluye: Cinco clips iguales, del color que elijas. La gorra y los tees no vienen.
 gramos: 2.8
 tiempo: 8 min
@@ -22,6 +24,7 @@ autor: partypancake8
 licencia: CC-BY
 piezas:
 - archivo: hat tee clip.stl
+  ruta: disenos/clip-de-gorra-para-tee/modelo-privado/clip-logo.stl
   printables_file_id: '326037'
   gramos: 2.8
 medidas_mm:
@@ -32,22 +35,31 @@ colores_png:
 - azul
 - negro
 - rojo
-- verde
 - blanco
+- verde
 - amarillo
 en_uso:
   color: azul
-  foto: {id: gcZcCqpGEw0, nombre: gorra-beige}
+  foto:
+    id: gcZcCqpGEw0
+    nombre: gorra-beige
   escena: gorra
-  params: {para_foto: true}
+  params:
+    para_foto: true
   angulo: 40
   giro: -160
   margen: 1.25
-  punto: [2075, 1900]
+  punto:
+  - 2075
+  - 1900
   escala: 1.1
-  recorte: [300, 500, 2400, 3125]
-ml_titulo: Porta Tee Clip Gorra Golf  # título de Mercado Libre con las palabras que más se buscan
-categoria: accesorio  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
+  recorte:
+  - 300
+  - 500
+  - 2400
+  - 3125
+ml_titulo: Porta Tee Clip Gorra Golf
+categoria: accesorio
 combinaciones:
 - nombre: Club
   colores:
@@ -62,7 +74,8 @@ combinaciones:
     clip: rojo
     logo: blanco
 ficha:
-  colores_motivo: "Azul primero: contrasta con las gorras claras (beige, amarilla, gris) y no desaparece en el pasto como el verde."
+  colores_motivo: 'Azul primero: contrasta con las gorras claras (beige, amarilla,
+    gris) y no desaparece en el pasto como el verde.'
 tomas:
 - nombre: uso-1
   escena: real
@@ -267,17 +280,23 @@ tomas:
     - 56
     - 56
     - 22
-- nombre: uso-pack   # las 5 unidades del pack de la web (herramientas/packs/armar.py)
+- nombre: uso-pack
   escena: real
-  tam: [1080, 1080]   # solo para la web, que es cuadrada
+  tam:
+  - 1080
+  - 1080
   modelo: descargas/packs/clip-de-gorra-para-tee.stl
   color: azul
   angulo: 44
   giro: -30
   margen: 0.98
   params:
-    mesa_mm: [2600, 1800]
-    mesa_centro: [0, -100]
+    mesa_mm:
+    - 2600
+    - 1800
+    mesa_centro:
+    - 0
+    - -100
     ventana: 0.4
     hdri: photo_studio_loft_hall
     hdri_color: 0.5
@@ -285,9 +304,18 @@ tomas:
     madera: oak_veneer_01
     madera_mm: 1500
     props:
-    - {tipo: pelota, pos: [8, 52]}
+    - tipo: pelota
+      pos:
+      - 8
+      - 52
     fstop: 9
-    encuadre_mm: [0, 10, 10, 104, 104, 20]
+    encuadre_mm:
+    - 0
+    - 10
+    - 10
+    - 104
+    - 104
+    - 20
 evaluacion:
   compra: 6
   funcion: 6
@@ -295,5 +323,7 @@ evaluacion:
   innovador: 6
   publico: 8
   regalo: 5
-  porque: "Barato y a mano; es un accesorio de impulso."
+  porque: Barato y a mano; es un accesorio de impulso.
   fecha: 2026-12-23
+probar_con_el_primer_pedido: Que el logo grabado se lea bien. Imprimir de costado
+  (el agujero del tee para arriba), sin soportes.
