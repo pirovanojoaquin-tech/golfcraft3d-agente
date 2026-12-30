@@ -1,63 +1,13 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-29 15:58",
-   "hoy": "2026-12-29",
-   "commit": "99e1d91",
+   "actualizado": "2026-12-30 08:19",
+   "hoy": "2026-12-30",
+   "commit": "9fac660",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
    "publicados": [
-    {
-     "id": "2026-12-26-historia-1",
-     "fecha": "2026-12-26",
-     "hora": "10:00",
-     "tipo": "STORY",
-     "producto": "rampa-de-putt-con-retorno",
-     "nombre": "Rampa de putt con retorno de bola",
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-26-post",
-     "fecha": "2026-12-26",
-     "hora": "12:30",
-     "tipo": "CAROUSEL",
-     "producto": "rampa-de-putt-con-retorno",
-     "nombre": "Rampa de putt con retorno de bola",
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-26-historia-2",
-     "fecha": "2026-12-26",
-     "hora": "16:00",
-     "tipo": "STORY",
-     "producto": null,
-     "nombre": null,
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-26-reel",
-     "fecha": "2026-12-26",
-     "hora": "19:00",
-     "tipo": "REEL",
-     "producto": "rampa-de-putt-con-retorno",
-     "nombre": "Rampa de putt con retorno de bola",
-     "estado": "publicado",
-     "mascota": "carpi"
-    },
-    {
-     "id": "2026-12-26-historia-3",
-     "fecha": "2026-12-26",
-     "hora": "20:30",
-     "tipo": "STORY",
-     "producto": "rampa-de-putt-con-retorno",
-     "nombre": "Rampa de putt con retorno de bola",
-     "estado": "publicado",
-     "mascota": null
-    },
     {
      "id": "2026-12-27-historia-1",
      "fecha": "2026-12-27",
@@ -177,9 +127,7 @@
      "nombre": "Maceta pelota de golf",
      "estado": "publicado",
      "mascota": null
-    }
-   ],
-   "proximos": [
+    },
     {
      "id": "2026-12-29-historia-2",
      "fecha": "2026-12-29",
@@ -187,7 +135,7 @@
      "tipo": "STORY",
      "producto": null,
      "nombre": null,
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
     },
     {
@@ -197,7 +145,7 @@
      "tipo": "REEL",
      "producto": "maceta-pelota-de-golf",
      "nombre": "Maceta pelota de golf",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": "carpi"
     },
     {
@@ -207,9 +155,11 @@
      "tipo": "STORY",
      "producto": "maceta-pelota-de-golf",
      "nombre": "Maceta pelota de golf",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
-    },
+    }
+   ],
+   "proximos": [
     {
      "id": "2026-12-30-historia-1",
      "fecha": "2026-12-30",
@@ -559,6 +509,46 @@
      "nombre": "Herramienta de golf 5 en 1",
      "estado": "pendiente",
      "mascota": null
+    },
+    {
+     "id": "2027-01-06-historia-1",
+     "fecha": "2027-01-06",
+     "hora": "10:00",
+     "tipo": "STORY",
+     "producto": "posavasos-de-golf-x4",
+     "nombre": "Posavasos de golf x4",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2027-01-06-post",
+     "fecha": "2027-01-06",
+     "hora": "12:30",
+     "tipo": "CAROUSEL",
+     "producto": "posavasos-de-golf-x4",
+     "nombre": "Posavasos de golf x4",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2027-01-06-historia-2",
+     "fecha": "2027-01-06",
+     "hora": "16:00",
+     "tipo": "STORY",
+     "producto": null,
+     "nombre": null,
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2027-01-06-historia-3",
+     "fecha": "2027-01-06",
+     "hora": "20:30",
+     "tipo": "STORY",
+     "producto": "posavasos-de-golf-x4",
+     "nombre": "Posavasos de golf x4",
+     "estado": "pendiente",
+     "mascota": null
     }
    ],
    "novedades": [
@@ -775,57 +765,6 @@
     "url": "/_blob/5089aa285854689f477544563fc9c1c6"
    },
    "proximos": [
-    {
-     "id": "2026-12-29-historia-2",
-     "fecha": "2026-12-29",
-     "hora": "16:00",
-     "tipo": "STORY",
-     "producto": null,
-     "nombre": null,
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-29/historia-2.jpg",
-       "url": "/_blob/fa6468bdccf20edca2132bfbd2d66647"
-      }
-     ],
-     "caption": ""
-    },
-    {
-     "id": "2026-12-29-reel",
-     "fecha": "2026-12-29",
-     "hora": "19:00",
-     "tipo": "REEL",
-     "producto": "maceta-pelota-de-golf",
-     "nombre": "Maceta pelota de golf",
-     "estado": "pendiente",
-     "mascota": "carpi",
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-29/reel.mp4",
-       "url": "/_blob/e759382e24ecfb322eaf1559a05c6e04"
-      }
-     ],
-     "caption": "Una pelota que no se pierde nunca 🏌️\n\nPerdí tantas pelotas en el lago... que a esta la puse a trabajar de maceta. Tiene los hoyuelos de verdad, una suculenta adentro, y no se me va a ningún lado. El swing se hace con calma.\n\nMaceta pelota de golf · Diseño original de Jake Bartlett, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
-    },
-    {
-     "id": "2026-12-29-historia-3",
-     "fecha": "2026-12-29",
-     "hora": "20:30",
-     "tipo": "STORY",
-     "producto": "maceta-pelota-de-golf",
-     "nombre": "Maceta pelota de golf",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-29/historia-3.jpg",
-       "url": "/_blob/970e12c2bed42c240b430229de8f5ec8"
-      }
-     ],
-     "caption": ""
-    },
     {
      "id": "2026-12-30-historia-1",
      "fecha": "2026-12-30",
@@ -1380,6 +1319,57 @@
       }
      ],
      "caption": "Vacaciones, pasto corto y ganas de embocar algo en serio ⛳\nCopa de 11 cm que se entierra al ras, mástil de dos tramos (45 cm sobre el pasto) y banderín. Para practicar chips y putts en el jardín, y se desarma para guardarlo.\nElegí el color del banderín por DM.\nDiseño de un autor independiente, con su permiso.\n#chipping #golfencasa #vacaciones #practicadegolf\n#golf #golfargentina #impresion3d #golfcraft3d"
+    },
+    {
+     "id": "2027-01-04-historia-2",
+     "fecha": "2027-01-04",
+     "hora": "16:00",
+     "tipo": "STORY",
+     "producto": null,
+     "nombre": null,
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-04/historia-2.jpg",
+       "url": "/_blob/03dd44d0a7de3807a532225c56554334"
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "id": "2027-01-04-reel",
+     "fecha": "2027-01-04",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": "devolucion-de-bola-para-el-putt",
+     "nombre": "Devolución de bola para el putt",
+     "estado": "pendiente",
+     "mascota": "carpi",
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-04/reel.mp4",
+       "url": "/_blob/623aaac8170a4805c798cb938ce15059"
+      }
+     ],
+     "caption": "Practicá putt en la oficina sin levantarte 🏌️\n\nEn la pausa de la oficina practico putt... pero levantarme a buscar la bola cada vez me sacaba las ganas. Con la devolución de bola, la bola vuelve sola a tus pies. Diez minutos y volvés al trabajo con otra cabeza. El swing se hace con calma.\n\nDevolución de bola para el putt · Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
+    },
+    {
+     "id": "2027-01-04-historia-3",
+     "fecha": "2027-01-04",
+     "hora": "20:30",
+     "tipo": "STORY",
+     "producto": "hoyo-de-practica-con-bandera",
+     "nombre": "Hoyo de práctica con bandera para el jardín",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-04/historia-3.jpg",
+       "url": "/_blob/64073fc7be2c2c538b53357ae88492ea"
+      }
+     ],
+     "caption": ""
     }
    ],
    "destacadas": [
@@ -3503,16 +3493,16 @@
    ]
   },
   "creditos": {
-   "ciclo": "30/11 al 29/12",
-   "renueva": "30/12",
-   "gastado_mes": 32206,
-   "disponible_mes": 0,
+   "ciclo": "30/12 al 29/01",
+   "renueva": "30/01",
+   "gastado_mes": 0,
+   "disponible_mes": 25000,
    "gastado_semana": 0,
-   "disponible_semana": 0,
-   "proyeccion_mes": 32206,
-   "restante_pct": 0.0,
-   "reels_con_voz": 1,
-   "reels_registrados": 2,
+   "disponible_semana": 6000,
+   "proyeccion_mes": 0,
+   "restante_pct": 1.0,
+   "reels_con_voz": 0,
+   "reels_registrados": 0,
    "plan_restante": 81,
    "plan_mensual": 30000,
    "tope_mes": 25000,
@@ -3613,9 +3603,6 @@
   "contenido/grilla/2027-02-13.jpg",
   "contenido/media/destacadas/navidad.jpg",
   "contenido/media/destacadas/regalos.jpg",
-  "contenido/media/2026-12-29/historia-2.jpg",
-  "contenido/media/2026-12-29/reel.mp4",
-  "contenido/media/2026-12-29/historia-3.jpg",
   "contenido/media/2026-12-30/historia-1.jpg",
   "contenido/media/2026-12-30/post-1.jpg",
   "contenido/media/2026-12-30/post-2.jpg",
@@ -3678,6 +3665,14 @@
   "contenido/media/2027-01-05/post-5.jpg",
   "contenido/media/2027-01-05/historia-2.jpg",
   "contenido/media/2027-01-05/reel.mp4",
-  "contenido/media/2027-01-05/historia-3.jpg"
+  "contenido/media/2027-01-05/historia-3.jpg",
+  "contenido/media/2027-01-06/historia-1.jpg",
+  "contenido/media/2027-01-06/post-1.jpg",
+  "contenido/media/2027-01-06/post-2.jpg",
+  "contenido/media/2027-01-06/post-3.jpg",
+  "contenido/media/2027-01-06/post-4.jpg",
+  "contenido/media/2027-01-06/post-5.jpg",
+  "contenido/media/2027-01-06/historia-2.jpg",
+  "contenido/media/2027-01-06/historia-3.jpg"
  ]
 }
