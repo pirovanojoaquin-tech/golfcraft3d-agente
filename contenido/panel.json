@@ -1,9 +1,9 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-30 18:50",
+   "actualizado": "2026-12-30 19:29",
    "hoy": "2026-12-30",
-   "commit": "67937b5",
+   "commit": "5420300",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
@@ -187,9 +187,7 @@
      "nombre": "GolfCraft3D",
      "estado": "publicado",
      "mascota": null
-    }
-   ],
-   "proximos": [
+    },
     {
      "id": "2026-12-30-reel",
      "fecha": "2026-12-30",
@@ -197,9 +195,11 @@
      "tipo": "REEL",
      "producto": "cuenco-green",
      "nombre": "Cuenco green para pelotas y llaves",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": "carpi"
-    },
+    }
+   ],
+   "proximos": [
     {
      "id": "2026-12-30-historia-3",
      "fecha": "2026-12-30",
@@ -563,6 +563,21 @@
    ],
    "novedades": [
     {
+     "fecha": "2026-12-30 19:29",
+     "tipo": "precios",
+     "texto": "Escultura de 13 cm: $14.300 en la web y $28.600 en Mercado Libre"
+    },
+    {
+     "fecha": "2026-12-30 19:29",
+     "tipo": "producto",
+     "texto": "Clip de gorra con el logo de GolfCraft3D en lugar del dibujo del autor, fotos nuevas"
+    },
+    {
+     "fecha": "2026-12-30 19:08",
+     "tipo": "precios",
+     "texto": "Escultura de golfista de 13 cm: web $14.300, Mercado Libre $28.600"
+    },
+    {
      "fecha": "2026-12-30 18:34",
      "tipo": "ml",
      "texto": "18 títulos corregidos y varilla desmontable con texto y fotos nuevas en Mercado Libre"
@@ -696,21 +711,6 @@
      "fecha": "2026-12-28 08:16",
      "tipo": "instagram",
      "texto": "Destacada nueva: Regalos (te mandé la portada y los pasos)"
-    },
-    {
-     "fecha": "2026-12-27 20:38",
-     "tipo": "ml",
-     "texto": "20 productos pasaron a la categoría Golf > Otros en Mercado Libre: 81 avisos activos, ninguno frenado"
-    },
-    {
-     "fecha": "2026-12-27 18:02",
-     "tipo": "producto",
-     "texto": "Precio corregido: Soporte de alineación para launch monitor, 9.500 en la web y 19.000 en Mercado Libre (faltaban contar 2 tornillos)"
-    },
-    {
-     "fecha": "2026-12-27 17:13",
-     "tipo": "ml",
-     "texto": "Pack de entrada en ML: Marcador de línea para pelota x2 a $12.900 · ver aviso"
     }
    ],
    "fallas": [
@@ -775,23 +775,6 @@
     "url": "/_blob/5089aa285854689f477544563fc9c1c6"
    },
    "proximos": [
-    {
-     "id": "2026-12-30-reel",
-     "fecha": "2026-12-30",
-     "hora": "19:00",
-     "tipo": "REEL",
-     "producto": "cuenco-green",
-     "nombre": "Cuenco green para pelotas y llaves",
-     "estado": "pendiente",
-     "mascota": "carpi",
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-30/reel.mp4",
-       "url": "/_blob/063eba679ef4243bcb81ce14709018c4"
-      }
-     ],
-     "caption": "¿Saliste a la cancha sin tees otra vez? 🏌️\n\nLlegué al primer hoyo... y los tees en casa. Desde que tengo el cuenco green en la entrada, dejo todo ahí: pelotas, tees, marcador y las llaves. Salís, agarrás, y listo. El swing se hace con calma.\n\nCuenco green para pelotas y llaves · Diseño original de Dominik´s 3D druck, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
-    },
     {
      "id": "2026-12-30-historia-3",
      "fecha": "2026-12-30",
@@ -2867,13 +2850,13 @@
     {
      "slug": "escultura-de-golfista",
      "nombre": "Escultura de golfista low poly",
-     "precio": 12400,
-     "gramos": 54.4,
+     "precio": 14300,
+     "gramos": 68,
      "tiempo": "2 h 28 min",
      "origen": "tercero_con_permiso",
      "ml": {
       "pack": 1,
-      "precio": 24800,
+      "precio": 28600,
       "entrada": null,
       "pack_entrada": null
      }
@@ -4024,7 +4007,6 @@
   "contenido/grilla/2027-02-13.jpg",
   "contenido/media/destacadas/navidad.jpg",
   "contenido/media/destacadas/regalos.jpg",
-  "contenido/media/2026-12-30/reel.mp4",
   "contenido/media/2026-12-30/historia-3.jpg",
   "contenido/media/2026-12-31/historia-1.jpg",
   "contenido/media/2026-12-31/post-1.jpg",
