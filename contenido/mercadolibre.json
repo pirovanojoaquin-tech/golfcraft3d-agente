@@ -4301,7 +4301,7 @@
     },
     "cuenco-green": {
       "codigo": 74,
-      "estado": "propuesto",
+      "estado": "publicado",
       "pack": 1,
       "categoria": "MLA388338",
       "categoria_nombre": "Librería > Comercial y Oficina > Organización de Escritorio > Organizadores de Escritorio",
@@ -4354,7 +4354,11 @@
       ],
       "referencia": null,
       "envio_estimado": [],
-      "fecha": "2026-12-30"
+      "fecha": "2026-12-30",
+      "sha_fotos": "8a03ac1340248db6e622a92716938c4779c2604d",
+      "item_id": "MLA4404104898",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-4404104898-cuenco-pelota-de-golf-vacia-bolsillos-organizador-pelotas-te-_JM",
+      "status_ml": "paused"
     }
   },
   "avisados": {
