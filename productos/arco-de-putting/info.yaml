@@ -177,3 +177,6 @@ evaluacion:
   regalo: 5
   porque: "El ejercicio clásico de los putts cortos, barato y se entiende al toque."
   fecha: 2026-12-23
+ml_ficha:  # el color de la portada del aviso: si no coincide, ML lo frena (30/12/2026)
+  COLOR: Blanco
+  MAIN_COLOR: Blanco

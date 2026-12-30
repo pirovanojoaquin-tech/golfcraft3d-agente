@@ -706,6 +706,7 @@ def completar_ficha(slug, simular=False):
         # "No aplica" se manda como value_id -1: ML lo cuenta como completo
         cambios = [{"id": k, "value_id": "-1", "value_name": None} if v == "No aplica" else {"id": k, "value_name": str(v)}
                    for k, v in ficha.items() if str(tiene.get(k)) != str(v)]
+        print(f"{slug} {etiqueta} {item_id}: color {tiene.get('COLOR')}, portada {((it.get('pictures') or [{}])[0]).get('secure_url')}")
         print(f"{slug} {etiqueta} {item_id}: a completar {[(c['id'], c['value_name'] or 'No aplica') for c in cambios]}")
         if cambios and not simular:
             it = api("PUT", f"/items/{item_id}", json={"attributes": cambios})
@@ -1283,7 +1284,7 @@ def titulos_simular():
 def titulos(simular=False):
     """CAMBIA en ML el título de los avisos publicados cuyo `titulo()` cambió (solo con OK del dueño). Saltea los de
     config.yaml > mercadolibre > titulos_en_espera (ventas sin entregar)."""
-    fallas = []
+    fallas, cambiados = [], []
     for slug, etiqueta, item_id, n in avisos_publicados(cargar()):
         nuevo = titulo(info_producto(slug), n)
         it = api("GET", f"/items/{item_id}")
@@ -1298,6 +1299,7 @@ def titulos(simular=False):
             try:
                 api("PUT", f"/items/{item_id}{ruta}", json={campo: nuevo})
                 it = api("GET", f"/items/{item_id}")
+                cambiados.append((slug, item_id))
                 print(f"TITULO {slug} {etiqueta} {item_id}: {actual} -> {it.get('title')} [{it.get('status')} {it.get('sub_status')}]")
                 break
             except ErrorML as e:
@@ -1306,6 +1308,13 @@ def titulos(simular=False):
             fallas.append(slug)
             print(f"TITULO {slug} {etiqueta} {item_id}: ML no dejó cambiarlo ({str(error)[:200]})")
     print(f"TITULO fallas: {fallas or 'ninguna'}")
+    # ML revisa el aviso segundos después: el 30/12/2026 frenó dos porque el color de la ficha no era el de la portada
+    if cambiados:
+        time.sleep(45)
+        frenados = [(s, i) for s, i in cambiados if api("GET", f"/items/{i}").get("status") == "under_review"]
+        if frenados:
+            novedades.anotar("ml", f"Mercado Libre frenó {len(frenados)} avisos al cambiarles el título. Los reviso.")
+            raise SystemExit(f"TITULO frenados por ML después del cambio: {frenados}")
 
 
 def reporte():

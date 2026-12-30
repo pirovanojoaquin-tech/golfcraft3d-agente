@@ -224,3 +224,6 @@ evaluacion:
   regalo: 10
   porque: "Regalo con nombre para un momento único; ya hubo un cliente que pidió dos."
   fecha: 2026-12-23
+ml_ficha:  # el color de la portada del aviso: si no coincide, ML lo frena (30/12/2026)
+  COLOR: Azul
+  MAIN_COLOR: Azul
