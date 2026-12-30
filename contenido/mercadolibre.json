@@ -734,43 +734,48 @@
       "calculo": [
         {
           "pack": 1,
-          "precio": 18200,
-          "comision": 4833,
+          "precio": 25800,
+          "comision": 7448,
           "envio": 0,
-          "filamento": 1488,
-          "ganancia": 11879
+          "envio_sumado": 0,
+          "filamento": 1969,
+          "ganancia": 16383
         },
         {
           "pack": 2,
-          "precio": 32900,
-          "comision": 9599,
+          "precio": 51600,
+          "comision": 8256,
           "envio": 0,
-          "filamento": 2976,
-          "ganancia": 20325
+          "envio_sumado": 0,
+          "filamento": 3937,
+          "ganancia": 39407
         },
         {
           "pack": 3,
-          "precio": 52000,
-          "comision": 8320,
+          "precio": 73600,
+          "comision": 11776,
           "envio": 0,
-          "filamento": 4464,
-          "ganancia": 39216
+          "envio_sumado": 0,
+          "filamento": 5906,
+          "ganancia": 55918
         },
         {
           "pack": 5,
-          "precio": 81900,
-          "comision": 13104,
+          "precio": 116100,
+          "comision": 18576,
           "envio": 0,
-          "filamento": 7440,
-          "ganancia": 61356
+          "envio_sumado": 0,
+          "filamento": 9843,
+          "ganancia": 87681
         },
         {
           "pack": 10,
-          "precio": 154600,
-          "comision": 24736,
+          "precio": 219300,
+          "comision": 35088,
           "envio": 0,
-          "filamento": 14880,
-          "ganancia": 114984
+          "envio_sumado": 0,
+          "filamento": 19686,
+          "ganancia": 164526
         }
       ],
       "referencia": null,
@@ -788,8 +793,8 @@
         "pack": 1,
         "item_id": "MLA2423191309",
         "link": "http://articulo.mercadolibre.com.ar/MLA-2423191309-soporte-de-plano-de-swing-golf-impreso-3d-_JM",
-        "precio": 18200,
-        "ganancia": 11879
+        "precio": 25800,
+        "ganancia": 16383
       }
     },
     "anillo-de-precision-para-el-putt": {
