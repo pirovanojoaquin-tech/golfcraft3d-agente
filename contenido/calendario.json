@@ -8914,6 +8914,37 @@
     }
   },
   {
+    "id": "2027-01-27-reel",
+    "fecha": "2027-01-27",
+    "hora": "19:00",
+    "tipo": "REEL",
+    "producto": "hoyo-de-putt-con-aro",
+    "imagenes": [
+      "contenido/media/2027-01-27/reel.mp4"
+    ],
+    "caption": "¿Todavía practicás el putt con una taza? ☕⛳\n\nEste aro tiene rampa en toda la vuelta: le pateás desde cualquier lado y entra. Cuando terminás, va abajo del sillón.\n\nElegí el color del aro y el de la copa 📩\nDiseño de un autor independiente, con su permiso.\n#golfencasa #putt #practicadegolf #carpincho\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "mascota": "carpi",
+    "fuente": "reel-explica",
+    "guion": "2027-01-27",
+    "musica": "life-of-riley",
+    "voz": true,
+    "etiquetas": {
+      "formato": "reel",
+      "producto": "hoyo-de-putt-con-aro",
+      "categoria": "entrenamiento",
+      "hora": "19:00",
+      "franja": "noche",
+      "dia": "miercoles",
+      "temporada": "verano",
+      "gancho": "pregunta",
+      "plantilla": "explica",
+      "musica": "life-of-riley",
+      "carpi": true,
+      "voz": true
+    }
+  },
+  {
     "id": "2027-01-27-historia-3",
     "fecha": "2027-01-27",
     "hora": "20:30",

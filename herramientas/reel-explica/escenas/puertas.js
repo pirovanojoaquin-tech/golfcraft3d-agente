@@ -49,8 +49,8 @@ export async function uso(g, ln) {
       P.forEach((q, i) => {
         const t0 = tF + i * 0.16, u = t - t0; q.o.visible = u > -0.3; q.o.position.y = u < 0 ? (u / 0.3) ** 2 * 9 : Math.abs(Math.sin(u * 13)) * Math.exp(-u * 9) * 0.5;
         q.tees.forEach((m, j) => { const tt = tT + (i * 2 + j) * 0.12, k = lim((t - tt) / 0.24); m.visible = t > tt; m.position.set(q.x + (j ? 1 : -1) * q.hx, (3 - 44.3) * e + (1 - k * k) * 6, q.z); });
-        /* el putter aparece apoyado con su pelota (bajarlo de golpe cruzaba la cámara) y se va por el costado antes del que sigue */
-        const w = t - golpes[i]; if (w < (i ? -0.95 : tA - 0.2 - golpes[0])) q.palo.visible = false; else q.palo.pose(w < -0.24 ? -suave((w + 0.6) / 0.36) : w < 0 ? -Math.pow(-w / 0.24, 1.5) : 0.75 * sale(w / 0.4), q.x - 26 * suave((t - [tV - 0.1, tD - 0.05, 1e9][i]) / 0.55), q.z + I, 60);
+        /* cada putter baja antes de pegar y sube al terminar: nunca se ven dos a la vez */
+        const w = t - golpes[i], w0 = i ? -0.85 : tA - 0.2 - golpes[0]; if (w < w0 || w > 0.95) q.palo.visible = false; else q.palo.pose(w < -0.24 ? -suave((w + 0.6) / 0.36) : w < 0 ? -Math.pow(-w / 0.24, 1.5) : 0.75 * sale(w / 0.4), q.x, q.z + I, 60, Math.max(1 - suave((w - w0) / 0.28), suave((w - 0.6) / 0.3)));
         if (q.b) { const k = sale((t - golpes[i] + 1) / 0.3); q.b.poner(k > 0 ? (t < golpes[i] ? { p: V(q.x, r, q.z + I), r, eje: V(1, 0, 0), gira: 0 } : q.ruta(t)) : null); q.b.scale.setScalar(Math.max(0.001, r * (t < golpes[i] ? k : i > 1 ? 1 : 1 - suave((t - tD) / 0.25)))); }
         const desde = [tA - 0.1, tV + 0.4, tD + 0.35][i], hasta = [tV - 0.15, tD - 0.05, fin(l2)][i];
         junto(q.ch, V(g.position.x + q.x, 70.4 * e, q.z), 0, -130, vive(t, desde, hasta));
