@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 75,
+  "siguiente": 76,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -4369,6 +4369,63 @@
       "item_id": "MLA4404104898",
       "link": "http://articulo.mercadolibre.com.ar/MLA-4404104898-cuenco-pelota-de-golf-vacia-bolsillos-organizador-pelotas-te-_JM",
       "status_ml": "active"
+    },
+    "llavero-de-carpi": {
+      "codigo": 75,
+      "estado": "propuesto",
+      "pack": 1,
+      "categoria": "MLA412060",
+      "categoria_nombre": "Accesorios de Moda > Llaveros",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 20200,
+          "comision": 5972,
+          "envio": 0,
+          "envio_sumado": 0,
+          "filamento": 680,
+          "ganancia": 13548
+        },
+        {
+          "pack": 2,
+          "precio": 47800,
+          "comision": 7648,
+          "envio": 6190,
+          "envio_sumado": 7400,
+          "filamento": 1360,
+          "ganancia": 32602
+        },
+        {
+          "pack": 3,
+          "precio": 65700,
+          "comision": 10512,
+          "envio": 6790,
+          "envio_sumado": 8100,
+          "filamento": 2040,
+          "ganancia": 46358
+        },
+        {
+          "pack": 5,
+          "precio": 99000,
+          "comision": 15840,
+          "envio": 6790,
+          "envio_sumado": 8100,
+          "filamento": 3400,
+          "ganancia": 72970
+        },
+        {
+          "pack": 10,
+          "precio": 179800,
+          "comision": 28768,
+          "envio": 6790,
+          "envio_sumado": 8100,
+          "filamento": 6800,
+          "ganancia": 137442
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2026-12-30"
     }
   },
   "avisados": {
