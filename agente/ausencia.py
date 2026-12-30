@@ -296,13 +296,42 @@ def responder(simular=False, prueba=False):
         raise SystemExit("Ningún mensaje salió")
 
 
+def diagnostico():
+    """Solo lee. Por qué no sale un mensaje: edades, quién escribió último y permisos. Sin nombres, textos ni ids."""
+    ig, conf = Instagram(os.environ["IG_ACCESS_TOKEN"]), ajustes()
+    yo = ig.cuenta()
+    mio = {str(yo.get("user_id")), str(yo.get("id")), yo.get("username")} - {"None", None}
+    print("cuenta:", yo.get("account_type"), "| id y user_id distintos:", str(yo.get("id")) != str(yo.get("user_id")))
+    for ruta in ("me/subscribed_apps", "me/permissions"):
+        try:
+            d = ig._req("GET", ruta, intentos=1).get("data")
+            print(ruta, [{k: v for k, v in x.items() if k in ("subscribed_fields", "permission", "status")} for x in d or []])
+        except ErrorInstagram as e:
+            print(ruta, "->", re.sub(r"\d{6,}", "N", str(e))[:200])
+    for k, c in enumerate(conversaciones(ig)):
+        ms = ordenados(c)
+        if not ms or not any(conf["palabra_prueba"] in simple(m.get("message")) for m in ms):
+            continue
+        d = ig._req("GET", c["id"], fields="participants,updated_time")
+        otros = {str(x.get("id")) for x in (d.get("participants") or {}).get("data") or []} - mio
+        print(f"charla {k}: {len(ms)} mensajes, {len(otros)} de afuera")
+        for m in ms:
+            f = m.get("from") or {}
+            nuestro = str(f.get("id")) in mio or f.get("username") in mio
+            print("  hace", round((ahora() - fecha(m["created_time"])).total_seconds() / 60), "min |", "nuestro" if nuestro else "de afuera",
+                  "| id entre los participantes:", str(f.get("id")) in otros, "| prueba:", conf["palabra_prueba"] in simple(m.get("message")),
+                  "| largo", len(m.get("message") or ""))
+
+
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("accion", choices=["responder", "probar", "ver"])
+    p.add_argument("accion", choices=["responder", "probar", "ver", "diagnostico"])
     p.add_argument("texto", nargs="*")
     p.add_argument("--simular", action="store_true")
     p.add_argument("--subir", action="store_true")
     a = p.parse_args()
+    if a.accion == "diagnostico":
+        return diagnostico()
     if a.accion == "ver":
         cat = catalogo(ajustes())
         for t in a.texto:
