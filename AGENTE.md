@@ -530,6 +530,9 @@ Cuando el dueño pide el archivo para imprimir un pedido:
    paredes por pieza, y controla que nada se encime ni se salga. Si no entra, arma más camas. Mirá siempre el `.png`. Bambu Studio
    no corre acá: decíselo al dueño y pedile que mire la vista previa antes de imprimir.
    Para la A2L (330 x 320, un solo color): `--impresora a2l --color "#FFFFFF"`, y todo en un solo archivo con una placa por color (`"= 1 BLANCO" piezas "= 2 GRIS" piezas`); `+borde` en piezas largas o paradas.
+   **Primeras capas:** una base apenas panzona (0,4 mm) dejó la capa 2 en el aire y arruinó 5 impresiones de una escultura (30/12/2026).
+   `agente.cama` ahora la aplana y avisa, o no arma el archivo. Si una pieza es grande o lleva soportes, además laminala con PrusaSlicer
+   y mirá que las capas 2 y 3 no tengan `Bridge infill` antes de entregarla.
 3. Medí lo que tiene que encajar (la pelota mide 42,7 mm) y avisá si entra justo.
 4. Los archivos con permiso y el 3MF van a la bóveda privada (`Modelos con permiso/Pedidos/`), **nunca a este repo**.
 5. Vista previa para el cliente: un render de la escena `real` con los modelos y cantidades del pedido juntos, en su color, más la

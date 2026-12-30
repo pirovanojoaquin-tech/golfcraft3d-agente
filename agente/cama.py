@@ -9,6 +9,7 @@ no se pierden al elegir otra impresora. Si no entra todo, arma `salida-2.3mf`, `
 
 Con `+planchado` la cara de arriba sale lisa; con `+borde` lleva un borde
 de 3 mm para que no se despegue (piezas largas y finas o paradas). Van en este orden: `+soportes+planchado+borde`.
+Si las primeras capas de una pieza salen en el aire (base panzona), la aplana y avisa; si no puede, no arma el archivo.
 
 Todo en un solo archivo con varias placas: `"= 1 BLANCO" pieza pieza "= 2 GRIS" pieza` (se imprimen de a una).
 
@@ -84,6 +85,51 @@ def mallas(que, n):
             print(f"AVISO: {nombre} tiene la malla abierta; revisala en Bambu Studio", file=sys.stderr)
         salida.append((nombre, m))
     return salida
+
+
+def contorno(m, z):
+    """Contorno de afuera de la pieza a la altura z (sin contar huecos ni grabados)."""
+    import trimesh
+    from shapely.geometry import Polygon
+    from shapely.ops import unary_union
+    alto = m.vertices[:, 2][m.faces]
+    cerca = m.faces[(alto.min(axis=1) <= z + 0.01) & (alto.max(axis=1) >= z - 0.01)]
+    s = trimesh.Trimesh(m.vertices, cerca, process=False).section(plane_origin=[0, 0, z + 1e-4], plane_normal=[0, 0, 1])
+    if s is None:
+        return Polygon()
+    return unary_union([Polygon(p.exterior).buffer(0) for p in s.to_2D(to_2D=np.eye(4))[0].polygons_full])
+
+
+def en_el_aire(m, capa=0.2):
+    """mm2 de las capas 2 a 5 que salen más de 1 mm para afuera de la de abajo: eso se imprime en el aire."""
+    c = [contorno(m, capa * (i + 0.5)) for i in range(5)]
+    return max(b.difference(a.buffer(1)).area for a, b in zip(c, c[1:]))
+
+
+def aplanar(m, nombre, capa=0.2):
+    """Una base apenas panzona (décimas de mm) apoya solo en el medio y arruina la impresión: se aplana sin tocar el resto."""
+    import trimesh
+    aire = en_el_aire(m, capa)
+    if aire < 20:
+        return m
+    mejor = None
+    for h in np.arange(0.1, 0.85, 0.05):
+        v = m.vertices.copy()
+        v[v[:, 2] < h, 2] = 0
+        n = trimesh.Trimesh(v, m.faces, process=False)
+        n.update_faces(n.nondegenerate_faces())
+        n.remove_unreferenced_vertices()
+        base, arriba = contorno(n, capa / 2), contorno(n, 1.5)
+        if en_el_aire(n, capa) < 20 and base.area > 0.97 * arriba.area and n.is_watertight == m.is_watertight:
+            mejor = mejor or (n, h)
+            if base.area > 0.999 * arriba.area:       # plana hasta el borde
+                mejor = (n, h)
+                break
+    if mejor:
+        print(f"BASE APLANADA: {nombre} dejaba {aire:.0f} mm2 en el aire en las primeras capas; se bajaron a 0 los puntos hasta {mejor[1]:.2f} mm")
+        return mejor[0]
+    raise SystemExit(f"{nombre}: {aire:.0f} mm2 de las primeras capas quedan en el aire y no es una base casi plana. "
+                     "Corregí el modelo (base plana o girarlo) antes de armar el archivo.")
 
 
 def huella(m, giro=0):
@@ -279,6 +325,7 @@ def controlar(salida, cantidad, total=1):
         k = min(range(total), key=lambda k: np.hypot(*(m.bounds.mean(axis=0)[:2] - corrida(k, total) - np.array([ANCHO, FONDO]) / 2)))
         m.apply_translation([-corrida(k, total)[0], -corrida(k, total)[1], 0])
         assert abs(m.bounds[0][2]) < 0.01, "una pieza no apoya en la cama"
+        assert en_el_aire(m) < 20, "una pieza tiene las primeras capas en el aire"
         assert (m.bounds[0][:2] >= MARGEN - 1).all() and (m.bounds[1][:2] <= np.array([ANCHO, FONDO]) - MARGEN + 1).all(), "una pieza se sale de la cama"
         h, mn = huella(m)
         x, y = np.floor(mn).astype(int)
@@ -302,6 +349,7 @@ def main():
             continue
         que, n, cant, capa, paredes, relleno, trama, soportes, planchado, borde = leer(texto)
         for nombre, m in mallas(que, n):
+            m = aplanar(m, nombre, capa)
             k = f"{len(datos) + 1}. {nombre}"
             datos[k] = dict(nombre=nombre, malla=m, capa=capa, paredes=paredes, relleno=relleno, dibujo=trama,
                             soportes=soportes, planchado=planchado, borde=borde)
