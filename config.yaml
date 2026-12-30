@@ -183,7 +183,8 @@ mercadolibre:
   activo: true                   # retomado 24/10/2026 (las "fallas" de envío eran advertencias de ML)
   app_id: "6256774709273005"                  # App ID de la app de ML (no es secreto; la clave secreta va en ML_CLIENT_SECRET)
   sitio: MLA
-  titulos_en_espera: [hoyo-de-putt-con-aro]  # venta sin entregar (30/12/2026): sacarlo cuando llegue y correr `titulos`
+  # `titulos` saltea estos: el hoyo con aro tiene una venta sin entregar (sacarlo cuando llegue); a los otros el dueño no les aprobó cambio
+  titulos_en_espera: [hoyo-de-putt-con-aro, guia-de-agarre-para-el-palo, clip-de-gorra-para-tee, marcador-de-bola, exhibidor-hoyo-en-uno-con-tu-nombre]
   tipo_publicacion: gold_special # Clásica
   auto_publicar: true           # 9/12/2026: publica solo, sin pedir "ML SI"; Telegram solo para fallas y ventas
   ganancia_minima: 5000          # ARS limpios por venta (después de comisión, cargo fijo, envío y filamento)
