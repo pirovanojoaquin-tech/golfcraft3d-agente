@@ -4372,7 +4372,7 @@
     },
     "llavero-de-carpi": {
       "codigo": 75,
-      "estado": "propuesto",
+      "estado": "publicado",
       "pack": 1,
       "categoria": "MLA412060",
       "categoria_nombre": "Accesorios de Moda > Llaveros",
@@ -4425,7 +4425,11 @@
       ],
       "referencia": null,
       "envio_estimado": [],
-      "fecha": "2026-12-30"
+      "fecha": "2026-12-30",
+      "sha_fotos": "965e1eb20e7e857f0d0d0320d86b161374746860",
+      "item_id": "MLA4405054542",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-4405054542-llavero-carpincho-golf-con-mosqueton-regalo-golfista-marron-_JM",
+      "status_ml": "paused"
     }
   },
   "avisados": {
