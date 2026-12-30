@@ -18,7 +18,7 @@ dias:
         - {tipo: "colores", titulo: "Elegí tu color"}
         - {tipo: "cta_producto", foto: "uso-1.jpg", nombre_corto: "la varilla"}
     historias:
-      - {tipo: "foto", producto: "varillas-de-alineacion-desmontables", foto: "uso-2.jpg", etiqueta: "Para practicar", titulo: "Pies en línea", subtitulo: "Varilla desmontable", carpi_alto: 380, carpi_lado: "izquierda"}
+      - {tipo: "foto", producto: "varillas-de-alineacion-desmontables", foto: "uso-2.jpg", etiqueta: "Para practicar", titulo: "Pies en línea", subtitulo: "Varilla desmontable", carpi_alto: 380}
       - {tipo: "texto", etiqueta: "Regla de golf", titulo: "Solo para practicar", texto: "Durante la vuelta no podés apoyar una varilla u otro objeto para alinearte y pararte. Guardala en la bolsa.", mascota: "sorprendido"}
       - {tipo: "foto", producto: "varillas-de-alineacion-desmontables", foto: "uso-3.jpg", etiqueta: "Pedila por DM", titulo: "Va en la bolsa", subtitulo: "Por DM o en el link de la bio", pose: "presenta", carpi_alto: 380}
 
