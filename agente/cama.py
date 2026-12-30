@@ -7,11 +7,16 @@ paredes. Relleno: 15 % gyroid, o el que se pida al final (`@0.20/2%10lightning`,
 pieza va casi hueca: 3 capas arriba y 2 abajo). Con `+soportes` al final lleva soportes de árbol (`figura.stl*1@0.20/2+soportes`). De un 3MF con varias piezas se toma la primera; `archivo.3mf#2` toma la segunda. Los ajustes van por pieza, así
 no se pierden al elegir otra impresora. Si no entra todo, arma `salida-2.3mf`, `salida-3.3mf`...
 
-La cama es de 256 x 256 (P2S). Las piezas se apoyan como vienen en el archivo: mirar siempre la imagen `salida.png` y la
+Con `+planchado` la cara de arriba sale lisa; con `+borde` lleva un borde
+de 3 mm para que no se despegue (piezas largas y finas o paradas). Van en este orden: `+soportes+planchado+borde`.
+
+`--impresora p2s` (256 x 256, por defecto) o `--impresora a2l` (330 x 320, un solo color: un archivo por color, y se cambia
+el rollo entre uno y otro; `--color "#FFFFFF"` lo muestra en su color). Las piezas se apoyan como vienen en el archivo: mirar siempre la imagen `salida.png` y la
 vista previa de Bambu Studio antes de imprimir. OJO: los modelos con permiso no se pueden publicar; la salida va a la
 bóveda privada (`Modelos con permiso/Pedidos/`) o a una carpeta fuera de este repo."""
 import argparse
 import io
+import json
 import re
 import sys
 import uuid
@@ -22,9 +27,13 @@ from xml.sax.saxutils import escape
 import numpy as np
 
 RAIZ = Path(__file__).resolve().parent.parent
-CAMA, MARGEN, AIRE = 256, 7, 7           # mm; AIRE: lugar entre piezas (entra el borde automático)
-ESQUINA = (20, 30)                       # adelante a la izquierda no se imprime: ahí purga la boquilla
-ITEM = re.compile(r"^(?P<que>.+?)(?:#(?P<n>\d+))?(?:\*(?P<cant>\d+))?(?:@(?P<capa>0?\.\d+)(?:/(?P<paredes>\d))?(?:%(?P<relleno>\d+)(?P<dibujo>[a-z]+)?)?)?(?P<soportes>\+soportes)?$")
+MARGEN, AIRE = 7, 7                      # mm; AIRE: lugar entre piezas (entra el borde automático)
+# ancho, fondo, esquina de adelante a la izquierda donde purga la boquilla, plantilla de Bambu Studio
+IMPRESORAS = {"p2s": (256, 256, (20, 30), "bambu-x1c-0.16.json"),
+              "a2l": (330, 320, (0, 0), "bambu-a2l-0.20.json")}      # perfil oficial de la A2L, PLA genérico
+ANCHO, FONDO, ESQUINA, PLANTILLA = IMPRESORAS["p2s"]
+COLOR = None                             # color del filamento que se ve en Bambu Studio (#RRGGBB)
+ITEM = re.compile(r"^(?P<que>.+?)(?:#(?P<n>\d+))?(?:\*(?P<cant>\d+))?(?:@(?P<capa>0?\.\d+)(?:/(?P<paredes>\d))?(?:%(?P<relleno>\d+)(?P<dibujo>[a-z]+)?)?)?(?P<soportes>\+soportes)?(?P<planchado>\+planchado)?(?P<borde>\+borde)?$")
 CONTENIDO = ('<?xml version="1.0" encoding="UTF-8"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
              '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
              '<Default Extension="model" ContentType="application/vnd.ms-package.3dmanufacturing-3dmodel+xml"/>'
@@ -41,7 +50,7 @@ def leer(texto):
     cant = int(m["cant"] or 1)
     if cant < 1:
         raise SystemExit(f"Cantidad inválida en {texto}")
-    return m["que"], int(m["n"] or 1), cant, float(m["capa"] or 0.2), int(m["paredes"] or 2), int(m["relleno"] or 15), m["dibujo"] or "gyroid", bool(m["soportes"])
+    return m["que"], int(m["n"] or 1), cant, float(m["capa"] or 0.2), int(m["paredes"] or 2), int(m["relleno"] or 15), m["dibujo"] or "gyroid", bool(m["soportes"]), bool(m["planchado"]), bool(m["borde"])
 
 
 def mallas(que, n):
@@ -114,8 +123,8 @@ def lugar(ocupado, h):
 
 
 def cama_vacia():
-    o = np.ones((CAMA, CAMA), bool)
-    o[MARGEN:CAMA - MARGEN, MARGEN:CAMA - MARGEN] = False
+    o = np.ones((FONDO, ANCHO), bool)
+    o[MARGEN:FONDO - MARGEN, MARGEN:ANCHO - MARGEN] = False
     o[:ESQUINA[1], :ESQUINA[0]] = True
     return o
 
@@ -142,7 +151,7 @@ def acomodar(piezas):
                     y0, x0 = y - AIRE, x - AIRE
                     ys, xs = np.nonzero(gorda)
                     ys, xs = ys + y0, xs + x0
-                    ok = (ys >= 0) & (xs >= 0) & (ys < CAMA) & (xs < CAMA)
+                    ok = (ys >= 0) & (xs >= 0) & (ys < FONDO) & (xs < ANCHO)
                     ocupado[ys[ok], xs[ok]] = True
                     puesto = (k, x - mn[0], y - mn[1], g)
                     puestos.append(puesto)
@@ -150,22 +159,36 @@ def acomodar(piezas):
             if puesto:
                 break
             if vuelta:
-                raise SystemExit(f"La pieza {k} no entra en una cama de {CAMA} x {CAMA} mm")
+                raise SystemExit(f"La pieza {k} no entra en una cama de {ANCHO} x {FONDO} mm")
             camas.append((cama_vacia(), []))
+    if ESQUINA == (0, 0):                # cama sin zona prohibida: el grupo va al centro, donde calienta más parejo
+        for _, puestos in camas:
+            cajas = []
+            for k, x, y, g in puestos:
+                h, mn = next((h, mn) for gg, h, mn in formas[k] if gg == g)
+                cajas.append((x + mn[0], y + mn[1], x + mn[0] + h.shape[1], y + mn[1] + h.shape[0]))
+            c = np.array(cajas)
+            dx, dy = ANCHO / 2 - (c[:, 0].min() + c[:, 2].max()) / 2, FONDO / 2 - (c[:, 1].min() + c[:, 3].max()) / 2
+            puestos[:] = [(k, x + dx, y + dy, g) for k, x, y, g in puestos]
     return [p for _, p in camas]
 
 
 def dibujo(puestos, datos):
     from PIL import Image, ImageDraw
     e = 4
-    im = Image.new("RGB", (CAMA * e, CAMA * e), "white")
+    im = Image.new("RGB", (ANCHO * e, FONDO * e), "white")
     d = ImageDraw.Draw(im)
     for k, x, y, g in puestos:
         h, mn = huella(datos[k]["malla"], g)
         capa = Image.fromarray(np.flipud(h)).resize((h.shape[1] * e, h.shape[0] * e))
-        im.paste("#333333", (round((x + mn[0]) * e), round((CAMA - y - mn[1] - h.shape[0]) * e)), capa.convert("L"))
-    d.rectangle((0, 0, CAMA * e - 1, CAMA * e - 1), outline="black", width=3)
+        im.paste("#333333", (round((x + mn[0]) * e), round((FONDO - y - mn[1] - h.shape[0]) * e)), capa.convert("L"))
+    d.rectangle((0, 0, ANCHO * e - 1, FONDO * e - 1), outline="black", width=3)
     return im
+
+
+def ajustes_generales():
+    texto = (RAIZ / "agente/plantillas" / PLANTILLA).read_text(encoding="utf-8")
+    return json.dumps({**json.loads(texto), "filament_colour": [COLOR]}, indent=1, ensure_ascii=False) if COLOR else texto
 
 
 def guardar(salida, puestos, datos):
@@ -191,6 +214,10 @@ def guardar(salida, puestos, datos):
                           sparse_infill_density=f"{dato['relleno']}%", sparse_infill_pattern=dato["dibujo"], enable_support=0)
             if dato.get("soportes"):
                 claves.update(enable_support=1, support_type="tree(auto)", support_threshold_angle=30, support_on_build_plate_only=0)
+            if dato.get("planchado"):
+                claves.update(ironing_type="top")
+            if dato.get("borde"):
+                claves.update(brim_type="outer_only", brim_width=3, brim_object_gap=0.1)
             if dato["dibujo"] == "lightning":
                 claves.update(top_shell_layers=3, bottom_shell_layers=2)
             ajustes.append(f'<object id="{obj_id}">' + "".join(f'<metadata key="{a}" value="{b}"/>' for a, b in claves.items())
@@ -214,7 +241,7 @@ def guardar(salida, puestos, datos):
                    + '<plate><metadata key="plater_id" value="1"/><metadata key="plater_name" value="Pedido"/><metadata key="locked" '
                    'value="false"/><metadata key="thumbnail_file" value="Metadata/plate_1.png"/>' + "".join(copias) + "</plate><assemble>"
                    + "".join(montaje) + "</assemble></config>")
-        z.writestr("Metadata/project_settings.config", (RAIZ / "agente/plantillas/bambu-x1c-0.16.json").read_text(encoding="utf-8"))
+        z.writestr("Metadata/project_settings.config", ajustes_generales())
         z.writestr("[Content_Types].xml", CONTENIDO)
         chica = io.BytesIO()
         im.resize((512, 512)).save(chica, "PNG")
@@ -229,7 +256,7 @@ def controlar(salida, cantidad):
     """Relee el 3MF: todas las piezas, dentro de la cama, apoyadas y sin tocarse."""
     import trimesh
     s = trimesh.load(str(salida))
-    ocupado = np.zeros((CAMA + 2, CAMA + 2), int)
+    ocupado = np.zeros((FONDO + 2, ANCHO + 2), int)
     nodos = list(s.graph.nodes_geometry)
     assert len(nodos) == cantidad, f"quedaron {len(nodos)} piezas de {cantidad}"
     for n in nodos:
@@ -237,7 +264,7 @@ def controlar(salida, cantidad):
         m = s.geometry[g].copy()
         m.apply_transform(T)
         assert abs(m.bounds[0][2]) < 0.01, "una pieza no apoya en la cama"
-        assert (m.bounds[0][:2] >= MARGEN - 1).all() and (m.bounds[1][:2] <= CAMA - MARGEN + 1).all(), "una pieza se sale de la cama"
+        assert (m.bounds[0][:2] >= MARGEN - 1).all() and (m.bounds[1][:2] <= np.array([ANCHO, FONDO]) - MARGEN + 1).all(), "una pieza se sale de la cama"
         h, mn = huella(m)
         x, y = np.floor(mn).astype(int)
         ocupado[y:y + h.shape[0], x:x + h.shape[1]] += h
@@ -248,14 +275,18 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("salida", type=Path)
     ap.add_argument("piezas", nargs="+")
+    ap.add_argument("--impresora", choices=IMPRESORAS, default="p2s")
+    ap.add_argument("--color", help="color del filamento, #RRGGBB (solo para verlo en Bambu Studio)")
     a = ap.parse_args()
+    global ANCHO, FONDO, ESQUINA, PLANTILLA, COLOR
+    (ANCHO, FONDO, ESQUINA, PLANTILLA), COLOR = IMPRESORAS[a.impresora], a.color
     datos, unidades = {}, []
     for texto in a.piezas:
-        que, n, cant, capa, paredes, relleno, trama, soportes = leer(texto)
+        que, n, cant, capa, paredes, relleno, trama, soportes, planchado, borde = leer(texto)
         for nombre, m in mallas(que, n):
             k = f"{len(datos) + 1}. {nombre}"
             datos[k] = dict(nombre=nombre, malla=m, capa=capa, paredes=paredes, relleno=relleno, dibujo=trama,
-                            soportes=soportes)
+                            soportes=soportes, planchado=planchado, borde=borde)
             unidades += [(k, m)] * cant
     camas = acomodar(unidades)
     for i, puestos in enumerate(camas):

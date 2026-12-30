@@ -1,6 +1,6 @@
 nombre: Varilla de alineación desmontable (tramos de 28, 28 y 22 cm)
 descripcion: 'Varilla de alineación impresa en tramos: dos de 28 cm que se unen con
-  un conector y uno de 22 cm con punta. Armada mide unos 56 cm (78 con el tramo corto);
+  un conector y uno de 22 cm. Armada mide unos 56 cm (78 con el tramo corto);
   se desarma para llevarla en la bolsa. Es más corta que una varilla de 120 cm. Diseño
   de un autor independiente, con su permiso.'
 personalizable: Color a elección (10 colores de PLA)
@@ -62,7 +62,7 @@ ficha:
     y entra en la bolsa.
   como_se_usa:
   - Se unen los dos tramos largos con el conector.
-  - Se apoya en el piso apuntando al objetivo (o se clava el tramo con punta).
+  - Se apoya en el piso apuntando al objetivo.
   - Se practica el setup siguiendo la línea.
   donde_y_cuando: En el driving, el patio o la alfombra de práctica.
   escenas:

@@ -1,9 +1,9 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-30 15:32",
+   "actualizado": "2026-12-30 16:10",
    "hoy": "2026-12-30",
-   "commit": "01e6d59",
+   "commit": "4943d56",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
@@ -539,6 +539,16 @@
      "nombre": null,
      "estado": "pendiente",
      "mascota": null
+    },
+    {
+     "id": "2027-01-06-reel",
+     "fecha": "2027-01-06",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": null,
+     "nombre": null,
+     "estado": "pendiente",
+     "mascota": "carpi"
     },
     {
      "id": "2027-01-06-historia-3",
@@ -3756,6 +3766,7 @@
   "contenido/media/2027-01-06/post-4.jpg",
   "contenido/media/2027-01-06/post-5.jpg",
   "contenido/media/2027-01-06/historia-2.jpg",
+  "contenido/media/2027-01-06/reel.mp4",
   "contenido/media/2027-01-06/historia-3.jpg"
  ]
 }

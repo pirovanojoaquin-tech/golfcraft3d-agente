@@ -527,6 +527,7 @@ Cuando el dueño pide el archivo para imprimir un pedido:
 1. Confirmá las **cantidades** contra lo que se vendió (la publicación o la bóveda), no contra una imagen o mensaje viejo:
    en el primer pedido una imagen anterior decía 2 portapelotas y el cliente ya lo había bajado a 1.
 2. `python -m agente.cama salida.3mf "molde.3mf*4@0.16" "soporte.stl*1@0.20/3" un-slug*5` acomoda todo en 256 x 256, con capa y
+   Para la A2L (330 x 320, un solo color): `--impresora a2l --color "#FFFFFF"`, un archivo por color; `+borde` en piezas largas o paradas.
    paredes por pieza, y controla que nada se encime ni se salga. Si no entra, arma más camas. Mirá siempre el `.png`. Bambu Studio
    no corre acá: decíselo al dueño y pedile que mire la vista previa antes de imprimir.
 3. Medí lo que tiene que encajar (la pelota mide 42,7 mm) y avisá si entra justo.
