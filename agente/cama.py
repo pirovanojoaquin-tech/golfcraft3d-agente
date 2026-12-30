@@ -11,10 +11,11 @@ Con `+planchado` la cara de arriba sale lisa; con `+borde` lleva un borde
 de 3 mm para que no se despegue (piezas largas y finas o paradas). Van en este orden: `+soportes+planchado+borde`.
 Si las primeras capas de una pieza salen en el aire (base panzona), la aplana y avisa; si no puede, no arma el archivo.
 
-Todo en un solo archivo con varias placas: `"= 1 BLANCO" pieza pieza "= 2 GRIS" pieza` (se imprimen de a una).
+Todo en un solo archivo con varias placas: `"= 1 BLANCO" pieza pieza "= 2 GRIS" pieza` (se imprimen de a una). En la P2S (AMS)
+cada placa puede llevar su rollo: `"= 1 BLANCO #FFFFFF" pieza "= 2 GRIS #8E9089" pieza` (rollo 1 y 2, en ese orden).
 
 `--impresora p2s` (256 x 256, por defecto) o `--impresora a2l` (330 x 320, un solo color: una placa por color, y se cambia
-el rollo entre una y otra; `--color "#FFFFFF"` lo muestra en su color). Las piezas se apoyan como vienen en el archivo: mirar siempre la imagen `salida.png` y la
+el rollo entre una y otra; `--color "#FFFFFF"` lo muestra en su color). Una pieza más larga que la cama va en diagonal. Las piezas se apoyan como vienen en el archivo: mirar siempre la imagen `salida.png` y la
 vista previa de Bambu Studio antes de imprimir. OJO: los modelos con permiso no se pueden publicar; la salida va a la
 bóveda privada (`Modelos con permiso/Pedidos/`) o a una carpeta fuera de este repo."""
 import argparse
@@ -32,10 +33,10 @@ import numpy as np
 RAIZ = Path(__file__).resolve().parent.parent
 MARGEN, AIRE = 7, 7                      # mm; AIRE: lugar entre piezas (entra el borde automático)
 # ancho, fondo, esquina de adelante a la izquierda donde purga la boquilla, plantilla de Bambu Studio
-IMPRESORAS = {"p2s": (256, 256, (20, 30), "bambu-x1c-0.16.json"),
-              "a2l": (330, 320, (0, 0), "bambu-a2l-0.20.json")}      # perfil oficial de la A2L, PLA genérico
+IMPRESORAS = {"p2s": (256, 256, (20, 30), "bambu-p2s-0.20.json"),
+              "a2l": (330, 320, (0, 0), "bambu-a2l-0.20.json")}      # perfiles oficiales, PLA genérico
 ANCHO, FONDO, ESQUINA, PLANTILLA = IMPRESORAS["p2s"]
-COLOR = None                             # color del filamento que se ve en Bambu Studio (#RRGGBB)
+ROLLOS = ["#161616"]                     # color de cada rollo (#RRGGBB), en el orden del AMS
 ITEM = re.compile(r"^(?P<que>.+?)(?:#(?P<n>\d+))?(?:\*(?P<cant>\d+))?(?:@(?P<capa>0?\.\d+)(?:/(?P<paredes>\d))?(?:%(?P<relleno>\d+)(?P<dibujo>[a-z]+)?)?)?(?P<soportes>\+soportes)?(?P<planchado>\+planchado)?(?P<borde>\+borde)?$")
 CONTENIDO = ('<?xml version="1.0" encoding="UTF-8"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
              '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
@@ -156,8 +157,8 @@ def engordar(h, r):
     return salida
 
 
-def lugar(ocupado, h):
-    """Primer lugar libre, de atrás hacia adelante y de izquierda a derecha. None si no entra."""
+def lugar(ocupado, h, diagonal=False):
+    """Primer lugar libre, de atrás hacia adelante y de izquierda a derecha (diagonal: desde la esquina de atrás a la derecha)."""
     H, W = ocupado.shape
     if h.shape[0] > H or h.shape[1] > W:
         return None
@@ -166,7 +167,7 @@ def lugar(ocupado, h):
     ys, xs = np.nonzero(libre)
     if not len(ys):
         return None
-    k = np.lexsort((xs, -(ys + h.shape[0])))[0]
+    k = np.argmax(xs + ys - 0.01 * abs(xs - ys)) if diagonal else np.lexsort((xs, -(ys + h.shape[0])))[0]
     return int(xs[k]), int(ys[k])
 
 
@@ -182,7 +183,8 @@ def acomodar(piezas):
     formas = {}
     for k, m in piezas:
         if k not in formas:
-            formas[k] = [(g, *huella(m, g)) for g in (0, 90)]
+            larga = max(m.extents[:2]) > max(ANCHO, FONDO) - 2 * MARGEN
+            formas[k] = [(g, *huella(m, g)) for g in ((135,) if larga else (0, 90))]     # más larga que la cama: en diagonal
     orden = sorted(piezas, key=lambda p: -max(formas[p[0]][0][1].shape) * 1000 - formas[p[0]][0][1].sum())
     camas = []
     for k, _ in orden:
@@ -191,7 +193,7 @@ def acomodar(piezas):
             for ocupado, puestos in camas:
                 opciones = []
                 for g, h, mn in formas[k]:
-                    if (p := lugar(ocupado, h)):
+                    if (p := lugar(ocupado, h, g % 90 != 0)):
                         opciones.append((-(p[1]), p[0], g, h, mn, p))   # la que deja más lugar adelante
                 if opciones:
                     _, _, g, h, mn, (x, y) = min(opciones, key=lambda o: o[:3])
@@ -235,8 +237,22 @@ def dibujo(puestos, datos):
 
 
 def ajustes_generales():
-    texto = (RAIZ / "agente/plantillas" / PLANTILLA).read_text(encoding="utf-8")
-    return json.dumps({**json.loads(texto), "filament_colour": [COLOR]}, indent=1, ensure_ascii=False) if COLOR else texto
+    """Ajustes del proyecto con un filamento por rollo. `_por_rollo` (plantilla): claves que se repiten por cada uno, en el
+    formato de PresetBundle.cpp de Bambu Studio (las variantes de pico seguidas y filament_self_index diciendo de qué rollo son)."""
+    d = json.loads((RAIZ / "agente/plantillas" / PLANTILLA).read_text(encoding="utf-8"))
+    claves, n = d.pop("_por_rollo", []), len(ROLLOS)
+    if n > 1 and not claves:
+        raise SystemExit("Esta impresora usa un solo rollo: una placa por color, sin colores distintos en el archivo")
+    if n > 1:
+        variantes = len(d["filament_self_index"])
+        for k in claves:
+            d[k] = d[k] * n
+        d["filament_self_index"] = [str(i + 1) for i in range(n) for _ in range(variantes)]
+        d["flush_volumes_matrix"] = ["0" if i == j else "280" for i in range(n) for j in range(n)]
+        d["flush_volumes_vector"] = ["140"] * (2 * n)
+        d["different_settings_to_system"] = d["inherits_group"] = [""] * (n + 2)
+    d["filament_colour"] = list(ROLLOS)
+    return json.dumps(d, indent=1, ensure_ascii=False)
 
 
 def corrida(n, total):
@@ -266,8 +282,8 @@ def guardar(salida, placas, datos):
             rels.append(f'<Relationship Target="{ruta}" Id="rel-{i + 1}" Type="{MODELO_3D}"/>')
             objetos.append(f'<object id="{obj_id}" p:UUID="{u()}" type="model"><components><component p:path="{ruta}" '
                            f'objectid="{malla_id}" p:UUID="{u()}" transform="1 0 0 0 1 0 0 0 1 0 0 0"/></components></object>')
-            claves = dict(name=nombre, extruder=1, layer_height=dato["capa"], wall_loops=dato["paredes"],
-                          sparse_infill_density=f"{dato['relleno']}%", sparse_infill_pattern=dato["dibujo"], enable_support=0)
+            claves = dict(name=nombre, extruder=dato["rollo"], layer_height=dato["capa"], wall_loops=dato["paredes"],
+                          sparse_infill_density=f"{dato['relleno']}%", sparse_infill_pattern={"rectilinear": "zig-zag"}.get(dato["dibujo"], dato["dibujo"]), enable_support=0)
             if dato.get("soportes"):
                 claves.update(enable_support=1, support_type="tree(auto)", support_threshold_angle=30, support_on_build_plate_only=0)
             if dato.get("planchado"):
@@ -283,7 +299,8 @@ def guardar(salida, placas, datos):
                            'backwards_edges="0"/></part></object>')
             for j, ((_, x, y, g), n) in enumerate(t for t in todos if t[0][0] == k):
                 ident += 20
-                giro = "0 1 0 -1 0 0" if g else "1 0 0 0 1 0"
+                co, se = np.cos(np.radians(g)), np.sin(np.radians(g))
+                giro = f"{co:.6f} {se:.6f} 0 {-se:.6f} {co:.6f} 0" if g % 90 else "0 1 0 -1 0 0" if g else "1 0 0 0 1 0"
                 donde = f"{giro} 0 0 1 {x + corrida(n, len(placas))[0]:.3f} {y + corrida(n, len(placas))[1]:.3f} {medio:.5f}"
                 armado.append(f'<item objectid="{obj_id}" p:UUID="{u()}" transform="{donde}" printable="1"/>')
                 copias[n].append(f'<model_instance><metadata key="object_id" value="{obj_id}"/><metadata key="instance_id" value="{j}"/>'
@@ -338,21 +355,26 @@ def main():
     ap.add_argument("salida", type=Path)
     ap.add_argument("piezas", nargs="+")
     ap.add_argument("--impresora", choices=IMPRESORAS, default="p2s")
-    ap.add_argument("--color", help="color del filamento, #RRGGBB (solo para verlo en Bambu Studio)")
+    ap.add_argument("--color", default="#161616", help="color del rollo, #RRGGBB; por placa: \"= 1 BLANCO #FFFFFF\"")
     a = ap.parse_args()
-    global ANCHO, FONDO, ESQUINA, PLANTILLA, COLOR
-    (ANCHO, FONDO, ESQUINA, PLANTILLA), COLOR = IMPRESORAS[a.impresora], a.color
-    datos, grupos = {}, [("Pedido", [])]
+    global ANCHO, FONDO, ESQUINA, PLANTILLA
+    ANCHO, FONDO, ESQUINA, PLANTILLA = IMPRESORAS[a.impresora]
+    ROLLOS[:] = []
+    datos, grupos, color = {}, [("Pedido", [])], a.color
     for texto in a.piezas:
         if texto.startswith("="):                     # "= 1 BLANCO": las piezas que siguen van en otra placa del mismo archivo
-            grupos.append((texto.lstrip("= "), []))
+            nombre, _, propio = texto.lstrip("= ").partition("#")
+            color = f"#{propio}" if propio else a.color
+            grupos.append((nombre.strip(), []))
             continue
+        if color not in ROLLOS:
+            ROLLOS.append(color)
         que, n, cant, capa, paredes, relleno, trama, soportes, planchado, borde = leer(texto)
         for nombre, m in mallas(que, n):
             m = aplanar(m, nombre, capa)
             k = f"{len(datos) + 1}. {nombre}"
             datos[k] = dict(nombre=nombre, malla=m, capa=capa, paredes=paredes, relleno=relleno, dibujo=trama,
-                            soportes=soportes, planchado=planchado, borde=borde)
+                            soportes=soportes, planchado=planchado, borde=borde, rollo=ROLLOS.index(color) + 1)
             grupos[-1][1].extend([(k, m)] * cant)
     placas = []
     for nombre, unidades in grupos:

@@ -529,6 +529,8 @@ Cuando el dueño pide el archivo para imprimir un pedido:
 2. `python -m agente.cama salida.3mf "molde.3mf*4@0.16" "soporte.stl*1@0.20/3" un-slug*5` acomoda todo en 256 x 256, con capa y
    paredes por pieza, y controla que nada se encime ni se salga. Si no entra, arma más camas. Mirá siempre el `.png`. Bambu Studio
    no corre acá: decíselo al dueño y pedile que mire la vista previa antes de imprimir.
+   Con el AMS (P2S), cada placa lleva su rollo: `"= 1 BLANCO #FFFFFF" piezas "= 2 GRIS #8E9089" piezas`. Un color por placa evita purgas; se
+   mezclan colores en una placa solo si la pieza lo pide. Lo que mide más que la cama (hasta unos 28 cm) va solo en diagonal.
    Para la A2L (330 x 320, un solo color): `--impresora a2l --color "#FFFFFF"`, y todo en un solo archivo con una placa por color (`"= 1 BLANCO" piezas "= 2 GRIS" piezas`); `+borde` en piezas largas o paradas.
    **Primeras capas:** una base apenas panzona (0,4 mm) dejó la capa 2 en el aire y arruinó 5 impresiones de una escultura (30/12/2026).
    `agente.cama` ahora la aplana y avisa, o no arma el archivo. Si una pieza es grande o lleva soportes, además laminala con PrusaSlicer
