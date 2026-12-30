@@ -1,9 +1,9 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-30 16:10",
+   "actualizado": "2026-12-30 16:25",
    "hoy": "2026-12-30",
-   "commit": "4943d56",
+   "commit": "3b9bcf3",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
@@ -34,7 +34,7 @@
      "hora": "16:00",
      "tipo": "STORY",
      "producto": null,
-     "nombre": null,
+     "nombre": "GolfCraft3D",
      "estado": "publicado",
      "mascota": null
     },
@@ -84,7 +84,7 @@
      "hora": "16:00",
      "tipo": "STORY",
      "producto": null,
-     "nombre": null,
+     "nombre": "GolfCraft3D",
      "estado": "publicado",
      "mascota": null
     },
@@ -134,7 +134,7 @@
      "hora": "16:00",
      "tipo": "STORY",
      "producto": null,
-     "nombre": null,
+     "nombre": "GolfCraft3D",
      "estado": "publicado",
      "mascota": null
     },
@@ -177,19 +177,19 @@
      "nombre": "Cuenco green para pelotas y llaves",
      "estado": "publicado",
      "mascota": null
-    }
-   ],
-   "proximos": [
+    },
     {
      "id": "2026-12-30-historia-2",
      "fecha": "2026-12-30",
      "hora": "16:00",
      "tipo": "STORY",
      "producto": null,
-     "nombre": null,
-     "estado": "pendiente",
+     "nombre": "GolfCraft3D",
+     "estado": "publicado",
      "mascota": null
-    },
+    }
+   ],
+   "proximos": [
     {
      "id": "2026-12-30-reel",
      "fecha": "2026-12-30",
@@ -236,7 +236,7 @@
      "hora": "16:00",
      "tipo": "STORY",
      "producto": null,
-     "nombre": null,
+     "nombre": "GolfCraft3D",
      "estado": "pendiente",
      "mascota": null
     },
@@ -286,7 +286,7 @@
      "hora": "16:00",
      "tipo": "STORY",
      "producto": null,
-     "nombre": null,
+     "nombre": "GolfCraft3D",
      "estado": "pendiente",
      "mascota": null
     },
@@ -336,7 +336,7 @@
      "hora": "16:00",
      "tipo": "STORY",
      "producto": null,
-     "nombre": null,
+     "nombre": "GolfCraft3D",
      "estado": "pendiente",
      "mascota": null
     },
@@ -386,7 +386,7 @@
      "hora": "16:00",
      "tipo": "STORY",
      "producto": null,
-     "nombre": null,
+     "nombre": "GolfCraft3D",
      "estado": "pendiente",
      "mascota": null
     },
@@ -436,7 +436,7 @@
      "hora": "16:00",
      "tipo": "STORY",
      "producto": null,
-     "nombre": null,
+     "nombre": "GolfCraft3D",
      "estado": "pendiente",
      "mascota": null
     },
@@ -486,7 +486,7 @@
      "hora": "16:00",
      "tipo": "STORY",
      "producto": null,
-     "nombre": null,
+     "nombre": "GolfCraft3D",
      "estado": "pendiente",
      "mascota": null
     },
@@ -536,7 +536,7 @@
      "hora": "16:00",
      "tipo": "STORY",
      "producto": null,
-     "nombre": null,
+     "nombre": "GolfCraft3D",
      "estado": "pendiente",
      "mascota": null
     },
@@ -546,7 +546,7 @@
      "hora": "19:00",
      "tipo": "REEL",
      "producto": null,
-     "nombre": null,
+     "nombre": "GolfCraft3D",
      "estado": "pendiente",
      "mascota": "carpi"
     },
@@ -562,6 +562,11 @@
     }
    ],
    "novedades": [
+    {
+     "fecha": "2026-12-30 16:25",
+     "tipo": "instagram",
+     "texto": "Los 12 reels con la voz de Carpi (6/1 al 11/2) quedaron revisados y agendados"
+    },
     {
      "fecha": "2026-12-30 12:49",
      "tipo": "producto",
@@ -706,11 +711,6 @@
      "fecha": "2026-12-27 17:07",
      "tipo": "producto",
      "texto": "Publicado en Mercado Libre: Soporte de alineación para launch monitor x1 a $16.200 (te quedan ~$8.700) · ver aviso"
-    },
-    {
-     "fecha": "2026-12-27 16:30",
-     "tipo": "ml",
-     "texto": "Fotos nuevas en Mercado Libre: Exhibidor de pared para 12 pelotas (tomas en uso corregidas)"
     }
    ],
    "fallas": [
@@ -775,23 +775,6 @@
     "url": "/_blob/5089aa285854689f477544563fc9c1c6"
    },
    "proximos": [
-    {
-     "id": "2026-12-30-historia-2",
-     "fecha": "2026-12-30",
-     "hora": "16:00",
-     "tipo": "STORY",
-     "producto": null,
-     "nombre": null,
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-30/historia-2.jpg",
-       "url": "/_blob/df2bf8020e6b6390f8104a0593dfa8e4"
-      }
-     ],
-     "caption": ""
-    },
     {
      "id": "2026-12-30-reel",
      "fecha": "2026-12-30",
@@ -882,7 +865,7 @@
      "hora": "16:00",
      "tipo": "STORY",
      "producto": null,
-     "nombre": null,
+     "nombre": "GolfCraft3D",
      "estado": "pendiente",
      "mascota": null,
      "medios": [
@@ -983,7 +966,7 @@
      "hora": "16:00",
      "tipo": "STORY",
      "producto": null,
-     "nombre": null,
+     "nombre": "GolfCraft3D",
      "estado": "pendiente",
      "mascota": null,
      "medios": [
@@ -1084,7 +1067,7 @@
      "hora": "16:00",
      "tipo": "STORY",
      "producto": null,
-     "nombre": null,
+     "nombre": "GolfCraft3D",
      "estado": "pendiente",
      "mascota": null,
      "medios": [
@@ -1185,7 +1168,7 @@
      "hora": "16:00",
      "tipo": "STORY",
      "producto": null,
-     "nombre": null,
+     "nombre": "GolfCraft3D",
      "estado": "pendiente",
      "mascota": null,
      "medios": [
@@ -1286,7 +1269,7 @@
      "hora": "16:00",
      "tipo": "STORY",
      "producto": null,
-     "nombre": null,
+     "nombre": "GolfCraft3D",
      "estado": "pendiente",
      "mascota": null,
      "medios": [
@@ -1343,7 +1326,7 @@
      "medios": [
       {
        "ruta": "contenido/media/2027-01-05/historia-1.jpg",
-       "url": null
+       "url": "/_blob/6a80b10adcd182fab6dd6edce516ea9e"
       }
      ],
      "caption": ""
@@ -1360,26 +1343,365 @@
      "medios": [
       {
        "ruta": "contenido/media/2027-01-05/post-1.jpg",
-       "url": null
+       "url": "/_blob/ab9aed2f8d03fefd00fa60a830761954"
       },
       {
        "ruta": "contenido/media/2027-01-05/post-2.jpg",
-       "url": null
+       "url": "/_blob/fd1320513a7a41435b7d9e1f564137c7"
       },
       {
        "ruta": "contenido/media/2027-01-05/post-3.jpg",
-       "url": null
+       "url": "/_blob/5cbbc4f4df2fc3181332068a04fb58e2"
       },
       {
        "ruta": "contenido/media/2027-01-05/post-4.jpg",
-       "url": null
+       "url": "/_blob/8a26127a3821fb94bc4d41ea65fc92f8"
       },
       {
        "ruta": "contenido/media/2027-01-05/post-5.jpg",
-       "url": null
+       "url": "/_blob/3386b5795e053065ff21f0f4f4aee7e8"
       }
      ],
      "caption": "El pique en el green, el tee en el otro bolsillo y las ranuras llenas de tierra 😅\nEsta herramienta de 6,6 cm junta cinco cosas en una pieza: arregla piques, lleva un tee, limpia las ranuras del palo, alinea la bola y sirve de apoyo para el palo.\nPedila en tu color 📩\nDiseño de un autor independiente, con su permiso.\n#arreglapiques #green #accesoriosdegolf #regalogolf\n#golf #golfargentina #impresion3d #golfcraft3d"
+    },
+    {
+     "id": "2027-01-05-historia-2",
+     "fecha": "2027-01-05",
+     "hora": "16:00",
+     "tipo": "STORY",
+     "producto": null,
+     "nombre": "GolfCraft3D",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-05/historia-2.jpg",
+       "url": "/_blob/8c45ca0f12b146aa30729317d4251dbf"
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "id": "2027-01-05-reel",
+     "fecha": "2027-01-05",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": "porta-guante-de-golf",
+     "nombre": "Porta guante de golf",
+     "estado": "pendiente",
+     "mascota": "carpi",
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-05/reel.mp4",
+       "url": "/_blob/b2d94c708dd829e3ef7b2bd4faaadbd0"
+      }
+     ],
+     "caption": "¿El guante siempre arrugado en el bolsillo? 🏌️\n\nMi guante vivía hecho un bollo en el bolsillo... Con el porta guante queda estirado, se seca, y va colgado de la bolsa. El swing se hace con calma.\n\nPorta guante de golf · Diseño exclusivo GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
+    },
+    {
+     "id": "2027-01-05-historia-3",
+     "fecha": "2027-01-05",
+     "hora": "20:30",
+     "tipo": "STORY",
+     "producto": "herramienta-de-golf-5-en-1",
+     "nombre": "Herramienta de golf 5 en 1",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-05/historia-3.jpg",
+       "url": "/_blob/739f9a2aad2199bea9b5b7b423f114c0"
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "id": "2027-01-06-historia-1",
+     "fecha": "2027-01-06",
+     "hora": "10:00",
+     "tipo": "STORY",
+     "producto": "posavasos-de-golf-x4",
+     "nombre": "Posavasos de golf x4",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-06/historia-1.jpg",
+       "url": "/_blob/89d43e4171cc60f88658abb955e3f9e4"
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "id": "2027-01-06-post",
+     "fecha": "2027-01-06",
+     "hora": "12:30",
+     "tipo": "CAROUSEL",
+     "producto": "posavasos-de-golf-x4",
+     "nombre": "Posavasos de golf x4",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-06/post-1.jpg",
+       "url": "/_blob/6c5c4dc1590856625ff6bff41ccae832"
+      },
+      {
+       "ruta": "contenido/media/2027-01-06/post-2.jpg",
+       "url": "/_blob/958105abda2368e4e7d158f8bc531291"
+      },
+      {
+       "ruta": "contenido/media/2027-01-06/post-3.jpg",
+       "url": "/_blob/deec3b27b17d81b00727e0d93671a372"
+      },
+      {
+       "ruta": "contenido/media/2027-01-06/post-4.jpg",
+       "url": "/_blob/a8923326dcffbaa2f42a31082e3494f4"
+      },
+      {
+       "ruta": "contenido/media/2027-01-06/post-5.jpg",
+       "url": "/_blob/a450b614c68e75c7fee2b9e1f2c2e1ba"
+      }
+     ],
+     "caption": "La ronda termina en el 18. El 19 lo ponés vos 🍺⛳\nJuego de 4 posavasos de 10 cm con una pelota de golf en relieve. Para la mesa del quincho, el bar de casa o la oficina: la lata transpira y la mesa queda seca.\nPedilos en tu color 📩\nDiseño de un autor independiente, con su permiso.\n#19hoyo #posavasos #quincho #regalogolf\n#golf #golfargentina #impresion3d #golfcraft3d"
+    },
+    {
+     "id": "2027-01-06-historia-2",
+     "fecha": "2027-01-06",
+     "hora": "16:00",
+     "tipo": "STORY",
+     "producto": null,
+     "nombre": "GolfCraft3D",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-06/historia-2.jpg",
+       "url": "/_blob/2cefef135536649d4c6bf9d2ce784359"
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "id": "2027-01-06-reel",
+     "fecha": "2027-01-06",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": null,
+     "nombre": "GolfCraft3D",
+     "estado": "pendiente",
+     "mascota": "carpi",
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-06/reel.mp4",
+       "url": "/_blob/a4fad5c3a8cbc3636fabd5a0e1d35848"
+      }
+     ],
+     "caption": "¿Quién está detrás de GolfCraft3D? Un taller que hace una sola cosa: accesorios de golf ⛳\n\nMás de 70 productos para practicar en casa, para la bolsa y para regalar. Elegís el producto y el color, lo imprimimos para vos y te llega por correo.\n\nComentá GOLF y te mando el catálogo 📩\n\n#accesoriosdegolf #regalogolf #carpincho #impresion3dargentina\n#golf #golfargentina #impresion3d #golfcraft3d"
+    },
+    {
+     "id": "2027-01-06-historia-3",
+     "fecha": "2027-01-06",
+     "hora": "20:30",
+     "tipo": "STORY",
+     "producto": "posavasos-de-golf-x4",
+     "nombre": "Posavasos de golf x4",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-06/historia-3.jpg",
+       "url": "/_blob/f7e5faad6d0948a8fbeb5a08e1d48b5e"
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "id": "2027-01-07-reel",
+     "fecha": "2027-01-07",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": "hoyo-de-putt-con-rampa-y-flecha",
+     "nombre": "Hoyo de putt con rampa y flecha",
+     "estado": "pendiente",
+     "mascota": "carpi",
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-07/reel.mp4",
+       "url": "/_blob/08de239df13fb18dbe5e421907be8d9b"
+      }
+     ],
+     "caption": "¿No tenés dónde patear en casa? Apoyás este hoyo, seguís la flecha y pateás ⛳\n\nLa pelota sube la rampa y cae adentro. Va en la alfombra, en el patio o en el pasto sintético.\n\nPedilo en tu color por mensaje 📩\nDiseño de un autor independiente, con su permiso.\n#golfencasa #putt #practicadegolf #carpincho\n#golf #golfargentina #impresion3d #golfcraft3d"
+    },
+    {
+     "id": "2027-01-10-reel",
+     "fecha": "2027-01-10",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": "cartel-golf",
+     "nombre": "Cartel GOLF para el escritorio o la pared",
+     "estado": "pendiente",
+     "mascota": "carpi",
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-10/reel.mp4",
+       "url": "/_blob/fc3bd792ee1dacbe253248e1a863e4d6"
+      }
+     ],
+     "caption": "¿En tu casa ya se nota que te gusta el golf? 😄\n\nCartel GOLF en dos colores y con relieve. Va parado en la repisa o colgado en el quincho.\n\nElegí el color de la base y pedilo por mensaje 📩\nDiseño de un autor independiente, con su permiso.\n#decogolf #quincho #regalogolf #carpincho\n#golf #golfargentina #impresion3d #golfcraft3d"
+    },
+    {
+     "id": "2027-01-13-reel",
+     "fecha": "2027-01-13",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": "rampa-de-velocidad-para-putt",
+     "nombre": "Rampa de velocidad para putt",
+     "estado": "pendiente",
+     "mascota": "carpi",
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-13/reel.mp4",
+       "url": "/_blob/e3c7fda02e90ec24b213258bfc9bbef7"
+      }
+     ],
+     "caption": "¿Tus putts quedan cortos o se pasan? Esta rampa te lo dice en cada tiro ⛳\n\nSi la pelota vuelve, te faltó. Si se pasa, te sobró. Si se queda en el cuenco, esa es la fuerza.\n\nPedila en tu color por mensaje 📩\nDiseño de un autor independiente, con su permiso.\n#putt #practicadegolf #golfencasa #carpincho\n#golf #golfargentina #impresion3d #golfcraft3d"
+    },
+    {
+     "id": "2027-01-16-reel",
+     "fecha": "2027-01-16",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": "hoyo-de-putt-con-banderin",
+     "nombre": "Hoyo de putt con banderín",
+     "estado": "pendiente",
+     "mascota": "carpi",
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-16/reel.mp4",
+       "url": "/_blob/d4e1e795f0bf0c4321bda3f3ab9cfc40"
+      }
+     ],
+     "caption": "¿Uno más y voy a comer? Eso lo dije el martes 😅⛳\n\nRampa, copa y banderín, todo en una pieza. Lo apoyás en el piso y ya estás jugando.\n\nPedilo en tu color por mensaje 📩\nDiseño de un autor independiente, con su permiso.\n#golfencasa #puttinggreen #regalogolf #carpincho\n#golf #golfargentina #impresion3d #golfcraft3d"
+    },
+    {
+     "id": "2027-01-19-reel",
+     "fecha": "2027-01-19",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": "contador-de-golpes-de-bolsillo",
+     "nombre": "Contador de golpes de bolsillo",
+     "estado": "pendiente",
+     "mascota": "carpi",
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-19/reel.mp4",
+       "url": "/_blob/87178bd47c7ce5963ebf775b498bb546"
+      }
+     ],
+     "caption": "¿Cuántos hiciste en el siete? Cinco... ¿o fueron ocho? 😄\n\nGirás las dos ruedas con el pulgar y tu score queda en la ventanita. Después, al bolsillo.\n\nPedilo por mensaje 📩\nDiseño de un autor independiente, con su permiso.\n#scoregolf #accesoriosdegolf #regalogolf #carpincho\n#golf #golfargentina #impresion3d #golfcraft3d"
+    },
+    {
+     "id": "2027-01-22-reel",
+     "fecha": "2027-01-22",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": "entrenador-de-linea-de-putt",
+     "nombre": "Entrenador de línea de putt con 3 niveles",
+     "estado": "pendiente",
+     "mascota": "carpi",
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-22/reel.mp4",
+       "url": "/_blob/58070d4006c7a0ed172e35d70ac98c8b"
+      }
+     ],
+     "caption": "¿El putt salió derecho o el hoyo se corrió? 😏\n\nPonés la placa, la bola en el aro y la pateás entre los dos topes. Si toca uno, salió torcida. Si pasa limpia, vas al nivel que sigue.\n\nPedilo por mensaje 📩 Diseño propio.\n#putt #entrenamientodegolf #practicadegolf #carpincho\n#golf #golfargentina #impresion3d #golfcraft3d"
+    },
+    {
+     "id": "2027-01-27-reel",
+     "fecha": "2027-01-27",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": "hoyo-de-putt-con-aro",
+     "nombre": "Hoyo de putt con aro para alfombra",
+     "estado": "pendiente",
+     "mascota": "carpi",
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-27/reel.mp4",
+       "url": "/_blob/4a0cd23935f4a148badbbd20197e3dff"
+      }
+     ],
+     "caption": "¿Todavía practicás el putt con una taza? ☕⛳\n\nEste aro tiene rampa en toda la vuelta: le pateás desde cualquier lado y entra. Cuando terminás, va abajo del sillón.\n\nElegí el color del aro y el de la copa 📩\nDiseño de un autor independiente, con su permiso.\n#golfencasa #putt #practicadegolf #carpincho\n#golf #golfargentina #impresion3d #golfcraft3d"
+    },
+    {
+     "id": "2027-01-30-reel",
+     "fecha": "2027-01-30",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": "puertas-de-putt-x3",
+     "nombre": "Puertas de precisión para putt x3",
+     "estado": "pendiente",
+     "mascota": "carpi",
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-30/reel.mp4",
+       "url": "/_blob/5b8c13be437ecedde09e803e0959ccff"
+      }
+     ],
+     "caption": "¿Tu pelota también quiere conocer lugares? 😄\n\nTres puertas que se clavan con tees. Empezás por la ancha, seguís con la mediana y después la chica.\n\nPedilas en tu color por mensaje 📩\nDiseño de un autor independiente, con su permiso.\n#putt #puttinggreen #practicadegolf #carpincho\n#golf #golfargentina #impresion3d #golfcraft3d"
+    },
+    {
+     "id": "2027-02-01-reel",
+     "fecha": "2027-02-01",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": "portatees-colgante",
+     "nombre": "Portatees colgante para la bolsa",
+     "estado": "pendiente",
+     "mascota": "carpi",
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-02-01/reel.mp4",
+       "url": "/_blob/f7733cbd06c4c474407a91fb7327506e"
+      }
+     ],
+     "caption": "¿Qué hay en el fondo de tu bolsa cuando buscás un tee? 🍌\n\nSeis tees en fila, colgados de la bolsa. Sacás uno y salís.\n\nPedilo en tu color por mensaje 📩\nDiseño de un autor independiente, con su permiso.\n#tees #bolsadegolf #accesoriosdegolf #carpincho\n#golf #golfargentina #impresion3d #golfcraft3d"
+    },
+    {
+     "id": "2027-02-08-reel",
+     "fecha": "2027-02-08",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": "pelotas-de-putt-con-caras-planas-x3",
+     "nombre": "Pelotas de putt con caras planas (x3)",
+     "estado": "pendiente",
+     "mascota": "carpi",
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-02-08/reel.mp4",
+       "url": "/_blob/8fbb4576e16c0c5cab99610604fabff5"
+      }
+     ],
+     "caption": "¿Le pegaste derecho? Esta pelota no te miente ⛳\n\nTiene los costados planos: si le pegás derecho, rueda. Torcido, se cae. Son tres, y la tres no perdona.\n\nPedilas por mensaje 📩 Diseño propio.\n#putt #practicadegolf #entrenamientodegolf #carpincho\n#golf #golfargentina #impresion3d #golfcraft3d"
+    },
+    {
+     "id": "2027-02-11-reel",
+     "fecha": "2027-02-11",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": "pelota-de-conexion-para-el-swing",
+     "nombre": "Pelota de conexión para el swing",
+     "estado": "pendiente",
+     "mascota": "carpi",
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-02-11/reel.mp4",
+       "url": "/_blob/74f7531bd3a33e82f7a337ede6624cce"
+      }
+     ],
+     "caption": "¿Un brazo se te va de vacaciones en el swing? 😄\n\nVa entre los antebrazos, colgada del cuello. Hacés medio swing: si sigue ahí, los brazos van juntos. Si se cae, uno se escapó.\n\nPedila por mensaje 📩 Diseño propio.\n#swingdegolf #driving #practicadegolf #carpincho\n#golf #golfargentina #impresion3d #golfcraft3d"
     }
    ],
    "destacadas": [
@@ -3702,7 +4024,6 @@
   "contenido/grilla/2027-02-13.jpg",
   "contenido/media/destacadas/navidad.jpg",
   "contenido/media/destacadas/regalos.jpg",
-  "contenido/media/2026-12-30/historia-2.jpg",
   "contenido/media/2026-12-30/reel.mp4",
   "contenido/media/2026-12-30/historia-3.jpg",
   "contenido/media/2026-12-31/historia-1.jpg",
@@ -3767,6 +4088,17 @@
   "contenido/media/2027-01-06/post-5.jpg",
   "contenido/media/2027-01-06/historia-2.jpg",
   "contenido/media/2027-01-06/reel.mp4",
-  "contenido/media/2027-01-06/historia-3.jpg"
+  "contenido/media/2027-01-06/historia-3.jpg",
+  "contenido/media/2027-01-07/reel.mp4",
+  "contenido/media/2027-01-10/reel.mp4",
+  "contenido/media/2027-01-13/reel.mp4",
+  "contenido/media/2027-01-16/reel.mp4",
+  "contenido/media/2027-01-19/reel.mp4",
+  "contenido/media/2027-01-22/reel.mp4",
+  "contenido/media/2027-01-27/reel.mp4",
+  "contenido/media/2027-01-30/reel.mp4",
+  "contenido/media/2027-02-01/reel.mp4",
+  "contenido/media/2027-02-08/reel.mp4",
+  "contenido/media/2027-02-11/reel.mp4"
  ]
 }

@@ -24,6 +24,7 @@ import argparse
 import base64
 import json
 import re
+import shutil
 import subprocess
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
@@ -88,7 +89,7 @@ def armar(hoy=None):
 
     def item(i, con_medios=False):
         x = {"id": i["id"], "fecha": i["fecha"], "hora": i.get("hora"), "tipo": i["tipo"],
-             "producto": i.get("producto"), "nombre": nombre(i.get("producto")) if i.get("producto") else None,
+             "producto": i.get("producto"), "nombre": nombre(i.get("producto")) if i.get("producto") else "GolfCraft3D",
              "estado": i.get("estado"), "mascota": i.get("mascota")}
         if i.get("error"):
             x["error"] = str(i["error"])[:300]
@@ -100,6 +101,8 @@ def armar(hoy=None):
 
     publicados = [item(i) for i in cal if desde <= i["fecha"] <= hoy.isoformat() and i.get("estado") == "publicado"]
     proximos = [i for i in cal if hoy.isoformat() <= i["fecha"] <= hasta and i.get("estado") != "publicado"]
+    # todos los reels que ya están agendados más adelante, para que el dueño los vea y pueda frenar alguno
+    reels = [i for i in cal if i["fecha"] > hasta and i["tipo"] == "REEL" and i.get("estado") == "pendiente"][:20]
     errores = [item(i) for i in cal if i.get("estado") not in ("publicado", "pendiente")]
     novs = []
     p = RAIZ / "contenido" / "novedades.jsonl"
@@ -135,7 +138,7 @@ def armar(hoy=None):
         for f in sorted((RAIZ / "contenido" / "media" / "destacadas").glob("*.jpg")):
             r = f.relative_to(RAIZ).as_posix()
             destacadas.append({"clave": f.stem, "nombre": f.stem.replace("-", " ").capitalize(), "portada": url(r)})
-    doc_contenido = {"grilla": grilla, "proximos": [item(i, True) for i in proximos][:30],
+    doc_contenido = {"grilla": grilla, "proximos": [item(i, True) for i in proximos[:45] + reels],
                      "destacadas": destacadas}
 
     # ---- Ventas y Mercado Libre (solo totales por aviso: nada de compradores) ----
@@ -206,7 +209,7 @@ def armar(hoy=None):
 
 
 def miniaturas(rutas, carpeta):
-    """Copia achicada (jpg 540 px) de cada medio todavía sin subir. Videos: se copian tal cual si pesan < 30 MB."""
+    """Copia achicada (jpg 540 px) de cada medio todavía sin subir. Videos: a 540 px de ancho (tal cual si no hay ffmpeg)."""
     from PIL import Image
     carpeta = Path(carpeta)
     carpeta.mkdir(parents=True, exist_ok=True)
@@ -218,7 +221,11 @@ def miniaturas(rutas, carpeta):
         if r.lower().endswith(".mp4"):
             if (RAIZ / r).stat().st_size > 30 * 1024 * 1024:
                 continue
-            destino.write_bytes((RAIZ / r).read_bytes())
+            hecho = subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(RAIZ / r), "-vf", "scale=540:-2", "-crf", "26",
+                                    "-preset", "veryfast", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart",
+                                    str(destino)]).returncode == 0 if shutil.which("ffmpeg") else False
+            if not hecho:
+                destino.write_bytes((RAIZ / r).read_bytes())
         else:
             im = Image.open(RAIZ / r).convert("RGB")
             ancho = 900 if "/grilla/" in r else 540
