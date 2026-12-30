@@ -4411,7 +4411,7 @@
     "imagenes": [
       "contenido/media/2026-12-29/historia-2.jpg"
     ],
-    "estado": "pendiente",
+    "estado": "publicado",
     "estilo": {
       "nombre": "sangre·noche-nieve-dorado·luces·condensada",
       "temporada": "fiestas",
@@ -4433,7 +4433,9 @@
       "plantilla": "texto",
       "carpi": true,
       "atmosfera": "navideno"
-    }
+    },
+    "ig_media_id": "18147199807714361",
+    "publicado_en": "2026-12-29T16:15:33-03:00"
   },
   {
     "id": "2026-12-29-reel",
@@ -4445,7 +4447,7 @@
       "contenido/media/2026-12-29/reel.mp4"
     ],
     "caption": "Una pelota que no se pierde nunca 🏌️\n\nPerdí tantas pelotas en el lago... que a esta la puse a trabajar de maceta. Tiene los hoyuelos de verdad, una suculenta adentro, y no se me va a ningún lado. El swing se hace con calma.\n\nMaceta pelota de golf · Diseño original de Jake Bartlett, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf",
-    "estado": "pendiente",
+    "estado": "publicado",
     "mascota": "carpi",
     "fuente": "higgsfield",
     "edicion": {
@@ -4457,7 +4459,9 @@
     },
     "musica": "local-forecast",
     "ambiente": "living",
-    "voz": true
+    "voz": true,
+    "ig_media_id": "18348842764260125",
+    "publicado_en": "2026-12-29T19:08:43-03:00"
   },
   {
     "id": "2026-12-29-historia-3",
@@ -4468,7 +4472,7 @@
     "imagenes": [
       "contenido/media/2026-12-29/historia-3.jpg"
     ],
-    "estado": "pendiente",
+    "estado": "publicado",
     "estilo": {
       "nombre": "sangre·noche-nieve-dorado·luces·condensada",
       "temporada": "fiestas",
@@ -4490,7 +4494,9 @@
       "plantilla": "producto",
       "carpi": true,
       "atmosfera": "navideno"
-    }
+    },
+    "ig_media_id": "18136674464496899",
+    "publicado_en": "2026-12-29T20:44:51-03:00"
   },
   {
     "id": "2026-12-30-historia-1",
