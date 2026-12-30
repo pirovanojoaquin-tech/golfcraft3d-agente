@@ -110,7 +110,9 @@ jobs:
       # cambia el precio de UN producto publicado: solo con OK del dueño cada vez (27/12/2026)
       - name: Llevar a ML el precio de info.yaml
         if: env.ACCION == 'actualizar_precio'
-        run: python -m agente.mercadolibre actualizar_precio "$PRODUCTO"
+        run: |   # producto = carpeta, y si el dueño aprobó precios exactos: "carpeta 1=23300 2=42200"
+          read -ra DATOS <<< "$PRODUCTO"
+          python -m agente.mercadolibre actualizar_precio "${DATOS[@]}"
 
       # cambia solo el renglón de envío del texto, con OK del dueño (26/12/2026). La versión _simular solo lee.
       - name: Explicar el envío en el texto de los avisos (producto = carpetas o "todos")

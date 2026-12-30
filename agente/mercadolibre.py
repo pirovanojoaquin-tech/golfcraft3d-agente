@@ -1736,13 +1736,18 @@ def sumar_envio(slugs):
         raise SystemExit(f"Sin cambiar: {', '.join(fallas)}")
 
 
-def actualizar_precio(slug):
+def actualizar_precio(slug, fijos=()):
     """Lleva a ML el precio de info.yaml (con el multiplicador y los descuentos de siempre) en el aviso principal y en el de
-    entrada de UN producto. Para cuando cambian los gramos o el precio. Siempre con OK del dueño."""
+    entrada de UN producto. Para cuando cambian los gramos o el precio. Siempre con OK del dueño.
+    `fijos` ("1=23300 2=42200"): el precio exacto que aprobó el dueño para cada pack, en lugar del de la fórmula."""
     from . import precios
     estado, info = cargar(), info_producto(slug)
     p = estado["productos"][slug]
     filas = calcular({**info, "ml_categoria": p["categoria"]}, api("GET", "/users/me")["id"])["filas"]
+    for n, precio in (map(int, f.split("=")) for f in fijos):
+        fila = next(f for f in filas if f["pack"] == n)
+        com = round(comision(precio, p["categoria"]))
+        fila.update(precio=precio, comision=com, ganancia=precio - com - fila["envio"] - fila["filamento"])
     fallas = []
     for aviso, item_id in ((p, p.get("item_id")), (p.get("entrada") or {}, (p.get("entrada") or {}).get("item_id"))):
         if not item_id:
@@ -2258,7 +2263,9 @@ def main():
     varias = sub.add_parser("cambiar_categorias")
     varias.add_argument("nueva")
     varias.add_argument("slugs", nargs="+")
-    sub.add_parser("actualizar_precio").add_argument("slug")
+    ap_ = sub.add_parser("actualizar_precio")
+    ap_.add_argument("slug")
+    ap_.add_argument("fijos", nargs="*")
     ee = sub.add_parser("explicar_envio")
     ee.add_argument("slugs", nargs="+")
     ee.add_argument("--simular", action="store_true")
@@ -2320,7 +2327,7 @@ def main():
     elif a.cmd == "cambiar_categorias":
         cambiar_categorias(a.nueva, a.slugs)
     elif a.cmd == "actualizar_precio":
-        actualizar_precio(a.slug)
+        actualizar_precio(a.slug, a.fijos)
     elif a.cmd == "sumar_envio":
         sumar_envio(a.slugs)
     elif a.cmd == "pasar_con_envio":
