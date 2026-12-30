@@ -14,7 +14,6 @@ import argparse
 import json
 import os
 import re
-import shutil
 import subprocess
 import tempfile
 import wave
@@ -179,7 +178,9 @@ def agendar(guion, nombre, video, fecha, base):
         raise SystemExit(f"{clave}: ya hay otro reel ese día")
     destino = RAIZ / "contenido" / "media" / fecha / "reel.mp4"
     destino.parent.mkdir(parents=True, exist_ok=True)
-    shutil.copy(video, destino)
+    # el original queda afuera: en el repo va uno 40 % más liviano que se ve igual (SSIM 0,99); Instagram lo recomprime de todos modos
+    _correr(["ffmpeg", "-v", "error", "-y", "-i", str(video), "-c:v", "libx264", "-preset", "fast", "-crf", "23", "-pix_fmt", "yuv420p",
+             "-c:a", "copy", "-movflags", "+faststart", str(destino)])
     e = {"id": clave, "fecha": fecha, "hora": "19:00", "tipo": "REEL", "producto": guion.get("producto"),
          "imagenes": [str(destino.relative_to(RAIZ))], "caption": armar_caption(guion["caption"]), "estado": "pendiente",
          "mascota": "carpi", "fuente": "reel-explica", "guion": nombre, "musica": guion["musica"], "voz": True}

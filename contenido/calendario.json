@@ -5767,6 +5767,37 @@
     }
   },
   {
+    "id": "2027-01-06-reel",
+    "fecha": "2027-01-06",
+    "hora": "19:00",
+    "tipo": "REEL",
+    "producto": null,
+    "imagenes": [
+      "contenido/media/2027-01-06/reel.mp4"
+    ],
+    "caption": "¿Quién está detrás de GolfCraft3D? Un taller que hace una sola cosa: accesorios de golf ⛳\n\nMás de 70 productos para practicar en casa, para la bolsa y para regalar. Elegís el producto y el color, lo imprimimos para vos y te llega por correo.\n\nComentá GOLF y te mando el catálogo 📩\n\n#accesoriosdegolf #regalogolf #carpincho #impresion3dargentina\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "mascota": "carpi",
+    "fuente": "reel-explica",
+    "guion": "explica-marca",
+    "musica": "wallpaper",
+    "voz": true,
+    "etiquetas": {
+      "formato": "reel",
+      "producto": "general",
+      "categoria": "general",
+      "hora": "19:00",
+      "franja": "noche",
+      "dia": "miercoles",
+      "temporada": "navidad",
+      "gancho": "pregunta",
+      "plantilla": "explica",
+      "musica": "wallpaper",
+      "carpi": true,
+      "voz": true
+    }
+  },
+  {
     "id": "2027-01-06-historia-3",
     "fecha": "2027-01-06",
     "hora": "20:30",
@@ -5905,6 +5936,37 @@
       "plantilla": "texto",
       "carpi": true,
       "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-07-reel",
+    "fecha": "2027-01-07",
+    "hora": "19:00",
+    "tipo": "REEL",
+    "producto": "hoyo-de-putt-con-rampa-y-flecha",
+    "imagenes": [
+      "contenido/media/2027-01-07/reel.mp4"
+    ],
+    "caption": "¿No tenés dónde patear en casa? Apoyás este hoyo, seguís la flecha y pateás ⛳\n\nLa pelota sube la rampa y cae adentro. Va en la alfombra, en el patio o en el pasto sintético.\n\nPedilo en tu color por mensaje 📩\nDiseño de un autor independiente, con su permiso.\n#golfencasa #putt #practicadegolf #carpincho\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "mascota": "carpi",
+    "fuente": "reel-explica",
+    "guion": "2027-01-07",
+    "musica": "sneaky-snitch",
+    "voz": true,
+    "etiquetas": {
+      "formato": "reel",
+      "producto": "hoyo-de-putt-con-rampa-y-flecha",
+      "categoria": "entrenamiento",
+      "hora": "19:00",
+      "franja": "noche",
+      "dia": "jueves",
+      "temporada": "verano",
+      "gancho": "pregunta",
+      "plantilla": "explica",
+      "musica": "sneaky-snitch",
+      "carpi": true,
+      "voz": true
     }
   },
   {
@@ -6331,6 +6393,37 @@
     }
   },
   {
+    "id": "2027-01-10-reel",
+    "fecha": "2027-01-10",
+    "hora": "19:00",
+    "tipo": "REEL",
+    "producto": "cartel-golf",
+    "imagenes": [
+      "contenido/media/2027-01-10/reel.mp4"
+    ],
+    "caption": "¿En tu casa ya se nota que te gusta el golf? 😄\n\nCartel GOLF en dos colores y con relieve. Va parado en la repisa o colgado en el quincho.\n\nElegí el color de la base y pedilo por mensaje 📩\nDiseño de un autor independiente, con su permiso.\n#decogolf #quincho #regalogolf #carpincho\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "mascota": "carpi",
+    "fuente": "reel-explica",
+    "guion": "2027-01-10",
+    "musica": "lobby-time",
+    "voz": true,
+    "etiquetas": {
+      "formato": "reel",
+      "producto": "cartel-golf",
+      "categoria": "decoracion",
+      "hora": "19:00",
+      "franja": "noche",
+      "dia": "domingo",
+      "temporada": "verano",
+      "gancho": "pregunta",
+      "plantilla": "explica",
+      "musica": "lobby-time",
+      "carpi": true,
+      "voz": true
+    }
+  },
+  {
     "id": "2027-01-10-historia-3",
     "fecha": "2027-01-10",
     "hora": "20:30",
@@ -6751,6 +6844,37 @@
       "plantilla": "texto",
       "carpi": true,
       "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-13-reel",
+    "fecha": "2027-01-13",
+    "hora": "19:00",
+    "tipo": "REEL",
+    "producto": "rampa-de-velocidad-para-putt",
+    "imagenes": [
+      "contenido/media/2027-01-13/reel.mp4"
+    ],
+    "caption": "¿Tus putts quedan cortos o se pasan? Esta rampa te lo dice en cada tiro ⛳\n\nSi la pelota vuelve, te faltó. Si se pasa, te sobró. Si se queda en el cuenco, esa es la fuerza.\n\nPedila en tu color por mensaje 📩\nDiseño de un autor independiente, con su permiso.\n#putt #practicadegolf #golfencasa #carpincho\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "mascota": "carpi",
+    "fuente": "reel-explica",
+    "guion": "2027-01-13",
+    "musica": "fluffing-a-duck",
+    "voz": true,
+    "etiquetas": {
+      "formato": "reel",
+      "producto": "rampa-de-velocidad-para-putt",
+      "categoria": "entrenamiento",
+      "hora": "19:00",
+      "franja": "noche",
+      "dia": "miercoles",
+      "temporada": "verano",
+      "gancho": "pregunta",
+      "plantilla": "explica",
+      "musica": "fluffing-a-duck",
+      "carpi": true,
+      "voz": true
     }
   },
   {
@@ -7597,6 +7721,37 @@
       "plantilla": "texto",
       "carpi": true,
       "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-19-reel",
+    "fecha": "2027-01-19",
+    "hora": "19:00",
+    "tipo": "REEL",
+    "producto": "contador-de-golpes-de-bolsillo",
+    "imagenes": [
+      "contenido/media/2027-01-19/reel.mp4"
+    ],
+    "caption": "¿Cuántos hiciste en el siete? Cinco... ¿o fueron ocho? 😄\n\nGirás las dos ruedas con el pulgar y tu score queda en la ventanita. Después, al bolsillo.\n\nPedilo por mensaje 📩\nDiseño de un autor independiente, con su permiso.\n#scoregolf #accesoriosdegolf #regalogolf #carpincho\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "mascota": "carpi",
+    "fuente": "reel-explica",
+    "guion": "2027-01-19",
+    "musica": "local-forecast",
+    "voz": true,
+    "etiquetas": {
+      "formato": "reel",
+      "producto": "contador-de-golpes-de-bolsillo",
+      "categoria": "accesorio",
+      "hora": "19:00",
+      "franja": "noche",
+      "dia": "martes",
+      "temporada": "verano",
+      "gancho": "pregunta",
+      "plantilla": "explica",
+      "musica": "local-forecast",
+      "carpi": true,
+      "voz": true
     }
   },
   {
