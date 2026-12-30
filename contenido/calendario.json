@@ -8178,6 +8178,37 @@
     }
   },
   {
+    "id": "2027-01-22-reel",
+    "fecha": "2027-01-22",
+    "hora": "19:00",
+    "tipo": "REEL",
+    "producto": "entrenador-de-linea-de-putt",
+    "imagenes": [
+      "contenido/media/2027-01-22/reel.mp4"
+    ],
+    "caption": "¿El putt salió derecho o el hoyo se corrió? 😏\n\nPonés la placa, la bola en el aro y la pateás entre los dos topes. Si toca uno, salió torcida. Si pasa limpia, vas al nivel que sigue.\n\nPedilo por mensaje 📩 Diseño propio.\n#putt #entrenamientodegolf #practicadegolf #carpincho\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "mascota": "carpi",
+    "fuente": "reel-explica",
+    "guion": "2027-01-22",
+    "musica": "carefree",
+    "voz": true,
+    "etiquetas": {
+      "formato": "reel",
+      "producto": "entrenador-de-linea-de-putt",
+      "categoria": "entrenamiento",
+      "hora": "19:00",
+      "franja": "noche",
+      "dia": "viernes",
+      "temporada": "verano",
+      "gancho": "pregunta",
+      "plantilla": "explica",
+      "musica": "carefree",
+      "carpi": true,
+      "voz": true
+    }
+  },
+  {
     "id": "2027-01-22-historia-3",
     "fecha": "2027-01-22",
     "hora": "20:30",
