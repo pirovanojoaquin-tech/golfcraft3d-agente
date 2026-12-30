@@ -7,14 +7,14 @@ dias:
       producto: varillas-de-alineacion-desmontables
       caption: |
         Vos jurás que apuntaste a la bandera. Tus pies apuntaban al estacionamiento 🧭
-        Varilla de alineación en tramos: dos de 28 cm unidos con un conector (unos 56 cm) y uno de 22 cm con punta. Se desarma y va en la bolsa. Ojo: es más corta que una varilla de 120 cm.
+        Varilla de alineación en tramos: dos de 28 cm y uno de 22 cm, con dos conectores. Armada llega a 56 o a 78 cm. Se desarma y va en la bolsa. Ojo: es más corta que una varilla de 120 cm.
         Pedila en tu color 📩
         Diseño de un autor independiente, con su permiso.
         #alineacion #setup #practicadegolf #drivingrange
       slides:
         - {tipo: "portada", foto: "uso-1.jpg", titulo: "¿A dónde estás apuntando?", subtitulo: "Varilla de alineación desmontable", etiqueta: "Setup"}
-        - {tipo: "uso", foto: "uso-3.jpg", titulo: "Se arma en tramos", texto: "Dos de 28 cm, conector y uno de 22 cm", pose: "senala"}
-        - {tipo: "pasos", foto: "uso-2.jpg", titulo: "Cómo se usa", pasos: ["Uní los dos tramos largos", "Apoyala apuntando al objetivo", "Acomodá los pies siguiendo la línea"], foco: [0.55, 0.5]}
+        - {tipo: "uso", foto: "uso-3.jpg", titulo: "Se arma en tramos", texto: "Dos de 28 cm, uno de 22 cm y dos conectores", pose: "senala"}
+        - {tipo: "pasos", foto: "uso-2.jpg", titulo: "Cómo se usa", pasos: ["Uní los tramos con los conectores", "Apoyala apuntando al objetivo", "Acomodá los pies siguiendo la línea"], foco: [0.55, 0.5]}
         - {tipo: "colores", titulo: "Elegí tu color"}
         - {tipo: "cta_producto", foto: "uso-1.jpg", nombre_corto: "la varilla"}
     historias:

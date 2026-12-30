@@ -1,11 +1,11 @@
 nombre: Varilla de alineación desmontable (tramos de 28, 28 y 22 cm)
-descripcion: 'Varilla de alineación impresa en tramos: dos de 28 cm que se unen con
-  un conector y uno de 22 cm. Armada mide unos 56 cm (78 con el tramo corto);
+descripcion: 'Varilla de alineación impresa en tramos: dos de 28 cm y uno de 22 cm, con
+  dos conectores. Armada mide unos 56 cm (78 con el tramo corto);
   se desarma para llevarla en la bolsa. Es más corta que una varilla de 120 cm. Diseño
   de un autor independiente, con su permiso.'
 personalizable: Color a elección (10 colores de PLA)
 precio: 10000
-gramos: 26.4
+gramos: 28.6
 tiempo: 0 h 54 min
 colores:
 - amarillo
@@ -38,6 +38,11 @@ piezas:
   origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
     > 15 - Varillas de alineación con unión/03 - Conector.stl
   color: negro
+- archivo: conector-2.stl
+  ruta: disenos/varillas-de-alineacion-desmontables/modelo-privado/conector-2-vista.stl
+  gramos: 2.2
+  origen_boveda: la misma pieza 03 - Conector.stl, corrida 45 mm en Y sobre el tramo corto (se imprime conector.stl dos veces)
+  color: negro
 - archivo: larga-b.stl
   ruta: disenos/varillas-de-alineacion-desmontables/modelo-privado/larga-b.stl
   gramos: 8.7
@@ -48,7 +53,7 @@ piezas:
   gramos: 6.8
   origen_boveda: Modelos con permiso/Colección 40/Colección Golf - 40 productos.zip
     > 15 - Varillas de alineación con unión/02 - Corta.stl
-armado: '4 piezas: 2 tramos de 28 cm, conector y tramo de 22 cm.'
+armado: '5 piezas: 2 tramos de 28 cm, 2 conectores y tramo de 22 cm.'
 escala: null
 reel: false
 ml_titulo: Varilla Alineacion Golf Desmontable Tramos Conector Setup
@@ -57,11 +62,11 @@ problema: Las varillas de alineación largas no entran en la bolsa y sin ellas p
 palabra: SETUP
 categoria: entrenamiento
 ficha:
-  que_es: Una varilla de alineación en tramos que se unen con un conector.
+  que_es: Una varilla de alineación en tramos que se unen con dos conectores.
   para_que_sirve: Marcar la línea de los pies y del objetivo con algo que se desarma
     y entra en la bolsa.
   como_se_usa:
-  - Se unen los dos tramos largos con el conector.
+  - Se unen los dos tramos largos con un conector y, para llegar a 78 cm, se suma el corto con el otro.
   - Se apoya en el piso apuntando al objetivo.
   - Se practica el setup siguiendo la línea.
   donde_y_cuando: En el driving, el patio o la alfombra de práctica.
