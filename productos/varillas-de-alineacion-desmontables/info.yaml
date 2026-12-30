@@ -1,8 +1,8 @@
 nombre: Varilla de alineación desmontable (tramos de 28, 28 y 22 cm)
-descripcion: 'Varilla de alineación impresa en tramos: dos de 28 cm y uno de 22 cm, con
-  dos conectores. Armada mide unos 56 cm (78 con el tramo corto);
-  se desarma para llevarla en la bolsa. Es más corta que una varilla de 120 cm. Diseño
-  de un autor independiente, con su permiso.'
+descripcion: 'Varilla de alineación impresa en tramos: dos de 28 cm y uno de 22 cm,
+  con dos conectores. Armada mide unos 56 cm (78 con el tramo corto); se desarma para
+  llevarla en la bolsa. Es más corta que una varilla de 120 cm. Diseño de un autor
+  independiente, con su permiso.'
 personalizable: Color a elección (10 colores de PLA)
 precio: 10000
 gramos: 28.6
@@ -41,7 +41,8 @@ piezas:
 - archivo: conector-2.stl
   ruta: disenos/varillas-de-alineacion-desmontables/modelo-privado/conector-2-vista.stl
   gramos: 2.2
-  origen_boveda: la misma pieza 03 - Conector.stl, corrida 45 mm en Y sobre el tramo corto (se imprime conector.stl dos veces)
+  origen_boveda: la misma pieza 03 - Conector.stl, corrida 45 mm en Y sobre el tramo
+    corto (se imprime conector.stl dos veces)
   color: negro
 - archivo: larga-b.stl
   ruta: disenos/varillas-de-alineacion-desmontables/modelo-privado/larga-b.stl
@@ -66,7 +67,8 @@ ficha:
   para_que_sirve: Marcar la línea de los pies y del objetivo con algo que se desarma
     y entra en la bolsa.
   como_se_usa:
-  - Se unen los dos tramos largos con un conector y, para llegar a 78 cm, se suma el corto con el otro.
+  - Se unen los dos tramos largos con un conector y, para llegar a 78 cm, se suma
+    el corto con el otro.
   - Se apoya en el piso apuntando al objetivo.
   - Se practica el setup siguiendo la línea.
   donde_y_cuando: En el driving, el patio o la alfombra de práctica.
@@ -106,7 +108,7 @@ orden_estreno: 31
 ig_permalink: https://www.instagram.com/p/DblpHnwmlc_/
 giro_dir: null
 modelo_vista: disenos/varillas-de-alineacion-desmontables/modelo-privado/vista.stl
-ml_categoria: MLA1347  # Golf > Otros: la que exige ML (28/12/2026 dio de baja otras); no tiene Mercado Envíos
+ml_categoria: MLA1347
 ml_envio: a_convenir
 paquete_mm:
   largo: 290
@@ -279,7 +281,7 @@ tomas:
   margen: 0.95
 medidas_mm:
   largo: 564
-  ancho: 55
+  ancho: 56
   alto: 12
 colores_png:
 - amarillo
@@ -296,5 +298,5 @@ evaluacion:
   innovador: 6
   publico: 6
   regalo: 4
-  porque: "Entran en la bolsa; son más cortas que las comunes."
+  porque: Entran en la bolsa; son más cortas que las comunes.
   fecha: 2026-12-23
