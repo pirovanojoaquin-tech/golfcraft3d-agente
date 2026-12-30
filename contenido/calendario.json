@@ -4507,7 +4507,7 @@
     "imagenes": [
       "contenido/media/2026-12-30/historia-1.jpg"
     ],
-    "estado": "pendiente",
+    "estado": "publicado",
     "estilo": {
       "nombre": "collage·marca-nieve-rojo·radial·impacto",
       "temporada": "fiestas",
@@ -4529,7 +4529,9 @@
       "plantilla": "producto",
       "carpi": true,
       "atmosfera": "navideno"
-    }
+    },
+    "ig_media_id": "18085465793740837",
+    "publicado_en": "2026-12-30T10:14:41-03:00"
   },
   {
     "id": "2026-12-30-post",
