@@ -7303,6 +7303,37 @@
     }
   },
   {
+    "id": "2027-01-16-reel",
+    "fecha": "2027-01-16",
+    "hora": "19:00",
+    "tipo": "REEL",
+    "producto": "hoyo-de-putt-con-banderin",
+    "imagenes": [
+      "contenido/media/2027-01-16/reel.mp4"
+    ],
+    "caption": "¿Uno más y voy a comer? Eso lo dije el martes 😅⛳\n\nRampa, copa y banderín, todo en una pieza. Lo apoyás en el piso y ya estás jugando.\n\nPedilo en tu color por mensaje 📩\nDiseño de un autor independiente, con su permiso.\n#golfencasa #puttinggreen #regalogolf #carpincho\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "mascota": "carpi",
+    "fuente": "reel-explica",
+    "guion": "2027-01-16",
+    "musica": "bossa-antigua",
+    "voz": true,
+    "etiquetas": {
+      "formato": "reel",
+      "producto": "hoyo-de-putt-con-banderin",
+      "categoria": "entrenamiento",
+      "hora": "19:00",
+      "franja": "noche",
+      "dia": "sabado",
+      "temporada": "verano",
+      "gancho": "pregunta",
+      "plantilla": "explica",
+      "musica": "bossa-antigua",
+      "carpi": true,
+      "voz": true
+    }
+  },
+  {
     "id": "2027-01-16-historia-3",
     "fecha": "2027-01-16",
     "hora": "20:30",
@@ -9367,6 +9398,37 @@
       "plantilla": "texto",
       "carpi": true,
       "atmosfera": "tranquilo"
+    }
+  },
+  {
+    "id": "2027-01-30-reel",
+    "fecha": "2027-01-30",
+    "hora": "19:00",
+    "tipo": "REEL",
+    "producto": "puertas-de-putt-x3",
+    "imagenes": [
+      "contenido/media/2027-01-30/reel.mp4"
+    ],
+    "caption": "¿Tu pelota también quiere conocer lugares? 😄\n\nTres puertas que se clavan con tees. Empezás por la ancha, seguís con la mediana y después la chica.\n\nPedilas en tu color por mensaje 📩\nDiseño de un autor independiente, con su permiso.\n#putt #puttinggreen #practicadegolf #carpincho\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "mascota": "carpi",
+    "fuente": "reel-explica",
+    "guion": "2027-01-30",
+    "musica": "monkeys-spinning-monkeys",
+    "voz": true,
+    "etiquetas": {
+      "formato": "reel",
+      "producto": "puertas-de-putt-x3",
+      "categoria": "entrenamiento",
+      "hora": "19:00",
+      "franja": "noche",
+      "dia": "sabado",
+      "temporada": "verano",
+      "gancho": "pregunta",
+      "plantilla": "explica",
+      "musica": "monkeys-spinning-monkeys",
+      "carpi": true,
+      "voz": true
     }
   },
   {
