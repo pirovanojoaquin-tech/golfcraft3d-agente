@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 76,
+  "siguiente": 77,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -4437,6 +4437,63 @@
         "precio": 15000,
         "ganancia": -5540
       }
+    },
+    "portabebidas-pelota-con-asa": {
+      "codigo": 76,
+      "estado": "propuesto",
+      "pack": 1,
+      "categoria": "MLA429442",
+      "categoria_nombre": "Bazar y Cocina > Almacenamiento y Organización > Recipientes Térmicos > Porta Latas y Botellas",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 93300,
+          "comision": 13389,
+          "envio": 8590,
+          "envio_sumado": 10100,
+          "filamento": 9211,
+          "ganancia": 62111
+        },
+        {
+          "pack": 2,
+          "precio": 177600,
+          "comision": 25486,
+          "envio": 9590,
+          "envio_sumado": 11200,
+          "filamento": 18421,
+          "ganancia": 124103
+        },
+        {
+          "pack": 3,
+          "precio": 250000,
+          "comision": 35875,
+          "envio": 10890,
+          "envio_sumado": 12800,
+          "filamento": 27632,
+          "ganancia": 175603
+        },
+        {
+          "pack": 5,
+          "precio": 389700,
+          "comision": 55922,
+          "envio": 13090,
+          "envio_sumado": 15300,
+          "filamento": 46053,
+          "ganancia": 274635
+        },
+        {
+          "pack": 10,
+          "precio": 723800,
+          "comision": 103865,
+          "envio": 14190,
+          "envio_sumado": 16600,
+          "filamento": 92106,
+          "ganancia": 513639
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2026-12-31"
     }
   },
   "avisados": {
