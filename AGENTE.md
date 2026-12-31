@@ -85,7 +85,8 @@ respuesta_comentarios` (`activo`). Si la persona contesta, sigue el dueño. Perm
 ### Atención de mensajes nuevos de Instagram (29 y 31/12/2026, pedido del dueño)
 
 `agente/ausencia.py` (a quién y cuándo) y `agente/vendedor.py` (qué dice). Corre dentro de `mensajes.yml`, cada 15 min; si hay
-charla se queda mirando unos minutos. **Encendida el 31/12/2026** (`config.yaml > respuesta_dm > activo`). Reglas del dueño:
+charla se queda mirando cada 20 a 45 segundos hasta una hora después de su última respuesta, y ahí mismo atiende comentarios y avisos
+(mientras tanto, las demás corridas de `mensajes.yml` esperan su turno). **Encendida el 31/12/2026** (`config.yaml > respuesta_dm > activo`). Reglas del dueño:
 - **Solo charlas nuevas:** quien escribe por primera vez después de `desde` (`contenido/ausencia.json`). Si el dueño escribió algo a
   mano en esa charla, aunque sea hace meses, el agente no se mete nunca más.
 - **Todo lo que dice es verdad:** precios de `precios.json`, datos de `info.yaml`, regalo de `config.yaml > regalo_web` y textos fijos

@@ -264,6 +264,34 @@ cerrar = [m("5", "quiero el trofeo dorado", minutes=40)]
 assert len(correr([cerrar])) == 1 and "LISTO PARA CERRAR" in avisos[0] and "$36.000" in avisos[0]
 AHORA = datetime(2027, 1, 6, 4, 0, tzinfo=timezone.utc)                     # 1 de la madrugada
 assert len(correr([[m("5", h, minutes=1)]])) == 1                           # de noche, enseguida
+# mientras hay charla no se va: contesta a los 47 minutos sin esperar a la próxima corrida, y termina una hora después de lo último
+RELOJ, vueltas = AHORA, []
+def dormir(s):
+    global AHORA
+    AHORA += timedelta(seconds=s); vueltas.append(s)
+    if len(vueltas) == 80: IG.charlas[0]["messages"]["data"][:0] = [m("5", "el trofeo?", seconds=0)]
+    if len(vueltas) == 40: IG.corte = True
+    if len(vueltas) == 42: IG.corte = False
+def atender(minutos=1, estado=None):
+    A.ESTADO.write_text(json.dumps({"desde": (AHORA - timedelta(days=30)).isoformat(), "charlas": estado or {}}))
+    IG.charlas = [{"id": "c0", "messages": {"data": [m("5", h, minutes=minutos)]}}]; IG.envios = []; vueltas.clear()
+    antes = AHORA; A.atender()
+    return AHORA - antes
+IG.corte = False
+sano = IG.cuenta
+def cuenta(self):
+    if IG.corte: raise ErrorInstagram("GET me -> 500")
+    return sano(self)
+IG.cuenta = cuenta
+A.time.sleep = dormir
+paso = atender()
+assert len(IG.envios) == 2 and timedelta(hours=1, minutes=30) < paso < timedelta(hours=3), (len(IG.envios), paso)
+A.time.sleep = lambda s: None if s < 5 else dormir(s)
+hace = {A.codigo("c9"): {"ultimo": "x", "cuando": (AHORA - timedelta(minutes=30)).isoformat(), "van": 2}}
+IG.charlas = []; IG.envios = []; A.ESTADO.write_text(json.dumps({"desde": AHORA.isoformat(), "charlas": hace})); vueltas.clear(); vueltas.extend([0] * 200)
+antes = AHORA; A.atender(); assert timedelta(minutes=29) < AHORA - antes < timedelta(minutes=32), AHORA - antes      # una corrida nueva retoma la charla abierta
+A.ESTADO.write_text(json.dumps({"desde": AHORA.isoformat(), "charlas": {}})); antes = AHORA; A.atender(); assert AHORA == antes   # sin charlas, termina enseguida
+A.time.sleep, AHORA = (lambda s: None), RELOJ
 CONF["activo"] = False; assert not correr([[m("5", h, minutes=40)]])
 assert "cliente" not in A.ESTADO.read_text() and "jugador" not in A.ESTADO.read_text()
 

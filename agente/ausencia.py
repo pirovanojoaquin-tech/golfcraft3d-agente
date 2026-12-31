@@ -3,7 +3,8 @@
 - SOLO charlas nuevas: el primer mensaje de la persona tiene que ser posterior a `desde` (contenido/ausencia.json) y en la charla no
   puede haber nada escrito a mano por el dueño. Apenas el dueño escribe, el agente no contesta más ahí, nunca más.
 - De día espera `espera_min` minutos antes de la primera respuesta, por si la toma el dueño; de noche, y una vez que ya está
-  atendiendo, contesta enseguida. Mientras hay charla se queda mirando unos minutos (ATENDER) para no tardar 15 en cada mensaje.
+  atendiendo, contesta enseguida. Mientras hay charla no se va: mira cada 20 a 45 segundos hasta una hora después de su última
+  respuesta (QUIETO; pedido del dueño, 31/12/2026). Mientras tanto también atiende los comentarios y los avisos de siempre.
 - Qué dice, cuándo pregunta al dueño y cuándo le pasa la venta: agente/vendedor.py. No cierra ventas ni inventa nada.
 
 El repo es público: en contenido/ausencia.json van solo códigos (hash) y fechas. Usuarios y textos, solo al Telegram del dueño.
@@ -19,6 +20,7 @@ import json
 import os
 import re
 import subprocess
+import sys
 import time
 from datetime import datetime, timedelta, timezone
 
@@ -37,8 +39,9 @@ VENTANA = timedelta(hours=23, minutes=30)   # Instagram da 24 horas desde el men
 TOPE = 15                                   # respuestas por corrida
 LARGO = 20                                  # Instagram muestra hasta 20 mensajes: con más, no se sabe cómo empezó la charla
 MUCHAS = 40                                 # respuestas a una misma persona en dos días: después, solo el dueño
-ATENDER = timedelta(minutes=12)             # cuánto se queda mirando, como mucho
-QUIETO = timedelta(minutes=5)               # sin mensajes nuevos en este rato, termina la corrida
+ATENDER = timedelta(hours=5)                # lo que dura una corrida, como mucho (GitHub corta a las 6 horas); la siguiente retoma la charla
+QUIETO = timedelta(minutes=60)              # si en este rato no contestó nada en ninguna charla, termina
+OTRAS = timedelta(minutes=5)                # cada cuánto hace, mientras atiende, lo que quedaría esperando a que termine
 
 
 def ahora():
@@ -208,15 +211,39 @@ def responder(simular=False, prueba=False):
     return salieron
 
 
-def atender(prueba=False):
-    """Contesta y, si hay charla, se queda mirando un rato: así la persona no espera 15 minutos por cada mensaje."""
-    empezo = quieto = ahora()
-    if not responder(prueba=prueba):
-        return
-    while ahora() - empezo < ATENDER and ahora() - quieto < QUIETO:
-        time.sleep(20)
-        if responder(prueba=prueba):
-            quieto = ahora()
+def ultima():
+    """Cuándo contestó por última vez, en cualquier charla."""
+    return max((datetime.fromisoformat(v["cuando"]) for v in cargar()["charlas"].values() if v.get("van")), default=None)
+
+
+def otras():
+    """Comentarios con GOLF y avisos de mensajes: comparten el turno con esta corrida, así que mientras atiende los hace ella."""
+    subir()
+    for que in (["agente.comentarios", "responder"], ["agente.mensajes", "revisar"]):
+        subprocess.run([sys.executable, "-m", *que, "--subir"], cwd=RAIZ, timeout=240)
+
+
+def atender(prueba=False, sube=False):
+    """Contesta y, mientras haya una charla abierta, se queda: la persona no espera a la próxima corrida."""
+    empezo = hechas = ahora()
+    responder(prueba=prueba)
+    fallas = 0
+    while ahora() - empezo < ATENDER and (u := ultima()) and (quieto := ahora() - u) < QUIETO:
+        time.sleep(20 if quieto < timedelta(minutes=10) else 45)
+        try:
+            responder(prueba=prueba)
+            fallas = 0
+        except (ErrorInstagram, requests.RequestException) as e:   # un corte de Instagram no termina la charla
+            fallas += 1
+            print("No pude mirar los mensajes:", re.sub(r"\d{6,}", "N", str(e))[:200])
+            if fallas >= 10:
+                raise
+        if sube and not prueba and ahora() - hechas >= OTRAS:
+            hechas = ahora()
+            try:
+                otras()
+            except (subprocess.SubprocessError, SystemExit) as e:
+                print("Quedó para la próxima:", str(e)[:200])
 
 
 def suscribir():
@@ -280,7 +307,7 @@ def main():
                 charla.append((True, d.texto))
         return
     try:
-        responder(True, a.accion == "probar") if a.simular else atender(a.accion == "probar")
+        responder(True, a.accion == "probar") if a.simular else atender(a.accion == "probar", a.subir)
     finally:
         if a.subir and not a.simular and ESTADO.exists():
             subir()
