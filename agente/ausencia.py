@@ -231,7 +231,12 @@ def diagnostico():
             print(ruta, [{k: v for k, v in x.items() if k in ("subscribed_fields", "permission", "status")} for x in d or []])
         except ErrorInstagram as e:
             print(ruta, "->", re.sub(r"\d{6,}", "N", str(e))[:200])
-    for k, c in enumerate(conversaciones(ig)):
+    charlas = conversaciones(ig)
+    print("últimos mensajes:")
+    for m in sorted((ordenados(c)[-1] for c in charlas if ordenados(c)), key=lambda m: m["created_time"], reverse=True)[:4]:
+        print("  hace", round((ahora() - fecha(m["created_time"])).total_seconds() / 60), "min |", "nuestro" if nuestro(m, mio) else "de afuera",
+              "| largo", len(m.get("message") or ""))
+    for k, c in enumerate(charlas):
         ms = ordenados(c)
         if not ms or not any(conf["palabra_prueba"] in simple(m.get("message")) for m in ms):
             continue
@@ -240,8 +245,7 @@ def diagnostico():
         print(f"charla {k}: {len(ms)} mensajes, {len(otros)} de afuera")
         for m in ms:
             f = m.get("from") or {}
-            nuestro = str(f.get("id")) in mio or f.get("username") in mio
-            print("  hace", round((ahora() - fecha(m["created_time"])).total_seconds() / 60), "min |", "nuestro" if nuestro else "de afuera",
+            print("  hace", round((ahora() - fecha(m["created_time"])).total_seconds() / 60), "min |", "nuestro" if nuestro(m, mio) else "de afuera",
                   "| id entre los participantes:", str(f.get("id")) in otros, "| prueba:", conf["palabra_prueba"] in simple(m.get("message")),
                   "| largo", len(m.get("message") or ""))
 
