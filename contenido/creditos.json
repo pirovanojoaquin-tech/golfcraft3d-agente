@@ -5,8 +5,8 @@
   "reserva": 5000,
   "renovacion_dia": 30,
   "elevenlabs": {
-    "fecha": "2026-12-31 03:35",
-    "usados": 2401,
+    "fecha": "2026-12-31 12:28",
+    "usados": 2511,
     "limite": 30081
   },
   "alerta_enviada": "30/11 al 29/12",
@@ -133,6 +133,13 @@
       "concepto": "Voz de quien pregunta: reel Club 4",
       "creditos": 69,
       "reel": "club-lanzamiento",
+      "voz": true
+    },
+    {
+      "fecha": "2026-12-31 12:28",
+      "concepto": "Voz de Carpi: reel 2027-02-05",
+      "creditos": 110,
+      "reel": "2027-02-05",
       "voz": true
     }
   ]

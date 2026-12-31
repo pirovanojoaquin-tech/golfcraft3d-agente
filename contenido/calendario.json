@@ -10313,6 +10313,37 @@
     }
   },
   {
+    "id": "2027-02-05-reel",
+    "fecha": "2027-02-05",
+    "hora": "19:00",
+    "tipo": "REEL",
+    "producto": "soporte-para-guante-con-forma-de-mano",
+    "imagenes": [
+      "contenido/media/2027-02-05/reel.mp4"
+    ],
+    "caption": "¿Cómo sale tu guante de la bolsa? 🥟\n\nEsta mano va adentro del guante: queda abierto, sin arrugas, y se seca colgado de la bolsa.\n\nPedilo en tu color por mensaje 📩\nDiseño de un autor independiente, con su permiso.\n#guantedegolf #bolsadegolf #accesoriosdegolf #carpincho\n#golf #golfargentina #impresion3d #golfcraft3d",
+    "estado": "pendiente",
+    "mascota": "carpi",
+    "fuente": "reel-explica",
+    "guion": "2027-02-05",
+    "musica": "sneaky-snitch",
+    "voz": true,
+    "etiquetas": {
+      "formato": "reel",
+      "producto": "soporte-para-guante-con-forma-de-mano",
+      "categoria": "accesorio",
+      "hora": "19:00",
+      "franja": "noche",
+      "dia": "viernes",
+      "temporada": "verano",
+      "gancho": "pregunta",
+      "plantilla": "explica",
+      "musica": "sneaky-snitch",
+      "carpi": true,
+      "voz": true
+    }
+  },
+  {
     "id": "2027-02-05-historia-3",
     "fecha": "2027-02-05",
     "hora": "20:30",

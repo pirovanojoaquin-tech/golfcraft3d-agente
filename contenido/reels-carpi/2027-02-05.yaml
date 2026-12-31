@@ -1,4 +1,4 @@
-# 5/2: soporte para guante con forma de mano. BORRADOR sin voz: falta OK del dueño y créditos
+# 5/2: soporte para guante con forma de mano, con voz (31/12/2026)
 producto: soporte-para-guante-con-forma-de-mano
 modelo: {piezas: [soporte], colores: [[negro], [blanco], [rojo], [azul], [amarillo]]}
 musica: sneaky-snitch
