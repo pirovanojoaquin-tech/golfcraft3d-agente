@@ -50,6 +50,8 @@ jobs:
         run: |
           git config user.name "golfcraft3d-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # si esperó su turno, la copia es de cuando se pidió: sin esto no ve las charlas que atendió la corrida anterior
+          git pull -q --rebase origin main || echo "Sigo con la copia que tengo"
           if [ "$ACCION_IN" = "diagnostico" ]; then python -m agente.mensajes diagnostico; exit 0; fi
           if [ "$ACCION_IN" = "listar" ]; then
             python -m agente.instagram listar
