@@ -4440,7 +4440,7 @@
     },
     "portabebidas-pelota-con-asa": {
       "codigo": 76,
-      "estado": "propuesto",
+      "estado": "publicado",
       "pack": 1,
       "categoria": "MLA429442",
       "categoria_nombre": "Bazar y Cocina > Almacenamiento y Organización > Recipientes Térmicos > Porta Latas y Botellas",
@@ -4493,7 +4493,11 @@
       ],
       "referencia": null,
       "envio_estimado": [],
-      "fecha": "2026-12-31"
+      "fecha": "2026-12-31",
+      "sha_fotos": "7acabfe8620c10b357b2c55086873d7abb1dfb97",
+      "item_id": "MLA4408013490",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-4408013490-portalatas-pelota-de-golf-con-asa-tee-porta-lata-regalo-amarillo-_JM",
+      "status_ml": "paused"
     }
   },
   "avisados": {
