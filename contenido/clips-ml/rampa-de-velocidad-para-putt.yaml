@@ -1,28 +1,14 @@
 # Video para el aviso de Mercado Libre (reglas en AGENTE.md, "Videos en Mercado Libre")
+# Con la voz de Carpi ya grabada para el reel del 13/1 (voz_de), sin gastar créditos; el cierre va sin voz.
 producto: rampa-de-velocidad-para-putt
 modelo:
-  piezas:
-  - rampa
-  colores:
-  - - rojo
-  - - amarillo
-  - - azul
-  - - blanco
-  - - negro
+  piezas: [rampa]
+  colores: [[rojo], [amarillo], [azul], [blanco], [negro]]
 musica: null
 tema: petroleo
 rincon: fondos/green-bajo.jpg
 escenas:
-- escena: rampa-velocidad.uso
-  pantalla: entera
-  dice: Esta rampa te enseña el del *medio*. La pelota *sube*, y se tiene que *quedar* en el cuenco.
-- pantalla: entera
-  dice: Si *vuelve*, te faltó. Si se *pasa*, te sobró.
-- escena: comunes.cierre
-  pantalla: entera
-  dice: La hacemos en el *color* que *elijas*.
-  titulo: Rampa de velocidad
-  baja: Elegí tu color
-  tam: 6
-  giro: 0.9
-  limpio: true
+- {escena: rampa-velocidad.gancho, pantalla: entera, voz_de: 2027-01-13/1, dice: "Yo tengo dos *putts*. El que queda *corto*, y el que cruza la *calle*."}
+- {escena: rampa-velocidad.uso, pantalla: entera, voz_de: 2027-01-13/2, dice: "Esta rampa te enseña el del *medio*. La pelota *sube*, y se tiene que *quedar* en el cuenco."}
+- {pantalla: entera, voz_de: 2027-01-13/3, dice: "Si *vuelve*, te faltó. Si se *pasa*, te sobró."}
+- {escena: comunes.cierre, pantalla: entera, dura: 2.6, titulo: "Rampa de velocidad", baja: "Elegí tu color", tam: 6, giro: 0.9, limpio: true}

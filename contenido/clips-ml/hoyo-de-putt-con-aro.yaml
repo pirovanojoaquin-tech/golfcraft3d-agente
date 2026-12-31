@@ -1,10 +1,38 @@
-# Video para el aviso de Mercado Libre: sin logo, usuario, precio ni "pedilo por mensaje" (lo rechazan). Va en UN solo aviso.
+# Video para el aviso de Mercado Libre (reglas en AGENTE.md, "Videos en Mercado Libre")
+# Con la voz de Carpi ya grabada para el reel de Instagram (voz_de), sin gastar créditos; el cierre va sin voz.
 producto: hoyo-de-putt-con-aro
-modelo: {piezas: [vista, copa-vista], colores: [[negro, blanco], [rojo, blanco], [azul, blanco]]}
+modelo:
+  piezas:
+  - vista
+  - copa-vista
+  colores:
+  - - negro
+    - blanco
+  - - rojo
+    - blanco
+  - - azul
+    - blanco
 musica: null
 tema: noche
 rincon: fondos/living-arbol-piso-madera.jpg
 escenas:
-  - {escena: hoyo-aro.uso, espera: 0.6, pantalla: entera, dice: "Este *aro* tiene *rampa* en toda la *vuelta*. Le pateás desde *cualquier* lado, y entra."}
-  - {pantalla: entera, dice: "Y cuando terminás, va abajo del *sillón*. Con las *medias*."}
-  - {escena: comunes.cierre, limpio: true, pantalla: entera, dice: "Aro *negro*, *rojo* o *azul*. La copa va en *blanco*.", titulo: "Hoyo de putt con aro", baja: "Elegí el color del aro", tam: 5.6, giro: 0.6, inclina: 0}
+- escena: hoyo-aro.gancho
+  pantalla: entera
+  dice: Yo practicaba el putt con la *taza* del *desayuno*. Tuve que dejar el *café*.
+  voz_de: 2027-01-27/1
+- escena: hoyo-aro.uso
+  pantalla: entera
+  dice: Este *aro* tiene *rampa* en toda la *vuelta*. Le pateás desde *cualquier* lado, y entra.
+  voz_de: 2027-01-27/2
+- pantalla: entera
+  dice: Y cuando terminás, va abajo del *sillón*. Con mis *medias*.
+  voz_de: 2027-01-27/3
+- escena: comunes.cierre
+  limpio: true
+  pantalla: entera
+  titulo: Hoyo de putt con aro
+  baja: Elegí el color del aro
+  tam: 5.6
+  giro: 0.6
+  inclina: 0
+  dura: 2.6

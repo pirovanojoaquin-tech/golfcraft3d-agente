@@ -1,4 +1,5 @@
 # Video para el aviso de Mercado Libre (reglas en AGENTE.md, "Videos en Mercado Libre")
+# Con la voz de Carpi ya grabada para el reel de Instagram (voz_de), sin gastar créditos; el cierre va sin voz.
 producto: hoyo-de-putt-con-banderin
 modelo:
   piezas:
@@ -13,17 +14,23 @@ musica: null
 tema: vino
 rincon: fondos/deck-madera.jpg
 escenas:
+- escena: hoyo-banderin.gancho
+  pantalla: entera
+  dice: Puse un *green* en el living. Nadie dijo que *no*. Porque no *pregunté*.
+  voz_de: 2027-01-16/1
 - escena: hoyo-banderin.uso
   pantalla: entera
   dice: '*Rampa*, *copa* y *banderín*, todo en una pieza. Lo apoyás, y ya estás *jugando*.'
+  voz_de: 2027-01-16/2
 - pantalla: entera
   dice: Uno *más*, y voy a comer.
+  voz_de: 2027-01-16/3
 - escena: comunes.cierre
   pantalla: entera
-  dice: Lo hacemos en el *color* que *elijas*.
   titulo: Hoyo con banderín
   baja: Elegí tu color
   tam: 3.8
   giro: -0.5
   mira: 1.2
   limpio: true
+  dura: 2.6

@@ -1,4 +1,5 @@
 # Video para el aviso de Mercado Libre (reglas en AGENTE.md, "Videos en Mercado Libre")
+# Con la voz de Carpi ya grabada para el reel de Instagram (voz_de), sin gastar créditos; el cierre va sin voz.
 producto: hoyo-de-putt-con-rampa-y-flecha
 modelo:
   piezas:
@@ -14,16 +15,22 @@ musica: null
 tema: noche
 rincon: fondos/alfombra-putt-living.jpg
 escenas:
+- escena: hoyo-rampa-flecha.gancho
+  pantalla: entera
+  dice: Mi *alfombra* tenía de todo. Menos un *hoyo*.
+  voz_de: 2027-01-07/1
 - escena: hoyo-rampa-flecha.uso
   pantalla: entera
   dice: Apoyás este, seguís la *flecha*, y pateás. La pelota sube la *rampa*, y *adentro*.
+  voz_de: 2027-01-07/2
 - pantalla: entera
   dice: Va en la *alfombra*, en el *patio*, o en el *pasto* sintético.
+  voz_de: 2027-01-07/3
 - escena: comunes.cierre
   pantalla: entera
-  dice: Lo hacemos en el *color* que *elijas*.
   titulo: Hoyo con rampa
   baja: Elegí tu color
   tam: 5.6
   giro: 0.6
   limpio: true
+  dura: 2.6

@@ -126,6 +126,8 @@ marca de agua, usuario, link o "pedilo por mensaje". Vertical, de 10 a 60 s, has
 un solo aviso** (repetido se rechaza). Sin música que pida nombrar al autor: la nuestra (Kevin MacLeod) la pide.
 - Guiones en `contenido/clips-ml/<producto>.yaml`: las escenas de uso del reel, `musica: null` (van solo los efectos propios) y el
   cierre con `limpio: true` (sin logo, usuario ni botón). `python -m agente.reel_explica <guion> --hoja DIR | --salida .panel/clips-ml/<producto>.mp4`.
+- **Van con la voz de Carpi** (el dueño, 31/12/2026: "no tiene voz"), sin que se lo vea: su gorra lleva el logo. Se usan las frases ya grabadas
+  para el reel de Instagram con `voz_de: <fecha>/<n>` en cada escena, sin gastar créditos; una escena sin `dice` y con `dura` va sin voz.
 - Los sube el dueño desde Mercado Libre (Video Studio, o "Subir video" en Publicaciones). **No se puede en automático:** la API de
   clips es la de Global Selling y a esta cuenta (MLA) le contesta 403 (probado el 27/12/2026 con `accion=clips_ver`, solo lectura). Primero se prueba con UNO; si lo aprueban, se hacen los demás.
 

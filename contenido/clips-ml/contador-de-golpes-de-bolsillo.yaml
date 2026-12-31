@@ -1,4 +1,5 @@
 # Video para el aviso de Mercado Libre (reglas en AGENTE.md, "Videos en Mercado Libre")
+# Con la voz de Carpi ya grabada para el reel de Instagram (voz_de), sin gastar créditos; el cierre va sin voz.
 producto: contador-de-golpes-de-bolsillo
 modelo:
   piezas:
@@ -18,14 +19,19 @@ musica: null
 tema: verde
 rincon: fondos/green-bola-hoyo.jpg
 escenas:
+- escena: contador.gancho
+  pantalla: entera
+  dice: En el siete hice *cinco*. Mis amigos dicen que fueron *ocho*.
+  voz_de: 2027-01-19/1
 - escena: contador.uso
   pantalla: entera
-  dice: Para no perder la cuenta. Girás las dos *ruedas*, y queda tu *score* en la ventanita.
+  dice: Así que ahora llevo este. Girás las dos *ruedas*, y queda tu *score* en la ventanita.
+  voz_de: 2027-01-19/2
 - pantalla: entera
   dice: Todo con el *pulgar*, y al *bolsillo*.
+  voz_de: 2027-01-19/3
 - escena: comunes.cierre
   pantalla: entera
-  dice: Lo hacemos en los *colores* que *elijas*.
   titulo: Contador de golpes
   baja: Armalo a tu gusto
   tam: 5.4
@@ -33,3 +39,4 @@ escenas:
   alza: 0.9
   giro: 0.1
   limpio: true
+  dura: 2.6

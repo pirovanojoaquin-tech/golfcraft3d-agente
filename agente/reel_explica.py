@@ -33,12 +33,23 @@ HZ = 48000
 def armar(guion, nombre, base=None):
     carpeta = (base or RAIZ / "contenido" / "reels-carpi") / "voz" / nombre
     voces = [carpeta / f"{n}.mp3" for n in range(1, len(guion["escenas"]) + 1)]
-    faltan = [v.name for v in voces if not v.exists()]
-    if faltan and len(faltan) < len(voces):
-        raise SystemExit(f"{nombre}: faltan voces: {', '.join(faltan)}")
     exactos = json.loads((carpeta / "palabras.json").read_text(encoding="utf-8")) if (carpeta / "palabras.json").exists() else {}
+    for n, e in enumerate(guion["escenas"]):   # voz_de: 2027-01-13/2 = la misma frase, ya grabada para ese reel (no gasta créditos)
+        if e.get("voz_de"):
+            de, k = e["voz_de"].split("/")
+            otra = RAIZ / "contenido" / "reels-carpi" / "voz" / de
+            voces[n] = otra / f"{k}.mp3"
+            exactos[str(n + 1)] = json.loads((otra / "palabras.json").read_text(encoding="utf-8")).get(k)
+    mudas = {n for n, e in enumerate(guion["escenas"]) if not e.get("dice")}   # sin frase: dura lo que diga `dura`
+    faltan = [v.name for n, v in enumerate(voces) if n not in mudas and not v.exists()]
+    if faltan and len(faltan) < len(voces) - len(mudas):
+        raise SystemExit(f"{nombre}: faltan voces: {', '.join(faltan)}")
     t, escenas, pals, pista, vol = 0.0, [], [], [], []
     for n, e in enumerate(guion["escenas"]):
+        if n in mudas:
+            escenas.append({**e, "a": round(t, 3), "b": round(t + e["dura"], 3)})
+            t += e["dura"]
+            continue
         claves = [bool(re.match(r"[¿¡]?\*", p)) for p in e["dice"].split()]
         x = e["dice"].replace("*", "")
         antes = e.get("espera", 0.12 if not n else 0.18)
@@ -132,10 +143,15 @@ def pista_efectos(lista, dura, salida):
 def mezclar(mudo, pista, efectos, musica, dura, salida, musica_db):
     """Voz a -16 LUFS; música y efectos por debajo. La música no se funde al final: el reel se repite sin corte."""
     if not musica:      # Mercado Libre: nuestra música pide nombrar al autor y ahí no se puede; van solo nuestros efectos
+        voz, junta = [], f"[1:a]volume={-11 if pista else -3}dB,aresample=48000"
         if pista:
-            raise SystemExit("musica: null es solo para videos sin voz")
-        return _correr(["ffmpeg", "-v", "error", "-y", "-i", mudo, "-i", efectos, "-filter_complex",
-                        f"[1:a]volume=-3dB,aresample=48000,alimiter=limit=0.85,apad,atrim=duration={dura}[a]", "-map", "0:v", "-map", "[a]",
+            junta += "[e];" + "".join(f"[{n}:a]atrim=start={p['desde']}:duration={p['dura'] + 0.15},asetpts=PTS-STARTPTS,aresample=48000,"
+                                      f"adelay={int(p['en'] * 1000)}:all=1[v{n}];" for n, p in enumerate(pista, 2))
+            junta += ("".join(f"[v{n}]" for n in range(2, len(pista) + 2)) + f"amix=inputs={len(pista)}:normalize=0:duration=longest,"
+                      "loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000[v];[v][e]amix=inputs=2:normalize=0:duration=longest")
+            voz = [x for p in pista for x in ("-i", p["mp3"])]
+        return _correr(["ffmpeg", "-v", "error", "-y", "-i", mudo, "-i", efectos, *voz, "-filter_complex",
+                        f"{junta},alimiter=limit=0.85:level=disabled,apad,atrim=duration={dura}[a]", "-map", "0:v", "-map", "[a]",
                         "-t", dura, "-c:v", "libx264", "-preset", "fast", "-crf", "18", "-maxrate", "12M", "-bufsize", "24M",
                         "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-movflags", "+faststart", salida])
     mp3 = RAIZ / "assets" / "musica" / f"{musica}.mp3"
