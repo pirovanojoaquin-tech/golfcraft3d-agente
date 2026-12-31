@@ -1288,6 +1288,8 @@ Al menos 1 de las 3 historias del día tiene que ser de producto.
 >   sesión: el resto, con `creative_get_generations` de a cuatro. Guardá en la misma carpeta `palabras.json`
 >   (`{"1": [[desde, hasta], …]}`, los `words` de cada frase o los de `faster-whisper`): con eso los subtítulos caen justo; sin ese
 >   archivo el reparto es a ojo y en las pausas se corre hasta medio segundo.
+> - **Dos voces (31/12/2026):** si la escena tiene `pregunta:` y existe `voz/<guion>/pN.mp3`, esa voz (otra, nunca la de Carpi) lee la
+>   pregunta y Carpi espera con la boca cerrada antes de contestar. Voz usada: ElevenLabs "Cande - La amiga porteña" (`yFykvY9iSJewrANOC0cU`).
 > - **Agendar:** el guion lleva su `caption`, y `--agendar <fecha> --video X.mp4` lo copia y lo pone a las 19:00.
 > - **Guiones privados (Club):** viven en la bóveda, `Negocio/Lanzamiento reels/formato-nuevo/`, con sus escenas y pantallas;
 >   se arman con el mismo comando pasando esa ruta (la carpeta se sirve en `/priv/`). Nunca se copian a este repo.

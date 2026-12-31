@@ -42,6 +42,11 @@ def armar(guion, nombre, base=None):
         claves = [bool(re.match(r"[¿¡]?\*", p)) for p in e["dice"].split()]
         x = e["dice"].replace("*", "")
         antes = e.get("espera", 0.12 if not n else 0.18)
+        pregunta = carpeta / f"p{n + 1}.mp3"
+        if not faltan and pregunta.exists():   # otra voz hace la pregunta de la burbuja: Carpi espera con la boca cerrada y después contesta
+            corre, v = leer_voz(pregunta)
+            pista.append({"mp3": str(pregunta), "desde": round(corre, 3), "dura": round(len(v) / 30, 3), "en": round(t + 0.15, 3)})
+            antes = 0.15 + len(v) / 30 + e.get("aire_pregunta", 0.28)
         if faltan:
             v, d = None, len(x) / 15.5 + 0.22 * (len(re.findall(r"[.,?!:…]", x)) - 1)
         else:
