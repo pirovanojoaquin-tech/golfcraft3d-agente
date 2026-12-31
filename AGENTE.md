@@ -110,6 +110,8 @@ charla se queda mirando unos minutos. **Encendida el 31/12/2026** (`config.yaml 
   escribe más. También pasa reclamos, personalizados, 10 unidades o más y a quien pide hablar con una persona.
 - De día espera 30 min antes de la primera respuesta, por si la toma el dueño; de 22 a 8, y mientras ya atiende, contesta enseguida.
 - Nunca pasa el alias, ni promete fechas, ni calcula envíos, ni da otro descuento que las promos del chat. En el primer mensaje dice que es automático.
+- Lo que sabe del negocio (envíos, pagos, garantía, quiénes son...) está en `config.yaml > respuesta_dm > saber`, sacado de las preguntas frecuentes y los términos de la web: si cambia algo ahí, se cambia también acá. Cuando el dueño contesta algo que el agente no sabía, se suma a esa lista.
+- Nunca se queda mudo: después de pasarle la venta al dueño contesta dudas y anota datos sin vender más; con personalizados, mayoristas o "quiero una persona" avisa y sigue. Solo se calla con un reclamo o cuando escribe el dueño.
 - Simular una charla: `python -m agente.ausencia ver "hola" "algo para el putt" "el 2"`. Cambio de código: `python pruebas/probar_ausencia.py`.
 - Probar de verdad: desde otra cuenta, un mensaje con **carpiprueba** hace que esa charla cuente como nueva desde ahí.
 - Si Instagram contesta "outside of allowed window": falta la suscripción a los mensajes (`accion=suscribir-mensajes`) y un mensaje nuevo.
