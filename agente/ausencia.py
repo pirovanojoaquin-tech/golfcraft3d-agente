@@ -223,9 +223,26 @@ def otras():
         subprocess.run([sys.executable, "-m", *que, "--subir"], cwd=RAIZ, timeout=240)
 
 
+def version():
+    """El último cambio en lo que el agente sabe o hace (no cuenta lo que él mismo guarda)."""
+    return subprocess.run(["git", "log", "-1", "--format=%H", "--", "agente", "config.yaml", "productos", "contenido/calendario.json"],
+                          cwd=RAIZ, capture_output=True, text=True).stdout.strip()
+
+
+def al_dia(antes, empezo):
+    """Trae lo último de main y, si cambió un precio, un dato o el código, arranca de nuevo con eso sin soltar la charla."""
+    if subprocess.run(["git", "pull", "-q", "--rebase", "origin", "main"], cwd=RAIZ, timeout=120).returncode or version() == antes:
+        return
+    print("Hay cambios: sigo con la versión nueva", flush=True)
+    os.environ["AUSENCIA_EMPEZO"] = empezo.isoformat()   # el tope de horas cuenta desde el principio
+    os.execv(sys.executable, [sys.executable, "-m", "agente.ausencia", "responder", "--subir"])
+
+
 def atender(prueba=False, sube=False):
     """Contesta y, mientras haya una charla abierta, se queda: la persona no espera a la próxima corrida."""
-    empezo = hechas = ahora()
+    hechas = ahora()
+    empezo = datetime.fromisoformat(os.environ.get("AUSENCIA_EMPEZO") or hechas.isoformat())
+    de = version() if sube else ""
     responder(prueba=prueba)
     fallas = 0
     while ahora() - empezo < ATENDER and (u := ultima()) and (quieto := ahora() - u) < QUIETO:
@@ -242,6 +259,7 @@ def atender(prueba=False, sube=False):
             hechas = ahora()
             try:
                 otras()
+                al_dia(de, empezo)
             except (subprocess.SubprocessError, SystemExit) as e:
                 print("Quedó para la próxima:", str(e)[:200])
 

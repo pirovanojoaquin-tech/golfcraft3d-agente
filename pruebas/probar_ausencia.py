@@ -296,6 +296,19 @@ hace = {A.codigo("c9"): {"ultimo": "x", "cuando": (AHORA - timedelta(minutes=30)
 IG.charlas = []; IG.envios = []; A.ESTADO.write_text(json.dumps({"desde": AHORA.isoformat(), "charlas": hace})); vueltas.clear(); vueltas.extend([0] * 200)
 antes = AHORA; A.atender(); assert timedelta(minutes=29) < AHORA - antes < timedelta(minutes=32), AHORA - antes      # una corrida nueva retoma la charla abierta
 A.ESTADO.write_text(json.dumps({"desde": AHORA.isoformat(), "charlas": {}})); antes = AHORA; A.atender(); assert AHORA == antes   # sin charlas, termina enseguida
+# si cambia un dato mientras atiende, arranca de nuevo con lo último, y el tope de horas sigue contando desde el principio
+class Listo(Exception): pass
+llamadas, versiones = [], iter(["a", "a", "b"])
+def arranca(*a): llamadas.append(a); raise Listo
+corre, version, otras_, execv = A.subprocess.run, A.version, A.otras, A.os.execv
+A.subprocess.run = lambda *a, **k: type("R", (), {"returncode": 0, "stdout": ""})()
+A.version, A.otras, A.os.execv = (lambda: next(versiones)), (lambda: None), arranca
+hace = {A.codigo("c9"): {"ultimo": "x", "cuando": AHORA.isoformat(), "van": 2}}
+A.ESTADO.write_text(json.dumps({"desde": AHORA.isoformat(), "charlas": hace})); antes = AHORA
+try: A.atender(sube=True); raise AssertionError("no arrancó de nuevo")
+except Listo: pass
+assert len(llamadas) == 1 and timedelta(minutes=10) <= AHORA - antes < timedelta(minutes=13) and A.os.environ.pop("AUSENCIA_EMPEZO") == antes.isoformat(), (llamadas, AHORA - antes)
+A.subprocess.run, A.version, A.otras, A.os.execv = corre, version, otras_, execv
 A.time.sleep, AHORA = (lambda s: None), RELOJ
 CONF["activo"] = False; assert not correr([[m("5", h, minutes=40)]])
 assert "cliente" not in A.ESTADO.read_text() and "jugador" not in A.ESTADO.read_text()
