@@ -47,7 +47,7 @@ LUGARES = set("""buenos aires cordoba mendoza santa rosario salta jujuy tucuman 
 formosa entre rios pampa catamarca rioja santiago estero tierra fuego ushuaia bariloche plata mar caba capital federal gba bahia blanca
 argentina pais interior provincia zona norte sur oeste parana posadas resistencia pilar tigre nordelta moron quilmes escobar tandil""".split())
 DE_FECHA = re.compile(r"navid|papa-noel")   # de temporada: no los sugiere solo, sí si los nombran
-AMABLES = set("""gracias muchas mil ok oka okey okay mm mmm mmmm dale genial buenisimo buenisima barbaro perfecto joya listo lindo linda lindos lindas
+AMABLES = set("""gracias muchas mil queda quedan quedaria ok oka okey okay mm mmm mmmm dale genial buenisimo buenisima barbaro perfecto joya listo lindo linda lindos lindas
 hermoso hermosa hermosos hermosas espectacular increible crack cracks felicitaciones felicidades excelente excelentes jaja jajaja jajajaja feliz
 navidad anio ano nuevo fiestas igualmente abrazo saludos bien copado copada tremendo tremenda bello bella wow uau amo encanta encantan encanto
 quedo quedaron trabajo trabajos claro bueno barbara super sii siii seguro""".split())
@@ -160,6 +160,7 @@ def catalogo(conf, precios=None):
         r = requests.get(f"{WEB}/precios.json", timeout=30)
         r.raise_for_status()
         precios = r.json()["precios"]
+    kilo = yaml.safe_load((RAIZ / "config.yaml").read_text(encoding="utf-8"))["produccion"]["costo_kg_filamento"]
     out = {}
     for slug, p in precios.items():
         f = RAIZ / "productos" / slug / "info.yaml"
@@ -171,7 +172,8 @@ def catalogo(conf, precios=None):
         m = i.get("medidas_mm") or {}
         # en los juegos, la medida de la ficha es la de todas las piezas acomodadas: esa pregunta la contesta el dueño
         juego = p.get("incluye") or i.get("medidas_unidad") or re.search(r"\bx ?\d|varillas", simple(nombre))
-        out[slug] = {"nombre": nombre, "precio": int(p["precio"]), "palabras": set(palabras(nombre)),
+        costo = round(float(i.get("gramos") or p["precio"] / 135) * kilo / 1000) + int(i.get("costo_extra_unidad") or 0)
+        out[slug] = {"nombre": nombre, "precio": int(p["precio"]), "costo": costo, "palabras": set(palabras(nombre)),
                      "otras": set(palabras(" ".join((conf.get("otros_nombres") or {}).get(slug, [])))),
                      "que_es": (p.get("incluye") or ficha.get("que_es") or "").strip(),
                      "uso": str(ficha.get("para_que_sirve") or "").strip(),
@@ -236,15 +238,22 @@ def color_re(c):
 
 def leer(charla, cat, conf, colores):
     """Lo que ya se sabe de la charla: producto, color, cantidad y código postal."""
-    d, lista, pregunto, oferta, dichos = {}, [], "", None, []
+    d, lista, pregunto, oferta, dichos, precios, precio_especial, llavero = {}, [], "", None, [], {}, None, None
     for nuestro, texto in charla:
         if nuestro:
             links = re.findall(rf"{re.escape(WEB)}/p/([a-z0-9-]+)/", texto)
             oferta = links[-1] if SUMO in texto and links else None
+            m = re.search(r"sumarle esto: .*?, \$([\d.]+\d)", texto)
+            precios.update({oferta: int(m[1].replace(".", ""))} if oferta and m else {})
+            m = re.search(r" a \$([\d.]+\d) en lugar", texto) if asesor.PRECIO_ESPECIAL in texto else None
+            if m and links:
+                precio_especial = (links[0], int(m[1].replace(".", "")), re.search(r"hasta el (\d+/\d+)", texto)[1])
+            m = re.search(r"antes de que termine el (\d+/\d+)", texto) if asesor.LLAVERO in texto else None
+            llavero = (d.get("producto"), m[1]) if m else llavero
             if len(links) == 1 and not oferta:
                 d.setdefault("producto", links[0])   # le mostró uno solo: hablan de ese
             if asesor.abierta(texto, conf):          # volvió a preguntarle qué busca: ya no hablan del producto de antes
-                for x in ("producto", "suma", "color"):
+                for x in ("producto", "suma", "suma_precio", "color"):
                     d.pop(x, None)
             dichos.append(texto)
             lista = lista if NUMERO in texto else re.findall(rf"{re.escape(WEB)}/p/([a-z0-9-]+)/", texto) if "\n2) " in texto else []
@@ -259,7 +268,7 @@ def leer(charla, cat, conf, colores):
             quien = "regalo" if re.search(r"\b(regal\w*|otr[oa]|alguien|(un|una|el|la|su|mi) (amig|papa|viej|marid|novi|espos|hij|herman|suegr|jef|mama|mujer|cunad|tio|tia|abuel|sobrin|compan|padre|madre|senora|alguien)[a-z]*)\b", t) else "mio" if re.search(r"\b(mi|mio|mia|yo|personal|propio)\b", t) else None
             d.update({"para": quien} if quien else {})
         if oferta and SI.search(t) and not NO.search(t):
-            d["suma"] = oferta
+            d["suma"], d["suma_precio"] = oferta, precios.get(oferta) or cat.get(oferta, {}).get("precio")
         antes = d.get("producto")
         if len(lista) > 1 and "gastar menos" not in pregunto and d.get("producto") not in hallados:
             d.pop("producto", None)   # le mostró otros: hasta que elija, no se sabe cuál quiere
@@ -273,9 +282,9 @@ def leer(charla, cat, conf, colores):
         elif len(hallados) == 1:
             d["producto"] = hallados[0]
         if antes and d.get("producto") != antes:
-            d.pop("suma", None)
-            d.pop("color", None)
-        if COLOR in pregunto and NO_SABE.search(t) and d.get("producto"):
+            for x in ("suma", "suma_precio", "color"):
+                d.pop(x, None)
+        if COLOR in pregunto and NO_SABE.search(t) and not PRECIO.search(t) and d.get("producto"):
             d["color"] = A_DEFINIR
         for c in colores:
             if re.search(color_re(c), t):
@@ -286,19 +295,29 @@ def leer(charla, cat, conf, colores):
         m = re.search(rf"\b(?:x ?|quiero |serian |llevo |por )({_N})\b|\b({_N}) (?:unidades|iguales|de es[oa]s)\b", t)
         n = (m[1] or m[2]) if m else None
         if not n and ("cuántos" in pregunto or oferta) and not uno:
-            m = re.search(rf"(?<!\d)({_N})\b(?!\d)", t)
+            m = re.search(rf"\b({_N})\b(?!\d)", t)
             n = m[1] if m else None
         for m in re.finditer(r"(?<![\d$.,])\b(\d{2,3}) ([a-z]+s)\b", t):   # "50 llaveros", no "15 pro max"
             if m[2] in ("unidades", "personas", "regalos", "jugadores", "socios") or any(raiz(m[2]) in v["palabras"] for v in cat.values()):
                 n = m[1]
         if n:
             d["cantidad"] = NUMEROS.get(n) or int(n)
+    if precio_especial and precio_especial[0] == d.get("producto") and asesor.sigue(precio_especial[2], hoy()):
+        d["especial"], d["especial_hasta"] = precio_especial[1:]
+    if llavero and llavero[0] == d.get("producto") and asesor.sigue(llavero[1], hoy()):
+        d["llavero"] = llavero[1]
     return d
 
 
-def linea(slug, cat):
+def vale(d, cat):
+    """Lo que paga por el producto que eligió, con el precio especial si se lo dio."""
+    return d.get("especial") or cat[d["producto"]]["precio"]
+
+
+def linea(slug, cat, d=None):
     p = cat[slug]
-    return f"{p['nombre']}: {pesos(p['precio'])}, más el envío.\nFotos y colores: {WEB}/p/{slug}/"
+    otro = (d or {}).get("especial") if (d or {}).get("producto") == slug else None
+    return f"{p['nombre']}: {pesos(otro or p['precio'])}{' con el precio especial de este chat' if otro else ''}, más el envío.\nFotos y colores: {WEB}/p/{slug}/"
 
 
 def linea_regalo(slug, cat, regalo):
@@ -328,6 +347,7 @@ def linea_colores(slug, cat, colores):
     return f"🎨 {que}: {hay}." if que.endswith("a elección") else f"🎨 {que}. Los colores que hay: {hay}."
 
 
+REBAJA = "¿Lo cerramos a ese precio o te muestro algo más barato?"
 A_DEFINIR = "a definir"
 PARA_QUIEN = f"Una pregunta, así te ayudo mejor: {PARA}"
 COLOR = "¿En qué color te lo imaginás? En la página podés ver cómo queda en cada uno."
@@ -343,11 +363,11 @@ def linea_oferta(d, cat, conf, regalo, dichos):
     con, nota = asesor.acompana(uno, d, cat, conf, dichos)
     if not con or (d.get("gasta") and cat[uno]["precio"] + cat[con]["precio"] > d["gasta"]):
         return ""
-    precio, ahorro = asesor.promo(cat, conf, hoy(), uno, con)
-    total = cat[uno]["precio"] + precio
+    precio, ahorro = asesor.promo(cat, conf, hoy(), uno, con, dichos)
+    total = vale(d, cat) + precio
     llega = regalo and con != regalo["slug"] != uno and cat[uno]["precio"] < regalo["niveles"][0][0] <= total
     return "\n".join(x for x in (
-        f"Antes de cerrar, te recomiendo sumarle esto: {cat[con]['nombre']}, {pesos(precio)}" + (f" en lugar de {pesos(precio + ahorro)}, solo por comprar en este chat." if ahorro else "."),
+        f"Antes de cerrar, te recomiendo sumarle esto: {cat[con]['nombre']}, {pesos(precio)}" + (f" en lugar de {pesos(precio + ahorro)}, {asesor.CHAT}." if ahorro else "."),
         nota or asesor.porque(con, cat, conf), f"{WEB}/p/{con}/",
         f"Los dos: {pesos(total)}, más el envío." + (f" Y así te llevás un llavero de Carpi de regalo 🎁 (hasta el {regalo['hasta']})." if llega else ""),
         f"{SUMO}{cat[uno]['nombre']}?") if x)
@@ -418,8 +438,6 @@ def _decidir(charla, cat, conf, regalo=None, colores=()):
     arranque = QUE_BUSCAS if any(PARA in x for x in dichos) or d.get("para") else inicio
 
     def fin(tipo, partes, motivo="", pregunta=""):
-        if d.get("suma") in cat and prod:
-            d["suma_precio"] = asesor.promo(cat, conf, hoy(), prod, d["suma"])[0]
         return Decision(tipo, motivo, armar(partes, pregunta, dichos), d)
 
     def pasar(motivo, partes, pedir=""):
@@ -436,7 +454,7 @@ def _decidir(charla, cat, conf, regalo=None, colores=()):
         return pasar("especial", ["¡Gracias por el interés! Eso lo ve y lo cotiza una persona."],
                      "Si todavía no lo dijiste, dejá qué producto, cuántas unidades y para cuándo.")
     ofrecio = SUMO in ultimo_dicho
-    if NO_QUIERE.search(t) and not ofrecio:
+    if NO_QUIERE.search(t) and not ofrecio and REBAJA not in ultimo_dicho:
         return fin("charla", [f"¡Todo bien! Gracias por escribirnos. Si más adelante buscás algo de golf, el catálogo está acá: {WEB}"])
     nuevo_cp = d.get("cp") and d.get("cp") != antes.get("cp")
     if ofrecio and prod and prod == antes.get("producto") and "?" not in t and not nuevo_cp and not COMPRA.search(t) and (d.get("suma") or NO.search(t)):
@@ -500,16 +518,18 @@ def _decidir(charla, cat, conf, regalo=None, colores=()):
 
     # si pregunta qué es, qué trae o cuánto mide justo después de una oferta, habla de lo que le ofreció
     otro = (re.findall(rf"{re.escape(WEB)}/p/([a-z0-9-]+)/", ultimo_dicho) or [None])[-1] if ofrecio else None
-    if otro in cat and prod and not hallados and "?" in t and not raras and (pide_precio or CONTENIDO.search(t) or set(temas) & {"uso", "medidas", "colores", "catalogo"}):
+    if otro in cat and prod and not hallados and "?" in t and not raras and (pide_precio or CONTENIDO.search(t) or set(temas) & {"uso", "medidas", "colores", "catalogo", "cantidad"}):
         p2, que = cat[otro], []
         if "medidas" in temas and not p2["medidas"]:
             return fin("duda", [DUDA], "duda")
         que = [p2["uso"] if "uso" in temas else "", p2["que_es"] or asesor.porque(otro, cat, conf),
                f"Mide {p2['medidas']} (largo, ancho y alto)." if "medidas" in temas else "", linea_colores(otro, cat, list(colores)) if "colores" in temas else ""]
-        return fin("charla", [*que, linea(otro, cat)], pregunta=f"{SUMO}{cat[prod]['nombre']}?")
+        m = re.search(r"sumarle esto: (.*?, \$[\d.]+\d(?: en lugar de \$[\d.]+\d)?)", ultimo_dicho)   # con el precio que le ofreció
+        return fin("charla", [*(["Sí, es esa: la promo vale para este segundo producto."] if "cantidad" in temas and asesor.CHAT in ultimo_dicho else []),
+                              *([] if "cantidad" in temas else que), f"{m[1] if m else cat[otro]['nombre']}.\nFotos y colores: {WEB}/p/{otro}/"], pregunta=f"{SUMO}{cat[prod]['nombre']}?")
     partes = [TEXTOS[k] for k in temas if k in TEXTOS and not (k == "catalogo" and (hallados or clave or prod and INFO.search(t)))]
     if prod and not hallados and "catalogo" in temas and INFO.search(t):
-        partes.append(linea(prod, cat))   # "me pasás más info?" de lo que está mirando
+        partes.append(linea(prod, cat, d))   # "me pasás más info?" de lo que está mirando
     if prod and CONTENIDO.search(t) and cat[prod]["que_es"]:
         partes.append(cat[prod]["que_es"])
         duda = duda and bool(FECHA.search(t))
@@ -517,7 +537,7 @@ def _decidir(charla, cat, conf, regalo=None, colores=()):
         partes.append(f"{cat[prod]['nombre']} mide {cat[prod]['medidas']} (largo, ancho y alto).")
     if prod and "uso" in temas and cat[prod]["uso"]:
         partes.append(cat[prod]["uso"])
-    if d.get("color") and d.get("color") != antes.get("color") and prod and PREGUNTA.search(t) and not cat[prod]["cerrado"]:
+    if d.get("color") and d["color"] not in (A_DEFINIR, antes.get("color")) and prod and PREGUNTA.search(t) and not cat[prod]["cerrado"]:
         partes.append(f"Sí, en {d['color']} lo hacemos.")
     if "colores" in temas and not (d.get("color") and d.get("color") != antes.get("color")):
         partes.append(linea_colores(prod or (hallados[0] if len(hallados) == 1 else None), cat, list(colores)))
@@ -545,9 +565,16 @@ def _decidir(charla, cat, conf, regalo=None, colores=()):
         r = f" El llavero de regalo va hasta el {regalo['hasta']}." if regalo and prod and cat[prod]["precio"] >= regalo["niveles"][0][0] else ""
         partes.append(f"Dale, sin apuro. Te dejo la página para verlo tranquilo: {link}{r} Cualquier duda, escribime por acá.")
         pregunta = FRENA if prod and not any(FRENA in x for x in dichos) else ""
-    elif not clave and CARO.search(t) or FRENA in ultimo_dicho and "precio" in t:
-        partes.append("Te entiendo. Cada uno se imprime a pedido, no es un producto de serie.")
-        menos = asesor.mas_baratos(prod, cat, conf, DE_FECHA) if prod else []
+        if prod and asesor.llavero_si_confirma(cat, conf, hoy(), prod, regalo, dichos):
+            partes.append(f"🎁 Si lo confirmás antes de que termine el {asesor.fecha_tope(conf, hoy())}, {asesor.LLAVERO}, solo por este chat.")
+    elif not clave and CARO.search(t) or REBAJA in ultimo_dicho and NO.search(t) or FRENA in ultimo_dicho and "precio" in t:
+        partes.append("Te entiendo. Cada uno se imprime a pedido, no es un producto de serie." if REBAJA not in ultimo_dicho else "Dale, busquemos otra opción.")
+        rebaja = asesor.especial(cat, conf, hoy(), prod, dichos) if prod and not d.get("suma") and "barat" not in t else None   # si pide algo más barato, primero se lo muestra
+        if rebaja:
+            hasta = asesor.fecha_tope(conf, hoy())
+            partes.append(f"{asesor.PRECIO_ESPECIAL} y hasta el {hasta}: {cat[prod]['nombre']} a {pesos(rebaja)} en lugar de {pesos(cat[prod]['precio'])}.\n{WEB}/p/{prod}/")
+            return fin("charla", partes, pregunta=REBAJA)
+        menos = asesor.mas_baratos(prod, cat, conf, DE_FECHA, vale(d, cat)) if prod else []
         if len(menos) > 1:
             partes.append("Si buscás gastar menos, mirá estos:\n" + lista_productos(menos, cat, False))
             pregunta = "¿Te sirve alguno? Decime el número."
@@ -555,16 +582,16 @@ def _decidir(charla, cat, conf, regalo=None, colores=()):
             partes[-1] = partes[-1] if prod else f"Hay varios desde {pesos(min(v['precio'] for v in cat.values()))}."
             if ofrecio and prod:
                 partes.append(f"Podemos ir solo con {cat[prod]['nombre']}: {pesos(cat[prod]['precio'])}.")
-            pregunta = seguir() if prod else arranque
+            pregunta = arranque if not prod or REBAJA in ultimo_dicho else seguir()   # no quiso ni con el precio especial
     elif pide_precio and prod and d.get("suma") in cat and hallados in ([], [prod]):
-        p2 = asesor.promo(cat, conf, hoy(), prod, d["suma"])[0]
-        partes.insert(0, f"{cat[prod]['nombre']}: {pesos(cat[prod]['precio'])}\n{cat[d['suma']]['nombre']}: {pesos(p2)}\n"
-                         f"Los dos: {pesos(cat[prod]['precio'] + p2)}, más el envío.")
+        p2 = d["suma_precio"]
+        partes.insert(0, f"{cat[prod]['nombre']}: {pesos(vale(d, cat))}\n{cat[d['suma']]['nombre']}: {pesos(p2)}\n"
+                         f"Los dos: {pesos(vale(d, cat) + p2)}, más el envío.")
         pregunta = seguir()
     elif len(hallados) == 1 and (hallados[0] != antes.get("producto") or pide_precio):
         s = hallados[0]
         nuevo = not any(f"/p/{s}/" in x and "1)" not in x for x in dichos)
-        partes = [linea(s, cat), *([cat[s]["que_es"]] if nuevo and cat[s]["que_es"] and "uso" not in temas else []), *partes]
+        partes = [linea(s, cat, d), *([cat[s]["que_es"]] if nuevo and cat[s]["que_es"] and "uso" not in temas else []), *partes]
         if nuevo and regalo and cat[s]["precio"] >= regalo["niveles"][0][0] and not any("🎁" in x for x in dichos):
             partes.append(linea_regalo(s, cat, regalo))   # si no llega al regalo, se lo cuenta la oferta del segundo producto
         pregunta = seguir()
@@ -581,17 +608,18 @@ def _decidir(charla, cat, conf, regalo=None, colores=()):
             d["producto"] = van[0]
             pregunta = seguir()
     elif prod:
-        if "🎁" in " ".join(partes + dichos) or "cantidad" not in temas:
-            pass
-        else:
-            partes.append(linea_regalo(prod, cat, regalo))
         if pide_precio:
-            partes.insert(0, linea(prod, cat))
+            partes.insert(0, linea(prod, cat, d))
         pregunta = "¿Me pasás tu código postal?" if "envio" in temas else seguir()
+        if "cantidad" in temas and not d.get("suma"):   # pregunta por promos: se la ofrece ya, sin esperar al color
+            pregunta = linea_oferta(d, cat, conf, regalo, dichos) or pregunta
     elif temas and not duda and eligiendo:
         pregunta = NUMERO
     elif temas and not duda:
         if "cantidad" in temas and regalo:
+            p = asesor.vigentes(conf, hoy(), dichos)
+            if p:
+                partes.append(f"🏷️ Y comprando por este chat, el segundo producto va con {round(p['segundo'] * 100)} % de descuento, si es distinto del primero.")
             partes.append(f"🎁 Y desde {pesos(regalo['niveles'][0][0])} en productos va un llavero de Carpi de regalo, hasta el {regalo['hasta']}.")
         pregunta = CUAL if "uso" in temas else arranque
     elif pide_precio or eligiendo or (d.get("color") and d.get("color") != antes.get("color")):
@@ -643,15 +671,17 @@ def aviso(dec, usuario, charla, cat, regalo=None, conf=None):
         return (f"🤖 <b>{que}\n👤 {e(' / '.join(x.strip() for x in nuevo)[:400])}\n\n"
                 f"Le dije:\n{e(dec.texto)}\n\n<i>Si le escribís vos, yo no contesto más en esa charla.</i>")
     p, p2 = cat.get(d.get("producto") or ""), cat.get(d.get("suma") or "")
-    total = p["precio"] + d["suma_precio"] if p and p2 else p["precio"] if p else 0
-    datos = [f"Producto: <b>{e(p['nombre'])}</b>, {pesos(p['precio'])}" if p else "", f"Color: {e(d['color'])}" if d.get("color") else "",
+    total = (vale(d, cat) if p else 0) + (d["suma_precio"] if p and p2 else 0)
+    lista = (p["precio"] if p else 0) + (d["suma_precio"] if p and p2 else 0)   # el regalo se cuenta sobre el precio de lista
+    datos = [f"Producto: <b>{e(p['nombre'])}</b>, {pesos(vale(d, cat))}" + (f" (precio especial del chat hasta el {d['especial_hasta']}; de lista, {pesos(p['precio'])})"
+             if d.get("especial") else "") if p else "", f"🎁 Le prometí un llavero si confirma hasta el {d['llavero']}." if d.get("llavero") and lista < (regalo or {"niveles": [[0, 0]]})["niveles"][0][0] else "", f"Color: {e(d['color'])}" if d.get("color") else "",
              f"Suma también: <b>{e(p2['nombre'])}</b>, {pesos(d['suma_precio'])}" + (f" con la promo del chat (sin promo, {pesos(p2['precio'])})" if d["suma_precio"] < p2["precio"] else "") if p2 else "",
              f"Los dos: <b>{pesos(total)}</b> + envío" if p2 else "", {"regalo": "Es para regalar", "mio": "Es para él o ella"}.get(d.get("para"), ""),
              f"Quiere gastar hasta {pesos(d['gasta'])}" if d.get("gasta") else "",
              f"Cantidad: {d['cantidad']}" if d.get("cantidad") else "",
              next((f"🎁 Le {'toca un llavero' if n == 1 else f'tocan {n} llaveros'} de Carpi de regalo (hasta el {regalo['hasta']})."
-                   for monto, n in reversed(regalo["niveles"]) if total >= monto), "") if p and dec.motivo == "cerrar"
-             and regalo and total >= (regalo or {"niveles": [[10 ** 9, 0]]})["niveles"][0][0] else "", f"Código postal: {d['cp']}" if d.get("cp") else ""]
+                   for monto, n in reversed(regalo["niveles"]) if lista >= monto), "") if p and dec.motivo == "cerrar"
+             and regalo and lista >= (regalo or {"niveles": [[10 ** 9, 0]]})["niveles"][0][0] else "", f"Código postal: {d['cp']}" if d.get("cp") else ""]
     falta = {"cerrar": "👉 Cotizá el envío, pasale el total y el alias. Yo no le escribo más.",
              "duda": "👉 No lo sé con seguridad, así que no se lo contesté. Confirmáselo vos por Instagram.",
              "reclamo": "👉 Contestale vos. Yo no le escribo más.", "especial": "👉 Cotizáselo vos. Yo no le escribo más.",
@@ -661,7 +691,7 @@ def aviso(dec, usuario, charla, cat, regalo=None, conf=None):
     if dec.motivo == "cerrar" and p:
         n = d.get("cantidad") or 1
         que = p["nombre"] + (f", color {d['color']}" if d.get("color") else "")
-        monto = f"{que}: {pesos(p['precio'])}" if n == 1 else f"{n} x {que}: $____"
+        monto = f"{que}: {pesos(vale(d, cat))}" if n == 1 else f"{n} x {que}: $____"
         if p2:
             monto += f"\n{p2['nombre']}: {pesos(d['suma_precio'])}"
         elif conf and dec.motivo == "cerrar":

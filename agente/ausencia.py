@@ -12,6 +12,7 @@ El repo es público: en contenido/ausencia.json van solo códigos (hash) y fecha
     python -m agente.ausencia probar [--subir]     # aunque esté apagado: contesta SOLO a quien escribió la palabra de prueba
     python -m agente.ausencia ver "hola" "algo para el putt" "el 2"   # simula una charla (no se conecta a Instagram)
 """
+import hashlib
 import argparse
 import json
 import os
@@ -160,6 +161,7 @@ def responder(simular=False, prueba=False):
                 guardar(estado)
                 return 0
         charla = [(nuestro(m, mio), re.sub(conf["palabra_prueba"], "", m.get("message") or "", flags=re.I).strip()) for m in msgs]
+        conf = {**conf, "semilla": int(hashlib.sha1(c["id"].encode()).hexdigest()[:6], 16)}   # para rotar lo que ofrece
         dec = decidir(charla, cat, conf, regalo(cat), colores())
         if simular:
             print("Haría:", dec.tipo, dec.motivo)   # el texto y la persona no van al registro

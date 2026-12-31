@@ -21,7 +21,7 @@ CONF = dict(A.ajustes(), activo=True)
 A.ajustes = lambda: CONF
 PRECIOS = {f.parent.name: {"precio": 12000} for f in (A.RAIZ / "productos").glob("*/info.yaml")}
 PRECIOS.update({s: {"precio": p} for s, p in (("escultura-de-golfista", 14300), ("soporte-de-celular-caddie", 15700),
-               ("llavero-de-carpi", 10100), ("trofeo-de-golf", 36000), ("lapicero-bolsa-de-golf-clasica", 22200), ("carteles-de-torneo-x2", 21800), ("hoyo-de-putt-con-aro", 11300))})
+               ("llavero-de-carpi", 10100), ("trofeo-de-golf", 36000), ("arco-de-putting", 10000), ("lapicero-bolsa-de-golf-clasica", 22200), ("carteles-de-torneo-x2", 21800), ("hoyo-de-putt-con-aro", 11300))})
 PRECIOS["marcador-de-bola"].update(nombre="Marcador de bola x5", incluye="Cinco marcadores iguales.", piezas=5)
 CAT = V.catalogo(CONF, PRECIOS)
 assert CAT["marcador-de-bola"]["nombre"] == "Marcador de bola x5"
@@ -30,7 +30,7 @@ for k, d in R.items():
     assert all(s in CAT and s in CONF["porque"] for s in d["productos"]) and re.compile(d.get("palabras") or ""), k
     assert all(h in R and re.compile(r) for h, r in (d.get("opciones") or {}).items()), k
 for k, d in CONF["sumar"].items():
-    assert d["con"] in CAT and d["con"] in CONF["porque"] and d["con"] != k, k
+    assert all(c in CAT and c in CONF["porque"] and c != k for c in ([d["con"]] if isinstance(d["con"], str) else d["con"])), k
 A.catalogo = lambda conf, precios=None: CAT
 avisos = []
 A.telegram.enviar = avisos.append
@@ -113,20 +113,41 @@ for padre, d in R.items():   # cada pregunta con cada respuesta y con "no sé" t
             y = V.decidir([(False, "hola"), (True, V.SALUDO + "\n\n" + d["pregunta"]), (False, r)], CAT, CONF, A.regalo(CAT), A.colores())
             assert y.tipo == "charla" and "?" in y.texto and len(y.texto.encode()) < 1000, (padre, r, y)
 
-# la promo del chat, cuando está prendida: siempre deja más plata que vender el primero solo
+# las promos del chat, según la situación: una sola por charla y siempre dejando ganancia
 PROMO = CONF["promo_chat"]
-CONF["promo_chat"] = {"activa": True, "descuento": 0.15, "vence": "2027-01-31"}
+CONF["promo_chat"] = {**PROMO, "activa": True, "vence": "2027-01-31"}
 x = charlar("el trofeo", "para mi", "negro", "si", "cuanto es todo?", "1425")
 assert "solo por comprar en este chat" in x[2].texto and "promo del chat" in V.aviso(x[-1], "x", [], CAT, A.regalo(CAT), CONF)
 import yaml
 for uno in CAT:
-    otro, _ = V.asesor.acompana(uno, {}, CAT, CONF, [])
-    if otro:
+    esp = V.asesor.especial(CAT, CONF, V.hoy(), uno)
+    if esp:   # "es caro": nunca abajo del mínimo de $10.000 ni con poca ganancia
+        i = yaml.safe_load((A.RAIZ / "productos" / uno / "info.yaml").read_text(encoding="utf-8"))
+        assert 10000 <= esp < CAT[uno]["precio"] and esp - i.get("gramos", CAT[uno]["precio"] / 135) * 34 - i.get("costo_extra_unidad", 0) - 3100 >= PROMO["deja_minimo"], (uno, esp)
+    for semilla in range(3):   # todos los productos que puede rotar
+        otro, _ = V.asesor.acompana(uno, {}, CAT, {**CONF, "semilla": semilla}, [])
+        if not otro:
+            continue
         i = yaml.safe_load((A.RAIZ / "productos" / otro / "info.yaml").read_text(encoding="utf-8"))
         precio, ahorro = V.asesor.promo(CAT, CONF, V.hoy(), uno, otro)
-        assert 0 < ahorro < precio and precio - i["gramos"] * 34 - i.get("costo_extra_unidad", 0) - 3100 > 3000, (uno, otro, precio)   # PLA + llavero de regalo
-        t = V.linea_oferta({"producto": uno}, CAT, CONF, A.regalo(CAT), [])
+        assert 0 < ahorro < precio and precio - i.get("gramos", CAT[otro]["precio"] / 135) * 34 - i.get("costo_extra_unidad", 0) - 3100 >= PROMO["deja_minimo"], (uno, otro, precio)   # PLA + llavero de regalo
+        t = V.linea_oferta({"producto": uno}, CAT, {**CONF, "semilla": semilla}, A.regalo(CAT), [])
         assert V.pesos(precio) in t and len(t.encode()) < 700, t
+def promos(x):
+    return sum(any(p in y.texto for p in (V.asesor.CHAT, V.asesor.PRECIO_ESPECIAL, V.asesor.LLAVERO)) for y in x)
+x = charlar("el trofeo", "esta caro", "si", "cuanto queda?", "rojo", "si", "1425")          # caro: precio especial, y no suma otra promo
+assert promos(x) == 1 and "$32.400" in x[1].texto and x[3].tipo == "charla" and "$32.400" in x[3].texto and x[-1].datos["especial"] == 32400
+assert "$32.400" in V.aviso(x[-1], "x", [], CAT, A.regalo(CAT), CONF) and x[-1].datos["suma_precio"] == CAT[x[-1].datos["suma"]]["precio"]
+assert promos(charlar("el trofeo", "cual es el mas barato?")) == 0                     # sin necesidad no regala nada
+x = charlar("arco de putting", "para mi", "lo pienso", "bueno dale", "negro", "no", "1, 1425")   # lo piensa: llavero si confirma a tiempo
+assert promos(x) == 1 and "llavero" in x[2].texto and "Le prometí un llavero" in V.aviso(x[-1], "x", [], CAT, A.regalo(CAT), CONF), x
+x = charlar("el trofeo", "para mi", "hay alguna promo?", "si", "cuanto es todo?", "2000")
+assert promos(x) == 1 and x[-1].datos["suma_precio"] < CAT[x[-1].datos["suma"]]["precio"] and "a definir" not in x[4].texto, x
+x = charlar("el soporte de celular caddie", "es caro", "no, algo mas barato", "el 1", "para mi", "negro")   # cambia de producto: el precio especial no se arrastra
+assert "especial" not in x[-1].datos and promos(x) == 1, x
+hace = V.decidir([(False, "el trofeo"), (True, V.asesor.PRECIO_ESPECIAL + " y hasta el 1/12: Trofeo de golf a $32.400 en lugar de $36.000.\n" + V.WEB + "/p/trofeo-de-golf/\n\n" + V.REBAJA),
+                  (False, "si")], CAT, CONF, A.regalo(CAT), A.colores())
+assert "especial" not in hace.datos, hace                                             # pasada la fecha, vuelve el precio de lista
 CONF["promo_chat"] = dict(CONF["promo_chat"], vence="2027-01-01")
 assert "solo por comprar" not in charlar("el trofeo", "para mi", "negro")[-1].texto   # vencida, no se ofrece
 CONF["promo_chat"] = PROMO

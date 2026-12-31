@@ -94,13 +94,16 @@ charla se queda mirando unos minutos. **Encendida el 31/12/2026** (`config.yaml 
   Pregunta si es para la persona o para regalar, qué busca y qué le falla; recomienda con el motivo (`respuesta_dm > recomendar` y
   `porque`, solo datos de la ficha); y antes de cerrar ofrece **un** segundo producto que acompaña al primero (`sumar`), con el total y
   el llavero de regalo si llega. Si dice que es caro, muestra algo más barato; si lo va a pensar, pregunta qué lo hace dudar.
-- **Promo del chat** (`respuesta_dm > promo_chat`): descuento en el segundo producto distinto del mismo pedido. Los números los aprueba
-  el dueño. La prueba controla que cada par siempre deje plata después del plástico y del llavero de regalo.
+- **Promos del chat** (`respuesta_dm > promo_chat`, aprobadas por el dueño el 31/12/2026: que las arme en el momento según la situación
+  y siempre ganando plata). Una sola por charla: segundo producto con 15 % (20 % si el primero vale $30.000 o más); si dice que es caro,
+  10 % en ese producto (nunca abajo de $10.000); si lo va a pensar y es un producto chico, llavero de regalo si confirma a tiempo. Las de fecha
+  se cumplen: al pasar, vuelve el precio de lista. Nunca se ofrecen si nadie las necesita ("¿cuál es el más barato?" muestra otros productos).
+  `deja_minimo` es el piso: lo que tiene que quedar después del plástico, los insumos y un llavero. Lo que ofrece va rotando de una charla a otra.
 - **Nunca manda dos veces lo mismo:** si iba a repetirse, avisa que no entendió y se lo pasa al dueño.
 - **No cierra ventas:** cuando la persona quiere comprar, pregunta cómo pagar o deja el código postal, le pasa la charla al dueño con todos los datos y no
   escribe más. También pasa reclamos, personalizados, 10 unidades o más y a quien pide hablar con una persona.
 - De día espera 30 min antes de la primera respuesta, por si la toma el dueño; de 22 a 8, y mientras ya atiende, contesta enseguida.
-- Nunca pasa el alias, ni promete fechas, ni calcula envíos, ni da otro descuento que la promo del chat. En el primer mensaje dice que es automático.
+- Nunca pasa el alias, ni promete fechas, ni calcula envíos, ni da otro descuento que las promos del chat. En el primer mensaje dice que es automático.
 - Simular una charla: `python -m agente.ausencia ver "hola" "algo para el putt" "el 2"`. Cambio de código: `python pruebas/probar_ausencia.py`.
 - Probar de verdad: desde otra cuenta, un mensaje con **carpiprueba** hace que esa charla cuente como nueva desde ahí.
 - Si Instagram contesta "outside of allowed window": falta la suscripción a los mensajes (`accion=suscribir-mensajes`) y un mensaje nuevo.

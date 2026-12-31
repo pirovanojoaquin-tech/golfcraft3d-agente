@@ -215,14 +215,24 @@ respuesta_dm:
     etiqueta-de-bolsa-con-tu-nombre: {con: marcadores-de-bola-con-tu-inicial-x4}
     marcadores-de-bola-con-tu-inicial-x4: {con: etiqueta-de-bolsa-con-tu-nombre}
     trofeo-de-golf: {con: carteles-de-torneo-x2}
-    # los demás, según su categoría
-    entrenamiento: {con: marcador-de-linea-para-pelota}
-    accesorio: {con: etiqueta-de-bolsa-con-tu-nombre}
-    regalo: {con: etiqueta-de-bolsa-con-tu-nombre}
-    decoracion: {con: marcadores-de-bola-con-tu-inicial-x4}
-  # Promo solo para quien compra por la charla: el segundo producto DISTINTO del mismo pedido, con descuento. Se imprime y se manda
-  # junto con el primero. Aprobada por el dueño el 31/12/2026, aunque quede por debajo del precio mínimo de $10.000. Se apaga sola al vencer.
-  promo_chat: {activa: true, descuento: 0.15, vence: "2027-01-31"}
+    # los demás, según su categoría (con varios, va rotando de una charla a otra)
+    entrenamiento: {con: [marcador-de-linea-para-pelota, puertas-de-putt-x3, conos-de-distancia-para-putt-x5]}
+    accesorio: {con: [etiqueta-de-bolsa-con-tu-nombre, arreglapiques-3-en-1, contador-de-golpes-de-bolsillo]}
+    regalo: {con: [etiqueta-de-bolsa-con-tu-nombre, marcadores-de-bola-con-tu-inicial-x4, arreglapiques-3-en-1]}
+    decoracion: {con: [marcadores-de-bola-con-tu-inicial-x4, etiqueta-de-bolsa-con-tu-nombre]}
+  # Promos solo para quien compra por la charla, según la situación (aprobadas por el dueño el 31/12/2026: "que tenga la capacidad de crear
+  # promos en el momento, dependiendo de la situación, siempre haciendo ganar más plata"). Una sola por charla. Pueden quedar por debajo del
+  # precio mínimo de $10.000 solo en el segundo producto. `deja_minimo`: si la promo deja menos que esto después del plástico, los
+  # insumos y el llavero de regalo, no se ofrece (agente/asesor.py > alcanza).
+  promo_chat:
+    activa: true
+    vence: "2027-01-31"
+    deja_minimo: 4000
+    dias: 2                       # las promos con fecha valen hasta dentro de estos días, y se cumplen
+    segundo: 0.15                 # antes de cerrar: descuento en el segundo producto distinto
+    segundo_grande: [30000, 0.20] # si el primero vale esto o más, el segundo va con más descuento
+    caro: [12000, 0.10]           # dice que es caro: descuento en ese producto, desde este precio
+    piensa: true                  # dice que lo va a pensar y el producto no llega a ninguna otra: llavero de regalo si confirma a tiempo
 
 # Paletas de temporada (17/12/2026, pedido del dueño): el diseño de cada post toma la de su fecha.
 # El logo y el nombre de la marca no cambian. `combos`: [fondo, texto, acento] con nombres de `colores`

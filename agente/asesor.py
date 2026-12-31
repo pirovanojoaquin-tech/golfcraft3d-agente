@@ -3,7 +3,7 @@ motivo y, antes de cerrar, ofrece un segundo producto que acompaña al primero. 
 (recomendar, porque, sumar, promo_chat). Lo usa agente/vendedor.py. Sin IA: no puede inventar.
 """
 import re
-from datetime import date
+from datetime import date, timedelta
 
 PARA = "¿es para vos o para regalar?"
 CIERRA = "¿Te cierra el 1 o preferís "
@@ -78,26 +78,75 @@ def recomendar(clave, cat, conf, linea, gasta=None):
 
 
 def acompana(slug, d, cat, conf, dichos):
-    """El segundo producto que ofrece: el que va con el primero, si no se lo ofreció ya. (slug, nota)"""
+    """El segundo producto que ofrece: el que va con el primero, si no se lo ofreció ya. (slug, nota). Con varios, rota según la charla."""
     s = conf["sumar"].get(slug) or conf["sumar"].get(cat[slug]["categoria"]) or {}
-    con = s.get("con")
-    if con not in cat or con == slug or any(SUMO in x for x in dichos):
+    con = [s["con"]] if isinstance(s.get("con"), str) else s.get("con") or []
+    con = [x for x in con if x in cat and x != slug]
+    if not con or any(SUMO in x for x in dichos):
         return None, ""
-    return con, s.get("nota") or ""
+    return con[conf.get("semilla", 0) % len(con)], s.get("nota") or ""
 
 
-def promo(cat, conf, hoy, uno, otro):
-    """Precio del segundo producto con la promo de la charla, o el normal si no está activa. El descuento va sobre el más barato."""
-    p, normal = conf.get("promo_chat") or {}, cat[otro]["precio"]
-    if not p.get("activa") or hoy > date.fromisoformat(p["vence"]) or uno == otro:
+# ---------- promos del chat: según la situación, una sola por charla y siempre dejando ganancia
+CHAT = "solo por comprar en este chat"
+PRECIO_ESPECIAL = "🏷️ Te hago un precio especial, solo en este chat"
+LLAVERO = "te sumo un llavero de Carpi de regalo"
+
+
+def vigentes(conf, hoy, dichos=()):
+    """Las promos, si están activas y en esta charla todavía no se ofreció ninguna."""
+    p = conf.get("promo_chat") or {}
+    usada = any(CHAT in x or PRECIO_ESPECIAL in x or LLAVERO in x for x in dichos)
+    return p if p.get("activa") and not usada and hoy <= date.fromisoformat(p["vence"]) else None
+
+
+def alcanza(slug, precio, cat, conf):
+    """El piso: lo que queda de ese producto después de su costo y de un llavero de regalo. Vale para todas las promos."""
+    llavero = max([v["costo"] for s, v in cat.items() if s == "llavero-de-carpi"] or [3100])
+    return precio - cat[slug]["costo"] - llavero >= conf["promo_chat"]["deja_minimo"]
+
+
+def fecha_tope(conf, hoy):
+    f = min(hoy + timedelta(days=conf["promo_chat"]["dias"]), date.fromisoformat(conf["promo_chat"]["vence"]))
+    return f"{f.day}/{f.month}"
+
+
+def sigue(dm, hoy):
+    """Si una fecha "2/1" que prometió el agente todavía no pasó."""
+    d, m = map(int, dm.split("/"))
+    f = min((date(a, m, d) for a in (hoy.year - 1, hoy.year, hoy.year + 1)), key=lambda x: abs((x - hoy).days))
+    return f >= hoy
+
+
+def promo(cat, conf, hoy, uno, otro, dichos=()):
+    """(precio, ahorro) del segundo producto. El descuento se calcula sobre el más barato de los dos."""
+    p, normal = vigentes(conf, hoy, dichos), cat[otro]["precio"]
+    if not p or uno == otro:
         return normal, 0
-    ahorro = int(min(normal, cat[uno]["precio"]) * p["descuento"] // 100 * 100)
-    return normal - ahorro, ahorro
+    desde, mas = p["segundo_grande"]
+    ahorro = int(min(normal, cat[uno]["precio"]) * (mas if cat[uno]["precio"] >= desde else p["segundo"]) // 100 * 100)
+    return (normal - ahorro, ahorro) if alcanza(otro, normal - ahorro, cat, conf) else (normal, 0)
 
 
-def mas_baratos(slug, cat, conf, fuera):
+def especial(cat, conf, hoy, slug, dichos=()):
+    """Le parece caro: precio especial de ese producto, o None."""
+    p, normal = vigentes(conf, hoy, dichos), cat[slug]["precio"]
+    if not p or normal < p["caro"][0]:
+        return None
+    precio = normal - int(normal * p["caro"][1] // 100 * 100)
+    return precio if precio >= 10000 and alcanza(slug, precio, cat, conf) else None
+
+
+def llavero_si_confirma(cat, conf, hoy, slug, regalo, dichos=()):
+    """Lo va a pensar: llavero de regalo si confirma a tiempo, para lo que no llega al regalo de siempre ni a un precio especial."""
+    p = vigentes(conf, hoy, dichos)
+    return bool(p and p["piensa"] and regalo and slug != regalo["slug"] and cat[slug]["precio"] < min(p["caro"][0], regalo["niveles"][0][0])
+                and alcanza(slug, cat[slug]["precio"], cat, conf))
+
+
+def mas_baratos(slug, cat, conf, fuera, precio=None):
     """Hasta tres alternativas más baratas: primero las que sirven para lo mismo, después las de su categoría."""
-    entra = lambda x: x in cat and x != slug and cat[x]["precio"] < cat[slug]["precio"] and not fuera.search(x)
+    entra = lambda x: x in cat and x != slug and cat[x]["precio"] < (precio or cat[slug]["precio"]) and not fuera.search(x)
     grupos = sorted((n["productos"] for n in conf["recomendar"].values() if slug in n["productos"]), key=len)
     mismos = [x for g in grupos for x in sorted(filter(entra, g), key=lambda x: -cat[x]["precio"])]
     categoria = sorted((x for x in cat if entra(x) and cat[x]["categoria"] == cat[slug]["categoria"] and x in conf["porque"]), key=lambda x: (-cat[x]["precio"], x))
