@@ -106,8 +106,8 @@ charla se queda mirando unos minutos. **Encendida el 31/12/2026** (`config.yaml 
   (`mientras`). Si el dueño no contestó, al cerrar se lo recuerda ("Le quedó sin contestar"). Cuando el dueño escribe a mano, la charla pasa a ser suya.
 - **Colores que no hay** (rosa, naranja, violeta…): lo dice en el momento, con el más parecido y la lista de los que hay.
 - **Nunca manda dos veces lo mismo:** si iba a repetirse, avisa que no entendió y se lo pasa al dueño.
-- **No cierra ventas:** cuando la persona quiere comprar, pregunta cómo pagar o deja el código postal, le pasa la charla al dueño con todos los datos y no
-  escribe más. También pasa reclamos, personalizados, 10 unidades o más y a quien pide hablar con una persona.
+- **No cierra ventas:** cuando la persona quiere comprar, pregunta cómo pagar o deja el código postal, le pasa la venta al dueño con todos los datos y deja
+  de vender. También le avisa de reclamos, personalizados, 10 unidades o más y de quien pide hablar con una persona.
 - De día espera 30 min antes de la primera respuesta, por si la toma el dueño; de 22 a 8, y mientras ya atiende, contesta enseguida.
 - Nunca pasa el alias, ni promete fechas, ni calcula envíos, ni da otro descuento que las promos del chat. En el primer mensaje dice que es automático.
 - Lo que sabe del negocio (envíos, pagos, garantía, quiénes son...) está en `config.yaml > respuesta_dm > saber`, sacado de las preguntas frecuentes y los términos de la web: si cambia algo ahí, se cambia también acá. Cuando el dueño contesta algo que el agente no sabía, se suma a esa lista.
