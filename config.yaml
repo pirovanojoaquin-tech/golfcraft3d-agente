@@ -71,6 +71,9 @@ respuesta_dm:
     - palabras: "de donde (son|sos|mandan|envian|salen|despachan)|donde (estan|queda|quedan|son)|(tienen|tenes|hay) (un )?(local|showroom)|(puedo|se puede|podria) (ir|pasar|retirar)|ir a (verlos|buscarlo)|retiro en"
       texto: "📍 Estamos en Argentina y trabajamos por internet: no tenemos local ni retiro en persona. Todos los pedidos salen por correo."
       temas: [retiro]
+    - palabras: "uruguay|chile\\b|paraguay|brasil|bolivia|peru\\b|colombia|mexico|espana|estados unidos|\\busa\\b|miami|montevideo|punta del este|(otros?|otro|que) pais(es)?|internacional(es)?|fuera (del pais|de (la )?argentina)|(envi|mand|vend|despach|export|lleg)[a-z]* (al |a el |para el |en el )exterior|(vivo|estoy) (en el exterior|afuera)"
+      texto: "📦 Por ahora vendemos y enviamos solo dentro de Argentina, a todo el país."
+      temas: [envio, retiro]
     - palabras: "envios? (es |son |sale )?(gratis|gratuitos?|incluidos?|sin cargo|bonificado)|(incluye|viene con|esta incluido) (el )?envio|quien paga el envio|envio gratis"
       texto: "📦 El envío va aparte: lo paga quien compra y depende de tu código postal y del tamaño. Te decimos el costo exacto antes de que pagues."
       temas: [envio]
@@ -107,6 +110,7 @@ respuesta_dm:
       texto: "Son de PLA, un plástico rígido, impreso en 3D. Aguanta bien el uso normal; lo que hay que cuidar es el calor: al sol dentro del auto se puede deformar."
       temas: [material]
     - palabras: "(para|al|apto|en el) (exterior|aire libre|intemperie|sol)\\b|dejar(lo|la|los)? afuera"
+      salvo: "envi|mand|vend|despach|export"   # "envíos al exterior" es otro país, no el jardín
       texto: "Hay varios pensados para la cancha y el jardín ☀️ Eso sí, no conviene dejarlos al sol fuerte mucho rato ni dentro del auto: con mucho calor el PLA se puede deformar."
       temas: [material]
       propia: true
@@ -130,13 +134,24 @@ respuesta_dm:
       texto: "Perdón, va más simple: te ayudo a elegir un accesorio de golf, el equipo te confirma el total, lo imprime y te lo manda por correo."
     - palabras: "(que|q) (onda|tal|contas|haces)\\b|como (va|andas|andan|estas|estan)\\b|todo bien"
       texto: "¡Todo bien por acá! 😄"
-    - palabras: "hace (cuanto|mucho|cuantos anos)( tiempo)? (que )?(estan|venden|trabajan|existen|hacen)|desde cuando"
+    # contestado por el dueño el 31/12/2026
+    - palabras: "hace (cuanto|mucho|cuantos anos)( tiempo)? (que )?(estan|venden|trabajan|existen?|hacen|empezaron|arrancaron)|(desde )?cuando (existen?|estan|empezaron|arrancaron|empezo|arranco|venden|trabajan|nacio)|(son|es) (una? )?(empresa|marca|emprendimiento|negocio)?s? ?(nuev[oa]s?|recientes?)\\b|cuantos anos tienen"
+      texto: "Arrancamos a mediados de 2026: somos una marca argentina nueva, dedicada solo al golf ⛳"
     - palabras: "facturas?\\b|facturan|monotribut[a-z]*"
-    - palabras: "para (chicos|nenes|nenas|ninos|ninas|un (nene|nino|chico))"
+      texto: "Por ahora no hacemos factura. Lo que sí hacemos es confirmarte por escrito el total, con el envío, antes de que pagues."
+      temas: [pago]
+    - palabras: "(bebes?|bebe|(de|tiene|tienen|cumple) (1|2|un|uno|dos) (anos?|anitos?)|[0-9]+ meses)\\b"   # piezas chicas: lo contesta el dueño
+    - palabras: "(es |son |sirven? |va |van )?(para|apt[oa]s? para|a) (los |las |mis? |un |una |tu )?(chic[oa]s|nen[ea]s?|nin[oa]s?|chico)\\b"
+      texto: "Sí, casi todo lo que hacemos lo recomendamos también para chicos 👍"
+      con_producto: true
   # El asesor (31/12/2026, pedido del dueño): primero pregunta y después recomienda. Cada `necesidad` tiene una `pregunta` con sus
   # `opciones` (respuesta -> necesidad) o recomienda sus `productos`: el primero es el que aconseja y los demás, la alternativa.
   # `palabras` y `opciones` son expresiones sin tildes. Los motivos salen de `porque`: solo datos de la ficha de cada producto.
   recomendar:
+    chicos:   # el dueño (31/12/2026): "cualquier cosa, rampas de putt para entrenar, el muñequito de pelota de golf; casi todo"
+      palabras: "(sirven? |es |son |apt[oa]s? )?(para |a )?(los |las |mis? |un |una |tu )?(chicos\\b|nen[ea]s?\\b|nin[oa]s?\\b)|para un chico\\b"
+      frase: "Casi todo lo que hacemos sirve también para chicos 👍 Estos son los que más recomendamos:"
+      productos: [rampa-de-velocidad-para-putt, pelota-de-golf-articulada, rampa-de-putt-con-retorno]
     putt:
       palabras: "putt|patear|embocar"
       pregunta: "¿Qué te pasa más con el putt: se te va para un costado, te falla la distancia, o buscás algo para practicar en casa?"
@@ -253,6 +268,7 @@ respuesta_dm:
     entrenador-de-linea-de-putt: "Ves al instante si la bola sale por la línea: si toca un tope, salió torcida."
     puertas-de-putt-x3: "Pasás la bola por tres puertas de distinto ancho y achicás el error de a poco."
     conos-de-distancia-para-putt-x5: "Los ponés a 1, 2, 3, 4 y 5 metros y hacés la escalera de putts."
+    pelota-de-golf-articulada: "Un muñequito: una pelota de golf con brazos y piernas que se mueven."
     rampa-de-velocidad-para-putt: "Entrenás la fuerza justa: la bola tiene que quedar en la punta de la rampa."
     hoyo-de-putt-con-aro: "Un hoyo para la alfombra, así practicás con un objetivo real."
     rampa-de-putt-con-retorno: "Te devuelve la bola sola, sin levantarte a buscarla."

@@ -443,7 +443,8 @@ def limpiar(texto, cat, conf, prod=None, dicho=""):
     resto, sabe = [], []
     for frase in re.split(r"(?<=[.?!\n])\s+|\n+|(?<=[a-zA-Z)])[.?!]+(?=\S)", texto or ""):
         t = simple(frase).strip(" .,;:!?¿¡")
-        hay = [s for s in conf.get("saber") or [] if re.search(rf"\b({s['palabras']})", t) and not (s.get("sin_producto") and prod)]
+        hay = [s for s in conf.get("saber") or [] if re.search(rf"\b({s['palabras']})", t) and not (s.get("sin_producto") and prod or s.get("con_producto") and not prod)
+                and not (s.get("salvo") and re.search(rf"\b({s['salvo']})", t))]
         if not hay or POSTVENTA.search(t) and not any(s.get("pregunta_de_postventa") for s in hay):
             resto.append(frase)
             continue

@@ -65,7 +65,7 @@ for textos, espera in (
         (("ya transferí",), ("pase", "reclamo")), (("hacen con mi logo?",), ("duda", "especial")), (("quiero 30 llaveros",), ("duda", "especial")),
         (("quiero 3 llaveros",), ("pase", "cerrar")), (("quiero saber el precio del trofeo",), ("charla", "")),
         (("puedo hablar con una persona?",), ("duda", "persona")), (("el soporte de celular sirve para un iphone 15 pro max?",), ("duda", "duda")),
-        (("alquilan carros?",), ("duda", "duda")), (("hacen envíos a Mendoza?",), ("charla", "")), (("hacen envíos a Uruguay?",), ("duda", "duda")),
+        (("alquilan carros?",), ("duda", "duda")), (("hacen envíos a Mendoza?",), ("charla", "")), (("hacen envíos a Uruguay?",), ("charla", "")),
         (("necesito el trofeo para el sábado",), ("duda", "duda")), (("cuánto sale el trofeo?", "me lo dejás a 30000?"), ("duda", "duda")),
         (("el trofeo", "cómo pago?"), ("pase", "cerrar")), (("cómo se paga?",), ("charla", "")), (("el trofeo", "no me interesa"), ("charla", "")),
         (("quiero el trofeo", "hola?"), ("pase", "cerrar")), (("pasame el alias",), ("charla", "")), (("hola", "1425"), ("charla", ""))):
@@ -143,7 +143,12 @@ for q, dice in (("quienes son?", "Somos GolfCraft3D"), ("de donde son?", "Argent
     for antes in ((), ("el llavero",)):
         y = charlar(*antes, q)[-1]
         assert y.tipo == ("pase" if q.startswith("como hago") and antes else "charla") and (dice in y.texto or y.tipo == "pase"), (antes, q, y)
-for q in ("hacen factura?", "hace cuanto que estan?", "aguanta un golpe del driver?", "venden a uruguay?"):   # lo que no sabe, al dueño, y sigue
+for q, dice in (("hacen factura?", "no hacemos factura"), ("hace cuanto que estan?", "mediados de 2026"), ("venden a uruguay?", "solo dentro de Argentina"), ("hacen envios al exterior?", "solo dentro de Argentina"),
+                ("tienen algo para chicos?", "Pelota de golf articulada"), ("sirve para nenes?", "para chicos"), ("envian a todo el pais?", "Sí, enviamos")):   # respuestas del dueño del 31/12
+    y = charlar(q)[-1]
+    assert y.tipo == "charla" and dice in y.texto and "PLA" not in y.texto, (q, y)
+assert "también para chicos" in charlar("el trofeo", "es para chicos?")[-1].texto and charlar("es para un bebe de 1 año?")[-1].motivo == "duda"
+for q in ("aguanta un golpe del driver?", "es apto lavavajillas?"):   # lo que no sabe, al dueño, y sigue
     assert charlar(q)[-1].motivo == "duda" and "?" in charlar(q)[-1].texto, q
 for q in ("me pueden hacer el escudo de mi club?", "hacen al por mayor?", "necesito 50 para un torneo"):       # avisa y sigue la charla
     y = charlar(q, "cuanto sale el trofeo?")
