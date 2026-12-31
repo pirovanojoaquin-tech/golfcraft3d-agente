@@ -1,9 +1,9 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-31 10:17",
+   "actualizado": "2026-12-31 15:53",
    "hoy": "2026-12-31",
-   "commit": "a40e1c0",
+   "commit": "f93ba34",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
@@ -167,9 +167,7 @@
      "nombre": "Portalatas pelota de golf con asa de tee",
      "estado": "publicado",
      "mascota": null
-    }
-   ],
-   "proximos": [
+    },
     {
      "id": "2026-12-31-post",
      "fecha": "2026-12-31",
@@ -177,9 +175,11 @@
      "tipo": "CAROUSEL",
      "producto": "portabebidas-pelota-con-asa",
      "nombre": "Portalatas pelota de golf con asa de tee",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
-    },
+    }
+   ],
+   "proximos": [
     {
      "id": "2026-12-31-historia-2",
      "fecha": "2026-12-31",
@@ -563,6 +563,16 @@
    ],
    "novedades": [
     {
+     "fecha": "2026-12-31 12:47",
+     "tipo": "producto",
+     "texto": "Publicado en Mercado Libre: Portalatas pelota de golf con asa de tee x1 a $93.300 (te quedan ~$62.111) · ver aviso"
+    },
+    {
+     "fecha": "2026-12-31 12:44",
+     "tipo": "producto",
+     "texto": "Estreno en Instagram y en la web: Portalatas pelota de golf con asa de tee (Mercado Libre se publica solo enseguida)"
+    },
+    {
      "fecha": "2026-12-30 19:46",
      "tipo": "ml",
      "texto": "Pack de entrada en ML: Llavero de Carpi x5 a $15.000 · ver aviso"
@@ -701,16 +711,6 @@
      "fecha": "2026-12-28 12:48",
      "tipo": "producto",
      "texto": "Publicado en Mercado Libre: Lapicero bolsa de golf clásica x1 a $41.600 (te quedan ~$24.242) · ver aviso"
-    },
-    {
-     "fecha": "2026-12-28 12:45",
-     "tipo": "producto",
-     "texto": "Estreno en Instagram y en la web: Lapicero bolsa de golf clásica (Mercado Libre se publica solo enseguida)"
-    },
-    {
-     "fecha": "2026-12-28 08:58",
-     "tipo": "reporte",
-     "texto": "Mercado Libre, últimos 7 días: 59 visitas, 6 preguntas, 2 vendidos en total. Más vistos: Marcador de línea para pelota x3 (7), Hoyo de putt con rampa y flecha x1 (6), Hoyo de putt con aro para alfombra x1 (3)"
     }
    ],
    "fallas": [
@@ -775,39 +775,6 @@
     "url": "/_blob/5089aa285854689f477544563fc9c1c6"
    },
    "proximos": [
-    {
-     "id": "2026-12-31-post",
-     "fecha": "2026-12-31",
-     "hora": "12:30",
-     "tipo": "CAROUSEL",
-     "producto": "portabebidas-pelota-con-asa",
-     "nombre": "Portalatas pelota de golf con asa de tee",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-31/post-1.jpg",
-       "url": "/_blob/220ec0eb380d502d1364121f0fa86bfc"
-      },
-      {
-       "ruta": "contenido/media/2026-12-31/post-2.jpg",
-       "url": "/_blob/d2cbf718b0f0152c16922e01b38db123"
-      },
-      {
-       "ruta": "contenido/media/2026-12-31/post-3.jpg",
-       "url": "/_blob/6372c841a5b477af91e4897128f60712"
-      },
-      {
-       "ruta": "contenido/media/2026-12-31/post-4.jpg",
-       "url": "/_blob/e0cebbea14dee025a69130dbd79db58c"
-      },
-      {
-       "ruta": "contenido/media/2026-12-31/post-5.jpg",
-       "url": "/_blob/72e053bd4fed0d9edabfb72dabf493ce"
-      }
-     ],
-     "caption": "Último drive del año: levantar la lata por el tee 🥂\nPortalatas con forma de pelota de golf gigante y un tee como asa. Entra una lata estándar de 354 ml y la agarrás sin calentarla con la mano.\nGracias por este 2026. ¡Feliz año! Para pedirlo, escribinos por DM.\nDiseño original de jgentry, con permiso.\n#findeaño #19hoyo #regalogolf #portalatas\n#golf #golfargentina #impresion3d #golfcraft3d"
-    },
     {
      "id": "2026-12-31-historia-2",
      "fecha": "2026-12-31",
@@ -2593,7 +2560,7 @@
      "productos": 1
     }
    ],
-   "ml_publicados": 69
+   "ml_publicados": 70
   },
   "precios": {
    "produccion": {
@@ -3384,7 +3351,12 @@
      "gramos": 270.9,
      "tiempo": "10 h 26 min",
      "origen": "tercero_con_permiso",
-     "ml": null
+     "ml": {
+      "pack": 1,
+      "precio": 93300,
+      "entrada": null,
+      "pack_entrada": null
+     }
     },
     {
      "slug": "portalapices-pelota-con-agujeros",
@@ -4080,11 +4052,6 @@
   "contenido/grilla/2027-02-13.jpg",
   "contenido/media/destacadas/navidad.jpg",
   "contenido/media/destacadas/regalos.jpg",
-  "contenido/media/2026-12-31/post-1.jpg",
-  "contenido/media/2026-12-31/post-2.jpg",
-  "contenido/media/2026-12-31/post-3.jpg",
-  "contenido/media/2026-12-31/post-4.jpg",
-  "contenido/media/2026-12-31/post-5.jpg",
   "contenido/media/2026-12-31/historia-2.jpg",
   "contenido/media/2026-12-31/reel.mp4",
   "contenido/media/2026-12-31/historia-3.jpg",
