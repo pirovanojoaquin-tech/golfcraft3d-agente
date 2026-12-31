@@ -31,7 +31,7 @@ from .instagram import ErrorInstagram, Instagram
 
 ESTADO = RAIZ / "contenido" / "mensajes.json"
 RECORDATORIOS_H = (12, 48)
-PASADA = ("Te sigue una persona del equipo por acá", "pasé al equipo", "pasé tu pregunta")   # frases de agente/vendedor.py: le toca al dueño
+PASADA = ("Te sigue una persona del equipo por acá", "pasé al equipo", "pasé tu pregunta", "pasé tu mensaje")   # frases de agente/vendedor.py: le toca al dueño
 MARCA = yaml.safe_load((RAIZ / "config.yaml").read_text(encoding="utf-8"))["marca"]["nombre"]
 
 

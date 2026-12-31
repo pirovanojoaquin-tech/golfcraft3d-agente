@@ -37,7 +37,8 @@ productos venden vende vender hacer envio envios enviar envian mandan mandas col
 decime dime contame publicacion publicaron publicado foto fotos video reel historia instagram pagina web link catalogo lista usted ustedes
 hey holis holaa buenass che amigo amigos linda lindo juego juega jugar golfista cosa cosas entonces igual ahora hoy ok pasarias aprox
 mandame mostrame opciones opcion alguno algunos tipo tenian vendes mirando estaba queres quieren sea seria cada unidad unidades sos llevo llevar llevando
-hablar persona alguien mano nada otra otro otros otras capo genio maestro jefe crack vieron visto""".split())
+hablar persona alguien mano nada otra otro otros otras tan capo genio maestro jefe crack vieron visto""".split())
+INFO = re.compile(r"\b(info|informacion|fotos?|imagen(es)?)\b")
 LUGARES = set("""buenos aires cordoba mendoza santa rosario salta jujuy tucuman neuquen rio negro chubut san juan luis chaco corrientes misiones
 formosa entre rios pampa catamarca rioja santiago estero tierra fuego ushuaia bariloche plata mar caba capital federal gba bahia blanca
 argentina pais interior provincia zona norte sur oeste parana posadas resistencia pilar tigre nordelta moron quilmes escobar tandil""".split())
@@ -85,7 +86,7 @@ TEMAS = (   # orden de las respuestas; al dueño solo le llega lo que no cae en 
     ("uso", re.compile(r"\b(como se usa|como funciona|para que (es|sirve)|que es)\b")),
     ("robot", re.compile(r"\b(robot|bot|sos una persona|sos real|inteligencia artificial|automatico)\b")),
     ("colores", re.compile(r"\b(color|colores)\b")),
-    ("catalogo", re.compile(r"\b(catalogo|que (tienen|venden|hacen|productos|mas)|pagina|web|link|lista de precios|info|informacion)\b")),
+    ("catalogo", re.compile(r"\b(catalogo|que (tienen|venden|hacen|productos|mas)|pagina|web|link|lista de precios|info|informacion|fotos?|imagen(es)?)\b")),
 )
 TEXTOS = {
     "palos": "Palos no hacemos: lo nuestro son accesorios de golf impresos en 3D.",
@@ -122,9 +123,14 @@ class Decision:
     datos: dict = field(default_factory=dict)   # producto, color, cantidad, cp
 
 
+ABREVIADAS = {"q": "que", "k": "que", "ke": "que", "xq": "porque", "pq": "porque", "tmb": "tambien", "tb": "tambien", "cto": "cuanto", "cdo": "cuando",
+              "cuant": "cuanto", "dnd": "donde", "msj": "mensaje", "grax": "gracias", "gcias": "gracias", "cel": "celular", "x favor": "por favor"}
+
+
 def simple(t):
     t = unicodedata.normalize("NFKD", t or "")
-    return re.sub(r"\s+", " ", "".join(c for c in t if not unicodedata.combining(c)).lower()).strip()
+    t = re.sub(r"\s+", " ", "".join(c for c in t if not unicodedata.combining(c)).lower()).strip()
+    return re.sub(rf"\b({'|'.join(ABREVIADAS)})\b", lambda m: ABREVIADAS[m[1]], t)   # como se escribe en el chat
 
 
 def raiz(p):
@@ -161,7 +167,7 @@ def catalogo(conf, precios=None):
                      "otras": set(palabras(" ".join((conf.get("otros_nombres") or {}).get(slug, [])))),
                      "que_es": (p.get("incluye") or ficha.get("que_es") or "").strip(),
                      "uso": str(ficha.get("para_que_sirve") or "").strip(),
-                     "cerrado": bool(i.get("colores_cerrados")), "colores": [str(c) for c in i.get("colores") or []],
+                     "cerrado": bool(i.get("colores_cerrados")), "eleccion": str(i.get("personalizable") or "").strip(" ."), "colores": [str(c) for c in i.get("colores") or []],
                      "medidas": "" if juego or not isinstance(m, dict) or not all(m.get(k) for k in ("largo", "ancho", "alto"))
                      else " × ".join(str(round(m[k])) for k in ("largo", "ancho", "alto")) + " mm", "categoria": i.get("categoria")}
     return out
@@ -230,6 +236,8 @@ def leer(charla, cat, conf, colores):
             continue
         t = simple(texto)
         hallados = productos_de(texto, cat, conf)
+        if len(lista) > 1 and "gastar menos" not in pregunto and d.get("producto") not in hallados:
+            d.pop("producto", None)   # le mostró otros: hasta que elija, no se sabe cuál quiere
         uno = elegido(t, lista) if len(lista) > 1 else None
         if uno in cat:
             d["producto"] = uno
@@ -274,12 +282,22 @@ def linea_regalo(slug, cat, regalo):
     return f"🎁 Desde {pesos(piso)} en productos va un llavero de Carpi de regalo, hasta el {regalo['hasta']}. Te faltan {pesos(falta)}{suma}."
 
 
+def linea_colores(slug, cat, colores):
+    """En qué colores se hace, según la ficha y los colores de PLA que hay (config.yaml > colores)."""
+    hay = f"{', '.join(colores[:-1])} y {colores[-1]}"
+    if not slug:
+        return f"🎨 Trabajamos con {len(colores)} colores: {hay}."
+    p = cat[slug]
+    if p["cerrado"] and "10 colores" not in p["eleccion"]:   # viene como viene: lo que dice la ficha
+        return f"🎨 {p['eleccion']}." + (f" En la página lo ves en {' y en '.join(p['colores'])}." if len(p["colores"]) > 1 else "")
+    que = re.sub(r" \(\d+ colores de PLA\)", "", p["eleccion"])
+    return f"🎨 {que}: {hay}." if que.endswith("a elección") else f"🎨 {que}. Los colores que hay: {hay}."
+
+
 def paso(d, cat):
     """La próxima pregunta: una sola, la que acerca a la persona a su pedido."""
     p = cat[d["producto"]]
     if not d.get("color") and len(p["colores"]) > 1:
-        if p["cerrado"]:
-            return f"Viene en {', '.join(p['colores'][:-1])} y {p['colores'][-1]}. ¿Cuál te gusta?"
         return "¿En qué color te lo imaginás? En la página podés ver cómo queda en cada uno."
     if d.get("cantidad"):
         return "¿Me pasás tu código postal? Así te confirman el total con el envío."
@@ -305,6 +323,16 @@ def sobra(t, cat, conf, slugs, colores=()):
 
 
 def decidir(charla, cat, conf, regalo=None, colores=()):
+    """La respuesta, con una última red: nunca manda dos veces seguidas lo mismo (31/12/2026, lo marcó el dueño)."""
+    dec = _decidir(charla, cat, conf, regalo, colores)
+    dichos = [t for n, t in charla if n]
+    limpio = lambda x: x.replace(SALUDO, "").replace(FIRMA, "").strip()
+    if dec.texto and dec.tipo == "charla" and dichos and limpio(dec.texto) == limpio(dichos[-1]) and NUMERO not in dec.texto:
+        return Decision("duda", "duda", armar(["Perdón, creo que no te entendí bien. Ya le pasé tu mensaje al equipo y te contestan por acá."], "", dichos), dec.datos)
+    return dec
+
+
+def _decidir(charla, cat, conf, regalo=None, colores=()):
     ultimo = max((i for i, (n, _) in enumerate(charla) if n), default=-1)
     sin = [t for _, t in charla[ultimo + 1:]]
     dichos = [t for n, t in charla if n]
@@ -371,11 +399,15 @@ def decidir(charla, cat, conf, regalo=None, colores=()):
     if "uso" in temas and (not prod or not cat[prod]["uso"]):
         duda = duda or bool(prod)
 
-    partes = [TEXTOS[k] for k in temas if k in TEXTOS and not (k == "catalogo" and (hallados or prod or clave))]
+    partes = [TEXTOS[k] for k in temas if k in TEXTOS and not (k == "catalogo" and (hallados or clave or prod and INFO.search(t)))]
+    if prod and not hallados and "catalogo" in temas and INFO.search(t):
+        partes.append(linea(prod, cat))   # "me pasás más info?" de lo que está mirando
     if prod and "medidas" in temas and cat[prod]["medidas"]:
         partes.append(f"{cat[prod]['nombre']} mide {cat[prod]['medidas']} (largo, ancho y alto).")
     if prod and "uso" in temas and cat[prod]["uso"]:
         partes.append(cat[prod]["uso"])
+    if "colores" in temas and not (d.get("color") and d.get("color") != antes.get("color")):
+        partes.append(linea_colores(prod or (hallados[0] if len(hallados) == 1 else None), cat, list(colores)))
 
     compra = bool(COMPRA.search(t)) or ("pago" in temas and prod) or (d.get("cp") and d.get("cp") != antes.get("cp"))
     if compra and prod and (len(hallados) < 2 or prod in hallados):
@@ -425,10 +457,12 @@ def decidir(charla, cat, conf, regalo=None, colores=()):
         if pide_precio:
             partes.insert(0, linea(prod, cat))
         pregunta = "¿Me pasás tu código postal?" if "envio" in temas else paso(d, cat)
+    elif temas and not duda and eligiendo:
+        pregunta = NUMERO
     elif temas and not duda:
         if "cantidad" in temas and regalo:
             partes.append(f"🎁 Y desde {pesos(regalo['niveles'][0][0])} en productos va un llavero de Carpi de regalo, hasta el {regalo['hasta']}.")
-        pregunta = "¿Qué producto te gustó? Dejame también tu código postal." if "envio" in temas else QUE_BUSCAS
+        pregunta = "¿Qué producto te gustó? Dejame también tu código postal." if "envio" in temas else CUAL if "uso" in temas else QUE_BUSCAS
     elif pide_precio or eligiendo or (d.get("color") and d.get("color") != antes.get("color")):
         pregunta = NUMERO if eligiendo else CUAL
     elif d.get("cp") and d.get("cp") != antes.get("cp"):
@@ -437,6 +471,9 @@ def decidir(charla, cat, conf, regalo=None, colores=()):
     elif not duda:
         partes.append(BIENVENIDA if not any(BIENVENIDA in x for x in dichos) else TEXTOS["catalogo"])
         pregunta = QUE_BUSCAS
+
+    if any(x.startswith("🎨") for x in partes) and not eligiendo and len(hallados) < 2 and not clave:
+        pregunta = "¿Para qué producto sería?" if not prod else pregunta if d.get("color") or len(cat[prod]["colores"]) < 2 else "¿Cuál te gusta?"
 
     if duda:
         partes.append(DUDA if not any(DUDA in x for x in dichos) else "Eso también se lo pasé al equipo para que te lo confirme.")
