@@ -609,9 +609,11 @@ def titulo(info, n):
 # (MLA1358) la validación acepta Mercado Envíos, pero ML lo publica sin envío.
 ENVIO_ML = ("Envío por correo con Mercado Envíos: poné tu código postal en el aviso y te muestra el costo y la fecha "
             "estimada de llegada.")
-ENVIO_COORDINADO = ("Envío por correo, a cargo del comprador: después de la compra te pasamos el costo por mensaje, según tu "
-                    "código postal. No hay retiro en persona.")
-ENVIO_VIEJO = ("Envío a convenir: después de la compra coordinamos por mensaje el envío (correo o moto) o el retiro en persona.",
+ENVIO_COORDINADO = ("Envío por correo, a cargo del comprador. ¿Querés saber el costo antes de comprar? Preguntanos con tu código "
+                    "postal y te lo pasamos. No hay retiro en persona.")   # aprobado por el dueño el 29/12/2026
+ENVIO_VIEJO = ("Envío por correo, a cargo del comprador: después de la compra te pasamos el costo por mensaje, según tu "
+               "código postal. No hay retiro en persona.",
+               "Envío a convenir: después de la compra coordinamos por mensaje el envío (correo o moto) o el retiro en persona.",
                "Envío a convenir: después de la compra coordinamos por mensaje el envío por correo.")
 
 
@@ -647,11 +649,14 @@ def sacar_retiro(slug):
 
 
 def explicar_envio(slugs, simular=False):
-    """Suma o corrige el renglón de envío en el texto de avisos ya publicados (con OK del dueño). Solo cambia la descripción."""
+    """Suma o corrige el renglón de envío en el texto de avisos ya publicados (con OK del dueño). Solo cambia la descripción.
+    `sin_me`: todos los que no tienen Mercado Envíos; con `sin:carpeta` se saltea ese producto."""
     for slug, etiqueta, item_id, n in avisos_publicados(cargar()):
-        if slug not in slugs and slugs != ["todos"]:
+        if f"sin:{slug}" in slugs or slug not in slugs and slugs[:1] not in (["todos"], ["sin_me"]):
             continue
         it = api("GET", f"/items/{item_id}")
+        if slugs[:1] == ["sin_me"] and (it.get("shipping") or {}).get("mode") == "me2":
+            continue
         if it.get("status") != "active":
             print(f"TEXTO {slug} {etiqueta}: está {it.get('status')}, no se toca")
             continue
