@@ -64,6 +64,6 @@ jobs:
           if [ "$ACCION_IN" = "probar-comentarios" ]; then python -m agente.comentarios probar --subir; exit 0; fi
           fallo=0
           python -m agente.comentarios responder --subir || fallo=1   # comentarios con GOLF: el catálogo por privado
+          python -m agente.ausencia responder --subir || fallo=1     # atiende a quien escribe por primera vez (config.yaml > respuesta_dm)
           python -m agente.mensajes revisar --subir || fallo=1
-          python -m agente.ausencia responder --subir || fallo=1     # contesta si el dueño no está (config.yaml > respuesta_dm)
           exit $fallo

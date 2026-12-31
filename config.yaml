@@ -32,12 +32,12 @@ respuesta_comentarios:
     - "¡Gracias! Ya tenés el catálogo en tus mensajes 📩"
   publico_sin_privado: "¡Gracias! El catálogo completo está en el link de la bio ⛳"
 
-# Contesta los mensajes de Instagram cuando el dueño no está (agente/ausencia.py, 29/12/2026). Apagada hasta que él la pruebe.
+# Atiende en Instagram a quien escribe por primera vez y le pasa la venta al dueño para cerrarla (agente/ausencia.py y vendedor.py).
 respuesta_dm:
-  activo: false
-  espera_min: 30               # de día espera esto por si contesta el dueño
+  activo: true
+  espera_min: 30               # de día espera esto antes de la primera respuesta, por si la toma el dueño
   noche: [22, 8]               # de 22 a 8 (Argentina) contesta enseguida
-  palabra_prueba: carpiprueba  # accion=probar-ausencia contesta solo a mensajes con esta palabra
+  palabra_prueba: carpiprueba  # quien la escribe cuenta como charla nueva desde ese mensaje (para probar desde otra cuenta)
   otros_nombres:               # cómo le dice la gente a cada producto, además de su nombre
     escultura-de-golfista: [jugador, muñeco, estatua, estatuilla, figura, golfista, escultura]
     trofeo-de-golf: [trofeo, copa, premio]
@@ -50,6 +50,40 @@ respuesta_dm:
     porta-guante-de-golf: [guante, portaguante]
     posavasos-de-golf-x4: [posavaso]
     llavero-de-carpi: [carpincho, capibara]
+  recomendar:                  # qué ofrece según lo que busca la persona (se mira en este orden; `palabras` es una expresión sin tildes)
+    putt:
+      palabras: "putt|patear|embocar"
+      frase: "Para practicar el putt, tenés estos, de menor a mayor precio:"
+      productos: [puertas-de-putt-x3, hoyo-de-putt-con-aro, rampa-de-putt-con-retorno]
+    swing:
+      palabras: "swing|slice|driver|grip|agarre"
+      frase: "Para trabajar el swing, tenés estos:"
+      productos: [guia-de-agarre-para-el-palo, soporte-de-plano-de-swing, pelota-de-conexion-para-el-swing]
+    corto:
+      palabras: "chip|approach|juego corto|jardin"
+      frase: "Para practicar el juego corto en el jardín, tenés estos:"
+      productos: [bandera-de-golf-para-el-jardin, hoyo-de-practica-con-bandera]
+    torneo:
+      palabras: "torneo|premio|ganador"
+      frase: "Para un torneo, tenés estos:"
+      productos: [carteles-de-torneo-x2, trofeo-de-golf]
+    regalo:
+      palabras: "regal|cumple|navidad|amigo invisible|mi (papa|viejo|marido|novio|esposo|hijo|hermano|suegro|jefe|mama|mujer|novia)|dia del padre"
+      frase: "Para regalarle a alguien que juega, mirá estos:"
+      productos: [escultura-de-golfista, soporte-de-celular-caddie, posavasos-de-golf-x4]
+    cancha:
+      palabras: "bolsa|cancha|carro|jugar"
+      frase: "Para llevar a la cancha, tenés estos:"
+      productos: [arreglapiques-con-marcador, contador-de-golpes-de-bolsillo, portapelotas-para-carro]
+    escritorio:
+      palabras: "escritorio|oficina|decor|adorno"
+      frase: "Para el escritorio o la casa, mirá estos:"
+      productos: [lapicero-bolsa-de-golf-clasica, escultura-de-golfista, maceta-pelota-de-golf]
+    practicar:
+      palabras: "practic|entren|mejorar|aprend"
+      frase: "¡Buenísimo! Estos son para cosas distintas:"
+      productos: [hoyo-de-putt-con-aro, soporte-de-plano-de-swing, hoyo-de-practica-con-bandera]
+      pregunta: "¿Qué querés mejorar primero: el putt, el swing o el juego corto?"
 
 # Paletas de temporada (17/12/2026, pedido del dueño): el diseño de cada post toma la de su fecha.
 # El logo y el nombre de la marca no cambian. `combos`: [fondo, texto, acento] con nombres de `colores`

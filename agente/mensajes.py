@@ -31,6 +31,7 @@ from .instagram import ErrorInstagram, Instagram
 
 ESTADO = RAIZ / "contenido" / "mensajes.json"
 RECORDATORIOS_H = (12, 48)
+PASADA = ("Te sigue una persona del equipo por acá", "pasé al equipo", "pasé tu pregunta")   # frases de agente/vendedor.py: le toca al dueño
 MARCA = yaml.safe_load((RAIZ / "config.yaml").read_text(encoding="utf-8"))["marca"]["nombre"]
 
 
@@ -73,7 +74,8 @@ def subir(mensaje):
 
 def es_automatico(texto):
     """Lo mandó el agente (respuesta en ausencia o el catálogo por comentar GOLF), no el dueño."""
-    return "asistente automático de GolfCraft3D" in (texto or "") or (texto or "").startswith("¡Hola! Soy Carpi 👋 Acá tenés el catálogo")
+    t = (texto or "").strip()
+    return "asistente automático de GolfCraft3D" in t or t.endswith("— Carpi 🤖") or t.startswith("¡Hola! Soy Carpi 👋 Acá tenés el catálogo")
 
 
 def conversaciones(ig):
@@ -116,10 +118,14 @@ def revisar(simular=False):
 
     for c in convs:
         # lo que contestó el agente no cuenta: si la persona sigue esperando al dueño, el recordatorio sale igual
-        msgs = [m for m in sorted(c.get("messages", {}).get("data", []), key=lambda m: m["created_time"])
-                if not es_automatico(m.get("message"))]
+        todos = sorted(c.get("messages", {}).get("data", []), key=lambda m: m["created_time"])
+        msgs = [m for m in todos if not es_automatico(m.get("message"))]
         if not msgs:
             continue
+        # lo que ya contestó el agente se lo avisó él mismo (agente/ausencia.py): no se repite acá
+        atendido = max((m["created_time"] for m in todos if es_automatico(m.get("message"))), default="")
+        # el agente contestó y espera a la persona; si se la pasó al dueño (o le quedó una duda), el recordatorio corre
+        espera_a_la_persona = todos[-1] not in msgs and not any(x in todos[-1]["message"] for x in PASADA)
         de_cliente = [m for m in msgs if not ({str(m.get("from", {}).get("id")),
                                                 m.get("from", {}).get("username")} & mio)]
         usuario = next((m["from"].get("username") for m in de_cliente if m.get("from")), "alguien")
@@ -127,7 +133,7 @@ def revisar(simular=False):
         tope = max(tope, fecha(ultimo["created_time"]))
 
         # 1) mensajes nuevos desde la última revisión
-        nuevos = [m for m in de_cliente if fecha(m["created_time"]) > desde]
+        nuevos = [m for m in de_cliente if fecha(m["created_time"]) > desde and m["created_time"] > atendido]
         if nuevos and not primera:
             textos = "\n".join(f"• {html.escape(m.get('message') or '(foto, audio o sticker)')}" for m in nuevos)
             avisos.append(f"🟣 <b>MENSAJE DE IG</b> de <b>@{html.escape(usuario)}</b>:\n"
@@ -135,7 +141,7 @@ def revisar(simular=False):
 
         # 2) conversación sin respuesta (el último mensaje es del cliente)
         k = codigo(c["id"])
-        if ultimo in de_cliente:
+        if ultimo in de_cliente and not espera_a_la_persona:
             horas = (ahora() - fecha(ultimo["created_time"])).total_seconds() / 3600
             ya = estado["recordados"].get(k, {})
             if ya.get("mensaje") != ultimo["created_time"]:
