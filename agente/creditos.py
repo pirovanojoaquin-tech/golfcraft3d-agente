@@ -102,7 +102,7 @@ def estado(hoy=None, d=None):
     return {"ciclo": f"{ini:%d/%m} al {fin - timedelta(days=1):%d/%m}", "renueva": f"{fin:%d/%m}", "gastado_mes": mes,
             "disponible_mes": disp_mes, "gastado_semana": semana,
             "disponible_semana": max(0, min(tope_sem - semana, disp_mes)),
-            "proyeccion_mes": round(mes / transcurridos * dias), "restante_pct": disp_mes / tope_mes,
+            "proyeccion_mes": round(mes / transcurridos * dias), "dias_ciclo": transcurridos, "restante_pct": disp_mes / tope_mes,
             "reels_con_voz": len(con_voz), "reels_registrados": len(todos),
             "plan_restante": (el.get("limite", PLAN) - int(el["usados"])) if el.get("usados") is not None else None}
 
@@ -164,7 +164,7 @@ def texto_resumen(hoy=None):
          f"{TOPE_MES:,} · disponibles {e['disponible_mes']:,} (esta semana {e['disponible_semana']:,} de "
          f"{TOPE_SEMANA:,}) · proyección del mes {e['proyeccion_mes']:,} · reels de Carpi con voz "
          f"{e['reels_con_voz']} de {e['reels_registrados']}. Reserva intocable: {RESERVA:,}.")
-    if e["proyeccion_mes"] > TOPE_MES:
+    if e["proyeccion_mes"] > TOPE_MES and e["dias_ciclo"] >= 7:   # en los primeros días una tanda de voces infla la cuenta
         t += " ⚠️ A este ritmo se pasa del tope: los próximos reels opcionales salen sin voz."
     return t.replace(",", ".")
 
