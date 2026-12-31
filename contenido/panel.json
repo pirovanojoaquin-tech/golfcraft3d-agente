@@ -1,9 +1,9 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-31 08:16",
+   "actualizado": "2026-12-31 10:17",
    "hoy": "2026-12-31",
-   "commit": "65bf746",
+   "commit": "a40e1c0",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
@@ -157,9 +157,7 @@
      "nombre": "Cuenco green para pelotas y llaves",
      "estado": "publicado",
      "mascota": null
-    }
-   ],
-   "proximos": [
+    },
     {
      "id": "2026-12-31-historia-1",
      "fecha": "2026-12-31",
@@ -167,9 +165,11 @@
      "tipo": "STORY",
      "producto": "portabebidas-pelota-con-asa",
      "nombre": "Portalatas pelota de golf con asa de tee",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
-    },
+    }
+   ],
+   "proximos": [
     {
      "id": "2026-12-31-post",
      "fecha": "2026-12-31",
@@ -775,23 +775,6 @@
     "url": "/_blob/5089aa285854689f477544563fc9c1c6"
    },
    "proximos": [
-    {
-     "id": "2026-12-31-historia-1",
-     "fecha": "2026-12-31",
-     "hora": "10:00",
-     "tipo": "STORY",
-     "producto": "portabebidas-pelota-con-asa",
-     "nombre": "Portalatas pelota de golf con asa de tee",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-31/historia-1.jpg",
-       "url": "/_blob/f5f0904d895f47ce09d8e1892334a809"
-      }
-     ],
-     "caption": ""
-    },
     {
      "id": "2026-12-31-post",
      "fecha": "2026-12-31",
@@ -1718,6 +1701,23 @@
       }
      ],
      "caption": "¿Qué hay en el fondo de tu bolsa cuando buscás un tee? 🍌\n\nSeis tees en fila, colgados de la bolsa. Sacás uno y salís.\n\nPedilo en tu color por mensaje 📩\nDiseño de un autor independiente, con su permiso.\n#tees #bolsadegolf #accesoriosdegolf #carpincho\n#golf #golfargentina #impresion3d #golfcraft3d"
+    },
+    {
+     "id": "2027-02-05-reel",
+     "fecha": "2027-02-05",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": "soporte-para-guante-con-forma-de-mano",
+     "nombre": "Soporte para guante con forma de mano",
+     "estado": "pendiente",
+     "mascota": "carpi",
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-02-05/reel.mp4",
+       "url": "/_blob/7af67e79225f0f9a05742615ebe9c79c"
+      }
+     ],
+     "caption": "¿Cómo sale tu guante de la bolsa? 🥟\n\nEsta mano va adentro del guante: queda abierto, sin arrugas, y se seca colgado de la bolsa.\n\nPedilo en tu color por mensaje 📩\nDiseño de un autor independiente, con su permiso.\n#guantedegolf #bolsadegolf #accesoriosdegolf #carpincho\n#golf #golfargentina #impresion3d #golfcraft3d"
     },
     {
      "id": "2027-02-08-reel",
@@ -3887,26 +3887,33 @@
   "creditos": {
    "ciclo": "30/12 al 29/01",
    "renueva": "30/01",
-   "gastado_mes": 2401,
-   "disponible_mes": 22599,
-   "gastado_semana": 2401,
-   "disponible_semana": 3599,
-   "proyeccion_mes": 37216,
+   "gastado_mes": 2511,
+   "disponible_mes": 22489,
+   "gastado_semana": 2511,
+   "disponible_semana": 3489,
+   "proyeccion_mes": 38920,
    "dias_ciclo": 2,
-   "restante_pct": 0.90396,
-   "reels_con_voz": 13,
-   "reels_registrados": 13,
-   "plan_restante": 27680,
+   "restante_pct": 0.89956,
+   "reels_con_voz": 14,
+   "reels_registrados": 14,
+   "plan_restante": 27570,
    "plan_mensual": 30000,
    "tope_mes": 25000,
    "tope_semana": 6000,
    "reserva": 5000,
    "elevenlabs": {
-    "fecha": "2026-12-31 03:35",
-    "usados": 2401,
+    "fecha": "2026-12-31 12:28",
+    "usados": 2511,
     "limite": 30081
    },
    "movimientos": [
+    {
+     "fecha": "2026-12-31 12:28",
+     "concepto": "Voz de Carpi: reel 2027-02-05",
+     "creditos": 110,
+     "reel": "2027-02-05",
+     "voz": true
+    },
     {
      "fecha": "2026-12-31 03:28",
      "concepto": "Voz de quien pregunta: reel Club 4",
@@ -4003,13 +4010,6 @@
      "creditos": 138,
      "reel": "2027-01-07",
      "voz": true
-    },
-    {
-     "fecha": "2026-12-30 18:15",
-     "concepto": "Voz de Carpi: reel explica-marca",
-     "creditos": 214,
-     "reel": "explica-marca",
-     "voz": true
     }
    ]
   },
@@ -4080,7 +4080,6 @@
   "contenido/grilla/2027-02-13.jpg",
   "contenido/media/destacadas/navidad.jpg",
   "contenido/media/destacadas/regalos.jpg",
-  "contenido/media/2026-12-31/historia-1.jpg",
   "contenido/media/2026-12-31/post-1.jpg",
   "contenido/media/2026-12-31/post-2.jpg",
   "contenido/media/2026-12-31/post-3.jpg",
@@ -4160,6 +4159,7 @@
   "contenido/media/2027-01-27/reel.mp4",
   "contenido/media/2027-01-30/reel.mp4",
   "contenido/media/2027-02-01/reel.mp4",
+  "contenido/media/2027-02-05/reel.mp4",
   "contenido/media/2027-02-08/reel.mp4",
   "contenido/media/2027-02-11/reel.mp4"
  ]
