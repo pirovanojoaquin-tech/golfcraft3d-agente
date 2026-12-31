@@ -4823,7 +4823,7 @@
     "imagenes": [
       "contenido/media/2026-12-31/historia-3.jpg"
     ],
-    "estado": "pendiente",
+    "estado": "publicado",
     "estilo": {
       "nombre": "arco·vino-nieve-dorado·rayas·sans",
       "temporada": "fiestas",
@@ -4845,7 +4845,9 @@
       "plantilla": "producto",
       "carpi": true,
       "atmosfera": "navideno"
-    }
+    },
+    "ig_media_id": "17982730260192350",
+    "publicado_en": "2026-12-31T20:43:48-03:00"
   },
   {
     "id": "2027-01-01-historia-1",
