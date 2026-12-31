@@ -100,7 +100,7 @@ charla se queda mirando unos minutos. **Encendida el 31/12/2026** (`config.yaml 
 - **No cierra ventas:** cuando la persona quiere comprar, pregunta cómo pagar o deja el código postal, le pasa la charla al dueño con todos los datos y no
   escribe más. También pasa reclamos, personalizados, 10 unidades o más y a quien pide hablar con una persona.
 - De día espera 30 min antes de la primera respuesta, por si la toma el dueño; de 22 a 8, y mientras ya atiende, contesta enseguida.
-- Nunca pasa el alias, ni promete fechas, ni calcula envíos, ni da descuentos. En el primer mensaje dice que es automático.
+- Nunca pasa el alias, ni promete fechas, ni calcula envíos, ni da otro descuento que la promo del chat. En el primer mensaje dice que es automático.
 - Simular una charla: `python -m agente.ausencia ver "hola" "algo para el putt" "el 2"`. Cambio de código: `python pruebas/probar_ausencia.py`.
 - Probar de verdad: desde otra cuenta, un mensaje con **carpiprueba** hace que esa charla cuente como nueva desde ahí.
 - Si Instagram contesta "outside of allowed window": falta la suscripción a los mensajes (`accion=suscribir-mensajes`) y un mensaje nuevo.
