@@ -50,40 +50,179 @@ respuesta_dm:
     porta-guante-de-golf: [guante, portaguante]
     posavasos-de-golf-x4: [posavaso]
     llavero-de-carpi: [carpincho, capibara]
-  recomendar:                  # qué ofrece según lo que busca la persona (se mira en este orden; `palabras` es una expresión sin tildes)
+  # El asesor (31/12/2026, pedido del dueño): primero pregunta y después recomienda. Cada `necesidad` tiene una `pregunta` con sus
+  # `opciones` (respuesta -> necesidad) o recomienda sus `productos`: el primero es el que aconseja y los demás, la alternativa.
+  # `palabras` y `opciones` son expresiones sin tildes. Los motivos salen de `porque`: solo datos de la ficha de cada producto.
+  recomendar:
     putt:
       palabras: "putt|patear|embocar"
+      pregunta: "¿Qué te pasa más con el putt: se te va para un costado, te falla la distancia, o buscás algo para practicar en casa?"
+      opciones:
+        putt_linea: "costado|linea|direccion|torcid|desvi|izquierda|derecha|punteria|apunt"
+        putt_distancia: "distancia|cort[oa]|larg[oa]|me pas[oa]\\b|velocidad|fuerza"
+        putt_casa: "casa|alfombra|living|oficina|depto|departamento"
       frase: "Para practicar el putt, tenés estos, de menor a mayor precio:"
       productos: [puertas-de-putt-x3, hoyo-de-putt-con-aro, rampa-de-putt-con-retorno]
+    putt_linea:
+      frase: "Entonces lo primero es ver si apuntás mal o si la bola sale torcida."
+      productos: [entrenador-de-linea-de-putt, puertas-de-putt-x3]
+    putt_distancia:
+      frase: "Entonces hay que entrenar la velocidad."
+      productos: [conos-de-distancia-para-putt-x5, rampa-de-velocidad-para-putt]
+    putt_casa:
+      frase: "Para practicar en casa necesitás un hoyo de verdad adonde tirar."
+      productos: [hoyo-de-putt-con-aro, rampa-de-putt-con-retorno]
     swing:
       palabras: "swing|slice|driver|grip|agarre"
+      pregunta: "¿Qué sentís que te falla en el swing: el agarre, el plano, o que se te separan los brazos?"
+      opciones:
+        swing_agarre: "agarre|grip|mano"
+        swing_plano: "plano|direccion|afuera|adentro|slice|hook"
+        swing_brazos: "brazo|conexion|separ"
       frase: "Para trabajar el swing, tenés estos:"
       productos: [guia-de-agarre-para-el-palo, soporte-de-plano-de-swing, pelota-de-conexion-para-el-swing]
+    swing_agarre:
+      frase: "Buen punto para empezar: el agarre."
+      productos: [guia-de-agarre-para-el-palo]
+    swing_plano:
+      frase: "Para el plano sirve tener una referencia fija mientras practicás."
+      productos: [soporte-de-plano-de-swing, varillas-de-alineacion-desmontables]
+    swing_brazos:
+      frase: "Para eso está la pelota de conexión."
+      productos: [pelota-de-conexion-para-el-swing]
     corto:
       palabras: "chip|approach|juego corto|jardin"
-      frase: "Para practicar el juego corto en el jardín, tenés estos:"
-      productos: [bandera-de-golf-para-el-jardin, hoyo-de-practica-con-bandera]
+      frase: "Para el juego corto, lo mejor es tener un objetivo de verdad en el jardín."
+      productos: [hoyo-de-practica-con-bandera, bandera-de-golf-para-el-jardin]
     torneo:
       palabras: "torneo|premio|ganador"
       frase: "Para un torneo, tenés estos:"
-      productos: [carteles-de-torneo-x2, trofeo-de-golf]
+      productos: [trofeo-de-golf, carteles-de-torneo-x2]
     regalo:
       palabras: "regal|cumple|navidad|amigo invisible|mi (papa|viejo|marido|novio|esposo|hijo|hermano|suegro|jefe|mama|mujer|novia)|dia del padre"
+      pregunta: "¡Qué lindo! ¿Qué le va más: algo con su nombre o su inicial, algo para el escritorio, o algo para usar en la cancha?"
+      opciones:
+        regalo_nombre: "nombre|inicial|personal"
+        regalo_escritorio: "escritorio|oficina|casa|adorno|decor|lind"
+        regalo_cancha: "cancha|jugar|usar|bolsa|practic"
       frase: "Para regalarle a alguien que juega, mirá estos:"
       productos: [escultura-de-golfista, soporte-de-celular-caddie, posavasos-de-golf-x4]
+    regalo_nombre:
+      frase: "Con su nombre es un regalo que no se confunde con otro."
+      productos: [etiqueta-de-bolsa-con-tu-nombre, marcadores-de-bola-con-tu-inicial-x4, exhibidor-hoyo-en-uno-con-tu-nombre]
+    regalo_escritorio:
+      frase: "Para el escritorio, estos son los que elegiría:"
+      productos: [escultura-de-golfista, soporte-de-celular-caddie, lapicero-bolsa-de-golf-clasica]
+    regalo_cancha:
+      frase: "Para que lo use en cada vuelta:"
+      productos: [arreglapiques-3-en-1, contador-de-golpes-de-bolsillo, portapelotas-para-carro]
     cancha:
       palabras: "bolsa|cancha|carro|jugar"
+      pregunta: "¿Qué te vendría mejor: tener a mano los tees y las pelotas, llevar la cuenta de los golpes, o arreglar piques y marcar en el green?"
+      opciones:
+        cancha_tees: "tee|pelota|bola|a mano"
+        cancha_golpes: "cuenta|golpe|contar|score|tarjeta"
+        cancha_green: "pique|green|marca|arregl"
       frase: "Para llevar a la cancha, tenés estos:"
-      productos: [arreglapiques-con-marcador, contador-de-golpes-de-bolsillo, portapelotas-para-carro]
+      productos: [arreglapiques-3-en-1, porta-pelota-y-tees-para-la-bolsa, contador-de-golpes-de-bolsillo]
+    cancha_tees:
+      frase: "Así no revolvés más el fondo de la bolsa:"
+      productos: [porta-pelota-y-tees-para-la-bolsa, portapelotas-para-carro]
+    cancha_golpes:
+      frase: "Para no perder más la cuenta:"
+      productos: [contador-de-golpes-de-bolsillo, anotador-de-golpes-9-hoyos]
+    cancha_green:
+      frase: "Para el green conviene tener todo en una sola pieza:"
+      productos: [arreglapiques-3-en-1, arreglapiques-con-marcador]
     escritorio:
       palabras: "escritorio|oficina|decor|adorno"
       frase: "Para el escritorio o la casa, mirá estos:"
       productos: [lapicero-bolsa-de-golf-clasica, escultura-de-golfista, maceta-pelota-de-golf]
     practicar:
       palabras: "practic|entren|mejorar|aprend"
-      frase: "¡Buenísimo! Estos son para cosas distintas:"
-      productos: [hoyo-de-putt-con-aro, soporte-de-plano-de-swing, hoyo-de-practica-con-bandera]
       pregunta: "¿Qué querés mejorar primero: el putt, el swing o el juego corto?"
+      opciones:
+        putt: "putt|green"
+        swing: "swing|driver|hierro|agarre"
+        corto: "cort[oa]|chip|approach"
+      frase: "Estos son para cosas distintas: putt, swing y juego corto."
+      productos: [hoyo-de-putt-con-aro, soporte-de-plano-de-swing, hoyo-de-practica-con-bandera]
+    # las dos primeras preguntas: se llega solo desde `inicio`
+    inicio:
+      pregunta: "Contame así te recomiendo bien: ¿es para vos o para regalar?"
+      opciones:
+        regalo: "regal|(mi|un|una|el|la|su) (amig|papa|viej|marid|novi|espos|hij|herman|suegr|jef|mama|mujer|cunad|tio|tia|abuel|sobrin|compan|padre|madre|senora|alguien)|otr[oa]|cumple"
+        mio: "para mi|mi[oa]?|yo|personal|propio|vos"
+      frase: "Estos son para cosas distintas: practicar, llevar a la cancha y regalar."
+      productos: [hoyo-de-putt-con-aro, arreglapiques-3-en-1, escultura-de-golfista]
+    mio:
+      pregunta: "¿Qué te gustaría: mejorar el putt, el swing o el juego corto, o algo práctico para la cancha?"
+      opciones:
+        putt: "putt|green"
+        swing: "swing|driver|hierro|agarre"
+        corto: "cort[oa]|chip|approach"
+        cancha: "cancha|practico|bolsa|jugar"
+        escritorio: "casa|escritorio|oficina|decor|adorno"
+        practicar: "mejorar|practicar|entren|juego|aprend"
+      frase: "Estos son para cosas distintas: putt, swing y la cancha."
+      productos: [hoyo-de-putt-con-aro, soporte-de-plano-de-swing, arreglapiques-3-en-1]
+  porque:   # por qué se lo recomienda: una frase, sacada de la ficha
+    entrenador-de-linea-de-putt: "Ves al instante si la bola sale por la línea: si toca un tope, salió torcida."
+    puertas-de-putt-x3: "Pasás la bola por tres puertas de distinto ancho y achicás el error de a poco."
+    conos-de-distancia-para-putt-x5: "Los ponés a 1, 2, 3, 4 y 5 metros y hacés la escalera de putts."
+    rampa-de-velocidad-para-putt: "Entrenás la fuerza justa: la bola tiene que quedar en la punta de la rampa."
+    hoyo-de-putt-con-aro: "Un hoyo para la alfombra, así practicás con un objetivo real."
+    rampa-de-putt-con-retorno: "Te devuelve la bola sola, sin levantarte a buscarla."
+    guia-de-agarre-para-el-palo: "Se calza en el grip y marca dónde va cada mano. Hay para diestros y para zurdos."
+    soporte-de-plano-de-swing: "La varilla inclinada te marca el plano: si la tocás, te saliste. Las varillas van aparte."
+    varillas-de-alineacion-desmontables: "Marca la línea de los pies y del objetivo, y se desarma para entrar en la bolsa."
+    pelota-de-conexion-para-el-swing: "Apoyás los antebrazos y sentís si los dos brazos se mueven juntos."
+    hoyo-de-practica-con-bandera: "Copa para enterrar en el pasto y bandera que se ve de lejos: sirve para chips, approach y putts."
+    bandera-de-golf-para-el-jardin: "Un objetivo que se ve de lejos para practicar el approach."
+    trofeo-de-golf: "Un trofeo de 25 cm con la cabeza de un hierro y una pelota, para el ganador."
+    carteles-de-torneo-x2: "Dos carteles con estaca: Long Drive y Best Approach."
+    escultura-de-golfista: "Un golfista en el final del swing, para el escritorio o la biblioteca."
+    soporte-de-celular-caddie: "Una bolsa de golf que deja el celular parado y a la vista."
+    posavasos-de-golf-x4: "Cuatro posavasos con una pelota de golf en relieve."
+    lapicero-bolsa-de-golf-clasica: "Una bolsa de golf con 4 compartimentos para lápices y biromes."
+    maceta-pelota-de-golf: "Una pelota de golf gigante para una suculenta."
+    etiqueta-de-bolsa-con-tu-nombre: "Lleva el nombre en otro color, para que la bolsa no se confunda en el club."
+    marcadores-de-bola-con-tu-inicial-x4: "Cuatro marcadores con la inicial en relieve."
+    exhibidor-hoyo-en-uno-con-tu-nombre: "Si hizo un hoyo en uno: guarda a la vista esa pelota, con el nombre y la fecha."
+    arreglapiques-3-en-1: "Arreglapiques, marcador y contador de golpes en una sola pieza."
+    arreglapiques-con-marcador: "Arreglás el pique y tenés el marcador en el mango. Vienen tres."
+    contador-de-golpes-de-bolsillo: "Llevás la cuenta con el pulgar, sin sacar la tarjeta en cada hoyo."
+    anotador-de-golpes-9-hoyos: "Una tarjeta de 9 hoyos con cursores: sin lápiz ni papel que se moje."
+    porta-pelota-y-tees-para-la-bolsa: "Se cuelga de la bolsa y lleva una pelota y 3 tees a mano."
+    portapelotas-para-carro: "Llevás 4 pelotas a mano en el carro."
+    marcador-de-linea-para-pelota: "Te deja la línea derecha en la pelota, para apuntar mejor el putt."
+    llavero-de-carpi: "La cara de Carpi en relieve, con mosquetón y argolla de metal."
+  sumar:   # el segundo producto que ofrece antes de cerrar, el que de verdad acompaña al primero; `nota` si hay algo que avisar
+    entrenador-de-linea-de-putt: {con: marcador-de-linea-para-pelota}
+    puertas-de-putt-x3: {con: hoyo-de-putt-con-aro}
+    conos-de-distancia-para-putt-x5: {con: rampa-de-velocidad-para-putt}
+    rampa-de-velocidad-para-putt: {con: conos-de-distancia-para-putt-x5}
+    hoyo-de-putt-con-aro: {con: puertas-de-putt-x3}
+    rampa-de-putt-con-retorno: {con: puertas-de-putt-x3}
+    soporte-de-plano-de-swing: {con: varillas-de-alineacion-desmontables, nota: "Las varillas no vienen con el soporte. Si sumás la nuestra, te hacemos el soporte a su medida."}
+    guia-de-agarre-para-el-palo: {con: varillas-de-alineacion-desmontables}
+    pelota-de-conexion-para-el-swing: {con: guia-de-agarre-para-el-palo}
+    contador-de-golpes-de-bolsillo: {con: arreglapiques-con-marcador}
+    portapelotas-para-carro: {con: contador-de-golpes-de-bolsillo}
+    porta-pelota-y-tees-para-la-bolsa: {con: arreglapiques-3-en-1}
+    arreglapiques-3-en-1: {con: porta-pelota-y-tees-para-la-bolsa}
+    arreglapiques-con-marcador: {con: contador-de-golpes-de-bolsillo}
+    etiqueta-de-bolsa-con-tu-nombre: {con: marcadores-de-bola-con-tu-inicial-x4}
+    marcadores-de-bola-con-tu-inicial-x4: {con: etiqueta-de-bolsa-con-tu-nombre}
+    trofeo-de-golf: {con: carteles-de-torneo-x2}
+    # los demás, según su categoría
+    entrenamiento: {con: marcador-de-linea-para-pelota}
+    accesorio: {con: etiqueta-de-bolsa-con-tu-nombre}
+    regalo: {con: etiqueta-de-bolsa-con-tu-nombre}
+    decoracion: {con: marcadores-de-bola-con-tu-inicial-x4}
+  # Promo solo para quien compra por la charla: el segundo producto DISTINTO del mismo pedido, con descuento. Se imprime y se manda
+  # junto con el primero. `activa: false` hasta que el dueño apruebe el número (queda por debajo del precio mínimo de $10.000).
+  promo_chat: {activa: false, descuento: 0.15, vence: "2027-01-31"}
 
 # Paletas de temporada (17/12/2026, pedido del dueño): el diseño de cada post toma la de su fecha.
 # El logo y el nombre de la marca no cambian. `combos`: [fondo, texto, acento] con nombres de `colores`

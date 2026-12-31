@@ -90,8 +90,14 @@ charla se queda mirando unos minutos. **Encendida el 31/12/2026** (`config.yaml 
   mano en esa charla, aunque sea hace meses, el agente no se mete nunca más.
 - **Todo lo que dice es verdad:** precios de `precios.json`, datos de `info.yaml`, regalo de `config.yaml > regalo_web` y textos fijos
   iguales a los de la web. Sin IA. Lo que no sabe no lo contesta: dice que lo confirma el equipo y le pregunta al dueño por Telegram.
-- **No cierra ventas:** pregunta, recomienda hasta tres productos (`respuesta_dm > recomendar`), muestra el beneficio y el regalo, y
-  cuando la persona quiere comprar, pregunta cómo pagar o deja el código postal, le pasa la charla al dueño con todos los datos y no
+- **Es un asesor de compras** (`agente/asesor.py`, 31/12/2026): no contesta y se queda callado, siempre deja una pregunta que avanza.
+  Pregunta si es para la persona o para regalar, qué busca y qué le falla; recomienda con el motivo (`respuesta_dm > recomendar` y
+  `porque`, solo datos de la ficha); y antes de cerrar ofrece **un** segundo producto que acompaña al primero (`sumar`), con el total y
+  el llavero de regalo si llega. Si dice que es caro, muestra algo más barato; si lo va a pensar, pregunta qué lo hace dudar.
+- **Promo del chat** (`respuesta_dm > promo_chat`): descuento en el segundo producto distinto del mismo pedido. Los números los aprueba
+  el dueño. La prueba controla que cada par siempre deje plata después del plástico y del llavero de regalo.
+- **Nunca manda dos veces lo mismo:** si iba a repetirse, avisa que no entendió y se lo pasa al dueño.
+- **No cierra ventas:** cuando la persona quiere comprar, pregunta cómo pagar o deja el código postal, le pasa la charla al dueño con todos los datos y no
   escribe más. También pasa reclamos, personalizados, 10 unidades o más y a quien pide hablar con una persona.
 - De día espera 30 min antes de la primera respuesta, por si la toma el dueño; de 22 a 8, y mientras ya atiende, contesta enseguida.
 - Nunca pasa el alias, ni promete fechas, ni calcula envíos, ni da descuentos. En el primer mensaje dice que es automático.

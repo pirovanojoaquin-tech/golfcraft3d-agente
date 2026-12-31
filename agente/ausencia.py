@@ -177,10 +177,10 @@ def responder(simular=False, prueba=False):
             print("Un mensaje no salió:", re.sub(r"\d{6,}", "N", str(e))[:200])
             fallaron += 1
             telegram.enviar("⚠️ <b>Instagram no me dejó contestar. Este mensaje no le llegó a la persona, escribile vos.</b>\n\n"
-                            + aviso(dec, quien.get("username"), charla, cat, regalo(cat)))
+                            + aviso(dec, quien.get("username"), charla, cat, regalo(cat), conf))
             continue
         salieron += 1
-        telegram.enviar(aviso(dec, quien.get("username"), charla, cat, regalo(cat)))
+        telegram.enviar(aviso(dec, quien.get("username"), charla, cat, regalo(cat), conf))
         time.sleep(1)
     if not simular:
         guardar(estado)
