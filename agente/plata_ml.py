@@ -101,10 +101,10 @@ def ventas(desde, cargos_envio=None):
         nombres, unidades, material, sin_costo = [], 0, 0, False
         for it in o.get("order_items") or []:
             slug, pack = ml.pack_de_item(estado, it["item"]["id"])
-            info = ml.info_producto(slug) if slug else {}
+            info = ml.info_producto(slug) if slug else ml.pedido_de_item(estado, it["item"]["id"])[1]   # pedido a medida: gramos en su pedido.yaml
             nombres.append(info.get("nombre") or it["item"]["title"])
             unidades += it["quantity"] * pack
-            if slug:
+            if info.get("gramos"):
                 material += ml.costo_filamento(info) * it["quantity"] * pack
             else:
                 sin_costo = True

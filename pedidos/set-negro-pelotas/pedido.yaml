@@ -5,6 +5,7 @@ precio: 32900          # menos de $33.000: el envío va aparte
 stock: 1
 categoria: MLA412580   # Tees: tiene Mercado Envíos
 paquete: 25x15x8,150
+gramos: 103.5          # 59 del porta pelotas + 5 guías de 8,9
 dias: 3
 color: Negro
 descripcion: |

@@ -5,6 +5,7 @@ precio: 32900          # menos de $33.000: el envío va aparte
 stock: 1
 categoria: MLA412580   # Tees: tiene Mercado Envíos
 paquete: 25x15x8,150
+gramos: 33.5          # 16,8 del porta tees + 16,7 de las 4 mitades
 dias: 3
 color: Negro
 descripcion: |

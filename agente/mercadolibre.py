@@ -1423,8 +1423,8 @@ def procesar_orden(orden_id):
                           if v.get("id") == "COLOR") or medida.get("color") or "a confirmar por mensaje"
         unidades = it["quantity"] * pack
         comision_total += (it.get("sale_fee") or 0) * it["quantity"]
-        if slug:
-            filamento += costo_filamento(info_producto(slug)) * unidades
+        if slug or medida.get("gramos"):
+            filamento += costo_filamento(info_producto(slug) if slug else medida) * unidades
         productos.append(it["item"]["title"])
         colores.append(color)
         lineas.append(f"• {it['item']['title']} · {it['quantity']} × pack = <b>{unidades} unidades</b> · Color: <b>{color}</b>")
