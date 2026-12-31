@@ -20,7 +20,7 @@ function banana(p) {
   const o = new T.Group(); p.add(o); malla(g, new T.MeshPhysicalMaterial({ map, roughness: 0.55, side: T.DoubleSide }), o); return o;
 }
 /* bolsa de golf sin marcas, con tres palos */
-function bolsa(p) {
+export function bolsa(p) {
   const g = new T.Group(); p.add(g); const cuerpo = 0x1d3a5f, vivo = 0xf1eee6, c = (r1, r2, h, y, col) => { const m = malla(new T.CylinderGeometry(r1, r2, h, 48, 1, true), plast(col, { ...TELA, side: T.DoubleSide }), g); m.position.y = y; return m; };
   c(1.35, 1.2, 4.2, 2.35, cuerpo); c(1.3, 1.3, 0.5, 0.25, 0x14181c); c(1.37, 1.36, 0.3, 3.7, vivo); c(1.44, 1.4, 0.42, 4.55, 0x14181c);
   const aro = malla(new T.TorusGeometry(1.42, 0.12, 14, 60), plast(vivo), g); aro.rotation.x = Math.PI / 2; aro.position.y = 4.76; const fondo = malla(new T.CircleGeometry(1.3, 40), new T.MeshBasicMaterial({ color: 0x05080b }), g); fondo.rotation.x = -Math.PI / 2; fondo.position.y = 4.2;

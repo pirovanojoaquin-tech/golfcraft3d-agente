@@ -1,0 +1,20 @@
+# 5/2: soporte para guante con forma de mano. BORRADOR sin voz: falta OK del dueño y créditos
+producto: soporte-para-guante-con-forma-de-mano
+modelo: {piezas: [soporte], colores: [[negro], [blanco], [rojo], [azul], [amarillo]]}
+musica: sneaky-snitch
+tema: terracota
+rincon: fondos/madera-clara.jpg
+escenas:
+  - {escena: guante.gancho, pantalla: partida, aire: 0.6, dice: "Mi *guante* salió de la bolsa hecho una *empanada*."}
+  - {escena: guante.uso, pantalla: entera, aire: 0.7, dice: "Esta *mano* va *adentro*, y el guante queda *abierto*."}
+  - {escena: guante.colgado, pantalla: entera, aire: 0.8, dice: "Lo *colgás* de la bolsa y se *seca* con su *forma*."}
+  - {escena: comunes.chiste, pantalla: carpi, dice: "Ahora me *saluda* todo el día. Yo le *contesto*, por *educación*.", chapas: [{x: "Hola", chico: "El guante", en: saluda}, {x: "Hola, hola", chico: "Yo", en: contesto, or: true}]}
+  - {escena: comunes.cierre, pantalla: partida, dice: "Pedilo por *mensaje*.", titulo: "Soporte para guante", baja: "Elegí tu color", tam: 6.8, giro: 0.2, inclina: 0.95, alza: 1.6, mira: 1.6}
+caption: |
+  ¿Cómo sale tu guante de la bolsa? 🥟
+
+  Esta mano va adentro del guante: queda abierto, sin arrugas, y se seca colgado de la bolsa.
+
+  Pedilo en tu color por mensaje 📩
+  Diseño de un autor independiente, con su permiso.
+  #guantedegolf #bolsadegolf #accesoriosdegolf #carpincho

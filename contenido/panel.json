@@ -1,63 +1,13 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-30 19:29",
-   "hoy": "2026-12-30",
-   "commit": "5420300",
+   "actualizado": "2026-12-31 00:49",
+   "hoy": "2026-12-31",
+   "commit": "5f4fa2a",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
    "publicados": [
-    {
-     "id": "2026-12-27-historia-1",
-     "fecha": "2026-12-27",
-     "hora": "10:00",
-     "tipo": "STORY",
-     "producto": "hoyo-flotante-con-bandera-para-pileta",
-     "nombre": "Hoyo flotante con bandera para la pileta",
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-27-post",
-     "fecha": "2026-12-27",
-     "hora": "12:30",
-     "tipo": "CAROUSEL",
-     "producto": "hoyo-flotante-con-bandera-para-pileta",
-     "nombre": "Hoyo flotante con bandera para la pileta",
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-27-historia-2",
-     "fecha": "2026-12-27",
-     "hora": "16:00",
-     "tipo": "STORY",
-     "producto": null,
-     "nombre": "GolfCraft3D",
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-27-reel",
-     "fecha": "2026-12-27",
-     "hora": "19:00",
-     "tipo": "REEL",
-     "producto": "hoyo-flotante-con-bandera-para-pileta",
-     "nombre": "Hoyo flotante con bandera para la pileta",
-     "estado": "publicado",
-     "mascota": "carpi"
-    },
-    {
-     "id": "2026-12-27-historia-3",
-     "fecha": "2026-12-27",
-     "hora": "20:30",
-     "tipo": "STORY",
-     "producto": "hoyo-flotante-con-bandera-para-pileta",
-     "nombre": "Hoyo flotante con bandera para la pileta",
-     "estado": "publicado",
-     "mascota": null
-    },
     {
      "id": "2026-12-28-historia-1",
      "fecha": "2026-12-28",
@@ -197,9 +147,7 @@
      "nombre": "Cuenco green para pelotas y llaves",
      "estado": "publicado",
      "mascota": "carpi"
-    }
-   ],
-   "proximos": [
+    },
     {
      "id": "2026-12-30-historia-3",
      "fecha": "2026-12-30",
@@ -207,9 +155,11 @@
      "tipo": "STORY",
      "producto": "cuenco-green",
      "nombre": "Cuenco green para pelotas y llaves",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
-    },
+    }
+   ],
+   "proximos": [
     {
      "id": "2026-12-31-historia-1",
      "fecha": "2026-12-31",
@@ -559,9 +509,74 @@
      "nombre": "Posavasos de golf x4",
      "estado": "pendiente",
      "mascota": null
+    },
+    {
+     "id": "2027-01-07-historia-1",
+     "fecha": "2027-01-07",
+     "hora": "10:00",
+     "tipo": "STORY",
+     "producto": "hoyo-de-putt-con-rampa-y-flecha",
+     "nombre": "Hoyo de putt con rampa y flecha",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2027-01-07-post",
+     "fecha": "2027-01-07",
+     "hora": "12:30",
+     "tipo": "CAROUSEL",
+     "producto": "hoyo-de-putt-con-rampa-y-flecha",
+     "nombre": "Hoyo de putt con rampa y flecha",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2027-01-07-historia-2",
+     "fecha": "2027-01-07",
+     "hora": "16:00",
+     "tipo": "STORY",
+     "producto": null,
+     "nombre": "GolfCraft3D",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2027-01-07-reel",
+     "fecha": "2027-01-07",
+     "hora": "19:00",
+     "tipo": "REEL",
+     "producto": "hoyo-de-putt-con-rampa-y-flecha",
+     "nombre": "Hoyo de putt con rampa y flecha",
+     "estado": "pendiente",
+     "mascota": "carpi"
+    },
+    {
+     "id": "2027-01-07-historia-3",
+     "fecha": "2027-01-07",
+     "hora": "20:30",
+     "tipo": "STORY",
+     "producto": "hoyo-de-putt-con-rampa-y-flecha",
+     "nombre": "Hoyo de putt con rampa y flecha",
+     "estado": "pendiente",
+     "mascota": null
     }
    ],
    "novedades": [
+    {
+     "fecha": "2026-12-30 19:46",
+     "tipo": "ml",
+     "texto": "Pack de entrada en ML: Llavero de Carpi x5 a $15.000 · ver aviso"
+    },
+    {
+     "fecha": "2026-12-30 19:44",
+     "tipo": "producto",
+     "texto": "Publicado en Mercado Libre: Llavero de Carpi x1 a $20.200 (te quedan ~$13.548) · ver aviso"
+    },
+    {
+     "fecha": "2026-12-30 19:32",
+     "tipo": "ml",
+     "texto": "Fotos nuevas en Mercado Libre: Clip de gorra para tee (tomas en uso corregidas)"
+    },
     {
      "fecha": "2026-12-30 19:29",
      "tipo": "precios",
@@ -696,21 +711,6 @@
      "fecha": "2026-12-28 08:58",
      "tipo": "reporte",
      "texto": "Mercado Libre, últimos 7 días: 59 visitas, 6 preguntas, 2 vendidos en total. Más vistos: Marcador de línea para pelota x3 (7), Hoyo de putt con rampa y flecha x1 (6), Hoyo de putt con aro para alfombra x1 (3)"
-    },
-    {
-     "fecha": "2026-12-28 08:18",
-     "tipo": "aprendizaje",
-     "texto": "🧠 En los posts, la plantilla «collage» rinde peor: lo uso menos (peso 1.00 → 0.61).\n• En los posts, la plantilla «sangre» rinde mejor: lo uso más seguido (peso 1.00 → 1.15).\n• En los posts, los colores «noche-nieve-dorado» rinde peor: lo uso menos (peso 1.00 → 0.75).\n• En los posts, el fondo «rayas» rinde peor: lo uso menos (peso 1.00 → 0.90).\n• En los posts, el fondo «liso» rinde mejor: lo uso más seguido (peso 1.00 → 1.29).\n• Prueba nueva de la semana: portada collage (foto en uso + 2 tomas) contra foto a sangre (alterno collage y sangre hasta el 30/12)."
-    },
-    {
-     "fecha": "2026-12-28 08:16",
-     "tipo": "reporte",
-     "texto": "Créditos de ElevenLabs (ciclo 30/11 al 29/12): gastados 32.206 de 25.000 · disponibles 0 (esta semana 0 de 6.000) · proyección del mes 33.317 · reels de Carpi con voz 1 de 2. Reserva intocable: 5.000. ⚠️ A este ritmo se pasa del tope: los próximos reels opcionales salen sin voz."
-    },
-    {
-     "fecha": "2026-12-28 08:16",
-     "tipo": "instagram",
-     "texto": "Destacada nueva: Regalos (te mandé la portada y los pasos)"
     }
    ],
    "fallas": [
@@ -775,23 +775,6 @@
     "url": "/_blob/5089aa285854689f477544563fc9c1c6"
    },
    "proximos": [
-    {
-     "id": "2026-12-30-historia-3",
-     "fecha": "2026-12-30",
-     "hora": "20:30",
-     "tipo": "STORY",
-     "producto": "cuenco-green",
-     "nombre": "Cuenco green para pelotas y llaves",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-30/historia-3.jpg",
-       "url": "/_blob/83a0e5c318a8122b317810cc6e06d3d4"
-      }
-     ],
-     "caption": ""
-    },
     {
      "id": "2026-12-31-historia-1",
      "fecha": "2026-12-31",
@@ -1500,6 +1483,73 @@
      "caption": ""
     },
     {
+     "id": "2027-01-07-historia-1",
+     "fecha": "2027-01-07",
+     "hora": "10:00",
+     "tipo": "STORY",
+     "producto": "hoyo-de-putt-con-rampa-y-flecha",
+     "nombre": "Hoyo de putt con rampa y flecha",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-07/historia-1.jpg",
+       "url": "/_blob/6e6f3a322633a957e6c109b6935077e6"
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "id": "2027-01-07-post",
+     "fecha": "2027-01-07",
+     "hora": "12:30",
+     "tipo": "CAROUSEL",
+     "producto": "hoyo-de-putt-con-rampa-y-flecha",
+     "nombre": "Hoyo de putt con rampa y flecha",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-07/post-1.jpg",
+       "url": "/_blob/8584f2938662a97b43b8ed29c24adc18"
+      },
+      {
+       "ruta": "contenido/media/2027-01-07/post-2.jpg",
+       "url": "/_blob/865dee56a96c33e7c69f41109c0c7580"
+      },
+      {
+       "ruta": "contenido/media/2027-01-07/post-3.jpg",
+       "url": "/_blob/0c109247132eec70d137b88703e46fcc"
+      },
+      {
+       "ruta": "contenido/media/2027-01-07/post-4.jpg",
+       "url": "/_blob/d2cb4e5bc6d84da8963c5ad69d94f647"
+      },
+      {
+       "ruta": "contenido/media/2027-01-07/post-5.jpg",
+       "url": "/_blob/e383d7c83926112b341bf63c85fc0742"
+      }
+     ],
+     "caption": "¿Embocás el de un metro en la cancha o rezás un poquito? 😅\nEste hoyo de práctica de 18 × 13 cm se apoya en la alfombra o el pasto sintético. La flecha te marca por dónde entrar y la rampa te pide pegarle con la fuerza justa.\nDiez putts por día y contanos. Pedilo en tu color 📩\nDiseño de un autor independiente, con su permiso.\n#putt #golfencasa #practicadegolf #puttinggreen\n#golf #golfargentina #impresion3d #golfcraft3d"
+    },
+    {
+     "id": "2027-01-07-historia-2",
+     "fecha": "2027-01-07",
+     "hora": "16:00",
+     "tipo": "STORY",
+     "producto": null,
+     "nombre": "GolfCraft3D",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-07/historia-2.jpg",
+       "url": "/_blob/3bdb45e19936d06d92af944285df4b92"
+      }
+     ],
+     "caption": ""
+    },
+    {
      "id": "2027-01-07-reel",
      "fecha": "2027-01-07",
      "hora": "19:00",
@@ -1515,6 +1565,23 @@
       }
      ],
      "caption": "¿No tenés dónde patear en casa? Apoyás este hoyo, seguís la flecha y pateás ⛳\n\nLa pelota sube la rampa y cae adentro. Va en la alfombra, en el patio o en el pasto sintético.\n\nPedilo en tu color por mensaje 📩\nDiseño de un autor independiente, con su permiso.\n#golfencasa #putt #practicadegolf #carpincho\n#golf #golfargentina #impresion3d #golfcraft3d"
+    },
+    {
+     "id": "2027-01-07-historia-3",
+     "fecha": "2027-01-07",
+     "hora": "20:30",
+     "tipo": "STORY",
+     "producto": "hoyo-de-putt-con-rampa-y-flecha",
+     "nombre": "Hoyo de putt con rampa y flecha",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-07/historia-3.jpg",
+       "url": "/_blob/cd0480f9b9afcf93ec4983a1767312f2"
+      }
+     ],
+     "caption": ""
     },
     {
      "id": "2027-01-10-reel",
@@ -2526,7 +2593,7 @@
      "productos": 1
     }
    ],
-   "ml_publicados": 68
+   "ml_publicados": 69
   },
   "precios": {
    "produccion": {
@@ -3072,7 +3139,12 @@
      "gramos": 20,
      "tiempo": "22 min",
      "origen": "propio",
-     "ml": null
+     "ml": {
+      "pack": 1,
+      "precio": 20200,
+      "entrada": 15000,
+      "pack_entrada": 5
+     }
     },
     {
      "slug": "maceta-pelota-de-golf",
@@ -3815,25 +3887,33 @@
   "creditos": {
    "ciclo": "30/12 al 29/01",
    "renueva": "30/01",
-   "gastado_mes": 2332,
-   "disponible_mes": 22668,
-   "gastado_semana": 2332,
-   "disponible_semana": 3668,
-   "proyeccion_mes": 72292,
-   "restante_pct": 0.90672,
+   "gastado_mes": 2401,
+   "disponible_mes": 22599,
+   "gastado_semana": 2401,
+   "disponible_semana": 3599,
+   "proyeccion_mes": 37216,
+   "dias_ciclo": 2,
+   "restante_pct": 0.90396,
    "reels_con_voz": 13,
    "reels_registrados": 13,
-   "plan_restante": 27749,
+   "plan_restante": 27680,
    "plan_mensual": 30000,
    "tope_mes": 25000,
    "tope_semana": 6000,
    "reserva": 5000,
    "elevenlabs": {
-    "fecha": "2026-12-30 18:15",
-    "usados": 2332,
+    "fecha": "2026-12-31 03:35",
+    "usados": 2401,
     "limite": 30081
    },
    "movimientos": [
+    {
+     "fecha": "2026-12-31 03:28",
+     "concepto": "Voz de quien pregunta: reel Club 4",
+     "creditos": 69,
+     "reel": "club-lanzamiento",
+     "voz": true
+    },
     {
      "fecha": "2026-12-30 18:15",
      "concepto": "Voz de Carpi: bienvenida de la app",
@@ -3930,13 +4010,6 @@
      "creditos": 214,
      "reel": "explica-marca",
      "voz": true
-    },
-    {
-     "fecha": "2026-12-17 03:05",
-     "concepto": "Voz de Carpi reel 21/12 (2 tomas, eleven_v4)",
-     "creditos": 372,
-     "reel": "2026-12-21-reel",
-     "voz": true
     }
    ]
   },
@@ -4007,7 +4080,6 @@
   "contenido/grilla/2027-02-13.jpg",
   "contenido/media/destacadas/navidad.jpg",
   "contenido/media/destacadas/regalos.jpg",
-  "contenido/media/2026-12-30/historia-3.jpg",
   "contenido/media/2026-12-31/historia-1.jpg",
   "contenido/media/2026-12-31/post-1.jpg",
   "contenido/media/2026-12-31/post-2.jpg",
@@ -4071,7 +4143,15 @@
   "contenido/media/2027-01-06/historia-2.jpg",
   "contenido/media/2027-01-06/reel.mp4",
   "contenido/media/2027-01-06/historia-3.jpg",
+  "contenido/media/2027-01-07/historia-1.jpg",
+  "contenido/media/2027-01-07/post-1.jpg",
+  "contenido/media/2027-01-07/post-2.jpg",
+  "contenido/media/2027-01-07/post-3.jpg",
+  "contenido/media/2027-01-07/post-4.jpg",
+  "contenido/media/2027-01-07/post-5.jpg",
+  "contenido/media/2027-01-07/historia-2.jpg",
   "contenido/media/2027-01-07/reel.mp4",
+  "contenido/media/2027-01-07/historia-3.jpg",
   "contenido/media/2027-01-10/reel.mp4",
   "contenido/media/2027-01-13/reel.mp4",
   "contenido/media/2027-01-16/reel.mp4",
