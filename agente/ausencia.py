@@ -44,7 +44,15 @@ def ahora():
 
 
 def ajustes():
-    return yaml.safe_load((RAIZ / "config.yaml").read_text(encoding="utf-8")).get("respuesta_dm") or {}
+    conf = yaml.safe_load((RAIZ / "config.yaml").read_text(encoding="utf-8")).get("respuesta_dm") or {}
+    return {**conf, "ultimos": ultimos()}
+
+
+def ultimos():
+    """Los productos que ya salieron en Instagram, del más nuevo al más viejo: con eso cuenta qué hay de nuevo."""
+    posteos = [p for p in json.loads((RAIZ / "contenido" / "calendario.json").read_text(encoding="utf-8"))
+               if p.get("producto") and p["tipo"] != "STORY" and p["estado"] == "publicado"]
+    return list(dict.fromkeys(p["producto"] for p in sorted(posteos, key=lambda p: (p["fecha"], p["hora"]), reverse=True)))
 
 
 def regalo(cat):

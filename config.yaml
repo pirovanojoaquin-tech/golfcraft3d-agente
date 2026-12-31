@@ -50,6 +50,14 @@ respuesta_dm:
     porta-guante-de-golf: [guante, portaguante]
     posavasos-de-golf-x4: [posavaso]
     llavero-de-carpi: [carpincho, capibara]
+  # Novedades que el agente puede contar (31/12/2026, pedido del dueño: "que esté al día"). Solo lo que el dueño ya contó o aprobó:
+  # con cada novedad que vea un cliente se suma o se corrige acá. Lo último publicado y las promos los lee solo, no van en esta lista.
+  # `palabras`: de qué hablan. `texto`: lo que contesta. `corta`: una línea para "¿qué hay de nuevo?". `vence` (opcional): AAAA-MM-DD.
+  novedades:
+    - palabras: "app|apps|aplicacion"
+      texto: "📱 ¡Sí! Estamos preparando una app para golfistas, para aprender y practicar. Todavía no tiene fecha de salida: la vamos a anunciar en esta cuenta."
+      cuando: "Todavía no tiene fecha. Apenas la tengamos, la anunciamos en esta cuenta."
+      corta: "📱 Y estamos preparando una app para golfistas: la vamos a anunciar en esta cuenta."
   # El asesor (31/12/2026, pedido del dueño): primero pregunta y después recomienda. Cada `necesidad` tiene una `pregunta` con sus
   # `opciones` (respuesta -> necesidad) o recomienda sus `productos`: el primero es el que aconseja y los demás, la alternativa.
   # `palabras` y `opciones` son expresiones sin tildes. Los motivos salen de `porque`: solo datos de la ficha de cada producto.

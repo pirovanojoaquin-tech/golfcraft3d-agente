@@ -99,6 +99,12 @@ charla se queda mirando unos minutos. **Encendida el 31/12/2026** (`config.yaml 
   10 % en ese producto (nunca abajo de $10.000); si lo va a pensar y es un producto chico, llavero de regalo si confirma a tiempo. Las de fecha
   se cumplen: al pasar, vuelve el precio de lista. Nunca se ofrecen si nadie las necesita ("¿cuál es el más barato?" muestra otros productos).
   `deja_minimo` es el piso: lo que tiene que quedar después del plástico, los insumos y un llavero. Lo que ofrece va rotando de una charla a otra.
+- **Está al día** (31/12/2026, pedido del dueño): "¿qué hay de nuevo?" y "vi el reel de hoy" salen solos de lo ya publicado en
+  `contenido/calendario.json`, con las promos vigentes. Lo demás (la app, un evento) está en `respuesta_dm > novedades`: **cada novedad que
+  pueda ver un cliente se suma o se corrige ahí el mismo día**, solo con lo que el dueño ya contó. De la app: sin fecha, precio ni link hasta que él lo diga.
+- **Una duda no frena la charla:** le avisa al dueño, le dice a la persona que se lo van a contestar y sigue con la próxima pregunta
+  (`mientras`). Si el dueño no contestó, al cerrar se lo recuerda ("Le quedó sin contestar"). Cuando el dueño escribe a mano, la charla pasa a ser suya.
+- **Colores que no hay** (rosa, naranja, violeta…): lo dice en el momento, con el más parecido y la lista de los que hay.
 - **Nunca manda dos veces lo mismo:** si iba a repetirse, avisa que no entendió y se lo pasa al dueño.
 - **No cierra ventas:** cuando la persona quiere comprar, pregunta cómo pagar o deja el código postal, le pasa la charla al dueño con todos los datos y no
   escribe más. También pasa reclamos, personalizados, 10 unidades o más y a quien pide hablar con una persona.

@@ -113,6 +113,24 @@ for padre, d in R.items():   # cada pregunta con cada respuesta y con "no sé" t
             y = V.decidir([(False, "hola"), (True, V.SALUDO + "\n\n" + d["pregunta"]), (False, r)], CAT, CONF, A.regalo(CAT), A.colores())
             assert y.tipo == "charla" and "?" in y.texto and len(y.texto.encode()) < 1000, (padre, r, y)
 
+# ---------- al día y sin frenar (31/12, pedido del dueño): colores que no hay, novedades, y una duda no corta la charla
+CONF["ultimos"] = ["cuenco-green", "maceta-pelota-de-golf", "trofeo-de-golf"]
+x = charlar("la guia de agarre", "para mi", "Color rosa tenes?", "Me contaron q estan desarrollando una app para golfistas", "cuando sale?", "es gratis?", "verde", "si", "1425")
+assert x[2].tipo == "charla" and "En rosa no lo tenemos" in x[2].texto and "cian" in x[2].texto, x[2]
+assert x[3].tipo == "charla" and "app para golfistas" in x[3].texto and "?" in x[3].texto and "Todavía no tiene fecha" in x[4].texto and "$" not in x[4].texto, x[3:5]
+assert x[5].tipo == "duda" and V.COLOR in x[5].texto and x[-1].motivo == "cerrar" and x[-1].datos["suma"], x[5:]
+hablado = [(False, "es gratis?"), (True, x[5].texto), (False, "1425")]
+assert "Le quedó sin contestar: «es gratis?»" in V.aviso(x[-1], "x", hablado, CAT, A.regalo(CAT), CONF)
+assert "cian" in charlar("el trofeo", "para mi", "celeste hay?")[-1].texto and charlar("el trofeo en dorado se puede?")[-1].tipo == "duda"
+assert charlar("hola", "para mi tia rosa")[-1].datos["para"] == "regalo"
+x = charlar("hola q hay de nuevo?", "el 1")
+assert "Cuenco" in x[0].texto and "app" in x[0].texto and x[1].datos["producto"] == "cuenco-green", x
+assert charlar("vi el reel q subieron hoy, cuanto sale?")[0].datos["producto"] == "cuenco-green"
+for c in (("alquilan carros?", "dan clases?", "hacen factura?", "tienen putters usados de zurdo?"), ("el trofeo", "es apto lavavajillas?", "para mi", "sirve para nenes?", "negro", "es apto exterior?")):
+    for y in charlar(*c):                                                               # la duda le llega al dueño y la charla sigue
+        assert y.tipo in ("charla", "duda") and ("?" in y.texto or "Decime" in y.texto), (c, y)
+assert A.ultimos() and all((A.RAIZ / "productos" / s).is_dir() for s in A.ultimos())
+
 # las promos del chat, según la situación: una sola por charla y siempre dejando ganancia
 PROMO = CONF["promo_chat"]
 CONF["promo_chat"] = {**PROMO, "activa": True, "vence": "2027-01-31"}
