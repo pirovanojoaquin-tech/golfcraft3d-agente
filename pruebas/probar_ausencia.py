@@ -46,10 +46,10 @@ def charlar(*textos):
         c.append((False, t))
         d = V.decidir(c, CAT, CONF, A.regalo(CAT), A.colores())
         assert d.texto is None or (len(d.texto.encode()) < 1000 and M.es_automatico(d.texto)), t
-        assert not d.texto or "?" in d.texto or d.tipo != "charla" or V.WEB in d.texto or "Decime" in d.texto or "pasame tu" in d.texto, (textos, d.texto)   # siempre deja un próximo paso
+        assert not d.texto or "?" in d.texto or d.tipo != "charla" or V.WEB in d.texto or "Decime" in d.texto or "pasame tu" in d.texto or V.TIENE in "".join(x for y, x in c if y) + d.texto, (textos, d.texto)   # siempre deja un próximo paso
         numeros = {int(x.replace(".", "")) for x in re.findall(r"\$([\d.]+\d)", d.texto or "")}
         fijos = {10000, 20000}   # descuento desde $10.000 y regalo desde $20.000
-        assert all(n in fijos or n in {v["precio"] for v in CAT.values()} or f"Los dos: {V.pesos(n)}" in d.texto
+        assert all(n in fijos or n == d.datos.get("gasta") or n in {v["precio"] for v in CAT.values()} or f"Los dos: {V.pesos(n)}" in d.texto
                    or CONF["promo_chat"]["activa"] and n == d.datos.get("suma_precio", n) and "en lugar de" in "".join(x for y, x in c if y) + d.texto for n in numeros), d.texto
         if d.texto:
             c.append((True, d.texto))
@@ -62,13 +62,13 @@ tipo = lambda *t: (lambda d: (d.tipo, d.motivo))(charlar(*t)[-1])
 for textos, espera in (
         (("hola",), ("charla", "")), (("Consulta, el jugador de golf que precio tiene",), ("charla", "")), (("qué lindo!! 😍",), ("nada", "")),
         (("👏👏",), ("nada", "")), (("gracias!",), ("nada", "")), (("",), ("duda", "duda")), (("me llegó roto",), ("pase", "reclamo")),
-        (("ya transferí",), ("pase", "reclamo")), (("hacen con mi logo?",), ("pase", "especial")), (("quiero 30 llaveros",), ("pase", "especial")),
+        (("ya transferí",), ("pase", "reclamo")), (("hacen con mi logo?",), ("duda", "especial")), (("quiero 30 llaveros",), ("duda", "especial")),
         (("quiero 3 llaveros",), ("pase", "cerrar")), (("quiero saber el precio del trofeo",), ("charla", "")),
-        (("puedo hablar con una persona?",), ("pase", "persona")), (("el soporte de celular sirve para un iphone 15 pro max?",), ("duda", "duda")),
+        (("puedo hablar con una persona?",), ("duda", "persona")), (("el soporte de celular sirve para un iphone 15 pro max?",), ("duda", "duda")),
         (("alquilan carros?",), ("duda", "duda")), (("hacen envíos a Mendoza?",), ("charla", "")), (("hacen envíos a Uruguay?",), ("duda", "duda")),
         (("necesito el trofeo para el sábado",), ("duda", "duda")), (("cuánto sale el trofeo?", "me lo dejás a 30000?"), ("duda", "duda")),
         (("el trofeo", "cómo pago?"), ("pase", "cerrar")), (("cómo se paga?",), ("charla", "")), (("el trofeo", "no me interesa"), ("charla", "")),
-        (("quiero el trofeo", "hola?"), ("nada", "")), (("pasame el alias",), ("charla", "")), (("hola", "1425"), ("charla", ""))):
+        (("quiero el trofeo", "hola?"), ("pase", "cerrar")), (("pasame el alias",), ("charla", "")), (("hola", "1425"), ("charla", ""))):
     assert tipo(*textos) == espera, (textos, tipo(*textos))
 assert "distancia" in charlar("me pasás precio de algo para practicar el putt?")[0].texto     # pregunta antes de recomendar
 d = charlar("algo para practicar el putt en casa", "el 1", "azul", "2 y mi cp es 1425")[-1]
@@ -130,6 +130,29 @@ for c in (("alquilan carros?", "dan clases?", "hacen factura?", "tienen putters 
     for y in charlar(*c):                                                               # la duda le llega al dueño y la charla sigue
         assert y.tipo in ("charla", "duda") and ("?" in y.texto or "Decime" in y.texto), (c, y)
 assert A.ultimos() and all((A.RAIZ / "productos" / s).is_dir() for s in A.ultimos())
+
+# ---------- 31/12: "tengo un presupuesto ajustado, hacen envíos al interior?" lo derivó y no contestó nunca más
+x = charlar("hola", "Para mi. Pero tengo un presupuesto ajustado. Hacen envios al interior?", "algo para el putt", "me falla la distancia", "el 1", "puedo pagar con tarjeta?")
+assert [y.tipo for y in x] == ["charla"] * 6 and "todo el país" in x[1].texto and "presupuesto" in x[1].texto and R["mio"]["pregunta"] in x[1].texto and "velocidad" in x[3].texto, x
+for s in CONF["saber"]:   # todo lo que sabe entra en un mensaje y no se pisa con un reclamo
+    assert re.compile(s["palabras"]) and len(s.get("texto", "").encode()) < 700, s
+for q, dice in (("quienes son?", "Somos GolfCraft3D"), ("de donde son?", "Argentina"), ("el envio es gratis?", "va aparte"), ("mandan codigo de seguimiento?", "código de seguimiento"),
+                ("tienen whatsapp?", "WhatsApp"), ("son confiables?", "devolvemos"), ("y si no me gusta?", "10 días"), ("y si llega roto?", "reponemos"), ("tienen garantia?", "10 días"),
+                ("se rompe facil?", "PLA"), ("como hago el pedido?", "Es fácil"), ("que es lo mas barato que tienen?", "$10.000"), ("que es lo mas vendido?", "vendido"),
+                ("hay envio expreso?", "Correo Argentino"), ("cuanto tardan en responder?", "menos de una hora"), ("quien es carpi?", "carpincho"), ("hacen envios al interior y cuanto sale el trofeo?", "$36.000")):
+    for antes in ((), ("el llavero",)):
+        y = charlar(*antes, q)[-1]
+        assert y.tipo == ("pase" if q.startswith("como hago") and antes else "charla") and (dice in y.texto or y.tipo == "pase"), (antes, q, y)
+for q in ("hacen factura?", "hace cuanto que estan?", "aguanta un golpe del driver?", "venden a uruguay?"):   # lo que no sabe, al dueño, y sigue
+    assert charlar(q)[-1].motivo == "duda" and "?" in charlar(q)[-1].texto, q
+for q in ("me pueden hacer el escudo de mi club?", "hacen al por mayor?", "necesito 50 para un torneo"):       # avisa y sigue la charla
+    y = charlar(q, "cuanto sale el trofeo?")
+    assert y[0].motivo == "especial" and "?" in y[0].texto and "$36.000" in y[1].texto, y
+assert charlar("me falla la distancia en el putt")[0].tipo == "charla" and charlar("vino con una falla")[0].motivo == "reclamo"
+x = charlar("quiero el trofeo", "hola?", "negro y mi cp es 5000", "cuanto tarda en llegar?", "gracias", "y tenes algo para el putt?")   # después del pase no se queda mudo
+assert [y.motivo for y in x[:3]] == ["cerrar"] * 3 and "Anotado: color negro, código postal 5000" in x[2].texto and "días hábiles" in x[3].texto and x[4].tipo == "nada", x
+assert "putt" in x[5].texto and x[5].tipo == "charla", x[5]
+assert [y.tipo for y in charlar("me llegó roto", "hola?")] == ["pase", "nada"]                       # un reclamo lo sigue solo el dueño
 
 # las promos del chat, según la situación: una sola por charla y siempre dejando ganancia
 PROMO = CONF["promo_chat"]
@@ -220,6 +243,12 @@ assert not correr([[m("1", "Hola, somos GolfCraft3D", days=1), m("5", h, minutes
 assert not correr([[m("5", "hola", days=9), m("1", "Hola! qué buscás?", days=9), m("5", h, minutes=60)]])   # charla del dueño, aunque sea vieja
 assert not correr([[m("5", "hola", hours=5), m("1", auto, hours=4), m("1", "te sigo yo", hours=3), m("5", h, minutes=60)]])   # el dueño entró
 assert not correr([[m("5", str(i), minutes=90 - i) for i in range(20)]])    # no se ve cómo empezó
+larga = [m("5" if i % 2 else "1", h if i % 2 else "Dale\n\n" + V.FIRMA, minutes=60 - i) for i in range(20)]
+assert not correr([larga])                                                  # 20 mensajes y no la venía atendiendo: no se mete
+A.ESTADO.write_text(json.dumps({"desde": AHORA.isoformat(), "charlas": {A.codigo("c0"): {"ultimo": "x", "cuando": AHORA.isoformat(), "van": 9}}}))
+assert len(correr([larga], limpio=False)) == 1                              # la venía atendiendo: sigue
+A.ESTADO.write_text(json.dumps({"desde": AHORA.isoformat(), "charlas": {A.codigo("c0"): {"ultimo": "x", "cuando": AHORA.isoformat(), "van": 40}}}))
+assert not correr([larga], limpio=False)                                    # demasiadas: queda para el dueño
 golf = "¡Hola! Soy Carpi 👋 Acá tenés el catálogo de GolfCraft3D"
 assert A.SALUDO in correr([[m("1", golf, hours=3), m("5", "algo para regalar", minutes=40)]])[0][1]   # contestó al catálogo de GOLF
 c = [m("5", h, hours=2)]

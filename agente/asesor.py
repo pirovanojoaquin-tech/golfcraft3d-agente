@@ -62,10 +62,11 @@ def tope(t):
     return int(m[1]) * 1000 if m else None
 
 
-def recomendar(clave, cat, conf, linea, gasta=None):
+def recomendar(clave, cat, conf, linea, gasta=None, ajustado=False):
     """(texto, pregunta) con el que aconseja primero y las alternativas."""
     n = conf["recomendar"][clave]
     s = [x for x in n["productos"] if x in cat]
+    s = sorted(s, key=lambda x: cat[x]["precio"]) if ajustado else s   # si anda justo, primero el más barato
     entran = [x for x in s if not gasta or cat[x]["precio"] <= gasta]
     if not s:
         return None

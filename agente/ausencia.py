@@ -12,8 +12,9 @@ El repo es público: en contenido/ausencia.json van solo códigos (hash) y fecha
     python -m agente.ausencia probar [--subir]     # aunque esté apagado: contesta SOLO a quien escribió la palabra de prueba
     python -m agente.ausencia ver "hola" "algo para el putt" "el 2"   # simula una charla (no se conecta a Instagram)
 """
-import hashlib
 import argparse
+import functools
+import hashlib
 import json
 import os
 import re
@@ -28,13 +29,14 @@ from . import telegram
 from .calendario import RAIZ
 from .instagram import ErrorInstagram, Instagram
 from .mensajes import codigo, conversaciones, es_automatico, fecha
-from .vendedor import PASE, SALUDO, WEB, aviso, catalogo, decidir, simple
+from .vendedor import FIRMA, PASE, SALUDO, WEB, aviso, catalogo, decidir, simple
 
 ESTADO = RAIZ / "contenido" / "ausencia.json"
 ARG = timezone(timedelta(hours=-3))
 VENTANA = timedelta(hours=23, minutes=30)   # Instagram da 24 horas desde el mensaje de la persona
 TOPE = 15                                   # respuestas por corrida
 LARGO = 20                                  # Instagram muestra hasta 20 mensajes: con más, no se sabe cómo empezó la charla
+MUCHAS = 40                                 # respuestas a una misma persona en dos días: después, solo el dueño
 ATENDER = timedelta(minutes=12)             # cuánto se queda mirando, como mucho
 QUIETO = timedelta(minutes=5)               # sin mensajes nuevos en este rato, termina la corrida
 
@@ -43,8 +45,13 @@ def ahora():
     return datetime.now(timezone.utc)
 
 
+@functools.lru_cache
+def config():
+    return yaml.safe_load((RAIZ / "config.yaml").read_text(encoding="utf-8"))
+
+
 def ajustes():
-    conf = yaml.safe_load((RAIZ / "config.yaml").read_text(encoding="utf-8")).get("respuesta_dm") or {}
+    conf = config().get("respuesta_dm") or {}
     return {**conf, "ultimos": ultimos()}
 
 
@@ -57,7 +64,7 @@ def ultimos():
 
 def regalo(cat):
     """El regalo vigente, como lo muestra la web (agente/tienda.py > regalo_web), o None."""
-    r = yaml.safe_load((RAIZ / "config.yaml").read_text(encoding="utf-8")).get("regalo_web") or {}
+    r = config().get("regalo_web") or {}
     vence = str(r.get("vence") or "")
     if r.get("producto") not in cat or vence < ahora().astimezone(ARG).strftime("%Y-%m-%d"):
         return None
@@ -67,7 +74,7 @@ def regalo(cat):
 
 
 def colores():
-    return list(yaml.safe_load((RAIZ / "config.yaml").read_text(encoding="utf-8")).get("colores") or {})
+    return list(config().get("colores") or {})
 
 
 def cargar():
@@ -112,24 +119,24 @@ def desde_prueba(msgs, mio, palabra):
     return None if i is None else msgs[i:]
 
 
-def pendiente(msgs, mio, conf, desde, prueba=False):
-    """Los mensajes de una charla que le toca al agente contestar ahora, o None."""
+def pendiente(msgs, mio, conf, desde, prueba=False, suya=False):
+    """Los mensajes de una charla que le toca al agente contestar ahora, o None. `suya`: ya la viene atendiendo el agente."""
     corte = desde_prueba(msgs, mio, conf["palabra_prueba"])
     if prueba and corte is None:
         return None
     msgs = corte or msgs
-    if not msgs or nuestro(msgs[-1], mio) or (corte is None and len(msgs) >= LARGO):
+    if not msgs or nuestro(msgs[-1], mio) or (corte is None and len(msgs) >= LARGO and not (suya and any(nuestro(m, mio) for m in msgs))):
         return None
     propios = [m for m in msgs if nuestro(m, mio)]
     if any(not es_automatico(m.get("message")) for m in propios):
         return None   # el dueño ya habló con esta persona: la charla es suya
     primero = next(m for m in msgs if not nuestro(m, mio))
     ultimo = fecha(msgs[-1]["created_time"])
-    if (corte is None and fecha(primero["created_time"]) < desde) or ultimo < ahora() - VENTANA:
+    if (corte is None and not suya and fecha(primero["created_time"]) < desde) or ultimo < ahora() - VENTANA:
         return None
     hora = ahora().astimezone(ARG).hour
     ini, fin = conf["noche"]
-    atendiendo = any(SALUDO in (m.get("message") or "") for m in propios)
+    atendiendo = any(SALUDO in (m.get("message") or "") or FIRMA in (m.get("message") or "") for m in propios)
     espera = 0 if corte or atendiendo or hora >= ini or hora < fin else conf["espera_min"]
     return msgs if ultimo <= ahora() - timedelta(minutes=espera) else None
 
@@ -149,17 +156,18 @@ def responder(simular=False, prueba=False):
     mio = {str(yo.get("user_id")), str(yo.get("id")), yo.get("username")} - {"None", None}
     cat, salieron, fallaron = None, 0, 0
     for c in conversaciones(ig):
-        msgs = ordenados(c)
-        if salieron >= TOPE or not pendiente(msgs, mio, conf, desde, prueba):
+        msgs, k = ordenados(c), codigo(c["id"])
+        suya = bool(estado["charlas"].get(k, {}).get("van"))
+        if salieron >= TOPE or not pendiente(msgs, mio, conf, desde, prueba, suya):
             continue
         try:   # la charla entera y al momento: por si el dueño contestó recién o hay mensajes más viejos
             msgs = ordenados(ig._req("GET", c["id"], fields=f"messages.limit({LARGO}){{id,created_time,from,message}}"))
         except ErrorInstagram as e:
             print("No pude leer una charla:", re.sub(r"\d{6,}", "N", str(e))[:200])
             continue
-        msgs = pendiente(msgs, mio, conf, desde, prueba)
-        k = codigo(c["id"])
-        if not msgs or estado["charlas"].get(k, {}).get("ultimo") == codigo(msgs[-1]["id"]):
+        msgs = pendiente(msgs, mio, conf, desde, prueba, suya)
+        van = estado["charlas"].get(k, {}).get("van", 0)
+        if not msgs or van >= MUCHAS or estado["charlas"].get(k, {}).get("ultimo") == codigo(msgs[-1]["id"]):
             continue
         if cat is None:
             try:
@@ -175,7 +183,7 @@ def responder(simular=False, prueba=False):
             print("Haría:", dec.tipo, dec.motivo)   # el texto y la persona no van al registro
             continue
         # se anota antes de mandar: si algo se corta, nunca le llega dos veces
-        estado["charlas"][k] = {"ultimo": codigo(msgs[-1]["id"]), "cuando": ahora().isoformat(timespec="seconds")}
+        estado["charlas"][k] = {"ultimo": codigo(msgs[-1]["id"]), "cuando": ahora().isoformat(timespec="seconds"), "van": van + bool(dec.texto)}
         guardar(estado)
         if not dec.texto:
             continue
