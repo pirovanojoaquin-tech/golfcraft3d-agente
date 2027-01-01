@@ -1,5 +1,5 @@
 nombre: Valija para 6 pelotas de golf
-descripcion: Valija rígida de 16 × 11 × 6,4 cm con tapa, bisagra y dos broches, y
+descripcion: Valija rígida de 16 × 11 × 5,5 cm con tapa, bisagra y dos broches, y
   6 alojamientos para pelotas de golf. Para llevarlas en la bolsa o el auto, o regalarlas
   armadas. Diseño de un autor independiente, con su permiso.
 personalizable: Color de la valija a elección; broches en blanco
@@ -111,8 +111,8 @@ ig_permalink: https://www.instagram.com/p/DbKFVMhDbki/
 giro_dir: productos/valija-para-6-pelotas-de-golf/fotos/giro
 medidas_mm:
   largo: 160
-  ancho: 118
-  alto: 54
+  ancho: 112
+  alto: 55
 colores_png:
 - negro
 - azul
@@ -146,33 +146,33 @@ tomas:
     - tipo: pelota
       pos:
       - -50
-      - -5.0
-      - 22.0
+      - -0.4
+      - 3.6
     - tipo: pelota
       pos:
       - 0
-      - -5.0
-      - 22.0
+      - -0.4
+      - 3.6
     - tipo: pelota
       pos:
       - 50
-      - -5.0
-      - 22.0
+      - -0.4
+      - 3.6
     - tipo: pelota
       pos:
       - -50
-      - 42.0
-      - 17.0
+      - 44.6
+      - 3.6
     - tipo: pelota
       pos:
       - 0
-      - 42.0
-      - 17.0
+      - 44.6
+      - 3.6
     - tipo: pelota
       pos:
       - 50
-      - 42.0
-      - 17.0
+      - 44.6
+      - 3.6
     - tipo: tee
       desde:
       - 120
@@ -261,33 +261,33 @@ tomas:
     - tipo: pelota
       pos:
       - -50
-      - -5.0
-      - 22.0
+      - -0.4
+      - 3.6
     - tipo: pelota
       pos:
       - 0
-      - -5.0
-      - 22.0
+      - -0.4
+      - 3.6
     - tipo: pelota
       pos:
       - 50
-      - -5.0
-      - 22.0
+      - -0.4
+      - 3.6
     - tipo: pelota
       pos:
       - -50
-      - 42.0
-      - 17.0
+      - 44.6
+      - 3.6
     - tipo: pelota
       pos:
       - 0
-      - 42.0
-      - 17.0
+      - 44.6
+      - 3.6
     - tipo: pelota
       pos:
       - 50
-      - 42.0
-      - 17.0
+      - 44.6
+      - 3.6
     fstop: 5
   color: rojo
   angulo: 62
@@ -312,33 +312,33 @@ tomas:
     - tipo: pelota
       pos:
       - -50
-      - -5.0
-      - 22.0
+      - -0.4
+      - 3.6
     - tipo: pelota
       pos:
       - 0
-      - -5.0
-      - 22.0
+      - -0.4
+      - 3.6
     - tipo: pelota
       pos:
       - 50
-      - -5.0
-      - 22.0
+      - -0.4
+      - 3.6
     - tipo: pelota
       pos:
       - -50
-      - 42.0
-      - 17.0
+      - 44.6
+      - 3.6
     - tipo: pelota
       pos:
       - 0
-      - 42.0
-      - 17.0
+      - 44.6
+      - 3.6
     - tipo: pelota
       pos:
       - 50
-      - 42.0
-      - 17.0
+      - 44.6
+      - 3.6
     - tipo: tee
       desde:
       - 120
@@ -385,33 +385,33 @@ tomas:
     - tipo: pelota
       pos:
       - -50
-      - -5.0
-      - 22.0
+      - -0.4
+      - 3.6
     - tipo: pelota
       pos:
       - 0
-      - -5.0
-      - 22.0
+      - -0.4
+      - 3.6
     - tipo: pelota
       pos:
       - 50
-      - -5.0
-      - 22.0
+      - -0.4
+      - 3.6
     - tipo: pelota
       pos:
       - -50
-      - 42.0
-      - 17.0
+      - 44.6
+      - 3.6
     - tipo: pelota
       pos:
       - 0
-      - 42.0
-      - 17.0
+      - 44.6
+      - 3.6
     - tipo: pelota
       pos:
       - 50
-      - 42.0
-      - 17.0
+      - 44.6
+      - 3.6
     - tipo: tee
       desde:
       - 120
