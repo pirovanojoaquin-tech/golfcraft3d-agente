@@ -69,13 +69,13 @@ dias:
       producto: valija-para-6-pelotas-de-golf
       caption: |
         Seis pelotas al salir. Las que vuelven ya son otro tema 😅
-        Valija rígida de 16 × 11 × 6,4 cm, con tapa, bisagra y dos broches. Cada pelota tiene su lugar: para la bolsa, la guantera o para regalarla armada. Las pelotas no vienen incluidas.
+        Valija rígida de 16 × 11 × 5,5 cm, con tapa, bisagra y dos broches. Cada pelota tiene su lugar: para la bolsa, la guantera o para regalarla armada. Las pelotas no vienen incluidas.
         Elegí el color de la valija y el de los broches 📩
         Diseño de un autor independiente, con su permiso.
         #regalogolf #pelotasdegolf #accesoriosdegolf #bolsadegolf
       slides:
         - {tipo: "portada", foto: "uso-3.jpg", titulo: "Media docena, bien guardada", subtitulo: "Valija para 6 pelotas", etiqueta: "Regalo"}
-        - {tipo: "uso", foto: "uso-2.jpg", titulo: "Tapa y dos broches", texto: "16 × 11 × 6,4 cm", pose: "senala"}
+        - {tipo: "uso", foto: "uso-2.jpg", titulo: "Tapa y dos broches", texto: "16 × 11 × 5,5 cm", pose: "senala"}
         - {tipo: "uso", foto: "uso-1.jpg", titulo: "Un lugar para cada una", texto: "Seis alojamientos a medida", carpi: "Si pierdo una, se nota.", expresion: "sorprendido"}
         - {tipo: "combinaciones"}
         - {tipo: "cta_producto", foto: "uso-3.jpg", nombre_corto: "la valija", estilo: "dividido"}
