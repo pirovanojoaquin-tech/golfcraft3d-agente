@@ -146,32 +146,32 @@ tomas:
     - tipo: pelota
       pos:
       - -50
-      - -0.4
+      - 4.7
       - 3.6
     - tipo: pelota
       pos:
       - 0
-      - -0.4
+      - 4.7
       - 3.6
     - tipo: pelota
       pos:
       - 50
-      - -0.4
+      - 4.7
       - 3.6
     - tipo: pelota
       pos:
       - -50
-      - 44.6
+      - 49.7
       - 3.6
     - tipo: pelota
       pos:
       - 0
-      - 44.6
+      - 49.7
       - 3.6
     - tipo: pelota
       pos:
       - 50
-      - 44.6
+      - 49.7
       - 3.6
     - tipo: tee
       desde:
@@ -261,32 +261,32 @@ tomas:
     - tipo: pelota
       pos:
       - -50
-      - -0.4
+      - 4.7
       - 3.6
     - tipo: pelota
       pos:
       - 0
-      - -0.4
+      - 4.7
       - 3.6
     - tipo: pelota
       pos:
       - 50
-      - -0.4
+      - 4.7
       - 3.6
     - tipo: pelota
       pos:
       - -50
-      - 44.6
+      - 49.7
       - 3.6
     - tipo: pelota
       pos:
       - 0
-      - 44.6
+      - 49.7
       - 3.6
     - tipo: pelota
       pos:
       - 50
-      - 44.6
+      - 49.7
       - 3.6
     fstop: 5
   color: rojo
@@ -312,32 +312,32 @@ tomas:
     - tipo: pelota
       pos:
       - -50
-      - -0.4
+      - 4.7
       - 3.6
     - tipo: pelota
       pos:
       - 0
-      - -0.4
+      - 4.7
       - 3.6
     - tipo: pelota
       pos:
       - 50
-      - -0.4
+      - 4.7
       - 3.6
     - tipo: pelota
       pos:
       - -50
-      - 44.6
+      - 49.7
       - 3.6
     - tipo: pelota
       pos:
       - 0
-      - 44.6
+      - 49.7
       - 3.6
     - tipo: pelota
       pos:
       - 50
-      - 44.6
+      - 49.7
       - 3.6
     - tipo: tee
       desde:
@@ -385,32 +385,32 @@ tomas:
     - tipo: pelota
       pos:
       - -50
-      - -0.4
+      - 4.7
       - 3.6
     - tipo: pelota
       pos:
       - 0
-      - -0.4
+      - 4.7
       - 3.6
     - tipo: pelota
       pos:
       - 50
-      - -0.4
+      - 4.7
       - 3.6
     - tipo: pelota
       pos:
       - -50
-      - 44.6
+      - 49.7
       - 3.6
     - tipo: pelota
       pos:
       - 0
-      - 44.6
+      - 49.7
       - 3.6
     - tipo: pelota
       pos:
       - 50
-      - 44.6
+      - 49.7
       - 3.6
     - tipo: tee
       desde:

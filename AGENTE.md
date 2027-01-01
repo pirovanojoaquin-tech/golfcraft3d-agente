@@ -1104,6 +1104,9 @@ controles automáticos y los dos corren solos en cada `python -m agente.en_uso <
    puede, `ChoqueError` → la toma se **descarta** (no se pisa la foto anterior) y `en_uso.py` avisa
    `AVISO ... toma descartada`. Las superficies (`Pared`, `Piso`, `Zocalo`, `Mesa`, `Alfombra`, planos y
    `is_shadow_catcher`) no cuentan: el producto se apoya en ellas a propósito.
+   **Ojo con las `pos` de la utilería (1/1/2027):** la escena centra el producto **junto con sus `acentos`**. Si los
+   acentos sobresalen (ej. los broches de la valija abierta), el centro se corre: las posiciones se miden contra la caja
+   de modelo + acentos, y se comprueban antes de renderizar con `--tomas --solo X --revisar` (1 minuto).
 2. **Piezas `foto: true` del producto** (pelotas, palos de muestra, tees que van unidos al STL con
    `con_extras` y en las fotos de estudio): `agente/en_uso.py > choques_extras` con **trimesh** (distancia con signo
    de puntos de la pieza extra al producto). Si se mete, busca el desplazamiento mínimo (arriba o hacia afuera,
