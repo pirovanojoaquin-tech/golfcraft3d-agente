@@ -1288,8 +1288,8 @@ Al menos 1 de las 3 historias del día tiene que ser de producto.
 >   borrador y no se publica. Voz: mp3 por línea en `contenido/reels-carpi/voz/<guion>/`, misma de siempre, solo con OK de
 >   créditos. Después se lo mandás al dueño y, con su aprobación, va a `contenido/media/<fecha>/reel.mp4` y al calendario.
 > - **Voz de los reels, paso a paso (30/12/2026):** en ElevenLabs, un nodo de lista con todas las frases (sin asteriscos) conectado
->   en modo `each` a un nodo `tts` (`eleven_v4`, voz de Carpi, `generations_count: 1`): graba todo de una vez y cuesta **medio
->   crédito por carácter** (12 reels + 4 del Club + la bienvenida = 2.332). El estado devuelve hasta 20 enlaces por
+>   en modo `each` a un nodo `tts` (`eleven_v4`, voz de Carpi, `generations_count: 1`): graba todo de una vez y cuesta **entre medio
+>   crédito y un crédito por carácter** (el 1/1/2027 cobró uno entero; 12 reels + 4 del Club + la bienvenida = 2.332). El estado devuelve hasta 20 enlaces por
 >   sesión: el resto, con `creative_get_generations` de a cuatro. Guardá en la misma carpeta `palabras.json`
 >   (`{"1": [[desde, hasta], …]}`, los `words` de cada frase o los de `faster-whisper`): con eso los subtítulos caen justo; sin ese
 >   archivo el reparto es a ojo y en las pausas se corre hasta medio segundo.

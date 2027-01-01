@@ -141,6 +141,12 @@
       "creditos": 110,
       "reel": "2027-02-05",
       "voz": true
+    },
+    {
+      "fecha": "2027-01-01 14:54",
+      "concepto": "Voz de Carpi: video de ML del dispensador",
+      "creditos": 195,
+      "voz": true
     }
   ]
 }

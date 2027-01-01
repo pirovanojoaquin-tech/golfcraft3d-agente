@@ -1,0 +1,15 @@
+# Video para el aviso de Mercado Libre (reglas en AGENTE.md, "Videos en Mercado Libre"). Sin precio, sin logo, sin música.
+producto: dispensador-de-pelotas-para-practicar-putt
+modelo:
+  giro: 90
+  piezas: [cuerpo, rayas, pelotas]
+  colores: [[blanco, rojo, blanco], [negro, amarillo, blanco], [azul, blanco, blanco]]
+musica: null
+tema: petroleo
+rincon: fondos/deck-madera.jpg
+escenas:
+  - {escena: dispensador.gancho, pantalla: entera, aire: 0.6, dice: "¿Cuántas veces te *agachás* para practicar putt?", voz_de: dispensador/1}
+  - {escena: dispensador.uso, pantalla: entera, aire: 0.5, dice: "Cargás *cinco* pelotas atrás, y *bajan* solas.", voz_de: dispensador/2}
+  - {pantalla: entera, aire: 0.5, dice: "Sacás una con la *punta* del putter, *pegás*, y la otra ya está *lista*.", voz_de: dispensador/3}
+  - {pantalla: entera, aire: 0.5, dice: "*Otra*. Y *otra*. Tu espalda, *agradecida*.", voz_de: dispensador/4}
+  - {escena: comunes.cierre, pantalla: entera, titulo: "Dispensador", baja: "Para 5 pelotas · Elegí tu color", tam: 8.6, giro: -0.9, mira: 1.2, limpio: true, dura: 2.6}
