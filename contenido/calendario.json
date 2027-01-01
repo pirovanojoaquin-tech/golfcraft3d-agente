@@ -4998,7 +4998,7 @@
     "imagenes": [
       "contenido/media/2027-01-01/historia-3.jpg"
     ],
-    "estado": "pendiente",
+    "estado": "publicado",
     "estilo": {
       "nombre": "revista·verde-nieve-dorado·luces·serif",
       "temporada": "fiestas",
@@ -5020,7 +5020,9 @@
       "plantilla": "producto",
       "carpi": true,
       "atmosfera": "navideno"
-    }
+    },
+    "ig_media_id": "18122925463817845",
+    "publicado_en": "2027-01-01T20:44:23-03:00"
   },
   {
     "id": "2027-01-02-historia-1",
