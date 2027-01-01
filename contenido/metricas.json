@@ -1,5 +1,5 @@
 {
- "actualizado": "2027-01-01 08:16",
+ "actualizado": "2027-01-01 15:55",
  "ml": {
   "2026-12-15": {
    "anillo-de-precision-para-el-putt": {
@@ -1260,7 +1260,7 @@
  "permisos": {
   "detalle": "El token tiene el permiso de insights",
   "insights": true,
-  "probado": "2027-01-01 08:15",
+  "probado": "2027-01-01 15:54",
   "token": true
  },
  "piezas": {
@@ -6115,6 +6115,7 @@
     "titulo": "condensada"
    },
    "fecha": "2026-12-24",
+   "final": true,
    "hora": "12:30",
    "ig": {
     "alcance": 36,
@@ -6130,7 +6131,7 @@
   },
   "2026-12-24-reel": {
    "duracion_s": 20.0,
-   "edad_h": 181,
+   "edad_h": 189,
    "etiquetas": {
     "ambiente": "living",
     "atmosfera": "tranquilo",
@@ -6166,7 +6167,7 @@
     "tiempo_total_ms": 499323,
     "vistas": 139
    },
-   "medido": "2027-01-01 08:15",
+   "medido": "2027-01-01 15:54",
    "tipo": "REEL"
   },
   "2026-12-25-historia-1": {
@@ -6251,7 +6252,7 @@
    "tipo": "STORY"
   },
   "2026-12-25-post": {
-   "edad_h": 164,
+   "edad_h": 171,
    "etiquetas": {
     "atmosfera": "navideno",
     "carpi": true,
@@ -6280,12 +6281,12 @@
     "me_gusta": 0,
     "vistas": 79
    },
-   "medido": "2027-01-01 08:15",
+   "medido": "2027-01-01 15:54",
    "tipo": "CAROUSEL"
   },
   "2026-12-25-reel": {
    "duracion_s": 20.6,
-   "edad_h": 157,
+   "edad_h": 165,
    "etiquetas": {
     "ambiente": "patio-navidad-verano",
     "atmosfera": "navideno",
@@ -6321,7 +6322,7 @@
     "tiempo_total_ms": 472857,
     "vistas": 137
    },
-   "medido": "2027-01-01 08:15",
+   "medido": "2027-01-01 15:54",
    "tipo": "REEL"
   },
   "2026-12-26-historia-1": {
@@ -6406,7 +6407,7 @@
    "tipo": "STORY"
   },
   "2026-12-26-post": {
-   "edad_h": 140,
+   "edad_h": 147,
    "etiquetas": {
     "atmosfera": "navideno",
     "carpi": true,
@@ -6435,12 +6436,12 @@
     "me_gusta": 1,
     "vistas": 47
    },
-   "medido": "2027-01-01 08:15",
+   "medido": "2027-01-01 15:54",
    "tipo": "CAROUSEL"
   },
   "2026-12-26-reel": {
    "duracion_s": 22.6,
-   "edad_h": 133,
+   "edad_h": 141,
    "etiquetas": {
     "ambiente": "living",
     "atmosfera": "tranquilo",
@@ -6476,7 +6477,7 @@
     "tiempo_total_ms": 406465,
     "vistas": 129
    },
-   "medido": "2027-01-01 08:15",
+   "medido": "2027-01-01 15:54",
    "tipo": "REEL"
   },
   "2026-12-27-historia-1": {
@@ -6561,7 +6562,7 @@
    "tipo": "STORY"
   },
   "2026-12-27-post": {
-   "edad_h": 116,
+   "edad_h": 123,
    "etiquetas": {
     "atmosfera": "navideno",
     "carpi": true,
@@ -6590,12 +6591,12 @@
     "me_gusta": 0,
     "vistas": 38
    },
-   "medido": "2027-01-01 08:15",
+   "medido": "2027-01-01 15:54",
    "tipo": "CAROUSEL"
   },
   "2026-12-27-reel": {
    "duracion_s": 21.3,
-   "edad_h": 109,
+   "edad_h": 117,
    "etiquetas": {
     "ambiente": "verano-pileta",
     "atmosfera": "gracioso",
@@ -6631,7 +6632,7 @@
     "tiempo_total_ms": 643678,
     "vistas": 149
    },
-   "medido": "2027-01-01 08:15",
+   "medido": "2027-01-01 15:54",
    "tipo": "REEL"
   },
   "2026-12-28-historia-1": {
@@ -6716,7 +6717,7 @@
    "tipo": "STORY"
   },
   "2026-12-28-post": {
-   "edad_h": 92,
+   "edad_h": 99,
    "etiquetas": {
     "atmosfera": "navideno",
     "carpi": true,
@@ -6745,12 +6746,12 @@
     "me_gusta": 1,
     "vistas": 44
    },
-   "medido": "2027-01-01 08:15",
+   "medido": "2027-01-01 15:54",
    "tipo": "CAROUSEL"
   },
   "2026-12-28-reel": {
    "duracion_s": 19.8,
-   "edad_h": 85,
+   "edad_h": 93,
    "etiquetas": {
     "ambiente": "club-house",
     "atmosfera": "tranquilo",
@@ -6786,7 +6787,7 @@
     "tiempo_total_ms": 741540,
     "vistas": 130
    },
-   "medido": "2027-01-01 08:15",
+   "medido": "2027-01-01 15:54",
    "tipo": "REEL"
   },
   "2026-12-29-historia-1": {
@@ -6871,7 +6872,7 @@
    "tipo": "STORY"
   },
   "2026-12-29-post": {
-   "edad_h": 68,
+   "edad_h": 75,
    "etiquetas": {
     "atmosfera": "navideno",
     "carpi": true,
@@ -6898,14 +6899,14 @@
     "guardados": 0,
     "interacciones": 0,
     "me_gusta": 0,
-    "vistas": 19
+    "vistas": 24
    },
-   "medido": "2027-01-01 08:15",
+   "medido": "2027-01-01 15:54",
    "tipo": "CAROUSEL"
   },
   "2026-12-29-reel": {
    "duracion_s": 13.5,
-   "edad_h": 61,
+   "edad_h": 69,
    "etiquetas": {
     "ambiente": "living",
     "atmosfera": "tranquilo",
@@ -6941,7 +6942,7 @@
     "tiempo_total_ms": 646593,
     "vistas": 149
    },
-   "medido": "2027-01-01 08:15",
+   "medido": "2027-01-01 15:54",
    "tipo": "REEL"
   },
   "2026-12-30-historia-1": {
@@ -7026,7 +7027,7 @@
    "tipo": "STORY"
   },
   "2026-12-30-post": {
-   "edad_h": 44,
+   "edad_h": 51,
    "etiquetas": {
     "atmosfera": "navideno",
     "carpi": true,
@@ -7055,12 +7056,12 @@
     "me_gusta": 0,
     "vistas": 12
    },
-   "medido": "2027-01-01 08:15",
+   "medido": "2027-01-01 15:54",
    "tipo": "CAROUSEL"
   },
   "2026-12-30-reel": {
    "duracion_s": 17.0,
-   "edad_h": 37,
+   "edad_h": 45,
    "etiquetas": {
     "ambiente": "living",
     "atmosfera": "tranquilo",
@@ -7096,7 +7097,7 @@
     "tiempo_total_ms": 571100,
     "vistas": 139
    },
-   "medido": "2027-01-01 08:15",
+   "medido": "2027-01-01 15:54",
    "tipo": "REEL"
   },
   "2026-12-31-historia-1": {
@@ -7114,6 +7115,7 @@
     "temporada": "navidad"
    },
    "fecha": "2026-12-31",
+   "final": true,
    "hora": "10:00",
    "ig": {
     "alcance": 18,
@@ -7126,7 +7128,7 @@
    "tipo": "STORY"
   },
   "2026-12-31-historia-2": {
-   "edad_h": 16,
+   "edad_h": 24,
    "etiquetas": {
     "atmosfera": "navideno",
     "carpi": true,
@@ -7142,17 +7144,17 @@
    "fecha": "2026-12-31",
    "hora": "16:00",
    "ig": {
-    "alcance": 12,
+    "alcance": 15,
     "compartidas": 0,
     "interacciones": 0,
     "respuestas": 0,
-    "vistas": 14
+    "vistas": 17
    },
-   "medido": "2027-01-01 08:15",
+   "medido": "2027-01-01 15:54",
    "tipo": "STORY"
   },
   "2026-12-31-historia-3": {
-   "edad_h": 12,
+   "edad_h": 19,
    "etiquetas": {
     "atmosfera": "navideno",
     "carpi": true,
@@ -7168,17 +7170,17 @@
    "fecha": "2026-12-31",
    "hora": "20:30",
    "ig": {
-    "alcance": 11,
+    "alcance": 13,
     "compartidas": 0,
     "interacciones": 0,
     "respuestas": 0,
-    "vistas": 11
+    "vistas": 13
    },
-   "medido": "2027-01-01 08:15",
+   "medido": "2027-01-01 15:54",
    "tipo": "STORY"
   },
   "2026-12-31-post": {
-   "edad_h": 20,
+   "edad_h": 27,
    "etiquetas": {
     "atmosfera": "navideno",
     "carpi": true,
@@ -7198,20 +7200,20 @@
    "fecha": "2026-12-31",
    "hora": "12:30",
    "ig": {
-    "alcance": 4,
+    "alcance": 5,
     "comentarios": 0,
     "compartidas": 0,
     "guardados": 0,
     "interacciones": 0,
     "me_gusta": 0,
-    "vistas": 5
+    "vistas": 8
    },
-   "medido": "2027-01-01 08:15",
+   "medido": "2027-01-01 15:54",
    "tipo": "CAROUSEL"
   },
   "2026-12-31-reel": {
    "duracion_s": 17.9,
-   "edad_h": 13,
+   "edad_h": 21,
    "etiquetas": {
     "ambiente": "club-house-navidad",
     "atmosfera": "navideno",
@@ -7236,19 +7238,77 @@
    "fecha": "2026-12-31",
    "hora": "19:00",
    "ig": {
-    "alcance": 26,
+    "alcance": 41,
     "comentarios": 0,
     "compartidas": 0,
     "guardados": 0,
     "interacciones": 0,
     "me_gusta": 0,
-    "retencion": 0.214,
-    "tiempo_medio_ms": 3831,
-    "tiempo_total_ms": 103457,
-    "vistas": 30
+    "retencion": 0.272,
+    "tiempo_medio_ms": 4873,
+    "tiempo_total_ms": 204682,
+    "vistas": 46
    },
-   "medido": "2027-01-01 08:15",
+   "medido": "2027-01-01 15:54",
    "tipo": "REEL"
+  },
+  "2027-01-01-historia-1": {
+   "edad_h": 6,
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": true,
+    "categoria": "accesorio",
+    "dia": "viernes",
+    "formato": "historia",
+    "franja": "manana",
+    "hora": "10:00",
+    "plantilla": "producto",
+    "producto": "estuche-de-cartas-con-cierre",
+    "temporada": "navidad"
+   },
+   "fecha": "2027-01-01",
+   "hora": "10:00",
+   "ig": {
+    "alcance": 0,
+    "compartidas": 0,
+    "interacciones": 0,
+    "respuestas": 0,
+    "vistas": 8
+   },
+   "medido": "2027-01-01 15:54",
+   "tipo": "STORY"
+  },
+  "2027-01-01-post": {
+   "edad_h": 3,
+   "etiquetas": {
+    "atmosfera": "navideno",
+    "carpi": true,
+    "categoria": "accesorio",
+    "colores": "verde-nieve-dorado",
+    "dia": "viernes",
+    "fondo": "luces",
+    "formato": "post",
+    "franja": "mediodia",
+    "gancho": "situacion",
+    "hora": "12:30",
+    "plantilla": "revista",
+    "producto": "estuche-de-cartas-con-cierre",
+    "temporada": "navidad",
+    "titulo": "serif"
+   },
+   "fecha": "2027-01-01",
+   "hora": "12:30",
+   "ig": {
+    "alcance": 1,
+    "comentarios": 0,
+    "compartidas": 0,
+    "guardados": 0,
+    "interacciones": 0,
+    "me_gusta": 0,
+    "vistas": 2
+   },
+   "medido": "2027-01-01 15:54",
+   "tipo": "CAROUSEL"
   }
  },
  "web": {
@@ -7361,10 +7421,10 @@
   },
   "embudo": {
    "abre": 47,
-   "catalogo": 30,
+   "catalogo": 32,
    "ml": 0,
    "quedo": 18,
-   "visita": 239,
+   "visita": 245,
    "visita-ig": 188
   },
   "embudo_dias": {
@@ -7410,10 +7470,10 @@
    },
    "2027-01-01": {
     "abre": 47,
-    "catalogo": 30,
+    "catalogo": 32,
     "ml": 0,
     "quedo": 18,
-    "visita": 239,
+    "visita": 245,
     "visita-ig": 188
    }
   },
