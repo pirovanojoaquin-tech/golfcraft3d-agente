@@ -1,0 +1,12 @@
+# Video para el aviso de Mercado Libre (reglas en AGENTE.md, "Videos en Mercado Libre"). Sin precio, sin logo, sin música.
+producto: valija-para-6-pelotas-de-golf
+modelo: {giro: 180, piezas: [cuerpo, tapa-cerrada, broches-vista], colores: [[negro, negro, blanco], [azul, azul, blanco], [rojo, rojo, blanco]]}
+musica: null
+tema: grafito
+rincon: fondos/deck-madera.jpg
+escenas:
+  - {escena: valija.gancho, pantalla: entera, aire: 0.6, dice: "Las pelotas *nuevas*, *sueltas*, se *pierden*.", voz_de: valija/1}
+  - {escena: valija.uso, pantalla: entera, aire: 0.5, dice: "Acá *entran* *seis*, cada una en su *lugar*.", voz_de: valija/2}
+  - {pantalla: entera, aire: 0.9, dice: "*Cerrás*, *trabás* los broches, y a la *bolsa*.", voz_de: valija/3}
+  - {escena: valija.vuelta, pantalla: entera, aire: 0.7, dice: "Salen *seis*. *Vuelven*, las que *quieren*.", voz_de: valija/4}
+  - {escena: comunes.cierre, pantalla: entera, titulo: "Valija para 6", baja: "Se vende sin las pelotas", tam: 6.6, giro: 0.5, mira: 1.2, limpio: true, dura: 2.6}

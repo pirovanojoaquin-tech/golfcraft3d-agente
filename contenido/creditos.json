@@ -147,6 +147,12 @@
       "concepto": "Voz de Carpi: video de ML del dispensador",
       "creditos": 195,
       "voz": true
+    },
+    {
+      "fecha": "2027-01-01 15:33",
+      "concepto": "Voz de Carpi: videos de ML portalatas, cesto, trofeo y valija",
+      "creditos": 650,
+      "voz": true
     }
   ]
 }

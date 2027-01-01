@@ -1,0 +1,12 @@
+# Video para el aviso de Mercado Libre (reglas en AGENTE.md, "Videos en Mercado Libre"). Sin precio, sin logo, sin música.
+producto: portabebidas-bolsa-de-golf
+modelo: {piezas: [cuerpo], colores: [[azul], [blanco], [negro], [rojo], [amarillo]]}
+musica: null
+tema: terracota
+rincon: fondos/deck-madera.jpg
+escenas:
+  - {escena: portalatas.gancho, pantalla: entera, aire: 0.6, dice: "La lata se te *calienta*, y encima te *moja* la mesa.", voz_de: portalatas/1}
+  - {escena: portalatas.uso, pantalla: entera, aire: 0.5, dice: "Metela en esta *bolsa*: entra *justa*.", voz_de: portalatas/2}
+  - {pantalla: entera, aire: 0.5, dice: "La agarrás del *asa*, y la mano queda *seca*.", voz_de: portalatas/3}
+  - {pantalla: entera, aire: 0.6, dice: "Es la única bolsa que *cargo* con gusto. *¡Salud!*", voz_de: portalatas/4}
+  - {escena: comunes.cierre, pantalla: entera, titulo: "Portalatas", baja: "Para lata de 354 ml · Elegí tu color", tam: 5.4, giro: 0.3, mira: 2, con: portalatas.llena, limpio: true, dura: 2.6}

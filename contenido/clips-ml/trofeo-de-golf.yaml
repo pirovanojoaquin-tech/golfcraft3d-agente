@@ -1,0 +1,12 @@
+# Video para el aviso de Mercado Libre (reglas en AGENTE.md, "Videos en Mercado Libre"). Sin precio, sin logo, sin música.
+producto: trofeo-de-golf
+modelo: {giro: 90, piezas: [golf-trophy], colores: [[amarillo], [gris], [blanco], [negro]]}
+musica: null
+tema: vino
+rincon: fondos/deck-madera.jpg
+escenas:
+  - {escena: trofeo.gancho, pantalla: entera, aire: 0.6, dice: "Ganaste el torneo. ¿Y el *premio?* Un *aplauso*.", voz_de: trofeo/1}
+  - {escena: trofeo.uso, pantalla: entera, aire: 0.5, dice: "Mejor *esto*: un hierro de *veinticinco* centímetros.", voz_de: trofeo/2}
+  - {pantalla: entera, aire: 0.6, dice: "*Primero*, *segundo* y *tercero*, cada uno con su *color*.", voz_de: trofeo/3}
+  - {escena: trofeo.repisa, pantalla: entera, aire: 0.8, dice: "Yo ya le hice *lugar* en la *repisa*. Me falta *ganar*.", voz_de: trofeo/4}
+  - {escena: comunes.cierre, pantalla: entera, titulo: "Trofeo de golf", baja: "25 cm · Se vende por unidad", tam: 5.6, giro: 0.1, mira: 1.9, limpio: true, dura: 2.6}

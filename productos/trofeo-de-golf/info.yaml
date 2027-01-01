@@ -34,20 +34,11 @@ colores_png:
 - rojo
 - azul
 categoria: regalo  # entrenamiento | accesorio | regalo | decoracion (aprendizaje)
-combinaciones:
-- nombre: Oro
-  colores:
-    copa: amarillo
-    base: negro
-- nombre: Plata
-  colores:
-    copa: gris
-    base: negro
 problema: Organizar el torneo con amigos y no tener nada lindo para darle al ganador.
 uso_dificil_en_foto: false
 ficha:
   colores_motivo: 'Amarillo (dorado) primero: es un trofeo; gris plata y blanco para el segundo y tercer puesto.'
-  que_es: 'Un trofeo de golf de 25 cm: la cabeza de un hierro y una pelota sobre una base.'
+  que_es: Un hierro de golf de 25 cm de alto, apoyado sobre su propia base. Es una sola pieza, de un solo color.
   para_que_sirve: Premiar al ganador del torneo entre amigos, la empresa o la familia con un trofeo con forma de
     golf, en dorado, plata o blanco para 1º, 2º y 3º puesto.
   como_se_usa:

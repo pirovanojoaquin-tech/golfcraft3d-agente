@@ -1,0 +1,12 @@
+# Video para el aviso de Mercado Libre (reglas en AGENTE.md, "Videos en Mercado Libre"). Sin precio, sin logo, sin música.
+producto: cesto-pelota-de-golf-grande
+modelo: {piezas: [cesto], colores: [[blanco], [negro], [rojo], [azul], [amarillo]], mate: true}
+musica: null
+tema: noche
+rincon: fondos/deck-madera.jpg
+escenas:
+  - {escena: cesto.uso, pantalla: entera, aire: 0.5, dice: "Este tacho no dice *nada*.", voz_de: cesto-grande/1}
+  - {pantalla: entera, aire: 0.7, dice: "Este, dice *golf*.", voz_de: cesto-grande/2}
+  - {pantalla: entera, aire: 0.6, dice: "Para los *papeles*, o para las *pelotas* que juntaste.", voz_de: cesto-grande/3}
+  - {pantalla: entera, aire: 0.7, dice: "Con el papel también *erro*. *Ahora* sí.", voz_de: cesto-grande/4}
+  - {escena: comunes.cierre, pantalla: entera, titulo: "Cesto grande", baja: "20 × 20 cm · Elegí tu color", tam: 5.2, giro: 0.2, mira: 1.9, con: cesto.lleno, limpio: true, dura: 2.6}

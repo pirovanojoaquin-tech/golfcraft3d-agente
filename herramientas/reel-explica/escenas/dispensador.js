@@ -1,7 +1,7 @@
 /* Dispensador de 5 pelotas para el putt. En el mundo: el frente (bolsillo) mira a la cámara y el costado abierto da a +x.
    La salida de la pelota sale del modelo real: hay que llevarla en diagonal (sube 4 mm); derecho al costado subiría 19. */
-import * as T from "three";
-import { V, C, dice, ini, fin, suena, aroEn, chapa, vive, suave, mez, lim, sale, mezCam, malla, plast } from "../motor.js";
+import { V, dice, ini, fin, suena, aroEn, chapa, vive, suave, mez, lim, sale, mezCam } from "../motor.js";
+import { persona } from "./gente.js";
 import { elProducto, rodada, putter, piso, junto, otraPelota, COSAS, RADIO } from "../golf.js";
 
 const MED = 114.8, PASO = 43.2, X0 = 24.3;                                   // mm del diseño: centro del largo, pelota a pelota, y la primera
@@ -20,16 +20,11 @@ const girada = (d, r) => ({ eje: V(1, 0, 0), gira: d / r });
 /* alguien que se agacha por cada pelota */
 export async function gancho(g, ln) {
   await piso(g, "pasto", { ancho: 8.6, largo: 11, sin: () => false }); const r = 0.3, tA = dice(ln, "agachas"), f = fin(ln), n = 3, a = ini(ln) + 0.25, paso = (f - a - 0.1) / n;
-  const m = new T.Group(); g.add(m); m.position.set(-1.1, 0, 0); m.rotation.y = 0.35;
-  const cap = (p, l, q, c, x, y, z) => { const o = malla(new T.CapsuleGeometry(q, l, 10, 24), plast(c, { roughness: 0.7, clearcoat: 0 }), p); o.position.set(x, y, z); return o; };
-  for (const s of [-1, 1]) { cap(m, 2, 0.27, C.blanco, 0, 1.35, s * 0.42); const z = cap(m, 0.35, 0.2, C.negro, 0.16, 0.2, s * 0.42); z.rotation.z = Math.PI / 2; }
-  const cad = new T.Group(); m.add(cad); cad.position.y = 2.6; cap(cad, 0.5, 0.42, C.negro, 0, 0, 0).rotation.x = Math.PI / 2; const to = cap(cad, 1.25, 0.56, C.azul, 0, 1.05, 0); to.scale.z = 1.15;
-  const cab = malla(new T.SphereGeometry(0.52, 40, 28), plast(0xe8b58a, { roughness: 0.7, clearcoat: 0 }), cad); cab.position.set(0.1, 2.75, 0); const go = malla(new T.SphereGeometry(0.56, 40, 20, 0, 7, 0, 1.5), plast(C.rojo), cad); go.position.set(0.1, 2.83, 0); const vi = malla(new T.CylinderGeometry(0.5, 0.5, 0.07, 32), plast(C.rojo), cad); vi.position.set(0.55, 2.86, 0);
-  const br = [-1, 1].map((s) => { const h = new T.Group(); cad.add(h); h.position.set(0, 1.75, s * 0.78); cap(h, 1.5, 0.2, 0xe8b58a, 0, -0.85, 0); cap(h, 0.3, 0.27, C.azul, 0, -0.12, 0); return h; });
+  const { m, cad, br } = persona(g); m.position.set(-1.1, 0, 0); m.rotation.y = 0.35;
   const caja = chapa("×1", "Agachadas", true); caja.style.fontSize = "92px"; const dol = chapa("¡Ay!", "La espalda"); const pel = [0, 1, 2].map(() => otraPelota(g, r)), baja = (t) => { const u = (t - a) / paso, i = Math.floor(u), v = u - i; return u < 0 || i >= n ? [0, Math.min(n - 1, Math.max(0, i))] : [Math.sin(lim(v / 0.86) * Math.PI) ** 0.8, i]; };
   for (let i = 0; i < n; i++) { suena(a + (i + 0.42) * paso, "pop", 0.9); suena(a + (i + 0.1) * paso, "viento", 0.5); } suena(f - 0.55, "golpe", 0.7);
   return { cam: (t) => ({ p: V(7.5 - (t - ini(ln)) * 0.8, 6.2, 17), m: V(0.2, 2.6, 0), f: 36 }), bola: (t) => ({ p: V(2.6, r, 1.6), r }),
-    pinta: (t) => { const [k, i] = baja(t); cad.rotation.z = -1.5 * k; cad.position.y = 2.6 - 0.12 * k; br.forEach((h) => (h.rotation.z = 1.5 * k + 0.12)); cab.position.y = 2.75; pel.forEach((q, j) => { const q0 = V(0.75, r, 0.6 - j * 1.1), v = (t - a) / paso - j; if (v < 0.43) q.poner({ p: q0 }); else q.poner(null); });
+    pinta: (t) => { const [k, i] = baja(t); cad.rotation.z = -1.5 * k; cad.position.y = 2.6 - 0.12 * k; br.forEach((h) => (h.rotation.z = 1.5 * k + 0.12)); pel.forEach((q, j) => { const q0 = V(0.75, r, 0.6 - j * 1.1), v = (t - a) / paso - j; if (v < 0.43) q.poner({ p: q0 }); else q.poner(null); });
       caja.innerHTML = `<small>Agachadas</small>×${(t - a) / paso > i + 0.42 ? i + 1 : Math.max(1, i)}`; junto(caja, V(g.position.x + 1.2, 6.2, 0), 60, 10, vive(t, a + 0.42 * paso, f)); junto(dol, V(g.position.x - 1.1, 3.4, 0), -250, 40, vive(t, Math.max(tA + 0.3, f - 1), f)); } };
 }
 

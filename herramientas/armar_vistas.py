@@ -90,7 +90,31 @@ def hoyo_flotante():
                                                     z_mastil + m.extents[2] - 1 - b.bounds[1][2])))
 
 
-ARMADOS = {"rampa-de-putt-con-retorno": rampa, "estuche-de-cartas-con-cierre": estuche,
+def valija():
+    """Medido el 1/1/2027 en los agujeros y los pernos. Los broches van ENTRE las dos trabas de cada lado: perno en la tapa y
+    brazo en el cuerpo, a 18,2 mm. Esa medida dice cuánto sube la tapa. Antes la tapa se cruzaba con el cuerpo y los broches
+    estaban 15 mm corridos hacia afuera."""
+    slug = "valija-para-6-pelotas-de-golf"
+    d = RAIZ / "disenos" / slug / "modelo-privado"
+    cuerpo, tapa, broche = (trimesh.load(d / f) for f in ("cuerpo.stl", "tapa.stl", "broche-a.stl"))
+    bisagra, perno = (-51.63, 35.05), (51.12, 45.05)          # ejes (y, z) con la valija cerrada
+
+    def girar(m, grados, eje):        # gira alrededor de un eje paralelo a x
+        return m.copy().apply_transform(trimesh.transformations.rotation_matrix(math.radians(grados), [1, 0, 0], [0, *eje]))
+    cerrada = mover(tapa, [[-1, 0, 0], [0, 1, 0], [0, 0, -1]])             # se imprime dada vuelta
+    c = (cerrada.bounds[0] + cerrada.bounds[1]) / 2
+    cerrada = mover(cerrada, xyz=(-c[0], -c[1], 53.6 + 1.45 - cerrada.bounds[1][2]))
+    parado = mover(broche, [[-1, 0, 0], [0, 0, -1], [0, -1, 0]])
+    parado = mover(parado, xyz=-(parado.bounds[0] + parado.bounds[1]) / 2)
+    broches = trimesh.util.concatenate([mover(parado, xyz=(x, perno[0], perno[1] - 13.5)) for x in (47.25, -47.25)])
+    guardar(slug, "vista.stl", cuerpo, cerrada)
+    guardar(slug, "tapa-cerrada.stl", cerrada)
+    guardar(slug, "broches-vista.stl", broches)
+    guardar(slug, "vista-abierta.stl", cuerpo, girar(cerrada, 105, bisagra))
+    guardar(slug, "broches-abierta.stl", girar(girar(broches, 109, perno), 105, bisagra))
+
+
+ARMADOS = {"valija-para-6-pelotas-de-golf": valija, "rampa-de-putt-con-retorno": rampa, "estuche-de-cartas-con-cierre": estuche,
            "exhibidor-modular-de-pelotas": exhibidor, "hoyo-flotante-con-bandera-para-pileta": hoyo_flotante}
 
 if __name__ == "__main__":
