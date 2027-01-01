@@ -1,5 +1,5 @@
 {
-  "visto_hasta": "2027-01-01T01:05:53+00:00",
+  "visto_hasta": "2027-01-01T01:06:07+00:00",
   "recordados": {
     "84e3fd7a5db6": {
       "mensaje": "2026-11-02T14:33:05+0000",
@@ -12,10 +12,6 @@
     "caabb438862c": {
       "mensaje": "2026-12-31T03:11:43+0000",
       "veces": 1
-    },
-    "e18cec5adb41": {
-      "mensaje": "2027-01-01T01:05:53+0000",
-      "veces": 0
     }
   },
   "aviso_permiso": null
