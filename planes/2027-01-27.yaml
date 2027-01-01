@@ -76,7 +76,7 @@ dias:
       slides:
         - {tipo: "portada", foto: "uso-3.jpg", titulo: "Media docena, bien guardada", subtitulo: "Valija para 6 pelotas", etiqueta: "Regalo"}
         - {tipo: "uso", foto: "uso-2.jpg", titulo: "Tapa y dos broches", texto: "16 × 11 × 5,5 cm", pose: "senala"}
-        - {tipo: "uso", foto: "uso-1.jpg", titulo: "Un lugar para cada una", texto: "Seis alojamientos a medida", carpi: "Si pierdo una, se nota.", expresion: "sorprendido"}
+        - {tipo: "uso", foto: "uso-1.jpg", titulo: "Un lugar para cada una", texto: "Seis alojamientos a medida"}
         - {tipo: "combinaciones"}
         - {tipo: "cta_producto", foto: "uso-3.jpg", nombre_corto: "la valija", estilo: "dividido"}
     historias:
