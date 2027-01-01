@@ -4898,7 +4898,7 @@
       "contenido/media/2027-01-01/post-5.jpg"
     ],
     "caption": "Primer día del año, resaca de brindis y truco en la mesa ♠️\nEstuche rígido con tapa, separador interno y dos trabas a presión para que los mazos no se abran ni se doblen en el bolso. Sirve para juegos de cartas de golf, truco o póker.\n¡Feliz 2027! Pedilo por DM en tu color.\nDiseño original de mteomarch, con permiso.\n#añonuevo #cartas #regalogolf #vacaciones\n#golf #golfargentina #impresion3d #golfcraft3d",
-    "estado": "pendiente",
+    "estado": "publicado",
     "estilo": {
       "nombre": "revista·verde-nieve-dorado·luces·serif",
       "temporada": "fiestas",
@@ -4924,7 +4924,9 @@
       "colores": "verde-nieve-dorado",
       "carpi": true,
       "atmosfera": "navideno"
-    }
+    },
+    "ig_media_id": "18002049900111309",
+    "publicado_en": "2027-01-01T12:44:33-03:00"
   },
   {
     "id": "2027-01-01-historia-2",
