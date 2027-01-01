@@ -1,63 +1,13 @@
 {
  "docs": {
   "meta": {
-   "actualizado": "2026-12-31 15:53",
-   "hoy": "2026-12-31",
-   "commit": "f93ba34",
+   "actualizado": "2027-01-01 08:16",
+   "hoy": "2027-01-01",
+   "commit": "acb1b0c",
    "repo": "https://github.com/pirovanojoaquin-tech/golfcraft3d-agente"
   },
   "hoy": {
    "publicados": [
-    {
-     "id": "2026-12-28-historia-1",
-     "fecha": "2026-12-28",
-     "hora": "10:00",
-     "tipo": "STORY",
-     "producto": "lapicero-bolsa-de-golf-clasica",
-     "nombre": "Lapicero bolsa de golf clásica",
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-28-post",
-     "fecha": "2026-12-28",
-     "hora": "12:30",
-     "tipo": "CAROUSEL",
-     "producto": "lapicero-bolsa-de-golf-clasica",
-     "nombre": "Lapicero bolsa de golf clásica",
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-28-historia-2",
-     "fecha": "2026-12-28",
-     "hora": "16:00",
-     "tipo": "STORY",
-     "producto": null,
-     "nombre": "GolfCraft3D",
-     "estado": "publicado",
-     "mascota": null
-    },
-    {
-     "id": "2026-12-28-reel",
-     "fecha": "2026-12-28",
-     "hora": "19:00",
-     "tipo": "REEL",
-     "producto": "lapicero-bolsa-de-golf-clasica",
-     "nombre": "Lapicero bolsa de golf clásica",
-     "estado": "publicado",
-     "mascota": "carpi"
-    },
-    {
-     "id": "2026-12-28-historia-3",
-     "fecha": "2026-12-28",
-     "hora": "20:30",
-     "tipo": "STORY",
-     "producto": "lapicero-bolsa-de-golf-clasica",
-     "nombre": "Lapicero bolsa de golf clásica",
-     "estado": "publicado",
-     "mascota": null
-    },
     {
      "id": "2026-12-29-historia-1",
      "fecha": "2026-12-29",
@@ -177,9 +127,7 @@
      "nombre": "Portalatas pelota de golf con asa de tee",
      "estado": "publicado",
      "mascota": null
-    }
-   ],
-   "proximos": [
+    },
     {
      "id": "2026-12-31-historia-2",
      "fecha": "2026-12-31",
@@ -187,7 +135,7 @@
      "tipo": "STORY",
      "producto": null,
      "nombre": "GolfCraft3D",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
     },
     {
@@ -197,7 +145,7 @@
      "tipo": "REEL",
      "producto": "portabebidas-pelota-con-asa",
      "nombre": "Portalatas pelota de golf con asa de tee",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": "carpi"
     },
     {
@@ -207,9 +155,11 @@
      "tipo": "STORY",
      "producto": "portabebidas-pelota-con-asa",
      "nombre": "Portalatas pelota de golf con asa de tee",
-     "estado": "pendiente",
+     "estado": "publicado",
      "mascota": null
-    },
+    }
+   ],
+   "proximos": [
     {
      "id": "2027-01-01-historia-1",
      "fecha": "2027-01-01",
@@ -559,6 +509,46 @@
      "nombre": "Hoyo de putt con rampa y flecha",
      "estado": "pendiente",
      "mascota": null
+    },
+    {
+     "id": "2027-01-08-historia-1",
+     "fecha": "2027-01-08",
+     "hora": "10:00",
+     "tipo": "STORY",
+     "producto": "marcador-giratorio-de-linea",
+     "nombre": "Marcador giratorio de línea",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2027-01-08-post",
+     "fecha": "2027-01-08",
+     "hora": "12:30",
+     "tipo": "CAROUSEL",
+     "producto": "marcador-giratorio-de-linea",
+     "nombre": "Marcador giratorio de línea",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2027-01-08-historia-2",
+     "fecha": "2027-01-08",
+     "hora": "16:00",
+     "tipo": "STORY",
+     "producto": null,
+     "nombre": "GolfCraft3D",
+     "estado": "pendiente",
+     "mascota": null
+    },
+    {
+     "id": "2027-01-08-historia-3",
+     "fecha": "2027-01-08",
+     "hora": "20:30",
+     "tipo": "STORY",
+     "producto": "marcador-giratorio-de-linea",
+     "nombre": "Marcador giratorio de línea",
+     "estado": "pendiente",
+     "mascota": null
     }
    ],
    "novedades": [
@@ -775,57 +765,6 @@
     "url": "/_blob/5089aa285854689f477544563fc9c1c6"
    },
    "proximos": [
-    {
-     "id": "2026-12-31-historia-2",
-     "fecha": "2026-12-31",
-     "hora": "16:00",
-     "tipo": "STORY",
-     "producto": null,
-     "nombre": "GolfCraft3D",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-31/historia-2.jpg",
-       "url": "/_blob/930748f7b747f886f1fc9d8f181976ef"
-      }
-     ],
-     "caption": ""
-    },
-    {
-     "id": "2026-12-31-reel",
-     "fecha": "2026-12-31",
-     "hora": "19:00",
-     "tipo": "REEL",
-     "producto": "portabebidas-pelota-con-asa",
-     "nombre": "Portalatas pelota de golf con asa de tee",
-     "estado": "pendiente",
-     "mascota": "carpi",
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-31/reel.mp4",
-       "url": "/_blob/5224a8057bac37be690acdaca4d63dae"
-      }
-     ],
-     "caption": "El brindis de fin de año, con una pelota 🏌️\n\nPara el brindis de fin de año... la lata va en la pelota. El asa es un tee. Feliz año, y ya sabés: el swing se hace con calma.\n\nPortalatas pelota de golf con asa de tee · Diseño original de jgentry, con permiso. Impreso por GolfCraft3D, en el color que quieras.\n#golf #golfargentina #carpincho #golfcraft3d #impresion3d #regalosdegolf"
-    },
-    {
-     "id": "2026-12-31-historia-3",
-     "fecha": "2026-12-31",
-     "hora": "20:30",
-     "tipo": "STORY",
-     "producto": "portabebidas-pelota-con-asa",
-     "nombre": "Portalatas pelota de golf con asa de tee",
-     "estado": "pendiente",
-     "mascota": null,
-     "medios": [
-      {
-       "ruta": "contenido/media/2026-12-31/historia-3.jpg",
-       "url": "/_blob/faf91ae6fd511832c8cf09bcdf6a259d"
-      }
-     ],
-     "caption": ""
-    },
     {
      "id": "2027-01-01-historia-1",
      "fecha": "2027-01-01",
@@ -1529,6 +1468,90 @@
       {
        "ruta": "contenido/media/2027-01-07/historia-3.jpg",
        "url": "/_blob/cd0480f9b9afcf93ec4983a1767312f2"
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "id": "2027-01-08-historia-1",
+     "fecha": "2027-01-08",
+     "hora": "10:00",
+     "tipo": "STORY",
+     "producto": "marcador-giratorio-de-linea",
+     "nombre": "Marcador giratorio de línea",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-08/historia-1.jpg",
+       "url": null
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "id": "2027-01-08-post",
+     "fecha": "2027-01-08",
+     "hora": "12:30",
+     "tipo": "CAROUSEL",
+     "producto": "marcador-giratorio-de-linea",
+     "nombre": "Marcador giratorio de línea",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-08/post-1.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2027-01-08/post-2.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2027-01-08/post-3.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2027-01-08/post-4.jpg",
+       "url": null
+      },
+      {
+       "ruta": "contenido/media/2027-01-08/post-5.jpg",
+       "url": null
+      }
+     ],
+     "caption": "Marcás la bola, leés la caída... y cuando volvés ya no te acordás para dónde era 🤔\nEste marcador se clava con dos púas y tiene un puntero que gira: lo dejás apuntando a tu línea y alineás la pelota tranquilo. Antes de pegar, lo sacás. Mide 4,5 × 2,7 cm y trae tapa para el bolsillo.\nElegí el color del puntero 📩\nDiseño de un autor independiente, con su permiso.\n#marcadordebola #putt #green #accesoriosdegolf\n#golf #golfargentina #impresion3d #golfcraft3d"
+    },
+    {
+     "id": "2027-01-08-historia-2",
+     "fecha": "2027-01-08",
+     "hora": "16:00",
+     "tipo": "STORY",
+     "producto": null,
+     "nombre": "GolfCraft3D",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-08/historia-2.jpg",
+       "url": null
+      }
+     ],
+     "caption": ""
+    },
+    {
+     "id": "2027-01-08-historia-3",
+     "fecha": "2027-01-08",
+     "hora": "20:30",
+     "tipo": "STORY",
+     "producto": "marcador-giratorio-de-linea",
+     "nombre": "Marcador giratorio de línea",
+     "estado": "pendiente",
+     "mascota": null,
+     "medios": [
+      {
+       "ruta": "contenido/media/2027-01-08/historia-3.jpg",
+       "url": null
       }
      ],
      "caption": ""
@@ -3863,8 +3886,8 @@
    "disponible_mes": 22489,
    "gastado_semana": 2511,
    "disponible_semana": 3489,
-   "proyeccion_mes": 38920,
-   "dias_ciclo": 2,
+   "proyeccion_mes": 25947,
+   "dias_ciclo": 3,
    "restante_pct": 0.89956,
    "reels_con_voz": 14,
    "reels_registrados": 14,
@@ -4052,9 +4075,6 @@
   "contenido/grilla/2027-02-13.jpg",
   "contenido/media/destacadas/navidad.jpg",
   "contenido/media/destacadas/regalos.jpg",
-  "contenido/media/2026-12-31/historia-2.jpg",
-  "contenido/media/2026-12-31/reel.mp4",
-  "contenido/media/2026-12-31/historia-3.jpg",
   "contenido/media/2027-01-01/historia-1.jpg",
   "contenido/media/2027-01-01/post-1.jpg",
   "contenido/media/2027-01-01/post-2.jpg",
@@ -4118,6 +4138,14 @@
   "contenido/media/2027-01-07/historia-2.jpg",
   "contenido/media/2027-01-07/reel.mp4",
   "contenido/media/2027-01-07/historia-3.jpg",
+  "contenido/media/2027-01-08/historia-1.jpg",
+  "contenido/media/2027-01-08/post-1.jpg",
+  "contenido/media/2027-01-08/post-2.jpg",
+  "contenido/media/2027-01-08/post-3.jpg",
+  "contenido/media/2027-01-08/post-4.jpg",
+  "contenido/media/2027-01-08/post-5.jpg",
+  "contenido/media/2027-01-08/historia-2.jpg",
+  "contenido/media/2027-01-08/historia-3.jpg",
   "contenido/media/2027-01-10/reel.mp4",
   "contenido/media/2027-01-13/reel.mp4",
   "contenido/media/2027-01-16/reel.mp4",
