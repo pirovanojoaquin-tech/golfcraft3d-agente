@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 77,
+  "siguiente": 78,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -4498,6 +4498,66 @@
       "item_id": "MLA4408013490",
       "link": "http://articulo.mercadolibre.com.ar/MLA-4408013490-portalatas-pelota-de-golf-con-asa-tee-porta-lata-regalo-amarillo-_JM",
       "status_ml": "active"
+    },
+    "estuche-de-cartas-con-cierre": {
+      "codigo": 77,
+      "estado": "error",
+      "pack": 1,
+      "categoria": "MLA457847",
+      "categoria_nombre": "Juegos de Mesa y Cartas > Acc. Juegos de Mesa y Cartas > Acc. Cartas Coleccionables > Cajas y Deckboxes",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 47100,
+          "comision": 6830,
+          "envio": 6190,
+          "envio_sumado": 7300,
+          "filamento": 3747,
+          "ganancia": 30334
+        },
+        {
+          "pack": 2,
+          "precio": 88200,
+          "comision": 12789,
+          "envio": 7290,
+          "envio_sumado": 8600,
+          "filamento": 7494,
+          "ganancia": 60627
+        },
+        {
+          "pack": 3,
+          "precio": 123200,
+          "comision": 17864,
+          "envio": 8290,
+          "envio_sumado": 9700,
+          "filamento": 11240,
+          "ganancia": 85806
+        },
+        {
+          "pack": 5,
+          "precio": 189200,
+          "comision": 27434,
+          "envio": 8590,
+          "envio_sumado": 10100,
+          "filamento": 18734,
+          "ganancia": 134442
+        },
+        {
+          "pack": 10,
+          "precio": 348600,
+          "comision": 50547,
+          "envio": 8790,
+          "envio_sumado": 10300,
+          "filamento": 37468,
+          "ganancia": 251795
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2027-01-01",
+      "sha_fotos": "d59e2c4cc3a85c5270b5c84f8a312e3137f14ec1",
+      "intentos": 1,
+      "desde": 1798818421
     }
   },
   "avisados": {
