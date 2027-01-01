@@ -109,7 +109,7 @@ charla se queda mirando cada 20 a 45 segundos hasta una hora después de su últ
 - **Nunca manda dos veces lo mismo:** si iba a repetirse, avisa que no entendió y se lo pasa al dueño.
 - **No cierra ventas:** cuando la persona quiere comprar, pregunta cómo pagar o deja el código postal, le pasa la venta al dueño con todos los datos y deja
   de vender. También le avisa de reclamos, personalizados, 10 unidades o más y de quien pide hablar con una persona.
-- De día espera 30 min antes de la primera respuesta, por si la toma el dueño; de 22 a 8, y mientras ya atiende, contesta enseguida.
+- Contesta enseguida, de día y de noche (pedido del dueño, 1/1/2027: `espera_min: 0`). Al primer mensaje de alguien nuevo tarda hasta unos 15 min, lo que demora la próxima corrida.
 - Nunca pasa el alias, ni promete fechas, ni calcula envíos, ni da otro descuento que las promos del chat. En el primer mensaje dice que es automático.
 - Lo que sabe del negocio (envíos, pagos, garantía, quiénes son...) está en `config.yaml > respuesta_dm > saber`, sacado de las preguntas frecuentes y los términos de la web: si cambia algo ahí, se cambia también acá. Cuando el dueño contesta algo que el agente no sabía, se suma a esa lista.
 - Nunca se queda mudo: después de pasarle la venta al dueño contesta dudas y anota datos sin vender más; con personalizados, mayoristas o "quiero una persona" avisa y sigue. Solo se calla con un reclamo o cuando escribe el dueño.

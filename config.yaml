@@ -35,7 +35,7 @@ respuesta_comentarios:
 # Atiende en Instagram a quien escribe por primera vez y le pasa la venta al dueño para cerrarla (agente/ausencia.py y vendedor.py).
 respuesta_dm:
   activo: true
-  espera_min: 30               # de día espera esto antes de la primera respuesta, por si la toma el dueño
+  espera_min: 0                # minutos que espera de día antes de la primera respuesta (0 = enseguida, pedido del dueño 1/1/2027)
   noche: [22, 8]               # de 22 a 8 (Argentina) contesta enseguida
   palabra_prueba: carpiprueba  # quien la escribe cuenta como charla nueva desde ese mensaje (para probar desde otra cuenta)
   otros_nombres:               # cómo le dice la gente a cada producto, además de su nombre

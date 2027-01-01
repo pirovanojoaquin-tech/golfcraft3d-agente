@@ -2,8 +2,8 @@
 
 - SOLO charlas nuevas: el primer mensaje de la persona tiene que ser posterior a `desde` (contenido/ausencia.json) y en la charla no
   puede haber nada escrito a mano por el dueño. Apenas el dueño escribe, el agente no contesta más ahí, nunca más.
-- De día espera `espera_min` minutos antes de la primera respuesta, por si la toma el dueño; de noche, y una vez que ya está
-  atendiendo, contesta enseguida. Mientras hay charla no se va: mira cada 20 a 45 segundos hasta una hora después de su última
+- Contesta enseguida, de día y de noche (pedido del dueño, 1/1/2027; `espera_min` en config.yaml vuelve a poner una espera de día).
+  El primer mensaje de alguien nuevo lo ve la próxima corrida, unos 15 minutos como mucho. Mientras hay charla no se va: mira cada 20 a 45 segundos hasta una hora después de su última
   respuesta (QUIETO; pedido del dueño, 31/12/2026). Mientras tanto también atiende los comentarios y los avisos de siempre.
 - Qué dice, cuándo pregunta al dueño y cuándo le pasa la venta: agente/vendedor.py. No cierra ventas ni inventa nada.
 

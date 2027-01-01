@@ -240,7 +240,11 @@ auto = charlar("hola")[0].texto
 assert len(correr([[m("5", h, minutes=40)]])) == 1 and "@cliente5" in avisos[0]
 assert not correr([[m("5", h, minutes=40)]], desde=0)                       # llegó antes de encenderlo
 assert not correr([[m("5", "hola", days=3), m("5", h, minutes=40)]], desde=1)   # ya había escrito antes: no es nuevo
-assert not correr([[m("5", h, minutes=10)]])                                # de día espera al dueño
+assert A.ajustes()["espera_min"] == 0 and len(correr([[m("5", h, minutes=1)]])) == 1   # enseguida también de día (dueño, 1/1/2027)
+_aj = A.ajustes
+A.ajustes = lambda: {**_aj(), "espera_min": 30}
+assert not correr([[m("5", h, minutes=10)]])                                # si se vuelve a poner la espera, de día lo deja al dueño
+A.ajustes = _aj
 assert len(correr([[m("5", "hola", minutes=50), m("1", auto, minutes=9), m("5", h, minutes=1)]])) == 1   # ya lo atiende: enseguida
 assert not correr([[m("5", h, hours=24)]])                                  # se pasaron las 24 horas
 assert not correr([[m("5", h, minutes=60), m("1", "14.300!", minutes=50)]]) # ya contestó el dueño
