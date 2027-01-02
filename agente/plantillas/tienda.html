@@ -58,6 +58,8 @@ button { font: inherit; color: inherit; }
   font-size: 13px; padding: 9px 16px; letter-spacing: .01em; }
 .aviso-promo b { display: inline-block; white-space: nowrap; background: rgba(255, 255, 255, .2); padding: 2px 10px;
   border-radius: 999px; margin-left: 6px; }
+.descanso { position: relative; z-index: 31; background: var(--verde-oscuro); color: #fff; text-align: center; font-weight: 600;
+  font-size: 13px; line-height: 1.45; padding: 9px 16px; text-wrap: balance; }
 header { position: absolute; left: 0; right: 0; z-index: 30; color: #fff; }
 .barra { display: flex; align-items: center; justify-content: space-between; height: 76px; }
 .marca { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; letter-spacing: -.01em; }
@@ -463,6 +465,7 @@ body.en-hero .flotante { opacity: 0; pointer-events: none; transform: translateY
 </head>
 <body class="t-{{TEMPORADA}} en-hero">
 <a class="sr" href="#catalogo">Saltar al catálogo</a>
+{{DESCANSO}}
 <div class="aviso-promo" id="aviso-promo" hidden></div>
 <header>
   <div class="contenedor barra">
@@ -575,11 +578,11 @@ body.en-hero .flotante { opacity: 0; pointer-events: none; transform: translateY
       <div class="compra">
         <div class="paso aparecer"><b>1</b><h3>Elegís</h3><p>Abrí el producto, elegí color y cantidad, y tocá el botón de pedir. El mensaje sale escrito.</p></div>
         <div class="paso aparecer"><b>2</b><h3>Pagás</h3><p>Por transferencia a Mercado Pago. Antes te confirmamos el total con el envío incluido.</p></div>
-        <div class="paso aparecer"><b>3</b><h3>Lo imprimimos</h3><p>Se hace a pedido: normalmente entre 1 y 5 días hábiles. Te avisamos el plazo del tuyo.</p></div>
+        <div class="paso aparecer"><b>3</b><h3>Lo imprimimos</h3><p data-sale>Se hace a pedido: normalmente entre 1 y 5 días hábiles. Te avisamos el plazo del tuyo.</p></div>
         <div class="paso aparecer"><b>4</b><h3>Te llega</h3><p>Lo despachamos por correo. El costo depende de tu código postal.</p></div>
       </div>
       <div class="dudas aparecer">
-        <details><summary>¿Cuánto tardan en responder?</summary><p>Menos de una hora durante el día. Si escribís de noche, te contestamos a la mañana.</p></details>
+        <details><summary>¿Cuánto tardan en responder?</summary><p><span data-descanso="Estamos de descanso: contestamos desde el {vuelve}.">Menos de una hora durante el día. Si escribís de noche, te contestamos a la mañana.</span></p></details>
         <details><summary>¿Cuánto sale el envío?</summary><p>Lo paga quien compra y depende de tu código postal y del tamaño. Pasanos el código postal y te decimos el costo exacto antes de que pagues.</p></details>
         <details><summary>¿Puedo retirar en persona?</summary><p>No hacemos retiro en persona: todos los pedidos salen por correo.</p></details>
         <details><summary>¿Puedo pagar con tarjeta?</summary><p>En los productos que tienen el botón “Comprar en Mercado Libre” pagás con los medios de Mercado Libre. Por WhatsApp o Instagram cobramos por transferencia a Mercado Pago.</p></details>
@@ -622,6 +625,7 @@ body.en-hero .flotante { opacity: 0; pointer-events: none; transform: translateY
   </div>
 </footer>
 
+{{DESCANSO_FIN}}
 <script>
 const PRODUCTOS = {{PRODUCTOS}};
 const CAT = c => c === "decoracion" ? "decoración" : c;
@@ -637,6 +641,9 @@ PRODUCTOS.forEach(p => {
 });
 const DM = "{{DM}}";
 const $ = s => document.querySelector(s);
+// alto de las franjas de arriba: la portada se achica lo mismo
+const altoFranjas = () => document.documentElement.style.setProperty("--aviso", (($("#descanso")?.offsetHeight || 0) + $("#aviso-promo").offsetHeight) + "px");
+altoFranjas(); addEventListener("resize", altoFranjas);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const plata = n => "$" + Math.round(n).toLocaleString("es-AR");
 const wa = texto => EXTRA.whatsapp ? `https://wa.me/${EXTRA.whatsapp}?text=${encodeURIComponent(texto)}` : DM;
@@ -850,6 +857,7 @@ function notaPanel(p) {
   if (p.promo?.descuento && precioUnidad(p, 1).unidad < p.precio_web) notas.push(`${p.promo.nombre}: -${Math.round(p.promo.descuento * 100)}% hasta el ${p.promo.hasta}.`);
   if (cantidadesDe(p).some(c => precioUnidad(p, c).unidad < precioUnidad(p, 1).unidad)) notas.push("Llevando más, pagás menos por unidad.");
   notas.push("Se imprime a pedido: normalmente entre 1 y 5 días hábiles.");
+  if (window.DESCANSO?.aviso) notas.push(DESCANSO.salen);
   $("#p-nota").textContent = notas.join(" ");
 }
 function armarPanel(p) {
@@ -1065,8 +1073,7 @@ $("#menu").addEventListener("click", e => {
 if (EXTRA.promo) {
   const a = $("#aviso-promo"); a.hidden = false;
   a.innerHTML = `${esc(EXTRA.promo.frase)} <b>hasta el ${esc(EXTRA.promo.hasta)}</b>`;
-  const alto = () => document.documentElement.style.setProperty("--aviso", a.offsetHeight + "px");
-  alto(); addEventListener("resize", alto);
+  altoFranjas();
   const combo = EXTRA.promo.combo.map(s => porSlug[s]).filter(p => p && p.colores.length);
   if (combo.length === 2) $("#combo").innerHTML = `<div class="combo aparecer">
     <div class="fotos"><img src="${posterDe(combo[0])}" alt="" loading="lazy">+<img src="${posterDe(combo[1])}" alt="" loading="lazy"></div>
@@ -1081,8 +1088,7 @@ if (LLAVERO) {
   if (!EXTRA.promo) {
     const a = $("#aviso-promo"); a.hidden = false;
     a.innerHTML = `Desde ${plata(desde)}, un llavero de Carpi de regalo <b>hasta el ${esc(r.hasta)}</b>`;
-    const alto = () => document.documentElement.style.setProperty("--aviso", a.offsetHeight + "px");
-    alto(); addEventListener("resize", alto);
+    altoFranjas();
   }
   const foto = s => porSlug[s].en_uso ? `img/${s}/en-uso.webp` : posterDe(porSlug[s]);
   const packs = cantidadesDe(LLAVERO).map(c => `${c} por <b>${plata(precioUnidad(LLAVERO, c).unidad * c)}</b>`).join(" · ");

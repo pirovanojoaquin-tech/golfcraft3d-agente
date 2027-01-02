@@ -28,7 +28,7 @@ from pathlib import Path
 import yaml
 from PIL import Image
 
-from . import calendario, control_fotos, credito, paginas
+from . import calendario, control_fotos, credito, paginas, vacaciones
 from .calendario import RAIZ
 from .disenio import recortar
 
@@ -627,9 +627,11 @@ def generar(salida, previa=False):
     extra["colores_parte"] = {c: CONFIG["colores"][c] for c in COLORES_PARTE}
     extra["heroe"] = heroe(datos, t["clave"])
     extra["regalo"] = regalo_web(datos)
+    extra["descanso"] = vacaciones.para_web(CONFIG)
     categorias = paginas.generar(salida, datos, extra)  # una página por producto y por categoría
     pie = " · ".join(f'<a href="c/{c}/">{paginas.CATEGORIAS[c][0]}</a>' for c in categorias)
-    html = html.replace("{{CONTAR}}", paginas.CONTAR)
+    franja, fin = paginas.descanso(extra["descanso"])
+    html = html.replace("{{CONTAR}}", paginas.CONTAR).replace("{{DESCANSO}}", franja).replace("{{DESCANSO_FIN}}", fin)
     html = (html.replace("{{FAQ}}", paginas.jsonld(preguntas(html))).replace("{{TIENDA_LD}}", paginas.jsonld(datos_tienda(extra)))
                 .replace("{{CATEGORIAS}}", pie))
     html = (html.replace("{{PRODUCTOS}}", json.dumps(datos, ensure_ascii=False).replace("</", "<\\/"))

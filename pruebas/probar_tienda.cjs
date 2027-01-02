@@ -538,6 +538,38 @@ async function enTandas(lista, cuantas, fn) {
   await Promise.all(Array.from({ length: cuantas }, async () => { while (cola.length) await fn(cola.shift()); }));
 }
 
+/** El aviso de descanso (config.yaml > vacaciones): con la fecha simulada se prende y se apaga solo, y entra en 390 px. */
+async function descanso(navegador) {
+  const vista = "descanso", donde = "/";
+  const ctx = await contexto(navegador, { viewport: { width: 390, height: 844 } });
+  const page = await ctx.newPage();
+  try {
+    await abrir(page, base + "/");
+    const d = await page.evaluate(() => EXTRA.descanso);
+    if (!d) return noAplica(vista, donde, "aviso de descanso");
+    const dia = (iso, mas) => new Date(Date.parse(iso + "T15:00:00Z") + mas * 86400000);
+    const ficha = await page.locator("#menu .carta").first().getAttribute("href");
+    for (const [cuando, se_ve, durante] of [[dia(d.avisar_desde, -1), false, false], [dia(d.avisar_desde, 0), true, false],
+                                            [dia(d.desde, 2), true, true], [dia(d.hasta, 1), false, false]]) {
+      await page.clock.setFixedTime(cuando);
+      for (const camino of ["/", new URL(ficha, base + "/").pathname])
+        await probar(vista, page, `el ${cuando.toISOString().slice(0, 10)}`, async () => {
+          await abrir(page, base + camino);
+          exigir(await page.locator("#descanso").isVisible() === se_ve, se_ve ? "no se ve el aviso" : "el aviso sigue a la vista");
+          const texto = await page.locator("body").innerText();
+          exigir(texto.includes("sale desde el " + d.vuelve) === se_ve, "los plazos no dicen desde cuándo salen");
+          if (durante && camino !== "/") exigir(!texto.includes("menos de una hora"), "promete contestar en menos de una hora");
+          exigir(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), "se sale del ancho del celular");
+          return se_ve ? "avisa" : "no avisa";
+        }, camino);
+    }
+  } catch (e) {
+    await anotarFalla(vista, donde, "aviso de descanso", corto(e), page);
+  } finally {
+    await ctx.close();
+  }
+}
+
 async function pagina404(vista, ctx) {
   const page = await ctx.newPage(), camino = "/no-existe-probador/";
   await probar(vista, page, "página 404", async () => {
@@ -583,6 +615,7 @@ async function main() {
     const muestra = Array.from({ length: Math.min(8, productos.length) }, (_, i) => productos[Math.floor(i * productos.length / Math.min(8, productos.length))]);
     const otras = paginas.filter(p => p !== "/");  // la portada se prueba aparte
     await Promise.all([
+      descanso(navegador),
       vistaCompleta(navegador, "PC", { viewport: { width: 1280, height: 800 } }, otras),
       vistaCompleta(navegador, "celular", devices["Pixel 7"], [...paginas.filter(p => p.startsWith("/c/")), ...muestra]),
     ]);

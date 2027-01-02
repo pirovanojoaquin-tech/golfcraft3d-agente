@@ -13,9 +13,9 @@ from pathlib import Path
 import yaml
 from PIL import Image, ImageDraw, ImageFilter
 
-from . import disenio as D
+from . import disenio as D, vacaciones
 from .calendario import RAIZ
-from .paginas import CATEGORIAS
+from .paginas import CATEGORIAS, descanso
 
 CONFIG = yaml.safe_load((RAIZ / "config.yaml").read_text(encoding="utf-8"))
 
@@ -30,7 +30,8 @@ def _contacto():
 
 
 def _pagina(titulo, cuerpo, descripcion, robots="index, follow"):
-    """Página simple con la identidad de la marca (sin JS ni recursos de terceros)."""
+    """Página simple con la identidad de la marca (sin recursos de terceros; JS solo para el aviso de descanso)."""
+    script = "".join(descanso(vacaciones.para_web(CONFIG), con_franja=False)) if "data-sale" in cuerpo else ""
     return f"""<!doctype html>
 <html lang="es">
 <head>
@@ -67,6 +68,7 @@ footer {{ text-align: center; padding: 24px 16px; color: var(--suave); font-size
 {cuerpo}
 </main>
 <footer><a href="/">Volver a la tienda</a> · <a href="/privacidad.html">Privacidad</a> · <a href="/terminos.html">Términos</a> · <a href="/arrepentimiento.html">Botón de arrepentimiento</a></footer>
+{script}
 </body>
 </html>
 """
@@ -126,7 +128,7 @@ tomar el pedido.</li>
 <li>Por WhatsApp o Instagram acordamos el pedido, el pago y el envío. El envío lo paga el comprador, salvo que se
 indique otra cosa.</li>
 <li>Las compras por Mercado Libre se rigen además por los términos de Mercado Libre.</li>
-<li>El plazo de fabricación se informa en cada pedido (normalmente entre 1 y 5 días hábiles), más el tiempo del correo.</li>
+<li data-sale>El plazo de fabricación se informa en cada pedido (normalmente entre 1 y 5 días hábiles), más el tiempo del correo.</li>
 </ul>
 <h2>Cambios, devoluciones y arrepentimiento</h2>
 <ul>
@@ -156,9 +158,17 @@ def arrepentimiento():
 <p>Si compraste un producto de GolfCraft3D a distancia, tenés <b>10 días corridos</b> desde que lo recibiste para
 arrepentirte, sin costo ni explicaciones (Ley 24.240, art. 34, y Resolución 424/2020). No aplica a productos
 personalizados.</p>
-<p>Tocá el botón, contanos qué pedido es y te respondemos dentro de las 24 horas con un <b>código de
-identificación</b> de tu solicitud y los pasos para la devolución.</p>
-<a class="boton" href="{enlace}" target="_blank" rel="noopener">Quiero arrepentirme de mi compra</a>
+<p>Este es el <b>código de identificación</b> de tu solicitud: <b id="codigo">te lo mandamos dentro de las 24 horas</b>. Tocá el botón
+(el código va en el mensaje), contanos qué pedido es y te pasamos los pasos para la devolución.</p>
+<a class="boton" id="arrepentirme" href="{enlace}" target="_blank" rel="noopener">Quiero arrepentirme de mi compra</a>
+<script>
+// el código se arma acá mismo, con la fecha: así la persona lo tiene en el momento, aunque estemos de descanso
+const dia = new Date().toLocaleDateString("en-CA", {{ timeZone: "America/Argentina/Buenos_Aires" }}).replaceAll("-", "");
+const azar = [...crypto.getRandomValues(new Uint8Array(4))].map(n => "ABCDEFGHJKMNPQRSTUVWXYZ23456789"[n % 31]).join("");
+const codigo = `ARR-${{dia}}-${{azar}}`, a = document.getElementById("arrepentirme");
+document.getElementById("codigo").textContent = codigo;
+if (a.href.includes("text=")) a.href = a.href.replace("text=", "text=" + encodeURIComponent(`Código ${{codigo}}. `));
+</script>
 <p class="chico">Si compraste por Mercado Libre, también podés hacerlo desde la app de Mercado Libre &gt; Mis compras.</p>
 """, "Botón de arrepentimiento de GolfCraft3D: cancelá tu compra dentro de los 10 días.")
 

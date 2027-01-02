@@ -1235,25 +1235,22 @@ def plazo(slugs=(), dias=None):
     ids = {i: f"{s} {e}" for s, e, i, _ in avisos_publicados(cargar()) if not slugs or s in slugs}
     if slugs and not ids:
         raise SystemExit("PLAZO: no encontré avisos publicados con ese nombre")
-    lista, ok, mal = list(ids), 0, 0
-    for k in range(0, len(lista), 20):
-        for r in api("GET", "/items", params={"ids": ",".join(lista[k:k + 20]), "attributes": "id,status,sale_terms,shipping"}):
-            it = r.get("body") or {}
-            if r.get("code") != 200 or it.get("status") == "closed":
-                continue
+    ok = mal = 0
+    for item_id, nombre in ids.items():
+        try:
+            it = api("GET", f"/items/{item_id}")
             tiene = next((t.get("value_name") for t in it.get("sale_terms") or [] if t["id"] == "MANUFACTURING_TIME"), None)
-            if tiene == quiero:
+            if it.get("status") == "closed" or tiene == quiero:
                 continue
-            try:
-                api("PUT", f"/items/{it['id']}", json={"sale_terms": [{"id": "MANUFACTURING_TIME", "value_name": quiero}]})
-                ok += 1
-                if slugs:   # cómo quedó de verdad, y que no se haya perdido el envío
-                    n = api("GET", f"/items/{it['id']}")
-                    print(f"PLAZO {ids[it['id']]}: {[t.get('value_name') for t in n.get('sale_terms') or [] if t['id'] == 'MANUFACTURING_TIME'] or 'sin plazo'} "
-                          f"[{n.get('status')} {n.get('sub_status')}] envío {n['shipping'].get('mode')} {n['shipping'].get('logistic_type')} {n['shipping'].get('tags')}")
-            except ErrorML as e:
-                mal += 1
-                print(f"PLAZO {ids[it['id']]}: no se pudo: {str(e)[:300]}")
+            api("PUT", f"/items/{item_id}", json={"sale_terms": [{"id": "MANUFACTURING_TIME", "value_name": quiero}]})
+            ok += 1
+            if slugs:   # cómo quedó de verdad, y que no se haya perdido el envío
+                n = api("GET", f"/items/{item_id}")
+                print(f"PLAZO {nombre}: {[t.get('value_name') for t in n.get('sale_terms') or [] if t['id'] == 'MANUFACTURING_TIME'] or 'sin plazo'} "
+                      f"[{n.get('status')} {n.get('sub_status')}] envío {n['shipping'].get('mode')} {n['shipping'].get('logistic_type')} {n['shipping'].get('tags')}")
+        except ErrorML as e:
+            mal += 1
+            print(f"PLAZO {nombre}: no se pudo: {str(e)[:300]}")
     print(f"PLAZO {quiero or 'sin plazo'}: {ok} cambiados, {mal} con error, {len(ids)} revisados")
     return ok, mal
 

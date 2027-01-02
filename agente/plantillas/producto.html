@@ -31,6 +31,8 @@ img { display: block; max-width: 100%; height: auto; }
 .contenedor { width: min(1240px, 100% - 32px); margin-inline: auto; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+.descanso { position: relative; z-index: 31; background: var(--verde-oscuro); color: #fff; text-align: center; font-weight: 600;
+  font-size: 13px; line-height: 1.45; padding: 9px 16px; text-wrap: balance; }
 header { background: var(--verde); color: #fff; }
 header :focus-visible, .barra-fija :focus-visible { outline-color: var(--verde-oscuro); }
 header :focus-visible { outline-color: #fff; }
@@ -174,6 +176,7 @@ body.con-barra { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
 </head>
 <body class="{{CLASE}}">
 <a class="sr" href="#contenido">Saltar al contenido</a>
+{{DESCANSO}}
 <header>
   <div class="contenedor barra">
     <a class="marca" href="/"><img src="/img/logo.png" alt="" width="36" height="36">GolfCraft3D</a>
@@ -194,6 +197,7 @@ body.con-barra { padding-bottom: calc(74px + env(safe-area-inset-bottom)); }
   </div>
 </footer>
 {{PIE}}
+{{DESCANSO_FIN}}
 <script>
 {{CONTAR}}
 document.addEventListener("click", ev => {

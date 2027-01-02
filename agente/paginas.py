@@ -34,6 +34,32 @@ try {  // una visita por pestaña; aparte, las que llegan desde Instagram
 } catch (e) {}"""
 PLANTILLA = RAIZ / "agente" / "plantillas" / "producto.html"
 
+
+def descanso(d, con_franja=True):
+    """El descanso del dueño (agente/vacaciones.py > para_web): (franja de arriba, script del final). La página es estática y se
+    prende y apaga sola por la fecha argentina. La franja va con su script pegado, así aparece antes de pintar y nada se corre.
+    Al final: `data-sale` suma desde cuándo salen los pedidos (durante el aviso) y `data-descanso` cambia el texto (en el descanso)."""
+    if not d:
+        return "", ""
+    datos = json.dumps(d, ensure_ascii=False).replace("</", "<\\/")
+    div = f'<div class="descanso" id="descanso" role="note" hidden>{escape(d["texto"])}</div>\n' if con_franja else ""
+    franja = f"""{div}<script>
+(() => {{
+  const d = {datos}, hoy = new Date().toLocaleDateString("en-CA", {{ timeZone: "America/Argentina/Buenos_Aires" }});
+  const aviso = hoy >= d.avisar_desde && hoy <= d.hasta;
+  window.DESCANSO = {{ aviso, durante: aviso && hoy >= d.desde, vuelve: d.vuelve, salen: "Por el descanso, sale desde el " + d.vuelve + "." }};
+  const franja = document.getElementById("descanso");
+  if (franja) franja.hidden = !aviso;
+}})();
+</script>"""
+    fin = """<script>
+if (window.DESCANSO && DESCANSO.aviso) {
+  document.querySelectorAll("[data-sale]").forEach(el => el.append(" " + DESCANSO.salen));
+  if (DESCANSO.durante) document.querySelectorAll("[data-descanso]").forEach(el => el.textContent = el.dataset.descanso.replace("{vuelve}", DESCANSO.vuelve));
+}
+</script>"""
+    return franja, fin
+
 # categoría -> (nombre lindo, frase de la página, descripción para buscadores)
 CATEGORIAS = {
     "entrenamiento": ("Entrenamiento", "Ayudas para practicar putt y swing en casa o antes de salir a la cancha.",
@@ -181,7 +207,9 @@ class Sitio:
         ])
 
     def escribir(self, ruta, cabeza, cuerpo, pie="", clase=""):
+        franja, fin = descanso(self.extra.get("descanso"))
         valores = {
+            "DESCANSO": franja, "DESCANSO_FIN": fin,
             "CABEZA": cabeza, "CUERPO": cuerpo, "PIE": pie, "CLASE": clase, "CONTAR": CONTAR, "ANIO": time.strftime("%Y"),
             "PIE_CATEGORIAS": " · ".join(f'<a href="/c/{c}/">{CATEGORIAS[c][0]}</a>' for c in self.categorias),
         }
@@ -285,9 +313,9 @@ class Sitio:
 {muestra}{tamanos}
 <p class="entradilla">{e(p["descripcion"])}</p>
 <div class="envio"><h2 class="rotulo">Pago, envío y plazos</h2><ul>
-<li>Te respondemos en menos de una hora durante el día.</li>
+<li data-descanso="Estamos de descanso: te respondemos desde el {{vuelve}}.">Te respondemos en menos de una hora durante el día.</li>
 <li>Pagás por transferencia a Mercado Pago, con el total ya confirmado.</li>
-<li>Se imprime a pedido: normalmente entre 1 y 5 días hábiles.</li>
+<li data-sale>Se imprime a pedido: normalmente entre 1 y 5 días hábiles.</li>
 <li>Envío por correo a tu cargo, según código postal. Tenés 10 días para cambios.</li>
 </ul><a href="/#comprar">Cómo comprar →</a></div>
 {f'<p class="autor">{e(p["autor"])}.</p>' if p.get("autor") and p["autor"] not in p["descripcion"] else ""}
@@ -378,7 +406,7 @@ class Sitio:
 <div class="botones"><a class="boton principal" id="reabrir" href="{e(general)}" target="_blank" rel="noopener">Abrir {por}</a></div>
 <h2>Qué sigue</h2>
 <div class="bloque"><ol>
-<li>Te respondemos en menos de una hora durante el día, con el total y el envío incluido.</li>
+<li data-descanso="Estamos de descanso: desde el {{vuelve}} te respondemos con el total y el envío incluido.">Te respondemos en menos de una hora durante el día, con el total y el envío incluido.</li>
 <li>Pagás por transferencia a Mercado Pago.</li>
 <li>Lo imprimimos y lo despachamos por correo.</li>
 </ol></div>
