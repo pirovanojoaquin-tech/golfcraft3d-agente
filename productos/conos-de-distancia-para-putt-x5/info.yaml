@@ -20,12 +20,13 @@ printables_id: null
 url: null
 autor: GolfCraft3D
 licencia: Diseño propio
+piezas_nota: 'Las vistas muestran los 5 conos, solo para las fotos. Para imprimir: cuerpo.stl y acento.stl, uno por número (1 a 5).'
 piezas:
 - archivo: cuerpo.stl
-  ruta: disenos/conos-de-distancia-para-putt/cuerpo.stl
+  ruta: disenos/conos-de-distancia-para-putt/vista-cuerpo.stl
   gramos: 25.6
 - archivo: acento.stl
-  ruta: disenos/conos-de-distancia-para-putt/acento.stl
+  ruta: disenos/conos-de-distancia-para-putt/vista-acento.stl
   gramos: 0.2
   color: blanco
 escala: null
@@ -38,7 +39,6 @@ colores_png:
 - amarillo
 - azul
 - negro
-- blanco
 - verde
 reel: true
 en_uso:
@@ -530,4 +530,5 @@ evaluacion:
   regalo: 4
   porque: "Buen ejercicio de distancia; los conos comunes compiten."
   fecha: 2026-12-23
+ml_portada: ml-frente  # de frente se leen los cinco números (2/1/2027)
 ml_categoria: MLA65818  # Equipamiento y Entrenamiento > Conos; con Mercado Envíos, 28/12/2026
