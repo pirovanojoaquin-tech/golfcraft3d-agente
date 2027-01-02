@@ -4632,7 +4632,7 @@
     },
     "exhibidor-modular-de-pelotas": {
       "codigo": 79,
-      "estado": "propuesto",
+      "estado": "error",
       "pack": 1,
       "categoria": "MLA431779",
       "categoria_nombre": "Muebles para el Hogar > Estanterías",
@@ -4685,7 +4685,10 @@
       ],
       "referencia": null,
       "envio_estimado": [],
-      "fecha": "2027-01-02"
+      "fecha": "2027-01-02",
+      "sha_fotos": "d6b92e14be944cbf4b8714604ce1869a394b24b3",
+      "intentos": 1,
+      "desde": 1798904839
     }
   },
   "avisados": {
