@@ -449,6 +449,13 @@ def con_promo(producto, p, fila):
     from .promos import activa_para
     pr = activa_para(producto["slug"])
     if not pr:
+        # Producto con `sin_promo_hasta` que entró en una promo antes de marcarlo: en ML ya está rebajado. Se muestra
+        # ese precio, que es el real, pero sin tachado.
+        from .promos import cargar
+        for otra in cargar().get("activas", []):
+            for a in otra.get("avisos", []):
+                if fila and a["slug"] == producto["slug"] and a["pack"] == p.get("pack") and a.get("precio_promo") and a.get("modo") != "error":
+                    producto["precio"] = precio(a["precio_promo"])
         return
     producto["promo"] = {"nombre": pr["nombre"], "frase": pr.get("frase", ""), "tipo": pr["tipo"],
                          "hasta": time.strftime("%d/%m", time.strptime(pr["hasta"], "%Y-%m-%d")),

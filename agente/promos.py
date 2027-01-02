@@ -79,8 +79,20 @@ def guardar(est):
     ARCHIVO.write_text(json.dumps(est, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def sin_promo(slug):
+    """`sin_promo_hasta: AAAA-MM-DD` en info.yaml: el precio subió hace poco y el tachado sería un "antes" que nunca se
+    cobró (2/1/2027, conos: pasó de $10.000 a $22.400 el mismo día que arrancó Reyes)."""
+    try:
+        hasta = yaml.safe_load((RAIZ / "productos" / slug / "info.yaml").read_text(encoding="utf-8")).get("sin_promo_hasta")
+    except OSError:
+        return False
+    return bool(hasta) and datetime.now(novedades.ARG).strftime("%Y-%m-%d") <= str(hasta)
+
+
 def activa_para(slug, est=None):
     """La promo activa que toca a ese producto (la usa la web)."""
+    if sin_promo(slug):
+        return None
     for pr in (est or cargar()).get("activas", []):
         if slug in pr.get("productos", []):
             return pr
@@ -181,6 +193,8 @@ def reporte():
 def empezar(est, promo, simular):
     lista = []
     for slug, pack, item_id, fila, gmin in avisos(promo.get("productos")):
+        if sin_promo(slug):
+            continue
         if promo["tipo"] == "mayorista":
             lista.append({"slug": slug, "pack": pack, "item_id": item_id, "precio_base": fila["precio"]})
             continue

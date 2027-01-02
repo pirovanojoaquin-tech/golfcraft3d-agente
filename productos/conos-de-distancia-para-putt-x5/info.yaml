@@ -4,6 +4,7 @@ descripcion: Set de 5 conos numerados del 1 al 5. Los ponés a 1, 2, 3, 4 y 5 me
   la distancia.
 personalizable: Color a elección (10 colores de PLA)
 precio: 22400
+sin_promo_hasta: 2027-02-01   # subió de $10.000 el 2/1/2027: sin precio tachado hasta entonces
 gramos: 128.7
 tiempo: 4 h 33 min
 colores:
