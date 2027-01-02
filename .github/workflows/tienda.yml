@@ -1,7 +1,7 @@
 name: Tienda web
 
 # Publica la página de tienda (GitHub Pages) cada vez que cambia un producto o una publicación de Mercado Libre.
-# https://golfcraft3d.github.io (repo de la organización, el link de la bio) revisa cada 10 min si cambió algo y se rearma.
+# https://golfcraft3d.com (repo de la organización, el link de la bio) revisa cada 10 min si cambió algo y se rearma.
 
 on:
   push:

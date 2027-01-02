@@ -25,7 +25,7 @@ from . import asesor
 from .asesor import CIERRA, COMUNES, FRENA, NO, NO_SABE, PARA, SI, SUMO
 from .calendario import RAIZ
 
-WEB = "https://golfcraft3d.github.io"
+WEB = "https://golfcraft3d.com"
 SALUDO = "¡Hola! Soy Carpi, el asistente automático de GolfCraft3D 🤖"   # por esta frase, o por la firma, se reconoce al agente
 FIRMA = "— Carpi 🤖"
 PASE = "Te sigue una persona del equipo por acá"                           # si está en la charla, el agente ya no escribe

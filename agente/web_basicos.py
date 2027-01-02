@@ -19,7 +19,7 @@ from .paginas import CATEGORIAS
 
 CONFIG = yaml.safe_load((RAIZ / "config.yaml").read_text(encoding="utf-8"))
 
-URL = "https://golfcraft3d.github.io"
+URL = "https://golfcraft3d.com"
 ACTUALIZADO = "27/12/2026"
 
 
@@ -222,8 +222,9 @@ def imagen_compartir(salida):
         d.text((64, y), linea, font=f, fill=(255, 255, 255))
         y += int(f.size * 1.2)
     d.text((64, y + 24), "Resuelven problemas reales · en 10 colores", font=D.fuente(27, 600), fill=(214, 236, 224))
-    d.rounded_rectangle((64, y + 92, 470, y + 150), radius=29, fill=(255, 255, 255))
-    d.text((92, y + 103), "golfcraft3d.github.io", font=D.fuente(28, 800), fill=D.VERDE)
+    f = D.fuente(28, 800)
+    d.rounded_rectangle((64, y + 92, 120 + d.textlength("golfcraft3d.com", font=f), y + 150), radius=29, fill=(255, 255, 255))
+    d.text((92, y + 103), "golfcraft3d.com", font=f, fill=D.VERDE)
     im.save(salida / "img" / "og.jpg", quality=86, optimize=True, progressive=True)
 
 

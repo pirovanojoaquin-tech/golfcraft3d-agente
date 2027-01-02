@@ -23,7 +23,7 @@ respuesta_comentarios:
   palabra_prueba: golfprueba   # accion=probar-comentarios contesta solo a esta
   privado: |
     ¡Hola! Soy Carpi 👋 Acá tenés el catálogo de GolfCraft3D, con fotos, colores y precios:
-    https://golfcraft3d.github.io/
+    https://golfcraft3d.com/
 
     ¿Buscás algo para practicar, para la bolsa o para regalar? Contestame por acá y te ayudamos a elegir.
   publico:

@@ -105,7 +105,7 @@ def web(ahora):
     """La web es donde caen los clientes de la publicidad: tiene que abrir y seguir actualizándose sola."""
     problemas = []
     try:
-        with urllib.request.urlopen("https://golfcraft3d.github.io/", timeout=30) as r:
+        with urllib.request.urlopen("https://golfcraft3d.com/", timeout=30) as r:
             html = r.read().decode("utf-8", "replace")
         if 'id="comprar"' not in html or "PRODUCTOS" not in html:
             problemas.append("abre, pero le faltan los productos o la sección Cómo comprar")

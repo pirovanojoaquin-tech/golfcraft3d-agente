@@ -1,6 +1,6 @@
 name: Probar la tienda
 
-# Probador (26/12/2026): abre https://golfcraft3d.github.io en un navegador de verdad, en PC y en celular,
+# Probador (26/12/2026): abre https://golfcraft3d.com en un navegador de verdad, en PC y en celular,
 # toca cada botón como un cliente (pruebas/probar_tienda.cjs) y, si algo falla, avisa al instante por Telegram.
 # Si anda todo no manda nada. No ensucia las métricas: el contador de clics queda bloqueado.
 

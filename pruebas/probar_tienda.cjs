@@ -10,7 +10,7 @@ const path = require("path");
 const { chromium, devices } = require("playwright");
 
 // ---------- argumentos ----------
-let base = "https://golfcraft3d.github.io", salida = null;
+let base = "https://golfcraft3d.com", salida = null;
 const args = process.argv.slice(2);
 for (let i = 0; i < args.length; i++) {
   if (args[i] === "--salida") salida = args[++i];

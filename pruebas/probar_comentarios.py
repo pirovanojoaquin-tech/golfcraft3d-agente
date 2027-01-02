@@ -39,7 +39,7 @@ class IG:
         if ruta.endswith("/messages"):
             cid = json.loads(p["recipient"])["comment_id"]
             if cid == IG.error or (IG.error == "publico" and cid == "z"): raise ErrorInstagram("POST 1/messages -> 400: {'code': 100, 'message': 'no se puede'}")
-            assert "golfcraft3d.github.io" in json.loads(p["message"])["text"]
+            assert "golfcraft3d.com" in json.loads(p["message"])["text"]
             IG.envios.append(cid); return {}
         if IG.error == "publico" and ruta.startswith("z"): raise ErrorInstagram("POST z/replies -> 403: {'code': 10}")
         IG.publicos.append((ruta.split("/")[0], p["message"])); return {}

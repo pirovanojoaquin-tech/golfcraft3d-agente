@@ -12,7 +12,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import parse_qs, unquote, urlparse
 
-URL = "https://golfcraft3d.github.io"
+URL = "https://golfcraft3d.com"
 # no se comparten ni compiten en buscadores: no se les pide canonical ni imagen para compartir
 SIN_COMPARTIR = {"privacidad.html", "terminos.html", "arrepentimiento.html", "404.html", "gracias.html"}
 OBLIGATORIAS = ["index.html", "privacidad.html", "terminos.html", "arrepentimiento.html", "404.html", "gracias.html",

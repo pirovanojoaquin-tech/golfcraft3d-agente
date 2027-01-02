@@ -16,7 +16,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageStat
 from . import disenio as D
 from .calendario import RAIZ
 
-URL = "https://golfcraft3d.github.io"
+URL = "https://golfcraft3d.com"
 # contador público y anónimo: un número por clave, sin cookies ni datos de la persona (lo lee agente/metricas.py)
 CONTAR = """function contar(clave) {
   try { fetch("https://abacus.jasoncameron.dev/hit/golfcraft3d-web/" + clave.slice(0, 64), { mode: "no-cors", keepalive: true }).catch(() => {}); } catch (e) {}

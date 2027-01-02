@@ -17,7 +17,7 @@ import yaml
 
 from .calendario import RAIZ
 
-WEB = "https://golfcraft3d.github.io/"
+WEB = "https://golfcraft3d.com/"
 
 
 def horas(texto):
