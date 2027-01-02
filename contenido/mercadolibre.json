@@ -127,43 +127,48 @@
       "calculo": [
         {
           "pack": 1,
-          "precio": 3100,
-          "comision": 1826,
+          "precio": 20000,
+          "comision": 5940,
           "envio": 0,
-          "filamento": 356,
-          "ganancia": 918
+          "envio_sumado": 0,
+          "filamento": 303,
+          "ganancia": 13757
         },
         {
           "pack": 2,
-          "precio": 6200,
-          "comision": 2322,
-          "envio": 0,
-          "filamento": 712,
-          "ganancia": 3166
+          "precio": 47400,
+          "comision": 7584,
+          "envio": 6190,
+          "envio_sumado": 7400,
+          "filamento": 605,
+          "ganancia": 33021
         },
         {
           "pack": 3,
-          "precio": 8900,
-          "comision": 2754,
-          "envio": 0,
-          "filamento": 1068,
-          "ganancia": 5078
+          "precio": 65100,
+          "comision": 10416,
+          "envio": 6790,
+          "envio_sumado": 8100,
+          "filamento": 908,
+          "ganancia": 46986
         },
         {
           "pack": 5,
           "precio": 13900,
           "comision": 3554,
-          "envio": 0,
-          "filamento": 1780,
-          "ganancia": 8566
+          "envio": 6790,
+          "envio_sumado": 8100,
+          "filamento": 1513,
+          "ganancia": 2043
         },
         {
           "pack": 10,
           "precio": 26200,
           "comision": 7512,
-          "envio": 0,
-          "filamento": 3560,
-          "ganancia": 15128
+          "envio": 6790,
+          "envio_sumado": 8100,
+          "filamento": 3026,
+          "ganancia": 8872
         }
       ],
       "referencia": null,
@@ -178,7 +183,7 @@
         "item_id": "MLA4128844830",
         "link": "http://articulo.mercadolibre.com.ar/MLA-4128844830-guia-altura-tee-golf-regulador-drive-pack-x5-impreso-3d-verde-_JM",
         "precio": 13900,
-        "ganancia": 8566
+        "ganancia": 2043
       },
       "reactivado": {
         "pack": 5,
