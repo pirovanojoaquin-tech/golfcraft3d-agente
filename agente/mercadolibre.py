@@ -737,7 +737,10 @@ def corregir_texto(slug, simular=False):
             print(f"TEXTO {slug} {etiqueta}: no se reconoce la descripción, no se toca")
             continue
         partes[1] = nuevo = " ".join(parrafo(info, n).split())
-        texto = "\n".join(datos.get(l.split(":")[0], l) for l in "\n\n".join(partes).split("\n"))
+        # si el aviso pasó de varias unidades a una (conos, 2/1/2027), se va el renglón "Pack de N unidades."
+        renglones = [l for l in "\n\n".join(partes).split("\n") if n > 1 or not re.fullmatch(r"Pack de \d+ unidades\.", l.strip())]
+        peso = next((v for k, v in datos.items() if k.startswith("Peso ")), None)
+        texto = "\n".join(peso if peso and l.startswith("Peso ") else datos.get(l.split(":")[0], l) for l in renglones)
         if texto == antes or simular:
             print(f"TEXTO {slug} {etiqueta} {item_id}: {'ya estaba' if texto == antes else 'se cambiaría a:'}\n{texto}")
             continue
@@ -758,7 +761,7 @@ def descripcion(info, n, colores, con_variantes):
     lineas = [info["nombre"].upper(), "", parrafo(info, n), ""]
     if n > 1:
         lineas.append(f"Pack de {n} unidades.")
-    lineas += [f"Material: {CONFIG['produccion']['material']} (impreso en 3D).", f"{'Peso del juego' if info.get('medidas_unidad') else 'Peso por unidad'}: {round(info.get('gramos_pieza') or info['gramos'])} g."]
+    lineas += [f"Material: {CONFIG['produccion']['material']} (impreso en 3D).", f"{'Peso del juego' if info.get('medidas_unidad') or re.search(r'[(]x[0-9]+[)]', info['nombre']) else 'Peso por unidad'}: {round(info.get('gramos_pieza') or info['gramos'])} g."]
     if info.get("medidas_unidad"):   # packs: lo que mide cada unidad, no el conjunto de la foto
         m = info["medidas_unidad"]
         lineas.append(f"Medidas aproximadas de cada unidad: {m['largo']} x {m['ancho']} x {m['alto']} mm.")

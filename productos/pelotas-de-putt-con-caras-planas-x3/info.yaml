@@ -49,6 +49,8 @@ combinaciones:
   colores:
     cuerpo: azul
     acento: blanco
+ml_categoria: MLA1345  # Golf > Pelotas
+ml_precios_fijos: {1: 32900}   # aprobado por el dueño el 2/1/2027: envío a cargo del comprador
 ml_titulo: Pelotas De Practica Putt Entrenador Golf Caras Planas X3
 problema: Errás putts cortos y no sabés si le pegaste torcido o apuntaste mal.
 palabra: DERECHO

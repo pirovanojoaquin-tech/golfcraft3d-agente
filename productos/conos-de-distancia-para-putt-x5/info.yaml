@@ -3,9 +3,9 @@ descripcion: Set de 5 conos numerados del 1 al 5. Los ponés a 1, 2, 3, 4 y 5 me
   del hoyo y hacés la escalera de putts, el ejercicio que más mejora el control de
   la distancia.
 personalizable: Color a elección (10 colores de PLA)
-precio: 10000
-gramos: 25.7
-tiempo: 57 min
+precio: 22400
+gramos: 128.7
+tiempo: 4 h 33 min
 colores:
 - rojo
 - amarillo
@@ -24,12 +24,14 @@ piezas_nota: 'Los 5 conos numerados van juntos en una plancha: vista-cuerpo.stl 
 piezas:
 - archivo: cuerpo.stl
   ruta: disenos/conos-de-distancia-para-putt/vista-cuerpo.stl
-  gramos: 25.6
+  gramos: 127.9
 - archivo: acento.stl
   ruta: disenos/conos-de-distancia-para-putt/vista-acento.stl
-  gramos: 0.2
+  gramos: 0.8
   color: blanco
 escala: null
+medidas_unidad: {largo: 52, ancho: 52, alto: 58}
+paquete_mm: {largo: 160, ancho: 110, alto: 58}   # los 5 parados, en dos filas
 medidas_mm:
   largo: 52
   ancho: 52
@@ -530,5 +532,7 @@ evaluacion:
   regalo: 4
   porque: "Buen ejercicio de distancia; los conos comunes compiten."
   fecha: 2026-12-23
+ml_precios_fijos: {1: 32900}   # un juego de 5, aprobado por el dueño el 2/1/2027 (antes: 2 juegos a $24.900, con el peso de un solo cono)
+ml_ficha: {UNITS_PER_PACK: '1', SALE_FORMAT: Unidad}
 ml_portada: ml-frente  # de frente se leen los cinco números (2/1/2027)
 ml_categoria: MLA65818  # Equipamiento y Entrenamiento > Conos; con Mercado Envíos, 28/12/2026
