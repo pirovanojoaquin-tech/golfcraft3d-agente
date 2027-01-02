@@ -20,7 +20,7 @@ printables_id: null
 url: null
 autor: GolfCraft3D
 licencia: Diseño propio
-piezas_nota: 'Las vistas muestran los 5 conos, solo para las fotos. Para imprimir: cuerpo.stl y acento.stl, uno por número (1 a 5).'
+piezas_nota: 'Los 5 conos numerados van juntos en una plancha: vista-cuerpo.stl y vista-acento.stl (184 x 146 mm), en dos colores.'
 piezas:
 - archivo: cuerpo.stl
   ruta: disenos/conos-de-distancia-para-putt/vista-cuerpo.stl
