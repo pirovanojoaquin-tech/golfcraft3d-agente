@@ -4506,7 +4506,7 @@
     },
     "estuche-de-cartas-con-cierre": {
       "codigo": 77,
-      "estado": "error",
+      "estado": "propuesto",
       "pack": 1,
       "categoria": "MLA457847",
       "categoria_nombre": "Juegos de Mesa y Cartas > Acc. Juegos de Mesa y Cartas > Acc. Cartas Coleccionables > Cajas y Deckboxes",
@@ -4559,7 +4559,7 @@
       ],
       "referencia": null,
       "envio_estimado": [],
-      "fecha": "2027-01-01",
+      "fecha": "2027-01-02",
       "sha_fotos": "86073961effe668a88f746ed0ee859e299d7aad2",
       "intentos": 2,
       "desde": 1798840465
