@@ -5033,7 +5033,7 @@
     "imagenes": [
       "contenido/media/2027-01-02/historia-1.jpg"
     ],
-    "estado": "pendiente",
+    "estado": "publicado",
     "estilo": {
       "nombre": "tarjeta·rojo-nieve-dorado·radial·sans",
       "temporada": "fiestas",
@@ -5055,7 +5055,9 @@
       "plantilla": "producto",
       "carpi": true,
       "atmosfera": "navideno"
-    }
+    },
+    "ig_media_id": "17981331893942724",
+    "publicado_en": "2027-01-02T10:14:19-03:00"
   },
   {
     "id": "2027-01-02-post",
