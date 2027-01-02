@@ -21,7 +21,7 @@ CONF = dict(A.ajustes(), activo=True)
 A.ajustes = lambda: CONF
 PRECIOS = {f.parent.name: {"precio": 12000} for f in (A.RAIZ / "productos").glob("*/info.yaml")}
 PRECIOS.update({s: {"precio": p} for s, p in (("escultura-de-golfista", 14300), ("soporte-de-celular-caddie", 15700),
-               ("llavero-de-carpi", 10100), ("trofeo-de-golf", 36000), ("arco-de-putting", 10000), ("lapicero-bolsa-de-golf-clasica", 22200), ("carteles-de-torneo-x2", 21800), ("hoyo-de-putt-con-aro", 11300))})
+               ("llavero-de-carpi", 10100), ("trofeo-de-golf", 36000), ("arco-de-putting", 10000), ("lapicero-bolsa-de-golf-clasica", 22200), ("carteles-de-torneo-x2", 21800), ("hoyo-de-putt-con-aro", 11300), ("conos-de-distancia-para-putt-x5", 22400))})
 PRECIOS["marcador-de-bola"].update(nombre="Marcador de bola x5", incluye="Cinco marcadores iguales.", piezas=5)
 CAT = V.catalogo(CONF, PRECIOS)
 assert CAT["marcador-de-bola"]["nombre"] == "Marcador de bola x5"
