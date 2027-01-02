@@ -19,7 +19,7 @@ on:
   workflow_dispatch:
     inputs:
       accion:
-        description: "proponer | publicar | rechazar | evento | revisar | autorizar | link | diagnostico | calidad | titulos (CAMBIA los títulos publicados) | titulos_simular (solo lectura) | entrada | reporte | fotos | pausar | reactivar | activar_envios | explicar_envio | explicar_envio_simular (solo lectura) | corregir_titulo | completar_ficha | completar_ficha_simular (solo lectura) | corregir_texto | corregir_texto_simular (solo lectura) | sacar_retiro | cambiar_categoria | cambiar_categorias | pasar_con_envio | republicar | moderaciones | por_corregir (solo lectura) | probar_categorias | envios | preguntas | cobros (solo lectura) | clips_ver (solo lectura) | categorias_envio (solo lectura) | arbol_envio (solo lectura) | envio_propio (solo lectura) | comisiones (solo lectura) | plata (números al Drive privado, para el Panel) | plata_probar (solo lectura) | recalcular_comisiones | sumar_envio | actualizar_precio | cotizar | pedido_probar | pedido_publicar | notificaciones (solo lectura) | quejas (solo lectura) | avisos"
+        description: "proponer | publicar | rechazar | evento | revisar | autorizar | link | diagnostico | calidad | titulos (CAMBIA los títulos publicados) | titulos_simular (solo lectura) | entrada | reporte | fotos | pausar | reactivar | activar_envios | explicar_envio | explicar_envio_simular (solo lectura) | corregir_titulo | completar_ficha | completar_ficha_simular (solo lectura) | corregir_texto | corregir_texto_simular (solo lectura) | sacar_retiro | cambiar_categoria | cambiar_categorias | pasar_con_envio | republicar | moderaciones | por_corregir (solo lectura) | probar_categorias | envios | preguntas | cobros (solo lectura) | clips_ver (solo lectura) | categorias_envio (solo lectura) | arbol_envio (solo lectura) | envio_propio (solo lectura) | comisiones (solo lectura) | plata (números al Drive privado, para el Panel) | plata_probar (solo lectura) | recalcular_comisiones | sumar_envio | actualizar_precio | plazo | cotizar | pedido_probar | pedido_publicar | notificaciones (solo lectura) | quejas (solo lectura) | avisos"
         required: true
         default: revisar
       producto:
@@ -113,6 +113,13 @@ jobs:
         run: |   # producto = carpeta, y si el dueño aprobó precios exactos: "carpeta 1=23300 2=42200"
           read -ra DATOS <<< "$PRODUCTO"
           python -m agente.mercadolibre actualizar_precio "${DATOS[@]}"
+
+      # "disponible en N días" de un producto; en el descanso del dueño lo pone y lo saca solo `revisar` (2/1/2027)
+      - name: Poner o sacar el plazo de un aviso (producto = "carpeta dias"; 0 lo saca)
+        if: env.ACCION == 'plazo'
+        run: |
+          read -ra DATOS <<< "$PRODUCTO"
+          python -m agente.mercadolibre plazo "${DATOS[0]}" --dias "${DATOS[1]}"
 
       # cambia solo el renglón de envío del texto, con OK del dueño (26/12/2026). La versión _simular solo lee.
       - name: Explicar el envío en el texto de los avisos (producto = carpetas o "todos")

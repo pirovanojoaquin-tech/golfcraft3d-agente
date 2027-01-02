@@ -12,6 +12,7 @@ El repo es público: en contenido/ausencia.json van solo códigos (hash) y fecha
     python -m agente.ausencia responder [--simular] [--subir]
     python -m agente.ausencia probar [--subir]     # aunque esté apagado: contesta SOLO a quien escribió la palabra de prueba
     python -m agente.ausencia ver "hola" "algo para el putt" "el 2"   # simula una charla (no se conecta a Instagram)
+    python -m agente.ausencia ver --fecha 2027-01-15 "hola"           # la misma, como si fuera ese día
 """
 import argparse
 import functools
@@ -27,7 +28,7 @@ from datetime import datetime, timedelta, timezone
 import requests
 import yaml
 
-from . import telegram
+from . import telegram, vacaciones, vendedor
 from .calendario import RAIZ
 from .instagram import ErrorInstagram, Instagram
 from .mensajes import codigo, conversaciones, es_automatico, fecha
@@ -55,7 +56,7 @@ def config():
 
 def ajustes():
     conf = config().get("respuesta_dm") or {}
-    return {**conf, "ultimos": ultimos()}
+    return {**conf, "ultimos": ultimos(), "vacaciones": vacaciones.datos(ahora().astimezone(ARG).date(), config())}
 
 
 def ultimos():
@@ -304,17 +305,23 @@ def diagnostico():
 
 
 def main():
+    global ahora
     p = argparse.ArgumentParser()
     p.add_argument("accion", choices=["responder", "probar", "ver", "diagnostico", "suscribir"])
     p.add_argument("texto", nargs="*")
     p.add_argument("--simular", action="store_true")
     p.add_argument("--subir", action="store_true")
-    a = p.parse_args()
+    p.add_argument("--fecha", help="solo con `ver`: AAAA-MM-DD")
+    a = p.parse_intermixed_args()
     if a.accion == "suscribir":
         return suscribir()
     if a.accion == "diagnostico":
         return diagnostico()
     if a.accion == "ver":
+        if a.fecha:
+            dia = datetime.fromisoformat(a.fecha).date()
+            ahora = lambda: datetime(dia.year, dia.month, dia.day, 15, tzinfo=timezone.utc)
+            vendedor.hoy = lambda: dia
         conf, charla = ajustes(), []
         cat = catalogo(conf)
         for t in a.texto:

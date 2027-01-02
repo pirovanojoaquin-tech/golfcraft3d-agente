@@ -503,7 +503,88 @@ RECLAMO = "Gracias por avisarnos."
 TIENE = "El equipo ya tiene tu pedido y te confirma el total por acá."
 
 
+# ---------- descanso del dueño (config.yaml > vacaciones). La charla se decide igual que siempre y acá se cambian las frases que hablan
+# de tiempos. Las de config.yaml > respuesta_dm > saber traen la suya en `descanso`.
+URGE = re.compile(r"\b(urgente|me urge|ya mismo|hoy mismo|cuanto antes|lo antes posible|este (finde|fin de semana)|esta semana|reyes|llega(ria)? (para|antes)|"
+                  r"(para|antes del?) (hoy|manana|el finde|el fin de semana|fin de|(el |este )?(lunes|martes|miercoles|jueves|viernes|sabado|domingo)|(el )?\d+))\b")
+
+
+def frases_descanso(conf, motivo=""):
+    """[(cómo se dice siempre, cómo se dice durante el descanso)]. Cada versión nueva lleva la fecha de vuelta."""
+    v = conf["vacaciones"]
+    d, h = v["vuelve_corto"], v["hasta_corto"]
+    demora = (TEXTOS["demora"], f"⏱️ Los pedidos salen desde el {d}. Lo imprimimos a pedido: normalmente tarda de 1 a 5 días hábiles contados desde "
+                                f"el {d}, más lo que demore el correo. Te avisamos el plazo del tuyo antes de que pagues.")
+    if v["previo"]:
+        return [demora, ("normalmente en 1 a 5 días hábiles,", f"normalmente en 1 a 5 días hábiles desde el {d},")]
+    llenar = lambda x: x.replace("{web}", WEB).replace("{vuelve}", d).replace("{hasta}", h)
+    venta = f"{PASE}: desde el {d} te escribe con el total y el envío."
+    reclamo = f"{PASE} desde el {d}."
+    return [
+        *((llenar(s["texto"]), llenar(s["descanso"])) for s in conf.get("saber") or [] if s.get("descanso")),
+        demora,
+        (f"{PASE}.", reclamo if motivo == "reclamo" else venta),
+        (f"{PASE}.", venta if motivo == "reclamo" else reclamo),   # la segunda solo sirve para volver atrás
+        (", así te confirman el total con el envío.", ": queda reservado y no pagás nada ahora."),
+        ("Así te confirman el total con el envío.", f"Así te lo reservo, y desde el {d} te confirman el total con el envío."),
+        ("te contestan por acá", f"te contestan por acá desde el {d}"),
+        ("para que te lo confirme.", f"para que te lo confirme desde el {d}."),
+        ("pero ya se lo pasé al equipo.", f"pero ya se lo pasé al equipo, que contesta desde el {d}."),
+        ("te escribe una persona por acá.", f"te escribe una persona por acá desde el {d}."),
+        ("te escriben por acá.", f"te escriben por acá desde el {d}."),
+        ("te confirma el total por acá.", f"te confirma el total por acá. Será desde el {d}: queda reservado y no pagás nada ahora."),
+        ("por acá: ya les avisé.", f"por acá desde el {d}: ya les dejé el aviso."),
+        ("te lo confirma el equipo por acá.", f"te lo confirma el equipo por acá desde el {d}."),
+        ("así te cotizan bien.", f"así te cotizan bien desde el {d}."),
+        ("para que lo vea con vos.", f"para que lo vea con vos desde el {d}. Perdón por la espera."),
+    ]
+
+
+def notas_descanso(conf):
+    """(lo que dice una sola vez por charla, lo que dice si la persona lo necesita antes de que vuelvan)."""
+    d, h = conf["vacaciones"]["vuelve_corto"], conf["vacaciones"]["hasta_corto"]
+    return (f"🌴 Te cuento: nos tomamos unos días, así que los pedidos nuevos salen desde el {d}." if conf["vacaciones"]["previo"] else
+            f"🌴 Estamos de descanso hasta el {h}: te ayudo a elegir y te reservo el pedido, y sale desde el {d}.",
+            f"Te soy sincero: si lo necesitás antes del {d}, por acá no llega.")
+
+
+def sin_descanso(texto, conf):
+    """Un mensaje del agente como si fuera de un día común: así reconoce lo que ya dijo."""
+    for previo in (False, True):   # una charla puede empezar en los días de aviso y seguir en el descanso
+        c = {**conf, "vacaciones": {**conf["vacaciones"], "previo": previo}}
+        for nota in notas_descanso(c):
+            texto = texto.replace(nota + "\n\n", "").replace("\n\n" + nota, "")
+        for antes, despues_ in reversed(frases_descanso(c)):
+            texto = texto.replace(despues_, antes)
+    return texto
+
+
+def con_descanso(dec, charla, conf):
+    texto = dec.texto
+    for antes, despues_ in frases_descanso(conf, dec.motivo):
+        texto = texto.replace(antes, despues_)
+    intro, no_llega = notas_descanso(conf)
+    ultimo = max((i for i, (n, _) in enumerate(charla) if n), default=-1)
+    arriba = [] if any(intro in t for n, t in charla if n) else [intro]
+    if URGE.search(simple(" . ".join(t for _, t in charla[ultimo + 1:]))):
+        arriba.append(no_llega)
+    partes = texto.split("\n\n")
+    cabeza = [partes.pop(0)] if partes[0] == SALUDO else []
+    pie = [partes.pop()] if partes and partes[-1] == FIRMA else []
+    return "\n\n".join(cabeza + arriba + achicar(partes, cabeza + arriba, pie) + pie)
+
+
 def decidir(charla, cat, conf, regalo=None, colores=()):
+    """La respuesta. Durante el descanso, la misma de siempre con las fechas puestas."""
+    if not conf.get("vacaciones"):
+        return _de_siempre(charla, cat, conf, regalo, colores)
+    dec = _de_siempre([(n, sin_descanso(t, conf) if n else t) for n, t in charla], cat, conf, regalo, colores)
+    if dec.texto:
+        dec.texto = con_descanso(dec, charla, conf)
+    return dec
+
+
+def _de_siempre(charla, cat, conf, regalo=None, colores=()):
     """La respuesta. Junta lo que ya se sabe contestar (saber) con lo que decide la venta, y cuida que no repita ni se quede mudo."""
     dichos, dicho, limpia, sabe = [t for n, t in charla if n], "", [], []
     if any(PASE in t and RECLAMO in t for t in dichos):
@@ -871,6 +952,11 @@ def armar(partes, pregunta, dichos):
                 else "" if "?" in partes[-1] else "Quedó la pregunta de arriba: con eso te recomiendo mejor. ¿Me contás?")
         partes += [otra] if otra and otra not in dichos[-1] else []
     cabeza, pie = ([], [FIRMA]) if any(SALUDO in x or FIRMA in x for x in dichos) else ([SALUDO], [])
+    return "\n\n".join(cabeza + achicar(partes, cabeza, pie) + pie)
+
+
+def achicar(partes, cabeza, pie):
+    """Las partes que entran en un mensaje de Instagram junto con la cabeza y el pie."""
     unir = lambda x: "\n\n".join(cabeza + x + pie)
     while len(unir(partes).encode()) > TOPE_BYTES and any(p.startswith("🎁") for p in partes):
         partes = [p for p in partes if not p.startswith("🎁")]
@@ -878,7 +964,7 @@ def armar(partes, pregunta, dichos):
         partes = [re.sub(r"(?m)^(\d\) .+?: \$[\d.]+?\.) .+$", r"\1", p) for p in partes]
     while len(unir(partes).encode()) > TOPE_BYTES and len(partes) > 2:
         partes.pop(1)
-    return unir(partes)
+    return partes
 
 
 def aviso(dec, usuario, charla, cat, regalo=None, conf=None):
@@ -908,7 +994,18 @@ def aviso(dec, usuario, charla, cat, regalo=None, conf=None):
              "reclamo": "👉 Contestale vos. Yo no le escribo más.", "especial": "👉 Cotizáselo vos. Mientras no le escribas, yo sigo la charla.",
              "persona": "👉 Escribile vos. Mientras no le escribas, yo lo voy ayudando.",
              "largo": "👉 Seguila vos. Yo no le escribo más."}[dec.motivo]
-    debe = [x.strip()[:150] for i, (n, x) in enumerate(charla) if not n and i + 1 < len(charla) and any(y in charla[i + 1][1] for y in (DUDA, OTRA_DUDA, ADJUNTO))]
+    v, titulo, dichas = (conf or {}).get("vacaciones"), MOTIVOS[dec.motivo], charla
+    if v:
+        dichas = [(n, sin_descanso(x, conf) if n else x) for n, x in charla]
+        if v["previo"]:
+            falta += f"\n🌴 Le dije que los pedidos nuevos salen desde el {v['vuelve_corto']}."
+        elif dec.motivo == "cerrar":
+            titulo = "🌴 RESERVADO"
+            falta = (f"👉 Desde el {v['vuelve_corto']}: cotizá el envío, pasale el total y el alias. Le dije que no paga nada hasta entonces. "
+                     "Hasta que le escribas, yo solo le contesto dudas.")
+        else:
+            falta += f"\n🌴 Le dije que el equipo contesta desde el {v['vuelve_corto']}."
+    debe = [x.strip()[:150] for i, (n, x) in enumerate(dichas) if not n and i + 1 < len(dichas) and any(y in dichas[i + 1][1] for y in (DUDA, OTRA_DUDA, ADJUNTO))]
     if debe and dec.motivo != "duda":   # lo que quedó sin contestar mientras el agente seguía
         falta += "\n❓ Le quedó sin contestar: " + " · ".join(f"«{e(x or 'una foto, un audio o una publicación')}»" for x in debe)
     copiar = ""
@@ -927,6 +1024,6 @@ def aviso(dec, usuario, charla, cat, regalo=None, conf=None):
         if n > 1:
             copiar += "\n(Desde 2 iguales hay descuento en los de más de $10.000: el precio de la web ya lo calcula.)"
     datos = "\n".join(x for x in datos if x)
-    armado = lambda charla: (f"<b>{MOTIVOS[dec.motivo]}</b>: {quien}\n{datos}{chr(10) if datos else ''}\n{falta}\n\n<b>La charla:</b>\n{charla}\n🤖 "
+    armado = lambda charla: (f"<b>{titulo}</b>: {quien}\n{datos}{chr(10) if datos else ''}\n{falta}\n\n<b>La charla:</b>\n{charla}\n🤖 "
                              f"{e(dec.texto)}{copiar}")
     return armado(dijo) if len(armado(dijo)) < 3900 else armado("(es larga: mirala en Instagram)")

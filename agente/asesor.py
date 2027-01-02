@@ -109,6 +109,9 @@ def alcanza(slug, precio, cat, conf):
 
 def fecha_tope(conf, hoy):
     f = min(hoy + timedelta(days=conf["promo_chat"]["dias"]), date.fromisoformat(conf["promo_chat"]["vence"]))
+    v = conf.get("vacaciones")
+    if v:   # durante el descanso nadie confirma: hay tiempo hasta 3 días después de la vuelta
+        f = max(f, v["vuelve"] + timedelta(days=3))
     return f"{f.day}/{f.month}"
 
 

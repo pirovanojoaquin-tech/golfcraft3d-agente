@@ -17,7 +17,7 @@ os.environ["IG_ACCESS_TOKEN"] = "x"
 A.time.sleep = lambda s: None
 A.ESTADO = Path(tempfile.mkdtemp()) / "a.json"
 M.ESTADO = A.ESTADO.with_name("m.json")
-CONF = dict(A.ajustes(), activo=True)
+CONF = dict(A.ajustes(), activo=True, vacaciones=None)   # el descanso se prueba aparte, más abajo
 A.ajustes = lambda: CONF
 PRECIOS = {f.parent.name: {"precio": 12000} for f in (A.RAIZ / "productos").glob("*/info.yaml")}
 PRECIOS.update({s: {"precio": p} for s, p in (("escultura-de-golfista", 14300), ("soporte-de-celular-caddie", 15700),
@@ -201,6 +201,83 @@ CONF["promo_chat"] = PROMO
 A_, AHORA = AHORA, datetime(2027, 2, 2, tzinfo=timezone.utc)
 assert "🎁" not in charlar("cuanto sale el trofeo?")[0].texto                        # el regalo venció el 31/1
 AHORA = A_
+
+
+# ---------- el descanso del dueño (13 al 20/1/2027): vende y reserva sin cobrar, y nunca promete respuesta ni envío antes del 21/1
+from agente import vacaciones as VAC
+YML = {"vacaciones": {"activo": True, "desde": "2027-01-13", "hasta": "2027-01-20", "vuelve": "2027-01-21", "avisar_desde": "2027-01-11"}}
+assert VAC.datos(datetime(2027, 1, 10).date(), YML) is None and VAC.datos(datetime(2027, 1, 12).date(), YML)["previo"] and VAC.datos(datetime(2027, 1, 21).date(), YML) is None
+assert VAC.datos(datetime(2027, 1, 13).date(), YML)["vuelve_corto"] == "21/1" and VAC.datos(datetime(2027, 1, 20).date(), YML)
+assert VAC.datos(datetime(2027, 1, 15).date(), {}) is None and VAC.datos(datetime(2027, 1, 15).date(), {"vacaciones": {**YML["vacaciones"], "activo": False}}) is None
+assert VAC.para_web(YML, datetime(2027, 1, 2).date())["texto"] == "Estamos de descanso del 13 al 20 de enero. Podés pedir igual: los pedidos salen desde el 21/1."
+assert VAC.para_web(YML, datetime(2027, 1, 21).date()) is None
+A_, AHORA = AHORA, datetime(2027, 1, 15, 15, 0, tzinfo=timezone.utc)
+V.hoy = lambda: AHORA.date()
+CONF["vacaciones"] = VAC.datos(AHORA.date(), YML)
+INTRO, NO_LLEGA = V.notas_descanso(CONF)
+assert INTRO == "🌴 Estamos de descanso hasta el 20/1: te ayudo a elegir y te reservo el pedido, y sale desde el 21/1."
+todas = []
+
+
+def descanso(*textos):
+    x = charlar(*textos)
+    todas.extend(y.texto for y in x if y.texto)
+    assert sum(INTRO in (y.texto or "") for y in x) == 1 and INTRO in next(y.texto for y in x if y.texto), (textos, x)   # una sola vez, al principio
+    return x
+
+
+assert "?" in descanso("hola")[0].texto
+x = descanso("hola", "algo para el putt", "me falla la distancia", "el 1", "para mi", "azul", "no", "quiero 2", "1425")   # compra completa
+assert "tu código postal" in " ".join(y.texto for y in x) and x[-1].motivo == "cerrar" and x[-1].datos["cp"] == "1425", x
+venta = next(y.texto for y in x if V.PASE in y.texto)
+assert "queda reservado y no pagás nada ahora" in venta and "desde el 21/1 te escribe" in venta and "desde el 21/1" in x[-1].texto, (venta, x[-1].texto)
+x = descanso("quiero el trofeo", "negro y mi cp es 5000", "cuanto tarda en llegar?", "gracias")   # reservado, sin cobrar, y después del pase sigue
+assert "queda reservado y no pagás nada ahora" in x[0].texto and "desde el 21/1 te escribe con el total y el envío" in x[0].texto and "código postal" in x[0].texto, x[0].texto
+assert [y.motivo for y in x[:2]] == ["cerrar"] * 2 and "desde el 21/1" in x[2].texto and "días hábiles" in x[2].texto and x[3].tipo == "nada", x
+t = V.aviso(x[0], "x", [(False, "quiero el trofeo")], CAT, A.regalo(CAT), CONF)
+assert "🌴 RESERVADO" in t and "Desde el 21/1: cotizá el envío" in t and "LISTO PARA CERRAR" not in t, t
+x = descanso("alquilan carros?", "hola?")
+assert x[0].tipo == "duda" and "te contestan por acá desde el 21/1" in x[0].texto, x[0].texto
+x = descanso("me llegó roto", "hola?")
+assert x[0].motivo == "reclamo" and "Perdón" in x[0].texto and "desde el 21/1" in x[0].texto and x[1].tipo == "nada", x
+for q in ("hacen con mi logo?", "quiero 30 llaveros", "necesito 50 para un torneo", "puedo hablar con una persona?", ""):
+    assert "desde el 21/1" in descanso(q)[0].texto, q
+for q in ("cuanto tarda?", "cuanto demora en llegar?", "tienen stock?"):
+    assert "salen desde el 21/1" in descanso(q)[0].texto, q
+for q in ("lo necesito para este fin de semana", "necesito el trofeo para el sábado", "lo tenés para hoy? es urgente"):
+    assert NO_LLEGA in descanso(q)[0].texto, q
+assert NO_LLEGA not in descanso("quiero el trofeo")[0].texto
+for q in ("¿en cuánto contestan?", "cuanto tardan en responder?"):
+    y = descanso(q)[0]
+    assert "responde desde el 21/1" in y.texto and "menos de una hora" not in y.texto, y
+assert "desde que volvemos el 21/1" in descanso("como hago el pedido?")[0].texto
+for s in CONF["saber"]:   # lo que habla de tiempos tiene su versión para el descanso
+    if re.search("menos de una hora|días hábiles|ya les avisé|te pasa un presupuesto|te confirma el total", s.get("texto", "")):
+        assert "{vuelve}" in s.get("descanso", ""), s["texto"]
+CONF["promo_chat"] = {**PROMO, "activa": True, "vence": "2027-01-31"}
+x = descanso("el trofeo", "esta caro")
+assert "hasta el 24/1" in x[1].texto, x[1].texto
+x = descanso("arco de putting", "para mi", "lo pienso")
+assert "antes de que termine el 24/1" in x[2].texto, x[2].texto
+CONF["promo_chat"] = PROMO
+for t in todas:
+    assert not re.search("menos de una hora|ya te contestan|en un rato", t) and len(t.encode()) < 1000, t
+    assert all("21/1" in p for p in t.split("\n\n") if "días hábiles" in p), t
+    assert "te contestan por acá" not in t.replace("te contestan por acá desde el 21/1", ""), t
+# los días de aviso (11 y 12): contesta y cierra como siempre, pero lo que se pida ya sale a la vuelta
+AHORA = datetime(2027, 1, 12, 15, 0, tzinfo=timezone.utc)
+CONF["vacaciones"] = VAC.datos(AHORA.date(), YML)
+x = charlar("cuanto tarda?", "cuanto tardan en responder?", "quiero el trofeo", "como hago el pedido?")
+assert "salen desde el 21/1" in x[0].texto and sum("🌴" in y.texto for y in x) == 1 and "menos de una hora" in x[1].texto, x
+assert "así te confirman el total con el envío." in x[2].texto and not any("no pagás nada ahora" in y.texto for y in x), x
+assert all("21/1" in p for y in x for p in y.texto.split("\n\n") if "días hábiles" in p), x
+for dia in (10, 21):   # antes del aviso y el día que vuelve: todo como siempre
+    AHORA = datetime(2027, 1, dia, 15, 0, tzinfo=timezone.utc)
+    CONF["vacaciones"] = VAC.datos(AHORA.date(), YML)
+    x = charlar("cuanto tarda?", "cuanto tardan en responder?", "quiero el trofeo")
+    assert "🌴" not in " ".join(y.texto for y in x) and "menos de una hora" in x[1].texto and "así te confirman el total con el envío." in x[2].texto, (dia, x)
+CONF["vacaciones"], AHORA = None, A_
+V.hoy = lambda: AHORA.date()
 
 
 # ---------- a quién le contesta

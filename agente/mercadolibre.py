@@ -33,7 +33,7 @@ from datetime import datetime, timedelta, timezone
 import requests
 import yaml
 
-from . import calendario, credito, novedades, telegram
+from . import calendario, credito, novedades, telegram, vacaciones
 from .calendario import RAIZ
 
 CONFIG = yaml.safe_load((RAIZ / "config.yaml").read_text(encoding="utf-8"))
@@ -867,8 +867,8 @@ def armar_item(slug, p, info, up=False):
         "available_quantity": CFG["stock"], "buying_mode": "buy_it_now", "condition": "new",
         "listing_type_id": CFG["tipo_publicacion"],
         # sin "tiempo de disponibilidad" (ML lo pide para la calidad): las piezas se imprimen en menos de un día
-        "sale_terms": ([{"id": "MANUFACTURING_TIME", "value_name": f"{CFG['dias_preparacion']} días"}]
-                       if CFG["dias_preparacion"] else []),
+        "sale_terms": ([{"id": "MANUFACTURING_TIME", "value_name": f"{CFG['dias_preparacion'] or dias_descanso()} días"}]
+                       if CFG["dias_preparacion"] or dias_descanso() else []),
         "shipping": ({"mode": "not_specified", "local_pick_up": False, "free_shipping": False} if a_convenir(info) else
                      {"mode": "me2", "local_pick_up": False, "free_shipping": precio >= CFG["umbral_envio_gratis"]}),
         "attributes": [{"id": "BRAND", "value_name": "GolfCraft3D"}, {"id": "MODEL", "value_name": info["nombre"][:60]}],
@@ -1221,6 +1221,52 @@ def avisos_publicados(estado):
                 yield slug, f"x{p['entrada']['pack']}", p["entrada"]["item_id"], p["entrada"]["pack"]
 
 
+def dias_descanso():
+    """Días de plazo para lo que se compre durante el descanso del dueño (config.yaml > vacaciones): hasta que vuelve más 4, así
+    alcanza para imprimir y llevarlo al correo. 0 si no hay descanso."""
+    v = vacaciones.datos()
+    return (v["vuelve"] - datetime.now(ARG).date()).days + 4 if v else 0
+
+
+def plazo(slugs=(), dias=None):
+    """Pone (o saca, con 0) el "disponible en N días" de los avisos. Sin slugs, todos. Solo toca los que no lo tienen como corresponde."""
+    dias = dias_descanso() if dias is None else dias
+    quiero = f"{dias} días" if dias else None
+    ids = {i: f"{s} {e}" for s, e, i, _ in avisos_publicados(cargar()) if not slugs or s in slugs}
+    if slugs and not ids:
+        raise SystemExit("PLAZO: no encontré avisos publicados con ese nombre")
+    lista, ok, mal = list(ids), 0, 0
+    for k in range(0, len(lista), 20):
+        for r in api("GET", "/items", params={"ids": ",".join(lista[k:k + 20]), "attributes": "id,status,sale_terms,shipping"}):
+            it = r.get("body") or {}
+            if r.get("code") != 200 or it.get("status") == "closed":
+                continue
+            tiene = next((t.get("value_name") for t in it.get("sale_terms") or [] if t["id"] == "MANUFACTURING_TIME"), None)
+            if tiene == quiero:
+                continue
+            try:
+                api("PUT", f"/items/{it['id']}", json={"sale_terms": [{"id": "MANUFACTURING_TIME", "value_name": quiero}]})
+                ok += 1
+                if slugs:   # cómo quedó de verdad, y que no se haya perdido el envío
+                    n = api("GET", f"/items/{it['id']}")
+                    print(f"PLAZO {ids[it['id']]}: {[t.get('value_name') for t in n.get('sale_terms') or [] if t['id'] == 'MANUFACTURING_TIME'] or 'sin plazo'} "
+                          f"[{n.get('status')} {n.get('sub_status')}] envío {n['shipping'].get('mode')} {n['shipping'].get('logistic_type')} {n['shipping'].get('tags')}")
+            except ErrorML as e:
+                mal += 1
+                print(f"PLAZO {ids[it['id']]}: no se pudo: {str(e)[:300]}")
+    print(f"PLAZO {quiero or 'sin plazo'}: {ok} cambiados, {mal} con error, {len(ids)} revisados")
+    return ok, mal
+
+
+def descanso():
+    """En cada revisión: durante el descanso mantiene el plazo al día, y la semana siguiente se asegura de que no quede puesto."""
+    v, hoy = vacaciones._leer(None, None)
+    if v and v.get("avisar_desde", v["desde"]) <= hoy <= v["vuelve"] + timedelta(days=7):
+        ok, mal = plazo()
+        if mal and hoy <= v["hasta"]:
+            telegram.enviar(f"⚠️ Mercado Libre no aceptó el plazo del descanso en {mal} avisos.")
+
+
 def calidad():
     """Puntaje de calidad de cada aviso (el "53 · 3 objetivos" de la web de ML) y qué objetivos faltan."""
     estado = cargar()
@@ -1258,7 +1304,7 @@ def mejorar_calidad():
         extra = atributos_principales(info_producto(slug), n, atributos, ya)
         if extra:
             cambios["attributes"] = extra
-        if any(t["id"] == "MANUFACTURING_TIME" for t in it.get("sale_terms") or []) and not CFG["dias_preparacion"]:
+        if any(t["id"] == "MANUFACTURING_TIME" for t in it.get("sale_terms") or []) and not (CFG["dias_preparacion"] or dias_descanso()):
             cambios["sale_terms"] = [{"id": "MANUFACTURING_TIME", "value_name": None}]
         for clave, valor in cambios.items():
             try:
@@ -1602,6 +1648,7 @@ def revisar():
     for p in [*estado["productos"].values(), *(estado.get("pedidos") or {}).values()]:
         if p.get("item_id"):
             procesar_aviso(p["item_id"])
+    descanso()
     print("revisión ok")
 
 
@@ -2335,6 +2382,9 @@ def main():
     e.add_argument("topic")
     e.add_argument("recurso")
     sub.add_parser("autorizar").add_argument("codigo")
+    pz = sub.add_parser("plazo")   # plazo <slug> --dias=10 · plazo <slug> --dias=0 lo saca
+    pz.add_argument("slugs", nargs="+")
+    pz.add_argument("--dias", type=int, required=True)
     a = ap.parse_args()
     if a.cmd == "link":
         link_autorizacion()
@@ -2387,6 +2437,8 @@ def main():
         print(subir(a.mensaje, a.rutas))
     elif a.cmd == "avisar":
         avisar(a.slug, a.sha)
+    elif a.cmd == "plazo":
+        plazo(a.slugs, a.dias)
     elif a.cmd == "evento":
         evento(a.topic, a.recurso)
     else:
