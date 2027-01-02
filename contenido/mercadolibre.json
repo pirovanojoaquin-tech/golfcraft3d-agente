@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 78,
+  "siguiente": 79,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -4563,6 +4563,63 @@
       "sha_fotos": "86073961effe668a88f746ed0ee859e299d7aad2",
       "intentos": 2,
       "desde": 1798840465
+    },
+    "pelotas-de-putt-con-caras-planas-x3": {
+      "codigo": 78,
+      "estado": "propuesto",
+      "pack": 1,
+      "categoria": "MLA1345",
+      "categoria_nombre": "Golf > Pelotas",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 32900,
+          "comision": 8584,
+          "envio": 0,
+          "envio_sumado": 0,
+          "filamento": 3788,
+          "ganancia": 20528
+        },
+        {
+          "pack": 2,
+          "precio": 88500,
+          "comision": 14160,
+          "envio": 6790,
+          "envio_sumado": 8100,
+          "filamento": 7575,
+          "ganancia": 59975
+        },
+        {
+          "pack": 3,
+          "precio": 123300,
+          "comision": 19728,
+          "envio": 7290,
+          "envio_sumado": 8700,
+          "filamento": 11363,
+          "ganancia": 84919
+        },
+        {
+          "pack": 5,
+          "precio": 190800,
+          "comision": 30528,
+          "envio": 8290,
+          "envio_sumado": 9900,
+          "filamento": 18938,
+          "ganancia": 133044
+        },
+        {
+          "pack": 10,
+          "precio": 352000,
+          "comision": 56320,
+          "envio": 8590,
+          "envio_sumado": 10300,
+          "filamento": 37876,
+          "ganancia": 249214
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2027-01-01"
     }
   },
   "avisados": {
