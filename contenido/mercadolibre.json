@@ -1367,43 +1367,48 @@
       "calculo": [
         {
           "pack": 1,
-          "precio": 12500,
-          "comision": 3911,
+          "precio": 32900,
+          "comision": 8584,
           "envio": 0,
-          "filamento": 1028,
-          "ganancia": 7561
+          "envio_sumado": 0,
+          "filamento": 4376,
+          "ganancia": 19940
         },
         {
           "pack": 2,
-          "precio": 24900,
-          "comision": 7905,
-          "envio": 0,
-          "filamento": 2056,
-          "ganancia": 14939
+          "precio": 99500,
+          "comision": 15920,
+          "envio": 8290,
+          "envio_sumado": 9900,
+          "filamento": 8752,
+          "ganancia": 66538
         },
         {
           "pack": 3,
-          "precio": 35500,
-          "comision": 10432,
-          "envio": 0,
-          "filamento": 3084,
-          "ganancia": 21984
+          "precio": 138000,
+          "comision": 22080,
+          "envio": 8590,
+          "envio_sumado": 10300,
+          "filamento": 13127,
+          "ganancia": 94203
         },
         {
           "pack": 5,
-          "precio": 55900,
-          "comision": 8944,
-          "envio": 0,
-          "filamento": 5140,
-          "ganancia": 41816
+          "precio": 212100,
+          "comision": 33936,
+          "envio": 8790,
+          "envio_sumado": 10500,
+          "filamento": 21879,
+          "ganancia": 147495
         },
         {
           "pack": 10,
-          "precio": 105500,
-          "comision": 16880,
-          "envio": 0,
-          "filamento": 10280,
-          "ganancia": 78340
+          "precio": 393800,
+          "comision": 63008,
+          "envio": 10890,
+          "envio_sumado": 13000,
+          "filamento": 43758,
+          "ganancia": 276144
         }
       ],
       "referencia": null,
