@@ -4506,7 +4506,7 @@
     },
     "estuche-de-cartas-con-cierre": {
       "codigo": 77,
-      "estado": "propuesto",
+      "estado": "error",
       "pack": 1,
       "categoria": "MLA457847",
       "categoria_nombre": "Juegos de Mesa y Cartas > Acc. Juegos de Mesa y Cartas > Acc. Cartas Coleccionables > Cajas y Deckboxes",
@@ -4560,9 +4560,9 @@
       "referencia": null,
       "envio_estimado": [],
       "fecha": "2027-01-02",
-      "sha_fotos": "86073961effe668a88f746ed0ee859e299d7aad2",
-      "intentos": 2,
-      "desde": 1798840465
+      "sha_fotos": "749326778500d6bc50570425aace4e531e24bb40",
+      "intentos": 3,
+      "desde": 1798862493
     },
     "pelotas-de-putt-con-caras-planas-x3": {
       "codigo": 78,
