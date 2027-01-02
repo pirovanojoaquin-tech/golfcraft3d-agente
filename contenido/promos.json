@@ -1,25 +1,772 @@
 {
   "activas": [
     {
-      "clave": "chica-hoyo-de-putt-con-aro-2026-12-28",
-      "nombre": "Mejor precio por mayor en Hoyo de putt con aro para alfombra",
-      "tamanio": "chica",
-      "tipo": "mayorista",
+      "clave": "reyes-2027",
+      "nombre": "Reyes",
+      "tamanio": "grande",
+      "tipo": "descuento",
       "descuento": 0.1,
-      "productos": [
-        "hoyo-de-putt-con-aro"
+      "frase": "Regalos de Reyes con 10% off",
+      "desde": "2027-01-02",
+      "hasta": "2027-01-06",
+      "motivo": "fecha fuerte (Reyes): la gente busca regalos y compara precios",
+      "combo": [
+        "marcador-de-linea-para-pelota",
+        "hoyo-de-putt-con-rampa-y-flecha"
       ],
-      "desde": "2026-12-28",
-      "hasta": "2027-01-03",
-      "frase": "Llevando 2 o más, 10% off",
-      "motivo": "ya se vende: probamos subir el ticket con precio por cantidad",
+      "productos": [
+        "anillo-de-precision-para-el-putt",
+        "anotador-de-golpes-9-hoyos",
+        "arbol-de-navidad-de-pelotas-de-golf",
+        "arco-de-putting",
+        "arreglapiques-con-marcador",
+        "bandera-de-golf-para-el-jardin",
+        "base-de-tee-para-pasto-sintetico-x3",
+        "capsula-roscada-para-tees",
+        "cartel-golf",
+        "cesto-pelota-de-golf",
+        "cesto-pelota-de-golf-grande",
+        "clip-de-gorra-para-tee",
+        "conos-de-distancia-para-putt-x5",
+        "contador-de-golpes-de-bolsillo",
+        "cuenco-green",
+        "devolucion-de-bola-para-el-putt",
+        "dispensador-de-pelotas-para-practicar-putt",
+        "entrenador-de-alineacion-zwing",
+        "entrenador-de-presion-para-el-putt",
+        "escultura-de-golfista",
+        "etiqueta-de-bolsa-con-tu-nombre",
+        "exhibidor-de-pared-para-12-pelotas",
+        "exhibidor-hoyo-en-uno-con-tu-nombre",
+        "gorro-de-papa-noel-para-tu-pelota-de-golf",
+        "guia-de-agarre-para-el-palo",
+        "herramienta-de-golf-5-en-1",
+        "hoyo-de-practica-con-bandera",
+        "hoyo-de-putt-con-aro",
+        "hoyo-de-putt-con-banderin",
+        "hoyo-de-putt-con-rampa-y-flecha",
+        "hoyo-flotante-con-bandera-para-pileta",
+        "lapicero-bolsa-de-golf-clasica",
+        "llavero-de-carpi",
+        "maceta-pelota-de-golf",
+        "marcador-de-bola",
+        "marcador-de-gorra-con-contador",
+        "marcador-de-linea-para-pelota",
+        "marcadores-de-bola-con-tu-inicial-x4",
+        "marcadores-de-bola-navidenos-x4",
+        "marcadores-de-green-x5",
+        "pack-de-8-tees-de-golf",
+        "pelota-de-golf-articulada",
+        "pelotas-de-putt-con-caras-planas-x3",
+        "porta-guante-de-golf",
+        "porta-pelota-y-tees-para-la-bolsa",
+        "portabebidas-bolsa-de-golf",
+        "portabebidas-pelota-con-asa",
+        "portalapices-pelota-con-agujeros",
+        "portatees-colgante",
+        "portatees-con-argolla",
+        "portautiles-bolsa-de-golf-grande",
+        "portautiles-pelota-de-golf",
+        "posa-palos-para-el-green",
+        "posavasos-de-golf-x4",
+        "puertas-de-putt-x3",
+        "rampa-de-putt-con-retorno",
+        "rampa-de-velocidad-para-putt",
+        "recogepelotas-para-el-putter",
+        "riel-de-golpe-para-el-putt",
+        "soporte-de-alineacion-para-launch-monitor",
+        "soporte-de-celular-caddie",
+        "soporte-de-pared-para-3-palos",
+        "soporte-de-plano-de-swing",
+        "soporte-para-guante-con-forma-de-mano",
+        "tee-calado-para-alfombra-x3",
+        "tees-de-aletas-x10",
+        "trofeo-de-golf",
+        "union-en-t-para-varillas-de-alineacion",
+        "valija-para-6-pelotas-de-golf",
+        "varillas-de-alineacion-desmontables",
+        "varillas-de-alineacion-hexagonales"
+      ],
       "avisos": [
+        {
+          "slug": "guia-de-agarre-para-el-palo",
+          "pack": 5,
+          "item_id": "MLA2232924659",
+          "precio_base": 32900,
+          "precio_promo": 29600,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "guia-de-agarre-para-el-palo",
+          "pack": 2,
+          "item_id": "MLA4128844806",
+          "precio_base": 16000,
+          "precio_promo": 14400,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "clip-de-gorra-para-tee",
+          "pack": 10,
+          "item_id": "MLA4123281448",
+          "precio_base": 25800,
+          "precio_promo": 23200,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "clip-de-gorra-para-tee",
+          "pack": 5,
+          "item_id": "MLA4128894236",
+          "precio_base": 13800,
+          "precio_promo": 12400,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "marcador-de-bola",
+          "pack": 10,
+          "item_id": "MLA2233219441",
+          "precio_base": 25800,
+          "precio_promo": 23200,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "marcador-de-bola",
+          "pack": 5,
+          "item_id": "MLA4128968448",
+          "precio_base": 13800,
+          "precio_promo": 12400,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "arco-de-putting",
+          "pack": 5,
+          "item_id": "MLA4132599720",
+          "precio_base": 32900,
+          "precio_promo": 29600,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "pack-de-8-tees-de-golf",
+          "pack": 5,
+          "item_id": "MLA4132643832",
+          "precio_base": 27000,
+          "precio_promo": 24300,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "pack-de-8-tees-de-golf",
+          "pack": 3,
+          "item_id": "MLA4132599748",
+          "precio_base": 17300,
+          "precio_promo": 15500,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "entrenador-de-alineacion-zwing",
+          "pack": 1,
+          "item_id": "MLA2423206971",
+          "precio_base": 101400,
+          "precio_promo": 91200,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "trofeo-de-golf",
+          "pack": 1,
+          "item_id": "MLA4145712510",
+          "precio_base": 82500,
+          "precio_promo": 74200,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "riel-de-golpe-para-el-putt",
+          "pack": 2,
+          "item_id": "MLA2255796127",
+          "precio_base": 26500,
+          "precio_promo": 23800,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "marcador-de-linea-para-pelota",
+          "pack": 3,
+          "item_id": "MLA4160369160",
+          "precio_base": 26500,
+          "precio_promo": 23800,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "marcador-de-linea-para-pelota",
+          "pack": 2,
+          "item_id": "MLA4392026028",
+          "precio_base": 18500,
+          "precio_promo": 16600,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "soporte-de-plano-de-swing",
+          "pack": 2,
+          "item_id": "MLA2423292907",
+          "precio_base": 42200,
+          "precio_promo": 37900,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "soporte-de-plano-de-swing",
+          "pack": 1,
+          "item_id": "MLA2423191309",
+          "precio_base": 23300,
+          "precio_promo": 20900,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "anillo-de-precision-para-el-putt",
+          "pack": 2,
+          "item_id": "MLA2423242779",
+          "precio_base": 28900,
+          "precio_promo": 26000,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "anillo-de-precision-para-el-putt",
+          "pack": 1,
+          "item_id": "MLA2423292935",
+          "precio_base": 14500,
+          "precio_promo": 13000,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "union-en-t-para-varillas-de-alineacion",
+          "pack": 3,
+          "item_id": "MLA2423141379",
+          "precio_base": 32000,
+          "precio_promo": 28800,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "union-en-t-para-varillas-de-alineacion",
+          "pack": 1,
+          "item_id": "MLA2423204187",
+          "precio_base": 11300,
+          "precio_promo": 10100,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "devolucion-de-bola-para-el-putt",
+          "pack": 1,
+          "item_id": "MLA2276229777",
+          "precio_base": 90100,
+          "precio_promo": 81000,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "entrenador-de-presion-para-el-putt",
+          "pack": 1,
+          "item_id": "MLA4184363490",
+          "precio_base": 28200,
+          "precio_promo": 25300,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "marcadores-de-bola-con-tu-inicial-x4",
+          "pack": 10,
+          "item_id": "MLA4391936694",
+          "precio_base": 27300,
+          "precio_promo": 24500,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "marcadores-de-bola-con-tu-inicial-x4",
+          "pack": 5,
+          "item_id": "MLA4391924956",
+          "precio_base": 14500,
+          "precio_promo": 13000,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "arreglapiques-con-marcador",
+          "pack": 10,
+          "item_id": "MLA4396988010",
+          "precio_base": 30800,
+          "precio_promo": 27700,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "arreglapiques-con-marcador",
+          "pack": 3,
+          "item_id": "MLA2450557151",
+          "precio_base": 10500,
+          "precio_promo": 9400,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "porta-guante-de-golf",
+          "pack": 3,
+          "item_id": "MLA4206050968",
+          "precio_base": 32000,
+          "precio_promo": 28800,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "porta-guante-de-golf",
+          "pack": 2,
+          "item_id": "MLA2295598347",
+          "precio_base": 22500,
+          "precio_promo": 20200,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "exhibidor-de-pared-para-12-pelotas",
+          "pack": 1,
+          "item_id": "MLA2295703847",
+          "precio_base": 68900,
+          "precio_promo": 62000,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "conos-de-distancia-para-putt-x5",
+          "pack": 1,
+          "item_id": "MLA2368238333",
+          "precio_base": 32900,
+          "precio_promo": 29600,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "porta-pelota-y-tees-para-la-bolsa",
+          "pack": 2,
+          "item_id": "MLA4334314800",
+          "precio_base": 25800,
+          "precio_promo": 23200,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "etiqueta-de-bolsa-con-tu-nombre",
+          "pack": 5,
+          "item_id": "MLA4334232282",
+          "precio_base": 32900,
+          "precio_promo": 29600,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "etiqueta-de-bolsa-con-tu-nombre",
+          "pack": 2,
+          "item_id": "MLA4334232392",
+          "precio_base": 15300,
+          "precio_promo": 13700,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "soporte-de-alineacion-para-launch-monitor",
+          "pack": 1,
+          "item_id": "MLA4391974404",
+          "precio_base": 28000,
+          "precio_promo": 25200,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "exhibidor-hoyo-en-uno-con-tu-nombre",
+          "pack": 1,
+          "item_id": "MLA2398064059",
+          "precio_base": 26200,
+          "precio_promo": 23500,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "posa-palos-para-el-green",
+          "pack": 3,
+          "item_id": "MLA2398064027",
+          "precio_base": 29900,
+          "precio_promo": 26900,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "posa-palos-para-el-green",
+          "pack": 2,
+          "item_id": "MLA2398156513",
+          "precio_base": 20900,
+          "precio_promo": 18800,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "recogepelotas-para-el-putter",
+          "pack": 2,
+          "item_id": "MLA2402164043",
+          "precio_base": 32900,
+          "precio_promo": 29600,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "recogepelotas-para-el-putter",
+          "pack": 1,
+          "item_id": "MLA2402164163",
+          "precio_base": 20000,
+          "precio_promo": 18000,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "soporte-de-pared-para-3-palos",
+          "pack": 1,
+          "item_id": "MLA2408326019",
+          "precio_base": 23800,
+          "precio_promo": 21400,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "dispensador-de-pelotas-para-practicar-putt",
+          "pack": 1,
+          "item_id": "MLA2413236157",
+          "precio_base": 32900,
+          "precio_promo": 29600,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "arbol-de-navidad-de-pelotas-de-golf",
+          "pack": 1,
+          "item_id": "MLA4356998918",
+          "precio_base": 92000,
+          "precio_promo": 82800,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "marcadores-de-bola-navidenos-x4",
+          "pack": 1,
+          "item_id": "MLA2422017449",
+          "precio_base": 20000,
+          "precio_promo": 18000,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "herramienta-de-golf-5-en-1",
+          "pack": 1,
+          "item_id": "MLA4365241480",
+          "precio_base": 20000,
+          "precio_promo": 18000,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "puertas-de-putt-x3",
+          "pack": 1,
+          "item_id": "MLA4365280548",
+          "precio_base": 20000,
+          "precio_promo": 18000,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "capsula-roscada-para-tees",
+          "pack": 1,
+          "item_id": "MLA4365288594",
+          "precio_base": 32900,
+          "precio_promo": 29600,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "escultura-de-golfista",
+          "pack": 1,
+          "item_id": "MLA4365366792",
+          "precio_base": 28600,
+          "precio_promo": 25700,
+          "modo": "precio_temporal"
+        },
         {
           "slug": "hoyo-de-putt-con-aro",
           "pack": 1,
           "item_id": "MLA4365289910",
           "precio_base": 22600,
-          "modo": "mayorista"
+          "precio_promo": 20300,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "posavasos-de-golf-x4",
+          "pack": 1,
+          "item_id": "MLA4365251028",
+          "precio_base": 32200,
+          "precio_promo": 28900,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "soporte-para-guante-con-forma-de-mano",
+          "pack": 1,
+          "item_id": "MLA2424624553",
+          "precio_base": 20000,
+          "precio_promo": 18000,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "base-de-tee-para-pasto-sintetico-x3",
+          "pack": 1,
+          "item_id": "MLA2424637703",
+          "precio_base": 20000,
+          "precio_promo": 18000,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "rampa-de-velocidad-para-putt",
+          "pack": 1,
+          "item_id": "MLA2424626091",
+          "precio_base": 20000,
+          "precio_promo": 18000,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "hoyo-de-putt-con-banderin",
+          "pack": 1,
+          "item_id": "MLA2424600529",
+          "precio_base": 32900,
+          "precio_promo": 29600,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "contador-de-golpes-de-bolsillo",
+          "pack": 1,
+          "item_id": "MLA2450642927",
+          "precio_base": 20000,
+          "precio_promo": 18000,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "marcador-de-gorra-con-contador",
+          "pack": 1,
+          "item_id": "MLA2424600993",
+          "precio_base": 20000,
+          "precio_promo": 18000,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "hoyo-de-practica-con-bandera",
+          "pack": 1,
+          "item_id": "MLA2424627035",
+          "precio_base": 68800,
+          "precio_promo": 61900,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "cesto-pelota-de-golf",
+          "pack": 1,
+          "item_id": "MLA2424683355",
+          "precio_base": 32900,
+          "precio_promo": 29600,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "cesto-pelota-de-golf-grande",
+          "pack": 1,
+          "item_id": "MLA2424640233",
+          "precio_base": 141900,
+          "precio_promo": 127700,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "portautiles-pelota-de-golf",
+          "pack": 1,
+          "item_id": "MLA2424670825",
+          "precio_base": 32900,
+          "precio_promo": 29600,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "portautiles-bolsa-de-golf-grande",
+          "pack": 1,
+          "item_id": "MLA2424658167",
+          "precio_base": 63800,
+          "precio_promo": 57400,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "portalapices-pelota-con-agujeros",
+          "pack": 1,
+          "item_id": "MLA2424684025",
+          "precio_base": 56400,
+          "precio_promo": 50700,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "cartel-golf",
+          "pack": 1,
+          "item_id": "MLA2424667281",
+          "precio_base": 27600,
+          "precio_promo": 24800,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "hoyo-de-putt-con-rampa-y-flecha",
+          "pack": 1,
+          "item_id": "MLA2424602575",
+          "precio_base": 29100,
+          "precio_promo": 26100,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "pelota-de-golf-articulada",
+          "pack": 1,
+          "item_id": "MLA2424632665",
+          "precio_base": 20000,
+          "precio_promo": 18000,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "portatees-colgante",
+          "pack": 1,
+          "item_id": "MLA2424641663",
+          "precio_base": 20000,
+          "precio_promo": 18000,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "portatees-con-argolla",
+          "pack": 1,
+          "item_id": "MLA2424655165",
+          "precio_base": 20000,
+          "precio_promo": 18000,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "tee-calado-para-alfombra-x3",
+          "pack": 1,
+          "item_id": "MLA2424694021",
+          "precio_base": 20000,
+          "precio_promo": 18000,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "marcadores-de-green-x5",
+          "pack": 1,
+          "item_id": "MLA2424681361",
+          "precio_base": 20000,
+          "precio_promo": 18000,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "tees-de-aletas-x10",
+          "pack": 1,
+          "item_id": "MLA2424668845",
+          "precio_base": 20000,
+          "precio_promo": 18000,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "varillas-de-alineacion-desmontables",
+          "pack": 1,
+          "item_id": "MLA4396987994",
+          "precio_base": 20000,
+          "precio_promo": 18000,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "varillas-de-alineacion-hexagonales",
+          "pack": 1,
+          "item_id": "MLA2450557133",
+          "precio_base": 20000,
+          "precio_promo": 18000,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "bandera-de-golf-para-el-jardin",
+          "pack": 1,
+          "item_id": "MLA2424630747",
+          "precio_base": 45800,
+          "precio_promo": 41200,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "anotador-de-golpes-9-hoyos",
+          "pack": 1,
+          "item_id": "MLA2450643563",
+          "precio_base": 23400,
+          "precio_promo": 21000,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "valija-para-6-pelotas-de-golf",
+          "pack": 1,
+          "item_id": "MLA2424643969",
+          "precio_base": 65300,
+          "precio_promo": 58700,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "gorro-de-papa-noel-para-tu-pelota-de-golf",
+          "pack": 1,
+          "item_id": "MLA2427038625",
+          "precio_base": 20000,
+          "precio_promo": 18000,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "soporte-de-celular-caddie",
+          "pack": 1,
+          "item_id": "MLA4384872648",
+          "precio_base": 31400,
+          "precio_promo": 28200,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "portabebidas-bolsa-de-golf",
+          "pack": 1,
+          "item_id": "MLA2441057945",
+          "precio_base": 64500,
+          "precio_promo": 58000,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "rampa-de-putt-con-retorno",
+          "pack": 1,
+          "item_id": "MLA4388320248",
+          "precio_base": 97700,
+          "precio_promo": 87900,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "hoyo-flotante-con-bandera-para-pileta",
+          "pack": 1,
+          "item_id": "MLA2445847927",
+          "precio_base": 135900,
+          "precio_promo": 122300,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "lapicero-bolsa-de-golf-clasica",
+          "pack": 1,
+          "item_id": "MLA2449874697",
+          "precio_base": 52400,
+          "precio_promo": 47100,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "maceta-pelota-de-golf",
+          "pack": 1,
+          "item_id": "MLA2453281449",
+          "precio_base": 51700,
+          "precio_promo": 46500,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "cuenco-green",
+          "pack": 1,
+          "item_id": "MLA4404104898",
+          "precio_base": 50800,
+          "precio_promo": 45700,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "llavero-de-carpi",
+          "pack": 1,
+          "item_id": "MLA4405054542",
+          "precio_base": 20200,
+          "precio_promo": 18100,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "portabebidas-pelota-con-asa",
+          "pack": 1,
+          "item_id": "MLA4408013490",
+          "precio_base": 93300,
+          "precio_promo": 83900,
+          "modo": "precio_temporal"
+        },
+        {
+          "slug": "pelotas-de-putt-con-caras-planas-x3",
+          "pack": 1,
+          "item_id": "MLA4411039896",
+          "precio_base": 32900,
+          "precio_promo": 29600,
+          "modo": "precio_temporal"
         }
       ]
     }
@@ -348,6 +1095,30 @@
         }
       ],
       "terminada": "2026-12-25 08:17"
+    },
+    {
+      "clave": "chica-hoyo-de-putt-con-aro-2026-12-28",
+      "nombre": "Mejor precio por mayor en Hoyo de putt con aro para alfombra",
+      "tamanio": "chica",
+      "tipo": "mayorista",
+      "descuento": 0.1,
+      "productos": [
+        "hoyo-de-putt-con-aro"
+      ],
+      "desde": "2026-12-28",
+      "hasta": "2027-01-03",
+      "frase": "Llevando 2 o más, 10% off",
+      "motivo": "ya se vende: probamos subir el ticket con precio por cantidad",
+      "avisos": [
+        {
+          "slug": "hoyo-de-putt-con-aro",
+          "pack": 1,
+          "item_id": "MLA4365289910",
+          "precio_base": 22600,
+          "modo": "mayorista"
+        }
+      ],
+      "terminada": "2027-01-02 08:15"
     }
   ]
 }
