@@ -33,7 +33,7 @@ from datetime import datetime, timedelta, timezone
 import requests
 import yaml
 
-from . import calendario, credito, novedades, telegram, vacaciones
+from . import calendario, credito, novedades, preguntas_ml, telegram, vacaciones
 from .calendario import RAIZ
 
 CONFIG = yaml.safe_load((RAIZ / "config.yaml").read_text(encoding="utf-8"))
@@ -1505,14 +1505,99 @@ def toca_recordar(previo, ahora=None):
     return 8 <= ahora.hour < 22 and horas >= (3 if previo["n"] == 1 else 12)
 
 
+RESPUESTAS_POR_DIA = 30   # tope de lo que el agente contesta solo en el descanso
+
+
+def respondidas_hoy():
+    hoy = datetime.now(ARG).date()
+    return sum(bool(v.get("respondida")) and datetime.fromtimestamp(v["ts"], ARG).date() == hoy
+               for v in (cargar().get("avisados") or {}).values())
+
+
+def marcar_respuesta(pregunta_id, respondida=False):
+    """Durante el descanso cada pregunta se mira una sola vez: contestada o dejada para el dueño."""
+    marcar_avisado("respuesta", pregunta_id)
+    if respondida:
+        estado = cargar()
+        estado["avisados"][_clave_aviso("respuesta", pregunta_id)]["respondida"] = True
+        guardar(estado)
+
+
+def datos_de_respuesta(item_id, item):
+    """(ficha, aviso) para preguntas_ml.responder. Un pedido a medida o un aviso desconocido no tienen ficha."""
+    estado = cargar()
+    slug, n = pack_de_item(estado, item_id)
+    if not slug:
+        return None, item
+    p = estado["productos"][slug]
+    entrada_ = p.get("entrada") or {}
+    otro, m = ((entrada_.get("item_id"), entrada_.get("pack")) if item_id == p.get("item_id")
+               else (p.get("item_id"), p.get("pack")))
+    aviso = {**item, "_pack": n}
+    if otro:
+        try:
+            if api("GET", f"/items/{otro}").get("status") == "active":
+                aviso["_otro_pack"] = m or 1
+        except (ErrorML, requests.RequestException):
+            pass   # sin confirmar que está publicado no se la nombra
+    return info_producto(slug), aviso
+
+
+def contestar_en_descanso(q, item, v):
+    """Contesta lo que se sabe de la ficha; el resto queda para el dueño. El texto nunca va a los logs (son públicos)."""
+    titulo_, texto = item.get("title", ""), q.get("text", "")
+    respuesta, tema = None, "tope del día"
+    if respondidas_hoy() < RESPUESTAS_POR_DIA:
+        try:
+            respuesta, tema = preguntas_ml.responder(texto, *datos_de_respuesta(q["item_id"], item), v)
+        except Exception as e:   # una ficha rara no puede dejar la pregunta sin avisar
+            print("no pude armar la respuesta:", type(e).__name__)
+    fallo_ = False
+    if respuesta:
+        try:
+            api("POST", "/answers", json={"question_id": q["id"], "text": respuesta})
+        except (ErrorML, requests.RequestException):
+            try:
+                if api("GET", f"/questions/{q['id']}").get("status") == "ANSWERED":
+                    marcar_respuesta(q["id"])
+                    print("pregunta ya respondida")
+                    return
+            except (ErrorML, requests.RequestException):
+                pass
+            fallo_ = True
+    contestada = bool(respuesta) and not fallo_
+    marcar_respuesta(q["id"], contestada)   # antes del Telegram: si ese falla, no se contesta dos veces
+    marcar_avisado("pregunta", q["id"])
+    sobre = f"Pregunta sobre <i>{html.escape(titulo_)}</i>"
+    if contestada:
+        telegram.enviar(f"✅ <b>Contesté en ML</b>: «{html.escape(texto)}»\n{sobre}\n\nRespuesta: «{html.escape(respuesta)}»")
+    else:
+        falla = "\n⚠️ Quise contestarla y Mercado Libre no lo aceptó." if fallo_ else ""
+        telegram.enviar(f"🟡 <b>MENSAJE DE ML</b> quedó para vos ({v['vuelve_corto']}): «{html.escape(texto)}»\n{sobre}{falla}")
+    novedades.anotar("pregunta", f"Pregunta en ML sobre {titulo_}", ya_avisado=True)
+    planilla("Preguntas", q["id"], {"Id": q["id"], "Fecha": q.get("date_created", "")[:16].replace("T", " "), "Producto": titulo_,
+                                    "Pregunta": texto, "Estado": "contestada por el agente" if contestada else "sin responder"})
+    print(f"pregunta contestada: {tema}" if contestada else "quedó para el dueño")
+
+
 def procesar_pregunta(pregunta_id):
+    v = vacaciones.datos()
+    descansa = bool(v) and not v["previo"]   # el dueño no está: sin recordatorios
+    contesta = descansa and (CONFIG.get("vacaciones") or {}).get("responder_ml")
     previo = avisado("pregunta", pregunta_id)
-    if previo and not toca_recordar(previo):
+    if contesta:
+        if avisado("respuesta", pregunta_id):
+            return
+    elif previo and (descansa or not toca_recordar(previo)):
         return
     q = api("GET", f"/questions/{pregunta_id}")
     if q.get("status") != "UNANSWERED":
         return
-    titulo_ = api("GET", f"/items/{q['item_id']}").get("title", "")
+    item = api("GET", f"/items/{q['item_id']}")
+    if contesta:
+        contestar_en_descanso(q, item, v)
+        return
+    titulo_ = item.get("title", "")
     # la primera línea es lo que se lee en la notificación del celular (pedido del dueño, 23/12/2026)
     if not previo:
         telegram.enviar(f"🟡 <b>MENSAJE DE ML</b>: «{html.escape(q.get('text', ''))}»\n"

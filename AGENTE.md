@@ -751,6 +751,15 @@ El dueño ve los productos y las publicaciones "realmente muy feos". Desde ahora
       ni exceso de emojis y hashtags (3-5 bien elegidos);
     - menos pero mejor: si una pieza no está a la altura, no se publica. Mejor un día sin post que un post feo.
 
+## Descanso del dueño (2/1/2027, pedido del dueño)
+
+Todo cuelga de `config.yaml > vacaciones` (fechas y `activo`); `agente/vacaciones.py` dice si hoy toca. Se prende y se apaga solo:
+- **Instagram** (`vendedor.py`): reserva sin cobrar y nunca promete respuesta ni envío antes de `vuelve`. Toda frase nueva que hable de
+  tiempos necesita su versión: en `frases_descanso` o en `saber > descanso`. Simular: `python -m agente.ausencia ver --fecha 2027-01-15 "hola"`.
+- **Web**: franja y plazos por fecha en el navegador (`paginas.descanso`), desde `avisar_desde`.
+- **Mercado Libre**: `mercadolibre.descanso()` pone "disponible en N días" en cada revisión y lo saca a la vuelta. `preguntas_ml.py` contesta
+  solo lo que está en la ficha; ante la duda no contesta. Apagar: `responder_ml: false`. Ver: `python -m agente.preguntas_ml ver <slug> "hacen envios?" --fecha 2027-01-15`.
+
 ## Qué productos buscar (desde 25/10/2026)
 
 El dueño quiere productos **útiles, prácticos y exclusivos, que resuelvan un problema concreto del golfista**.

@@ -443,6 +443,7 @@ vacaciones:
   hasta: "2027-01-20"
   vuelve: "2027-01-21"         # desde acá se contesta y se despacha
   avisar_desde: "2027-01-11"   # la web lo avisa unos días antes
+  responder_ml: true           # durante el descanso contesta solo las preguntas de ML que se saben de la ficha (agente/preguntas_ml.py)
 
 # Llavero de Carpi de regalo en la web (28/12/2026, pedido del dueño). Cada uno cuesta ~$3.080 (20 g de PLA + $2.400 de mosquetón y argolla).
 # No vale en Mercado Libre. Pasada la fecha `vence` la web lo saca sola; para seguir, correr la fecha.
