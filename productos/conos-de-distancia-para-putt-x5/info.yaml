@@ -534,5 +534,6 @@ evaluacion:
   fecha: 2026-12-23
 ml_precios_fijos: {1: 32900}   # un juego de 5, aprobado por el dueño el 2/1/2027 (antes: 2 juegos a $24.900, con el peso de un solo cono)
 ml_ficha: {UNITS_PER_PACK: '1', SALE_FORMAT: Unidad}
+ml_sin_fotos: [2]   # la vista de frente ya es la portada
 ml_portada: ml-frente  # de frente se leen los cinco números (2/1/2027)
 ml_categoria: MLA65818  # Equipamiento y Entrenamiento > Conos; con Mercado Envíos, 28/12/2026
