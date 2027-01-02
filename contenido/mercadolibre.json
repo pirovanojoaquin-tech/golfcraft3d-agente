@@ -1,6 +1,6 @@
 {
   "user_id": 173697484,
-  "siguiente": 79,
+  "siguiente": 80,
   "productos": {
     "guia-de-agarre-para-el-palo": {
       "codigo": 1,
@@ -4629,6 +4629,63 @@
       "item_id": "MLA4411039896",
       "link": "http://articulo.mercadolibre.com.ar/MLA-4411039896-pelotas-de-practica-putt-entrenador-golf-caras-planas-x3-blanco-_JM",
       "status_ml": "active"
+    },
+    "exhibidor-modular-de-pelotas": {
+      "codigo": 79,
+      "estado": "propuesto",
+      "pack": 1,
+      "categoria": "MLA431779",
+      "categoria_nombre": "Muebles para el Hogar > Estanterías",
+      "calculo": [
+        {
+          "pack": 1,
+          "precio": 60500,
+          "comision": 8470,
+          "envio": 8290,
+          "envio_sumado": 9700,
+          "filamento": 5124,
+          "ganancia": 38616
+        },
+        {
+          "pack": 2,
+          "precio": 111600,
+          "comision": 15624,
+          "envio": 8590,
+          "envio_sumado": 10000,
+          "filamento": 10248,
+          "ganancia": 77138
+        },
+        {
+          "pack": 3,
+          "precio": 155100,
+          "comision": 21714,
+          "envio": 8790,
+          "envio_sumado": 10300,
+          "filamento": 15371,
+          "ganancia": 109225
+        },
+        {
+          "pack": 5,
+          "precio": 241300,
+          "comision": 33782,
+          "envio": 10890,
+          "envio_sumado": 12700,
+          "filamento": 25619,
+          "ganancia": 171009
+        },
+        {
+          "pack": 10,
+          "precio": 447100,
+          "comision": 62594,
+          "envio": 13090,
+          "envio_sumado": 15300,
+          "filamento": 51238,
+          "ganancia": 320178
+        }
+      ],
+      "referencia": null,
+      "envio_estimado": [],
+      "fecha": "2027-01-02"
     }
   },
   "avisados": {
