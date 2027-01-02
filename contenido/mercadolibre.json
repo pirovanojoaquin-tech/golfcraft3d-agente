@@ -4566,7 +4566,7 @@
     },
     "pelotas-de-putt-con-caras-planas-x3": {
       "codigo": 78,
-      "estado": "propuesto",
+      "estado": "publicado",
       "pack": 1,
       "categoria": "MLA1345",
       "categoria_nombre": "Golf > Pelotas",
@@ -4619,7 +4619,11 @@
       ],
       "referencia": null,
       "envio_estimado": [],
-      "fecha": "2027-01-01"
+      "fecha": "2027-01-01",
+      "sha_fotos": "163121f456a97da50d4ae6af8f65e7fcf4823b6f",
+      "item_id": "MLA4411039896",
+      "link": "http://articulo.mercadolibre.com.ar/MLA-4411039896-pelotas-de-practica-putt-entrenador-golf-caras-planas-x3-blanco-_JM",
+      "status_ml": "paused"
     }
   },
   "avisados": {
